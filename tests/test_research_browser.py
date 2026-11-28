@@ -33,6 +33,12 @@ def test_viewports(server):
             assert page.locator(".research-featured-card").count() == 7
             assert page.locator(".research-featured-grid a[href='/research/voice-agent-benchmark-analysis/']").count() == 1
             assert page.locator(".research-featured-grid a[href='/research/ai-agent-payment-negotiation/']").count() == 1
+            # Exercise native lazy loading, including cards below the mobile viewport.
+            featured_images = page.locator(".research-featured-image img")
+            assert featured_images.count() == 7
+            for image in featured_images.all():
+                image.scroll_into_view_if_needed()
+            page.evaluate("window.scrollTo(0, 0)")
             page.wait_for_function("() => [...document.querySelectorAll('.research-featured-image img')].length === 7 && [...document.querySelectorAll('.research-featured-image img')].every(img => img.complete)", timeout=15000)
             image_status = page.locator(".research-featured-image img").evaluate_all(
                 "(imgs) => imgs.map(img => ({src: img.currentSrc, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight}))"
