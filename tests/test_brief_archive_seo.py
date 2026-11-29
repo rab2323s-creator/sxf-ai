@@ -27,6 +27,25 @@ def require_one(pattern: str, html: str, issue: str, what: str) -> str:
     return unescape(found[0]).strip()
 
 
+def check_landing_social_image() -> None:
+    """Keep the evergreen share image when publishing a new daily Brief."""
+    html = (ARCHIVE / "index.html").read_text(encoding="utf-8")
+    image = "https://sxf.si/assets/og/sxf-brief-social.webp"
+    assert (ROOT / "assets" / "og" / "sxf-brief-social.webp").is_file()
+    for key, value in {
+        "og:image": image,
+        "og:image:type": "image/webp",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+    }.items():
+        assert require_one(r'<meta property="' + key + r'" content="([^"]+)"', html, "Brief landing", key) == value
+    assert require_one(r'<meta property="og:image:alt" content="([^"]+)"', html, "Brief landing", "OG image alt")
+    assert require_one(r'<meta name="twitter:card" content="([^"]+)"', html, "Brief landing", "Twitter card") == "summary_large_image"
+    assert require_one(r'<meta name="twitter:image" content="([^"]+)"', html, "Brief landing", "Twitter image") == image
+    assert require_one(r'<meta name="twitter:image:alt" content="([^"]+)"', html, "Brief landing", "Twitter image alt")
+    print("PASS: SXF Brief landing has dedicated social share image")
+
+
 def check_archive() -> None:
     pages = sorted(p for p in ARCHIVE.glob("*/index.html") if DATE_SLUG.fullmatch(p.parent.name))
     assert len(pages) >= 46, "Previously published Brief archive pages were lost"
@@ -109,4 +128,5 @@ def check_archive() -> None:
 
 
 if __name__ == "__main__":
+    check_landing_social_image()
     check_archive()

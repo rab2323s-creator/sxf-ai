@@ -56,7 +56,16 @@ def page_footer(home=False):
 
 def page_head(title, description, canonical, schema, page_type="website", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"):
     safe_description = escape(description[:180], quote=True)
-    if page_type == "article":
+    if canonical == "https://sxf.si/brief/" and page_type == "website":
+        social_image_meta = '''<meta property="og:image" content="https://sxf.si/assets/og/sxf-brief-social.webp" />
+      <meta property="og:image:type" content="image/webp" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="SXF Brief — Daily AI News, source-backed updates, signals and analysis" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-brief-social.webp" />
+      <meta name="twitter:image:alt" content="SXF Brief — Daily AI News, source-backed updates, signals and analysis" />'''
+    elif page_type == "article":
         social_image_meta = '<meta name="twitter:card" content="summary" />'
     else:
         social_image_meta = '''<meta property="og:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
