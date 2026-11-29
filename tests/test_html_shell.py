@@ -29,6 +29,9 @@ def main():
     year_script = '<script>document.getElementById("year").textContent=new Date().getFullYear();</script>'
     assert footer.count(year_script) == 1
     assert footer.count('mailto:info@sxf.si') == 2
+    assert footer.count('https://www.facebook.com/sxf.si') == 1
+    assert page_footer(home=True).count('https://www.facebook.com/sxf.si') == 1
+    assert 'aria-label="SXF / AI on Facebook"' in footer
     assert '<footer class="footer shell">' in footer
     assert update_news.page_footer() == footer
 
