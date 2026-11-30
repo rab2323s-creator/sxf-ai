@@ -101,7 +101,7 @@
       tr.appendChild(cell(price?rateText(price.input):"—"));
       tr.appendChild(cell(price?rateText(price.cached_input):"—"));
       tr.appendChild(cell(price?rateText(price.output):"—"));
-      tr.appendChild(cell(m.provenance?.verified_at||"—"));
+      tr.appendChild(cell((m.provenance?.verified_at||"—")+(entry?.reviewRequired?" · Reverification required":"")));
       const choose=document.createElement("td");
       const btn=document.createElement("button");btn.type="button";btn.className="aci-table-select";btn.textContent="Select ↗";
       btn.addEventListener("click",()=>{$("calcModel").value=m.model_id;calculate();$("calculator").scrollIntoView({behavior:"smooth",block:"start"})});
@@ -152,8 +152,10 @@
       if(!effective)throw new Error("No applicable catalog rate exists for this model and date.");
       const r=effective.rates;
       const unit=Number(m.pricing_basis.quantity);
-      // Models without an explicit cached-input price use the normal input price.
-      const cachedRate=typeof r.cached_input==="number"?r.cached_input:r.input;
+      if (!Number.isFinite(r.input) || !Number.isFinite(r.output) || (cachedTokens>0 && !Number.isFinite(r.cached_input))) {
+        throw new Error("This workload needs a rate that has not been confirmed.");
+      }
+      const cachedRate=r.cached_input ?? 0;
       const apiPerCall=(uncachedTokens*r.input+cachedTokens*cachedRate+v.outputTokens*r.output)/unit;
       // Extra retries are modeled as an average additional call count per attempt.
       const callCount=v.monthlyTasks*v.callsPerTask*(1+v.retryPercent/100);
@@ -185,9 +187,9 @@
         span.style.width=(amount/total*100)+"%";span.style.background=color;
         span.title=name+": "+money(amount);breakdown.appendChild(span);
       });
-      $("selectedRates").textContent=m.model+" · input "+rateText(r.input)+", cached "+rateText(cachedRate)+", output "+rateText(r.output)+" per "+unit.toLocaleString("en-US")+" tokens"+(effective.long?" · long-context multiplier applied":"")+". Source verified: "+(m.provenance?.verified_at||"not provided")+".";
-      $("resultStatus").textContent="Illustrative monthly estimate · "+m.model+" · "+(effective.long?"long-context":"Standard")+" rates";
-      lastSnapshot={model:m.model,provider:m.provider,verification:m.provenance?.verified_at,inputs:v,monthly_cost:total,model_api:apiCost,tools:toolsCost,human:humanCost,fixed:fixedCost,successful_tasks:success,cost_per_success:success>0?total/success:null,roi_percentage:roi,incremental_value:incrementalValue,net_value:net,assumption_note:"Illustrative scenario, not an actual enterprise quote or industry benchmark."};
+      $("selectedRates").textContent=m.model+" · input "+rateText(r.input)+", cached "+(r.cached_input==null?"not confirmed":rateText(cachedRate))+", output "+rateText(r.output)+" per "+unit.toLocaleString("en-US")+" tokens"+(effective.long?" · long-context multiplier applied":"")+". Source verified: "+(m.provenance?.verified_at||"not provided")+".";
+      $("resultStatus").textContent="Illustrative monthly estimate · "+m.model+" · "+(effective.long?"long-context":"Standard")+" rates"+(effective.reviewRequired?" · "+window.SXFPricing.reviewWarning:"");
+      lastSnapshot={model:m.model,provider:m.provider,verification:m.provenance?.verified_at,reviewRequired:effective.reviewRequired,inputs:v,monthly_cost:total,model_api:apiCost,tools:toolsCost,human:humanCost,fixed:fixedCost,successful_tasks:success,cost_per_success:success>0?total/success:null,roi_percentage:roi,incremental_value:incrementalValue,net_value:net,assumption_note:"Illustrative scenario, not an actual enterprise quote or industry benchmark."};
     }catch(e){
       resetOutputs("Check calculator inputs");
       $("calcWarning").hidden=false;
@@ -206,10 +208,11 @@
   function exportRows() {
     if(!visibleRows.length)return;
     const escape=s=>'"'+String(s??"").replaceAll('"','""')+'"';
-    const data=[["Provider","Model","Model ID","Input USD / 1M","Cached input USD / 1M","Output USD / 1M","Source verified UTC","Official pricing source"]];
+    const data=[["Provider","Model","Model ID","Input USD / 1M","Cached input USD / 1M","Output USD / 1M","Source verified UTC","Official pricing source","Rate status"]];
     for(const m of visibleRows){
-      const p=activeRates(m,0)?.rates||{};
-      data.push([m.provider,m.model,m.model_id,p.input??"",p.cached_input??"",p.output??"",m.provenance?.verified_at||"",m.provenance?.evidence?.pricing||""]);
+      const entry=activeRates(m,0);
+      const p=entry?.rates||{};
+      data.push([m.provider,m.model,m.model_id,p.input??"",p.cached_input??"",p.output??"",m.provenance?.verified_at||"",m.provenance?.evidence?.pricing||"",entry?.reviewRequired?"Reverification required":entry?"":"Unavailable"]);
     }
     const csv=data.map(row=>row.map(escape).join(",")).join("\r\n");
     const blob=new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"});
@@ -224,6 +227,7 @@
       "SXF AI Agent Cost Index — illustrative scenario",
       "Model: "+s.model+" ("+s.provider+")",
       "Source verified: "+(s.verification||"Not recorded"),
+      ...(s.reviewRequired?[window.SXFPricing.reviewWarning]:[]),
       "Monthly task volume: "+s.inputs.monthlyTasks,
       "Modeled monthly cost: "+currency(s.monthly_cost),
       "Model API: "+currency(s.model_api),

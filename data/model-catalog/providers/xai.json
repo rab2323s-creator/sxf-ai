@@ -349,7 +349,8 @@
       "official_sources": [
         "https://x.ai/news/grok-voice-think-fast-2",
         "https://docs.x.ai/developers/rest-api-reference/inference/voice",
-        "https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech"
+        "https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech",
+        "https://docs.grok.com/developers/pricing"
       ],
       "notes": [
         "The versioned model is billed at $0.08 per minute of audio and is excluded from the token calculator.",
@@ -405,7 +406,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.grok.com/developers/pricing",
+          "note": "The current rate card lists Grok Voice 2.0 as deprecated. Voice 3.0 and latest have separate billing and the launch rate is historical."
+        }
+      ]
     }
   ]
 }

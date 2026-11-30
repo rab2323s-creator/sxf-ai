@@ -35,7 +35,7 @@ for model_id,path in paths.items():
   expected_modified = "2026-11-11" if model_id == "gpt-6-astra" else verified
   assert article["dateModified"]==expected_modified,(model_id,article["dateModified"])
   assert model_id in history["state"],model_id
-  assert history["state"][model_id]["last_event_verified_at"]=="2026-09-27",model_id
+  assert history["state"][model_id]["last_event_verified_at"]==("2026-11-10" if model_id=="gpt-5.6-sol" else "2026-09-27"),model_id
 g56=(ROOT/paths["gpt-5.6-sol"]).read_text(encoding="utf-8")
 assert "November 30, 2026" in g56
 assert "November 21, 2026" not in g56

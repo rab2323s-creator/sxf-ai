@@ -181,7 +181,7 @@
           </div>
 
           <div id="rateProfile" class="rate-profile">Loading pricing dataset…</div>
-          <div id="calculatorWarning" class="calculator-warning" hidden></div>
+          <div id="calculatorWarning" role="status" class="calculator-warning" hidden></div>
           <div class="compare-all-action">
             <button id="compareAllToggle" type="button" aria-expanded="false" aria-controls="allModelsPanel">Compare all models <span>↓</span></button>
             <small>Same workload and billing date · direct token cost only.</small>
@@ -207,7 +207,7 @@
           <p>Sorted by estimated direct token cost only. Capability, latency and output quality are not evaluated.</p>
         </div>
         <div class="lowest-cost-summary">
-          <span>LOWEST ESTIMATED TOKEN COST</span>
+          <span>LOWEST CONFIRMED TOKEN COST</span>
           <strong id="lowestCostModel">—</strong>
           <small id="lowestCostValue">—</small>
         </div>
@@ -302,6 +302,6 @@
       <div class="footer-bottom"><span>© <span id="year"></span> SXF / AI</span><span>Curated AI intelligence · Built for signal.</span><span>Developed within <a href="/about/#origin-title">VMC Labs</a></span></div>
     </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
-  <script src="/assets/pricing-policy.js?v=20261009-p2" defer></script><script src="/tools/ai-model-cost-calculator/calculator.js" defer></script>
+  <script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script><script src="/tools/ai-model-cost-calculator/calculator.js?v=20261130-v1-final" defer></script>
 </body>
 </html>

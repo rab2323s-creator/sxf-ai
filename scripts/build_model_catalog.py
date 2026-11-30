@@ -21,6 +21,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+import re
+from math import isfinite
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_DIR = ROOT / "data" / "model-catalog"
 MANIFEST_PATH = CATALOG_DIR / "manifest.json"
@@ -46,6 +49,11 @@ ALLOWED_PRICING_METERS = {
 ALLOWED_PRICING_DIMENSIONS = {
     "input", "cached_input", "output", "page", "minute", "character",
     "image", "request", "search_unit", "instance_hour",
+}
+SERVICE_TIER_NAMES = {"Batch", "Fast", "Flex", "Priority", "Ultrafast"}
+SERVICE_TIER_TOKEN_RATES = {
+    "input", "output", "cached_input", "cache_write",
+    "cache_write_5m", "cache_write_1h", "cache_write_12h",
 }
 REQUIRED_EVIDENCE = {
     "model_identity",
@@ -94,6 +102,116 @@ def validate_iso_date(value, label: str, allow_null: bool = False):
         raise CatalogError(f"{label} must be YYYY-MM-DD: {value!r}") from exc
 
 
+def validate_service_tier_bands(bands, label):
+    require(isinstance(bands, list) and bands, f"{label} requires rate bands")
+    next_minimum = 0
+    for band in bands:
+        require(isinstance(band, dict) and set(band) == {"min_input_tokens", "max_input_tokens", "rates"},
+                f"{label} has an invalid rate band")
+        lower = band["min_input_tokens"]
+        upper = band["max_input_tokens"]
+        require(type(lower) is int and lower == next_minimum,
+                f"{label} bands must be contiguous and start at zero input tokens")
+        require(upper is None or (type(upper) is int and upper >= lower),
+                f"{label} has an invalid input-token maximum")
+        next_minimum = None if upper is None else upper + 1
+        rates = band["rates"]
+        require(isinstance(rates, dict) and {"input", "output"} <= rates.keys() <= SERVICE_TIER_TOKEN_RATES,
+                f"{label} requires input and output rates and permits only known token dimensions")
+        require(all(type(rate) in (int, float) and 0 <= rate < float("inf") for rate in rates.values()),
+                f"{label} rates must be finite non-negative numbers")
+    require(next_minimum is None, f"{label} must include an open-ended last rate band")
+
+
+def validate_service_tiers(model, label):
+    if "service_tiers" not in model:
+        return
+    tiers = model["service_tiers"]
+    require(model.get("pricing_status") == "official-paid" and model.get("pricing_basis", {}).get("meter") == "tokens",
+            f"{label}.service_tiers requires official paid token pricing")
+    require(isinstance(tiers, dict) and tiers and tiers.keys() <= SERVICE_TIER_NAMES,
+            f"{label}.service_tiers contains an unsupported service tier")
+    for name, tier in tiers.items():
+        scope = f"{label}.service_tiers.{name}"
+        required = {"observed_at", "source_url", "bands"}
+        require(isinstance(tier, dict) and required <= tier.keys() <= required | {"valid_through", "scheduled"},
+                f"{scope} has an invalid observation contract")
+        validate_iso_date(tier["observed_at"], f"{scope}.observed_at")
+        require(tier["source_url"] in model.get("official_sources", []),
+                f"{scope} requires an official source URL")
+        validate_service_tier_bands(tier["bands"], f"{scope}.bands")
+        if "valid_through" in tier:
+            validate_iso_date(tier["valid_through"], f"{scope}.valid_through")
+            require(tier["observed_at"] <= tier["valid_through"], f"{scope} expired before it was observed")
+        if "scheduled" in tier:
+            scheduled = tier["scheduled"]
+            require(isinstance(scheduled, dict) and set(scheduled) == {"start", "bands"} and "valid_through" in tier,
+                    f"{scope} requires an end date and a separate scheduled rate")
+            validate_iso_date(scheduled["start"], f"{scope}.scheduled.start")
+            require(tier["valid_through"] < scheduled["start"], f"{scope} scheduled period overlaps the observation")
+            validate_service_tier_bands(scheduled["bands"], f"{scope}.scheduled.bands")
+
+
+def validate_rate_reviews(model: dict, label: str, dimensions: list):
+    reviews = model.get("rate_reviews", [])
+    require(isinstance(reviews, list), f"{label}.rate_reviews must be an array")
+    allowed = set(dimensions)
+    if model["pricing_basis"]["meter"] == "tokens":
+        allowed.update({"cache_write", "cache_write_5m", "cache_write_1h"})
+    seen = set()
+    for index, review in enumerate(reviews):
+        prefix = f"{label}.rate_reviews[{index}]"
+        require(isinstance(review, dict) and set(review) == {"dimension", "status", "observed_at", "source_url", "note"},
+                f"{prefix}: invalid rate review")
+        dimension = review["dimension"]
+        require(isinstance(dimension, str) and dimension in allowed and dimension not in seen,
+                f"{prefix}: duplicate or unsupported billing dimension")
+        require(review["status"] in ("unconfirmed", "conflicting"), f"{prefix}: invalid review status")
+        validate_iso_date(review["observed_at"], f"{prefix}.observed_at")
+        require(date.fromisoformat(review["observed_at"]).isoformat() == review["observed_at"],
+                f"{prefix}.observed_at must be YYYY-MM-DD")
+        source = review["source_url"]
+        require(isinstance(source, str) and valid_https(source) and source in model.get("official_sources", []),
+                f"{prefix}: review evidence must be listed among official sources")
+        require(isinstance(review["note"], str) and review["note"].strip(), f"{prefix}: review note is required")
+        seen.add(dimension)
+
+
+def validate_media_billing(model: dict, label: str) -> None:
+    if "media_billing" not in model:
+        return
+    billing = model["media_billing"]
+    require(isinstance(billing, dict) and set(billing) == {"observed_at", "source_url", "dimensions"},
+            f"{label}: invalid observed media billing record")
+    require(model["pricing_status"] == "official-paid" and billing["source_url"] in model["official_sources"],
+            f"{label}: media billing requires an official paid source")
+    observed = billing["observed_at"]
+    try:
+        valid_date = isinstance(observed, str) and date.fromisoformat(observed).isoformat() == observed
+    except ValueError:
+        valid_date = False
+    require(valid_date, f"{label}: media billing requires an ISO observation date")
+    dimensions = billing["dimensions"]
+    require(isinstance(dimensions, list) and bool(dimensions), f"{label}: media billing dimensions are required")
+    seen = set(model["pricing_basis"]["dimensions"])
+    for component in dimensions:
+        require(isinstance(component, dict) and set(component) == {"id", "label", "unit", "quantity", "rate", "discrete"},
+                f"{label}: malformed media billing dimension")
+        key = component["id"]
+        require(isinstance(key, str) and re.fullmatch(r"[a-z][a-z0-9_]*", key) and key not in seen,
+                f"{label}: invalid or duplicate media billing dimension")
+        seen.add(key)
+        for field in ("label", "unit"):
+            require(isinstance(component[field], str) and component[field].strip(),
+                    f"{label}: media billing requires a {field}")
+        for field in ("quantity", "rate"):
+            value = component[field]
+            require(type(value) in (int, float) and isfinite(value) and value >= 0,
+                    f"{label}: media billing {field} must be finite and non-negative")
+        require(component["quantity"] > 0 and type(component["discrete"]) is bool,
+                f"{label}: invalid media billing unit contract")
+
+
 def validate_pricing(model: dict, label: str):
     pricing = model.get("pricing")
     require(isinstance(pricing, dict), f"{label}.pricing must be an object")
@@ -116,6 +234,7 @@ def validate_pricing(model: dict, label: str):
             f"{label}.pricing_basis.dimensions contains unsupported values: {', '.join(sorted(unknown_dimensions))}")
     require(isinstance(display_unit, str) and display_unit.strip(),
             f"{label}.pricing_basis.display_unit must be a non-empty string")
+    validate_rate_reviews(model, label, dimensions)
 
     if meter == "tokens":
         require("input" in dimensions,
@@ -326,6 +445,8 @@ def validate_model(model: dict, provider: str, seen_ids: set[str], seen_aliases:
         require(isinstance(source, str) and valid_https(source), f"{label}.provenance.evidence.{key} must be an https URL")
 
     validate_pricing(model, label)
+    validate_media_billing(model, label)
+    validate_service_tiers(model, label)
 
 
 def build_catalog() -> dict:

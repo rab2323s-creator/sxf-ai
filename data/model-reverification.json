@@ -11,63 +11,13 @@
   },
   "summary": {
     "total": 100,
-    "fresh": 39,
+    "fresh": 41,
     "due": 3,
-    "overdue": 58,
+    "overdue": 56,
     "critical": 0,
-    "high": 50
+    "high": 48
   },
   "items": [
-    {
-      "model_id": "claude-fable-5-1",
-      "provider": "Anthropic",
-      "model": "Claude Fable 5.1",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 60,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 30,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/fable-5-1/overview"
-      ]
-    },
-    {
-      "model_id": "claude-haiku-4-5-20251001",
-      "provider": "Anthropic",
-      "model": "Claude Haiku 4.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 60,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 30,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
-      ]
-    },
     {
       "model_id": "claude-opus-5-5",
       "provider": "Anthropic",
@@ -1563,31 +1513,6 @@
       ]
     },
     {
-      "model_id": "claude-sonnet-5",
-      "provider": "Anthropic",
-      "model": "Claude Sonnet 5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-11-10",
-      "age_days": 16,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-12-10",
-      "status": "fresh",
-      "priority": "medium",
-      "overdue_days": 0,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/sonnet-5/overview"
-      ]
-    },
-    {
       "model_id": "claude-sonnet-5-5",
       "provider": "Anthropic",
       "model": "Claude Sonnet 5.5",
@@ -2383,6 +2308,81 @@
       "source_urls": [
         "https://docs.mistral.ai/inference/pricing",
         "https://docs.mistral.ai/models/shieldstral-1-0"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5-1",
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.1",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-09-27",
+      "age_days": 60,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2026-12-26",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/fable-5-1/overview"
+      ]
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "provider": "Anthropic",
+      "model": "Claude Haiku 4.5",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-09-27",
+      "age_days": 60,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2026-12-26",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-11-10",
+      "age_days": 16,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-02-08",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/sonnet-5/overview"
       ]
     },
     {

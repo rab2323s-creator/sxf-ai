@@ -5,7 +5,9 @@ Requires: pip install playwright && python -m playwright install chromium
 Runs entirely against a local static server, without external web traffic.
 """
 from __future__ import annotations
+from datetime import datetime, timezone
 import functools
+import os
 import http.server
 import pathlib
 import threading
@@ -22,11 +24,12 @@ def check(page, desc):
     assert page.locator("#compareBuilderError").is_hidden(), desc
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+    browser = p.chromium.launch(executable_path=os.environ.get("SXF_CHROMIUM_PATH"), headless=True, args=["--no-sandbox"])
     for width, height in ((1440, 900), (375, 812)):
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.clock.set_fixed_time(datetime(2026, 11, 30, tzinfo=timezone.utc))
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         check(page, f"initial rendering at {width}")
         try:
@@ -55,6 +58,9 @@ with sync_playwright() as p:
         summary = page.locator("#compareBuilderResults .compare-builder-summary").inner_text()
         assert "$82" in summary and "$162" in summary, (width, summary)
         assert "requests/month" in summary, summary
+        assert "No confirmed cost winner" in summary
+        cockpit = page.locator("#compareDecisionCockpit").inner_text()
+        assert "No confirmed cost winner" in cockpit and "Reverification required" in cockpit
         assert page.locator("#compareEvidence .compare-evidence-card").count() >= 1
         assert page.locator("#compareEvidence").get_by_text("Different evaluated configurations", exact=False).count() >= 1
         page.locator("#compareMonthlyRequests").fill("2000")

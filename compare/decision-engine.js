@@ -30,13 +30,17 @@
     return {ok: true, input, cached, output, requests};
   }
 
-  function activePeriod(model, date) {
-    if (!date || !model || !Array.isArray(model.pricing?.standard)) return null;
+  function sharedPolicy() {
     const policy = typeof window !== "undefined"
       ? window.SXFPricing
       : (typeof module === "object" && module.exports ? require("../assets/pricing-policy.js") : null);
     if (!policy) throw new Error("Shared SXF pricing policy is not loaded");
-    return policy.periodForDate(model, date);
+    return policy;
+  }
+
+  function activePeriod(model, date) {
+    if (!date || !model || !Array.isArray(model.pricing?.standard)) return null;
+    return sharedPolicy().periodForDate(model, date);
   }
 
   function validRate(n) {
@@ -60,14 +64,15 @@
 
     const threshold = Number(model.pricing?.long_context?.threshold_input_tokens);
     const rule = model.pricing?.long_context;
-    const long = Number.isFinite(threshold) && threshold > 0 && task.input + task.cached > threshold;
+    const long = Number.isFinite(threshold) && threshold > 0 && (task.input + task.cached > threshold ||
+      (task.input + task.cached === threshold && Boolean(rule.condition?.includes("at or above"))));
     const factor = field => long && validRate(rule?.multipliers?.[field]) ? rule.multipliers[field] : 1;
     const inputCost = (task.input / unit) * (period.input || 0) * factor("input");
     const cachedCost = (task.cached / unit) * (period.cached_input || 0) * factor("cached_input");
     const outputCost = (task.output / unit) * (period.output || 0) * factor("output");
     const total = inputCost + cachedCost + outputCost;
     if (!Number.isFinite(total)) return {available: false, reason: "Unable to compute this workload safely."};
-    return {available: true, total, monthly: total * task.requests, long,
+    return {available: true, total, monthly: total * task.requests, long, reviewRequired: sharedPolicy().reviewDue(model),
       breakdown: {input: inputCost, cached: cachedCost, output: outputCost},
       notes: long ? "Long-context multipliers applied from the published catalog." : "Standard rates applied."};
   }

@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Regression test for SXF catalog scale guards."""
 
-import importlib.util
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "validate_catalog_scale.py"
-spec = importlib.util.spec_from_file_location("validate_catalog_scale", SCRIPT)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+sys.path.insert(0, str(ROOT / "scripts"))
+import validate_catalog_scale as module
 
 metrics = module.validate_scale()
 assert metrics["catalog_models"] >= 28

@@ -113,13 +113,13 @@ def restore(html: str) -> str:
                   '<div id="compareBuilderResults"', ERROR)
     html = before(html, 'id="compareEvidence"',
                   '<div id="compareCuratedLink"', EVIDENCE)
-    script = '<script src="/compare/compare.js" defer></script>'
+    script = '<script src="/compare/compare.js?v=20261130-v1-final" defer></script>'
     html = before(html, '/compare/compare-enhancements.css',
                   script, '<link rel="stylesheet" href="/compare/compare-enhancements.css">')
     html = before(html, '/compare/decision-engine.js', script,
-                  '<script src="/compare/decision-engine.js" defer></script>')
+                  '<script src="/compare/decision-engine.js?v=20261130-v1-final" defer></script>')
     html = before(html, '/compare/decision-cockpit.js', script,
-                  '<script src="/compare/decision-cockpit.js" defer></script>')
+                  '<script src="/compare/decision-cockpit.js?v=20261130-v1-final" defer></script>')
     html = restore_coverage_stat(html)
     validate(html)
     return html

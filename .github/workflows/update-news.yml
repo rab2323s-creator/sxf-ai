@@ -241,6 +241,10 @@ jobs:
         run: python tests/test_scribe_v2_dossier.py
       - name: Verify Microsoft 365 outage SEO, status limitations and discovery
         run: python tests/test_microsoft_365_outage_editorial.py
+      - name: Synchronize versioned public pricing API
+        run: |
+          python scripts/build_pricing_api.py
+          python scripts/build_pricing_api.py --check
       - name: Validate generated site
         run: python scripts/validate_site.py
       - name: Confirm current source checks and historical ledger baselines
@@ -251,6 +255,8 @@ jobs:
         run: |
           python tests/test_pricing_regression.py
           python tests/test_qwen_tiered_pricing.py
+          python tests/test_pricing_intelligence.py
+          node tests/test_pricing_intelligence.cjs
       - name: Confirm model SEO, FAQ, research and calculators survived all rebuilds
         run: python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/sxf-model-editorial-baseline.json"
       - name: Block accidental authored page SEO/content overwrites

@@ -8,6 +8,8 @@ on:
       - "data/model-identity/**"
       - "data/model-candidates/**"
       - "data/model-pricing.json"
+      - "api/v1/**"
+      - "scripts/build_pricing_api.py"
       - "data/model-index.json"
       - "data/model-index.schema.json"
       - "models/explorer.js"
@@ -22,12 +24,17 @@ on:
       - "scripts/validate_catalog_scale.py"
       - "scripts/validate_model_identity.py"
       - "scripts/validate_model_candidates.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_data_engine.cjs"
       - "tests/test_model_catalog.py"
       - "tests/test_model_index.py"
       - "tests/test_model_reverification.py"
       - "tests/test_catalog_scale.py"
       - "tests/test_model_identity.py"
       - "tests/test_model_candidates.py"
+      - "scripts/validate_pricing_candidate_evidence.py"
+      - "tests/test_pricing_candidate_evidence.py"
       - "tests/test_generalized_pricing.py"
       - "tests/test_model_explorer_filters.py"
       - "tests/test_model_explorer_rendering.py"
@@ -40,6 +47,8 @@ on:
       - "data/model-identity/**"
       - "data/model-candidates/**"
       - "data/model-pricing.json"
+      - "api/v1/**"
+      - "scripts/build_pricing_api.py"
       - "data/model-index.json"
       - "data/model-index.schema.json"
       - "models/explorer.js"
@@ -54,12 +63,17 @@ on:
       - "scripts/validate_catalog_scale.py"
       - "scripts/validate_model_identity.py"
       - "scripts/validate_model_candidates.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_data_engine.cjs"
       - "tests/test_model_catalog.py"
       - "tests/test_model_index.py"
       - "tests/test_model_reverification.py"
       - "tests/test_catalog_scale.py"
       - "tests/test_model_identity.py"
       - "tests/test_model_candidates.py"
+      - "scripts/validate_pricing_candidate_evidence.py"
+      - "tests/test_pricing_candidate_evidence.py"
       - "tests/test_generalized_pricing.py"
       - "tests/test_model_explorer_filters.py"
       - "tests/test_model_explorer_rendering.py"
@@ -88,6 +102,8 @@ jobs:
         run: python -m py_compile scripts/build_model_catalog.py scripts/build_model_index.py scripts/build_reverification_queue.py scripts/validate_catalog_scale.py scripts/validate_model_identity.py scripts/validate_model_candidates.py tests/test_model_catalog.py tests/test_model_index.py tests/test_model_reverification.py tests/test_catalog_scale.py tests/test_model_identity.py tests/test_model_candidates.py tests/test_generalized_pricing.py tests/test_model_explorer_filters.py tests/test_model_explorer_rendering.py tests/test_model_explorer_100.py
       - name: Validate sources and generated artifact
         run: python scripts/build_model_catalog.py --check
+      - name: Validate public pricing API snapshot
+        run: python scripts/build_pricing_api.py --check
       - name: Validate lightweight model index
         run: python scripts/build_model_index.py --check
       - name: Validate reverification queue
@@ -106,10 +122,15 @@ jobs:
           python tests/test_catalog_scale.py
           python tests/test_model_identity.py
           python tests/test_model_candidates.py
+          python tests/test_pricing_candidate_evidence.py
           python tests/test_generalized_pricing.py
           python tests/test_model_explorer_filters.py
           python tests/test_model_explorer_rendering.py
           python tests/test_model_explorer_100.py
+      - name: Data engine identity, review and scale regression
+        run: |
+          node --check scripts/run_pricing_data_engine.cjs
+          node tests/test_pricing_data_engine.cjs
       - name: Generate coverage report
         run: python scripts/catalog_coverage.py
       - name: Generate coverage quality review

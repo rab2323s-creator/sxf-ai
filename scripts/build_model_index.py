@@ -9,6 +9,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pricing_rate_review import reviewed_standard_period
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "model-pricing.json"
 OUTPUT_PATH = ROOT / "data" / "model-index.json"
@@ -35,7 +37,7 @@ def load_json(path: Path):
 def active_standard_period(model: dict, verified: str):
     for period in model.get("pricing", {}).get("standard", []):
         if verified >= period["start"] and (not period.get("end") or verified <= period["end"]):
-            return period
+            return reviewed_standard_period(model, period, verified)
     return None
 
 

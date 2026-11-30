@@ -78,7 +78,7 @@
   const pricingQuantity = model => Number(model?.pricing_basis?.quantity || 1_000_000);
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {utcToday, periodForDate} = window.SXFPricing;
+  const {utcToday, periodForDate, reviewWarning} = window.SXFPricing;
   const effectiveRates = (model, totalInput) => {
     if (!isTokenCalculatorModel(model)) return null;
     return window.SXFPricing.effectiveRates(model, utcToday(), totalInput);
@@ -89,7 +89,8 @@
     if (!effective) return null;
     const r = effective.rates;
     const quantity = pricingQuantity(model);
-    const cachedRate = r.cached_input ?? r.input;
+    if (!Number.isFinite(r.input) || !Number.isFinite(r.output) || (cached > 0 && !Number.isFinite(r.cached_input))) return null;
+    const cachedRate = r.cached_input ?? 0;
     return {
       total: input / quantity * r.input +
         cached / quantity * cachedRate +
@@ -117,7 +118,7 @@
       const rates = p.rates || {};
       const parts = (basis.dimensions || []).map(key => {
         const label = key.replaceAll("_", " ");
-        return Number.isFinite(Number(rates[key])) ? rate(rates[key]) + " " + label : null;
+        return Number.isFinite(rates[key]) ? rate(rates[key]) + " " + label : null;
       }).filter(Boolean);
       return parts.length ? parts.join(" · ") + " " + (basis.display_unit || "") : (model.pricing_status || "not-published");
     }
@@ -137,7 +138,7 @@
 
   const card = (model, cost) => {
     const inputs = (model.modalities?.input || []).join(" + ") || "Not published";
-    const longLabel = cost?.effective?.long ? "Long-context pricing active" : "Standard pricing";
+    const longLabel = cost?.long ? "Long-context pricing active" : "Standard pricing";
     return `<article class="compare-builder-model">
       <div class="compare-builder-model-meta"><span>${model.provider}</span><small>${model.pricing_status}</small></div>
       <h3>${model.model}</h3>
@@ -149,7 +150,7 @@
         <div><dt>Pricing</dt><dd>${pricingLabel(model)}</dd></div>
         <div><dt>Workload cost</dt><dd>${cost ? money(cost.total) : "Not directly comparable"}</dd></div>
       </dl>
-      <p class="compare-builder-rate-note">${cost ? longLabel : "Excluded from direct paid-token arithmetic"}</p>
+      <p class="compare-builder-rate-note">${cost?.reviewRequired ? reviewWarning : cost ? longLabel : "Excluded from direct paid-token arithmetic"}</p>
       <a href="${model.sxf_url}">Open model reference ↗</a>
     </article>`;
   };
@@ -182,10 +183,12 @@
     const rightWarnings = engine.capacityWarnings(right, task);
     const leftCost = leftWarnings.length ? null : engine.pricing(left, task, utcToday());
     const rightCost = rightWarnings.length ? null : engine.pricing(right, task, utcToday());
-    const lc = leftCost?.available ? {total:leftCost.total,effective:{long:leftCost.long}} : null;
-    const rc = rightCost?.available ? {total:rightCost.total,effective:{long:rightCost.long}} : null;
+    const lc = leftCost?.available ? leftCost : null;
+    const rc = rightCost?.available ? rightCost : null;
     let verdict = "No direct cost conclusion: one or both prices are unavailable or this workload exceeds published limits.";
-    if (lc && rc) {
+    const needsReview = lc?.reviewRequired || rc?.reviewRequired;
+    if (needsReview) verdict = "No confirmed cost winner. Reverification required.";
+    if (lc && rc && !needsReview) {
       const delta = Math.abs(lc.total - rc.total);
       verdict = delta < 1e-12
         ? "Direct token costs are equal for this workload."
@@ -193,7 +196,7 @@
           " has lower estimated direct token cost for this workload.";
     }
     const monthlyNote = lc && rc
-      ? "For " + task.requests.toLocaleString() + " requests/month: " +
+      ? (needsReview ? "Provisional estimates for " : "For ") + task.requests.toLocaleString() + " requests/month: " +
         esc(left.model) + " " + money(leftCost.monthly) + " vs " +
         esc(right.model) + " " + money(rightCost.monthly) + "."
       : "Monthly cost unavailable until comparable rates and valid model limits are confirmed.";

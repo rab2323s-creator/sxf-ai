@@ -83,13 +83,14 @@ def source_urls(model: dict) -> list[str]:
     return sorted({evidence[key] for key in keys if evidence.get(key)})
 
 
-def build_queue(catalog: dict) -> dict:
-    anchor = parse_date(catalog["source_verified"], "catalog.source_verified")
+def build_queue(catalog: dict, as_of: date | None = None) -> dict:
+    snapshot_date = parse_date(catalog["source_verified"], "catalog.source_verified")
+    anchor = snapshot_date if as_of is None else as_of
     items = []
     for model in catalog["models"]:
         verified = parse_date(model["provenance"]["verified_at"], f"{model['model_id']}.verified_at")
-        if verified > anchor:
-            raise FreshnessError(f"{model['model_id']}: verified_at cannot be after source_verified")
+        if verified > snapshot_date or verified > anchor:
+            raise FreshnessError(f"{model['model_id']}: verified_at cannot be after the snapshot or review date")
         policy_key, interval = review_interval(model)
         due = verified + timedelta(days=interval)
         status = status_for(anchor, due)

@@ -114,6 +114,120 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 5.0,
+                "output": 25.0,
+                "cached_input": 0.5,
+                "cache_write": 6.25,
+                "cache_write_12h": 12.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 10.0,
+                "output": 37.5,
+                "cached_input": 1.0,
+                "cache_write": 12.5,
+                "cache_write_12h": 25.0
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 20.0,
+                "output": 100.0,
+                "cached_input": 2.0,
+                "cache_write": 25.0,
+                "cache_write_12h": 50.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 40.0,
+                "output": 150.0,
+                "cached_input": 4.0,
+                "cache_write": 50.0,
+                "cache_write_12h": 100.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 5.0,
+                "output": 25.0,
+                "cached_input": 0.5,
+                "cache_write": 6.25,
+                "cache_write_12h": 12.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 10.0,
+                "output": 37.5,
+                "cached_input": 1.0,
+                "cache_write": 12.5,
+                "cache_write_12h": 25.0
+              }
+            }
+          ]
+        },
+        "Ultrafast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 60.0,
+                "output": 300.0,
+                "cached_input": 6.0,
+                "cache_write": 75.0,
+                "cache_write_12h": 150.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 120.0,
+                "output": 450.0,
+                "cached_input": 12.0,
+                "cache_write": 150.0,
+                "cache_write_12h": 300.0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -218,6 +332,92 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cached_input": 0.1,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 7.5,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 4.0,
+                "output": 20.0,
+                "cached_input": 0.4,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 8.0,
+                "output": 30.0,
+                "cached_input": 0.8,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cached_input": 0.1,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 7.5,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -320,6 +520,92 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.05,
+                "output": 0.25,
+                "cached_input": 0.005,
+                "cache_write": 0.0625,
+                "cache_write_12h": 0.125
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.1,
+                "output": 0.375,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "cache_write_12h": 0.25
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.2,
+                "output": 1.0,
+                "cached_input": 0.02,
+                "cache_write": 0.25,
+                "cache_write_12h": 0.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.4,
+                "output": 1.5,
+                "cached_input": 0.04,
+                "cache_write": 0.5,
+                "cache_write_12h": 1.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.05,
+                "output": 0.25,
+                "cached_input": 0.005,
+                "cache_write": 0.0625,
+                "cache_write_12h": 0.125
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.1,
+                "output": 0.375,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "cache_write_12h": 0.25
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -367,7 +653,7 @@
         "standard": [
           {
             "start": "2026-07-09",
-            "end": null,
+            "end": "2026-11-30",
             "input": 4,
             "cached_input": 0.4,
             "cache_write": 5,
@@ -430,6 +716,95 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 2.0,
+                "output": 10.0,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 4.0,
+                "output": 15.0,
+                "cached_input": 0.4,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            }
+          ],
+          "valid_through": "2026-11-30"
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 8.0,
+                "output": 40.0,
+                "cached_input": 0.8,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 16.0,
+                "output": 60.0,
+                "cached_input": 1.6,
+                "cache_write": 20.0,
+                "cache_write_12h": 40.0
+              }
+            }
+          ],
+          "valid_through": "2026-11-30"
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 2.0,
+                "output": 10.0,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 4.0,
+                "output": 15.0,
+                "cached_input": 0.4,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            }
+          ],
+          "valid_through": "2026-11-30"
+        }
       }
     },
     {
@@ -532,6 +907,92 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 6.0,
+                "cached_input": 0.1,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 9.0,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 4.0,
+                "output": 24.0,
+                "cached_input": 0.4,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 8.0,
+                "output": 36.0,
+                "cached_input": 0.8,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 6.0,
+                "cached_input": 0.1,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 9.0,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -634,6 +1095,92 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.1,
+                "output": 0.6,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "cache_write_12h": 0.25
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.2,
+                "output": 0.9,
+                "cached_input": 0.02,
+                "cache_write": 0.25,
+                "cache_write_12h": 0.5
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.4,
+                "output": 2.4,
+                "cached_input": 0.04,
+                "cache_write": 0.5,
+                "cache_write_12h": 1.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.8,
+                "output": 3.6,
+                "cached_input": 0.08,
+                "cache_write": 1.0,
+                "cache_write_12h": 2.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.1,
+                "output": 0.6,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "cache_write_12h": 0.25
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.2,
+                "output": 0.9,
+                "cached_input": 0.02,
+                "cache_write": 0.25,
+                "cache_write_12h": 0.5
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -705,7 +1252,7 @@
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "legacy"
       },
       "capabilities": [
         "general",
@@ -723,6 +1270,25 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 5.0,
+                "output": 25.0,
+                "cache_write_5m": 6.25,
+                "cache_write_1h": 10.0,
+                "cached_input": 0.125
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -813,6 +1379,42 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 10.0,
+                "cache_write_5m": 2.5,
+                "cache_write_1h": 4.0,
+                "cached_input": 0.1
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 8.0,
+                "output": 40.0,
+                "cache_write_5m": 10.0,
+                "cache_write_1h": 16.0,
+                "cached_input": 0.4
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -884,7 +1486,7 @@
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "legacy"
       },
       "capabilities": [
         "general",
@@ -903,6 +1505,25 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cache_write_5m": 1.25,
+                "cache_write_1h": 2.0,
+                "cached_input": 0.1
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -977,7 +1598,7 @@
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "legacy"
       },
       "capabilities": [
         "general",
@@ -993,6 +1614,25 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.5,
+                "output": 2.5,
+                "cache_write_5m": 0.625,
+                "cache_write_1h": 1.0,
+                "cached_input": 0.05
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1097,6 +1737,98 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.375,
+                "output": 1.875,
+                "cached_input": 0.0375
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 0.75,
+                  "output": 3.75,
+                  "cached_input": 0.075
+                }
+              }
+            ]
+          }
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.375,
+                "output": 1.875,
+                "cached_input": 0.0375
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 0.75,
+                  "output": 3.75,
+                  "cached_input": 0.075
+                }
+              }
+            ]
+          }
+        },
+        "Priority": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.35,
+                "output": 6.75,
+                "cached_input": 0.135
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.7,
+                  "output": 13.5,
+                  "cached_input": 0.27
+                }
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -1886,7 +2618,16 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "provider": "Mistral AI",
@@ -1984,7 +2725,30 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        }
+      ]
     },
     {
       "provider": "Alibaba Cloud",
@@ -2438,7 +3202,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The current Standard table lists newer transcription endpoints. Current billing for the deprecated 26.02 endpoint is unconfirmed."
+        }
+      ]
     },
     {
       "provider": "Cohere",
@@ -2603,7 +3376,30 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        }
+      ]
     },
     {
       "provider": "Mistral AI",
@@ -2688,7 +3484,16 @@
           "cached_input"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "provider": "OpenAI",
@@ -3011,6 +3816,29 @@
       },
       "notes": [
         "Hosted API listed under deprecated and retired models; open weights remain a separate deployment option. Listed rates are historical reference values; verify continued API access and billing."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        }
       ]
     },
     {
@@ -3094,6 +3922,15 @@
       },
       "notes": [
         "Separate base, instruct and reasoning Apache 2.0 checkpoints; Mistral estimates 93–24 GB GPU RAM from BF16 to FP4 for its documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -3177,6 +4014,15 @@
       },
       "notes": [
         "Separate Apache 2.0 checkpoints; published GPU RAM estimate 67–17 GB BF16 to FP4 in the documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -3260,6 +4106,15 @@
       },
       "notes": [
         "Separate Apache 2.0 checkpoints; published GPU RAM estimate 43–11 GB BF16 to FP4 in the documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -3359,6 +4214,25 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cache_write_5m": 1.25,
+                "cache_write_1h": 2.0,
+                "cached_input": 0.05
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -3878,6 +4752,28 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "transcription_input",
+            "label": "Audio input tokens",
+            "unit": "audio input tokens",
+            "quantity": 1000000,
+            "rate": 2,
+            "discrete": true
+          },
+          {
+            "id": "transcription_output",
+            "label": "Transcription output tokens",
+            "unit": "transcription output tokens",
+            "quantity": 1000000,
+            "rate": 12,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -4234,6 +5130,98 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.375,
+                "output": 1.875,
+                "cached_input": 0.0375
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 0.75,
+                  "output": 3.75,
+                  "cached_input": 0.075
+                }
+              }
+            ]
+          }
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.375,
+                "output": 1.875,
+                "cached_input": 0.0375
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 0.75,
+                  "output": 3.75,
+                  "cached_input": 0.075
+                }
+              }
+            ]
+          }
+        },
+        "Priority": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.35,
+                "output": 6.75,
+                "cached_input": 0.135
+              }
+            }
+          ],
+          "valid_through": "2026-12-31",
+          "scheduled": {
+            "start": "2027-01-01",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.7,
+                  "output": 13.5,
+                  "cached_input": 0.27
+                }
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -4336,6 +5324,53 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.15,
+                "output": 1.25,
+                "cached_input": 0.015
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.15,
+                "output": 1.25,
+                "cached_input": 0.02
+              }
+            }
+          ]
+        },
+        "Priority": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.54,
+                "output": 4.5,
+                "cached_input": 0.05
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -4493,7 +5528,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02",
+          "note": "The exact realtime model is deprecated and a current hosted rate was not confirmed. Pricing for the replacement model is separate."
+        }
+      ]
     },
     {
       "provider": "Mistral AI",
@@ -4577,7 +5621,16 @@
           "cached_input"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "provider": "OpenAI",
@@ -4691,6 +5744,120 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cached_input": 0.05,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 7.5,
+                "cached_input": 0.1,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        },
+        "Fast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 4.0,
+                "output": 20.0,
+                "cached_input": 0.2,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 8.0,
+                "output": 30.0,
+                "cached_input": 0.4,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 1.0,
+                "output": 5.0,
+                "cached_input": 0.05,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 7.5,
+                "cached_input": 0.1,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            }
+          ]
+        },
+        "Ultrafast": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 12.0,
+                "output": 60.0,
+                "cached_input": 0.6,
+                "cache_write": 15.0,
+                "cache_write_12h": 30.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 24.0,
+                "output": 90.0,
+                "cached_input": 1.2,
+                "cache_write": 30.0,
+                "cache_write_12h": 60.0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -4946,6 +6113,25 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 5.0,
+                "output": 25.0,
+                "cache_write_5m": 6.25,
+                "cache_write_1h": 10.0,
+                "cached_input": 0.125
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -6052,7 +7238,8 @@
       "official_sources": [
         "https://x.ai/news/grok-voice-think-fast-2",
         "https://docs.x.ai/developers/rest-api-reference/inference/voice",
-        "https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech"
+        "https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech",
+        "https://docs.grok.com/developers/pricing"
       ],
       "notes": [
         "The versioned model is billed at $0.08 per minute of audio and is excluded from the token calculator.",
@@ -6108,7 +7295,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.grok.com/developers/pricing",
+          "note": "The current rate card lists Grok Voice 2.0 as deprecated. Voice 3.0 and latest have separate billing and the launch rate is historical."
+        }
+      ]
     },
     {
       "provider": "OpenAI",
@@ -6707,6 +7903,36 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio input tokens",
+            "unit": "audio input tokens",
+            "quantity": 1000000,
+            "rate": 3,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio output tokens",
+            "unit": "audio output tokens",
+            "quantity": 1000000,
+            "rate": 12,
+            "discrete": true
+          },
+          {
+            "id": "visual_input",
+            "label": "Image or video input tokens",
+            "unit": "image or video input tokens",
+            "quantity": 1000000,
+            "rate": 1,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -6792,6 +8018,36 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "image_embedding",
+            "label": "Image embedding input tokens",
+            "unit": "image embedding input tokens",
+            "quantity": 1000000,
+            "rate": 0.45,
+            "discrete": true
+          },
+          {
+            "id": "audio_embedding",
+            "label": "Audio embedding input tokens",
+            "unit": "audio embedding input tokens",
+            "quantity": 1000000,
+            "rate": 6.5,
+            "discrete": true
+          },
+          {
+            "id": "video_embedding",
+            "label": "Video embedding input tokens",
+            "unit": "video embedding input tokens",
+            "quantity": 1000000,
+            "rate": 12,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -6886,6 +8142,28 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "image_output",
+            "label": "Generated image tokens",
+            "unit": "generated image tokens",
+            "quantity": 1000000,
+            "rate": 30,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text and thinking output tokens",
+            "unit": "text and thinking output tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -6978,6 +8256,28 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "image_output",
+            "label": "Generated image tokens",
+            "unit": "generated image tokens",
+            "quantity": 1000000,
+            "rate": 120,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text and thinking output tokens",
+            "unit": "text and thinking output tokens",
+            "quantity": 1000000,
+            "rate": 12,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -7111,7 +8411,8 @@
       "official_sources": [
         "https://docs.byteplus.com/de/docs/modelark/seedance-2-0?redirect=1",
         "https://www.byteplus.com/en/product/modelark/pricing",
-        "https://seed.bytedance.com/en/blog/seedance-2-0-official-launch"
+        "https://seed.bytedance.com/en/blog/seedance-2-0-official-launch",
+        "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -7137,6 +8438,60 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+        "dimensions": [
+          {
+            "id": "video_480p_720p_without_video",
+            "label": "480p or 720p, without video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 7,
+            "discrete": true
+          },
+          {
+            "id": "video_480p_720p_with_video",
+            "label": "480p or 720p, with video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 4.3,
+            "discrete": true
+          },
+          {
+            "id": "video_1080p_without_video",
+            "label": "1080p, without video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 7.7,
+            "discrete": true
+          },
+          {
+            "id": "video_1080p_with_video",
+            "label": "1080p, with video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 4.7,
+            "discrete": true
+          },
+          {
+            "id": "video_4k_without_video",
+            "label": "4K, without video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 4,
+            "discrete": true
+          },
+          {
+            "id": "video_4k_with_video",
+            "label": "4K, with video input",
+            "unit": "metered video tokens",
+            "quantity": 1000000,
+            "rate": 2.4,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -7701,7 +9056,30 @@
       },
       "lifecycle": {
         "status": "deprecated"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "note": "The stored image-token amounts match Batch. The official Standard table shows different amounts, without an effective-from date for a replacement Standard period."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "note": "The stored image-token amounts match Batch. The official Standard table shows different amounts, without an effective-from date for a replacement Standard period."
+        },
+        {
+          "dimension": "output",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://developers.openai.com/api/docs/pricing",
+          "note": "The stored image-token amounts match Batch. The official Standard table shows different amounts, without an effective-from date for a replacement Standard period."
+        }
+      ]
     },
     {
       "provider": "Ideogram",
@@ -8184,6 +9562,29 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
+        }
+      ],
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Audio transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.2,
+            "discrete": false
+          }
+        ]
       }
     },
     {
@@ -8264,6 +9665,29 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
+        }
+      ],
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Realtime transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.22,
+            "discrete": false
+          }
+        ]
       }
     },
     {
@@ -8538,6 +9962,36 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 100000,
+              "rates": {
+                "input": 0.05,
+                "output": 0.25,
+                "cache_write_5m": 0.0625,
+                "cache_write_1h": 0.1,
+                "cached_input": 0.005
+              }
+            },
+            {
+              "min_input_tokens": 100001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 0.25,
+                "output": 1.25,
+                "cache_write_5m": 0.3125,
+                "cache_write_1h": 0.5,
+                "cached_input": 0.025
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -8656,6 +10110,80 @@
       },
       "lifecycle": {
         "status": "preview"
+      },
+      "service_tiers": {
+        "Batch": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 200000,
+              "rates": {
+                "input": 1.0,
+                "output": 6.0,
+                "cached_input": 0.2
+              }
+            },
+            {
+              "min_input_tokens": 200001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 9.0,
+                "cached_input": 0.4
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 200000,
+              "rates": {
+                "input": 1.0,
+                "output": 6.0,
+                "cached_input": 0.2
+              }
+            },
+            {
+              "min_input_tokens": 200001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 2.0,
+                "output": 9.0,
+                "cached_input": 0.4
+              }
+            }
+          ]
+        },
+        "Priority": {
+          "observed_at": "2026-11-30",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 200000,
+              "rates": {
+                "input": 3.6,
+                "output": 21.6,
+                "cached_input": 0.36
+              }
+            },
+            {
+              "min_input_tokens": 200001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 7.2,
+                "output": 32.4,
+                "cached_input": 0.72
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -8748,6 +10276,28 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "image_output",
+            "label": "Generated image tokens",
+            "unit": "generated image tokens",
+            "quantity": 1000000,
+            "rate": 60,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text and thinking output tokens",
+            "unit": "text and thinking output tokens",
+            "quantity": 1000000,
+            "rate": 3,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -8848,6 +10398,36 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio input tokens",
+            "unit": "audio input tokens",
+            "quantity": 1000000,
+            "rate": 3,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio output tokens",
+            "unit": "audio output tokens",
+            "quantity": 1000000,
+            "rate": 12,
+            "discrete": true
+          },
+          {
+            "id": "visual_input",
+            "label": "Image or video input tokens",
+            "unit": "image or video input tokens",
+            "quantity": 1000000,
+            "rate": 1,
+            "discrete": true
+          }
+        ]
       }
     },
     {
