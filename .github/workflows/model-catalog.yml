@@ -22,6 +22,9 @@ on:
       - "scripts/validate_catalog_scale.py"
       - "scripts/validate_model_identity.py"
       - "scripts/validate_model_candidates.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_data_engine.cjs"
       - "tests/test_model_catalog.py"
       - "tests/test_model_index.py"
       - "tests/test_model_reverification.py"
@@ -54,6 +57,9 @@ on:
       - "scripts/validate_catalog_scale.py"
       - "scripts/validate_model_identity.py"
       - "scripts/validate_model_candidates.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_data_engine.cjs"
       - "tests/test_model_catalog.py"
       - "tests/test_model_index.py"
       - "tests/test_model_reverification.py"
@@ -110,6 +116,10 @@ jobs:
           python tests/test_model_explorer_filters.py
           python tests/test_model_explorer_rendering.py
           python tests/test_model_explorer_100.py
+      - name: Data engine identity, review and scale regression
+        run: |
+          node --check scripts/run_pricing_data_engine.cjs
+          node tests/test_pricing_data_engine.cjs
       - name: Generate coverage report
         run: python scripts/catalog_coverage.py
       - name: Generate coverage quality review

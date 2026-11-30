@@ -29,6 +29,21 @@ jobs:
         run: |
           python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
           mv .pricing-monitor/next.json .pricing-monitor/report.json
+      - name: Collect external price observations
+        continue-on-error: true
+        run: |
+          rm -f .pricing-monitor/audit.json
+          python scripts/pricing_source_audit.py --output .pricing-monitor/audit.json
+      - name: Build private discovery and verification queue
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          node tests/test_pricing_data_engine.cjs
+          node scripts/run_pricing_data_engine.cjs .pricing-monitor/data-engine.json .pricing-monitor/report.json .pricing-monitor/audit.json
+          python -c 'import json,sys; sys.path.insert(0,"scripts"); from validate_model_candidates import validate_queue; validate_queue(json.load(open(".pricing-monitor/pending-candidates.json")),json.load(open("data/model-identity/registry.json")))'
       - uses: actions/cache/save@v4
         with:
           path: .pricing-monitor
@@ -37,5 +52,8 @@ jobs:
         if: always()
         with:
           name: official-pricing-review
-          path: .pricing-monitor/report.json
+          path: |
+            .pricing-monitor/report.json
+            .pricing-monitor/data-engine.json
+            .pricing-monitor/pending-candidates.json
           retention-days: 30

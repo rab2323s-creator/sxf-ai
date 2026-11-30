@@ -1,0 +1,36 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const {identityIndex,inventory,registryHints,buildReport}=require("../scripts/pricing_data_engine.cjs");
+const load=p=>JSON.parse(fs.readFileSync(p,"utf8"));
+const catalog=load("data/model-pricing.json"),registry=load("data/model-identity/registry.json"),queue=load("data/model-candidates/queue.json");
+const now="2026-11-30T12:00:00.000Z",url="https://api.openai.com/v1/models";
+const index=identityIndex(registry);
+for(const entry of registry.models){
+ assert.equal(index.resolve(entry.provider,entry.canonical_model_id,entry.display_name).matched_model_id,entry.canonical_model_id);
+ for(const alias of entry.aliases||[])assert.equal(index.resolve(entry.provider,alias,entry.display_name).matched_model_id,entry.canonical_model_id);
+}
+const before=JSON.stringify(catalog);
+const observations=[
+ ...inventory([{id:"gpt-6-astra"},{id:"sxf-test-new",display_name:"SXF test new"},{id:"sxf-test-ambiguous",display_name:"GPT-6 Astra"}],"OpenAI",url),
+ ...registryHints({openai:{models:{"sxf-test-new":{name:"SXF test new"},"sxf-external-only":{name:"External only"}}},unmapped:{models:{id:{name:"Other host"}}}},"https://example.com/catalog")
+];
+const report=buildReport({catalog,registry,queue,observations,now,documents:{observations:{"https://example.com":{state:"changed",models:["gpt-6-astra"]}}},audit:{models:[{model_id:"gpt-6-astra",audit_status:"review_difference"}]}});
+assert.equal(JSON.stringify(catalog),before);
+assert.equal(report.summary.canonical_models,catalog.models.length);
+assert.equal(report.summary.official_candidates,1);
+assert.equal(report.summary.external_hints,1);
+assert.equal(report.summary.unmapped_hosts,1);
+assert.equal(report.candidate_queue.candidates[0].proposed_record,null);
+assert.equal(report.candidate_queue.candidates[0].review.status,"pending");
+assert.equal(report.candidate_queue.candidates[0].evidence[0].source_type,"official_api_reference");
+assert.ok(report.discovery.some(r=>r.disposition==="identity_review"));
+assert.ok(report.review.some(r=>r.model_id==="gpt-5.6-sol"&&r.reasons.some(x=>x.reason==="rate_expiring")));
+assert.ok(report.review.some(r=>r.model_id==="gpt-6-astra"&&r.reasons.some(x=>x.reason==="external_price_difference")&&r.reasons.some(x=>x.reason==="document_changed")));
+assert.equal(buildReport({catalog,registry,queue,observations,now}).candidate_queue.candidates[0].candidate_id,report.candidate_queue.candidates[0].candidate_id);
+const after=buildReport({catalog,registry,queue,now:"2026-12-01T12:00:00.000Z"});
+assert.ok(after.review.some(r=>r.model_id==="gpt-5.6-sol"&&r.reasons.some(x=>x.reason==="no_active_rate")));
+const base=catalog.models[0],entry=registry.models[0],big={...catalog,models:[]},ident={models:[]},input=[];
+for(let i=0;i<10000;i++){const id="sxf-stress-"+i,name="SXF Stress "+i;big.models.push({...base,model_id:id,model:name});ident.models.push({...entry,canonical_model_id:id,display_name:name,provider_native_ids:[id],aliases:[],renamed_from:[]});input.push({provider:base.provider,id,name,kind:"official_api",host:base.provider,source:url});}
+const result=buildReport({catalog:big,registry:ident,queue:{candidates:[]},observations:input,now});
+assert.equal(result.summary.canonical_models,10000);assert.equal(result.summary.discovery_items,0);
+console.log("PASS: exact identity, pending-only candidates, source uncertainty, expiry, immutable catalog and 10,000-model discovery");
