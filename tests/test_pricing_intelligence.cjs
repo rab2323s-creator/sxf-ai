@@ -76,3 +76,14 @@ close(media.quote(model("gemini-embedding-2"),{...when,dimension:"audio_embeddin
 assert.equal(media.quote(model("gemini-embedding-2"),{...when,dimension:"audio_embedding",units:1.5}).ok,false);
 assert.equal(media.quote(model("gemini-embedding-2"),{...when,date:"2026-11-29",dimension:"audio_embedding",units:200000}).ok,false);
 console.log("PASS: verified service tiers, guarded Standard rates, and partial media dimensions");
+
+// Official OpenAI observed specialist charges; the observation is not a new effective period.
+const observed={date:"2026-11-30",today:"2026-11-30"};
+close(media.quote(model("gpt-live-1"),{...observed,dimension:"active_audio_minutes",units:10}).total,.5);
+close(media.quote(model("gpt-live-1"),{...observed,dimension:"standby_audio_minutes",units:10}).total,.2);
+for(const [dimension,rate] of Object.entries({audio_input_tokens:32,audio_cached_tokens:.4,audio_output_tokens:64,image_input_tokens:5,image_cached_tokens:.5})){
+ close(media.quote(model("gpt-realtime-2.1"),{...observed,dimension,units:1000000}).total,rate);
+ assert.equal(media.quote(model("gpt-realtime-2.1"),{...observed,dimension,units:.5}).ok,false);
+}
+assert.equal(media.quote(model("gpt-live-1"),{date:"2026-12-30",today:"2026-12-30",dimension:"standby_audio_minutes",units:1}).ok,false);
+console.log("PASS: OpenAI observed live and realtime modality charges");
