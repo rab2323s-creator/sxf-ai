@@ -165,7 +165,7 @@
       long ? "Long-context Standard" : "Standard",
       periodLabel,
       "Input " + rateMoney(rates.input) + " " + pricingDisplayUnit(model),
-      "Cached " + rateMoney(rates.cached_input ?? rates.input) + " " + pricingDisplayUnit(model),
+      "Cached " + (rates.cached_input == null ? "not published" : rateMoney(rates.cached_input) + " " + pricingDisplayUnit(model)),
       "Output " + rateMoney(rates.output) + " " + pricingDisplayUnit(model)
     ];
     rateProfileNode.textContent = profile.join(" · ");
@@ -177,13 +177,13 @@
       warnings.push("Last recorded verification: " + checked + ". Reverification required; estimate is not confirmed current pricing.");
     if (model.lifecycle?.status === "deprecated") warnings.push("Historical model; verify routing and billing before use.");
     if (long) {
-      warnings.push("Long-context pricing is active because total input exceeds " +
+      warnings.push("Long-context pricing is active at the documented threshold of " +
         Number(longRule.threshold_input_tokens).toLocaleString() +
         " tokens. The published multiplier applies to the entire request.");
     }
     if (Number.isFinite(Number(model.context_window)) && model.context_window != null &&
-        totalInput > Number(model.context_window)) {
-      warnings.push("Total input exceeds this model's published context window of " +
+        totalInput + output > Number(model.context_window)) {
+      warnings.push("Input plus output exceeds this model's published context window of " +
         Number(model.context_window).toLocaleString() + " tokens.");
     }
     if (Number.isFinite(Number(model.max_output)) && model.max_output != null &&
@@ -219,6 +219,7 @@
     for (const row of tableRows) {
       const node=row.querySelector(".pricing-verification"); if(!node) continue;
       const expired=node.dataset.until && today>node.dataset.until;
+      if(expired){for(const cell of [...row.cells].slice(4,7))cell.textContent="—";}
       const stale=today>node.dataset.due;
       const state=row.dataset.lifecycle==="deprecated"?"Historical":expired?"Expired snapshot":stale?"Review required":node.textContent.split(" · ")[0];
       node.dataset.state=expired?"expired":stale?"review":"checked";

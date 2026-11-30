@@ -39,6 +39,7 @@
     return {rates, long, longRule};
   };
   const formatRate = value => {
+    if (value == null || value === "") return "—";
     const n = Number(value);
     if (!Number.isFinite(n) || n < 0) return "—";
     return "$" + n.toLocaleString("en-US", {

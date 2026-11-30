@@ -1461,7 +1461,7 @@ def comparison_price_snapshot(model_id, on_date=None):
     model = model_catalog_entry(model_id)
     if not model_has_official_paid_pricing(model):
         return None
-    return active_standard_price(model_id, on_date)
+    return catalog_period_for_date(model, on_date)
 
 
 def comparison_price_text(model_id, on_date=None):
@@ -1530,7 +1530,7 @@ def compare_pair_fact_line(model_ids):
 
 def compare_workload_cost(model_id, input_tokens=100000, output_tokens=10000, cached_tokens=0):
     model = model_catalog_entry(model_id)
-    if not model_has_official_paid_pricing(model):
+    if not model_has_official_paid_pricing(model) or not catalog_period_for_date(model):
         return None
     return estimate_standard_cost(
         model_id,
@@ -1762,7 +1762,7 @@ def catalog_tiered_short_label(model):
     return (
         f'Tiered Global · from {catalog_price_label(tier["input"])} in · '
         f'{catalog_price_label(tier["output"])} out / MTok '
-        f'({qualifier}; other regions differ)'
+        f'({qualifier}; see documented scopes)'
     )
 
 
@@ -1799,7 +1799,7 @@ def catalog_tiered_detail_html(model):
 
 def catalog_reference_variant(variant):
     model = model_catalog_entry(variant["model_id"])
-    price = active_standard_price(variant["model_id"])
+    price = catalog_period_for_date(model) or {}
     cutoff = model.get("knowledge_cutoff")
     if cutoff and len(cutoff) == 10:
         cutoff = datetime.fromisoformat(cutoff).strftime("%b %-d, %Y")
@@ -1813,9 +1813,9 @@ def catalog_reference_variant(variant):
         "context": f'{"Not published" if model.get("context_window") is None else format(int(model["context_window"]), ",")}',
         "max_output": model_output_label(model),
         "knowledge_cutoff": cutoff,
-        "input_price": catalog_price_label(price["input"]),
+        "input_price": catalog_price_label(price["input"]) if price.get("input") is not None else "Not verified",
         "cached_price": catalog_price_label(price["cached_input"]) if price.get("cached_input") is not None else "—",
-        "output_price": catalog_price_label(price["output"]),
+        "output_price": catalog_price_label(price["output"]) if price.get("output") is not None else "Not verified",
         "source": model["official_sources"][0],
     }
 
@@ -1851,7 +1851,7 @@ def catalog_money(value, precision=4):
 
 def catalog_display_model(model_id, **overrides):
     model = model_catalog_entry(model_id)
-    price = active_standard_price(model_id)
+    price = catalog_period_for_date(model) or {}
     cutoff = model.get("knowledge_cutoff")
     if cutoff and len(cutoff) == 10:
         cutoff = datetime.fromisoformat(cutoff).strftime("%b %-d, %Y")
@@ -1877,10 +1877,10 @@ def catalog_display_model(model_id, **overrides):
         "context": f'{"Not published" if model.get("context_window") is None else format(int(model["context_window"]), ",")}',
         "max_output": model_output_label(model),
         "knowledge_cutoff": cutoff,
-        "input_price": catalog_price_label(price["input"]),
+        "input_price": catalog_price_label(price["input"]) if price.get("input") is not None else "Not verified",
         "cached_price": catalog_price_label(price["cached_input"]) if price.get("cached_input") is not None else "—",
         "cache_write": cache_write or "—",
-        "output_price": catalog_price_label(price["output"]),
+        "output_price": catalog_price_label(price["output"]) if price.get("output") is not None else "Not verified",
         "source": model["official_sources"][0],
         "sxf_url": model["sxf_url"],
     }
@@ -5038,11 +5038,8 @@ def catalog_model_reference_html(model_id, items):
     meter = basis.get("meter")
     display_unit = basis.get("display_unit", "")
     schedule = model.get("pricing", {}).get("standard", [])
-    price = next((
-        candidate for candidate in schedule
-        if MODEL_PRICING_CATALOG["source_verified"] >= candidate["start"]
-        and (not candidate.get("end") or MODEL_PRICING_CATALOG["source_verified"] <= candidate["end"])
-    ), None)
+    price = catalog_period_for_date(model)
+    calculator_eligible = calculator_eligible and price is not None
     pricing_status_label = {
         "official-paid": "Official paid API",
         "free-preview": "Free preview",
@@ -5100,12 +5097,14 @@ def catalog_model_reference_html(model_id, items):
         tier = tiered_rates[1]["tiers"][0]
         primary_price = catalog_price_label(tier["input"])
         output_price = catalog_price_label(tier["output"])
-        primary_label = "GLOBAL ≤128K INPUT"
-        output_fact_label = "GLOBAL ≤128K OUTPUT"
+        boundary = tier.get("max_input_tokens")
+        qualifier = f"≤{boundary:,}" if boundary is not None else "all supported"
+        primary_label = f"GLOBAL {qualifier} INPUT"
+        output_fact_label = f"GLOBAL {qualifier} OUTPUT"
         pricing_summary = (
-            f'Tiered Global list rates for ≤128K input/request: '
+            f'Tiered Global list rates for {qualifier} input tokens/request: '
             f'{primary_price} input · {output_price} output per MTok. '
-            f'Above 128K up to 256K and other regions have different rates'
+            'See the documented request-length tiers and geographic scopes below'
         )
 
     source_links = "".join(
