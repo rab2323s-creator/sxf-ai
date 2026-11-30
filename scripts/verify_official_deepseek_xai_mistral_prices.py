@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     "DeepSeek": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "xAI": "https://docs.x.ai/developers/pricing",
+    "xAI": "https://docs.grok.com/developers/pricing",
     "Mistral AI": "https://docs.mistral.ai/inference/pricing",
 }
 KEYS = ("input", "cached_input", "output")
@@ -163,7 +163,7 @@ def xai(page):
         if not row:
             continue
         for model in GROK_IDS:
-            if row[0] == model + " Long context ≥ 200k tokens":
+            if re.fullmatch(re.escape(model) + r"\s*Long context ≥ 200k tokens", row[0]):
                 if model in result or len(row) != 8:
                     raise ValueError("Grok model row ambiguous")
                 result[model] = {band + "." + key: money(row[2 + j]) for j, (band, key) in enumerate((b, k) for b in ("short", "long") for k in KEYS)}
@@ -196,6 +196,146 @@ def mistral(page):
             result[model] = rates
     return result
 
+MISTRAL_LINKS = {
+    "Mistral Large 4": "/models/mistral-large-4-0",
+    "Mistral Small 4": "/models/mistral-small-4-0-26-03",
+    "Ministral 3 14B": "/models/ministral-3-14b-25-12",
+    "Ministral 3 8B": "/models/ministral-3-8b-25-12",
+    "Ministral 3 3B": "/models/ministral-3-3b-25-12",
+    "Codestral Embed": "/models/codestral-embed-25-05",
+    "Mistral Embed": "/models/mistral-embed-23-12",
+    "OCR 4.1": "/models/ocr-4-1",
+}
+
+def mistral_snapshot_rows(snapshot):
+    """Validate visible table-specific units and official versioned links."""
+    result = {}
+    for table in snapshot:
+        if table.get("header") != ["Model", "Input", "Cached input", "Output"]:
+            continue
+        for row in table.get("rows", []):
+            cells = row.get("cells", [])
+            if len(cells) != 4:
+                continue
+            label = cells[0].removesuffix(" ↗").removesuffix("↗").strip()
+            if label not in MISTRAL_LINKS:
+                continue
+            mid = MISTRAL[label]
+            unit = "Prices /1000 Pages" if mid == "mistral-ocr-4-1" else "Prices /M Tokens"
+            if table.get("unit") != unit:
+                continue
+            link = MISTRAL_LINKS[label]
+            if row.get("links") not in ([link], ["https://docs.mistral.ai" + link], [link.replace("/models/", "/models/model-cards/", 1)]):
+                continue
+            if mid in result:
+                raise ValueError("Duplicate visible Mistral rate row")
+            rates = {k: money(v) for k,v in zip(KEYS,cells[1:])}
+            if rates["input"] is None:
+                continue
+            if mid == "mistral-ocr-4-1":
+                rates = {"page": rates["input"] / 1000}
+            result[mid] = rates
+    if not result:
+        raise ValueError("No versioned Mistral USD Standard rows")
+    return result
+
+def verify_mistral_transitions(batch, standard, euro, restored, regional, global_again):
+    # Prove the controls actually affect the rendered tables, and that restoring
+    # Standard/USD/global reproduces the same data. Never assume a default.
+    if not all(isinstance(x,list) and x for x in (batch,standard,euro,restored,regional,global_again)):
+        raise ValueError("Mistral pricing state missing")
+    if standard != restored or restored != global_again or batch == standard or euro == restored or regional == global_again:
+        raise ValueError("Mistral tier/currency/region transition unconfirmed")
+    if not any("€" in cell for table in euro for row in table.get("rows",[]) for cell in row.get("cells",[])[1:]):
+        raise ValueError("EUR control did not expose euro amounts")
+    if any("€" in cell for table in global_again for row in table.get("rows",[]) for cell in row.get("cells",[])[1:]):
+        raise ValueError("USD control still exposes euro amounts")
+    return mistral_snapshot_rows(global_again)
+
+def mistral_browser():
+    from playwright.sync_api import sync_playwright
+    import time
+    url = SOURCES["Mistral AI"]
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            page = browser.new_page(locale="en-US", accept_downloads=False)
+            page.set_default_timeout(10000)
+            response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            if not response or not response.ok or page.url.rstrip("/") != url:
+                raise ValueError("Unexpected Mistral page")
+            def button(name):
+                return page.get_by_role("button", name=name, exact=True)
+            def capture():
+                # No mutation or injected prices: read visible cells, links and nearby unit labels.
+                tables = page.evaluate("""() => [...document.querySelectorAll('table')].filter(t=>t.getClientRects().length).map(t=>{
+                  const norm=s=>s.replace(/\\s+/g,' ').trim();
+                  const txt=e=>norm(e.innerText||'');
+                  const rows=[...t.rows].filter(r=>r.getClientRects().length);
+                  const units=['Prices /M Tokens','Prices /1000 Pages','Prices as marked'];
+                  let unit=null, p=t;
+                  for(let i=0;i<5 && p;i++,p=p.parentElement){
+                    const hits=units.filter(u=>txt(p).includes(u));
+                    if(hits.length===1){unit=hits[0];break;}
+                    if(hits.length>1)break;
+                  }
+                  return {header:rows.length?[...rows[0].cells].map(txt):[],unit,
+                    rows:rows.slice(1).map(r=>({cells:[...r.cells].map(txt),links:[...(r.cells[0]?.querySelectorAll('a[href]')||[])].map(a=>a.getAttribute('href'))}))};
+                })""")
+                if page.url.rstrip("/") != url:
+                    raise ValueError("Unexpected Mistral navigation")
+                return tables
+            def stable(previous=None):
+                last=None
+                count=0
+                until=time.monotonic()+10
+                while time.monotonic()<until:
+                    current=capture()
+                    if current and current!=previous and current==last:
+                        count+=1
+                        if count>=2:
+                            return current
+                    else:
+                        count=0
+                    last=current
+                    page.wait_for_timeout(250)
+                raise ValueError("Mistral tables did not settle or change")
+            def select(name,previous=None):
+                button(name).click()
+                return stable(previous)
+            region=page.get_by_role("checkbox",name="Regional inference",exact=True)
+            if region.count()!=1:
+                region=page.get_by_role("switch",name="Regional inference",exact=True)
+            if region.count()!=1:
+                region=page.get_by_label("Regional inference",exact=True)
+            if region.count()!=1:
+                raise ValueError("Mistral regional control ambiguous")
+            # Explicitly set and verify global scope; never rely on defaults.
+            def regional_is_on():
+                return region.is_checked()
+            def set_region(on):
+                if regional_is_on()!=on:
+                    region.click()
+                if regional_is_on()!=on:
+                    raise ValueError("Mistral regional control unconfirmed")
+            button("Standard").wait_for()
+            set_region(False)
+            select("USD")
+            batch=select("Batch")
+            standard=select("Standard",batch)
+            euro=select("EUR",standard)
+            restored=select("USD",euro)
+            set_region(True)
+            regional=stable(restored)
+            set_region(False)
+            global_again=stable(regional)
+            rows=verify_mistral_transitions(batch,standard,euro,restored,regional,global_again)
+            evidence=json.dumps({"tier":"Standard","currency":"USD","regional":False,"tables":global_again},sort_keys=True,ensure_ascii=False).encode()
+            return rows,evidence
+        finally:
+            browser.close()
+
+
 def expected(m, day):
     if m["pricing_status"] != "official-paid" or m["lifecycle"]["status"] == "deprecated":
         return None
@@ -213,7 +353,7 @@ def expected(m, day):
     p = periods[0]
     if provider == "xAI":
         lc = pricing.get("long_context", {})
-        if mid not in GROK_IDS or source not in (SOURCES[provider], "https://docs.x.ai/developers/release-notes") or basis["meter"] != "tokens" or basis["quantity"] != 1000000 or lc.get("threshold_input_tokens") != 200000 or lc.get("condition") != "total input tokens at or above 200000" or lc.get("applies_to_entire_request") is not True:
+        if mid not in GROK_IDS or source not in (SOURCES[provider], "https://docs.x.ai/developers/pricing", "https://docs.x.ai/developers/release-notes") or basis["meter"] != "tokens" or basis["quantity"] != 1000000 or lc.get("threshold_input_tokens") != 200000 or lc.get("condition") != "total input tokens at or above 200000" or lc.get("applies_to_entire_request") is not True:
             return None
         return {**{"short." + k:p[k] for k in KEYS}, **{"long." + k:Decimal(str(p[k])) * Decimal(str(lc["multipliers"][k])) for k in KEYS}}
     if provider == "Mistral AI" and mid in MISTRAL.values() and source == SOURCES[provider]:
@@ -267,8 +407,12 @@ def main():
         provider, source = item
         report = {"provider":provider,"source":source,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":[],"summary":{}}
         try:
-            raw = fetch(source)
-            rows = {"DeepSeek":deepseek,"xAI":xai,"Mistral AI":mistral}[provider](Page(raw.decode("utf-8")))
+            if provider == "Mistral AI":
+                rows, raw = mistral_browser()
+                report["evidence_method"] = "browser_verified_standard_usd_global"
+            else:
+                raw = fetch(source)
+                rows = {"DeepSeek":deepseek,"xAI":xai}[provider](Page(raw.decode("utf-8")))
             if not rows:
                 raise ValueError("No exact rate rows")
             report["models"] = compare(catalog,provider,rows,now[:10])
