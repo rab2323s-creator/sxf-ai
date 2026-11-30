@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare
+from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare, mistral_snapshot_rows, verify_mistral_transitions
 
 CATALOG = json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 DAY = "2026-11-30"
@@ -47,6 +47,19 @@ class Test(unittest.TestCase):
         self.assertEqual(find(rows,"mistral-small-2603")["status"],"review_required")
         with self.assertRaises(ValueError): mistral(Page(M.replace(">USD<",">EUR<")))
         with self.assertRaises(ValueError): mistral(Page(M.replace('aria-pressed="true"','aria-pressed="false"')))
+    def test_mistral_browser_evidence(self):
+        def snap(rate="$0.7",unit="Prices /M Tokens",link="/models/mistral-large-4-0"):
+            return [{"header":["Model","Input","Cached input","Output"],"unit":unit,
+                     "rows":[{"cells":["Mistral Large 4 ↗",rate,"$0.07","$2.1"],"links":[link]}]}]
+        standard=snap()
+        self.assertIn("mistral-large-4",verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.8"),standard))
+        for bad in (snap(unit="Prices /1000 Pages"),snap(link="/models/mistral-large-3")):
+            with self.assertRaises(ValueError): mistral_snapshot_rows(bad)
+        with self.assertRaises(ValueError): verify_mistral_transitions(standard,standard,snap("€0.7"),standard,snap("$0.8"),standard)
+        with self.assertRaises(ValueError): verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,standard,standard)
+        with self.assertRaises(ValueError): verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.8"),snap("$0.9"))
+    def test_grok_without_space(self):
+        self.assertIn("grok-4.7",xai(Page(X.replace("</a><div>Long context","</a><span>Long context").replace("200k tokens</div>","200k tokens</span>"))))
     def test_read_only(self):
         before=copy.deepcopy(CATALOG)
         compare(CATALOG,"DeepSeek",deepseek(Page(D)),DAY)
