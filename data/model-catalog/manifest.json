@@ -1,16 +1,17 @@
 {
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
-  "description": "Canonical Standard API pricing and core specifications for selected frontier and specialist AI models tracked by SXF / AI.",
+  "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
   "source_verified": "2026-11-26",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
-  "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis; unsupported pricing remains unavailable",
+  "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
   "calculator_excludes": [
-    "Batch, Flex, Fast, Priority, or other non-Standard service tiers",
-    "Prompt-cache write and cache-storage charges",
-    "Tool, grounding, search, code execution, and other add-on charges",
-    "Regional or data-residency uplifts",
+    "Unpublished or unsupported service-tier rates and billing dimensions",
+    "Prompt-cache storage charges (distinct from supported cache-write token charges)",
+    "Tool, grounding, search, code execution, and other add-on charges not explicitly supported as a billing dimension",
+    "Time-of-day variable pricing in the current workload calculators",
+    "Regional or data-residency uplifts not represented by explicit Standard tiered pricing scopes; non-Standard service tiers are Global only",
     "Enterprise, volume, committed-use, or negotiated discounts"
   ],
   "catalog_sources": {
@@ -159,7 +160,31 @@
     "eligible_statuses": [
       "official-paid"
     ],
-    "rule": "Only provider-published Standard paid token rates with generative input/output dimensions are calculator-eligible. Specialist meters and input-only embeddings remain visible but are excluded from token cost calculations."
+    "rule": "calculator_eligible is the existing Standard token-calculator eligibility flag, not a universal quote-availability guarantee. The pricing explorer also supports explicitly documented Standard token tiers, selected non-Standard service tiers, published cache-write token rates, native-unit Standard rates and observed specialist billing dimensions. Other token calculators and comparisons may have narrower Standard-only workload contracts. Quotes require compatible published rates, dates, scopes and quantities; unconfirmed rates are withheld and stale estimates are distinguished from confirmed quotes.",
+    "pricing_explorer": {
+      "url": "https://sxf.si/models/pricing/",
+      "token_service_tiers": [
+        "Standard",
+        "Batch",
+        "Flex",
+        "Fast",
+        "Priority",
+        "Ultrafast"
+      ],
+      "cache_write_dimensions": [
+        "cache_write",
+        "cache_write_5m",
+        "cache_write_1h",
+        "cache_write_12h"
+      ],
+      "standard_tiered_scopes": true,
+      "non_standard_scope": "Global",
+      "native_standard_rates": true,
+      "media_billing_dimensions": true,
+      "variable_time_of_day_pricing": false,
+      "cache_storage_charges": false,
+      "support_rule": "Capabilities describe available calculation paths, not rates for every model. Use each model's pricing, service_tiers, media_billing, rate_reviews, provenance and billing basis. Non-Standard tiers require a compatible token model, a published band and a valid observation or scheduled date. Specialist quotes cover the selected dimension only."
+    }
   },
   "taxonomy_policy": {
     "access_fields": [
@@ -204,8 +229,8 @@
       "search_units",
       "instance_hours"
     ],
-    "token_compatibility": "Existing token calculators only operate on pricing_basis.meter='tokens' and calculator_eligible=true.",
-    "specialist_rule": "Non-token models use pricing.standard[].rates keyed by pricing_basis.dimensions. They must not be forced into input/output token fields.",
+    "token_compatibility": "Standard-only token calculators use pricing_basis.meter='tokens' and calculator_eligible=true. The pricing explorer also accepts official-paid token models with explicitly documented pricing.tiered.scopes. Service-tier quotes require compatible token eligibility and a stored service_tiers entry. Input-only embeddings and specialist media are not automatically eligible for generative token quotes.",
+    "specialist_rule": "Non-token Standard rates use pricing.standard[].rates keyed by pricing_basis.dimensions. Separately observed media_billing.dimensions use their own quantity and rate, including selected token-denominated media charges. Never force specialist meters into generative input/output fields.",
     "display_rule": "pricing_basis.display_unit is the human-readable unit label; pricing_basis.quantity is the denominator used for arithmetic."
   }
 }
