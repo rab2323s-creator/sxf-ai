@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Read-only official-document change detection and actual-date review queue.
+A matching fingerprint is not a new verification of a model's numeric rates.
+Never edits the catalog or automatically approves an observed change.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_BYTES = 8 * 1024 * 1024
+INTERVALS = {"preview":7,"current":30,"legacy":90,"deprecated":180}
+
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = 0
+        self.parts = []
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script","style","noscript","svg"}:
+            self.hidden += 1
+    def handle_endtag(self, tag):
+        if tag in {"script","style","noscript","svg"} and self.hidden:
+            self.hidden -= 1
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+def fingerprint(raw, content_type):
+    if "html" in content_type:
+        parser=VisibleText()
+        parser.feed(raw.decode("utf-8",errors="replace"))
+        text=" ".join(parser.parts)
+    else:
+        text=raw.decode("utf-8",errors="replace")
+    text=re.sub(r"\s+"," ",text).strip()
+    if len(text)<100:
+        raise ValueError("No substantial readable document")
+    return hashlib.sha256(text.encode()).hexdigest()
+
+def observe(url):
+    if urlparse(url).scheme!="https":
+        return {"error":"HTTPS required"}
+    try:
+        req=Request(url,headers={"User-Agent":"SXF-Pricing-Monitor/1.0","Accept":"text/html,text/plain,application/json"})
+        with urlopen(req,timeout=25) as response:
+            if urlparse(response.geturl()).scheme!="https":
+                raise ValueError("Non-HTTPS redirect")
+            raw=response.read(MAX_BYTES+1)
+            if len(raw)>MAX_BYTES:
+                raise ValueError("Document too large")
+            return {"sha256":fingerprint(raw,response.headers.get("Content-Type","")),
+                    "resolved_url":response.geturl(),"http_status":response.status}
+    except Exception as exc:
+        return {"error":str(exc)[:300]}
+
+def review_queue(models, today):
+    queue=[]
+    for m in models:
+        checked=date.fromisoformat(m["provenance"]["verified_at"])
+        lifecycle=m["lifecycle"]["status"]
+        due=checked+timedelta(days=INTERVALS[lifecycle])
+        periods=m.get("pricing",{}).get("standard",[])
+        active=any(p["start"]<=today.isoformat() and (not p.get("end") or today.isoformat()<=p["end"]) for p in periods)
+        upcoming=[p["end"] for p in periods if p.get("end") and today<=date.fromisoformat(p["end"])<=today+timedelta(days=3)]
+        if today>=due or upcoming or (periods and not active and lifecycle!="deprecated"):
+            queue.append({"model_id":m["model_id"],"provider":m["provider"],"last_verified":checked.isoformat(),
+                          "review_due":due.isoformat(),"ending_periods":upcoming,"no_active_period":bool(periods and not active),
+                          "source_url":m["provenance"]["evidence"]["pricing"]})
+    return sorted(queue,key=lambda r:(not r["no_active_period"],not bool(r["ending_periods"]),r["review_due"],r["model_id"]))
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--previous",type=Path,required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    models=json.loads((ROOT/"data/model-pricing.json").read_text())["models"]
+    old=json.loads(args.previous.read_text()) if args.previous.exists() else {}
+    urls={}
+    for m in models:
+        url=m["provenance"]["evidence"]["pricing"]
+        urls.setdefault(url,[]).append(m["model_id"])
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        results=list(pool.map(observe,sorted(urls)))
+    observations={}
+    for url,result in zip(sorted(urls),results):
+        prior=old.get("observations",{}).get(url,{})
+        digest=result.get("sha256")
+        previous=prior.get("sha256") or prior.get("last_successful_sha256")
+        observations[url]={**result,"models":urls[url],
+          "last_successful_sha256":digest or previous,
+          "state":"unavailable" if not digest else "baseline" if not previous else "changed" if digest!=previous else "unchanged"}
+    now=datetime.now(timezone.utc)
+    report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    counts={state:sum(row["state"]==state for row in observations.values()) for state in ("baseline","changed","unchanged","unavailable")}
+    print("SXF official-document observations:",counts)
+    print("Models requiring review:",len(report["review_queue"]))
+    if counts["changed"] or counts["unavailable"] or report["review_queue"]:
+        print("::warning::Pricing review required. Inspect report artifact; no prices have been changed.")
+if __name__=="__main__":
+    main()

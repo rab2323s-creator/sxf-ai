@@ -1,0 +1,41 @@
+name: Monitor official pricing documents
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sxf-official-pricing-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore prior observation fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: .pricing-monitor
+          key: sxf-pricing-observations-v1-${{ github.run_id }}
+          restore-keys: sxf-pricing-observations-v1-
+      - name: Observe official pricing documentation
+        run: |
+          python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
+          mv .pricing-monitor/next.json .pricing-monitor/report.json
+      - uses: actions/cache/save@v4
+        with:
+          path: .pricing-monitor
+          key: sxf-pricing-observations-v1-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-pricing-review
+          path: .pricing-monitor/report.json
+          retention-days: 30
