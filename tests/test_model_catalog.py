@@ -78,8 +78,18 @@ for model_id, (provider, capability) in selected_specialists.items():
     assert "data-model-history" in html and "data-what-changed" in html, f"{model_id}: missing provenance modules"
 
 candidate_queue = json.loads((ROOT / "data" / "model-candidates" / "queue.json").read_text(encoding="utf-8"))
-assert not selected_specialists.keys() & {item["proposed_record"]["model_id"] for item in candidate_queue["candidates"]}, "Published models still appear as pending candidates"
-assert len(candidate_queue["candidates"]) == 2, "Two unapproved candidates must remain pending"
+# Discovery is an open-ended queue, not a fixed-size release fixture.
+# Existing-model price/metadata changes may legitimately reference published IDs.
+published_ids = {row["model_id"] for row in catalog["models"]}
+pending_new_ids = {
+    item["observed_identity"]["provider_native_id"]
+    for item in candidate_queue["candidates"]
+    if item["change_type"] == "new_model"
+    and item["review"]["status"] in {"pending", "needs_changes"}
+}
+assert not published_ids & pending_new_ids, (
+    f"Unapproved new-model candidates already published: {sorted(published_ids & pending_new_ids)}"
+)
 explorer_js = (ROOT / "models" / "explorer.js").read_text(encoding="utf-8")
 assert '<option value="image-generation">Image generation</option>' in explorer_js, "Image generation task filter is missing"
 
