@@ -63,6 +63,9 @@ async function run(){
  assert.equal(els.totalCost.textContent,"—");
  els.monthlyTasks.value="10000";els.successRate.value="85";
  els.calcModel.value="other";els.calcModel.trigger("change");
+ assert.equal(els.calcWarning.hidden,false);
+ assert.match(els.calcWarning.textContent,/not been confirmed/);
+ els.cachePercent.value="0";els.cachePercent.trigger("input");
  approximately(val("apiMonthly"),99);
  for(const id of ["inputTokens","outputTokens","toolCost","infraCost","opsCost","buildCost","reviewPercent","valuePerSuccess"])els[id].value="0";
  els.valuePerSuccess.trigger("input");
@@ -84,6 +87,6 @@ async function run(){
  presets.documents.trigger("click");
  assert.equal(els.monthlyTasks.value,"2500");
  assert.ok(val("totalCost")>0);
- console.log("PASS: Catalog loading, eligible-rate filters, cost arithmetic, cached inputs, zero success, invalid input, no-cache fallback, zero-cost handling, model context limits, submit prevention, and presets.");
+ console.log("PASS: Catalog loading, eligible-rate filters, cost arithmetic, cached inputs, zero success, invalid input, missing-cache rejection, zero-cost handling, model context limits, submit prevention, and presets.");
 }
 run().catch(err=>{console.error(err);process.exitCode=1});

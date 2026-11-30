@@ -96,7 +96,16 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "family": "Mistral Medium",
@@ -193,7 +202,30 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        }
+      ]
     },
     {
       "family": "Mistral OCR",
@@ -359,7 +391,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The current Standard table lists newer transcription endpoints. Current billing for the deprecated 26.02 endpoint is unconfirmed."
+        }
+      ]
     },
     {
       "family": "Codestral",
@@ -447,7 +488,30 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/codestral-25-08",
+          "note": "The official card lists the hosted model as deprecated since November 30, 2026. A current Standard billing rate is unconfirmed."
+        }
+      ]
     },
     {
       "family": "Codestral",
@@ -531,7 +595,16 @@
           "cached_input"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "family": "Mistral Large",
@@ -613,6 +686,29 @@
       },
       "notes": [
         "Hosted API listed under deprecated and retired models; open weights remain a separate deployment option. Listed rates are historical reference values; verify continued API access and billing."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        },
+        {
+          "dimension": "output",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The deprecated endpoint is absent from the current official Standard rate table. Current billing is unconfirmed."
+        }
       ]
     },
     {
@@ -695,6 +791,15 @@
       },
       "notes": [
         "Separate base, instruct and reasoning Apache 2.0 checkpoints; Mistral estimates 93–24 GB GPU RAM from BF16 to FP4 for its documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -777,6 +882,15 @@
       },
       "notes": [
         "Separate Apache 2.0 checkpoints; published GPU RAM estimate 67–17 GB BF16 to FP4 in the documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -859,6 +973,15 @@
       },
       "notes": [
         "Separate Apache 2.0 checkpoints; published GPU RAM estimate 43–11 GB BF16 to FP4 in the documented configuration."
+      ],
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
       ]
     },
     {
@@ -939,7 +1062,16 @@
           "minute"
         ],
         "display_unit": "per minute"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02",
+          "note": "The exact realtime model is deprecated and a current hosted rate was not confirmed. Pricing for the replacement model is separate."
+        }
+      ]
     },
     {
       "family": "Mistral Embed",
@@ -1022,7 +1154,16 @@
           "cached_input"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "cached_input",
+          "status": "unconfirmed",
+          "observed_at": "2026-11-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "note": "The official Standard USD table displays a dash for cached input. The older numeric rate is unconfirmed for current quotes."
+        }
+      ]
     },
     {
       "family": "Mistral Large",

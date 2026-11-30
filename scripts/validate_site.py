@@ -767,7 +767,7 @@ def validate_model_pricing_catalog():
         fail("AI model cost calculator must appear after the H1")
     if 'fetch("/data/model-pricing.json"' not in calculator_js:
         fail("AI model cost calculator must load the canonical model-pricing.json dataset")
-    if "effectiveRates" not in calculator_js or "threshold_input_tokens" not in calculator_js:
+    if "window.SXFPricing" not in calculator_js or "tokenQuote(model," not in calculator_js:
         fail("AI model cost calculator must apply catalog pricing rules")
     if "<title>AI Model Cost Calculator — GPT, Claude &amp; Gemini API Pricing | SXF / AI</title>" not in calculator_html:
         fail("AI model cost calculator title must remain unchanged")

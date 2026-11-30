@@ -49,7 +49,7 @@ function registryHints(payload,source){
   const rows=[];
   for(const [host,entry] of Object.entries(payload)){
     if(!validId(host)||!entry||!entry.models||typeof entry.models!=="object"||Array.isArray(entry.models))continue;
-    const provider=providerNames[host]||null;
+    const provider=Object.hasOwn(providerNames,host)?providerNames[host]:null;
     for(const [id,m] of Object.entries(entry.models)){
       if(!validId(id)||!m||typeof m!=="object")continue;
       const name=validId(m.name)?m.name:id;
@@ -90,6 +90,15 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
     if(life!=="deprecated")for(const p of active){
       if(p.end&&(Date.parse(p.end)-anchor)/86400000<=7)task(m,"rate_expiring",p.end);
     }
+    if(life!=="deprecated")for(const [name,tier] of Object.entries(m.service_tiers||{})){
+      const observed=tier.observed_at;
+      if(reviewDue({...m,provenance:{...m.provenance,verified_at:observed}},today))
+        task(m,"service_tier_review_due",name+" · "+observed);
+      if(tier.valid_through && today>tier.valid_through && (!tier.scheduled || today<tier.scheduled.start))
+        task(m,"service_tier_expired",name+" · "+tier.valid_through);
+      else if(tier.valid_through && today<=tier.valid_through && Date.parse(tier.valid_through)-anchor<=7*86400000)
+        task(m,"service_tier_expiring",name+" · "+tier.valid_through);
+    }
   }
   for(const [url,doc] of Object.entries(documents.observations||{})){
     for(const id of doc.models||[]){
@@ -101,7 +110,7 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
     if(row.audit_status==="review_difference")task(known.get(row.model_id),"external_price_difference","Not equivalent to a direct-provider rate; investigate only");
   }
   for(const o of observations){
-    if(!validId(o.id)||!validId(o.name)||!validUrl(o.source)||!["official_api","external_hint"].includes(o.kind))continue;
+    if(!validId(o.id)||!validId(o.name)||!validUrl(o.source)||!["official_api","official_document","external_hint"].includes(o.kind))continue;
     if(!o.provider){
       if(o.kind!=="external_hint")continue;
       if(!unknownHosts.has(o.host))unknownHosts.set(o.host,new Set());
@@ -114,14 +123,16 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
   }
   const discovery=[];
   for(const [k,rows] of grouped){
-    const first=rows.find(o=>o.kind==="official_api")||rows[0];
+    const official=rows.filter(o=>o.kind==="official_api");
+    const document=rows.find(o=>o.kind==="official_document");
+    const first=official[0]||document||rows[0];
     const resolved=index.resolve(first.provider,first.id,first.name);
     if(resolved.matched_model_id)continue;
     const prior=existing.get(k);
-    const official=rows.filter(o=>o.kind==="official_api");
     const disposition=prior?"already_in_review_queue":resolved.status!=="new"?"identity_review":
-      official.length?"official_candidate":"external_hint_only";
-    discovery.push({provider:first.provider,provider_native_id:first.id,display_name:first.name,
+      official.length?"official_candidate":document?"official_document_only":"external_hint_only";
+    discovery.push({provider:first.provider,provider_native_id:first.kind==="official_document"?null:first.id,
+      ...(document&&{document_id_hint:document.id}),display_name:first.name,
       identity:resolved,disposition,existing_candidate_id:prior?.candidate_id||null,
       observations:rows.map(o=>({kind:o.kind,source:o.source,host:o.host}))});
     if(disposition==="official_candidate"){
@@ -133,12 +144,14 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
         review:{status:"pending",reviewed_by:null,reviewed_at:null}});
     }
   }
-  const cmp=(a,b)=>a.provider.localeCompare(b.provider)||String(a.model_id||a.provider_native_id||a.observed_identity?.provider_native_id).localeCompare(String(b.model_id||b.provider_native_id||b.observed_identity?.provider_native_id));
+  const sortId=row=>row.model_id||row.provider_native_id||row.document_id_hint||row.observed_identity?.provider_native_id;
+  const cmp=(a,b)=>a.provider.localeCompare(b.provider)||sortId(a).localeCompare(sortId(b));
   const review=[...tasks.values()].sort(cmp);
   discovery.sort(cmp);pending.sort(cmp);
   return {schema_version:"1.0",observed_at:now,catalog_verified_at:catalog.source_verified,publication:"review_only",
     sources,summary:{canonical_models:known.size,canonical_providers:new Set(catalog.models.map(m=>m.provider)).size,
       review_models:review.length,discovery_items:discovery.length,official_candidates:pending.length,
+      official_document_hints:discovery.filter(x=>x.disposition==="official_document_only").length,
       external_hints:discovery.filter(x=>x.disposition==="external_hint_only").length,unmapped_hosts:unknownHosts.size},
     review,discovery,unmapped_hosts:[...unknownHosts].map(([host,ids])=>({host,observed_model_count:ids.size})).sort((a,b)=>a.host.localeCompare(b.host)),
     candidate_queue:{schema_version:"1.0",policy:"Unapproved official inventory observations; never automatically publish.",candidates:pending}};

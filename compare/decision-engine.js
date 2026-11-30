@@ -60,7 +60,8 @@
 
     const threshold = Number(model.pricing?.long_context?.threshold_input_tokens);
     const rule = model.pricing?.long_context;
-    const long = Number.isFinite(threshold) && threshold > 0 && task.input + task.cached > threshold;
+    const long = Number.isFinite(threshold) && threshold > 0 && (task.input + task.cached > threshold ||
+      (task.input + task.cached === threshold && Boolean(rule.condition?.includes("at or above"))));
     const factor = field => long && validRate(rule?.multipliers?.[field]) ? rule.multipliers[field] : 1;
     const inputCost = (task.input / unit) * (period.input || 0) * factor("input");
     const cachedCost = (task.cached / unit) * (period.cached_input || 0) * factor("cached_input");

@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Regression tests for the lightweight model index."""
 
-import importlib.util
+import sys
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "build_model_index.py"
-spec = importlib.util.spec_from_file_location("build_model_index", SCRIPT)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_model_index as module
 
 catalog = json.loads((ROOT / "data/model-pricing.json").read_text(encoding="utf-8"))
 published = json.loads((ROOT / "data/model-index.json").read_text(encoding="utf-8"))

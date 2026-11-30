@@ -14,10 +14,19 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
-url=f"http://127.0.0.1:{server.server_port}/models/pricing/"
+preview = os.environ.get("SXF_PRICING_PREVIEW_ORIGIN", "").rstrip("/")
+origin = preview or f"http://127.0.0.1:{server.server_port}"
+url = origin + "/models/pricing/"
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get("SXF_CHROMIUM_PATH"))
+        if preview:
+            context = browser.new_context()
+            api = context.request.get(origin + "/api/v1/models.json", headers={"Origin": "https://example.com"})
+            assert api.status == 200 and api.body() == (ROOT / "data/model-pricing.json").read_bytes()
+            assert [h["value"] for h in api.headers_array if h["name"].lower() == "access-control-allow-origin"] == ["*"]
+            assert context.request.get(origin + "/data/model-candidates/queue.json").status == 404
+            context.close()
         for width in (320,390,768,1024,1440,1920):
             page=browser.new_page(viewport={"width":width,"height":900})
             errors=[]
@@ -89,7 +98,15 @@ try:
             page.locator("#pricingDate").fill("2026-11-30")
             page.locator("#pricingNativeModel").select_option("scribe_v2")
             page.locator("#pricingNativeUnits").fill("120")
-            assert page.locator("#pricingNativeTotal").inner_text()=="$0.44"
+            assert page.locator("#pricingNativeTotal").inner_text()=="—"
+            page.locator("#pricingNativeDimension").select_option("observed_audio_minutes")
+            assert page.locator("#pricingNativeTotal").inner_text()=="$0.4"
+            assert "observed 2026-11-30" in page.locator("#pricingNativeNote").inner_text()
+            page.locator("#pricingModel").select_option("gpt-6-astra")
+            page.locator("#pricingServiceTier").select_option("Batch")
+            assert page.locator("#pricingTotal").inner_text()=="$0.75"
+            page.locator("#pricingDate").fill("2026-11-29")
+            assert page.locator("#pricingTotal").inner_text()=="—"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), ("native",width)
             if width in (320, 1440):
                 page.locator("#pricingHistory").scroll_into_view_if_needed()

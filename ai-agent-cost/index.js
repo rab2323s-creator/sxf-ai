@@ -152,8 +152,10 @@
       if(!effective)throw new Error("No applicable catalog rate exists for this model and date.");
       const r=effective.rates;
       const unit=Number(m.pricing_basis.quantity);
-      // Models without an explicit cached-input price use the normal input price.
-      const cachedRate=typeof r.cached_input==="number"?r.cached_input:r.input;
+      if (!Number.isFinite(r.input) || !Number.isFinite(r.output) || (cachedTokens>0 && !Number.isFinite(r.cached_input))) {
+        throw new Error("This workload needs a rate that has not been confirmed.");
+      }
+      const cachedRate=r.cached_input ?? 0;
       const apiPerCall=(uncachedTokens*r.input+cachedTokens*cachedRate+v.outputTokens*r.output)/unit;
       // Extra retries are modeled as an average additional call count per attempt.
       const callCount=v.monthlyTasks*v.callsPerTask*(1+v.retryPercent/100);
@@ -185,7 +187,7 @@
         span.style.width=(amount/total*100)+"%";span.style.background=color;
         span.title=name+": "+money(amount);breakdown.appendChild(span);
       });
-      $("selectedRates").textContent=m.model+" · input "+rateText(r.input)+", cached "+rateText(cachedRate)+", output "+rateText(r.output)+" per "+unit.toLocaleString("en-US")+" tokens"+(effective.long?" · long-context multiplier applied":"")+". Source verified: "+(m.provenance?.verified_at||"not provided")+".";
+      $("selectedRates").textContent=m.model+" · input "+rateText(r.input)+", cached "+(r.cached_input==null?"not confirmed":rateText(cachedRate))+", output "+rateText(r.output)+" per "+unit.toLocaleString("en-US")+" tokens"+(effective.long?" · long-context multiplier applied":"")+". Source verified: "+(m.provenance?.verified_at||"not provided")+".";
       $("resultStatus").textContent="Illustrative monthly estimate · "+m.model+" · "+(effective.long?"long-context":"Standard")+" rates";
       lastSnapshot={model:m.model,provider:m.provider,verification:m.provenance?.verified_at,inputs:v,monthly_cost:total,model_api:apiCost,tools:toolsCost,human:humanCost,fixed:fixedCost,successful_tasks:success,cost_per_success:success>0?total/success:null,roi_percentage:roi,incremental_value:incrementalValue,net_value:net,assumption_note:"Illustrative scenario, not an actual enterprise quote or industry benchmark."};
     }catch(e){

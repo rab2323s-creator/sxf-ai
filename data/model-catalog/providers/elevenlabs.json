@@ -218,6 +218,29 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
+        }
+      ],
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Audio transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.2,
+            "discrete": false
+          }
+        ]
       }
     },
     {
@@ -297,6 +320,29 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "rate_reviews": [
+        {
+          "dimension": "minute",
+          "status": "conflicting",
+          "observed_at": "2026-11-30",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
+        }
+      ],
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Realtime transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.22,
+            "discrete": false
+          }
+        ]
       }
     }
   ]

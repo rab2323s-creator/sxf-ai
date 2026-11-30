@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check normalized primary-source observations without promoting candidates."""
-from datetime import date, timedelta
+from datetime import date
+from urllib.parse import urlparse
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -23,10 +24,42 @@ def amount(value):
         raise ValueError("Invalid price") from exc
     check(n.is_finite() and n>=0,"Nonfinite or negative price")
     return n
+def validate_regional_observation(candidate, observation):
+    label = candidate["candidate_id"]
+    check(candidate["provider"] == "Amazon" and observation["currency"] == "USD", label + ": billing scope")
+    region, version = observation["region"], observation["offer_version"]
+    check(region == "us-east-1" and isinstance(version, str) and version.isdigit() and len(version) == 14,
+          label + ": unsupported AWS price-list version or region")
+    source = urlparse(observation["source_url"])
+    check(source.scheme == "https" and source.netloc == "pricing.us-east-1.amazonaws.com" and
+          source.path == f"/offers/v1.0/aws/AmazonBedrock/{version}/{region}/index.json" and not source.query,
+          label + ": invalid versioned AWS source")
+    observed = as_date(observation["observed_at"])
+    check(any(e["url"] == observation["source_url"] and e["source_type"] == "official_pricing" and
+              e["retrieved_at"][:10] == observed.isoformat() for e in candidate["evidence"]),
+          label + ": missing AWS price evidence")
+    seen = set()
+    for rate in observation["rates"]:
+        key = (rate["service_tier"], rate["dimension"])
+        check(key not in seen and key[0] in {"Standard", "Batch"} and key[1].endswith(("_input", "_output")),
+              label + ": invalid or duplicate AWS rate")
+        seen.add(key)
+        check(rate["unit"] in {"1K tokens", "seconds", "Images Processed"} and
+              len(rate["sku"]) == 16 and rate["sku"].isalnum() and as_date(rate["effective_from"]) <= observed,
+              label + ": invalid AWS price dimension")
+        amount(rate["amount"])
+    check(bool(seen), label + ": empty AWS price list")
+
+
 def validate_observations(queue,registry):
     validate_queue(queue,registry)
     verified=[]
     for c in queue["candidates"]:
+        regional = c.get("diff", {}).get("regional_pricing", {}).get("after")
+        if regional is not None:
+            validate_regional_observation(c, regional)
+            verified.append(c)
+            continue
         o=c.get("diff",{}).get("pricing",{}).get("after")
         if not isinstance(o,dict) or "observed_at" not in o:
             continue

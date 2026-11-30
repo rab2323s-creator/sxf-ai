@@ -97,12 +97,23 @@ def observation_record(result, prior, models):
     """Retain unresolved changes; repeat retrieval is not numeric verification."""
     digest = result.get("sha256")
     previous = prior.get("sha256") or prior.get("last_successful_sha256")
-    changed = bool(digest and previous and digest != previous)
+    fingerprints = dict(prior.get("fingerprints", {}))
+    if not fingerprints and previous:
+        fingerprints[prior.get("fallback_source") or "primary"] = previous
+    source = result.get("fallback_source") or "primary"
+    prior_digest = fingerprints.get(source)
+    changed = bool(digest and prior_digest and digest != prior_digest)
+    if digest:
+        fingerprints[source] = digest
     pending = bool(prior.get("pending_change") or prior.get("state") == "changed" or changed)
+    state = "unavailable"
+    if digest:
+        state = "baseline" if not prior_digest else "changed" if changed else "unchanged"
     return {**result, "models": models,
             "last_successful_sha256": digest or previous,
+            "fingerprints": fingerprints,
             "pending_change": pending,
-            "state": "unavailable" if not digest else "baseline" if not previous else "changed" if changed else "unchanged"}
+            "state": state}
 
 
 def main():
@@ -114,8 +125,13 @@ def main():
     old=json.loads(args.previous.read_text()) if args.previous.exists() else {}
     urls={}
     for m in models:
-        url=m["provenance"]["evidence"]["pricing"]
-        urls.setdefault(url,[]).append(m["model_id"])
+        sources = {m["provenance"]["evidence"]["pricing"]}
+        sources.update(tier["source_url"] for tier in m.get("service_tiers", {}).values())
+        if m.get("media_billing"):
+            sources.add(m["media_billing"]["source_url"])
+        sources.update(review["source_url"] for review in m.get("rate_reviews", []))
+        for url in sources:
+            urls.setdefault(url,[]).append(m["model_id"])
     with ThreadPoolExecutor(max_workers=5) as pool:
         results=list(pool.map(observe_pricing_document,sorted(urls)))
     observations={}

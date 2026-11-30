@@ -33,3 +33,13 @@ After deployment, GET https://sxf.si/api/v1/models.json returns the canonical ca
 - All ten existing candidates remain pending. The OpenAI, Anthropic, and [Google Standard pricing](https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes) observations matched 38 price values across eight candidates and ten observed periods. The two AWS identities were corroborated in official documentation. The [regional Bedrock pricing table](https://aws.amazon.com/bedrock/pricing/) returned unresolved price placeholders for those models to the monitor. Pending records have no exposure in the API or calculations.
 - The pricing explorer can quote the cataloged Standard cache-write dimension selected by the user. Cache writes contribute to the total input length and are entered separately from uncached input and cache reads. Other calculators can continue using their existing workload contracts. Non-Standard service tiers and additional media charges still require explicit catalog representation.
 - Anonymous monitoring runs in the pull request workflow. It uses a second official Google pricing URL when the default route returns unreadable content, and saves document state before running independent discovery. A successful fetch or a matching fingerprint leaves the source verification date untouched.
+
+## V1 release candidate contracts
+
+- The Standard date selector still uses stored inclusive UTC effective intervals. `rate_reviews` identifies explicitly uncertain dimensions. Consumers must withhold those dimensions from quotes at or after the review observation date while keeping the original dated record.
+- `service_tiers` stores separately sourced Batch, Fast, Flex, Priority and Ultrafast bands only where published. An observation can quote its own date and, while fresh, today. Explicit provider schedules are stored separately. Service tiers use Global routing, with individual rate and cache dimensions.
+- `media_billing` stores observed charges and units for individual media modalities, including embeddings, an input or output token category, and audio minutes. These estimates calculate the selected charge only.
+- Public API and filtered JSON include these additive fields. CSV represents the rendered Standard comparison table. Candidate evidence remains in the review queue and is excluded from static hosting.
+- The monitor keeps independent fingerprints for primary and fallback sources. Public provider model documents provide review hints distinct from third-party discovery and authenticated inventory. Stored observations never edit the published catalog.
+
+See the [V1 source review](pricing-v1-source-review.md) for all catalog records and candidate dispositions.

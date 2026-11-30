@@ -6,14 +6,19 @@ on:
       - ".github/workflows/pricing-integrity-monitor.yml"
       - "assets/pricing-policy.js"
       - "scripts/build_reverification_queue.py"
+      - "data/model-catalog/**"
+      - "data/model-candidates/**"
       - "scripts/pricing_integrity_monitor.py"
       - "scripts/pricing_data_engine.cjs"
+      - "scripts/pricing_discovery_sources.cjs"
       - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_data_engine.cjs"
       - "tests/test_pricing_integrity_monitor.py"
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: sxf-official-pricing-monitor-${{ github.ref }}
@@ -37,6 +42,25 @@ jobs:
           restore-keys: |
             sxf-pricing-observations-v2-${{ github.ref_name }}-
             sxf-pricing-observations-v1-
+      - name: Recover observations from the last successful run
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -s .pricing-monitor/report.json ]]; then
+            exit 0
+          fi
+          recovery=$(mktemp -d "$RUNNER_TEMP/sxf-pricing-XXXXXX")
+          if latest=$(gh run list --workflow pricing-integrity-monitor.yml --branch "$GITHUB_REF_NAME" \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty') \
+            && [[ -n "$latest" ]] && gh run download "$latest" --name official-pricing-review --dir "$recovery" 2>/dev/null \
+            && [[ -s "$recovery/report.json" ]]; then
+            mkdir -p .pricing-monitor
+            cp "$recovery/report.json" .pricing-monitor/report.json
+            printf '%s\n' "Recovered observations from workflow run $latest."
+          else
+            printf '%s\n' "::notice::No prior observation report is available. A new baseline will be recorded."
+          fi
       - name: Verify monitoring recovery offline
         run: python tests/test_pricing_integrity_monitor.py
       - name: Observe official pricing documentation
@@ -52,12 +76,12 @@ jobs:
         run: |
           rm -f .pricing-monitor/audit.json
           python scripts/pricing_source_audit.py --output .pricing-monitor/audit.json
-      - name: Build private discovery and verification queue
+      - name: Build discovery and verification queue
         env:
-          OPENAI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OPENAI_API_KEY || '' }}
-          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
-          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
-          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.OPENAI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
         run: |
           node tests/test_pricing_data_engine.cjs
           node scripts/run_pricing_data_engine.cjs .pricing-monitor/data-engine.json .pricing-monitor/report.json .pricing-monitor/audit.json

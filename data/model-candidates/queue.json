@@ -9,7 +9,7 @@
       "canonical_model_id": null,
       "change_type": "new_model",
       "observed_identity": {
-        "provider_native_id": "global.amazon.nova-2-sonic-v1:0",
+        "provider_native_id": "amazon.nova-2-sonic-v1:0",
         "display_name": "Amazon Nova 2 Sonic"
       },
       "identity_resolution": {
@@ -19,14 +19,66 @@
         "possible_duplicates": []
       },
       "proposed_record": {
-        "model_id": "global.amazon.nova-2-sonic-v1:0",
+        "model_id": "amazon.nova-2-sonic-v1:0",
         "model": "Amazon Nova 2 Sonic",
         "provider": "Amazon"
       },
       "diff": {
         "model_id": {
           "before": null,
-          "after": "global.amazon.nova-2-sonic-v1:0"
+          "after": "amazon.nova-2-sonic-v1:0"
+        },
+        "regional_pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+            "offer_version": "20261129014822",
+            "region": "us-east-1",
+            "currency": "USD",
+            "rates": [
+              {
+                "sku": "C45RS4T6DNQCCEBW",
+                "service_tier": "Standard",
+                "dimension": "speech_input",
+                "unit": "1K tokens",
+                "amount": "0.0030000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "HT8JPJ5DKMYD9TA6",
+                "service_tier": "Standard",
+                "dimension": "speech_output",
+                "unit": "1K tokens",
+                "amount": "0.0120000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "88T54VJGNNQG5R53",
+                "service_tier": "Standard",
+                "dimension": "text_input",
+                "unit": "1K tokens",
+                "amount": "0.0003300000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "7RN7V9VZB66QFXM9",
+                "service_tier": "Standard",
+                "dimension": "text_output",
+                "unit": "1K tokens",
+                "amount": "0.0027500000",
+                "effective_from": "2026-11-01"
+              }
+            ]
+          }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1000000
+        },
+        "max_output": {
+          "before": null,
+          "after": 64000
         }
       },
       "evidence": [
@@ -49,14 +101,19 @@
           "url": "https://aws.amazon.com/bedrock/pricing/",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:50Z"
+        },
+        {
+          "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T19:23:52Z"
         }
       ],
       "validation": {
         "status": "pending",
         "errors": [],
         "warnings": [
-          "Field-by-field canonical normalization is pending; no unverified pricing/spec/lifecycle claim is approved by this candidate record.",
-          "Official AWS model and inference documentation establish the identity. Regional USD price cells are unresolved in the fetched Bedrock pricing document. Billing dimensions, numeric rates and effective dates are pending."
+          "The official AWS Price List provides these US East (N. Virginia) terms. The model remains pending separate modality, endpoint and meter normalization.",
+          "The AWS model card documents the in-region identifier. The earlier global.amazon.nova-2-sonic-v1:0 observation conflicts with the model card, which reports no global inference ID."
         ]
       },
       "review": {
@@ -90,6 +147,98 @@
         "model_id": {
           "before": null,
           "after": "amazon.nova-2-multimodal-embeddings-v1:0"
+        },
+        "regional_pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+            "offer_version": "20261129014822",
+            "region": "us-east-1",
+            "currency": "USD",
+            "rates": [
+              {
+                "sku": "FFSQ25BB2G4SVN5V",
+                "service_tier": "Standard",
+                "dimension": "audio_input",
+                "unit": "seconds",
+                "amount": "0.0001400000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "7FFQ5MTXNBD6JXMZ",
+                "service_tier": "Standard",
+                "dimension": "document_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0006000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "H5BQNXE3ZVY55V4Z",
+                "service_tier": "Standard",
+                "dimension": "standard_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0000600000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "J2D4JFVY35KCT3WP",
+                "service_tier": "Standard",
+                "dimension": "text_input",
+                "unit": "1K tokens",
+                "amount": "0.0001350000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "WKG9WAPN8KVCD5T9",
+                "service_tier": "Standard",
+                "dimension": "video_input",
+                "unit": "seconds",
+                "amount": "0.0007000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "G9WUZ5DC5W4BQ28V",
+                "service_tier": "Batch",
+                "dimension": "audio_input",
+                "unit": "seconds",
+                "amount": "0.0001120000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "RUZEXZJXE796C2AT",
+                "service_tier": "Batch",
+                "dimension": "document_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0004800000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "W2V69MPZEVPESBR8",
+                "service_tier": "Batch",
+                "dimension": "standard_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0000300000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "EDAD8VFU68ZB7NG8",
+                "service_tier": "Batch",
+                "dimension": "text_input",
+                "unit": "1K tokens",
+                "amount": "0.0000675000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "Z6N4YADC5W2V8S4A",
+                "service_tier": "Batch",
+                "dimension": "video_input",
+                "unit": "seconds",
+                "amount": "0.0005600000",
+                "effective_from": "2026-11-01"
+              }
+            ]
+          }
         }
       },
       "evidence": [
@@ -112,14 +261,18 @@
           "url": "https://aws.amazon.com/bedrock/pricing/",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:50Z"
+        },
+        {
+          "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T19:23:52Z"
         }
       ],
       "validation": {
         "status": "pending",
         "errors": [],
         "warnings": [
-          "Field-by-field canonical normalization is pending; no unverified pricing/spec/lifecycle claim is approved by this candidate record.",
-          "Official AWS model and inference documentation establish the identity. Regional USD price cells are unresolved in the fetched Bedrock pricing document. Billing dimensions, numeric rates and effective dates are pending."
+          "The official AWS Price List provides these US East (N. Virginia) terms. The model remains pending separate modality, endpoint and meter normalization."
         ]
       },
       "review": {
@@ -657,6 +810,14 @@
               }
             ]
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1048576
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -674,6 +835,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:51Z"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon?frmapp=yes",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T19:23:53Z"
         }
       ],
       "validation": {
@@ -681,7 +847,7 @@
         "errors": [],
         "warnings": [
           "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion.",
-          "Official Google pricing confirmed the staged Standard figures. Access and specifications, non-Standard rates and any unspecified effective start still need canonical review."
+          "Official model documentation covers stable identity and default synchronous limits. Long decode has a separate documented output ceiling. Access, non-Standard rates and any unspecified effective start still need canonical review."
         ]
       },
       "review": {
@@ -750,6 +916,14 @@
               }
             ]
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1048576
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -762,6 +936,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:51Z"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon?frmapp=yes",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T19:23:54Z"
         }
       ],
       "validation": {
@@ -769,7 +948,7 @@
         "errors": [],
         "warnings": [
           "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion.",
-          "Official Google pricing confirmed the staged Standard figures. Access and specifications, non-Standard rates and any unspecified effective start still need canonical review."
+          "Official model documentation covers stable identity and default synchronous limits. Long decode has a separate documented output ceiling. Access, non-Standard rates and any unspecified effective start still need canonical review."
         ]
       },
       "review": {
@@ -829,6 +1008,14 @@
               }
             ]
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1048576
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -846,6 +1033,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:51Z"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon?frmapp=yes",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T19:23:54Z"
         }
       ],
       "validation": {
@@ -853,7 +1045,7 @@
         "errors": [],
         "warnings": [
           "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion.",
-          "Official Google pricing confirmed the staged Standard figures. Access and specifications, non-Standard rates and any unspecified effective start still need canonical review."
+          "Official model documentation covers stable identity and default synchronous limits. Long decode has a separate documented output ceiling. Access, non-Standard rates and any unspecified effective start still need canonical review."
         ]
       },
       "review": {
@@ -928,6 +1120,14 @@
               }
             ]
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1048576
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -945,6 +1145,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:07:51Z"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen?frmapp=yes",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T19:23:54Z"
         }
       ],
       "validation": {
@@ -952,7 +1157,7 @@
         "errors": [],
         "warnings": [
           "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion.",
-          "Official Google pricing confirmed the staged Standard figures. Access and specifications, non-Standard rates and any unspecified effective start still need canonical review."
+          "Official model documentation covers stable identity and default synchronous limits. Long decode has a separate documented output ceiling. Access, non-Standard rates and any unspecified effective start still need canonical review."
         ]
       },
       "review": {

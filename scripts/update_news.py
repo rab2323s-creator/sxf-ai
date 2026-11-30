@@ -12,6 +12,7 @@ from datetime import date, datetime, timezone, timedelta
 from html import escape, unescape
 from pathlib import Path
 from build_reverification_queue import review_interval
+from pricing_rate_review import active_rate_reviews, reviewed_standard_period
 from content_ownership import preserve_authored_pages
 from model_editorial_guard import protect_model_pages
 from gemini_family_page import enrich_gemini_family_page, add_gemini_discovery_links
@@ -1474,6 +1475,8 @@ def comparison_price_snapshot(model_id, on_date=None):
 def comparison_price_text(model_id, on_date=None):
     model = model_catalog_entry(model_id)
     price = comparison_price_snapshot(model_id, on_date)
+    if price and not {"input", "output"} <= price.keys():
+        return "Standard rates under review"
     if not price:
         if model.get("pricing_status") == "official-paid" and not model.get("calculator_eligible"):
             return "media-specific pricing"
@@ -1537,7 +1540,8 @@ def compare_pair_fact_line(model_ids):
 
 def compare_workload_cost(model_id, input_tokens=100000, output_tokens=10000, cached_tokens=0):
     model = model_catalog_entry(model_id)
-    if not model_has_official_paid_pricing(model) or not catalog_period_for_date(model):
+    price = comparison_price_snapshot(model_id)
+    if not price or not {"input", "output"} <= price.keys() or (cached_tokens and "cached_input" not in price):
         return None
     return estimate_standard_cost(
         model_id,
@@ -1698,7 +1702,7 @@ def catalog_period_for_date(model, on_date=None):
         start = datetime.fromisoformat(period["start"]).date()
         end = datetime.fromisoformat(period["end"]).date() if period.get("end") else None
         if target >= start and (end is None or target <= end):
-            return period
+            return reviewed_standard_period(model, period, target)
     return None
 
 
@@ -1845,6 +1849,8 @@ def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, c
     if model.get("pricing_basis", {}).get("meter") != "tokens" or quantity <= 0:
         raise RuntimeError(f"{model_id} does not use calculator-compatible token pricing")
     rates = effective_standard_price(model_id, tier_input_tokens, on_date)
+    if not {"input", "output"} <= rates.keys():
+        raise RuntimeError(f"No confirmed input and output rates for {model_id}")
     if cached_input_tokens and rates.get("cached_input") is None:
         raise RuntimeError(f"No published cached-input rate for {model_id}")
     if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h"}
@@ -10154,7 +10160,7 @@ def compare_index_html(items):
       </section>
 
       <section class="model-reference-lower shell compare-hub-faq"><div class="model-sources"><p class="eyebrow">DATA LAYER</p><a href="/data/model-pricing.json"><span>Canonical model database</span><b>↗</b></a><a href="/data/model-comparisons.json"><span>Curated comparison registry</span><b>↗</b></a><a href="/data/model-history.json"><span>Append-only model history</span><b>↗</b></a><a href="/models/pricing/"><span>Pricing database & calculator</span><b>↗</b></a></div><div class="model-faq"><p class="eyebrow">COMPARE FAQ</p>{faq_html}</div></section>
-    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261009-p2" defer></script><script src="/compare/compare.js" defer></script></body></html>'''
+    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-rc" defer></script><script src="/compare/compare.js" defer></script></body></html>'''
 
 
 def gpt6_comparison_html(items):
@@ -11191,7 +11197,17 @@ def model_pricing_page_html():
                         f'{scope["scope"]} ({", ".join(scope["regions"])}): {bounds} input tokens/request · '
                         f'{catalog_price_label(tier["input"])} input / {catalog_price_label(tier["output"])} output per MTok'
                     ))
-        for note in model.get("notes", [])[:1]:
+        reviews = active_rate_reviews(model, today)
+        for review in reviews:
+            dimension = escape(review["dimension"].replace("_", " "))
+            source_url = escape(review["source_url"], quote=True)
+            notes.append(f'{dimension.capitalize()}: {escape(review["status"])}. {escape(review["note"])} '
+                         f'<a href="{source_url}">Official evidence</a>')
+        if model.get("service_tiers"):
+            notes.append("Calculator service tiers · " + escape(", ".join(model["service_tiers"])))
+        if model.get("media_billing"):
+            notes.append("Specialist billing dimensions available in the calculator.")
+        for note in model.get("notes", [])[:0 if reviews else 1]:
             notes.append(escape(note))
 
         primary_label = "Not published"
@@ -11211,6 +11227,14 @@ def model_pricing_page_html():
                 if dimensions and rates.get(dimensions[0]) is not None:
                     primary_label = catalog_price_label(rates[dimensions[0]])
 
+        blocked = {review["dimension"] for review in reviews}
+        if ("input" if meter == "tokens" else basis.get("dimensions", [None])[0]) in blocked:
+            primary_label = "Under review"
+        if "cached_input" in blocked:
+            cached_label = "Under review"
+        if "output" in blocked:
+            output_label = "Under review"
+
         if catalog_tiered_global(model):
             tier = catalog_tiered_global(model)[1]["tiers"][0]
             primary_label = f'From {catalog_price_label(tier["input"])}'
@@ -11226,7 +11250,9 @@ def model_pricing_page_html():
         valid_from = period["start"] if period else ""
         valid_until = (period.get("end") or "") if period else ""
         state = "Review required" if today_iso >= due else "Checked"
-        if lifecycle == "deprecated":
+        if reviews:
+            state = "Rates under review"
+        elif lifecycle == "deprecated":
             state = "Historical"
         elif not period and not catalog_tiered_global(model):
             state = "No active rate"
@@ -11433,15 +11459,16 @@ def model_pricing_page_html():
         <section id="calculator" class="pricing-section shell" aria-labelledby="calculator-title">
           <div class="pricing-section-head">
             <div><p class="eyebrow">TOKEN COST CALCULATOR</p><h2 id="calculator-title">Estimate one workload.</h2></div>
-            <p>Enter uncached input, cache reads, cache writes and output as separate token counts. The calculator selects a dated Standard period or a documented request-length tier. Undated tier snapshots cannot establish historical or future prices.</p>
+            <p>Enter uncached input, cache reads, cache writes and output as separate token counts. The calculator selects a dated Standard period, a regional request-length tier, or a published service tier. Observation dates and effective dates are shown separately.</p>
           </div>
           <div class="pricing-calculator-shell">
             <article class="pricing-calculator">
               <p class="pricing-label">WORKLOAD INPUT</p>
               <h3>Request assumptions.</h3>
-              <p>Direct token charges only. Dated Standard rates or explicitly selected regional snapshots; tools, storage and unsupported service tiers are excluded.</p>
+              <p>Direct token charges for the selected service tier and billing scope. Tool and storage charges are outside this estimate.</p>
               <div class="pricing-form">
                 <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label>
+                <label class="pricing-field" id="pricingServiceTierField" hidden><span>Service tier</span><select id="pricingServiceTier" aria-label="Service tier"><option value="Standard">Standard</option></select></label>
                 <label class="pricing-field"><span>Billing date</span><input id="pricingDate" type="date" value="{escape(verified, quote=True)}"></label>
                 <div class="pricing-token-grid">
                   <label class="pricing-field"><span>Uncached input</span><input id="pricingInput" type="number" min="0" step="1" value="100000" inputmode="numeric"></label>
@@ -11450,7 +11477,7 @@ def model_pricing_page_html():
                 </div>
                 <div class="pricing-token-grid">
                   <label class="pricing-field"><span>Cache write tokens</span><input id="pricingCacheWrite" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
-                  <label class="pricing-field"><span>Cache write rate</span><select id="pricingCacheWriteKind"><option value="cache_write">Catalog baseline</option><option value="cache_write_5m">5 minutes</option><option value="cache_write_1h">1 hour</option></select></label>
+                  <label class="pricing-field"><span>Cache write rate</span><select id="pricingCacheWriteKind"><option value="cache_write">Catalog baseline</option><option value="cache_write_5m">5 minutes</option><option value="cache_write_1h">1 hour</option><option value="cache_write_12h">12 hours</option></select></label>
                 </div>
                 <label class="pricing-field"><span>Requests per month</span><input id="pricingRequests" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric"></label>
                 <div class="pricing-presets" aria-label="Calculator presets">
@@ -11463,7 +11490,7 @@ def model_pricing_page_html():
             </article>
             <article class="pricing-result" aria-live="polite">
               <p class="pricing-label">ESTIMATED DIRECT TOKEN COST</p>
-              <h3>Standard API estimate.</h3>
+              <h3>Direct API estimate.</h3>
               <p>Calculated from the same public catalog used to render the table above.</p>
               <div class="pricing-total"><span>ESTIMATED TOTAL</span><strong id="pricingTotal">—</strong></div>
               <div class="pricing-monthly"><span>Estimated monthly cost</span><strong id="pricingMonthly">—</strong></div><div class="pricing-breakdown">
@@ -11473,7 +11500,8 @@ def model_pricing_page_html():
                 <div><span>Output</span><strong id="pricingOutputCost">—</strong></div>
               </div>
               <div id="pricingRateProfile" class="pricing-rate-profile">Loading pricing dataset…</div>
-              <div id="pricingWarning" class="pricing-warning" hidden></div><div class="pricing-comparison"><h3>Compare this workload.</h3><p>Ranked by monthly direct token cost using current, recently checked models with documented limits and compatible Global or Standard rates. This is not a quality ranking.</p><div id="pricingComparison" aria-live="polite"></div></div>
+              <a id="pricingRateSource" hidden target="_blank" rel="noopener noreferrer">Official rate source ↗</a>
+              <div id="pricingWarning" class="pricing-warning" hidden></div><div class="pricing-comparison"><h3>Compare this workload.</h3><p>Ranked by monthly direct token cost using current, recently checked models with documented limits and compatible Global rates for the selected service tier. This is not a quality ranking.</p><div id="pricingComparison" aria-live="polite"></div></div>
             </article>
           </div>
         </section>
@@ -11487,7 +11515,7 @@ def model_pricing_page_html():
               <label class="pricing-field"><span>Units per month</span><input id="pricingNativeUnits" type="number" min="0" step="any" value="1000"></label>
               <p id="pricingNativeBasis" class="pricing-rate-profile"></p>
             </div></article>
-            <article class="pricing-result" aria-live="polite"><p class="pricing-label">PUBLISHED DIMENSION ONLY</p><div class="pricing-total"><span>ESTIMATED MONTHLY BASE CHARGE</span><strong id="pricingNativeTotal">—</strong></div><p id="pricingNativeNote">Uses the billing date selected above. This is not a complete invoice.</p></article>
+            <article class="pricing-result" aria-live="polite"><p class="pricing-label">PUBLISHED DIMENSION ONLY</p><div class="pricing-total"><span>ESTIMATED MONTHLY BASE CHARGE</span><strong id="pricingNativeTotal">—</strong></div><p id="pricingNativeNote">Uses the billing date selected above. This is not a complete invoice.</p><a id="pricingNativeSource" hidden target="_blank" rel="noopener noreferrer">Official rate source ↗</a></article>
           </div>
         </section>
         <section class="pricing-section shell" aria-labelledby="pricing-history-title">
@@ -11503,7 +11531,7 @@ def model_pricing_page_html():
           <div class="pricing-method-grid">
             <article><span>01 / NORMALIZE</span><h3>One unit.</h3><p>Headline token rates are normalized to USD per one million tokens. Cached input stays separate from ordinary input.</p></article>
             <article><span>02 / APPLY RULES</span><h3>Request shape matters.</h3><p>Stored long-context rules and dated pricing schedules are applied from the canonical dataset instead of being retyped into the calculator.</p></article>
-            <article><span>03 / EXCLUDE</span><h3>Do not mix tiers.</h3><p>Batch, Flex, Fast, Priority, tools, grounding, storage, regional uplifts and negotiated pricing remain outside the headline calculator.</p></article>
+            <article><span>03 / EXCLUDE</span><h3>Do not mix tiers.</h3><p>Documented service tiers have separate quotes. Tool charges, grounding, storage and negotiated pricing are outside these estimates.</p></article>
           </div>
         </section>
 
@@ -11513,8 +11541,9 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261130-p4" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130-3" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261130-v1-rc" defer></script>
+      <script src="/assets/pricing-media.js?v=20261130-v1-rc" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261130-v1-rc" defer></script>
     </body></html>'''
 
 

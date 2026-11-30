@@ -51,7 +51,12 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(fetch.call_args_list[1].args, (GOOGLE_PRICING_FALLBACK,))
         self.assertEqual(result["fallback_source"], GOOGLE_PRICING_FALLBACK)
         self.assertEqual(result["primary_error"], "HTTP 429")
-        recovered = observation_record(result, {"last_successful_sha256": "a", "state": "unavailable"}, ["model"])
+        prior = {"fingerprints": {"primary": "stable"}, "state": "unavailable"}
+        baseline = observation_record(result, prior, ["model"])
+        self.assertEqual(baseline["state"], "baseline")
+        self.assertFalse(baseline["pending_change"])
+        outage = observation_record({"error": "outage"}, baseline, ["model"])
+        recovered = observation_record({**result, "sha256": "new fallback"}, outage, ["model"])
         self.assertEqual(recovered["state"], "changed")
         self.assertTrue(recovered["pending_change"])
 

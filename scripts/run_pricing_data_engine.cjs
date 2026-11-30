@@ -2,6 +2,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {inventory,registryHints,buildReport}=require("./pricing_data_engine.cjs");
+const {documentSources,documentHints}=require("./pricing_discovery_sources.cjs");
 const ROOT=path.resolve(__dirname,"..");
 const read=file=>JSON.parse(fs.readFileSync(file,"utf8"));
 const optional=file=>file&&fs.existsSync(file)?read(file):{};
@@ -13,14 +14,15 @@ const endpoints=[
  {provider:"Google",url:"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",env:"GEMINI_API_KEY",auth:key=>({"x-goog-api-key":key}),pagination:"google"},
  {provider:"Mistral AI",url:"https://api.mistral.ai/v1/models",env:"MISTRAL_API_KEY",auth:key=>({Authorization:"Bearer "+key})}
 ];
-async function fetchJSON(url,headers={}){
-  const response=await fetch(url,{headers:{Accept:"application/json","User-Agent":"SXF-Data-Engine/2.0",...headers},redirect:"error",signal:AbortSignal.timeout(25000)});
+async function fetchBody(url,accept,headers={}){
+  const response=await fetch(url,{headers:{Accept:accept,"User-Agent":"SXF-Data-Engine/2.0",...headers},redirect:"error",signal:AbortSignal.timeout(25000)});
   if(!response.ok)throw Error("HTTP "+response.status);
   const reader=response.body.getReader(),chunks=[];let size=0;
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX)throw Error("Response size limit");chunks.push(value);}}
   finally{await reader.cancel().catch(()=>{});}
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  return Buffer.concat(chunks).toString("utf8");
 }
+const fetchJSON=async (url,headers)=>JSON.parse(await fetchBody(url,"application/json",headers));
 async function official(endpoint,secret){
   let next=new URL(endpoint.url),rows=[],seen=new Set();
   for(let page=0;page<MAX_PAGES;page++){
@@ -47,6 +49,13 @@ async function main(){
   const observations=[],sources=[];
   const results=await Promise.all([
     (async()=>{try{return {source:registryURL,kind:"external_hint",state:"available",rows:registryHints(await fetchJSON(registryURL),registryURL)};}catch(e){return {source:registryURL,kind:"external_hint",state:"unavailable",error:e.message,rows:[]};}})(),
+    ...documentSources.map(async config=>{
+      const base={source:config.url,provider:config.provider,kind:"official_document"};
+      try{
+        const markdown=await fetchBody(config.url,"text/markdown,text/plain");
+        return {...base,state:"available",rows:documentHints(markdown,config)};
+      }catch(e){return {...base,state:"unavailable",error:e.message,rows:[]};}
+    }),
     ...endpoints.map(async ep=>{const secret=process.env[ep.env];const base={source:ep.url.split("?")[0],provider:ep.provider,kind:"official_api"};
       if(!secret)return {...base,state:"not_configured",rows:[]};
       try{return {...base,state:"available",rows:await official(ep,secret)};}catch(e){return {...base,state:"unavailable",error:e.message,rows:[]};}

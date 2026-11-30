@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/model-pricing.json"
 TARGET = ROOT / "api/v1/models.json"
+CANDIDATES = ROOT / "data/model-candidates/queue.json"
 SCHEMA_VERSION = "1.6"
 
 
@@ -23,6 +24,14 @@ def expected_snapshot() -> bytes:
         raise ValueError("Public catalog is empty or contains duplicate model IDs")
     if any(not m["official_sources"] or not m["provenance"]["verified_at"] or not m["provenance"]["evidence"] for m in models):
         raise ValueError("Public catalog has missing source evidence")
+    candidate_ids = {
+        candidate["observed_identity"]["provider_native_id"]
+        for candidate in json.loads(CANDIDATES.read_text(encoding="utf-8"))["candidates"]
+        if candidate["change_type"] == "new_model" and candidate["review"]["status"] != "approved"
+    }
+    public_ids = {identifier for model in models for identifier in (model["model_id"], *model.get("aliases", []))}
+    if public_ids & candidate_ids:
+        raise ValueError(f"Unapproved candidates in public API: {sorted(public_ids & candidate_ids)}")
     return raw
 
 

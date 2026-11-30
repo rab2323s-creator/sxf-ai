@@ -89,7 +89,8 @@
     if (!effective) return null;
     const r = effective.rates;
     const quantity = pricingQuantity(model);
-    const cachedRate = r.cached_input ?? r.input;
+    if (!Number.isFinite(r.input) || !Number.isFinite(r.output) || (cached > 0 && !Number.isFinite(r.cached_input))) return null;
+    const cachedRate = r.cached_input ?? 0;
     return {
       total: input / quantity * r.input +
         cached / quantity * cachedRate +
@@ -117,7 +118,7 @@
       const rates = p.rates || {};
       const parts = (basis.dimensions || []).map(key => {
         const label = key.replaceAll("_", " ");
-        return Number.isFinite(Number(rates[key])) ? rate(rates[key]) + " " + label : null;
+        return Number.isFinite(rates[key]) ? rate(rates[key]) + " " + label : null;
       }).filter(Boolean);
       return parts.length ? parts.join(" · ") + " " + (basis.display_unit || "") : (model.pricing_status || "not-published");
     }

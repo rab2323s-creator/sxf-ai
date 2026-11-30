@@ -47,15 +47,27 @@
 
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewDue} = window.SXFPricing;
+  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewDue, rateReview, serviceTiersFor} = window.SXFPricing;
   const scopeSelect=document.getElementById("pricingScope"), scopeField=document.getElementById("pricingScopeField");
+  const serviceSelect=document.getElementById("pricingServiceTier"), serviceField=document.getElementById("pricingServiceTierField");
+  const rateSource=document.getElementById("pricingRateSource"), nativeSource=document.getElementById("pricingNativeSource");
+  const showSource=(link,url)=>{
+    link.hidden=!url;
+    if(url)link.href=url;
+    else link.removeAttribute("href");
+  };
   const comparison=document.getElementById("pricingComparison");
   const nativeModel=document.getElementById("pricingNativeModel"), nativeDimension=document.getElementById("pricingNativeDimension"), nativeUnits=document.getElementById("pricingNativeUnits");
   const option=(value,label)=>{const node=document.createElement("option");node.value=value;node.textContent=label;return node;};
   const syncScope=()=>{
     if(!scopeSelect||!scopeField)return;
     const model=byId.get(modelSelect.value), prior=scopeSelect.value;
-    const scopes=scopesFor(model);
+    const service=serviceSelect.value;
+    const available=serviceTiersFor(model);
+    serviceSelect.replaceChildren(...available.map(tier=>option(tier,tier)));
+    serviceSelect.value=available.includes(service)?service:"Standard";
+    serviceField.hidden=available.length===1;
+    const scopes=serviceSelect.value==="Standard"?scopesFor(model):[];
     scopeSelect.replaceChildren(...scopes.map(s=>option(s.scope,s.scope+" · "+s.regions.join(", "))));
     if(scopes.some(s=>s.scope===prior))scopeSelect.value=prior;
     else if(scopes.some(s=>s.scope==="Global"))scopeSelect.value="Global";
@@ -66,13 +78,13 @@
     comparison.replaceChildren();
     const ranked=[];
     for(const model of catalog.models||[]){
-      if(model.lifecycle?.status!=="current"||reviewDue(model)||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
+      if(model.lifecycle?.status!=="current"||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
       if(scopesFor(model).length && scopeSelect?.value && scopeSelect.value!=="Global")continue;
       const quote=tokenQuote(model,{...workload,scope:"Global"});
-      if(quote.ok)ranked.push({model,total:quote.total*count,snapshot:quote.snapshot});
+      if(quote.ok&&!quote.reviewRequired)ranked.push({model,total:quote.total*count,snapshot:quote.snapshot});
     }
     ranked.sort((a,b)=>a.total-b.total||a.model.model.localeCompare(b.model.model));
-    if(!ranked.length){comparison.textContent="No recently checked, compatible Global or Standard model for this workload.";return;}
+    if(!ranked.length){comparison.textContent="No recently checked, compatible Global model for the selected service tier for this workload.";return;}
     for(const entry of ranked.slice(0,8)){
       const line=document.createElement("div"),name=document.createElement("a"),amount=document.createElement("strong");
       name.href=entry.model.sxf_url;name.textContent=entry.model.model+(entry.snapshot?" · snapshot":"");
@@ -83,14 +95,22 @@
     if(!nativeModel||!nativeDimension)return;
     const model=byId.get(nativeModel.value), total=document.getElementById("pricingNativeTotal"), basis=document.getElementById("pricingNativeBasis"), note=document.getElementById("pricingNativeNote");
     if(!model){total.textContent="—";return;}
-    if(reset)nativeDimension.replaceChildren(...model.pricing_basis.dimensions.map(d=>option(d,d.replaceAll("_"," "))));
-    basis.textContent=model.pricing_basis.display_unit;
+    const options = [];
+    if(model.pricing_basis.meter!=="tokens"&&model.pricing?.standard?.length){
+      options.push(...model.pricing_basis.dimensions.map(d=>option(d,d.replaceAll("_"," "))));
+    }
+    options.push(...(model.media_billing?.dimensions||[]).map(d=>option(d.id,d.label)));
+    if(reset)nativeDimension.replaceChildren(...options);
     const units=nativeUnits.value===""?NaN:Number(nativeUnits.value);
-    const result=nativeQuote(model,{date:pricingDate.value||utcToday(),dimension:nativeDimension.value,units});
+    const dimension=nativeDimension.value, date=pricingDate.value||utcToday();
+    const media=model.media_billing?.dimensions?.find(d=>d.id===dimension);
+    const result=media ? window.SXFMedia.quote(model,{date,dimension,units}) : nativeQuote(model,{date,dimension,units});
+    basis.textContent=media?media.label+" · "+media.unit:model.pricing_basis.display_unit;
+    showSource(nativeSource,media?model.media_billing.source_url:model.provenance.evidence.pricing);
     total.textContent=result.ok?money(result.total):"—";
-    note.textContent=(result.ok?rateMoney(result.rate)+" "+result.displayUnit+". Published dimension only; additional charges are excluded.":result.message)+
-      (reviewDue(model)?" Reverification required.":"")+(model.lifecycle?.status==="deprecated"?" Historical model.":"")+
-      (model.notes?.length?" "+model.notes[0]:"");
+    note.textContent=(result.ok ? [result.label,rateMoney(result.rate)+" "+result.displayUnit,
+      "Individual billing charge."].filter(Boolean).join(" · ") : result.message)+
+      (!media&&reviewDue(model)?" Reverification required.":"")+(model.lifecycle?.status==="deprecated"?" Historical model.":"");
   };
 
   const updateFilters = () => {
@@ -156,10 +176,11 @@
     const count=requests?.value===""?NaN:Number(requests?.value||1);
     const date=pricingDate.value||utcToday();
     const validCount=Number.isSafeInteger(count)&&count>=1&&count<=1000000000;
-    const workload={date,input,cached,cacheWrite,cacheWriteKind:cacheWriteKind.value,output};
+    const workload={date,input,cached,cacheWrite,cacheWriteKind:cacheWriteKind.value,output,serviceTier:serviceSelect.value};
     const quote=tokenQuote(model,{...workload,scope:scopeSelect?.value});
     if(validCount&&values.every(n=>Number.isSafeInteger(n)&&n>=0))renderComparison(workload,count);
     else if(comparison)comparison.textContent="Enter valid workload quantities.";
+    showSource(rateSource,quote.ok&&validCount?quote.sourceUrl:null);
     if(!quote.ok||!validCount){
       for(const node of [totalNode,monthly,inputCostNode,cachedCostNode,cacheWriteCostNode,outputCostNode])if(node)node.textContent="—";
       rateProfileNode.textContent=validCount?quote.message:"Monthly request count must be a whole number between 1 and 1 billion.";
@@ -174,10 +195,10 @@
       ...(cacheWrite>0?["Cache write "+rateMoney(rates[workload.cacheWriteKind])+" "+pricingDisplayUnit(model)]:[]),
       "Output "+rateMoney(rates.output)+" "+pricingDisplayUnit(model)].join(" · ");
     const warnings=[];
-    if(quote.reviewRequired)warnings.push("Last recorded verification: "+model.provenance?.verified_at+". Reverification required; estimate is not confirmed current pricing.");
+    if(quote.reviewRequired)warnings.push("Last recorded verification: "+quote.checked+". Reverification required; estimate is not confirmed current pricing.");
     if(model.lifecycle?.status==="deprecated")warnings.push("Historical model; verify routing and billing before use.");
     if(snapshot)warnings.push("Undated observed tier snapshot, not a historically or prospectively confirmed price.");
-    if(long)warnings.push("Long-context pricing applies to the entire request at the documented threshold of "+longRule.threshold_input_tokens.toLocaleString()+" tokens.");
+    if(long&&longRule)warnings.push("Long-context pricing applies to the entire request at the documented threshold of "+longRule.threshold_input_tokens.toLocaleString()+" tokens.");
     if(model.context_window==null||model.max_output==null)warnings.push("Some workload limits are not published.");
     warningNode.hidden=!warnings.length;warningNode.textContent=warnings.join(" ");
   };
@@ -218,20 +239,23 @@
       const expired=Boolean(node.dataset.until && today>node.dataset.until && !period);
       const stale=today>=node.dataset.due;
       let state=node.textContent.split(" · ")[0];
-      if(model && period && node.dataset.from!==period.start && model.pricing_status==="official-paid"){
+      const blocked=dimension=>model&&rateReview(model,dimension,today);
+      const review=model?.rate_reviews?.some(item=>today>=item.observed_at);
+      if(model && period && (node.dataset.from!==period.start||review) && model.pricing_status==="official-paid"){
         const basis=model.pricing_basis;
         const labels=basis.meter==="tokens"
-          ? [period.input,period.cached_input,period.output].map(rateMoney)
-          : [rateMoney(period.rates?.[basis.dimensions[0]])+" "+basis.display_unit,"—","—"];
+          ? ["input","cached_input","output"].map(key=>blocked(key)?"Under review":rateMoney(period[key]))
+          : [blocked(basis.dimensions[0])?"Under review":rateMoney(period.rates?.[basis.dimensions[0]])+" "+basis.display_unit,"—","—"];
         labels.forEach((label,index)=>{row.cells[4+index].textContent=label;});
         state="Checked";
       } else if(expired){
         for(const cell of [...row.cells].slice(4,7))cell.textContent="—";
       }
-      if(row.dataset.lifecycle==="deprecated")state="Historical";
+      if(review)state="Rates under review";
+      else if(row.dataset.lifecycle==="deprecated")state="Historical";
       else if(expired)state="Expired snapshot";
       else if(stale && state!=="No active rate")state="Review required";
-      node.dataset.state=expired?"expired":stale?"review":"checked";
+      node.dataset.state=expired?"expired":stale||review?"review":"checked";
       node.textContent=state+" · "+node.dataset.checked;
     }
   };
@@ -277,6 +301,7 @@
   }
   modelSelect.addEventListener("change",()=>{syncScope();updateCalculator();});
   scopeSelect?.addEventListener("change",updateCalculator);
+  serviceSelect.addEventListener("change",()=>{syncScope();updateCalculator();});
   nativeModel?.addEventListener("change",()=>updateNative(true));
   nativeDimension?.addEventListener("change",()=>updateNative());
   nativeUnits?.addEventListener("input",()=>updateNative());
@@ -308,7 +333,7 @@
       refreshVerification();
       pricingDate.value = utcToday();
       populateModels(data.models || []);
-      if(nativeModel){nativeModel.replaceChildren(...data.models.filter(m=>m.pricing_status==="official-paid"&&m.pricing_basis.meter!=="tokens"&&m.pricing?.standard?.length).map(m=>option(m.model_id,m.model+" · "+m.provider)));updateNative(true);}
+      if(nativeModel){nativeModel.replaceChildren(...data.models.filter(m=>m.pricing_status==="official-paid"&&(m.media_billing||m.pricing_basis.meter!=="tokens"&&m.pricing?.standard?.length)).map(m=>option(m.model_id,m.model+" · "+m.provider)));updateNative(true);}
       updateCalculator();
       updateFilters();
     })
