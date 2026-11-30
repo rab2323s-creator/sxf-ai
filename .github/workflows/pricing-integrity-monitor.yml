@@ -9,6 +9,8 @@ on:
       - "data/model-catalog/**"
       - "data/model-candidates/**"
       - "scripts/pricing_integrity_monitor.py"
+      - "scripts/verify_official_openai_prices.cjs"
+      - "tests/test_official_openai_prices.cjs"
       - "scripts/pricing_data_engine.cjs"
       - "scripts/pricing_discovery_sources.cjs"
       - "scripts/run_pricing_data_engine.cjs"
@@ -71,6 +73,10 @@ jobs:
         with:
           path: .pricing-monitor
           key: sxf-pricing-observations-v2-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify official OpenAI Standard price values
+        run: |
+          node tests/test_official_openai_prices.cjs
+          node scripts/verify_official_openai_prices.cjs .pricing-monitor/official-openai-prices.json
       - name: Collect external price observations
         continue-on-error: true
         run: |
@@ -92,6 +98,7 @@ jobs:
           name: official-pricing-review
           path: |
             .pricing-monitor/report.json
+            .pricing-monitor/official-openai-prices.json
             .pricing-monitor/data-engine.json
             .pricing-monitor/pending-candidates.json
           retention-days: 30
