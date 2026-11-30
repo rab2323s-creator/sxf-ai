@@ -1241,6 +1241,28 @@
           "minute"
         ],
         "display_unit": "per minute"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://developers.openai.com/api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "active_audio_minutes",
+            "label": "Active voice session",
+            "unit": "active minutes",
+            "quantity": 1,
+            "rate": 0.05,
+            "discrete": false
+          },
+          {
+            "id": "standby_audio_minutes",
+            "label": "Standby voice session",
+            "unit": "standby minutes",
+            "quantity": 1,
+            "rate": 0.02,
+            "discrete": false
+          }
+        ]
       }
     },
     {
@@ -2222,6 +2244,52 @@
       },
       "lifecycle": {
         "status": "current"
+      },
+      "media_billing": {
+        "observed_at": "2026-11-30",
+        "source_url": "https://developers.openai.com/api/docs/pricing",
+        "dimensions": [
+          {
+            "id": "audio_input_tokens",
+            "label": "Audio input",
+            "unit": "audio tokens",
+            "quantity": 1000000,
+            "rate": 32,
+            "discrete": true
+          },
+          {
+            "id": "audio_cached_tokens",
+            "label": "Cached audio input",
+            "unit": "audio tokens",
+            "quantity": 1000000,
+            "rate": 0.4,
+            "discrete": true
+          },
+          {
+            "id": "audio_output_tokens",
+            "label": "Audio output",
+            "unit": "audio tokens",
+            "quantity": 1000000,
+            "rate": 64,
+            "discrete": true
+          },
+          {
+            "id": "image_input_tokens",
+            "label": "Image input",
+            "unit": "image tokens",
+            "quantity": 1000000,
+            "rate": 5,
+            "discrete": true
+          },
+          {
+            "id": "image_cached_tokens",
+            "label": "Cached image input",
+            "unit": "image tokens",
+            "quantity": 1000000,
+            "rate": 0.5,
+            "discrete": true
+          }
+        ]
       }
     },
     {
