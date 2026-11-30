@@ -87,3 +87,23 @@ for(const [dimension,rate] of Object.entries({audio_input_tokens:32,audio_cached
 }
 assert.equal(media.quote(model("gpt-live-1"),{date:"2026-12-30",today:"2026-12-30",dimension:"standby_audio_minutes",units:1}).ok,false);
 console.log("PASS: OpenAI observed live and realtime modality charges");
+
+// Public metadata describes the implemented pricing explorer, not a blanket exclusion.
+const publicApi=JSON.parse(fs.readFileSync("api/v1/models.json","utf8"));
+assert.deepEqual(publicApi,data);
+const contract=data.calculator_policy.pricing_explorer;
+assert.deepEqual(new Set(contract.token_service_tiers),new Set(["Standard","Batch","Flex","Fast","Priority","Ultrafast"]));
+assert.deepEqual(new Set(contract.cache_write_dimensions),new Set(["cache_write","cache_write_5m","cache_write_1h","cache_write_12h"]));
+for(const m of data.models){
+ for(const tier of policy.serviceTiersFor(m))assert.ok(contract.token_service_tiers.includes(tier),tier);
+}
+assert.equal(contract.non_standard_scope,"Global");
+assert.equal(contract.standard_tiered_scopes,true);
+assert.equal(contract.native_standard_rates,true);
+assert.equal(contract.media_billing_dimensions,true);
+assert.equal(contract.cache_storage_charges,false);
+assert.equal(contract.variable_time_of_day_pricing,false);
+assert.ok(data.calculator_excludes.some(s=>s.includes("Prompt-cache storage charges")));
+assert.ok(!data.calculator_excludes.some(s=>/^Batch, Flex|^Prompt-cache write and|^Regional or data-residency uplifts$/.test(s)));
+assert.ok(data.calculator_policy.rule.includes("not a universal quote-availability guarantee"));
+console.log("PASS: public API calculator metadata agrees with supported quote paths");

@@ -43,3 +43,7 @@ After deployment, GET https://sxf.si/api/v1/models.json returns the canonical ca
 - The monitor keeps independent fingerprints for primary and fallback sources. Public provider model documents provide review hints distinct from third-party discovery and authenticated inventory. Stored observations never edit the published catalog.
 
 See the [V1 source review](pricing-v1-source-review.md) for all catalog records and candidate dispositions.
+
+## API calculator capability metadata
+
+The API v1 and catalog expose the same `calculator_policy.pricing_explorer` capability description. `calculator_eligible` retains its existing Standard token-calculator meaning and does not guarantee a current quote. The pricing explorer accepts explicitly documented Standard regional/tiered token rates, selected Global Batch, Flex, Fast, Priority and Ultrafast rates, supported cache-write token dimensions, native-unit Standard charges and observed specialist media dimensions. Each quote still requires a compatible model, documented rate, date, scope and quantity. Cache storage, time-of-day variable pricing, unlisted add-on charges and undocumented uplifts are not included. Other calculators and comparisons may support a narrower Standard-only workload. No rate, verification date or eligibility flag is changed by this metadata correction.
