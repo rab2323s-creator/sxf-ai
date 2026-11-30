@@ -85,6 +85,11 @@ jobs:
         run: |
           node tests/test_official_anthropic_google_prices.cjs
           node scripts/verify_official_anthropic_google_prices.cjs .pricing-monitor/official-anthropic-google-prices.json
+      - name: Install pinned browser for dynamic pricing verification
+        continue-on-error: true
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
       - name: Verify official DeepSeek xAI and Mistral price values
         run: |
           python tests/test_official_deepseek_xai_mistral_prices.py
