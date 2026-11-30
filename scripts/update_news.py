@@ -1591,7 +1591,17 @@ def compare_decision_items(model_ids):
     left_cost = compare_workload_cost(left["model_id"])
     right_cost = compare_workload_cost(right["model_id"])
     if left_cost is not None and right_cost is not None:
-        if abs(left_cost - right_cost) < 1e-12:
+        today = datetime.now(timezone.utc).date()
+        needs_review = []
+        for model in models:
+            checked = date.fromisoformat(model["provenance"]["verified_at"])
+            if checked > today or (today - checked).days >= review_interval(model)[1]:
+                needs_review.append(model["model"])
+        if needs_review:
+            text = (f'Reverification required for {", ".join(needs_review)}. For 100K uncached input + 10K output tokens, '
+                    f'the provisional estimates are {catalog_money(left_cost)} and {catalog_money(right_cost)}, respectively. '
+                    'No confirmed cost winner.')
+        elif abs(left_cost - right_cost) < 1e-12:
             text = f'For 100K uncached input + 10K output tokens, both calculate to {catalog_money(left_cost)} at the catalog verification date.'
         else:
             cheaper = left if left_cost < right_cost else right
@@ -10160,7 +10170,7 @@ def compare_index_html(items):
       </section>
 
       <section class="model-reference-lower shell compare-hub-faq"><div class="model-sources"><p class="eyebrow">DATA LAYER</p><a href="/data/model-pricing.json"><span>Canonical model database</span><b>↗</b></a><a href="/data/model-comparisons.json"><span>Curated comparison registry</span><b>↗</b></a><a href="/data/model-history.json"><span>Append-only model history</span><b>↗</b></a><a href="/models/pricing/"><span>Pricing database & calculator</span><b>↗</b></a></div><div class="model-faq"><p class="eyebrow">COMPARE FAQ</p>{faq_html}</div></section>
-    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-rc" defer></script><script src="/compare/compare.js" defer></script></body></html>'''
+    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script><script src="/compare/compare.js?v=20261130-v1-final" defer></script></body></html>'''
 
 
 def gpt6_comparison_html(items):
@@ -11541,9 +11551,9 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261130-v1-rc" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script>
       <script src="/assets/pricing-media.js?v=20261130-v1-rc" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130-v1-rc" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261130-v1-final" defer></script>
     </body></html>'''
 
 

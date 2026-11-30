@@ -51,7 +51,7 @@
         }
       }
     }
-    return {rates, long, longRule};
+    return {rates, long, longRule, reviewRequired: reviewDue(model)};
   };
   const formatRate = value => {
     if (value == null || value === "") return "—";
@@ -74,6 +74,7 @@
     return !isoDate(today) || !isoDate(checked) || !days || checked>today ||
       Date.parse(today)-Date.parse(checked)>=days*86400000;
   };
+  const reviewWarning = "Reverification required. Treat this as a provisional estimate.";
   const tokenQuote = (model, options) => {
     const {date, input, cached=0, cacheWrite=0, cacheWriteKind="cache_write", output, scope, serviceTier="Standard", today=utcToday()}=options;
     const error=(message)=>({ok:false,message});
@@ -164,11 +165,11 @@
     if(!basis.dimensions.includes(dimension)||!Number.isFinite(rate)||rate<0||
        !Number.isFinite(basis.quantity)||basis.quantity<=0) return {ok:false,message:"No published rate for this dimension and date."};
     const total=units/basis.quantity*rate;
-    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period}:
+    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,reviewRequired:reviewDue(model)}:
       {ok:false,message:"Workload cost exceeds numeric limits."};
   };
   const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, serviceTiersFor, canQuoteTokens,
-    rateReview, reviewedRates, reviewInterval, reviewDue, tokenQuote, nativeQuote});
+    rateReview, reviewedRates, reviewInterval, reviewDue, reviewWarning, tokenQuote, nativeQuote});
   if (root) root.SXFPricing = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null));

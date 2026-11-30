@@ -126,6 +126,36 @@ try:
         assert page.get_by_role("table").count() == 1
         assert page.locator("[data-pricing-row]").count() == 100
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://sxf.si/models/pricing/"
+        page = browser.new_page()
+        page.clock.set_fixed_time(datetime(2026, 11, 30, tzinfo=timezone.utc))
+        catalog = json.loads((ROOT / "data/model-pricing.json").read_text())
+        fixtures = []
+        for model_id, name, checked, rate in (
+            ("gpt-6-sol", "Cheaper stale rate", "2026-10-31", 1),
+            ("gpt-6-astra", "Fresh rate", "2026-11-30", 2),
+        ):
+            model = next(m for m in catalog["models"] if m["model_id"] == model_id)
+            model["model"], model["provenance"]["verified_at"] = name, checked
+            model["pricing"]["standard"] = [{"start": "2026-01-01", "end": None, "input": rate, "output": rate}]
+            fixtures.append(model)
+        catalog["models"] = fixtures
+        page.route("**/data/model-pricing.json", lambda route: route.fulfill(json=catalog))
+        page.goto(origin + "/tools/ai-model-cost-calculator/", wait_until="domcontentloaded")
+        page.locator("#costModel option").first.wait_for(state="attached")
+        page.locator("#costModel").select_option("gpt-6-sol")
+        page.locator("#compareModel").select_option("gpt-6-astra")
+        assert "Reverification required" in page.locator("#calculatorWarning").inner_text()
+        assert page.locator("#comparisonPrimaryCost").inner_text() == "$0.11"
+        assert page.locator("#comparisonDelta").inner_text() == "—"
+        assert page.locator("#lowestCostModel").inner_text() == "Fresh rate"
+        assert "Fresh rate" in page.locator("#allModelsRows tr").first.inner_text()
+        assert "Reverification required" in page.locator("#allModelsRows tr").last.inner_text()
+        page.locator("#billingDate").fill("2026-06-01")
+        assert page.locator("#comparisonPrimaryCost").inner_text() == "$0.11"
+        page.clock.set_fixed_time(datetime(2026, 12, 30, tzinfo=timezone.utc))
+        page.locator("#billingDate").fill("2026-06-02")
+        assert page.locator("#lowestCostModel").inner_text() == "No confirmed comparable model"
+        page.close()
         browser.close()
 finally:
     server.shutdown()

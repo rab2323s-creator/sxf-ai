@@ -792,7 +792,7 @@ def validate_model_pricing_catalog():
     if 'fetch("/data/model-pricing.json"' not in pricing_js:
         fail("pricing calculator must load the canonical model-pricing.json dataset")
     shared_policy = (ROOT / "assets" / "pricing-policy.js").read_text(encoding="utf-8")
-    if not all(marker in pricing_js for marker in ("window.SXFPricing", "tokenQuote(model,", "nativeQuote(model,", "scopesFor(model)", "reviewDue(model)")):
+    if not all(marker in pricing_js for marker in ("window.SXFPricing", "tokenQuote(model,", "nativeQuote(model,", "scopesFor(model)", "quote.reviewRequired", "result.reviewRequired")):
         fail("pricing calculator must delegate to the shared catalog pricing engine")
     if not all(marker in shared_policy for marker in ("const tokenQuote =", "const nativeQuote =", "effectiveRates(model,date,totalInput)", "threshold_input_tokens", "const scopesFor =")):
         fail("shared pricing engine must apply dated, regional, native and long-context pricing rules")
@@ -1147,7 +1147,7 @@ def validate_compare_contracts_and_model_histories():
         'data-compare-builder',
         '/data/model-comparisons.json',
         '/data/model-pricing.json',
-        '<script src="/compare/compare.js" defer></script>',
+        '<script src="/compare/compare.js?v=20261130-v1-final" defer></script>',
     ):
         if marker_text not in hub_html:
             fail(f"compare hub missing v2 marker: {marker_text}")

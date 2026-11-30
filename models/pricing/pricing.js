@@ -47,7 +47,7 @@
 
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewDue, rateReview, serviceTiersFor} = window.SXFPricing;
+  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewWarning, rateReview, serviceTiersFor} = window.SXFPricing;
   const scopeSelect=document.getElementById("pricingScope"), scopeField=document.getElementById("pricingScopeField");
   const serviceSelect=document.getElementById("pricingServiceTier"), serviceField=document.getElementById("pricingServiceTierField");
   const rateSource=document.getElementById("pricingRateSource"), nativeSource=document.getElementById("pricingNativeSource");
@@ -110,7 +110,7 @@
     total.textContent=result.ok?money(result.total):"—";
     note.textContent=(result.ok ? [result.label,rateMoney(result.rate)+" "+result.displayUnit,
       "Individual billing charge."].filter(Boolean).join(" · ") : result.message)+
-      (!media&&reviewDue(model)?" Reverification required.":"")+(model.lifecycle?.status==="deprecated"?" Historical model.":"");
+      (result.reviewRequired?" "+reviewWarning:"")+(model.lifecycle?.status==="deprecated"?" Historical model.":"");
   };
 
   const updateFilters = () => {
@@ -195,7 +195,7 @@
       ...(cacheWrite>0?["Cache write "+rateMoney(rates[workload.cacheWriteKind])+" "+pricingDisplayUnit(model)]:[]),
       "Output "+rateMoney(rates.output)+" "+pricingDisplayUnit(model)].join(" · ");
     const warnings=[];
-    if(quote.reviewRequired)warnings.push("Last recorded verification: "+quote.checked+". Reverification required; estimate is not confirmed current pricing.");
+    if(quote.reviewRequired)warnings.push("Last recorded verification: "+quote.checked+". "+reviewWarning);
     if(model.lifecycle?.status==="deprecated")warnings.push("Historical model; verify routing and billing before use.");
     if(snapshot)warnings.push("Undated observed tier snapshot, not a historically or prospectively confirmed price.");
     if(long&&longRule)warnings.push("Long-context pricing applies to the entire request at the documented threshold of "+longRule.threshold_input_tokens.toLocaleString()+" tokens.");

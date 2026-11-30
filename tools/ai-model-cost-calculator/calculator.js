@@ -90,7 +90,7 @@
 
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {tokenQuote, rateReview, utcToday} = window.SXFPricing;
+  const {tokenQuote, rateReview, reviewWarning, utcToday} = window.SXFPricing;
 
   const estimate = (model, date, input, cached, output) => {
     if (!isTokenCalculatorModel(model)) return {ok: false, message: "No compatible Standard token rate."};
@@ -139,6 +139,7 @@
 
   const warningsFor = (model, estimateResult, input, cached, output) => {
     const warnings = [];
+    if (estimateResult?.reviewRequired) warnings.push(reviewWarning);
     const totalInput = input + cached;
     if (estimateResult?.long) {
       warnings.push("Long-context pricing is active because total input exceeds " + Number(estimateResult.longRule.threshold_input_tokens).toLocaleString() + " tokens. The stored multiplier applies to the request.");
@@ -208,6 +209,15 @@
       return;
     }
 
+    if (primaryEstimate.reviewRequired || secondaryEstimate.reviewRequired) {
+      comparisonDeltaLabel.textContent = "Reverification required";
+      comparisonDelta.textContent = "—";
+      const names = [primaryEstimate.reviewRequired && primaryModel.model,
+        secondaryEstimate.reviewRequired && secondaryModel.model].filter(Boolean).join(", ");
+      comparisonMonthlyDelta.textContent = names + ": " + reviewWarning;
+      return;
+    }
+
     const difference = secondaryEstimate.total - primaryEstimate.total;
     const absolute = Math.abs(difference);
     const monthly = absolute * monthlyRequests;
@@ -232,16 +242,14 @@
     const rows = (catalog.models || []).map(model => {
       const quote = estimate(model, date, input, cached, output);
       return {
-        model, result: quote.ok ? quote : null, eligible: quote.ok,
-        status: quote.ok ? (quote.long ? "Long-context rate" : "Comparable") : quote.message
+        model, result: quote.ok ? quote : null, eligible: quote.ok && !quote.reviewRequired,
+        status: !quote.ok ? quote.message : quote.reviewRequired ? reviewWarning : quote.long ? "Long-context rate" : "Comparable"
       };
     });
 
     rows.sort((a, b) => {
       if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
-      if (!a.result && !b.result) return a.model.model.localeCompare(b.model.model);
-      if (!a.result) return 1;
-      if (!b.result) return -1;
+      if (!a.eligible) return a.model.model.localeCompare(b.model.model);
       return a.result.total - b.result.total || a.model.model.localeCompare(b.model.model);
     });
 
@@ -282,8 +290,8 @@
       lowestCostModel.textContent = cheapest.model.model;
       lowestCostValue.textContent = money(cheapest.result.total) + " / request · " + money(cheapest.result.total * monthlyRequests) + " at this monthly volume";
     } else {
-      lowestCostModel.textContent = "No comparable model";
-      lowestCostValue.textContent = "This workload exceeds the stored limits or has no valid Standard price for the selected date.";
+      lowestCostModel.textContent = "No confirmed comparable model";
+      lowestCostValue.textContent = "A valid Standard price within its verification window is required for this workload.";
     }
     allModelsVolumeHeading.textContent = volumeMode === "monthly" ? "Monthly cost" : "30-day cost";
   };

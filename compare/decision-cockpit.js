@@ -36,6 +36,7 @@
     if (!task.ok){output("Review workload inputs",escapeHtml(task.error),"","Results are withheld until inputs are valid.");return;}
     const warnings=[engines.capacityWarnings(left,task),engines.capacityWarnings(right,task)];
     const priced=[left,right].map((m,i)=> warnings[i].length ? {available:false,reason:"Exceeds model limits"}:engines.pricing(m,task,window.SXFPricing.utcToday()));
+    const needsReview=priced.some(p=>p.reviewRequired);
     const pairs=engines.benchmarkPairs(evals,left.model_id,right.model_id);
     const cfgMatches=pairs.filter(p=>!p.configurationDiffers);
     const chosen=goals[goal.value]||goals.budget;
@@ -45,7 +46,10 @@
     const evidenceLabel = comparable.length >= 3 ? "Multi-test evidence" : comparable.length ? "Limited evidence" : "Insufficient comparable evidence";
     let title="",desc="";
     if(goal.value==="budget"){
-      if(priced.every(p=>p.available)){
+      if(needsReview){
+        title="No confirmed cost winner";
+        desc=window.SXFPricing.reviewWarning;
+      }else if(priced.every(p=>p.available)){
         const delta=priced[0].monthly-priced[1].monthly;
         title=Math.abs(delta)<1e-8?"Comparable direct cost":"Lower estimated direct cost";
         desc=Math.abs(delta)<1e-8?"Both models have equal estimated direct-token costs for this workload.":
@@ -61,7 +65,7 @@
     }
     const priceCard=(m,i)=>{
       const p=priced[i];
-      return cell(escapeHtml(m.model)+(i===0?" · A":" · B"),p.available?money(p.monthly)+"/mo":"Unavailable",p.available?"Direct tokens · "+(p.long?"long-context":"standard")+" pricing":escapeHtml(p.reason||"Unavailable"));
+      return cell(escapeHtml(m.model)+(i===0?" · A":" · B"),p.available?money(p.monthly)+"/mo":"Unavailable",p.reviewRequired?window.SXFPricing.reviewWarning:p.available?"Direct tokens · "+(p.long?"long-context":"standard")+" pricing":escapeHtml(p.reason||"Unavailable"));
     };
     const shown=useful.slice(0,4);
     const evidenceCards=shown.map(p=>{
@@ -77,7 +81,7 @@
     const evidenceCoverage = cell("Task evidence confidence",evidenceLabel,
       comparable.length+" matched-configuration independent observations for "+escapeHtml(chosen.label)+
       "; "+(relevant.length-comparable.length)+" with differing configurations. Benchmark categories without matched evidence are excluded.");
-    const factCards=cell("Price evidence",priced.every(p=>p.available)?"Both available":"Incomplete","Catalog dated "+escapeHtml(catalog.source_verified||"unknown"))+
+    const factCards=cell("Price evidence",needsReview?"Reverification required":priced.every(p=>p.available)?"Both available":"Incomplete","Catalog dated "+escapeHtml(catalog.source_verified||"unknown"))+
       cell("Independent measurements",String(pairs.length)+" shared","Only same benchmark and evaluation group are paired")+
       cell("Matching configurations",String(cfgMatches.length)+" observations","Different reasoning effort / fallback is kept separate");
     output(title,desc,priceCard(left,0)+priceCard(right,1)+factCards+capabilityComparison+evidenceCoverage+

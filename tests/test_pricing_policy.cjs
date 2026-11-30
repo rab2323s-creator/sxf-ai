@@ -42,9 +42,9 @@ for (const js of ["models/pricing/pricing.js","tools/ai-model-cost-calculator/ca
  assert.match(content,/\{cache:\s*"no-store"\}/);
 }
 const assetVersions = {
- "compare/index.html": "20261130-v1-rc",
- "models/pricing/index.html": "20261130-v1-rc",
- "tools/ai-model-cost-calculator/index.html": "20261130-v1-rc"
+ "compare/index.html": "20261130-v1-final",
+ "models/pricing/index.html": "20261130-v1-final",
+ "tools/ai-model-cost-calculator/index.html": "20261130-v1-final"
 };
 for (const [page, version] of Object.entries(assetVersions)) {
  const html=fs.readFileSync(page,"utf8");
