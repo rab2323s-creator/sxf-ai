@@ -143,3 +143,12 @@
 .pricing-history article summary{cursor:pointer;color:var(--accent)}
 .pricing-refine{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:980px){.pricing-refine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(min-width:721px){
+  .pricing-breakdown{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pricing-breakdown div{min-width:0;overflow-wrap:anywhere}
+}
+.pricing-page .pricing-meta-strip span,.pricing-page .pricing-label,
+.pricing-page .pricing-search input::placeholder,.pricing-page .pricing-table thead th,
+.pricing-page .pricing-model-cell small,.pricing-page .pricing-table td small,
+.pricing-page .pricing-total span,.pricing-page .pricing-breakdown span{color:#8f9ba8}

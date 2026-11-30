@@ -4,7 +4,7 @@ import argparse,json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from pathlib import Path
-from pricing_integrity_monitor import observe
+from pricing_integrity_monitor import observe_pricing_document
 from validate_pricing_candidate_evidence import validate_observations
 ROOT=Path(__file__).resolve().parents[1]
 def main():
@@ -20,7 +20,7 @@ def main():
             urls.setdefault(e["url"],set()).add(c["provider"])
     ordered=sorted(urls)
     with ThreadPoolExecutor(max_workers=5) as pool:
-        results=list(pool.map(observe,ordered))
+        results=list(pool.map(observe_pricing_document,ordered))
     records=[{"url":url,"providers":sorted(urls[url]),**result} for url,result in zip(ordered,results)]
     successful={p for r in records if r.get("sha256") for p in r["providers"]}
     expected={c["provider"] for c in rows}

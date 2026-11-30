@@ -7,6 +7,9 @@
   const pricingDate = document.getElementById("pricingDate");
   const uncachedInput = document.getElementById("pricingInput");
   const cachedInput = document.getElementById("pricingCached");
+  const cacheWriteTokens = document.getElementById("pricingCacheWrite");
+  const cacheWriteKind = document.getElementById("pricingCacheWriteKind");
+  const cacheWriteCostNode = document.getElementById("pricingCacheWriteCost");
   const outputTokens = document.getElementById("pricingOutput");
   const totalNode = document.getElementById("pricingTotal");
   const inputCostNode = document.getElementById("pricingInputCost");
@@ -27,13 +30,9 @@
   const monthly = document.getElementById("pricingMonthly");
   const originalOrder = new Map(tableRows.map((row, i) => [row, i]));
   let activeProvider = "all";
+  let appliedSort = "default";
   let catalog = null;
   let byId = new Map();
-
-  const number = value => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 0;
-  };
 
   const money = value => {
     const abs = Math.abs(value);
@@ -46,12 +45,6 @@
 
   const rateMoney = value => window.SXFPricing.formatRate(value);
 
-  const isTokenCalculatorModel = model =>
-    model?.pricing_basis?.meter === "tokens" &&
-    model?.pricing_status === "official-paid" &&
-    model?.calculator_eligible === true;
-
-  const pricingQuantity = model => Number(model?.pricing_basis?.quantity || 1_000_000);
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
   const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewDue} = window.SXFPricing;
@@ -68,14 +61,14 @@
     else if(scopes.some(s=>s.scope==="Global"))scopeSelect.value="Global";
     scopeField.hidden=!scopes.length;
   };
-  const renderComparison=(date,input,cached,output,count)=>{
+  const renderComparison=(workload,count)=>{
     if(!comparison||!catalog)return;
     comparison.replaceChildren();
     const ranked=[];
     for(const model of catalog.models||[]){
       if(model.lifecycle?.status!=="current"||reviewDue(model)||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
       if(scopesFor(model).length && scopeSelect?.value && scopeSelect.value!=="Global")continue;
-      const quote=tokenQuote(model,{date,input,cached,output,scope:"Global"});
+      const quote=tokenQuote(model,{...workload,scope:"Global"});
       if(quote.ok)ranked.push({model,total:quote.total*count,snapshot:quote.snapshot});
     }
     ranked.sort((a,b)=>a.total-b.total||a.model.model.localeCompare(b.model.model));
@@ -101,12 +94,12 @@
   };
 
   const updateFilters = () => {
-    const query = (search?.value || "").trim().toLowerCase();
+    const terms = (search?.value || "").toLowerCase().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const row of tableRows) {
       const providerMatch = activeProvider === "all" || row.dataset.provider === activeProvider;
       const haystack = (row.dataset.search || "").toLowerCase();
-      const searchMatch = !query || haystack.includes(query);
+      const searchMatch = terms.every(term => haystack.includes(term));
       const matches = (control, value) => !control || control.value === "all" || control.value === value;
       const show = providerMatch && searchMatch && matches(meterFilter, row.dataset.meter)
         && matches(lifecycleFilter, row.dataset.lifecycle) && matches(statusFilter, row.dataset.status);
@@ -115,11 +108,14 @@
     }
     if (empty) empty.hidden = visible !== 0;
     if (countNode) countNode.textContent = visible + " of " + tableRows.length + " models";
+    const sort = sortFilter?.value || "default";
+    if (sort === appliedSort) return;
+    appliedSort = sort;
     const text = row => row.querySelector("th a")?.textContent || "";
     const sorted = [...tableRows].sort((a,b) => {
-      if (sortFilter?.value === "name") return text(a).localeCompare(text(b));
-      if (sortFilter?.value === "provider") return a.dataset.provider.localeCompare(b.dataset.provider) || text(a).localeCompare(text(b));
-      if (sortFilter?.value === "checked") return (b.querySelector("[data-checked]")?.dataset.checked || "").localeCompare(a.querySelector("[data-checked]")?.dataset.checked || "");
+      if (sort === "name") return text(a).localeCompare(text(b));
+      if (sort === "provider") return a.dataset.provider.localeCompare(b.dataset.provider) || text(a).localeCompare(text(b));
+      if (sort === "checked") return (b.querySelector("[data-checked]")?.dataset.checked || "").localeCompare(a.querySelector("[data-checked]")?.dataset.checked || "");
       return originalOrder.get(a)-originalOrder.get(b);
     });
     const body = tableRows[0]?.parentNode;
@@ -155,25 +151,27 @@
     if (!catalog) return;
     const model = byId.get(modelSelect.value);
     if (!model) return;
-    const values=[uncachedInput,cachedInput,outputTokens].map(el=>el.value===""?NaN:Number(el.value));
-    const [input,cached,output]=values;
+    const values=[uncachedInput,cachedInput,cacheWriteTokens,outputTokens].map(el=>el.value===""?NaN:Number(el.value));
+    const [input,cached,cacheWrite,output]=values;
     const count=requests?.value===""?NaN:Number(requests?.value||1);
     const date=pricingDate.value||utcToday();
     const validCount=Number.isSafeInteger(count)&&count>=1&&count<=1000000000;
-    const quote=tokenQuote(model,{date,input,cached,output,scope:scopeSelect?.value});
-    if(validCount&&values.every(n=>Number.isSafeInteger(n)&&n>=0))renderComparison(date,input,cached,output,count);
+    const workload={date,input,cached,cacheWrite,cacheWriteKind:cacheWriteKind.value,output};
+    const quote=tokenQuote(model,{...workload,scope:scopeSelect?.value});
+    if(validCount&&values.every(n=>Number.isSafeInteger(n)&&n>=0))renderComparison(workload,count);
     else if(comparison)comparison.textContent="Enter valid workload quantities.";
     if(!quote.ok||!validCount){
-      for(const node of [totalNode,monthly,inputCostNode,cachedCostNode,outputCostNode])if(node)node.textContent="—";
+      for(const node of [totalNode,monthly,inputCostNode,cachedCostNode,cacheWriteCostNode,outputCostNode])if(node)node.textContent="—";
       rateProfileNode.textContent=validCount?quote.message:"Monthly request count must be a whole number between 1 and 1 billion.";
       warningNode.hidden=true;return;
     }
-    const {rates,long,longRule,snapshot,total,inputCost,cachedCost,outputCost}=quote;
+    const {rates,long,longRule,snapshot,total,inputCost,cachedCost,cacheWriteCost,outputCost}=quote;
     totalNode.textContent=money(total);
     if(monthly)monthly.textContent=money(total*count);
-    inputCostNode.textContent=money(inputCost);cachedCostNode.textContent=money(cachedCost);outputCostNode.textContent=money(outputCost);
+    inputCostNode.textContent=money(inputCost);cachedCostNode.textContent=money(cachedCost);cacheWriteCostNode.textContent=money(cacheWriteCost);outputCostNode.textContent=money(outputCost);
     rateProfileNode.textContent=[quote.label,"Input "+rateMoney(rates.input)+" "+pricingDisplayUnit(model),
       "Cached "+(rates.cached_input==null?"not published":rateMoney(rates.cached_input)+" "+pricingDisplayUnit(model)),
+      ...(cacheWrite>0?["Cache write "+rateMoney(rates[workload.cacheWriteKind])+" "+pricingDisplayUnit(model)]:[]),
       "Output "+rateMoney(rates.output)+" "+pricingDisplayUnit(model)].join(" · ");
     const warnings=[];
     if(quote.reviewRequired)warnings.push("Last recorded verification: "+model.provenance?.verified_at+". Reverification required; estimate is not confirmed current pricing.");
@@ -185,8 +183,10 @@
   };
 
   filters.forEach(button => button.addEventListener("click", () => {
-    filters.forEach(item => item.classList.remove("is-active"));
-    button.classList.add("is-active");
+    filters.forEach(item => {
+      item.classList.toggle("is-active",item===button);
+      item.setAttribute("aria-pressed",String(item===button));
+    });
     activeProvider = button.dataset.pricingFilter || "all";
     updateFilters();
   }));
@@ -204,7 +204,7 @@
   });
   document.getElementById("pricingExportJSON")?.addEventListener("click",()=>{
     if(!catalog)return;
-    const visible=new Set(tableRows.filter(row=>!row.hidden).map(row=>row.querySelector("th small")?.textContent));
+    const visible=new Set(tableRows.filter(row=>!row.hidden).map(row=>row.dataset.modelId));
     const payload={...catalog,models:catalog.models.filter(m=>visible.has(m.model_id))};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download="sxf-pricing.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -213,10 +213,24 @@
     const today = utcToday();
     for (const row of tableRows) {
       const node=row.querySelector(".pricing-verification"); if(!node) continue;
-      const expired=node.dataset.until && today>node.dataset.until;
-      if(expired){for(const cell of [...row.cells].slice(4,7))cell.textContent="—";}
+      const model=byId.get(row.dataset.modelId);
+      const period=model?periodForDate(model,today):null;
+      const expired=Boolean(node.dataset.until && today>node.dataset.until && !period);
       const stale=today>=node.dataset.due;
-      const state=row.dataset.lifecycle==="deprecated"?"Historical":expired?"Expired snapshot":stale?"Review required":node.textContent.split(" · ")[0];
+      let state=node.textContent.split(" · ")[0];
+      if(model && period && node.dataset.from!==period.start && model.pricing_status==="official-paid"){
+        const basis=model.pricing_basis;
+        const labels=basis.meter==="tokens"
+          ? [period.input,period.cached_input,period.output].map(rateMoney)
+          : [rateMoney(period.rates?.[basis.dimensions[0]])+" "+basis.display_unit,"—","—"];
+        labels.forEach((label,index)=>{row.cells[4+index].textContent=label;});
+        state="Checked";
+      } else if(expired){
+        for(const cell of [...row.cells].slice(4,7))cell.textContent="—";
+      }
+      if(row.dataset.lifecycle==="deprecated")state="Historical";
+      else if(expired)state="Expired snapshot";
+      else if(stale && state!=="No active rate")state="Review required";
       node.dataset.state=expired?"expired":stale?"review":"checked";
       node.textContent=state+" · "+node.dataset.checked;
     }
@@ -231,11 +245,11 @@
       " tokens "+rateMoney(t.input)+" in / "+rateMoney(t.output)+" out").join("; ")).join(" · ");
     return (record.standard||[]).map(p=>{
       const rates=p.rates?Object.entries(p.rates).map(([k,v])=>k+" "+rateMoney(v)).join(", "):
-        ["input","cached_input","output"].filter(k=>p[k]!=null).map(k=>k+" "+rateMoney(p[k])).join(", ");
+        ["input","cached_input","cache_write","cache_write_5m","cache_write_1h","output"].filter(k=>p[k]!=null).map(k=>k+" "+rateMoney(p[k])).join(", ");
       return p.start+" → "+(p.end||"open-ended")+": "+rates;
     }).join("; ")+(record.long_context?" · "+record.long_context.condition:"") || "No recorded Standard period";
   };
-  if(historyNode)fetch("/data/model-history.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("History unavailable");return r.json();}).then(data=>{
+  const loadHistory=()=>fetch("/data/model-history.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("History unavailable");return r.json();}).then(data=>{
     const events=(data.events||[]).filter(e=>e.type!=="baseline"&&e.changes?.some(c=>c.field==="pricing")).reverse();
     if(historySelect)historySelect.append(...[...new Set(events.map(e=>e.model_id))].sort().map(id=>option(id,id)));
     const renderHistory=()=>{
@@ -253,13 +267,23 @@
     };
     historySelect?.addEventListener("change",renderHistory);renderHistory();
   }).catch(()=>{historyNode.textContent="Pricing history unavailable. The change ledger remains linked below.";});
+  if(historyNode){
+    const historyObserver=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      historyObserver.disconnect();
+      loadHistory();
+    },{rootMargin:"400px"});
+    historyObserver.observe(historyNode);
+  }
   modelSelect.addEventListener("change",()=>{syncScope();updateCalculator();});
   scopeSelect?.addEventListener("change",updateCalculator);
   nativeModel?.addEventListener("change",()=>updateNative(true));
   nativeDimension?.addEventListener("change",()=>updateNative());
   nativeUnits?.addEventListener("input",()=>updateNative());
+  pricingDate.addEventListener("input",()=>updateNative());
   pricingDate.addEventListener("change",()=>updateNative());
-  [pricingDate, uncachedInput, cachedInput, outputTokens, requests].forEach(node => {
+  cacheWriteKind.addEventListener("change",updateCalculator);
+  [pricingDate, uncachedInput, cachedInput, cacheWriteTokens, outputTokens, requests].forEach(node => {
     node?.addEventListener("input", updateCalculator);
     node?.addEventListener("change", updateCalculator);
   });
@@ -267,6 +291,7 @@
   presets.forEach(button => button.addEventListener("click", () => {
     uncachedInput.value = button.dataset.input || "0";
     cachedInput.value = button.dataset.cached || "0";
+    cacheWriteTokens.value = "0";
     outputTokens.value = button.dataset.output || "0";
     updateCalculator();
   }));
@@ -278,7 +303,9 @@
     })
     .then(data => {
       catalog = data;
+      document.getElementById("pricingExportJSON").disabled = false;
       byId = new Map((data.models || []).map(model => [model.model_id, model]));
+      refreshVerification();
       pricingDate.value = utcToday();
       populateModels(data.models || []);
       if(nativeModel){nativeModel.replaceChildren(...data.models.filter(m=>m.pricing_status==="official-paid"&&m.pricing_basis.meter!=="tokens"&&m.pricing?.standard?.length).map(m=>option(m.model_id,m.model+" · "+m.provider)));updateNative(true);}

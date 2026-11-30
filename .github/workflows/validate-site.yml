@@ -311,6 +311,7 @@ jobs:
           python tests/test_pricing_regression.py
           python tests/test_qwen_tiered_pricing.py
           python tests/test_pricing_intelligence.py
+          python tests/test_pricing_integrity_monitor.py
           node tests/test_pricing_intelligence.cjs
 
   browser:
@@ -343,8 +344,12 @@ jobs:
         run: python tests/test_ai_leaderboards_compared_browser.py
       - name: Test local LLM selector on desktop and mobile Chromium
         run: python tests/test_best_local_llms_browser.py
-      - name: Pricing Intelligence responsive and functional browser verification
-        run: python tests/test_pricing_intelligence_browser.py
+      - name: Pricing Intelligence responsive, accessibility and performance verification
+        env:
+          SXF_AXE_SCRIPT: ${{ runner.temp }}/pricing-a11y/node_modules/axe-core/axe.min.js
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pricing-a11y" --no-package-lock --no-audit --no-fund axe-core@4.10.3
+          python tests/test_pricing_intelligence_browser.py
       - name: Test Compare UI in desktop and mobile Chromium
         run: python tests/test_compare_browser.py
       - name: Test Atlas decisions, mobile and no-JavaScript experience

@@ -23,6 +23,7 @@
     });
     return ordered.find(period => date >= period.start && (!period.end || date <= period.end)) || null;
   };
+  const cacheWriteKinds = Object.freeze(["cache_write", "cache_write_5m", "cache_write_1h"]);
   const effectiveRates = (model, date, totalInput) => {
     const period = periodForDate(model, date);
     if (!period) return null;
@@ -30,7 +31,7 @@
     const longRule = model?.pricing?.long_context;
     const long = Boolean(longRule && (totalInput > Number(longRule.threshold_input_tokens) || (totalInput === Number(longRule.threshold_input_tokens) && (longRule.condition || "").includes("at or above"))));
     if (long) {
-      for (const field of ["input", "cached_input", "cache_write", "output"]) {
+      for (const field of ["input", "cached_input", ...cacheWriteKinds, "output"]) {
         if (typeof rates[field] === "number" && typeof longRule.multipliers?.[field] === "number") {
           rates[field] *= longRule.multipliers[field];
         }
@@ -50,22 +51,26 @@
   const scopesFor = model => model?.pricing?.tiered?.scopes || [];
   const canQuoteTokens = model => model?.pricing_status === "official-paid" &&
     model?.pricing_basis?.meter === "tokens" && (model.calculator_eligible === true || scopesFor(model).length > 0);
+  const reviewInterval = model => ({
+    preview: 7, current: model?.pricing_status === "official-paid" ? 30 : 45, legacy: 90, deprecated: 180
+  })[model?.lifecycle?.status];
   const reviewDue = (model, today=utcToday()) => {
     const checked=model?.provenance?.verified_at;
-    const days={preview:7,current:30,legacy:90,deprecated:180}[model?.lifecycle?.status];
+    const days=reviewInterval(model);
     return !isoDate(today) || !isoDate(checked) || !days || checked>today ||
       Date.parse(today)-Date.parse(checked)>=days*86400000;
   };
   const tokenQuote = (model, options) => {
-    const {date, input, cached=0, output, scope, today=utcToday()}=options;
+    const {date, input, cached=0, cacheWrite=0, cacheWriteKind="cache_write", output, scope, serviceTier="Standard", today=utcToday()}=options;
     const error=(message)=>({ok:false,message});
+    if(serviceTier!=="Standard") return error("No cataloged rate for the selected service tier.");
     if(!canQuoteTokens(model)) return error("No compatible published token rate.");
     if(!isoDate(date) || !isoDate(today)) return error("Select a valid UTC billing date.");
-    if(![input,cached,output].every(n=>Number.isSafeInteger(n)&&n>=0) ||
-       !Number.isSafeInteger(input+cached+output)) return error("Enter non-negative whole token counts.");
+    if(![input,cached,cacheWrite,output].every(n=>Number.isSafeInteger(n)&&n>=0) ||
+       !Number.isSafeInteger(input+cached+cacheWrite+output)) return error("Enter non-negative whole token counts.");
     const quantity=model.pricing_basis.quantity;
     if(!Number.isFinite(quantity)||quantity<=0) return error("Unknown billing quantity.");
-    const totalInput=input+cached;
+    const totalInput=input+cached+cacheWrite;
     if(Number.isFinite(model.context_window) && totalInput+output>model.context_window)
       return error("Input plus output exceeds the published context window.");
     if(Number.isFinite(model.max_output) && output>model.max_output)
@@ -95,15 +100,19 @@
     const valid=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0;
     if(!valid(rates.input)||!valid(rates.output)) return error("Input or output rate is not published.");
     if(cached>0 && !valid(rates.cached_input)) return error("No published cached-input rate for this billing period. Use uncached input instead.");
+    if(cacheWrite>0 && (!cacheWriteKinds.includes(cacheWriteKind)||!valid(rates[cacheWriteKind])))
+      return error("No published rate for the selected cache write.");
     const inputCost=input/quantity*rates.input, cachedCost=cached/quantity*(rates.cached_input??0), outputCost=output/quantity*rates.output;
-    const total=inputCost+cachedCost+outputCost;
+    const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[cacheWriteKind]:0;
+    const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");
-    return {ok:true,rates,label,long,longRule,snapshot,inputCost,cachedCost,outputCost,total,reviewRequired:reviewDue(model,today)};
+    return {ok:true,rates,label,long,longRule,snapshot,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today)};
   };
   // Native-unit quotes are estimates for the explicitly stored dimension only.
   // Never extrapolate a starting megapixel rate into a full image price.
-  const nativeQuote = (model,{date,dimension,units}) => {
-    if(model?.pricing_status!=="official-paid" || model?.pricing_basis?.meter==="tokens" ||
+  const nativeQuote = (model,{date,dimension,units,serviceTier="Standard"}) => {
+    if(serviceTier!=="Standard") return {ok:false,message:"No cataloged rate for the selected service tier."};
+    if(!isoDate(date) || model?.pricing_status!=="official-paid" || !model?.pricing_basis || model.pricing_basis.meter==="tokens" ||
        !Number.isFinite(units)||units<0) return {ok:false,message:"No compatible native-unit quote."};
     const basis=model.pricing_basis, period=periodForDate(model,date);
     const rate=period?.rates?.[dimension];
@@ -113,7 +122,7 @@
     return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period}:
       {ok:false,message:"Workload cost exceeds numeric limits."};
   };
-  const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, canQuoteTokens, reviewDue, tokenQuote, nativeQuote});
+  const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, canQuoteTokens, reviewInterval, reviewDue, tokenQuote, nativeQuote});
   if (root) root.SXFPricing = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null));

@@ -41,9 +41,14 @@ for (const js of ["models/pricing/pricing.js","tools/ai-model-cost-calculator/ca
  assert.doesNotMatch(content,/const periodForDate\s*=/);
  assert.match(content,/\{cache:\s*"no-store"\}/);
 }
-for (const page of ["compare/index.html","models/pricing/index.html","tools/ai-model-cost-calculator/index.html"]) {
+const assetVersions = {
+ "compare/index.html": "20261009-p2",
+ "models/pricing/index.html": "20261130-p4",
+ "tools/ai-model-cost-calculator/index.html": "20261009-p2"
+};
+for (const [page, version] of Object.entries(assetVersions)) {
  const html=fs.readFileSync(page,"utf8");
- assert.match(html,/\/assets\/pricing-policy\.js\?v=20261009/);
+ assert.ok(html.includes('/assets/pricing-policy.js?v='+version+'"'), page);
 }
 console.log("PASS: shared browser date selection, overlap/gap boundaries, Gemini schedule, and cache policy");
 

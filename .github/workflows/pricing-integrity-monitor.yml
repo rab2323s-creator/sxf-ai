@@ -1,12 +1,22 @@
 name: Monitor official pricing documents
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/pricing-integrity-monitor.yml"
+      - "assets/pricing-policy.js"
+      - "scripts/build_reverification_queue.py"
+      - "scripts/pricing_integrity_monitor.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/run_pricing_data_engine.cjs"
+      - "tests/test_pricing_integrity_monitor.py"
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: sxf-official-pricing-monitor
+  group: sxf-official-pricing-monitor-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   monitor:
@@ -23,12 +33,20 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .pricing-monitor
-          key: sxf-pricing-observations-v1-${{ github.run_id }}
-          restore-keys: sxf-pricing-observations-v1-
+          key: sxf-pricing-observations-v2-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            sxf-pricing-observations-v2-${{ github.ref_name }}-
+            sxf-pricing-observations-v1-
+      - name: Verify monitoring recovery offline
+        run: python tests/test_pricing_integrity_monitor.py
       - name: Observe official pricing documentation
         run: |
           python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
           mv .pricing-monitor/next.json .pricing-monitor/report.json
+      - uses: actions/cache/save@v4
+        with:
+          path: .pricing-monitor
+          key: sxf-pricing-observations-v2-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect external price observations
         continue-on-error: true
         run: |
@@ -36,18 +54,14 @@ jobs:
           python scripts/pricing_source_audit.py --output .pricing-monitor/audit.json
       - name: Build private discovery and verification queue
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENAI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OPENAI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
         run: |
           node tests/test_pricing_data_engine.cjs
           node scripts/run_pricing_data_engine.cjs .pricing-monitor/data-engine.json .pricing-monitor/report.json .pricing-monitor/audit.json
           python -c 'import json,sys; sys.path.insert(0,"scripts"); from validate_model_candidates import validate_queue; validate_queue(json.load(open(".pricing-monitor/pending-candidates.json")),json.load(open("data/model-identity/registry.json")))'
-      - uses: actions/cache/save@v4
-        with:
-          path: .pricing-monitor
-          key: sxf-pricing-observations-v1-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

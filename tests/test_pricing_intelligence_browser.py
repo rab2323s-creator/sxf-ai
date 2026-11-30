@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Responsive and functional regression for the public pricing route."""
+import csv
+import json
+import os
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,19 +17,48 @@ Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/models/pricing/"
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch()
+        browser=pw.chromium.launch(executable_path=os.environ.get("SXF_CHROMIUM_PATH"))
         for width in (320,390,768,1024,1440,1920):
             page=browser.new_page(viewport={"width":width,"height":900})
             errors=[]
+            history_requests = []
+            initial_requests = []
+            page.on("requestfinished", lambda request: initial_requests.append(request))
+            page.on("request", lambda r: history_requests.append(r.url) if r.url.endswith("/data/model-history.json") else None)
             page.on("pageerror",lambda e: errors.append(str(e)))
-            page.goto(url,wait_until="networkidle")
+            page.clock.set_fixed_time(datetime(2026, 12, 1, tzinfo=timezone.utc))
+            page.goto(url,wait_until="load")
             page.wait_for_function("document.querySelector('#pricingModel').options.length > 0")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), width
+            assert page.get_by_role("button", name="All", exact=True).get_attribute("aria-pressed") == "true"
+            assert page.locator('#pricingSearch').evaluate('el => Boolean(el.labels.length)')
+            assert page.locator("main").count() == 1
+            expired = page.locator("[data-pricing-row]").filter(has=page.get_by_text("gpt-5.6-sol", exact=True))
+            assert all(text in ("—", "Not published") for text in expired.locator(".price").all_text_contents())
+            assert not history_requests, "History must not load before the user approaches its section"
+            assert any(r.url.endswith("/data/model-pricing.json") for r in initial_requests)
+            initial_bytes = sum(r.sizes()["responseBodySize"] for r in initial_requests)
+            assert 0 < initial_bytes < 800 * 1024, (width, initial_bytes)
+            if width in (320, 1440) and os.environ.get("SXF_AXE_SCRIPT"):
+                page.add_script_tag(path=os.environ["SXF_AXE_SCRIPT"])
+                violations=page.evaluate("""async () => (await axe.run('#pricing-main', {
+                    runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}
+                })).violations.map(({id, nodes}) => [id, nodes.map(node => node.target)])""")
+                assert not violations, (width, violations)
             page.locator("#pricingSearch").fill("claude haiku")
             assert page.locator("[data-pricing-row]:visible").count()>0
             assert page.locator("[data-pricing-row]:visible").count()<10
             page.locator("[data-pricing-row]:visible details summary").first.click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), ("details",width)
+            if width in (320, 1440):
+                with page.expect_download() as exported:
+                    page.locator("#pricingExportJSON").click()
+                records=json.loads(exported.value.path().read_text())["models"]
+                assert 0 < len(records) < 10 and all("haiku" in model["model_id"] for model in records)
+                with page.expect_download() as exported:
+                    page.locator("#pricingExport").click()
+                csv_rows = list(csv.reader(exported.value.path().read_text().splitlines()))
+                assert len(csv_rows) == len(records) + 1, (csv_rows, records)
             page.locator("#pricingSearch").fill("")
             page.locator("#pricingMeter").select_option("tokens")
             assert page.locator('[data-pricing-row]:visible:not([data-meter="tokens"])').count()==0
@@ -38,6 +71,12 @@ try:
             page.locator("#pricingRequests").fill("1000")
             assert page.locator("#pricingTotal").inner_text()=="$0.6"
             assert page.locator("#pricingMonthly").inner_text()=="$600"
+            page.locator("#pricingCacheWrite").fill("10000")
+            assert page.locator("#pricingTotal").inner_text()=="$0.65"
+            assert page.locator("#pricingCacheWriteCost").inner_text()=="$0.05"
+            page.locator("#pricingCacheWriteKind").select_option("cache_write_5m")
+            assert page.locator("#pricingTotal").inner_text()=="—"
+            page.locator("#pricingCacheWrite").fill("0")
             page.locator("#pricingDate").fill("2026-12-01")
             assert page.locator("#pricingTotal").inner_text()=="—"
             assert page.locator("#pricingMonthly").inner_text()=="—"
@@ -52,9 +91,25 @@ try:
             page.locator("#pricingNativeUnits").fill("120")
             assert page.locator("#pricingNativeTotal").inner_text()=="$0.44"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), ("native",width)
+            if width in (320, 1440):
+                page.locator("#pricingHistory").scroll_into_view_if_needed()
+                page.locator("#pricingHistory article").first.wait_for()
+                assert len(history_requests) == 1
             assert not errors, (width,errors)
             page.close()
+        page = browser.new_page()
+        page.clock.set_fixed_time(datetime(2027, 1, 1, tzinfo=timezone.utc))
+        page.goto(url, wait_until="domcontentloaded")
+        page.wait_for_function("document.querySelector('#pricingModel').options.length > 0")
+        transitioned = page.locator('[data-model-id="gemini-3.8-flash"]')
+        assert transitioned.locator(".price").all_text_contents() == ["$1.50", "$0.15", "$7.50"]
+        page.close()
+        page = browser.new_page(java_script_enabled=False)
+        page.goto(url, wait_until="domcontentloaded")
+        assert page.get_by_role("table").count() == 1
+        assert page.locator("[data-pricing-row]").count() == 100
+        assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://sxf.si/models/pricing/"
         browser.close()
 finally:
     server.shutdown()
-print("PASS: six screen widths, expanded details, search, filters and dated monthly cost")
+print("PASS: six widths, accessible controls, exports, dated totals, scheduled transition, lazy history and no-JS table")

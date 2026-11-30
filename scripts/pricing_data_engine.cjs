@@ -5,7 +5,7 @@ const providerNames=Object.freeze({
   deepseek:"DeepSeek",mistral:"Mistral AI",cohere:"Cohere",
   "alibaba":"Alibaba Cloud","moonshotai":"Moonshot AI","zai":"Z.ai",minimax:"MiniMax"
 });
-const days={preview:7,current:30,legacy:90,deprecated:180};
+const {reviewInterval,reviewDue}=require("../assets/pricing-policy.js");
 const key=(provider,id)=>JSON.stringify([provider,id]);
 const normal=value=>Array.from((value||"").toLowerCase()).filter(c=>/[\p{L}\p{N}]/u.test(c)).join("");
 const validId=value=>typeof value==="string"&&value.trim()===value&&value.length>0&&value.length<=512&&!/[\u0000-\u001f\u007f]/.test(value);
@@ -78,10 +78,10 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
     if(!reasons.some(r=>r.reason===reason&&r.detail===detail))reasons.push({reason,detail});
   };
   for(const m of catalog.models){
-    const checked=m.provenance.verified_at,life=m.lifecycle.status,interval=days[life];
+    const checked=m.provenance.verified_at,life=m.lifecycle.status,interval=reviewInterval(m);
     if(!dateOnly(checked)||!interval||checked>today)throw Error("Invalid provenance: "+m.model_id);
     const age=(anchor-Date.parse(checked))/86400000;
-    if(age>=interval)task(m,"review_due",String(age)+" days since verification");
+    if(reviewDue(m,today))task(m,"review_due",String(age)+" days since verification");
     const periods=m.pricing?.standard||[];
     const active=periods.filter(p=>p.start<=today&&(!p.end||p.end>=today));
     if(active.length>1)throw Error("Overlapping active rate: "+m.model_id);
@@ -92,8 +92,10 @@ function buildReport({catalog,registry,queue,observations=[],documents={},audit=
     }
   }
   for(const [url,doc] of Object.entries(documents.observations||{})){
-    if(!["changed","unavailable"].includes(doc.state)&&!doc.pending_change)continue;
-    for(const id of doc.models||[])task(known.get(id),doc.state==="unavailable"?"document_unavailable":"document_changed",url);
+    for(const id of doc.models||[]){
+      if(doc.state==="unavailable")task(known.get(id),"document_unavailable",url);
+      if(doc.state==="changed"||doc.pending_change)task(known.get(id),"document_changed",url);
+    }
   }
   for(const row of audit.models||[]){
     if(row.audit_status==="review_difference")task(known.get(row.model_id),"external_price_difference","Not equivalent to a direct-provider rate; investigate only");

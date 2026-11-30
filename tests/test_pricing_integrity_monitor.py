@@ -4,9 +4,11 @@ import sys
 import unittest
 from pathlib import Path
 from datetime import date
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from pricing_integrity_monitor import observation_record, review_queue, fingerprint
+from pricing_integrity_monitor import (GOOGLE_PRICING, GOOGLE_PRICING_FALLBACK,
+    fingerprint, observation_record, observe_pricing_document, review_queue)
 
 
 class MonitorTests(unittest.TestCase):
@@ -42,6 +44,16 @@ class MonitorTests(unittest.TestCase):
         rows = review_queue([model], date(2026, 12, 1))
         self.assertEqual(len(rows), 1)
         self.assertTrue(rows[0]["no_active_period"])
+
+    def test_official_fallback_recovers_unreadable_primary(self):
+        with patch("pricing_integrity_monitor.observe", side_effect=[{"error": "HTTP 429"}, {"sha256": "b"}]) as fetch:
+            result = observe_pricing_document(GOOGLE_PRICING)
+        self.assertEqual(fetch.call_args_list[1].args, (GOOGLE_PRICING_FALLBACK,))
+        self.assertEqual(result["fallback_source"], GOOGLE_PRICING_FALLBACK)
+        self.assertEqual(result["primary_error"], "HTTP 429")
+        recovered = observation_record(result, {"last_successful_sha256": "a", "state": "unavailable"}, ["model"])
+        self.assertEqual(recovered["state"], "changed")
+        self.assertTrue(recovered["pending_change"])
 
     def test_empty_document_is_not_evidence(self):
         with self.assertRaises(ValueError):

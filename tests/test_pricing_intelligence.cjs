@@ -44,3 +44,17 @@ for(const m of data.models.filter(m=>m.pricing?.tiered)){
  }
 }
 console.log("PASS: explicit regional tiers, dated snapshot guard, request limits, native billing quantity and freshness");
+
+const writeQuote=(id,input,cacheWrite,cacheWriteKind)=>policy.tokenQuote(model(id),{
+ date:"2026-11-30",today:"2026-11-30",input,cacheWrite,cacheWriteKind,output:0,scope:"Global"
+});
+close(writeQuote("claude-opus-5-5",99000,1000,"cache_write_5m").total,.401);
+close(writeQuote("gpt-6-astra",271001,1000,"cache_write").total,5.44502);
+assert.equal(writeQuote("claude-haiku-5-5",99000,1000,"cache_write").ok,false);
+assert.equal(writeQuote("qwen3.5-397b-a17b",99000,1000,"cache_write").ok,false);
+assert.equal(policy.nativeQuote(model("scribe_v2"),{date:"2026-02-30",dimension:"minute",units:120}).ok,false);
+for(const serviceTier of ["Batch","Priority","Fast","Flex"]){
+ assert.equal(policy.tokenQuote(sol,{date:"2026-11-30",input:1000,output:1000,serviceTier}).ok,false);
+ assert.equal(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-30",dimension:"minute",units:120,serviceTier}).ok,false);
+}
+console.log("PASS: documented cache writes, combined input threshold and unsupported service tier rejection");

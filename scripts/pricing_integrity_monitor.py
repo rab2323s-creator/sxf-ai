@@ -15,9 +15,13 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from build_reverification_queue import review_interval
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8 * 1024 * 1024
-INTERVALS = {"preview":7,"current":30,"legacy":90,"deprecated":180}
+GOOGLE_PRICING = "https://aistudio.google.com/docs/pricing"
+GOOGLE_PRICING_FALLBACK = "https://ai.google.dev/gemini-api/docs/pricing?frmapp=yes"
+
 
 class VisibleText(HTMLParser):
     def __init__(self):
@@ -46,11 +50,11 @@ def fingerprint(raw, content_type):
         raise ValueError("No substantial readable document")
     return hashlib.sha256(text.encode()).hexdigest()
 
-def observe(url):
+def observe(url, *, accept="text/html,text/plain,application/json"):
     if urlparse(url).scheme!="https":
         return {"error":"HTTPS required"}
     try:
-        req=Request(url,headers={"User-Agent":"SXF-Pricing-Monitor/1.0","Accept":"text/html,text/plain,application/json"})
+        req=Request(url,headers={"User-Agent":"SXF-Pricing-Monitor/1.0","Accept":accept})
         with urlopen(req,timeout=25) as response:
             if urlparse(response.geturl()).scheme!="https":
                 raise ValueError("Non-HTTPS redirect")
@@ -62,15 +66,27 @@ def observe(url):
     except Exception as exc:
         return {"error":str(exc)[:300]}
 
+def observe_pricing_document(url):
+    result = observe(url)
+    if "sha256" in result or url not in {GOOGLE_PRICING, "https://ai.google.dev/gemini-api/docs/pricing"}:
+        return result
+    fallback = observe(GOOGLE_PRICING_FALLBACK, accept="text/markdown,text/plain,*/*")
+    if "sha256" in fallback:
+        return {**fallback, "fallback_source": GOOGLE_PRICING_FALLBACK, "primary_error": result["error"]}
+    return {**result, "fallback_error": fallback["error"]}
+
+
 def review_queue(models, today):
     queue=[]
+    target=today.isoformat()
     for m in models:
         checked=date.fromisoformat(m["provenance"]["verified_at"])
         lifecycle=m["lifecycle"]["status"]
-        due=checked+timedelta(days=INTERVALS[lifecycle])
+        due=checked+timedelta(days=review_interval(m)[1])
         periods=m.get("pricing",{}).get("standard",[])
-        active=any(p["start"]<=today.isoformat() and (not p.get("end") or today.isoformat()<=p["end"]) for p in periods)
-        upcoming=[p["end"] for p in periods if p.get("end") and today<=date.fromisoformat(p["end"])<=today+timedelta(days=3)]
+        active=[p for p in periods if p["start"]<=target and (not p.get("end") or target<=p["end"])]
+        upcoming=[p["end"] for p in active if lifecycle!="deprecated" and p.get("end")
+                  and date.fromisoformat(p["end"])<=today+timedelta(days=7)]
         if today>=due or upcoming or (periods and not active and lifecycle!="deprecated"):
             queue.append({"model_id":m["model_id"],"provider":m["provider"],"last_verified":checked.isoformat(),
                           "review_due":due.isoformat(),"ending_periods":upcoming,"no_active_period":bool(periods and not active),
@@ -101,7 +117,7 @@ def main():
         url=m["provenance"]["evidence"]["pricing"]
         urls.setdefault(url,[]).append(m["model_id"])
     with ThreadPoolExecutor(max_workers=5) as pool:
-        results=list(pool.map(observe,sorted(urls)))
+        results=list(pool.map(observe_pricing_document,sorted(urls)))
     observations={}
     for url,result in zip(sorted(urls),results):
         prior=old.get("observations",{}).get(url,{})
@@ -109,7 +125,9 @@ def main():
     now=datetime.now(timezone.utc)
     report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    temporary = args.output.with_suffix(args.output.suffix + ".tmp")
+    temporary.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n", encoding="utf-8")
+    temporary.replace(args.output)
     counts={state:sum(row["state"]==state for row in observations.values()) for state in ("baseline","changed","unchanged","unavailable")}
     print("SXF official-document observations:",counts)
     print("Models requiring review:",len(report["review_queue"]))

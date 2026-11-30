@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone, timedelta
 from html import escape, unescape
 from pathlib import Path
+from build_reverification_queue import review_interval
 from content_ownership import preserve_authored_pages
 from model_editorial_guard import protect_model_pages
 from gemini_family_page import enrich_gemini_family_page, add_gemini_discovery_links
@@ -1722,7 +1723,7 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     long_context = model.get("pricing", {}).get("long_context")
     if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
-        for key in ("input", "cached_input", "cache_write", "output"):
+        for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "output"):
             if key in rates and key in multipliers:
                 rates[key] = rates[key] * multipliers[key]
         rates["long_context_applied"] = True
@@ -1826,14 +1827,16 @@ def catalog_reference_variant(variant):
     }
 
 
-def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, cached_input_tokens=0, on_date=None, pricing_input_tokens=None):
+def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, cached_input_tokens=0, on_date=None, pricing_input_tokens=None, *, cache_write_tokens=0, cache_write_kind="cache_write"):
+    if type(cache_write_tokens) is not int or cache_write_tokens < 0:
+        raise ValueError("Cache write tokens must be a non-negative integer")
     uncached_input_tokens = int(uncached_input_tokens)
     cached_input_tokens = int(cached_input_tokens)
     output_tokens = int(output_tokens)
     if min(uncached_input_tokens, cached_input_tokens, output_tokens) < 0:
         raise ValueError("Token counts must be non-negative")
 
-    total_input_tokens = uncached_input_tokens + cached_input_tokens
+    total_input_tokens = uncached_input_tokens + cached_input_tokens + cache_write_tokens
     tier_input_tokens = total_input_tokens if pricing_input_tokens is None else int(pricing_input_tokens)
     if tier_input_tokens < 0:
         raise ValueError("pricing_input_tokens must be non-negative")
@@ -1842,9 +1845,15 @@ def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, c
     if model.get("pricing_basis", {}).get("meter") != "tokens" or quantity <= 0:
         raise RuntimeError(f"{model_id} does not use calculator-compatible token pricing")
     rates = effective_standard_price(model_id, tier_input_tokens, on_date)
+    if cached_input_tokens and rates.get("cached_input") is None:
+        raise RuntimeError(f"No published cached-input rate for {model_id}")
+    if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h"}
+                               or rates.get(cache_write_kind) is None):
+        raise RuntimeError(f"No published rate for the selected cache write for {model_id}")
     cost = (
         uncached_input_tokens / quantity * rates["input"]
-        + cached_input_tokens / quantity * rates.get("cached_input", rates["input"])
+        + cached_input_tokens / quantity * (rates.get("cached_input") or 0)
+        + (cache_write_tokens / quantity * rates[cache_write_kind] if cache_write_tokens else 0)
         + output_tokens / quantity * rates["output"]
     )
     return cost, rates
@@ -11148,6 +11157,8 @@ def model_pricing_page_html():
     description = "Compare AI model pricing and API costs across OpenAI, Anthropic, Google, xAI and Meta. See input, cached and output rates, context windows and specs."
     models = MODEL_PRICING_CATALOG["models"]
     providers = sorted({model["provider"] for model in models})
+    today = datetime.now(timezone.utc).date()
+    today_iso = today.isoformat()
 
     def row_html(model):
         pricing_status = model_pricing_status(model)
@@ -11155,7 +11166,7 @@ def model_pricing_page_html():
         meter = basis.get("meter")
         display_unit = basis.get("display_unit", "")
         schedule = model.get("pricing", {}).get("standard", [])
-        period = catalog_period_for_date(model)
+        period = catalog_period_for_date(model, today)
         notes = []
         if not period and not catalog_tiered_global(model):
             notes.append(f'Pricing status: {escape(pricing_status)}')
@@ -11168,7 +11179,6 @@ def model_pricing_page_html():
                 f'{long_context["multipliers"]["input"]:g}× input/cache · '
                 f'{long_context["multipliers"]["output"]:g}× output'
             )
-        today_iso = datetime.now(timezone.utc).date().isoformat()
         next_period = next((p for p in sorted(schedule, key=lambda p: p["start"]) if p["start"] > today_iso), None)
         if next_period:
             notes.append(f'Scheduled Standard pricing change from {escape(next_period["start"])}; see the model record for native billing dimensions.')
@@ -11211,15 +11221,16 @@ def model_pricing_page_html():
             note_html = '<details class="pricing-details"><summary>Billing details</summary>' + note_html + '</details>'
         checked = model["provenance"]["verified_at"]
         lifecycle = model["lifecycle"]["status"]
-        validity_days = {"preview": 7, "current": 30, "legacy": 90, "deprecated": 180}[lifecycle]
-        due = (datetime.fromisoformat(checked).date() + __import__("datetime").timedelta(days=validity_days)).isoformat()
+        validity_days = review_interval(model)[1]
+        due = (date.fromisoformat(checked) + timedelta(days=validity_days)).isoformat()
+        valid_from = period["start"] if period else ""
         valid_until = (period.get("end") or "") if period else ""
-        state = "Review required" if today_iso > due else "Checked"
+        state = "Review required" if today_iso >= due else "Checked"
         if lifecycle == "deprecated":
             state = "Historical"
         elif not period and not catalog_tiered_global(model):
             state = "No active rate"
-        verification = f'<span class="pricing-verification" data-checked="{checked}" data-due="{due}" data-until="{valid_until}">{state} · {checked}</span>'
+        verification = f'<span class="pricing-verification" data-checked="{checked}" data-due="{due}" data-from="{valid_from}" data-until="{valid_until}">{state} · {checked}</span>'
         search = " ".join([
             model["model"], model["model_id"], model["provider"], model.get("family", ""),
             model.get("positioning", ""), " ".join(model.get("capabilities", [])),
@@ -11234,7 +11245,7 @@ def model_pricing_page_html():
         elif meter != "tokens" and display_unit:
             primary_label = f"Not published · {display_unit}"
 
-        return f'''<tr data-pricing-row data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}" data-meter="{escape(str(meter or ""), quote=True)}" data-lifecycle="{escape(lifecycle, quote=True)}" data-status="{escape(pricing_status, quote=True)}">
+        return f'''<tr data-pricing-row data-model-id="{escape(model["model_id"], quote=True)}" data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}" data-meter="{escape(str(meter or ""), quote=True)}" data-lifecycle="{escape(lifecycle, quote=True)}" data-status="{escape(pricing_status, quote=True)}">
           <th class="pricing-model-cell" scope="row">
             <a href="{escape(model["sxf_url"], quote=True)}">{escape(model["model"])}</a>
             <small>{escape(model["model_id"])}</small>
@@ -11250,8 +11261,8 @@ def model_pricing_page_html():
         </tr>'''
 
     rows = "".join(row_html(model) for model in models)
-    filter_buttons = ['<button class="pricing-filter is-active" type="button" data-pricing-filter="all">All</button>'] + [
-        f'<button class="pricing-filter" type="button" data-pricing-filter="{escape(provider, quote=True)}">{escape(provider)}</button>'
+    filter_buttons = ['<button class="pricing-filter is-active" type="button" data-pricing-filter="all" aria-pressed="true">All</button>'] + [
+        f'<button class="pricing-filter" type="button" data-pricing-filter="{escape(provider, quote=True)}" aria-pressed="false">{escape(provider)}</button>'
         for provider in providers
     ]
 
@@ -11358,7 +11369,7 @@ def model_pricing_page_html():
 
     description = "Compare AI model pricing and API costs across OpenAI, Anthropic, Google, xAI and Meta. See input, cached and output rates, context windows and specs."
     head = page_head("AI Model Pricing Comparison — API Costs, Context & Specs | SXF / AI", description, canonical, schema)
-    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130-2" />\n    </head>')
+    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130-3" />\n    </head>')
     return f'''<!doctype html><html lang="en">{head}
     <body class="intel-page pricing-page">
       <a class="skip-link" href="#pricing-main">Skip to model pricing</a>
@@ -11376,7 +11387,7 @@ def model_pricing_page_html():
               <div class="pricing-hero-actions">
                 <a class="primary-cta" href="#calculator">Calculate cost <span>↓</span></a>
                 <a class="secondary-cta" href="/tools/ai-model-cost-calculator/">Full cost calculator</a>
-                <a class="secondary-cta" href="/data/model-pricing.json">Open current dataset</a><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a>
+                <a class="secondary-cta" href="/data/model-pricing.json">Open current dataset</a><a class="secondary-cta" href="/api/v1/models.json">Public API JSON</a><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a>
               </div>
             </div>
           </div>
@@ -11402,13 +11413,13 @@ def model_pricing_page_html():
             <label>Lifecycle <select id="pricingLifecycle"><option value="all">All models</option><option value="current">Current</option><option value="preview">Preview</option><option value="legacy">Legacy</option><option value="deprecated">Historical</option></select></label>
             <label>Rate status <select id="pricingStatus"><option value="all">All rates</option><option value="official-paid">Published paid</option><option value="free-preview">Free preview</option><option value="partner-priced">Partner priced</option><option value="not-published">Not published</option><option value="self-hosted">Self-hosted</option></select></label>
             <label>Sort <select id="pricingSort"><option value="default">Catalog order</option><option value="name">Model A–Z</option><option value="provider">Provider A–Z</option><option value="checked">Recently checked</option></select></label>
-            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button><button type="button" class="pricing-filter" id="pricingExportJSON">Export JSON</button>
+            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button><button type="button" class="pricing-filter" id="pricingExportJSON" disabled>Export JSON</button>
           </div>
           <p id="pricingCount" class="pricing-count" role="status" aria-live="polite"></p>
           <div class="pricing-table-wrap" tabindex="0" role="region" aria-label="Model pricing comparison">
-            <table class="pricing-table">
+            <table class="pricing-table" role="table">
               <caption class="sr-only">Standard API pricing in native billing units and model limits</caption>
-              <thead><tr><th>Model</th><th>Provider</th><th>Context</th><th>Max output</th><th>Primary rate</th><th>Cached rate</th><th>Output rate</th><th>Source</th></tr></thead>
+              <thead><tr><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">Context</th><th scope="col">Max output</th><th scope="col">Primary rate</th><th scope="col">Cached rate</th><th scope="col">Output rate</th><th scope="col">Source</th></tr></thead>
               <tbody>{rows}</tbody>
             </table>
           </div>
@@ -11422,7 +11433,7 @@ def model_pricing_page_html():
         <section id="calculator" class="pricing-section shell" aria-labelledby="calculator-title">
           <div class="pricing-section-head">
             <div><p class="eyebrow">TOKEN COST CALCULATOR</p><h2 id="calculator-title">Estimate one workload.</h2></div>
-            <p>Enter uncached input, cached input and output tokens. The calculator selects a dated Standard period or a documented request-length tier. Undated tier snapshots cannot establish historical or future prices.</p>
+            <p>Enter uncached input, cache reads, cache writes and output as separate token counts. The calculator selects a dated Standard period or a documented request-length tier. Undated tier snapshots cannot establish historical or future prices.</p>
           </div>
           <div class="pricing-calculator-shell">
             <article class="pricing-calculator">
@@ -11433,9 +11444,13 @@ def model_pricing_page_html():
                 <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label>
                 <label class="pricing-field"><span>Billing date</span><input id="pricingDate" type="date" value="{escape(verified, quote=True)}"></label>
                 <div class="pricing-token-grid">
-                  <label class="pricing-field"><span>Uncached input</span><input id="pricingInput" type="number" min="0" step="1000" value="100000" inputmode="numeric"></label>
-                  <label class="pricing-field"><span>Cached input</span><input id="pricingCached" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
-                  <label class="pricing-field"><span>Output</span><input id="pricingOutput" type="number" min="0" step="1000" value="10000" inputmode="numeric"></label>
+                  <label class="pricing-field"><span>Uncached input</span><input id="pricingInput" type="number" min="0" step="1" value="100000" inputmode="numeric"></label>
+                  <label class="pricing-field"><span>Cached input</span><input id="pricingCached" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                  <label class="pricing-field"><span>Output</span><input id="pricingOutput" type="number" min="0" step="1" value="10000" inputmode="numeric"></label>
+                </div>
+                <div class="pricing-token-grid">
+                  <label class="pricing-field"><span>Cache write tokens</span><input id="pricingCacheWrite" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                  <label class="pricing-field"><span>Cache write rate</span><select id="pricingCacheWriteKind"><option value="cache_write">Catalog baseline</option><option value="cache_write_5m">5 minutes</option><option value="cache_write_1h">1 hour</option></select></label>
                 </div>
                 <label class="pricing-field"><span>Requests per month</span><input id="pricingRequests" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric"></label>
                 <div class="pricing-presets" aria-label="Calculator presets">
@@ -11454,6 +11469,7 @@ def model_pricing_page_html():
               <div class="pricing-monthly"><span>Estimated monthly cost</span><strong id="pricingMonthly">—</strong></div><div class="pricing-breakdown">
                 <div><span>Uncached input</span><strong id="pricingInputCost">—</strong></div>
                 <div><span>Cached input</span><strong id="pricingCachedCost">—</strong></div>
+                <div><span>Cache writes</span><strong id="pricingCacheWriteCost">—</strong></div>
                 <div><span>Output</span><strong id="pricingOutputCost">—</strong></div>
               </div>
               <div id="pricingRateProfile" class="pricing-rate-profile">Loading pricing dataset…</div>
@@ -11497,8 +11513,8 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261009-p3" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130-2" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261130-p4" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261130-3" defer></script>
     </body></html>'''
 
 
