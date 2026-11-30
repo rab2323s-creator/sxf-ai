@@ -13,6 +13,8 @@ on:
       - "tests/test_official_openai_prices.cjs"
       - "scripts/verify_official_anthropic_google_prices.cjs"
       - "tests/test_official_anthropic_google_prices.cjs"
+      - "scripts/verify_official_deepseek_xai_mistral_prices.py"
+      - "tests/test_official_deepseek_xai_mistral_prices.py"
       - "scripts/pricing_data_engine.cjs"
       - "scripts/pricing_discovery_sources.cjs"
       - "scripts/run_pricing_data_engine.cjs"
@@ -83,6 +85,10 @@ jobs:
         run: |
           node tests/test_official_anthropic_google_prices.cjs
           node scripts/verify_official_anthropic_google_prices.cjs .pricing-monitor/official-anthropic-google-prices.json
+      - name: Verify official DeepSeek xAI and Mistral price values
+        run: |
+          python tests/test_official_deepseek_xai_mistral_prices.py
+          python scripts/verify_official_deepseek_xai_mistral_prices.py .pricing-monitor/official-deepseek-xai-mistral-prices.json
       - name: Collect external price observations
         continue-on-error: true
         run: |
@@ -106,6 +112,7 @@ jobs:
             .pricing-monitor/report.json
             .pricing-monitor/official-openai-prices.json
             .pricing-monitor/official-anthropic-google-prices.json
+            .pricing-monitor/official-deepseek-xai-mistral-prices.json
             .pricing-monitor/data-engine.json
             .pricing-monitor/pending-candidates.json
           retention-days: 30
