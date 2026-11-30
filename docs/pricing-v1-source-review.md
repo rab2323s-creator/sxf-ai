@@ -17,9 +17,9 @@ Scope covers the 100 catalog records, 21 providers and 10 pending candidates. So
 | Anthropic | `claude-opus-5-5` | [Readable](https://platform.claude.com/docs/en/about-claude/pricing) | [Retrieved](https://platform.claude.com/docs/en/models/opus-5-5/overview.md) | Tier observations |
 | Anthropic | `claude-sonnet-5` | [Readable](https://platform.claude.com/docs/en/about-claude/pricing) | [Retrieved](https://platform.claude.com/docs/en/models/sonnet-5/overview.md) | Tier observations |
 | Anthropic | `claude-sonnet-5-5` | [Readable](https://platform.claude.com/docs/en/about-claude/pricing) | [Retrieved](https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md) | Tier observations |
-| Black Forest Labs | `flux-2-klein-9b` | [Readable](https://bfl.ai/pricing?category=flux.2) | [Retrieval unresolved](https://api.bfl.ai/docs) | Recorded periods/dimensions |
+| Black Forest Labs | `flux-2-klein-9b` | [Readable](https://bfl.ai/pricing?category=flux.2) | [Official alternate](https://bfl.ai/models/flux-2-klein) | Recorded periods/dimensions |
 | Black Forest Labs | `flux-2-max` | [Readable](https://bfl.ai/pricing?category=flux.2) | [Retrieved](https://bfl.ai/models/flux-2-max) | Recorded periods/dimensions |
-| Black Forest Labs | `flux-2-pro` | [Readable](https://bfl.ai/pricing?category=flux.2) | [Retrieval unresolved](https://api.bfl.ai/docs) | Recorded periods/dimensions |
+| Black Forest Labs | `flux-2-pro` | [Readable](https://bfl.ai/pricing?category=flux.2) | [Official alternate](https://bfl.ai/models/flux-2) | Recorded periods/dimensions |
 | ByteDance | `dreamina-seedance-2-0-260128` | [Official alternate](https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1) | [Retrieved](https://docs.byteplus.com/de/docs/modelark/seedance-2-0?redirect=1) | Recorded periods/dimensions |
 | Cohere | `command-a-plus-05-2026` | [Readable](https://docs.cohere.com/docs/model-vault/standard/pricing) | [Retrieved](https://docs.cohere.com/docs/command-a-plus) | free-preview |
 | Cohere | `command-a-reasoning-08-2025` | [Readable](https://docs.cohere.com/docs/command-a-reasoning) | [Retrieved](https://docs.cohere.com/docs/command-a-reasoning) | free-preview |
@@ -61,8 +61,8 @@ Scope covers the 100 catalog records, 21 providers and 10 pending candidates. So
 | Ideogram | `ideogram-v3` | [Readable](https://ideogram.ai/pricing/) | [Retrieved](https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v3) | Recorded periods/dimensions |
 | Ideogram | `ideogram-v4` | [Readable](https://ideogram.ai/pricing/) | [Retrieved](https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4) | Recorded periods/dimensions |
 | Kling AI | `kling-3.0` | [Readable](https://kling.ai/quickstart/klingai-video-3-model-user-guide) | [Retrieved](https://kling.ai/document-api/apiReference/model/textToVideo) | not-published |
-| Meta | `llama-4-maverick` | [Readable](https://ai.meta.com/llama/get-started/) | [Retrieval unresolved](https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md) | not-published |
-| Meta | `llama-4-scout` | [Readable](https://ai.meta.com/llama/get-started/) | [Retrieval unresolved](https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md) | not-published |
+| Meta | `llama-4-maverick` | [Readable](https://ai.meta.com/llama/get-started/) | [Official alternate](https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md) | not-published |
+| Meta | `llama-4-scout` | [Readable](https://ai.meta.com/llama/get-started/) | [Official alternate](https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md) | not-published |
 | MiniMax | `MiniMax-M3` | [Readable](https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise) | [Retrieved](https://www.minimax.io/models/text/m3) | Recorded periods/dimensions |
 | Mistral AI | `codestral-2508` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/codestral-25-08) | Guarded: input, cached_input, output |
 | Mistral AI | `codestral-embed-2505` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/codestral-embed-25-05) | Guarded: cached_input |
@@ -71,7 +71,7 @@ Scope covers the 100 catalog records, 21 providers and 10 pending candidates. So
 | Mistral AI | `ministral-8b-2512` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/ministral-3-8b-25-12) | Guarded: cached_input |
 | Mistral AI | `mistral-embed-2312` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/mistral-embed-23-12) | Guarded: cached_input |
 | Mistral AI | `mistral-large-2512` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/mistral-large-3-25-12) | Guarded: input, cached_input, output |
-| Mistral AI | `mistral-large-4` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieval unresolved](https://docs.mistral.ai/models/mistral-large-latest) | Recorded periods/dimensions |
+| Mistral AI | `mistral-large-4` | [Readable](https://docs.mistral.ai/inference/pricing) | [Official alternate](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/README.md) | Recorded periods/dimensions |
 | Mistral AI | `mistral-medium-3-5` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/mistral-medium-3-5-26-04) | Guarded: input, cached_input, output |
 | Mistral AI | `mistral-ocr-4-1` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/ocr-4-1) | Recorded periods/dimensions |
 | Mistral AI | `mistral-small-2603` | [Readable](https://docs.mistral.ai/inference/pricing) | [Retrieved](https://docs.mistral.ai/models/mistral-small-4-0-26-03) | Guarded: cached_input |
@@ -113,7 +113,7 @@ All ten identities remain pending and outside the public catalog. The queue reta
 
 ## Outstanding checks
 
-- Anthropic cards label Claude Fable 5.1, Claude Sonnet 5 and Claude Haiku 4.5 as legacy. The model-level lifecycle and provenance ledger still need reconciliation.
+- Anthropic cards label Claude Fable 5.1, Claude Sonnet 5 and Claude Haiku 4.5 as legacy. The V1 catalog reflects those observed statuses while retaining the prior full-model verification dates.
 - The BytePlus storefront was unavailable to the monitor. The alternate ModelArk documentation corroborated the stored 480p/720p non-video-input price and supplied the six supported online price dimensions by resolution and input modality. Offline inference is unsupported.
 - Availability shown by an identity document can differ from provider-account access. Authenticated inventory checks require provider access; the public workflow runs without keys.
 - The historical pricing ledger and dated Standard periods remain available. Where current values conflict or are absent from primary evidence, the rate-review gate excludes the affected dimensions from estimates on and after the observation date.
