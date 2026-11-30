@@ -218,17 +218,20 @@ def mistral_snapshot_rows(snapshot):
             if len(cells) != 4:
                 continue
             label = cells[0].removesuffix(" ↗").removesuffix("↗").strip()
+            label=re.sub(r"^Ministral 3 \((3B|8B|14B)\)$",r"Ministral 3 \1",label)
             if label not in MISTRAL_LINKS:
                 continue
             mid = MISTRAL[label]
             unit = "Prices /1000 Pages" if mid == "mistral-ocr-4-1" else "Prices /M Tokens"
-            if table.get("unit") != unit:
+            if table.get("unit") != unit and not (mid == "mistral-ocr-4-1" and table.get("unit") == "Prices as marked" and re.fullmatch(r"\$\d+(?:\.\d+)? /1000 Pages",cells[1])):
                 continue
             link = MISTRAL_LINKS[label]
             if row.get("links") not in ([link], ["https://docs.mistral.ai" + link], [link.replace("/models/", "/models/model-cards/", 1)]):
                 continue
             if mid in result:
                 raise ValueError("Duplicate visible Mistral rate row")
+            if mid == "mistral-ocr-4-1" and table.get("unit") == "Prices as marked":
+                cells=[cells[0],cells[1].removesuffix(" /1000 Pages"),cells[2],cells[3]]
             rates = {k: money(v) for k,v in zip(KEYS,cells[1:])}
             if rates["input"] is None:
                 continue
@@ -250,7 +253,75 @@ def verify_mistral_transitions(batch, standard, euro, restored, regional, global
         raise ValueError("EUR control did not expose euro amounts")
     if any("€" in cell for table in global_again for row in table.get("rows",[]) for cell in row.get("cells",[])[1:]):
         raise ValueError("USD control still exposes euro amounts")
-    return mistral_snapshot_rows(global_again)
+    base=mistral_snapshot_rows(global_again)
+    uplift=mistral_snapshot_rows(regional)
+    if not any(mid!="mistral-ocr-4-1" and rates.get("input") is not None
+               and rates["input"]>0 and uplift.get(mid,{}).get("input") is not None
+               and abs(uplift[mid]["input"]-rates["input"]*Decimal("1.1"))<=Decimal("0.005")
+               for mid,rates in base.items()):
+        raise ValueError("Mistral regional token uplift unconfirmed")
+    return base
+
+
+def mistral_regional_controls(page):
+    """Find real checkbox/switch controls associated with the regional label."""
+    controls = page.locator('input[type="checkbox"], [role="checkbox"], [role="switch"]')
+    candidates = controls.evaluate_all(r"""els => els.flatMap((e,i)=>{
+      const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+      const match=s=>/^Regional inference(?:\s*\(\+10%\))?$/i.test(norm(s));
+      const labels=[e.getAttribute('aria-label'),...Array.from(e.labels||[],l=>l.innerText)];
+      const ids=(e.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
+      labels.push(...ids.map(id=>document.getElementById(id)?.innerText));
+      let found=labels.some(match);
+      for(let p=e.parentElement,depth=0;!found&&p&&depth<4;p=p.parentElement,depth++){
+        if(p.querySelectorAll('input[type="checkbox"], [role="checkbox"], [role="switch"]').length!==1)break;
+        found=[p.innerText,...Array.from(p.querySelectorAll('label,span'),x=>x.innerText)].some(match);
+      }
+      if(!found || (!e.getClientRects().length && !e.parentElement?.getClientRects().length))return [];
+      return [i];
+    })""")
+    if not candidates or len(candidates)>20:
+        raise ValueError("Mistral regional controls missing or excessive")
+    return [controls.nth(i) for i in candidates]
+
+def set_mistral_region(page,on):
+    # Re-discover after every change, because controls may synchronize/re-render.
+    for _ in range(25):
+        controls=mistral_regional_controls(page)
+        pending=[c for c in controls if c.is_checked()!=on]
+        if not pending:
+            return len(controls)
+        c=pending[0]
+        if not c.is_enabled():
+            raise ValueError("Mistral regional control disabled")
+        if c.is_visible():
+            c.click()
+        else:
+            # Activate a styled checkbox's real click handler; never assign checked.
+            c.evaluate("(el) => el.click()")
+        page.wait_for_timeout(150)
+    raise ValueError("Mistral regional controls did not reach requested state")
+
+def mistral_button_pattern(name):
+    if name in ("USD","EUR"):
+        return re.compile(r"^"+name+r"(?:\s*\([$\u20ac]\))?$")
+    if name in ("Standard","Batch","Priority"):
+        return re.compile(r"^"+name+r"(?:\s+i)?$")
+    raise ValueError("Unknown Mistral pricing control")
+
+def mistral_select_buttons(page,name):
+    buttons=page.get_by_role("button",name=mistral_button_pattern(name)).filter(visible=True)
+    count=buttons.count()
+    if not 1<=count<=20:
+        raise ValueError("Mistral "+name+" control count: "+str(count))
+    for i in range(count):
+        if buttons.count()!=count:
+            raise ValueError("Mistral "+name+" control count changed")
+        button=buttons.nth(i)
+        if not button.is_enabled():
+            raise ValueError("Mistral "+name+" control disabled")
+        button.click()
+    return count
 
 def mistral_browser():
     from playwright.sync_api import sync_playwright
@@ -264,8 +335,6 @@ def mistral_browser():
             response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
             if not response or not response.ok or page.url.rstrip("/") != url:
                 raise ValueError("Unexpected Mistral page")
-            def button(name):
-                return page.get_by_role("button", name=name, exact=True)
             def capture():
                 # No mutation or injected prices: read visible cells, links and nearby unit labels.
                 tables = page.evaluate("""() => [...document.querySelectorAll('table')].filter(t=>t.getClientRects().length).map(t=>{
@@ -274,7 +343,7 @@ def mistral_browser():
                   const rows=[...t.rows].filter(r=>r.getClientRects().length);
                   const units=['Prices /M Tokens','Prices /1000 Pages','Prices as marked'];
                   let unit=null, p=t;
-                  for(let i=0;i<5 && p;i++,p=p.parentElement){
+                  for(let i=0;i<8 && p;i++,p=p.parentElement){
                     const hits=units.filter(u=>txt(p).includes(u));
                     if(hits.length===1){unit=hits[0];break;}
                     if(hits.length>1)break;
@@ -301,36 +370,27 @@ def mistral_browser():
                     page.wait_for_timeout(250)
                 raise ValueError("Mistral tables did not settle or change")
             def select(name,previous=None):
-                button(name).click()
+                mistral_select_buttons(page,name)
                 return stable(previous)
-            region=page.get_by_role("checkbox",name="Regional inference",exact=True)
-            if region.count()!=1:
-                region=page.get_by_role("switch",name="Regional inference",exact=True)
-            if region.count()!=1:
-                region=page.get_by_label("Regional inference",exact=True)
-            if region.count()!=1:
-                raise ValueError("Mistral regional control ambiguous")
-            # Explicitly set and verify global scope; never rely on defaults.
-            def regional_is_on():
-                return region.is_checked()
-            def set_region(on):
-                if regional_is_on()!=on:
-                    region.click()
-                if regional_is_on()!=on:
-                    raise ValueError("Mistral regional control unconfirmed")
-            button("Standard").wait_for()
-            set_region(False)
+            page.get_by_role("button",name=mistral_button_pattern("Standard")).filter(visible=True).first.wait_for()
+            select("Standard")
+            set_mistral_region(page,False)
             select("USD")
             batch=select("Batch")
             standard=select("Standard",batch)
+            set_mistral_region(page,False)
+            if stable()!=standard:
+                raise ValueError("Mistral Standard scope changed unexpectedly")
             euro=select("EUR",standard)
             restored=select("USD",euro)
-            set_region(True)
+            set_mistral_region(page,True)
             regional=stable(restored)
-            set_region(False)
+            region_count=set_mistral_region(page,False)
             global_again=stable(regional)
+            if any(c.is_checked() for c in mistral_regional_controls(page)):
+                raise ValueError("Mistral global scope not restored")
             rows=verify_mistral_transitions(batch,standard,euro,restored,regional,global_again)
-            evidence=json.dumps({"tier":"Standard","currency":"USD","regional":False,"tables":global_again},sort_keys=True,ensure_ascii=False).encode()
+            evidence=json.dumps({"tier":"Standard","currency":"USD","regional":False,"regional_controls":region_count,"tables":global_again},sort_keys=True,ensure_ascii=False).encode()
             return rows,evidence
         finally:
             browser.close()
