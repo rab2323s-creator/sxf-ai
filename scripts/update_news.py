@@ -11358,7 +11358,7 @@ def model_pricing_page_html():
 
     description = "Compare AI model pricing and API costs across OpenAI, Anthropic, Google, xAI and Meta. See input, cached and output rates, context windows and specs."
     head = page_head("AI Model Pricing Comparison — API Costs, Context & Specs | SXF / AI", description, canonical, schema)
-    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130" />\n    </head>')
+    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130-2" />\n    </head>')
     return f'''<!doctype html><html lang="en">{head}
     <body class="intel-page pricing-page">
       <a class="skip-link" href="#pricing-main">Skip to model pricing</a>
@@ -11402,7 +11402,7 @@ def model_pricing_page_html():
             <label>Lifecycle <select id="pricingLifecycle"><option value="all">All models</option><option value="current">Current</option><option value="preview">Preview</option><option value="legacy">Legacy</option><option value="deprecated">Historical</option></select></label>
             <label>Rate status <select id="pricingStatus"><option value="all">All rates</option><option value="official-paid">Published paid</option><option value="free-preview">Free preview</option><option value="partner-priced">Partner priced</option><option value="not-published">Not published</option><option value="self-hosted">Self-hosted</option></select></label>
             <label>Sort <select id="pricingSort"><option value="default">Catalog order</option><option value="name">Model A–Z</option><option value="provider">Provider A–Z</option><option value="checked">Recently checked</option></select></label>
-            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button>
+            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button><button type="button" class="pricing-filter" id="pricingExportJSON">Export JSON</button>
           </div>
           <p id="pricingCount" class="pricing-count" role="status" aria-live="polite"></p>
           <div class="pricing-table-wrap" tabindex="0" role="region" aria-label="Model pricing comparison">
@@ -11422,15 +11422,15 @@ def model_pricing_page_html():
         <section id="calculator" class="pricing-section shell" aria-labelledby="calculator-title">
           <div class="pricing-section-head">
             <div><p class="eyebrow">TOKEN COST CALCULATOR</p><h2 id="calculator-title">Estimate one workload.</h2></div>
-            <p>Enter uncached input, cached input and output tokens. The calculator selects the Standard pricing period by date and applies stored long-context rules automatically.</p>
+            <p>Enter uncached input, cached input and output tokens. The calculator selects a dated Standard period or a documented request-length tier. Undated tier snapshots cannot establish historical or future prices.</p>
           </div>
           <div class="pricing-calculator-shell">
             <article class="pricing-calculator">
               <p class="pricing-label">WORKLOAD INPUT</p>
               <h3>Request assumptions.</h3>
-              <p>Direct token charges only. Tool calls, storage, regional pricing and non-Standard tiers are excluded.</p>
+              <p>Direct token charges only. Dated Standard rates or explicitly selected regional snapshots; tools, storage and unsupported service tiers are excluded.</p>
               <div class="pricing-form">
-                <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label>
+                <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label>
                 <label class="pricing-field"><span>Billing date</span><input id="pricingDate" type="date" value="{escape(verified, quote=True)}"></label>
                 <div class="pricing-token-grid">
                   <label class="pricing-field"><span>Uncached input</span><input id="pricingInput" type="number" min="0" step="1000" value="100000" inputmode="numeric"></label>
@@ -11457,14 +11457,26 @@ def model_pricing_page_html():
                 <div><span>Output</span><strong id="pricingOutputCost">—</strong></div>
               </div>
               <div id="pricingRateProfile" class="pricing-rate-profile">Loading pricing dataset…</div>
-              <div id="pricingWarning" class="pricing-warning" hidden></div>
+              <div id="pricingWarning" class="pricing-warning" hidden></div><div class="pricing-comparison"><h3>Compare this workload.</h3><p>Ranked by monthly direct token cost using current, recently checked models with documented limits and compatible Global or Standard rates. This is not a quality ranking.</p><div id="pricingComparison" aria-live="polite"></div></div>
             </article>
           </div>
         </section>
 
+        <section class="pricing-section shell" aria-labelledby="pricing-native-title">
+          <div class="pricing-section-head"><div><p class="eyebrow">NATIVE BILLING</p><h2 id="pricing-native-title">Estimate a specialist rate.</h2></div><p>Calculate the documented billing dimension only. Starting prices, quality modes, standby charges and other extras are not silently included.</p></div>
+          <div class="pricing-calculator-shell">
+            <article class="pricing-calculator"><div class="pricing-form">
+              <label class="pricing-field"><span>Model or service</span><select id="pricingNativeModel"></select></label>
+              <label class="pricing-field"><span>Billing dimension</span><select id="pricingNativeDimension"></select></label>
+              <label class="pricing-field"><span>Units per month</span><input id="pricingNativeUnits" type="number" min="0" step="any" value="1000"></label>
+              <p id="pricingNativeBasis" class="pricing-rate-profile"></p>
+            </div></article>
+            <article class="pricing-result" aria-live="polite"><p class="pricing-label">PUBLISHED DIMENSION ONLY</p><div class="pricing-total"><span>ESTIMATED MONTHLY BASE CHARGE</span><strong id="pricingNativeTotal">—</strong></div><p id="pricingNativeNote">Uses the billing date selected above. This is not a complete invoice.</p></article>
+          </div>
+        </section>
         <section class="pricing-section shell" aria-labelledby="pricing-history-title">
           <div class="pricing-section-head"><div><p class="eyebrow">PRICE INTELLIGENCE</p><h2 id="pricing-history-title">Pricing changes.</h2></div><p>Recorded changes are dated observations, not necessarily the effective billing date.</p></div>
-          <div id="pricingHistory" class="pricing-history" aria-live="polite"><p>Loading recorded pricing changes…</p></div>
+          <label class="pricing-field pricing-history-filter"><span>Model history</span><select id="pricingHistoryModel"><option value="all">All recorded pricing changes</option></select></label><div id="pricingHistory" class="pricing-history" aria-live="polite"><p>Loading recorded pricing changes…</p></div>
           <p><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a></p>
         </section>
         <section class="pricing-section shell">
@@ -11486,7 +11498,7 @@ def model_pricing_page_html():
       </main>
       {page_footer()}
       <script src="/assets/pricing-policy.js?v=20261009-p2" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261130-2" defer></script>
     </body></html>'''
 
 

@@ -17,3 +17,30 @@ for(const model of data.models.filter(m=>m.pricing?.long_context)){
 assert.equal(policy.formatRate(null),"—");
 assert.equal(policy.formatRate(0),"$0.00");
 console.log("PASS: every long-context boundary, promotion expiry and unknown-rate display");
+
+const model=id=>data.models.find(m=>m.model_id===id);
+const quote=(id,input,scope="Global",date="2026-11-30",cached=0)=>policy.tokenQuote(model(id),{date,today:"2026-11-30",input,cached,output:1000,scope});
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,[a,b]);
+close(quote("claude-haiku-5-5",100000).total,.0105);
+close(quote("claude-haiku-5-5",100001).total,.0525005);
+close(quote("gemini-3.1-pro-preview",200000).total,.412);
+close(quote("gemini-3.1-pro-preview",200001).total,.818004);
+close(quote("qwen3.5-397b-a17b",100000,"International").total,.0636);
+assert.equal(quote("qwen3.5-397b-a17b",100000,"unknown").ok,false);
+assert.equal(quote("qwen3.5-397b-a17b",100000,"Global","2026-11-29").ok,false);
+assert.equal(quote("qwen3.5-397b-a17b",100000,"Global","2026-11-30",1).ok,false);
+assert.equal(quote("qwen3.5-397b-a17b",262144).ok,false);
+assert.equal(quote("gpt-5.6-sol",100000,"Global","2026-12-01").ok,false);
+assert.equal(quote("gpt-5.6-sol",0.5).ok,false);
+assert.equal(policy.reviewDue(model("claude-haiku-5-5"),"2026-11-30"),true);
+close(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-30",dimension:"minute",units:120}).total,.44);
+close(policy.nativeQuote(model("mistral-ocr-4-1"),{date:"2026-11-30",dimension:"page",units:1000}).total,4);
+assert.equal(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-30",dimension:"image",units:100}).ok,false);
+for(const m of data.models.filter(m=>m.pricing?.tiered)){
+ for(const scope of m.pricing.tiered.scopes)for(const t of scope.tiers){
+  const n=t.min_input_tokens;
+  const result=policy.tokenQuote(m,{date:"2026-11-30",today:"2026-11-30",input:n,cached:0,output:0,scope:scope.scope});
+  assert.equal(result.ok,true,m.model_id);assert.equal(result.rates.input,t.input);
+ }
+}
+console.log("PASS: explicit regional tiers, dated snapshot guard, request limits, native billing quantity and freshness");

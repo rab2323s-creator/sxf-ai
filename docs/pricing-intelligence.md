@@ -13,3 +13,6 @@ Search, provider and native billing unit filters, lifecycle and status filters, 
 
 ## Limitations
 A document fingerprint is not proof of numeric price correctness. The monitor may report false positives from editorial changes and unavailable dynamic pages. Human confirmation and field-level evidence remain mandatory. Current supported calculators intentionally exclude unsupported pricing dimensions, including time-of-day pricing and complex media billing. Stale estimates are identified as requiring review rather than silently presented as confirmed.
+
+## Extended workload quotes
+The browser policy supports explicit regional request tiers without treating an observation date as a historical effective date. It rejects unsupported cache rates, invalid quantities and requests outside published limits. The workload ranking includes only recently verified current models with compatible Global or Standard rates. Native-unit estimates are explicitly partial dimension charges and preserve quantities such as 60 audio minutes. Filtered JSON export preserves the original catalog schema and history entries display before/after pricing periods.

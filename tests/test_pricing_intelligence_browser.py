@@ -41,6 +41,17 @@ try:
             page.locator("#pricingDate").fill("2026-12-01")
             assert page.locator("#pricingTotal").inner_text()=="—"
             assert page.locator("#pricingMonthly").inner_text()=="—"
+            page.locator("#pricingModel").select_option("qwen3.5-397b-a17b")
+            page.locator("#pricingDate").fill("2026-10-09")
+            page.locator("#pricingScope").select_option("International")
+            assert page.locator("#pricingTotal").inner_text()=="$0.096"
+            page.locator("#pricingDate").fill("2026-11-29")
+            assert page.locator("#pricingTotal").inner_text()=="—"
+            page.locator("#pricingDate").fill("2026-11-30")
+            page.locator("#pricingNativeModel").select_option("scribe_v2")
+            page.locator("#pricingNativeUnits").fill("120")
+            assert page.locator("#pricingNativeTotal").inner_text()=="$0.44"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), ("native",width)
             assert not errors, (width,errors)
             page.close()
         browser.close()
