@@ -31,6 +31,8 @@ on:
       - "tests/test_catalog_scale.py"
       - "tests/test_model_identity.py"
       - "tests/test_model_candidates.py"
+      - "scripts/validate_pricing_candidate_evidence.py"
+      - "tests/test_pricing_candidate_evidence.py"
       - "tests/test_generalized_pricing.py"
       - "tests/test_model_explorer_filters.py"
       - "tests/test_model_explorer_rendering.py"
@@ -66,6 +68,8 @@ on:
       - "tests/test_catalog_scale.py"
       - "tests/test_model_identity.py"
       - "tests/test_model_candidates.py"
+      - "scripts/validate_pricing_candidate_evidence.py"
+      - "tests/test_pricing_candidate_evidence.py"
       - "tests/test_generalized_pricing.py"
       - "tests/test_model_explorer_filters.py"
       - "tests/test_model_explorer_rendering.py"
@@ -112,6 +116,7 @@ jobs:
           python tests/test_catalog_scale.py
           python tests/test_model_identity.py
           python tests/test_model_candidates.py
+          python tests/test_pricing_candidate_evidence.py
           python tests/test_generalized_pricing.py
           python tests/test_model_explorer_filters.py
           python tests/test_model_explorer_rendering.py

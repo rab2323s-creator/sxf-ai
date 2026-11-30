@@ -1,0 +1,39 @@
+name: Pricing public evidence connectivity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/model-candidates/**"
+      - "scripts/probe_pricing_sources.py"
+      - "scripts/validate_pricing_candidate_evidence.py"
+      - "tests/test_pricing_candidate_evidence.py"
+      - ".github/workflows/pricing-public-evidence.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate normalized observed prices
+        run: python tests/test_pricing_candidate_evidence.py
+      - name: Test live public documents
+        run: python scripts/probe_pricing_sources.py --output "$RUNNER_TEMP/public-evidence.json"
+      - name: Run discovery engine against public feeds
+        run: node scripts/run_pricing_data_engine.cjs "$RUNNER_TEMP/discovery.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pricing-public-evidence
+          path: |
+            ${{ runner.temp }}/public-evidence.json
+            ${{ runner.temp }}/discovery.json
+            ${{ runner.temp }}/pending-candidates.json
+          retention-days: 14

@@ -105,6 +105,779 @@
         "reviewed_by": null,
         "reviewed_at": null
       }
+    },
+    {
+      "candidate_id": "cand_verified_gpt_6_2_astra",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-6.2-astra",
+        "display_name": "GPT-6.2 Astra"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "model": "GPT-6.2 Astra",
+        "family": "GPT-6.2",
+        "context_window": 1050000,
+        "max_input_tokens": 922000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "released_at": "2026-11-17",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-6.2-astra"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://developers.openai.com/api/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.4",
+                  "output": "40",
+                  "cache_write_30m": "10",
+                  "cache_write_12h": "20"
+                }
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write_30m": 2,
+                "cache_write_12h": 2,
+                "output": 1.5
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gpt_6_2_sol",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-6.2-sol",
+        "display_name": "GPT-6.2 Sol"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-6.2-sol",
+        "model": "GPT-6.2 Sol",
+        "family": "GPT-6.2",
+        "context_window": 1050000,
+        "max_input_tokens": 922000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "released_at": "2026-11-17",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-6.2-sol"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://developers.openai.com/api/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "output": "10",
+                  "cache_write_30m": "2.5",
+                  "cache_write_12h": "5"
+                }
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write_30m": 2,
+                "cache_write_12h": 2,
+                "output": 1.5
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_claude_fable_5_2",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-fable-5-2",
+        "display_name": "Claude Fable 5.2"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "model": "Claude Fable 5.2",
+        "family": "Claude 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "released_at": "2026-11-09",
+        "retirement_not_before": "2027-11-09",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high"
+        },
+        "access_note": "Available via Claude API subject to provider access and retention requirements."
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-fable-5-2"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.2",
+                  "output": "40",
+                  "cache_write_5m": "10",
+                  "cache_write_1h": "16"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_claude_mythos_5_2",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-mythos-5-2",
+        "display_name": "Claude Mythos 5.2"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-mythos-5-2",
+        "model": "Claude Mythos 5.2",
+        "family": "Claude 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "released_at": "2026-11-09",
+        "retirement_not_before": "2027-11-09",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high"
+        },
+        "access_note": "Access restricted to verified organizations; not a generally accessible substitute."
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-mythos-5-2"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.2",
+                  "output": "40",
+                  "cache_write_5m": "10",
+                  "cache_write_1h": "16"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/mythos-5-2/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_4_carbon",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-carbon",
+        "display_name": "Gemini 4 Carbon"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-carbon",
+        "model": "Gemini 4 Carbon",
+        "family": "Gemini 4",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "notes": [
+          "Default synchronous output limit; long decode supports up to 1,048,576 within the unified context window.",
+          "Cached rate is for implicit caching only."
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-carbon"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": "2026-11-30",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "output": "10"
+                }
+              },
+              {
+                "effective_from": "2026-12-01",
+                "effective_through": null,
+                "rates": {
+                  "input": "4",
+                  "cached_input": "0.2",
+                  "output": "20"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_4_argon",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-argon",
+        "display_name": "Gemini 4 Argon"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-argon",
+        "model": "Gemini 4 Argon",
+        "family": "Gemini 4",
+        "notes": [
+          "Model ID and rates confirmed on pricing page; separate model specifications require verification. Implicit caching only."
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-argon"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": "2026-11-30",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "output": "10"
+                }
+              },
+              {
+                "effective_from": "2026-12-01",
+                "effective_through": null,
+                "rates": {
+                  "input": "4",
+                  "cached_input": "0.2",
+                  "output": "20"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_4_neon",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-neon",
+        "display_name": "Gemini 4 Neon"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-neon",
+        "model": "Gemini 4 Neon",
+        "family": "Gemini 4",
+        "notes": [
+          "Official product page confirms unified 1M context and default 64K synchronous output; exact token limits and lifecycle require model-document verification. Implicit caching only."
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-neon"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "3",
+                  "cached_input": "0.15",
+                  "output": "15"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/models/neon",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_4_hydrogen",
+      "detected_at": "2026-11-30T17:00:00Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-hydrogen",
+        "display_name": "Gemini 4 Hydrogen"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-hydrogen",
+        "model": "Gemini 4 Hydrogen",
+        "family": "Gemini 4",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "notes": [
+          "Default synchronous output limit; long decode supports up to 1,048,576 within the unified context window.",
+          "Cached rate is for implicit caching only."
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-hydrogen"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "1.5",
+                  "cached_input": "0.075",
+                  "output": "7.5"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T17:00:00Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Official price observation checked. Unknown historical start dates remain null; full canonical schema, billing rules, model identity and regenerated pages require validation before promotion."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
     }
   ]
 }
