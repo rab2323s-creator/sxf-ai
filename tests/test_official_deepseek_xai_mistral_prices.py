@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare, mistral_snapshot_rows, verify_mistral_transitions
+from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare, mistral_snapshot_rows, verify_mistral_transitions, mistral_button_pattern, mistral_regional_controls, set_mistral_region, mistral_select_buttons
 
 CATALOG = json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 DAY = "2026-11-30"
@@ -52,12 +52,39 @@ class Test(unittest.TestCase):
             return [{"header":["Model","Input","Cached input","Output"],"unit":unit,
                      "rows":[{"cells":["Mistral Large 4 ↗",rate,"$0.07","$2.1"],"links":[link]}]}]
         standard=snap()
-        self.assertIn("mistral-large-4",verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.8"),standard))
+        self.assertIn("mistral-large-4",verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.77"),standard))
         for bad in (snap(unit="Prices /1000 Pages"),snap(link="/models/mistral-large-3")):
             with self.assertRaises(ValueError): mistral_snapshot_rows(bad)
-        with self.assertRaises(ValueError): verify_mistral_transitions(standard,standard,snap("€0.7"),standard,snap("$0.8"),standard)
+        with self.assertRaises(ValueError): verify_mistral_transitions(standard,standard,snap("€0.7"),standard,snap("$0.77"),standard)
         with self.assertRaises(ValueError): verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,standard,standard)
-        with self.assertRaises(ValueError): verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.8"),snap("$0.9"))
+        with self.assertRaises(ValueError): verify_mistral_transitions(snap("$0.35"),standard,snap("€0.7"),standard,snap("$0.77"),snap("$0.9"))
+    def test_mistral_scope_labels(self):
+        self.assertIsNotNone(mistral_button_pattern("USD").fullmatch("USD ($)"))
+        self.assertIsNotNone(mistral_button_pattern("Batch").fullmatch("Batch i"))
+        self.assertIsNone(mistral_button_pattern("Standard").fullmatch("Non-Standard"))
+    def test_mistral_browser_scope_fixture(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("Browser dependency not installed")
+        with sync_playwright() as pw:
+            if not Path(pw.chromium.executable_path).exists():
+                self.skipTest("Chromium not installed")
+            browser=pw.chromium.launch(headless=True)
+            try:
+                page=browser.new_page()
+                page.set_content("""<label><input type="checkbox" checked>Regional inference (+10%)</label>
+                <div><input type="checkbox"><span>Regional inference</span></div>
+                <label><input type="checkbox" checked>Newsletter</label>
+                <button>USD ($)</button><button>USD</button><button>Batch i</button>""")
+                self.assertEqual(len(mistral_regional_controls(page)),2)
+                self.assertEqual(set_mistral_region(page,True),2)
+                self.assertEqual(set_mistral_region(page,False),2)
+                self.assertTrue(page.get_by_label("Newsletter").is_checked())
+                self.assertEqual(mistral_select_buttons(page,"USD"),2)
+                self.assertEqual(mistral_select_buttons(page,"Batch"),1)
+            finally:
+                browser.close()
     def test_grok_without_space(self):
         self.assertIn("grok-4.7",xai(Page(X.replace("</a><div>Long context","</a><span>Long context").replace("200k tokens</div>","200k tokens</span>"))))
     def test_read_only(self):
