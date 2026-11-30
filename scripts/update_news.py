@@ -1253,12 +1253,17 @@ def change_delta_items(change, verified_at):
         if not items:
             old_schedule = (before or {}).get("standard", [])
             new_schedule = (after or {}).get("standard", [])
-            old_next = old_schedule[-1].get("start") if old_schedule else "—"
-            new_next = new_schedule[-1].get("start") if new_schedule else "—"
+            def schedule_label(schedule):
+                if not schedule:
+                    return "No recorded Standard period"
+                return "; ".join(
+                    f'{period["start"]} to {period.get("end") or "open-ended"}'
+                    for period in schedule
+                )
             items.append({
                 "label": "Pricing schedule",
-                "before": old_next,
-                "after": new_next,
+                "before": schedule_label(old_schedule),
+                "after": schedule_label(new_schedule),
                 "delta": "",
             })
         return items
@@ -1350,6 +1355,7 @@ def model_change_watch_html(model_ids, heading="What changed"):
     return f'''<section class="model-change-watch shell" data-what-changed data-change-count="{len(changes)}" data-change-models="{escape(",".join(model_ids), quote=True)}">
       <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>{escape(heading)}</h2></div><span>{len(changes)} verified change{"s" if len(changes) != 1 else ""} since {escape(baseline)}</span></div>
       <div class="change-watch-grid">{"".join(cards)}</div>
+      <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>{escape(baseline)}</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div>
       <div class="compare-live-foot"><span>Only source-backed factual changes enter this view.</span><a href="/data/model-history.json">Open full ledger ↗</a></div>
     </section>'''
 
@@ -5098,7 +5104,7 @@ def catalog_model_reference_html(model_id, items):
         primary_price = catalog_price_label(tier["input"])
         output_price = catalog_price_label(tier["output"])
         boundary = tier.get("max_input_tokens")
-        qualifier = f"≤{boundary:,}" if boundary is not None else "all supported"
+        qualifier = (f"≤{boundary // 1000}K" if boundary % 1000 == 0 else f"≤{boundary:,}") if boundary is not None else "all supported"
         primary_label = f"GLOBAL {qualifier} INPUT"
         output_fact_label = f"GLOBAL {qualifier} OUTPUT"
         pricing_summary = (

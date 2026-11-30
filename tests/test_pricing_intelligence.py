@@ -34,6 +34,7 @@ for m in catalog["models"]:
     assert f'data-lifecycle="{lifecycle}"' in row, m["model_id"]
     assert f'data-status="{m["pricing_status"]}"' in row, m["model_id"]
     assert '<details class="pricing-details">' in row, m["model_id"]
+    assert row.count('<td class="price">') == 3, m["model_id"]
     for scope in m.get("pricing",{}).get("tiered",{}).get("scopes",[]):
         for tier in scope["tiers"]:
             lo,hi = tier["min_input_tokens"],tier["max_input_tokens"]

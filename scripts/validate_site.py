@@ -1078,6 +1078,20 @@ def validate_change_intelligence_regressions():
     if actual != expected:
         fail(f"change intelligence pricing rendering drift: {actual}")
 
+    expiry_change = {
+        "field": "pricing",
+        "before": {"standard": [{"start": "2026-07-09", "end": None, "input": 4, "output": 20}]},
+        "after": {"standard": [{"start": "2026-07-09", "end": "2026-11-30", "input": 4, "output": 20}]},
+    }
+    expiry_items = change_delta_items(expiry_change, "2026-11-10")
+    if expiry_items != [{
+        "label": "Pricing schedule",
+        "before": "2026-07-09 to open-ended",
+        "after": "2026-07-09 to 2026-11-30",
+        "delta": "",
+    }]:
+        fail(f"change intelligence expiry rendering drift: {expiry_items}")
+
     event = {
         "type": "model_changed",
         "model_id": "example-model",
@@ -1260,10 +1274,28 @@ def validate_compare_contracts_and_model_histories():
             fail(f"{model_id}: latest ledger event is not surfaced on model page")
         if f'data-model-id="{model_id}"' not in html:
             fail(f"{model_id}: model timeline does not identify the model")
-        model_changes = [event for event in events_by_model.get(model_id, []) if event.get("type") == "model_changed"]
-        expected_count = len(model_changes)
-        if f'data-change-count="{expected_count}"' not in html:
-            fail(f"{model_id}: what-changed count drift; expected {expected_count}")
+        # A family route intentionally displays the combined history of its
+        # variants. Validate that exact declared scope, not an individual
+        # variant's event count, while retaining per-model timeline checks.
+        expected_ids = {model_id}
+        if model.get("page_template") == "family-reference":
+            from update_news import catalog_model_ids_for_name
+            expected_ids = set(catalog_model_ids_for_name(model["family"]))
+            if model_id not in expected_ids:
+                fail(f"{model_id}: family history scope omits the canonical model")
+        sections = re.findall(r'<section\b[^>]*\bdata-what-changed\b[^>]*>', html)
+        scoped = []
+        for section in sections:
+            scope = re.search(r'data-change-models="([^"]*)"', section)
+            count = re.search(r'data-change-count="(\d+)"', section)
+            if scope and count and set(scope.group(1).split(",")) == expected_ids:
+                scoped.append(int(count.group(1)))
+        expected_count = sum(
+            event.get("type") == "model_changed"
+            for mid in expected_ids for event in events_by_model.get(mid, [])
+        )
+        if scoped != [expected_count]:
+            fail(f"{model_id}: what-changed scope/count drift; expected {sorted(expected_ids)} / {expected_count}, got {scoped}")
         if expected_count == 0 and "No post-baseline factual changes recorded" not in html:
             fail(f"{model_id}: baseline-only state must disclose that no factual changes are recorded")
 
