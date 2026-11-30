@@ -791,8 +791,11 @@ def validate_model_pricing_catalog():
     pricing_js = (ROOT / "models" / "pricing" / "pricing.js").read_text(encoding="utf-8")
     if 'fetch("/data/model-pricing.json"' not in pricing_js:
         fail("pricing calculator must load the canonical model-pricing.json dataset")
-    if "effectiveRates" not in pricing_js or "threshold_input_tokens" not in pricing_js:
-        fail("pricing calculator must apply catalog pricing rules")
+    shared_policy = (ROOT / "assets" / "pricing-policy.js").read_text(encoding="utf-8")
+    if not all(marker in pricing_js for marker in ("window.SXFPricing", "tokenQuote(model,", "nativeQuote(model,", "scopesFor(model)", "reviewDue(model)")):
+        fail("pricing calculator must delegate to the shared catalog pricing engine")
+    if not all(marker in shared_policy for marker in ("const tokenQuote =", "const nativeQuote =", "effectiveRates(model,date,totalInput)", "threshold_input_tokens", "const scopesFor =")):
+        fail("shared pricing engine must apply dated, regional, native and long-context pricing rules")
 
 
 

@@ -11497,7 +11497,7 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261009-p2" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261009-p3" defer></script>
       <script src="/models/pricing/pricing.js?v=20261130-2" defer></script>
     </body></html>'''
 
