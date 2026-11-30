@@ -37,7 +37,7 @@ try:
             page.on("pageerror",lambda e: errors.append(str(e)))
             page.clock.set_fixed_time(datetime(2026, 12, 1, tzinfo=timezone.utc))
             page.goto(url,wait_until="load")
-            page.wait_for_function("document.querySelector('#pricingModel').options.length > 0")
+            page.locator("#pricingModel option").first.wait_for(state="attached")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), width
             assert page.get_by_role("button", name="All", exact=True).get_attribute("aria-pressed") == "true"
             assert page.locator('#pricingSearch').evaluate('el => Boolean(el.labels.length)')
@@ -117,7 +117,7 @@ try:
         page = browser.new_page()
         page.clock.set_fixed_time(datetime(2027, 1, 1, tzinfo=timezone.utc))
         page.goto(url, wait_until="domcontentloaded")
-        page.wait_for_function("document.querySelector('#pricingModel').options.length > 0")
+        page.locator("#pricingModel option").first.wait_for(state="attached")
         transitioned = page.locator('[data-model-id="gemini-3.8-flash"]')
         assert transitioned.locator(".price").all_text_contents() == ["$1.50", "$0.15", "$7.50"]
         page.close()
