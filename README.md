@@ -1,11 +1,39 @@
 # SXF / AI
 
-A zero-cost static AI news radar for **sxf.si**.
+**Independent AI Intelligence & Research Platform**
 
-- Static HTML/CSS/JS.
-- GitHub Actions refreshes `data/news.json` every 3 hours.
-- Uses free public RSS/Atom feeds from primary sources.
-- No database, paid API, or AI model required.
+[SXF.SI](https://sxf.si)
 
-## Free deployment
-Connect this repository to Cloudflare Pages, leave the build command blank, deploy the repository root, then attach `sxf.si`.
+## About
+
+SXF / AI is an independent intelligence platform focused on artificial intelligence models, agents, pricing, benchmarks, and emerging technologies.
+
+We transform fragmented information into structured, source-backed intelligence to support informed decisions across the AI ecosystem.
+
+## Platform
+
+- AI Model Intelligence
+- API Pricing & Cost Analysis
+- Model Benchmarks & Comparisons
+- AI Agent Research
+- AI Industry Signals
+- Interactive Decision-Support Tools
+- Structured AI Data
+
+## Our Principles
+
+- Accuracy and transparency
+- Primary-source evidence
+- Independent analysis
+- Continuous verification
+- Research-driven intelligence
+
+## Explore
+
+Visit [sxf.si](https://sxf.si) to explore the platform, research, and interactive tools.
+
+## Developed by
+
+**Viva Media Creative — Labs**
+
+[vivamediacreative.com/labs](https://vivamediacreative.com/labs/)
