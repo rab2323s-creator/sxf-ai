@@ -1714,7 +1714,7 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     model = model_catalog_entry(model_id)
     rates = dict(active_standard_price(model_id, on_date))
     long_context = model.get("pricing", {}).get("long_context")
-    if long_context and input_tokens > int(long_context["threshold_input_tokens"]):
+    if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
         for key in ("input", "cached_input", "cache_write", "output"):
             if key in rates and key in multipliers:
@@ -1758,7 +1758,7 @@ def catalog_tiered_short_label(model):
     _tiered, global_scope = resolved
     tier = global_scope["tiers"][0]
     boundary = tier.get("max_input_tokens")
-    qualifier = f"≤{boundary // 1024}K input/request" if boundary else "all supported input lengths"
+    qualifier = f"≤{boundary:,} input/request" if boundary else "all supported input lengths"
     return (
         f'Tiered Global · from {catalog_price_label(tier["input"])} in · '
         f'{catalog_price_label(tier["output"])} out / MTok '
@@ -11159,7 +11159,7 @@ def model_pricing_page_html():
         long_context = model.get("pricing", {}).get("long_context") if model_has_official_paid_pricing(model) else None
         if long_context:
             notes.append(
-                f'Long context &gt; {int(long_context["threshold_input_tokens"]):,}: '
+                f'Long context {"≥" if "at or above" in long_context.get("condition", "") else "&gt;"} {int(long_context["threshold_input_tokens"]):,}: '
                 f'{long_context["multipliers"]["input"]:g}× input/cache · '
                 f'{long_context["multipliers"]["output"]:g}× output'
             )
@@ -11168,16 +11168,14 @@ def model_pricing_page_html():
         if next_period:
             notes.append(f'Scheduled Standard pricing change from {escape(next_period["start"])}; see the model record for native billing dimensions.')
         if catalog_tiered_global(model):
-            global_tiers = catalog_tiered_global(model)[1]["tiers"]
-            low, high = global_tiers[0], global_tiers[1]
-            notes.append(
-                f'Global (Frankfurt/Virginia): ≤128K input/request '
-                f'{catalog_price_label(low["input"])} input / {catalog_price_label(low["output"])} output; '
-                f'>128K–256K {catalog_price_label(high["input"])} input / '
-                f'{catalog_price_label(high["output"])} output per MTok. '
-                f'International (Singapore): {catalog_price_label(0.6)} / {catalog_price_label(3.6)}. '
-                f'Tiered rates; no single flat comparison applies.'
-            )
+            for scope in model["pricing"]["tiered"]["scopes"]:
+                for tier in scope["tiers"]:
+                    lower, upper = tier["min_input_tokens"], tier["max_input_tokens"]
+                    bounds = f"{lower:,}–{upper:,}" if upper is not None else f"{lower:,}+"
+                    notes.append(escape(
+                        f'{scope["scope"]} ({", ".join(scope["regions"])}): {bounds} input tokens/request · '
+                        f'{catalog_price_label(tier["input"])} input / {catalog_price_label(tier["output"])} output per MTok'
+                    ))
         for note in model.get("notes", [])[:1]:
             notes.append(escape(note))
 
@@ -11204,6 +11202,19 @@ def model_pricing_page_html():
             output_label = f'From {catalog_price_label(tier["output"])}'
 
         note_html = "".join(f'<span class="pricing-rule">{note}</span>' for note in notes)
+        if note_html:
+            note_html = '<details class="pricing-details"><summary>Billing details</summary>' + note_html + '</details>'
+        checked = model["provenance"]["verified_at"]
+        lifecycle = model["lifecycle"]["status"]
+        validity_days = {"preview": 7, "current": 30, "legacy": 90, "deprecated": 180}[lifecycle]
+        due = (datetime.fromisoformat(checked).date() + __import__("datetime").timedelta(days=validity_days)).isoformat()
+        valid_until = (period.get("end") or "") if period else ""
+        state = "Review required" if today_iso > due else "Checked"
+        if lifecycle == "deprecated":
+            state = "Historical"
+        elif not period and not catalog_tiered_global(model):
+            state = "No active rate"
+        verification = f'<span class="pricing-verification" data-checked="{checked}" data-due="{due}" data-until="{valid_until}">{state} · {checked}</span>'
         search = " ".join([
             model["model"], model["model_id"], model["provider"], model.get("family", ""),
             model.get("positioning", ""), " ".join(model.get("capabilities", [])),
@@ -11218,11 +11229,11 @@ def model_pricing_page_html():
         elif meter != "tokens" and display_unit:
             primary_label = f"Not published · {display_unit}"
 
-        return f'''<tr data-pricing-row data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}">
+        return f'''<tr data-pricing-row data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}" data-meter="{escape(str(meter or ""), quote=True)}" data-lifecycle="{escape(lifecycle, quote=True)}" data-status="{escape(pricing_status, quote=True)}">
           <th class="pricing-model-cell" scope="row">
             <a href="{escape(model["sxf_url"], quote=True)}">{escape(model["model"])}</a>
             <small>{escape(model["model_id"])}</small>
-            {note_html}
+            {verification}{note_html}
           </th>
           <td>{escape(model["provider"])}</td>
           <td>{context_html}</td>
@@ -11342,7 +11353,7 @@ def model_pricing_page_html():
 
     description = "Compare AI model pricing and API costs across OpenAI, Anthropic, Google, xAI and Meta. See input, cached and output rates, context windows and specs."
     head = page_head("AI Model Pricing Comparison — API Costs, Context & Specs | SXF / AI", description, canonical, schema)
-    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css" />\n    </head>')
+    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130" />\n    </head>')
     return f'''<!doctype html><html lang="en">{head}
     <body class="intel-page pricing-page">
       <a class="skip-link" href="#pricing-main">Skip to model pricing</a>
@@ -11381,7 +11392,15 @@ def model_pricing_page_html():
             <label class="pricing-search"><span class="sr-only">Search models</span><input id="pricingSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
             <div class="pricing-filters" aria-label="Filter pricing table">{"".join(filter_buttons)}</div>
           </div>
-          <div class="pricing-table-wrap">
+          <div class="pricing-refine" aria-label="Refine comparison">
+            <label>Billing unit <select id="pricingMeter"><option value="all">All units</option><option value="tokens">Tokens</option><option value="pages">Pages</option><option value="minutes">Minutes</option><option value="characters">Characters</option><option value="images">Images</option><option value="requests">Requests</option><option value="search_units">Search units</option><option value="instance_hours">Instance hours</option></select></label>
+            <label>Lifecycle <select id="pricingLifecycle"><option value="all">All models</option><option value="current">Current</option><option value="preview">Preview</option><option value="legacy">Legacy</option><option value="deprecated">Historical</option></select></label>
+            <label>Rate status <select id="pricingStatus"><option value="all">All rates</option><option value="official-paid">Published paid</option><option value="free-preview">Free preview</option><option value="partner-priced">Partner priced</option><option value="not-published">Not published</option><option value="self-hosted">Self-hosted</option></select></label>
+            <label>Sort <select id="pricingSort"><option value="default">Catalog order</option><option value="name">Model A–Z</option><option value="provider">Provider A–Z</option><option value="checked">Recently checked</option></select></label>
+            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button>
+          </div>
+          <p id="pricingCount" class="pricing-count" role="status" aria-live="polite"></p>
+          <div class="pricing-table-wrap" tabindex="0" role="region" aria-label="Model pricing comparison">
             <table class="pricing-table">
               <caption class="sr-only">Standard API pricing in native billing units and model limits</caption>
               <thead><tr><th>Model</th><th>Provider</th><th>Context</th><th>Max output</th><th>Primary rate</th><th>Cached rate</th><th>Output rate</th><th>Source</th></tr></thead>
@@ -11413,6 +11432,7 @@ def model_pricing_page_html():
                   <label class="pricing-field"><span>Cached input</span><input id="pricingCached" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
                   <label class="pricing-field"><span>Output</span><input id="pricingOutput" type="number" min="0" step="1000" value="10000" inputmode="numeric"></label>
                 </div>
+                <label class="pricing-field"><span>Requests per month</span><input id="pricingRequests" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric"></label>
                 <div class="pricing-presets" aria-label="Calculator presets">
                   <button class="pricing-preset" type="button" data-pricing-preset data-input="10000" data-cached="0" data-output="1000">10K + 1K</button>
                   <button class="pricing-preset" type="button" data-pricing-preset data-input="100000" data-cached="0" data-output="10000">100K + 10K</button>
@@ -11426,7 +11446,7 @@ def model_pricing_page_html():
               <h3>Standard API estimate.</h3>
               <p>Calculated from the same public catalog used to render the table above.</p>
               <div class="pricing-total"><span>ESTIMATED TOTAL</span><strong id="pricingTotal">—</strong></div>
-              <div class="pricing-breakdown">
+              <div class="pricing-monthly"><span>Estimated monthly cost</span><strong id="pricingMonthly">—</strong></div><div class="pricing-breakdown">
                 <div><span>Uncached input</span><strong id="pricingInputCost">—</strong></div>
                 <div><span>Cached input</span><strong id="pricingCachedCost">—</strong></div>
                 <div><span>Output</span><strong id="pricingOutputCost">—</strong></div>
@@ -11437,6 +11457,11 @@ def model_pricing_page_html():
           </div>
         </section>
 
+        <section class="pricing-section shell" aria-labelledby="pricing-history-title">
+          <div class="pricing-section-head"><div><p class="eyebrow">PRICE INTELLIGENCE</p><h2 id="pricing-history-title">Pricing changes.</h2></div><p>Recorded changes are dated observations, not necessarily the effective billing date.</p></div>
+          <div id="pricingHistory" class="pricing-history" aria-live="polite"><p>Loading recorded pricing changes…</p></div>
+          <p><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a></p>
+        </section>
         <section class="pricing-section shell">
           <div class="pricing-section-head">
             <div><p class="eyebrow">METHODOLOGY</p><h2>Comparable first. Caveats visible.</h2></div>
@@ -11456,7 +11481,7 @@ def model_pricing_page_html():
       </main>
       {page_footer()}
       <script src="/assets/pricing-policy.js?v=20261009-p2" defer></script>
-      <script src="/models/pricing/pricing.js" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261130" defer></script>
     </body></html>'''
 
 

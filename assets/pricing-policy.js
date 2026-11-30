@@ -28,7 +28,7 @@
     if (!period) return null;
     const rates = {...period};
     const longRule = model?.pricing?.long_context;
-    const long = Boolean(longRule && totalInput > Number(longRule.threshold_input_tokens));
+    const long = Boolean(longRule && (totalInput > Number(longRule.threshold_input_tokens) || (totalInput === Number(longRule.threshold_input_tokens) && (longRule.condition || "").includes("at or above"))));
     if (long) {
       for (const field of ["input", "cached_input", "cache_write", "output"]) {
         if (typeof rates[field] === "number" && typeof longRule.multipliers?.[field] === "number") {

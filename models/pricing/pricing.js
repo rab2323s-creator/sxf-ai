@@ -18,6 +18,14 @@
 
   if (!modelSelect || !pricingDate || !totalNode) return;
 
+  const meterFilter = document.getElementById("pricingMeter");
+  const lifecycleFilter = document.getElementById("pricingLifecycle");
+  const statusFilter = document.getElementById("pricingStatus");
+  const sortFilter = document.getElementById("pricingSort");
+  const countNode = document.getElementById("pricingCount");
+  const requests = document.getElementById("pricingRequests");
+  const monthly = document.getElementById("pricingMonthly");
+  const originalOrder = new Map(tableRows.map((row, i) => [row, i]));
   let activeProvider = "all";
   let catalog = null;
   let byId = new Map();
@@ -55,11 +63,23 @@
       const providerMatch = activeProvider === "all" || row.dataset.provider === activeProvider;
       const haystack = (row.dataset.search || "").toLowerCase();
       const searchMatch = !query || haystack.includes(query);
-      const show = providerMatch && searchMatch;
+      const matches = (control, value) => !control || control.value === "all" || control.value === value;
+      const show = providerMatch && searchMatch && matches(meterFilter, row.dataset.meter)
+        && matches(lifecycleFilter, row.dataset.lifecycle) && matches(statusFilter, row.dataset.status);
       row.hidden = !show;
       if (show) visible += 1;
     }
     if (empty) empty.hidden = visible !== 0;
+    if (countNode) countNode.textContent = visible + " of " + tableRows.length + " models";
+    const text = row => row.querySelector("th a")?.textContent || "";
+    const sorted = [...tableRows].sort((a,b) => {
+      if (sortFilter?.value === "name") return text(a).localeCompare(text(b));
+      if (sortFilter?.value === "provider") return a.dataset.provider.localeCompare(b.dataset.provider) || text(a).localeCompare(text(b));
+      if (sortFilter?.value === "checked") return (b.querySelector("[data-checked]")?.dataset.checked || "").localeCompare(a.querySelector("[data-checked]")?.dataset.checked || "");
+      return originalOrder.get(a)-originalOrder.get(b);
+    });
+    const body = tableRows[0]?.parentNode;
+    if (body) sorted.forEach(row => body.appendChild(row));
   };
 
   const populateModels = models => {
@@ -92,6 +112,7 @@
     if (!model) return;
     if (!isTokenCalculatorModel(model)) {
       totalNode.textContent = "—";
+      if (monthly) monthly.textContent = "—";
       inputCostNode.textContent = "—";
       cachedCostNode.textContent = "—";
       outputCostNode.textContent = "—";
@@ -109,6 +130,7 @@
 
     if (!effective) {
       totalNode.textContent = "—";
+      if (monthly) monthly.textContent = "—";
       inputCostNode.textContent = "—";
       cachedCostNode.textContent = "—";
       outputCostNode.textContent = "—";
@@ -119,6 +141,13 @@
 
     const {rates, long, longRule} = effective;
     const quantity = pricingQuantity(model);
+    if (cached > 0 && rates.cached_input == null) {
+      totalNode.textContent = inputCostNode.textContent = cachedCostNode.textContent = outputCostNode.textContent = "—";
+      if (monthly) monthly.textContent = "—";
+      rateProfileNode.textContent = "No published cached-input rate for this billing period. Use uncached input instead.";
+      warningNode.hidden = true;
+      return;
+    }
     const cachedRate = rates.cached_input ?? rates.input;
     const inputCost = input / quantity * rates.input;
     const cachedCost = cached / quantity * cachedRate;
@@ -126,6 +155,7 @@
     const total = inputCost + cachedCost + outputCost;
 
     totalNode.textContent = money(total);
+    if (monthly) monthly.textContent = money(total * Math.max(1, number(requests?.value)));
     inputCostNode.textContent = money(inputCost);
     cachedCostNode.textContent = money(cachedCost);
     outputCostNode.textContent = money(outputCost);
@@ -141,6 +171,11 @@
     rateProfileNode.textContent = profile.join(" · ");
 
     const warnings = [];
+    const checked = model.provenance?.verified_at;
+    const days = {preview:7,current:30,legacy:90,deprecated:180}[model.lifecycle?.status] || 30;
+    if (checked && Date.parse(utcToday()) - Date.parse(checked) > days * 86400000)
+      warnings.push("Last recorded verification: " + checked + ". Reverification required; estimate is not confirmed current pricing.");
+    if (model.lifecycle?.status === "deprecated") warnings.push("Historical model; verify routing and billing before use.");
     if (long) {
       warnings.push("Long-context pricing is active because total input exceeds " +
         Number(longRule.threshold_input_tokens).toLocaleString() +
@@ -169,7 +204,42 @@
   }));
 
   search?.addEventListener("input", updateFilters);
-  [modelSelect, pricingDate, uncachedInput, cachedInput, outputTokens].forEach(node => {
+  [meterFilter,lifecycleFilter,statusFilter,sortFilter].forEach(node => node?.addEventListener("change",updateFilters));
+  document.getElementById("pricingExport")?.addEventListener("click", () => {
+    const quote = value => '"' + String(value).replace(/"/g,'""') + '"';
+    const rows = [...(tableRows[0]?.parentNode?.rows || [])].filter(row => !row.hidden);
+    const lines = [["Model","Provider","Context","Max output","Primary rate","Cached rate","Output rate","Billing unit","Lifecycle","Verification"], ...rows.map(row => [
+      row.querySelector("th a")?.textContent || "", ...[...row.cells].slice(1,7).map(cell => cell.innerText), row.dataset.meter, row.dataset.lifecycle, row.querySelector(".pricing-verification")?.textContent || ""
+    ])].map(row => row.map(quote).join(","));
+    const url = URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+    const a = document.createElement("a"); a.href=url; a.download="sxf-pricing.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  const refreshVerification = () => {
+    const today = utcToday();
+    for (const row of tableRows) {
+      const node=row.querySelector(".pricing-verification"); if(!node) continue;
+      const expired=node.dataset.until && today>node.dataset.until;
+      const stale=today>node.dataset.due;
+      const state=row.dataset.lifecycle==="deprecated"?"Historical":expired?"Expired snapshot":stale?"Review required":node.textContent.split(" · ")[0];
+      node.dataset.state=expired?"expired":stale?"review":"checked";
+      node.textContent=state+" · "+node.dataset.checked;
+    }
+  };
+  refreshVerification();
+  updateFilters();
+  const historyNode=document.getElementById("pricingHistory");
+  if(historyNode) fetch("/data/model-history.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("History unavailable");return r.json();}).then(data=>{
+    const events=(data.events||[]).filter(e=>e.type!=="baseline" && e.changes?.some(c=>c.field==="pricing")).slice(-8).reverse();
+    historyNode.replaceChildren();
+    for(const event of events){
+      const article=document.createElement("article"), label=document.createElement("strong"), date=document.createElement("time"), note=document.createElement("p");
+      label.textContent=event.model_id;date.textContent=event.verified_at;date.dateTime=event.verified_at;
+      note.textContent="Pricing record updated · see model record for billing periods.";
+      article.append(label,date,note);historyNode.append(article);
+    }
+    if(!events.length) historyNode.textContent="No recorded pricing changes.";
+  }).catch(()=>{historyNode.textContent="Pricing history unavailable. The change ledger remains linked below.";});
+  [modelSelect, pricingDate, uncachedInput, cachedInput, outputTokens, requests].forEach(node => {
     node?.addEventListener("input", updateCalculator);
     node?.addEventListener("change", updateCalculator);
   });
