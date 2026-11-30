@@ -77,6 +77,18 @@ def review_queue(models, today):
                           "source_url":m["provenance"]["evidence"]["pricing"]})
     return sorted(queue,key=lambda r:(not r["no_active_period"],not bool(r["ending_periods"]),r["review_due"],r["model_id"]))
 
+def observation_record(result, prior, models):
+    """Retain unresolved changes; repeat retrieval is not numeric verification."""
+    digest = result.get("sha256")
+    previous = prior.get("sha256") or prior.get("last_successful_sha256")
+    changed = bool(digest and previous and digest != previous)
+    pending = bool(prior.get("pending_change") or prior.get("state") == "changed" or changed)
+    return {**result, "models": models,
+            "last_successful_sha256": digest or previous,
+            "pending_change": pending,
+            "state": "unavailable" if not digest else "baseline" if not previous else "changed" if changed else "unchanged"}
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--previous",type=Path,required=True)
@@ -93,11 +105,7 @@ def main():
     observations={}
     for url,result in zip(sorted(urls),results):
         prior=old.get("observations",{}).get(url,{})
-        digest=result.get("sha256")
-        previous=prior.get("sha256") or prior.get("last_successful_sha256")
-        observations[url]={**result,"models":urls[url],
-          "last_successful_sha256":digest or previous,
-          "state":"unavailable" if not digest else "baseline" if not previous else "changed" if digest!=previous else "unchanged"}
+        observations[url]=observation_record(result, prior, urls[url])
     now=datetime.now(timezone.utc)
     report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
     args.output.parent.mkdir(parents=True,exist_ok=True)
@@ -105,7 +113,7 @@ def main():
     counts={state:sum(row["state"]==state for row in observations.values()) for state in ("baseline","changed","unchanged","unavailable")}
     print("SXF official-document observations:",counts)
     print("Models requiring review:",len(report["review_queue"]))
-    if counts["changed"] or counts["unavailable"] or report["review_queue"]:
+    if any(row["pending_change"] for row in observations.values()) or counts["unavailable"] or report["review_queue"]:
         print("::warning::Pricing review required. Inspect report artifact; no prices have been changed.")
 if __name__=="__main__":
     main()
