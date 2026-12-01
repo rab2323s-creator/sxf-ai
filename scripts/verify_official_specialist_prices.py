@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only
+from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only, expand
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -194,6 +194,95 @@ def compare(catalog,provider,observed,day):
             field["status"]="difference"
     return rows
 
+
+class RenderedPage:
+    """Visible browser DOM, using actual table row/cell ownership."""
+    def __init__(self, snapshot):
+        self.text=[snapshot["text"]]
+        self.tables=[]
+        for table in snapshot["tables"]:
+            rows=[]
+            for row in table:
+                cells=[]
+                for cell in row:
+                    rs,cs=cell["rowspan"],cell["colspan"]
+                    if not (1<=rs<=100 and 1<=cs<=30):
+                        raise ValueError("Invalid rendered span")
+                    cells.append((norm(cell["text"]),rs,cs))
+                rows.append(cells)
+            self.tables.append(expand(rows))
+
+def rendered_snapshot(page):
+    # Read only actual visible DOM text; no hidden plan tables, script data
+    # or values copied from neighboring rows. Nested tables own their rows.
+    return page.evaluate(r"""() => {
+      const visible=e=>e.getClientRects().length>0 &&
+        getComputedStyle(e).visibility==='visible' &&
+        !e.closest('[hidden],[aria-hidden="true"]');
+      const text=e=>(e.innerText||'').replace(/\s+/g,' ').trim();
+      return {text:document.body.innerText, tables:[...document.querySelectorAll('table')].filter(visible).map(t=>
+        [...t.rows].filter(r=>r.closest('table')===t&&visible(r)).map(r=>
+          [...r.cells].map(c=>({
+            text:!visible(c)||c.querySelector('table')?'[unavailable cell]':text(c),
+            rowspan:c.rowSpan,colspan:c.colSpan
+          }))
+        )
+      )};
+    }""")
+
+def wait_rendered_prices(page,provider,timeout=20):
+    import time
+    deadline=time.monotonic()+timeout
+    previous=None
+    stable_since=None
+    last_error="no stable table"
+    last_snapshot=None
+    while time.monotonic()<deadline:
+        snap=rendered_snapshot(page)
+        last_snapshot=snap
+        try:
+            rows=PARSERS[provider](RenderedPage(snap))
+            if not rows:
+                raise ValueError("No exact rendered rows")
+            # Verify the same parsed rates persist through hydration, not just
+            # one partial server-rendered observation.
+            if rows!=previous:
+                previous=rows
+                stable_since=time.monotonic()
+            elif time.monotonic()-stable_since>=2:
+                return rows,snap
+        except ValueError as exc:
+            last_error=str(exc)
+            previous=None
+            stable_since=None
+        page.wait_for_timeout(500)
+    # Bounded diagnostic of public relevant table cells only, never raw page
+    # HTML, cookies, headers, or unrelated input fields.
+    relevant=[]
+    if last_snapshot:
+        for table in RenderedPage(last_snapshot).tables:
+            for row in table:
+                if row and re.match(r"^(FLUX\.2 \[(klein|pro|max)\]|Ideogram [34]\.0 (Turbo|Default|Quality))",row[0]):
+                    relevant.append([cell[:120] for cell in row[:4]])
+    print(provider+" rendered diagnostics "+json.dumps(relevant[:25],ensure_ascii=False),flush=True)
+    raise ValueError("Rendered pricing not verified: "+last_error)
+
+def browser_prices(provider,url):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        try:
+            page=browser.new_page(locale="en-US",accept_downloads=False)
+            response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
+            if not response or not response.ok or page.url.rstrip("/")!=url.rstrip("/"):
+                raise ValueError("Unexpected official pricing page")
+            rows,snap=wait_rendered_prices(page,provider)
+            if page.url.rstrip("/")!=url.rstrip("/"):
+                raise ValueError("Unexpected official pricing navigation")
+            return rows,json.dumps(snap,sort_keys=True,ensure_ascii=False).encode("utf-8")
+        finally:
+            browser.close()
+
 def main():
     catalog=json.loads((ROOT/"data/model-pricing.json").read_text())
     now=datetime.now(timezone.utc).isoformat()
@@ -201,8 +290,12 @@ def main():
         provider,url=item
         report={"provider":provider,"source":url,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":[],"summary":{}}
         try:
-            raw=fetch(url)
-            observed=PARSERS[provider](Page(raw.decode("utf-8")))
+            if provider in ("Ideogram","Black Forest Labs"):
+                observed,raw=browser_prices(provider,url)
+                report["evidence_method"]="stable_visible_browser_dom"
+            else:
+                raw=fetch(url)
+                observed=PARSERS[provider](Page(raw.decode("utf-8")))
             if not observed:
                 raise ValueError("No exact specialist observations")
             report["models"]=compare(catalog,provider,observed,now[:10])
