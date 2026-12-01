@@ -69,7 +69,35 @@ def test_viewports(server):
             page.screenshot(path=str(ROOT / ("research-" + name + "-test.png")), full_page=True)
             print(f"PASS: {name} viewport={width} no horizontal overflow, clear cards/navigation, compact hero, working details and anchors")
             page.close()
+        test_case_studies(browser, server.server_port)
         browser.close()
+
+
+def test_case_studies(browser, port):
+    url = f"http://127.0.0.1:{port}/research/case-studies/"
+    for width, height, name in [(320, 780, "narrow"), (390, 844, "mobile"),
+                                (768, 1024, "tablet"), (1440, 1000, "desktop")]:
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        page.goto(url)
+        assert page.title() == "AI Case Studies, Agentic AI & Technical Research | SXF / AI"
+        assert page.locator("h1").count() == 1
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator("#case-static-library h3").count() > 0
+        for image in page.locator("main img").all():
+            image.scroll_into_view_if_needed()
+            assert image.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)")
+        page.evaluate("scrollTo(0, 0)")
+        if name in {"mobile", "desktop"}:
+            page.screenshot(path=str(ROOT / f"research-case-studies-{name}-test.png"), full_page=True)
+        page.keyboard.press("Tab")
+        assert page.evaluate('document.activeElement.classList.contains("skip-link")')
+        page.keyboard.press("Enter")
+        assert page.evaluate('document.activeElement.id === "case-main"')
+        page.get_by_role("link", name="Browse publications", exact=True).click()
+        assert page.evaluate('location.hash === "#latest"')
+        page.close()
+        print(f"PASS: case studies {name} has no horizontal overflow, loads imagery and supports keyboard navigation")
+
 
 if __name__ == "__main__":
     main()

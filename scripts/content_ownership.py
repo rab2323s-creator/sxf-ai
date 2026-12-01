@@ -32,6 +32,9 @@ def is_authored_html(relative_path: Path) -> bool:
         return False
     if any(part.startswith(".") for part in relative_path.parts):
         return False
+    # This subtree is rebuilt exclusively from the research publication catalog.
+    if relative_path.parts[:2] == ("research", "case-studies"):
+        return False
     # Independently authored Optimus report must survive every feed rebuild.
     if relative_path.as_posix() == "signals/tesla-optimus-robot-ai5-price-release-date/index.html":
         return True
