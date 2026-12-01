@@ -1,0 +1,50 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from verify_official_specialist_prices import Page,runway,ideogram,bfl,elevenlabs,compare
+
+CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
+DAY="2026-12-01"
+def table(header,rows):
+    return "<table><tr>"+"".join("<th>"+x+"</th>" for x in header)+"</tr>"+"".join("<tr>"+"".join("<td>"+x+"</td>" for x in row)+"</tr>" for row in rows)+"</table>"
+R="<h2>Video Generation Pricing</h2><p>Credits can be purchased for $0.01 per credit in the developer portal for a project.</p>"+table(["Model","Pricing"],[["gen4.5","12 credits per second"],["gen4_turbo","5 credits per second"]])
+I="<h1>API Pricing</h1><h2>Generate, Remix, Edit, Reframe &amp; Replace Background</h2><p>Priced per output image.</p>"+table(["Ideogram Model","Price per image"],[[v+" "+mode,"US $"+rate] for v in ("3.0","4.0") for mode,rate in (("Turbo","0.03"),("Default","0.06"),("Quality","0.10"))])+table(["Ideogram Model","Price per image"],[["3.0 Turbo","US $0.04"]])
+B="<p>1 credit equals $0.01 USD.</p><p>FLUX.2 uses megapixel-based pricing</p>"+table(["Model","Text-to-Image","Image Editing","Best For"],[[label,"from $"+rate,"from $0.07","quality"] for label,rate in (("FLUX.2 [klein] 9B","0.015"),("FLUX.2 [pro]","0.03"),("FLUX.2 [max]","0.07"))])
+E="<h1>Flexible pricing for your needs</h1><p>ElevenAPI API</p>"+"".join("<h3>"+label+"</h3><p>"+kind+"</p><p>$"+rate+"</p><p>Price per "+unit+"</p>" for label,kind,rate,unit in (("Scribe v2","Speech to Text","0.20","hour"),("Scribe v2 Realtime","Speech to Text","0.22","hour"),("v4","Text to Speech","0.08","1K characters"),("v4 Turbo","Text to Speech","0.04","1K characters"),("Scribe v2 Medical","Speech to Text","0.20","hour")))
+def by_id(rows,mid):return next(r for r in rows if r["model_id"]==mid)
+class Test(unittest.TestCase):
+    def test_runway(self):
+        rows=compare(CATALOG,"Runway",runway(Page(R)),DAY)
+        self.assertEqual(by_id(rows,"gen4.5")["status"],"stored_values_match")
+        self.assertEqual(by_id(compare(CATALOG,"Runway",runway(Page(R.replace("12 credits","13 credits"))),DAY),"gen4.5")["status"],"review_required")
+        for bad in (R.replace("per second","per minute"),R.replace("gen4.5","gen4.5-fast"),R+R):
+            with self.assertRaises(ValueError):runway(Page(bad))
+    def test_ideogram(self):
+        self.assertEqual(sum(r["status"]=="stored_values_match" for r in compare(CATALOG,"Ideogram",ideogram(Page(I)),DAY)),2)
+        for bad in (I.replace("US $","EUR €"),I.replace("Priced per output image.","Priced per input image."),I+I):
+            with self.assertRaises(ValueError):ideogram(Page(bad))
+    def test_bfl(self):
+        rows=compare(CATALOG,"Black Forest Labs",bfl(Page(B)),DAY)
+        self.assertEqual(sum(r["status"]=="limited_scope_observation" for r in rows),3)
+        self.assertFalse(any(r["status"]=="stored_values_match" for r in rows))
+        with self.assertRaises(ValueError):bfl(Page(B.replace("from $","$")))
+    def test_elevenlabs(self):
+        rows=compare(CATALOG,"ElevenLabs",elevenlabs(Page(E)),DAY)
+        self.assertEqual(by_id(rows,"scribe_v2")["fields"][0]["status"],"existing_rate_review")
+        self.assertEqual(by_id(rows,"scribe_v2_realtime")["status"],"review_required")
+        self.assertEqual(by_id(rows,"eleven_v4")["status"],"new_observation_review_required")
+        self.assertNotIn("scribe_v2",elevenlabs(Page(E.replace("Scribe v2</h3>","Scribe v2 Plus</h3>"))))
+        with self.assertRaises(ValueError):elevenlabs(Page(E+E))
+    def test_read_only_and_dates(self):
+        original=copy.deepcopy(CATALOG)
+        for provider,parser,body in (("Runway",runway,R),("Ideogram",ideogram,I),("Black Forest Labs",bfl,B),("ElevenLabs",elevenlabs,E)):
+            compare(CATALOG,provider,parser(Page(body)),DAY)
+        self.assertEqual(CATALOG,original)
+        self.assertNotEqual(by_id(compare(CATALOG,"Runway",runway(Page(R)),"2026-01-01"),"gen4.5")["status"],"stored_values_match")
+        modified=copy.deepcopy(CATALOG)
+        next(m for m in modified["models"] if m["model_id"]=="gen4.5")["pricing_basis"]["quantity"]=60
+        self.assertEqual(by_id(compare(modified,"Runway",runway(Page(R)),DAY),"gen4.5")["status"],"catalog_scope_changed")
+if __name__=="__main__":unittest.main()
