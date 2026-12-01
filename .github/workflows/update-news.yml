@@ -213,6 +213,8 @@ jobs:
         run: python tests/test_verified_model_updates.py
       - name: Refresh sitemap after post-render changes
         run: python scripts/sitemap_lastmod.py --refresh
+      - name: Verify dated Brief archive SEO and sitemap after regeneration
+        run: python tests/test_brief_archive_seo.py
       - name: Verify complete Guides sitemap coverage
         run: python tests/test_guides_sitemap.py
       - name: Vibe coding original lab and SEO regression

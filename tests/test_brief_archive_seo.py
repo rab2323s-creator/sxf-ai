@@ -6,15 +6,19 @@ cannot overwrite dated archive titles, descriptions, canonical URLs or schema.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
-from datetime import date, datetime
+import subprocess
+from datetime import date
 from html import unescape
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://sxf.si/brief/"
 DATE_SLUG = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+DATED_ROUTE = re.compile(r"brief/\d{4}-\d{2}-\d{2}/index\.html")
 ARCHIVE = ROOT / "brief"
 MONTH = {1: "January", 2: "February", 3: "March", 4: "April",
          5: "May", 6: "June", 7: "July", 8: "August",
@@ -25,6 +29,22 @@ def require_one(pattern: str, html: str, issue: str, what: str) -> str:
     found = re.findall(pattern, html, re.I | re.S)
     assert len(found) == 1, f"{issue}: expected one {what}, got {len(found)}"
     return unescape(found[0]).strip()
+
+
+def schema_nodes(html: str, issue: str) -> list:
+    scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.I | re.S)
+    assert len(scripts) == 1, f"{issue}: expected a single JSON-LD script"
+    graph = json.loads(scripts[0])
+    return graph.get("@graph", [graph])
+
+
+def issue_date(html: str) -> date:
+    pages = [node for node in schema_nodes(html, "Brief landing") if node.get("@type") == "CollectionPage"]
+    assert len(pages) == 1 and pages[0].get("url") == BASE
+    issued = date.fromisoformat(pages[0]["datePublished"])
+    cover = require_one(r'<div class="sxbf-cover-meta">(.*?)</div>', html, "Brief landing", "cover metadata")
+    assert f'<time datetime="{issued}">' in cover, "Brief cover and CollectionPage dates differ"
+    return issued
 
 
 def check_landing_social_image() -> None:
@@ -92,9 +112,7 @@ def check_archive() -> None:
         assert og_title == title, (slug, og_title)
         assert require_one(r'<meta property="og:description" content="([^"]+)"', html, slug, "OG description") == description
 
-        raw = require_one(r'<script type="application/ld\+json">(.*?)</script>', html, slug, "JSON-LD")
-        ld = json.loads(raw)
-        candidates = ld.get("@graph", [ld])
+        candidates = schema_nodes(html, slug)
         pageschema = [item for item in candidates if item.get("@type") == "CollectionPage"]
         assert len(pageschema) == 1, f"{slug}: missing CollectionPage"
         node = pageschema[0]
@@ -127,6 +145,68 @@ def check_archive() -> None:
     print(f"PASS: {len(pages)} dated Brief issues have unique, self-canonical, dated SEO and valid schema")
 
 
+def check_sitemap() -> None:
+    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locations = [loc.text for loc in sitemap.findall("s:url/s:loc", ns)]
+    landing = (ARCHIVE / "index.html").read_text(encoding="utf-8")
+    assert locations.count(BASE) == 1
+    assert locations.count(f"{BASE}{issue_date(landing)}/") == 0, "Current issue also appears as a dated sitemap entry"
+    for path in ARCHIVE.glob("*/index.html"):
+        slug = path.parent.name
+        if not DATE_SLUG.fullmatch(slug):
+            continue
+        html = path.read_text(encoding="utf-8")
+        robots = require_one(r'<meta name="robots" content="([^"]+)"', html, slug, "robots")
+        assert locations.count(f"{BASE}{slug}/") == int("noindex" not in robots), (slug, "sitemap eligibility")
+    print("PASS: sitemap lists each indexable dated Brief once and omits noindex issues")
+
+
+def check_rollover(base_ref: str) -> None:
+    landing = (ARCHIVE / "index.html").read_text(encoding="utf-8")
+    previous = subprocess.check_output(
+        ["git", "show", f"{base_ref}:brief/index.html"], cwd=ROOT, encoding="utf-8",
+    )
+    current_date, previous_date = issue_date(landing), issue_date(previous)
+    if current_date == previous_date:
+        return
+    assert current_date > previous_date, "Brief issue date moved backward"
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "--diff-filter=MDT", base_ref, "--", "brief"],
+        cwd=ROOT, encoding="utf-8",
+    )
+    assert not any(DATED_ROUTE.fullmatch(path) for path in changed.splitlines()), "An existing dated Brief changed during rollover"
+
+    slug = previous_date.isoformat()
+    path = ARCHIVE / slug / "index.html"
+    assert path.is_file(), f"Archive the previous Brief issue at {path.relative_to(ROOT)}"
+    archived = path.read_text(encoding="utf-8")
+    report_pattern = r'<article class="sxbf-full-article" id="story-[1-5]">.*?</article>'
+    for pattern in (
+        r'<section class="sxbf-lead sxbf-rule">.*?</section>',
+        r'<section class="sxbf-grid".*?</section>',
+        r'<section class="sxbf-picture sxbf-rule">.*?</section>',
+        r'<section class="sxbf-watch sxbf-rule">.*?</section>',
+        report_pattern,
+    ):
+        blocks = re.findall(pattern, previous, re.S)
+        assert blocks and blocks == re.findall(pattern, archived, re.S), f"{slug}: editorial blocks changed in the archive"
+    previous_reports = re.findall(report_pattern, previous, re.S)
+    current_reports = re.findall(report_pattern, landing, re.S)
+    assert len(previous_reports) == len(current_reports) == 5, "Both Brief issues must have five full reports"
+    assert set(previous_reports).isdisjoint(current_reports), "Current issue reuses an archived report"
+    archive_path = f"/brief/{slug}/"
+    assert f'class="sxbf-archive-row" href="{archive_path}"' in landing
+    assert 'href="/brief/"' in archived
+    print(f"PASS: {slug} is linked and preserves the previous edition's reports, sources, images and analysis")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-ref", help="Check that a new issue archives the edition on this Git base ref")
+    args = parser.parse_args()
     check_landing_social_image()
     check_archive()
+    check_sitemap()
+    if args.base_ref:
+        check_rollover(args.base_ref)
