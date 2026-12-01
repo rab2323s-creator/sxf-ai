@@ -1,0 +1,79 @@
+import copy
+from decimal import Decimal
+import json
+from pathlib import Path
+import sys
+import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES
+CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
+def table(header,rows):
+    return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
+class Test(unittest.TestCase):
+    def test_provider_partition(self):
+        existing={"OpenAI","Anthropic","Google","xAI","DeepSeek","Mistral AI","Runway","Ideogram","Black Forest Labs","ElevenLabs"}
+        self.assertEqual(set(SOURCES),{m["provider"] for m in CATALOG["models"]}-existing)
+        self.assertEqual(len(SOURCES),11)
+        self.assertTrue(all(u.startswith("https://") for u in SOURCES.values()))
+    def test_zai(self):
+        h=["Model","Input","Cached Input","Cached Input Storage","Output"]
+        r=["GLM-5.3","$1.4","$0.26","Limited-time Free","$4.4"]
+        body="All prices are in USD. Prices per 1M tokens."+table(h,[r])
+        got=parse("Z.ai",Page(body))["glm-5.3"]
+        self.assertEqual(got["fields"]["input"],Decimal("1.4"))
+        self.assertEqual(got["status"],"new_observation_review_required")
+        for bad in (body.replace("USD","CNY"),body.replace("1M tokens","1K tokens"),body.replace("GLM-5.3","GLM-5.3-Flash"),body+body):
+            with self.assertRaises(ValueError):parse("Z.ai",Page(bad))
+    def test_ideogram_dated(self):
+        h=["Request","Price in US dollars","Endpoint"]
+        r=[["Generate an image with Ideogram "+v,"$0.03 Turbo, $0.06 Default, $0.10 Quality","POST /v2/image/generate/ideogram-"+v[0]] for v in ("3.0","4.0")]
+        body="November 16, 2026 US dollars Every price above is per result."+table(h,r)
+        observed=ideogram_guide(Page(body))
+        self.assertEqual(len(observed),2)
+        self.assertTrue(all(x["status"]=="dated_example_only" for x in observed.values()))
+        for bad in (body.replace("November 16, 2026","November 15, 2026"),body.replace("/generate/","/remix/"),body+body):
+            with self.assertRaises(ValueError):ideogram_guide(Page(bad))
+    def test_stability(self):
+        body="API usage is based on credits. 1 credit = $0.01."+table(["Service","Description","Price (credits)"],[["Stable Image Ultra","image","8"]])
+        self.assertEqual(parse("Stability AI",Page(body))["stable-image-ultra"]["fields"]["image"],Decimal("0.08"))
+        with self.assertRaises(ValueError):parse("Stability AI",Page(body.replace("Stable Image Ultra","Stable Image Core")))
+    def test_meta_and_moonshot(self):
+        self.assertEqual(parse("Meta",Page("Llama 4 Scout Llama 4 Maverick"))["llama-4-scout"]["status"],"identity_only")
+        self.assertEqual(parse("Moonshot AI",Page("K3 系列模型 1M = 1,000,000 5min 1h"))["kimi-k3"]["status"],"billing_policy_only")
+    def test_cohere(self):
+        body="All rates are per instance. All rates are per instance, per hour."+table(["Model","Performance Tier","Hourly rate","Monthly rate","Annual rate"],[["Embed 4","Small","$4.00","$2,500","$25,000"]])
+        self.assertEqual(parse("Cohere",Page(body))["embed-v4.0"]["status"],"incompatible_billing_scope")
+    def test_amazon(self):
+        body="Nova 2 Lite fixed per-image pricing For current rates"+table(["Component","Tokens/Page","Rate","Cost/Page"],[["Prompt tokens (estimated)","500","$0.30/M input","$0.00015"],["Output tokens (estimated)","1000","$2.50/M output","$0.0025"]])
+        self.assertEqual(parse("Amazon",Page(body))["amazon.nova-2-lite-v1:0"]["status"],"dated_example_only")
+    def test_minimax(self):
+        body="Standard Priority Input M tokens Output M tokens Cache read M tokens MiniMax-M3 Context ≤ 512K Permanent 50% off $0.6$0.3 $2.4$1.2 $0.12$0.06 MiniMax-M3 Context 512K ~ 1M Permanent 50% off $1.2$0.6 $4.8$2.4 $0.24$0.12"
+        self.assertEqual(parse("MiniMax",Page(body))["MiniMax-M3"]["fields"]["up_to_512K"]["input_discount"],Decimal("0.3"))
+        with self.assertRaises(ValueError):parse("MiniMax",Page(body.replace("512K ~ 1M","512K ~ 2M")))
+    def test_kling(self):
+        body="Kling VIDEO 3.0 Model Pricing charged per second"+table(["","1080p","720p"],[[k,"12 Credits/s","9 Credits/s"] for k in ("3.0 Video-Native Audio","3.0 Video-No Native Audio","3.0 Video-Voice Control")])
+        self.assertEqual(parse("Kling AI",Page(body))["kling-3.0"]["status"],"incompatible_billing_scope")
+    def test_bytedance(self):
+        h=["Vision models","Model name","Inference"]
+        row=["Video","Dreamina-Seedance-2.0","$4.3 USD/M tokens input with video (480p/720p)$7.0 USD/M tokens input without video (480p/720p)$7.7 USD/M tokens input without video (1080p)"]
+        body=table(h,[row])
+        self.assertEqual(parse("ByteDance",Page(body+body))["dreamina-seedance-2-0-260128"]["fields"]["input"],Decimal("7.0"))
+        with self.assertRaises(ValueError):parse("ByteDance",Page(body+body.replace("$7.0","$8.0")))
+    def test_alibaba(self):
+        h=["Model ID","Deployment scope","Mode","Input tokens per request","Input price (per 1 million tokens)","Output price (per 1 million tokens) Chain of thought + answer"]
+        r=["qwen3.8-max context caching discount","Global","Non-Thinking and Thinking modes","0&lt;Token≤1M","$1.65","$4.951"]
+        body=table(h,[r])
+        self.assertEqual(parse("Alibaba Cloud",Page(body+body))["qwen3.8-max"]["fields"]["output"],Decimal("4.951"))
+        with self.assertRaises(ValueError):parse("Alibaba Cloud",Page(body+body.replace("$4.951","$4.952")))
+    def test_deepgram(self):
+        body="Speech-to-text Pay as you go"+table(["API","Pay as you go","Growth","Enterprise"],[["Flux STT English","$0.0077 / min","$0.0065 / min","-"]])
+        self.assertEqual(parse("Deepgram",Page(body))["flux-general-en"]["fields"]["minute"],Decimal("0.0077"))
+        with self.assertRaises(ValueError):parse("Deepgram",Page(body.replace("/ min","/ hour")))
+    def test_no_publication(self):
+        original=copy.deepcopy(CATALOG)
+        for provider in SOURCES:
+            rows=compare(CATALOG,provider,{},"2026-12-01")
+            self.assertTrue(rows)
+            self.assertTrue(all(r["status"]=="exact_scope_not_verified" for r in rows))
+        self.assertEqual(CATALOG,original)
+if __name__=="__main__":unittest.main()

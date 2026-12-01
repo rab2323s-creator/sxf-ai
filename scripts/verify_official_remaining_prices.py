@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Read-only evidence for remaining catalog providers, not price publication.
+
+A source being reachable is not evidence that a price matches. Dated examples,
+credits, instance prices and conditional rates are deliberately classified as
+review evidence rather than active Standard pricing.
+"""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only
+
+ROOT=Path(__file__).resolve().parents[1]
+SOURCES={
+    "Meta":"https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+    "Alibaba Cloud":"https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "Cohere":"https://docs.cohere.com/docs/model-vault/standard/pricing",
+    "Amazon":"https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/",
+    "Moonshot AI":"https://platform.kimi.com/docs/pricing/chat",
+    "Z.ai":"https://docs.z.ai/guides/overview/pricing",
+    "MiniMax":"https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise",
+    "Kling AI":"https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+    "ByteDance":"https://www.byteplus.com/en/product/modelark/pricing",
+    "Deepgram":"https://deepgram.com/pricing",
+    "Stability AI":"https://platform.stability.ai/pricing",
+}
+IDEOGRAM_GUIDE="https://ideogram.ai/blog/ideogram-api-pricing/"
+
+def require(ok,message):
+    if not ok: raise ValueError(message)
+
+def decimal(s,pattern=r"\$(\d+(?:\.\d+)?)"):
+    m=re.fullmatch(pattern,s)
+    require(m is not None,"Unrecognized amount/unit")
+    return Decimal(m[1])
+
+def rows(page,header,label):
+    return [r for t in page.tables if t and t[0]==header for r in t[1:] if len(r)==len(header) and r[0]==label]
+
+def evidence(scope,fields=None,status="review_required",**extra):
+    return {"scope":scope,"fields":fields or {}, "status":status,**extra}
+
+def parse(provider,page):
+    text=norm(" ".join(page.text))
+    out={}
+    if provider=="Meta":
+        for name,mid in (("Llama 4 Scout","llama-4-scout"),("Llama 4 Maverick","llama-4-maverick")):
+            if name in text:
+                out[mid]=evidence("Official downloadable model; not a hosted API price",status="identity_only")
+    elif provider=="Z.ai":
+        require("All prices are in USD." in text and "Prices per 1M tokens." in text,"USD or token unit not confirmed")
+        row=only(rows(page,["Model","Input","Cached Input","Cached Input Storage","Output"],"GLM-5.3"),"GLM-5.3 exact row missing or duplicated")
+        out["glm-5.3"]=evidence("Public model USD per million tokens",{"input":decimal(row[1]),"cached_input":decimal(row[2]),"output":decimal(row[4])},storage_note=row[3],status="new_observation_review_required")
+    elif provider=="Cohere":
+        require("All rates are per instance." in text and "per instance, per hour." in text,"Vault billing units not confirmed")
+        for label,mid in (("Embed 4","embed-v4.0"),("Rerank 4 Pro","rerank-v4.0-pro"),("Rerank 4 Fast","rerank-v4.0-fast"),("Parse 5","parse-v5.0")):
+            matched=rows(page,["Model","Performance Tier","Hourly rate","Monthly rate","Annual rate"],label)
+            if matched:
+                require(len({r[1] for r in matched})==len(matched),"Duplicate Vault tier")
+                out[mid]=evidence("Vault instance-hour, not public per-token/page/search-unit API",{"hourly_"+r[1]:decimal(r[2]) for r in matched},status="incompatible_billing_scope")
+        for label,mid in (("Command A+","command-a-plus-05-2026"),("Command A Reasoning","command-a-reasoning-08-2025"),("North Mini Code","north-mini-code-1-0"),("North Small Translate","north-small-translate-1-0")):
+            matched=rows(page,["Model","L Hourly rate","XL hourly rate"],label)
+            if matched:
+                row=only(matched,"Duplicate Vault generative row")
+                out[mid]=evidence("Vault instance-hour with waitlist; not public per-token price",{"hourly_"+k:decimal(v) for k,v in zip(("L","XL"),row[1:]) if v!="—"},status="incompatible_billing_scope")
+    elif provider=="Amazon":
+        require("Nova 2 Lite fixed per-image pricing" in text and "For current rates" in text,"Dated example scope missing")
+        header=["Component","Tokens/Page","Rate","Cost/Page"]
+        i=only(rows(page,header,"Prompt tokens (estimated)"),"Prompt example ambiguous")
+        o=only(rows(page,header,"Output tokens (estimated)"),"Output example ambiguous")
+        out["amazon.nova-2-lite-v1:0"]=evidence("Published AWS example; not a current regional Bedrock rate card",{"input":decimal(i[2],r"\$(\d+(?:\.\d+)?)/M input"),"output":decimal(o[2],r"\$(\d+(?:\.\d+)?)/M output")},status="dated_example_only")
+    elif provider=="Moonshot AI":
+        require("K3 系列模型" in text and "1M = 1,000,000" in text and "5min" in text and "1h" in text,"K3 pricing policy not confirmed")
+        out["kimi-k3"]=evidence("K3 token billing and separate cache-write TTL tiers; numeric/currency scope requires review",status="billing_policy_only")
+    elif provider=="MiniMax":
+        require("Standard Priority" in text and "Input M tokens" in text and "Output M tokens" in text and "Cache read M tokens" in text,"MiniMax tier headers not confirmed")
+        tiers={}
+        for band,pattern in (("up_to_512K",r"Context\s*≤\s*512K"),("512K_to_1M",r"Context\s*512K\s*~\s*1M")):
+            # Preserve both list and discounted values rather than choosing a
+            # price or collapsing context bands into a flat token rate.
+            m=re.findall(r"MiniMax-M3\s+"+pattern+r"\s+Permanent 50% off\s+"+r"\s*".join([r"\$(\d+(?:\.\d+)?)"]*6),text)
+            if m:
+                vals=only(m,"Ambiguous MiniMax tier")
+                tiers[band]={k:Decimal(v) for k,v in zip(("input_list","input_discount","output_list","output_discount","cache_list","cache_discount"),vals)}
+        require(len(tiers)==2,"MiniMax context/discount tiers incomplete")
+        out["MiniMax-M3"]=evidence("Standard priority context-dependent list and discounted USD rates per million tokens",tiers,status="conditional_rates_review_required")
+    elif provider=="Kling AI":
+        require("Kling VIDEO 3.0 Model Pricing" in text and "charged per second" in text,"Kling billing scope missing")
+        rates={}
+        for name in ("3.0 Video-Native Audio","3.0 Video-No Native Audio","3.0 Video-Voice Control"):
+            matched=[r for t in page.tables if t and len(t[0])==3 and t[0][1:]==["1080p","720p"] for r in t[1:] if len(r)==3 and r[0]==name]
+            row=only(matched,"Kling exact credit row missing or ambiguous")
+            rates[name]={res:decimal(v,r"(\d+(?:\.\d+)?) Credits/s") for res,v in zip(("1080p","720p"),row[1:])}
+        out["kling-3.0"]=evidence("Video guide credits per second by audio/resolution; not USD API units",rates,status="incompatible_billing_scope")
+    elif provider=="ByteDance":
+        # Identical repeated cards may be responsive duplicates. Distinct
+        # observations never collapse to one rate.
+        matches=set()
+        for t in page.tables:
+            if not t or t[0]!=["Vision models","Model name","Inference"]: continue
+            for r in t[1:]:
+                if len(r)==3 and r[1]=="Dreamina-Seedance-2.0":
+                    matches.add(tuple(re.findall(r"\$(\d+(?:\.\d+)?) USD/M tokens input without video \(480p/720p\)",r[2])))
+        vals=only(list(matches),"Seedance scoped price missing or conflicting")
+        value=only(list(vals),"Seedance price missing or repeated within row")
+        out["dreamina-seedance-2-0-260128"]=evidence("480p/720p, no video input, USD per million metered service tokens; display-name identity requires review",{"input":Decimal(value)},status="limited_scope_observation")
+    elif provider=="Alibaba Cloud":
+        header=["Model ID","Deployment scope","Mode","Input tokens per request","Input price (per 1 million tokens)","Output price (per 1 million tokens) Chain of thought + answer"]
+        matches=set()
+        for t in page.tables:
+            if not t or t[0]!=header: continue
+            for r in t[1:]:
+                if len(r)==6 and re.fullmatch(r"qwen3\.8-max(?: context caching discount)?",r[0]) and r[1:4]==["Global","Non-Thinking and Thinking modes","0<Token≤1M"]:
+                    matches.add((decimal(r[4]),decimal(r[5])))
+        if matches:
+            i,o=only(list(matches),"Conflicting Alibaba Global prices")
+            out["qwen3.8-max"]=evidence("Global list price, up to 1M input; cache rate not verified",{"input":i,"output":o},status="partial_fields_review_required")
+        # No guesses about other model tiers or cache discount percentages.
+    elif provider=="Deepgram":
+        require("Speech-to-text" in text and "Pay as you go" in text,"Speech API billing scope missing")
+        header=["API","Pay as you go","Growth","Enterprise"]
+        for label,mid in (("Flux STT English","flux-general-en"),("Nova-3 Monolingual","nova-3")):
+            matched=rows(page,header,label)
+            if matched:
+                row=only(matched,"Speech row ambiguous")
+                out[mid]=evidence("Public Pay as you go rate; streaming/pre-recorded and promotion need independent verification",{"minute":decimal(row[1],r"\$(\d+(?:\.\d+)?) / min")},status="conditional_rates_review_required")
+    elif provider=="Stability AI":
+        credit=only(re.findall(r"API usage is based on credits\. 1 credit = \$(\d+(?:\.\d+)?)\.",text),"Credit conversion missing or ambiguous")
+        row=only(rows(page,["Service","Description","Price (credits)"],"Stable Image Ultra"),"Stable Image Ultra row missing or ambiguous")
+        value=decimal(row[2],r"(\d+(?:\.\d+)?)")*Decimal(credit)
+        out["stable-image-ultra"]=evidence("Hosted generation credit price; successful-image charging policy requires independent confirmation",{"image":value},status="limited_scope_observation")
+    else:
+        raise ValueError("Unknown provider")
+    require(bool(out),"No exact scoped observations")
+    return out
+
+def ideogram_guide(page):
+    text=norm(" ".join(page.text))
+    require("November 16, 2026" in text and "US dollars" in text and "Every price above is per result." in text,"Dated Ideogram API example scope not confirmed")
+    header=["Request","Price in US dollars","Endpoint"]
+    out={}
+    for version,mid in (("3.0","ideogram-v3"),("4.0","ideogram-v4")):
+        row=only(rows(page,header,"Generate an image with Ideogram "+version),"Exact dated model row missing or ambiguous")
+        require(row[2]=="POST /v2/image/generate/ideogram-"+version[0],"Endpoint identity mismatch")
+        rate=decimal(row[1],r"\$(\d+(?:\.\d+)?) Turbo, \$\d+(?:\.\d+)? Default, \$\d+(?:\.\d+)? Quality")
+        out[mid]=evidence("Official dated Turbo per-image example; not a live rate card",{"image":rate},status="dated_example_only",source_date="2026-11-16")
+    return out
+
+def compare(catalog,provider,observed,day):
+    result=[]
+    for m in catalog["models"]:
+        if m["provider"]!=provider: continue
+        mid=m["model_id"]
+        row={"model_id":mid,"status":"exact_scope_not_verified","fields":{}}
+        result.append(row)
+        if mid not in observed: continue
+        obs=observed[mid]
+        row.update(obs)
+        # Keep observation fields and original billing scope. Only compare
+        # like-shaped amounts as reference values, never label them confirmed.
+        periods=[p for p in m["pricing"].get("standard",[]) if p["start"]<=day and (not p.get("end") or day<=p["end"])]
+        if len(periods)==1:
+            p=periods[0]
+            row["catalog_reference"]={k:p.get("rates",{}).get(k,p.get(k)) for k in m["pricing_basis"]["dimensions"] if k in p or k in p.get("rates",{})}
+        row["catalog_basis"]=m["pricing_basis"]
+        row["catalog_status"]=m["pricing_status"]
+        row["existing_rate_reviews"]=m.get("rate_reviews",[])
+    return result
+
+def observe(catalog,provider,url,now):
+    report={"provider":provider,"source":url,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":compare(catalog,provider,{},now[:10]),"summary":{}}
+    try:
+        raw=fetch(url)
+        page=Page(raw.decode("utf-8"))
+        observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
+        report["models"]=compare(catalog,provider,observed,now[:10])
+        report["source_sha256"]=hashlib.sha256(raw).hexdigest()
+        report["state"]="available"
+    except Exception as exc:
+        report["error"]=str(exc)[:300]
+    for row in report["models"]:
+        s=row["status"]
+        report["summary"][s]=report["summary"].get(s,0)+1
+    print(json.dumps({k:report[k] for k in ("provider","state","summary","error") if k in report}),flush=True)
+    return report
+
+def main():
+    catalog=json.loads((ROOT/"data/model-pricing.json").read_text())
+    now=datetime.now(timezone.utc).isoformat()
+    tasks=list(SOURCES.items())+[("Ideogram",IDEOGRAM_GUIDE)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        reports=list(pool.map(lambda item:observe(catalog,*item,now),tasks))
+    output=Path(sys.argv[1])
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps({"schema_version":"1.0","observed_at":now,"reports":reports},indent=2,default=str)+"\n")
+
+if __name__=="__main__":
+    main()
