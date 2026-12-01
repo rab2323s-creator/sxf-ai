@@ -104,6 +104,29 @@ class Test(unittest.TestCase):
     def test_meta_exact_source(self):
         self.assertTrue(allowed_url("Meta",SOURCES["Meta"]))
         self.assertFalse(allowed_url("Meta","https://github.com/unrelated/llama-models/blob/main/models/llama4/MODEL_CARD.md"))
+    def test_live_minimax_table(self):
+        h=["Model","Input $ / M tokens","Output $ / M tokens","Prompt caching Read $ / M tokens"]
+        rows=[["MiniMax-M3 ≤ 512k input tokens Permanent 50% off","$0.60 $0.30","$2.40 $1.20","$0.12 $0.06"],["MiniMax-M3 > 512k input tokens* Permanent 50% off","$1.20 $0.60","$4.80 $2.40","$0.24 $0.12"]]
+        body=table(h,rows)
+        observed=parse("MiniMax",Page(body))["MiniMax-M3"]
+        self.assertEqual(observed["fields"]["over_512K"]["output_discount"],Decimal("2.40"))
+        self.assertEqual(observed["status"],"conditional_rates_review_required")
+        for bad in (body+body,body.replace("$0.60 $0.30","$0.60 $0.31"),body.replace("MiniMax-M3 ","MiniMax-M3.1 "),body.replace("$ / M tokens","$ / K tokens")):
+            with self.assertRaises(ValueError):parse("MiniMax",Page(bad))
+    def test_cohere_new_policy(self):
+        body="Open Models and Regional Serving in Model Vault Model Vault is priced per GPU, per hour, for both Standard and Encrypted Vaults. embed-v5.0-pro embed-v5.0-fast parse-v5.0"
+        result=parse("Cohere",Page(body))
+        self.assertEqual(len(result),3)
+        self.assertTrue(all(x["status"]=="billing_policy_only" and not x["fields"] for x in result.values()))
+        with self.assertRaises(ValueError):parse("Cohere",Page(body.replace("per GPU, per hour","per token")))
+    def test_kimi_inline_markup(self):
+        body="Kimi K3: Open Frontier Intelligence Build with the Kimi API: select <code>kimi-k3</code>. Pricing is $0.30/MTok for cache-hit input, $3.00/MTok for cache-miss input, and $15.00/MTok for output."
+        row=parse("Moonshot AI",Page(body))["kimi-k3"]
+        self.assertEqual(row["fields"]["input"],Decimal("3.00"))
+        self.assertEqual(row["status"],"dated_example_only")
+    def test_stability_vendor_host(self):
+        self.assertTrue(allowed_url("Stability AI","https://docs.stability.ai/pricing"))
+        self.assertFalse(allowed_url("Stability AI","https://docs.stability.ai.example/pricing"))
     def test_no_publication(self):
         original=copy.deepcopy(CATALOG)
         for provider in SOURCES:
