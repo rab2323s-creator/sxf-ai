@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "d1f97e293d52f3eec53ae5892b8c85a7955b789beb7f96ee747313c5772829d9",
-  "candidate_count": 4,
+  "snapshot_hash": "8b6037880e1fe660e9f6dd77cba913fdad296ff4f9b1a50e5a527fadb33f0b1b",
+  "candidate_count": 3,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -619,79 +619,6 @@
     },
     {
       "rank": 2,
-      "signal_slug": "chatgpt-for-sales-crm-workflows-2026",
-      "signal_url": "https://sxf.si/signals/chatgpt-for-sales-crm-workflows-2026/",
-      "title": "Introducing ChatGPT for Sales",
-      "source": "OpenAI",
-      "category": "Tools",
-      "published": "2026-11-17T08:00:00Z",
-      "priority_score": 136,
-      "evidence_hash": "706ca03cc42631f28456dbd6c2d6c15a8900a43e850139f9a2c64b5e0b58f2d4",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Introducing ChatGPT for Sales",
-          "url": "https://openai.com/index/introducing-chatgpt-for-sales",
-          "signal_url": "https://sxf.si/signals/chatgpt-for-sales-crm-workflows-2026/",
-          "source": "OpenAI",
-          "published": "2026-11-17T08:00:00Z",
-          "category": "Tools",
-          "tags": [
-            "OpenAI"
-          ],
-          "summary": "OpenAI introduced ChatGPT for Sales on November 17, 2026, combining a dedicated Sales plugin with more than 30 new or expanded partner plugins. Sellers can bring CRM history, account research and meeting notes into supported ChatGPT workflows, with access dependent on plan, region and workspace policy. SXF compares those workflows with a conventional CRM and explains how to verify data access, human approval and actual sales outcomes rather than relying on vendor anecdotes.",
-          "signal_score": 46,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "search-worthy-event",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://openai.com/index/introducing-chatgpt-for-sales"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 3,
       "signal_slug": "github-copilot-code-review-billing-december-2026",
       "signal_url": "https://sxf.si/signals/github-copilot-code-review-billing-december-2026/",
       "title": "Copilot code review billing will default to the organization",
@@ -765,7 +692,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 3,
       "signal_slug": "github-copilot-evals-setup-testing-2026",
       "signal_url": "https://sxf.si/signals/github-copilot-evals-setup-testing-2026/",
       "title": "GitHub Copilot Evals is now in public preview",
