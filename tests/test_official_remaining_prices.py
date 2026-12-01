@@ -90,6 +90,20 @@ class Test(unittest.TestCase):
         result=parse("Deepgram",Page(body))["flux-general-en"]
         self.assertEqual(result["fields"]["observed_rate_sets"],[[Decimal("0.0065"),Decimal("0.0077")]])
         self.assertEqual(result["status"],"conditional_rates_review_required")
+    def test_kimi_launch_evidence(self):
+        body="Kimi K3: Open Frontier Intelligence Build with the Kimi API: Visit the Kimi API Platform and select kimi-k3. Pricing is $0.30/MTok for cache-hit input, $3.00/MTok for cache-miss input, and $15.00/MTok for output."
+        row=parse("Moonshot AI",Page(body))["kimi-k3"]
+        self.assertEqual(row["fields"]["input"],Decimal("3.00"))
+        self.assertEqual(row["status"],"dated_example_only")
+        with self.assertRaises(ValueError):parse("Moonshot AI",Page(body.replace("kimi-k3.","kimi-k3.1.")))
+    def test_deepgram_was_notation(self):
+        body="Speech-to-text Pay as you go"+table(["API","Pay as you go","Growth","Enterprise"],[["Flux STT English","$0.0065 was $0.0077 / min","$0.0057 / min","-"]])
+        row=parse("Deepgram",Page(body))["flux-general-en"]
+        self.assertEqual(row["fields"]["observed_rate_sets"],[[Decimal("0.0065"),Decimal("0.0077")]])
+        self.assertEqual(row["status"],"conditional_rates_review_required")
+    def test_meta_exact_source(self):
+        self.assertTrue(allowed_url("Meta",SOURCES["Meta"]))
+        self.assertFalse(allowed_url("Meta","https://github.com/unrelated/llama-models/blob/main/models/llama4/MODEL_CARD.md"))
     def test_no_publication(self):
         original=copy.deepcopy(CATALOG)
         for provider in SOURCES:
