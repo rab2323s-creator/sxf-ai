@@ -111,6 +111,13 @@ jobs:
         run: python tests/test_homepage_decision_pathways.py
       - name: Guard dated Brief archive SEO and canonical metadata
         run: python tests/test_brief_archive_seo.py
+      - name: Confirm Brief rollover preserves the previous editorial edition
+        if: github.event_name == 'pull_request'
+        env:
+          BRIEF_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BRIEF_BASE_SHA"
+          python tests/test_brief_archive_seo.py --base-ref "$BRIEF_BASE_SHA"
       - name: Daily Brief featured card styling, issue-date and SEO tests
         run: python tests/test_featured_daily_brief.py
       - name: Browser agent comparison metadata, cost units and research fixtures
