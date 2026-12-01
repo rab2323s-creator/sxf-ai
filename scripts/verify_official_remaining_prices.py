@@ -13,19 +13,21 @@ import json
 from pathlib import Path
 import re
 import sys
-from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only
+from verify_official_deepseek_xai_mistral_prices import Page, norm, only
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCES={
     "Meta":"https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
-    "Alibaba Cloud":"https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "Alibaba Cloud":"https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
     "Cohere":"https://docs.cohere.com/docs/model-vault/standard/pricing",
     "Amazon":"https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/",
-    "Moonshot AI":"https://platform.kimi.com/docs/pricing/chat",
+    "Moonshot AI":"https://www.kimi.com/resources/kimi-k3-pricing",
     "Z.ai":"https://docs.z.ai/guides/overview/pricing",
     "MiniMax":"https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise",
     "Kling AI":"https://kling.ai/quickstart/klingai-video-3-model-user-guide",
-    "ByteDance":"https://www.byteplus.com/en/product/modelark/pricing",
+    "ByteDance":"https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
     "Deepgram":"https://deepgram.com/pricing",
     "Stability AI":"https://platform.stability.ai/pricing",
 }
@@ -45,9 +47,133 @@ def rows(page,header,label):
 def evidence(scope,fields=None,status="review_required",**extra):
     return {"scope":scope,"fields":fields or {}, "status":status,**extra}
 
+
+# Explicit vendor-controlled hosts only. No wildcard suffixes, cross-provider
+# redirect, userinfo, HTTP downgrade, arbitrary ports or login credentials.
+HOSTS={
+    "Meta":{"ai.meta.com","www.meta.com","llama.com","www.llama.com"},
+    "Cohere":{"docs.cohere.com","cohere.com"},
+    "MiniMax":{"platform.minimax.io"},
+    "Stability AI":{"platform.stability.ai","stability.ai"},
+    "Alibaba Cloud":{"www.alibabacloud.com","docs.modelstudio.console.alibabacloud.com"},
+    "Moonshot AI":{"www.kimi.com"},
+    "ByteDance":{"docs.byteplus.com","console.byteplus.com","www.byteplus.com"},
+}
+def allowed_url(provider,url):
+    try:
+        parts=urlsplit(url)
+        hosts=HOSTS.get(provider,{urlsplit(SOURCES.get(provider,IDEOGRAM_GUIDE)).hostname})
+        return parts.scheme=="https" and parts.hostname in hosts and parts.port in (None,443) and parts.username is None and parts.password is None
+    except ValueError:
+        return False
+
+class VendorRedirect(HTTPRedirectHandler):
+    max_redirections=4
+    max_repeats=1
+    def __init__(self,provider):
+        self.provider=provider
+        self.chain=[]
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not allowed_url(self.provider,newurl) or len(self.chain)>=4:
+            raise ValueError("Unapproved vendor redirect")
+        self.chain.append(newurl)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def fetch_vendor(provider,url):
+    if not allowed_url(provider,url):
+        raise ValueError("Unapproved source URL")
+    redirect=VendorRedirect(provider)
+    with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":"text/html"}),timeout=25) as response:
+        final=response.geturl()
+        if not allowed_url(provider,final) or response.headers.get_content_type()!="text/html":
+            raise ValueError("Unexpected source response")
+        raw=response.read(8*1024*1024+1)
+        if len(raw)>8*1024*1024:
+            raise ValueError("Response too large")
+        return raw,final,redirect.chain
+
+def clean_cell(s):
+    return norm(s.replace("\u200b","").replace("\ufeff",""))
+
+def qwen_card(page):
+    # All regional tables may occur on one page. Require explicit Global
+    # context and retain each distinct regional rate set, never assume that
+    # the cheapest table is Global or choose a region by row order.
+    text=norm(" ".join(page.text))
+    require(re.search(r"\bqwen3\.8-max\b",text,re.I) is not None and "Scope: Global" in text,"Qwen identity/Global scope not confirmed")
+    header=["Billing Item","Price (USD)","Unit"]
+    groups=[]
+    for table in page.tables:
+        if not table or table[0]!=header: continue
+        rates={}
+        for label,key in (("Input","input"),("Output","output"),("Input(Implicit Cache)","cached_input")):
+            matches=[r for r in table[1:] if len(r)==3 and r[0]==label]
+            if len(matches)!=1 or matches[0][2]!="Per 1M tokens":
+                break
+            rates[key]=decimal(matches[0][1],r"(\d+(?:\.\d+)?)")
+        if len(rates)==3 and rates not in groups: groups.append(rates)
+    require(bool(groups),"No complete Qwen regional table")
+    return {"qwen3.8-max":evidence("Regional model-card USD rates per 1M tokens; region association requires review",{"distinct_regional_rate_sets":groups},status="conditional_rates_review_required")}
+
+def kimi_card(page):
+    text=norm(" ".join(page.text))
+    require("Kimi K3 API pricing" in text and "1M tokens (1,000,000 tokens)" in text,"Kimi API scope missing")
+    header=["Model","Unit","Input Price (Cache Hit)","Input Price (Cache Miss)","Output Price","Context Window"]
+    row=only(rows(page,header,"kimi-k3"),"Kimi K3 exact row missing or duplicated")
+    require(row[1]=="1M tokens","Kimi unit mismatch")
+    return {"kimi-k3":evidence("Official K3 API pricing guide; cache-write/storage policy and effective date need review",{"cached_input":decimal(row[2]),"input":decimal(row[3]),"output":decimal(row[4])},status="new_observation_review_required")}
+
+def deepgram_rates(page):
+    text=norm(" ".join(page.text))
+    require(re.search(r"speech.to.text",text,re.I) and re.search(r"pay.as.you.go",text,re.I),"Speech API scope missing")
+    found={}
+    for table in page.tables:
+        if not table: continue
+        header=[x.casefold() for x in table[0]]
+        if header not in (["api","pay as you go","growth","enterprise"],["model","pay as you go","growth"],["model","pay as you go"]): continue
+        for row in table[1:]:
+            if len(row)!=len(header): continue
+            for pattern,mid in ((r"^Flux (?:STT )?English(?: i(?: .*)?)?$","flux-general-en"),(r"^Nova-3 Monolingual(?: i(?: .*)?)?$","nova-3")):
+                if not re.fullmatch(pattern,row[0]): continue
+                # Preserve multiple displayed numbers (e.g. promotion and
+                # list rate), do not infer which is streaming/pre-recorded.
+                value=norm(row[1])
+                if not re.fullmatch(r"\$\d+(?:\.\d+)?\s*/\s*min(?:\s+\$\d+(?:\.\d+)?\s*/\s*min)?",value): continue
+                amounts=[Decimal(v) for v in re.findall(r"\$(\d+(?:\.\d+)?)",value)]
+                found.setdefault(mid,set()).add(tuple(amounts))
+    out={}
+    for mid,values in found.items():
+        out[mid]=evidence("Pay-as-you-go displayed USD/minute; mode, promotion and effective date unresolved",{"observed_rate_sets":[list(v) for v in sorted(values)]},status="conditional_rates_review_required")
+    require(bool(out),"No exact speech price rows")
+    return out
+
+def byteplus_card(page):
+    # Preserve both input-video configurations; without associated tab
+    # evidence, do not designate one of the values as the active rate.
+    text=clean_cell(" ".join(page.text))
+    require("Input without video" in text and "Input with video" in text and "Video pricing is determined by both the token rate and token consumption." in text,"Video input billing scope missing")
+    require(re.search(r"USD\s*/\s*M tokens",text,re.I) is not None,"USD per million unit not established")
+    values=set()
+    for table in page.tables:
+        table=[[clean_cell(c) for c in r] for r in table]
+        if len(table)<2 or table[0]!=["Model","Online inference","Online inference","Online inference","Offline inference"] or table[1][1:4]!=["480p and 720p","1080p","4K"]: continue
+        for row in table[2:]:
+            if len(row)==5 and row[0]=="dreamina-seedance-2-0-260128":
+                values.add(tuple(decimal(v) for v in row[1:4]))
+    require(bool(values),"Exact Seedance resolution table missing")
+    return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online rates by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(("480p_720p","1080p","4K"),v)) for v in sorted(values)]},status="conditional_rates_review_required")}
+
 def parse(provider,page):
     text=norm(" ".join(page.text))
     out={}
+    if provider=="Alibaba Cloud" and "Billing Item" in text:
+        return qwen_card(page)
+    if provider=="Moonshot AI" and "Kimi K3 API pricing" in text:
+        return kimi_card(page)
+    if provider=="ByteDance" and "Input without video" in text:
+        return byteplus_card(page)
+    if provider=="Deepgram":
+        return deepgram_rates(page)
     if provider=="Meta":
         for name,mid in (("Llama 4 Scout","llama-4-scout"),("Llama 4 Maverick","llama-4-maverick")):
             if name in text:
@@ -175,7 +301,9 @@ def compare(catalog,provider,observed,day):
 def observe(catalog,provider,url,now):
     report={"provider":provider,"source":url,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":compare(catalog,provider,{},now[:10]),"summary":{}}
     try:
-        raw=fetch(url)
+        raw,final,chain=fetch_vendor(provider,url)
+        report["resolved_source"]=final
+        report["redirect_chain"]=chain
         page=Page(raw.decode("utf-8"))
         observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
         report["models"]=compare(catalog,provider,observed,now[:10])
