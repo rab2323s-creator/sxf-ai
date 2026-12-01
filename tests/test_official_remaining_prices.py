@@ -127,6 +127,42 @@ class Test(unittest.TestCase):
     def test_stability_vendor_host(self):
         self.assertTrue(allowed_url("Stability AI","https://docs.stability.ai/pricing"))
         self.assertFalse(allowed_url("Stability AI","https://docs.stability.ai.example/pricing"))
+    def test_byteplus_live_header_and_unit(self):
+        from verify_official_remaining_prices import byteplus_card
+        from types import SimpleNamespace
+        text="Token prices are USD per million tokens. Input without video Input with video Video pricing is determined by both the token rate and token consumption."
+        table=[["Model\u200b","Online inference\u200b","Online inference\u200b","Online inference\u200b","[unavailable cell]","[unavailable cell]","Offline inference\u200b"],
+               ["Model","480p and 720p","1080p","4K","[unavailable cell]","Offline inference"],
+               ["dreamina-seedance-2-0-260128\u200b","$7.0\u200b","$7.7\u200b","$4.0\u200b","Not supported\u200b"]]
+        page=SimpleNamespace(text=[text],tables=[table])
+        row=byteplus_card(page)["dreamina-seedance-2-0-260128"]
+        self.assertEqual(row["fields"]["resolution_rate_sets"][0]["480p_720p"],Decimal("7.0"))
+        self.assertEqual(row["status"],"conditional_rates_review_required")
+        for changed in ("USD per thousand tokens","EUR per million tokens"):
+            with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text.replace("USD per million tokens",changed)],tables=[table]))
+        for pos,value in ((0,"dreamina-seedance-2-0-fast-260128"),(1,"[unavailable cell]"),(4,"$2.0")):
+            bad=copy.deepcopy(table);bad[2][pos]=value
+            with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text],tables=[bad]))
+        bad=copy.deepcopy(table);bad[1][2]="720p"
+        with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text],tables=[bad]))
+    def test_alibaba_transient_recovery(self):
+        from verify_official_remaining_prices import fetch_with_recovery,ALIBABA_FALLBACK
+        from urllib.error import HTTPError
+        calls=[]
+        def fetcher(provider,url):
+            calls.append(url)
+            if len(calls)<3:
+                raise HTTPError(url,504,"Gateway Timeout",{},None)
+            return b"official",url,[]
+        raw,final,chain,count,requested=fetch_with_recovery("Alibaba Cloud",SOURCES["Alibaba Cloud"],fetcher=fetcher,sleep=lambda _:None)
+        self.assertEqual(calls,[SOURCES["Alibaba Cloud"],SOURCES["Alibaba Cloud"],ALIBABA_FALLBACK])
+        self.assertEqual((raw,final,count,requested),(b"official",ALIBABA_FALLBACK,3,ALIBABA_FALLBACK))
+        calls.clear()
+        def reject(provider,url):
+            calls.append(url)
+            raise ValueError("Unapproved vendor redirect")
+        with self.assertRaises(ValueError):fetch_with_recovery("Alibaba Cloud",SOURCES["Alibaba Cloud"],fetcher=reject,sleep=lambda _:None)
+        self.assertEqual(len(calls),1)
     def test_no_publication(self):
         original=copy.deepcopy(CATALOG)
         for provider in SOURCES:

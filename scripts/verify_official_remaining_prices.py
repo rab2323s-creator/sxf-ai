@@ -16,6 +16,8 @@ import sys
 from verify_official_deepseek_xai_mistral_prices import Page, norm, only
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
+import time
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCES={
@@ -95,6 +97,35 @@ def fetch_vendor(provider,url):
             raise ValueError("Response too large")
         return raw,final,redirect.chain
 
+
+ALIBABA_FALLBACK="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max"
+TRANSIENT_HTTP={408,429,500,502,503,504}
+
+def transient_fetch_error(exc):
+    if isinstance(exc,HTTPError):
+        return exc.code in TRANSIENT_HTTP
+    if isinstance(exc,URLError):
+        return isinstance(exc.reason,(TimeoutError,ConnectionError))
+    return isinstance(exc,(TimeoutError,ConnectionError))
+
+def fetch_with_recovery(provider,url,fetcher=None,sleep=None):
+    """Two attempts on the primary; one on an exact official mirror.
+    Never retry a rejected destination, invalid content or parser error.
+    """
+    fetcher=fetcher or fetch_vendor
+    sleep=sleep or time.sleep
+    candidates=[url]
+    if provider=="Alibaba Cloud" and url==SOURCES[provider]:
+        candidates.extend([url,ALIBABA_FALLBACK])
+    for index,candidate in enumerate(candidates):
+        try:
+            raw,final,chain=fetcher(provider,candidate)
+            return raw,final,chain,index+1,candidate
+        except Exception as exc:
+            if not transient_fetch_error(exc) or index==len(candidates)-1:
+                raise
+            sleep(index+1)
+
 def clean_cell(s):
     return norm(s.replace("\u200b","").replace("\ufeff",""))
 
@@ -151,20 +182,37 @@ def deepgram_rates(page):
     return out
 
 def byteplus_card(page):
-    # Preserve both input-video configurations; without associated tab
-    # evidence, do not designate one of the values as the active rate.
+    # Source explicitly states token prices are USD per million tokens.
+    # Preserve the exact model and resolution prices, but do not assume the
+    # currently displayed table belongs to either video-input tab.
     text=clean_cell(" ".join(page.text))
     require("Input without video" in text and "Input with video" in text and "Video pricing is determined by both the token rate and token consumption." in text,"Video input billing scope missing")
-    require(re.search(r"USD\s*/\s*M tokens",text,re.I) is not None,"USD per million unit not established")
+    require(re.search(r"\b(?:USD\s*/\s*M tokens|Token prices are USD per million tokens\.)",text,re.I) is not None,"USD per million unit not established")
     values=set()
-    for table in page.tables:
-        table=[[clean_cell(c) for c in r] for r in table]
-        if len(table)<2 or table[0]!=["Model","Online inference","Online inference","Online inference","Offline inference"] or table[1][1:4]!=["480p and 720p","1080p","4K"]: continue
+    expected=["Model","Online inference","Online inference","Online inference","Offline inference"]
+    for raw_table in page.tables:
+        table=[[clean_cell(c) for c in r] for r in raw_table]
+        if len(table)<2:
+            continue
+        # The provider's rendered merged header can expose additional
+        # hidden placeholders. Remove only those exact header placeholders;
+        # never remove a price-cell placeholder or shift a data row.
+        header=[x for x in table[0] if x!="[unavailable cell]"]
+        if header!=expected:
+            continue
+        sub=[x for x in table[1] if x not in ("","[unavailable cell]")]
+        if sub and sub[0]=="Model":
+            sub=sub[1:]
+        if sub and sub[-1]=="Offline inference":
+            sub=sub[:-1]
+        if sub!=["480p and 720p","1080p","4K"]:
+            continue
         for row in table[2:]:
             if len(row)==5 and row[0]=="dreamina-seedance-2-0-260128":
+                require(row[4]=="Not supported","Seedance offline billing scope changed")
                 values.add(tuple(decimal(v) for v in row[1:4]))
     require(bool(values),"Exact Seedance resolution table missing")
-    return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online rates by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(("480p_720p","1080p","4K"),v)) for v in sorted(values)]},status="conditional_rates_review_required")}
+    return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online USD per million tokens by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(("480p_720p","1080p","4K"),v)) for v in sorted(values)]},status="conditional_rates_review_required")}
 
 
 def minimax_observed_table(page):
@@ -408,7 +456,9 @@ def observe(catalog,provider,url,now):
     report={"provider":provider,"source":url,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":compare(catalog,provider,{},now[:10]),"summary":{}}
     try:
         try:
-            raw,final,chain=fetch_vendor(provider,url)
+            raw,final,chain,attempts,requested=fetch_with_recovery(provider,url)
+            report["fetch_attempts"]=attempts
+            report["requested_source"]=requested
             report["resolved_source"]=final
             report["redirect_chain"]=chain
             page=Page(raw.decode("utf-8"))
