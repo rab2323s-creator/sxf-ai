@@ -261,8 +261,10 @@ def wait_rendered_prices(page,provider,timeout=20):
     relevant=[]
     if last_snapshot:
         for table in RenderedPage(last_snapshot).tables:
+            if table:
+                relevant.append(["HEADER"]+[cell[:90] for cell in table[0][:5]])
             for row in table:
-                if row and re.match(r"^(FLUX\.2 \[(klein|pro|max)\]|Ideogram [34]\.0 (Turbo|Default|Quality))",row[0]):
+                if row and re.search(r"(?:FLUX\.2|(?:Ideogram\s*)?[34]\.0\s+(?:Turbo|Default|Quality))",row[0],re.I):
                     relevant.append([cell[:120] for cell in row[:4]])
     print(provider+" rendered diagnostics "+json.dumps(relevant[:25],ensure_ascii=False),flush=True)
     raise ValueError("Rendered pricing not verified: "+last_error)

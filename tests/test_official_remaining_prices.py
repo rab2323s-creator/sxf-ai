@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES
+from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 def table(header,rows):
     return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
@@ -67,8 +67,29 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):parse("Alibaba Cloud",Page(body+body.replace("$4.951","$4.952")))
     def test_deepgram(self):
         body="Speech-to-text Pay as you go"+table(["API","Pay as you go","Growth","Enterprise"],[["Flux STT English","$0.0077 / min","$0.0065 / min","-"]])
-        self.assertEqual(parse("Deepgram",Page(body))["flux-general-en"]["fields"]["minute"],Decimal("0.0077"))
+        self.assertEqual(parse("Deepgram",Page(body))["flux-general-en"]["fields"]["observed_rate_sets"],[[Decimal("0.0077")]])
         with self.assertRaises(ValueError):parse("Deepgram",Page(body.replace("/ min","/ hour")))
+    def test_redirect_policy(self):
+        for url in ("https://docs.cohere.com/v2/docs/model-vault/standard/pricing","https://cohere.com/pricing"):
+            self.assertTrue(allowed_url("Cohere",url))
+        for url in ("http://cohere.com/pricing","https://cohere.com.evil.example/pricing","https://evil.example","https://user@cohere.com/pricing","https://cohere.com:8080/pricing","https://platform.minimax.io/"):
+            self.assertFalse(allowed_url("Cohere",url))
+    def test_new_kimi_card(self):
+        body="Kimi K3 API pricing 1M tokens (1,000,000 tokens)"+table(["Model","Unit","Input Price (Cache Hit)","Input Price (Cache Miss)","Output Price","Context Window"],[["kimi-k3","1M tokens","$0.30","$3.00","$15.00","1,048,576"]])
+        self.assertEqual(kimi_card(Page(body))["kimi-k3"]["fields"]["input"],Decimal("3.00"))
+        with self.assertRaises(ValueError):kimi_card(Page(body.replace("kimi-k3","kimi-k3.1")))
+    def test_regional_card_keeps_scopes_unresolved(self):
+        header=["Billing Item","Price (USD)","Unit"]
+        def region(i,o,c):return table(header,[[k,v,"Per 1M tokens"] for k,v in (("Input",i),("Output",o),("Input(Implicit Cache)",c))])
+        body="qwen3.8-max Scope: Global"+region("1.65","4.951","0.206")+region("2","6","0.25")
+        result=qwen_card(Page(body))["qwen3.8-max"]
+        self.assertEqual(len(result["fields"]["distinct_regional_rate_sets"]),2)
+        self.assertEqual(result["status"],"conditional_rates_review_required")
+    def test_deepgram_multiple_rates(self):
+        body="Speech-to-Text Pay As You Go"+table(["Model","Pay As You Go","Growth"],[["Flux English i Real time","$0.0065/min $0.0077/min","$0.0057/min"]])
+        result=parse("Deepgram",Page(body))["flux-general-en"]
+        self.assertEqual(result["fields"]["observed_rate_sets"],[[Decimal("0.0065"),Decimal("0.0077")]])
+        self.assertEqual(result["status"],"conditional_rates_review_required")
     def test_no_publication(self):
         original=copy.deepcopy(CATALOG)
         for provider in SOURCES:
