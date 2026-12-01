@@ -21,7 +21,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SOURCES={
     "Meta":"https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
     "Alibaba Cloud":"https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
-    "Cohere":"https://docs.cohere.com/docs/model-vault/standard/pricing",
+    "Cohere":"https://docs.cohere.com/v2/changelog",
     "Amazon":"https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/",
     "Moonshot AI":"https://www.kimi.com/en/blog/kimi-k3",
     "Z.ai":"https://docs.z.ai/guides/overview/pricing",
@@ -54,7 +54,7 @@ HOSTS={
     "Meta":{"github.com"},
     "Cohere":{"docs.cohere.com","cohere.com"},
     "MiniMax":{"platform.minimax.io"},
-    "Stability AI":{"platform.stability.ai","stability.ai"},
+    "Stability AI":{"platform.stability.ai","stability.ai","docs.stability.ai"},
     "Alibaba Cloud":{"www.alibabacloud.com","docs.modelstudio.console.alibabacloud.com"},
     "Moonshot AI":{"www.kimi.com"},
     "ByteDance":{"docs.byteplus.com","console.byteplus.com","www.byteplus.com"},
@@ -166,13 +166,45 @@ def byteplus_card(page):
     require(bool(values),"Exact Seedance resolution table missing")
     return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online rates by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(("480p_720p","1080p","4K"),v)) for v in sorted(values)]},status="conditional_rates_review_required")}
 
+
+def minimax_observed_table(page):
+    # Header and row forms from the 2026-12-01 live CI diagnostic.
+    header=["Model","Input $ / M tokens","Output $ / M tokens","Prompt caching Read $ / M tokens"]
+    candidates=[t for t in page.tables if t and t[0]==header and any(r and re.match(r"^MiniMax-M3\s",r[0]) for r in t[1:])]
+    table=only(candidates,"MiniMax M3 rate table missing or duplicated")
+    bands={}
+    for band,label in (("up_to_512K","MiniMax-M3 ≤ 512k input tokens Permanent 50% off"),("over_512K","MiniMax-M3 > 512k input tokens* Permanent 50% off")):
+        row=only([r for r in table[1:] if len(r)==4 and r[0]==label],"MiniMax exact context row missing or duplicated")
+        rates={}
+        for key,cell in zip(("input","output","cache"),row[1:]):
+            m=re.fullmatch(r"\$(\d+(?:\.\d+)?)\s+\$(\d+(?:\.\d+)?)",cell)
+            require(m is not None,"MiniMax USD list/discount pair missing")
+            full,discount=map(Decimal,m.groups())
+            require(full>0 and discount*2==full,"MiniMax displayed 50% discount inconsistent")
+            rates[key+"_list"]=full
+            rates[key+"_discount"]=discount
+        bands[band]=rates
+    return {"MiniMax-M3":evidence("Displayed context-tier USD per million tokens, list and 50% discount; priority selection and upper boundary require review",bands,status="conditional_rates_review_required")}
+
+def cohere_policy(page):
+    # The November 3 official release notes describe a new per-GPU-hour
+    # policy. Do not equate it with the older per-instance pricing table.
+    text=norm(" ".join(page.text))
+    require("Open Models and Regional Serving in Model Vault" in text and "Model Vault is priced per GPU, per hour, for both Standard and Encrypted Vaults" in text,"Current Cohere GPU-hour policy unconfirmed")
+    result={}
+    for mid in ("embed-v5.0-pro","embed-v5.0-fast","parse-v5.0"):
+        if re.search(r"(?<![\w.-])"+re.escape(mid)+r"(?![\w.-])",text):
+            result[mid]=evidence("Official model identity and separate Vault GPU-hour policy; no per-token or per-page public rate confirmed",status="billing_policy_only")
+    require(bool(result),"No exact Cohere catalog identity in release notes")
+    return result
+
 def parse(provider,page):
     text=norm(" ".join(page.text))
     out={}
     if provider=="Alibaba Cloud" and "Billing Item" in text:
         return qwen_card(page)
     if provider=="Moonshot AI" and "Kimi K3: Open Frontier Intelligence" in text:
-        pattern=r"select\s+`?kimi-k3`?\. Pricing is \$(\d+(?:\.\d+)?)/MTok for cache-hit input, \$(\d+(?:\.\d+)?)/MTok for cache-miss input, and \$(\d+(?:\.\d+)?)/MTok for output\."
+        pattern=r"select\s+`?kimi-k3`?\s*\.\s+Pricing is \$(\d+(?:\.\d+)?)/MTok for cache-hit input, \$(\d+(?:\.\d+)?)/MTok for cache-miss input, and \$(\d+(?:\.\d+)?)/MTok for output\."
         v=only(re.findall(pattern,text),"Kimi launch API price sentence missing or ambiguous")
         return {"kimi-k3":evidence("Official launch announcement; current effective rate and cache-write policy require independent verification",dict(zip(("cached_input","input","output"),map(Decimal,v))),status="dated_example_only")}
     if provider=="Moonshot AI" and "Kimi K3 API pricing" in text:
@@ -190,6 +222,8 @@ def parse(provider,page):
         row=only(rows(page,["Model","Input","Cached Input","Cached Input Storage","Output"],"GLM-5.3"),"GLM-5.3 exact row missing or duplicated")
         out["glm-5.3"]=evidence("Public model USD per million tokens",{"input":decimal(row[1]),"cached_input":decimal(row[2]),"output":decimal(row[4])},storage_note=row[3],status="new_observation_review_required")
     elif provider=="Cohere":
+        if "Open Models and Regional Serving in Model Vault" in text:
+            return cohere_policy(page)
         require("All rates are per instance." in text and "per instance, per hour." in text,"Vault billing units not confirmed")
         for label,mid in (("Embed 4","embed-v4.0"),("Rerank 4 Pro","rerank-v4.0-pro"),("Rerank 4 Fast","rerank-v4.0-fast"),("Parse 5","parse-v5.0")):
             matched=rows(page,["Model","Performance Tier","Hourly rate","Monthly rate","Annual rate"],label)
@@ -211,6 +245,8 @@ def parse(provider,page):
         require("K3 系列模型" in text and "1M = 1,000,000" in text and "5min" in text and "1h" in text,"K3 pricing policy not confirmed")
         out["kimi-k3"]=evidence("K3 token billing and separate cache-write TTL tiers; numeric/currency scope requires review",status="billing_policy_only")
     elif provider=="MiniMax":
+        if any(t and t[0]==["Model","Input $ / M tokens","Output $ / M tokens","Prompt caching Read $ / M tokens"] for t in page.tables):
+            return minimax_observed_table(page)
         require("Standard Priority" in text and "Input M tokens" in text and "Output M tokens" in text and "Cache read M tokens" in text,"MiniMax tier headers not confirmed")
         tiers={}
         for band,pattern in (("up_to_512K",r"Context\s*≤\s*512K"),("512K_to_1M",r"Context\s*512K\s*~\s*1M")):
@@ -378,7 +414,7 @@ def observe(catalog,provider,url,now):
             page=Page(raw.decode("utf-8"))
             observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
         except Exception as exc:
-            if provider not in ("Cohere","MiniMax","Deepgram","ByteDance","Stability AI"):
+            if provider not in ("Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
                 raise
             report["static_error"]=str(exc)[:220]
             # Do not bypass a rejected redirect. Browser navigation is also

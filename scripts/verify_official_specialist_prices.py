@@ -229,7 +229,10 @@ def rendered_snapshot(page):
         [...t.rows].filter(r=>r.closest('table')===t&&visible(r)).map(r=>
           [...r.cells].map(c=>({
             text:!visible(c)||c.querySelector('table')?'[unavailable cell]':text(c),
-            rowspan:c.rowSpan,colspan:c.colSpan
+            // HTML rowspan=0 spans the remaining rows of this row group,
+            // not the rest of the table or a guessed single row.
+            rowspan:c.rowSpan===0?Array.from(r.parentElement.children).slice(Array.from(r.parentElement.children).indexOf(r)).filter(x=>x.tagName==='TR'&&x.closest('table')===t&&visible(x)).length:c.rowSpan,
+            colspan:c.colSpan
           }))
         )
       )};
