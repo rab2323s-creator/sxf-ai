@@ -11998,6 +11998,8 @@ def render_site(archive, current):
         # Source-backed editorial updates must survive every full and offline rebuild.
         from model_editorial_updates import apply_verified_model_updates
         apply_verified_model_updates(ROOT)
+    from research_case_studies import build as build_research_case_studies
+    build_research_case_studies(ROOT)
     update_sitemap(archive)
 
 

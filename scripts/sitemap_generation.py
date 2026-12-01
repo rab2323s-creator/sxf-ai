@@ -342,6 +342,17 @@ def write_sitemap(items, context: SitemapContext):
     append_missing_guide_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
     append_indexable_brief_issue_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
 
+    from research_case_studies import sitemap_routes
+    existing = {match.group(1) for row in rows if (match := re.search(r"<loc>([^<]+)</loc>", row))}
+    for route, revised, image in sitemap_routes(SITEMAP.parent):
+        url = BASE_URL + route
+        if url in existing:
+            continue
+        if image and image.startswith("/"):
+            rows.append(sitemap_image_entry(url, revised, BASE_URL + image))
+        else:
+            rows.append(sitemap_entry(url, revised))
+
     from sitemap_lastmod import synchronize_lastmod
     rows = synchronize_lastmod(rows, SITEMAP, BASE_URL)
 

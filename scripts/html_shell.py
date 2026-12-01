@@ -34,15 +34,16 @@ def page_header(active=""):
     </div></header>'''
 
 
-def page_footer(home=False):
+def page_footer(home=False, *, contact_aria_label: str | None = "Email SXF at info@sxf.si"):
     attribution_url = "https://vivamediacreative.com/labs/" if home else "/about/#origin-title"
+    contact_label = f' aria-label="{escape(contact_aria_label)}"' if contact_aria_label else ""
     return f'''<footer class="footer shell">
       <div class="footer-main">
         <div class="footer-identity">
           <a class="brand footer-brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
           <p class="footer-statement">AI intelligence,<br><span>mapped in motion.</span></p>
           <p class="footer-description">Primary-source signals, model intelligence, expert guides and research context — organized for fast understanding.</p>
-          <a class="footer-contact" href="mailto:info@sxf.si" aria-label="Email SXF at info@sxf.si"><span class="footer-contact-dot" aria-hidden="true"></span><span class="footer-contact-label">CONTACT</span><strong>info@sxf.si</strong><b aria-hidden="true">↗</b></a>
+          <a class="footer-contact" href="mailto:info@sxf.si"{contact_label}><span class="footer-contact-dot" aria-hidden="true"></span><span class="footer-contact-label">CONTACT</span><strong>info@sxf.si</strong><b aria-hidden="true">↗</b></a>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div class="footer-nav-group"><p>INTELLIGENCE</p><a href="/models/">Models <span>↗</span></a><a href="/models/pricing/">Model Pricing <span>↗</span></a><a href="/signals/">Signals <span>↗</span></a><a href="/topics/">Topics <span>↗</span></a><a href="/research/">Research <span>↗</span></a></div>
@@ -54,9 +55,20 @@ def page_footer(home=False):
     </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>'''
 
 
-def page_head(title, description, canonical, schema, page_type="website", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"):
+def page_head(title, description, canonical, schema, page_type="website", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+              *, social_image: tuple[str, str, int, int] | None = None, intelligence_css: bool = True):
     safe_description = escape(description[:180], quote=True)
-    if canonical == "https://sxf.si/brief/" and page_type == "website":
+    if social_image:
+        image, alt = (escape(value, quote=True) for value in social_image[:2])
+        width, height = social_image[2:]
+        social_image_meta = f'''<meta property="og:image" content="{image}" />
+      <meta property="og:image:width" content="{width}" />
+      <meta property="og:image:height" content="{height}" />
+      <meta property="og:image:alt" content="{alt}" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="{image}" />
+      <meta name="twitter:image:alt" content="{alt}" />'''
+    elif canonical == "https://sxf.si/brief/" and page_type == "website":
         social_image_meta = '''<meta property="og:image" content="https://sxf.si/assets/og/sxf-brief-social.webp" />
       <meta property="og:image:type" content="image/webp" />
       <meta property="og:image:width" content="1200" />
@@ -75,6 +87,7 @@ def page_head(title, description, canonical, schema, page_type="website", robots
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />'''
+    intelligence_link = '<link rel="stylesheet" href="/intelligence.css" />' if intelligence_css else ""
     return f'''<head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,5 +111,5 @@ def page_head(title, description, canonical, schema, page_type="website", robots
       <meta name="twitter:description" content="{safe_description}" />
       <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>
       <link rel="stylesheet" href="/styles.css" />
-      <link rel="stylesheet" href="/intelligence.css" />
+      {intelligence_link}
     </head>'''

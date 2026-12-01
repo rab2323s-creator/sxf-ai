@@ -300,6 +300,10 @@ jobs:
         run: python tests/test_scribe_v2_dossier.py
       - name: Validate public pricing API snapshot
         run: python scripts/build_pricing_api.py --check
+      - name: Research publication catalog, sitemap and draft protection
+        run: |
+          node --check assets/research/library.js
+          python tests/test_research_case_studies.py
       - name: Validate generated site
         run: python scripts/validate_site.py
       - name: Confirm current source checks and historical ledger baselines
