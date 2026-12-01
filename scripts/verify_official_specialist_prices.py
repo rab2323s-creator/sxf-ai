@@ -13,7 +13,7 @@ from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     "Runway": "https://docs.dev.runwayml.com/guides/pricing/",
-    "Ideogram": "https://ideogram.ai/api-pricing",
+    "Ideogram": "https://ideogram.ai/pricing/?pricing_tab=api",
     "Black Forest Labs": "https://docs.bfl.ai/quick_start/pricing",
     "ElevenLabs": "https://elevenlabs.io/pricing/api",
 }
@@ -55,19 +55,47 @@ def runway(page):
 
 def ideogram(page):
     text=norm(" ".join(page.text))
-    if "API Pricing" not in text or "Priced per output image." not in text or "Generate, Remix, Edit, Reframe & Replace Background" not in text:
+    old_scope=("API Pricing" in text and "Priced per output image." in text
+               and "Generate, Remix, Edit, Reframe & Replace Background" in text)
+    new_scope=(re.search(r"\bAPI pricing\b",text,re.I) is not None
+               and "Billed per generated image." in text
+               and "Generate, remix, edit, reframe and replace-background endpoints share the model rate." in text)
+    if not (old_scope or new_scope):
         raise ValueError("Ideogram generation API scope missing")
-    # Other tables can list Turbo with transparent backgrounds or add-ons.
-    # Require the ordinary generation table with both exact models and Default/Quality rows.
+    # Only ordinary generation rows: never match transparent, custom,
+    # character-reference, upscale, or legacy endpoint prices.
     required={v+" "+mode for v in ("3.0","4.0") for mode in ("Turbo","Default","Quality")}
-    table=only([t for t in page.tables if t and t[0]==["Ideogram Model","Price per image"] and required <= {r[0] for r in t[1:] if len(r)==2}],"Ideogram ordinary output-image table missing or ambiguous")
+    candidates=[]
+    for table in page.tables:
+        if not table:
+            continue
+        if old_scope and table[0]==["Ideogram Model","Price per image"]:
+            prefix,width="",2
+        elif new_scope and table[0]==["Model / endpoint","Details","Price"]:
+            prefix,width="Ideogram ",3
+        else:
+            continue
+        if {prefix+x for x in required}<={r[0] for r in table[1:] if len(r)==width}:
+            candidates.append((table,prefix,width))
+    table,prefix,width=only(candidates,"Ideogram ordinary output-image table missing or ambiguous")
     result={}
     for v,mid in (("3.0","ideogram-v3"),("4.0","ideogram-v4")):
-        row=only([r for r in table[1:] if r and r[0]==v+" Turbo"],"Ideogram Turbo row missing or duplicated")
-        if len(row)!=2:
-            raise ValueError("Ideogram row width changed")
-        result[mid]=observation(amount(row[1],r"US \$(\d+(?:\.\d+)?)"),"exact","Turbo generation per output image; excludes references and add-ons","image",1)
+        row=only([r for r in table[1:] if r and r[0]==prefix+v+" Turbo"],"Ideogram Turbo row missing or duplicated")
+        if len(row)!=width or (width==3 and row[1] not in ("—","–","-","")):
+            raise ValueError("Ideogram row width or billing qualifier changed")
+        result[mid]=observation(amount(row[-1],r"US\s*\$\s*(\d+(?:\.\d+)?)"),"exact","Turbo generation per output image; excludes references and add-ons","image",1)
     return result
+
+def bfl_starting_amount(value):
+    # The source can capitalize 'From', place line breaks between spans,
+    # or explicitly use a trailing plus. A bare amount is NOT enough.
+    text=norm(value)
+    match=re.fullmatch(r"(?:from|starting at)\s*\$\s*(\d+(?:\.\d+)?)",text,re.I)
+    if not match:
+        match=re.fullmatch(r"\$\s*(\d+(?:\.\d+)?)\s*\+",text)
+    if not match:
+        raise ValueError("Unrecognized FLUX.2 starting-price notation: "+repr(text[:90]))
+    return Decimal(match[1])
 
 def bfl(page):
     text=norm(" ".join(page.text))
@@ -79,7 +107,11 @@ def bfl(page):
         row=only([r for r in table[1:] if r and r[0]==label],"FLUX.2 exact row missing or duplicated")
         if len(row)!=4:
             raise ValueError("FLUX.2 row width changed")
-        result[mid]=observation(amount(row[1],r"from \$(\d+(?:\.\d+)?)"),"starting_price_only","Text-to-image starting price; not a full megapixel or editing quote","image",1)
+        try:
+            base=bfl_starting_amount(row[1])
+        except ValueError as exc:
+            raise ValueError(label+": "+str(exc)) from exc
+        result[mid]=observation(base,"starting_price_only","Text-to-image starting price; not a full megapixel or editing quote","image",1)
     return result
 
 def elevenlabs(page):
