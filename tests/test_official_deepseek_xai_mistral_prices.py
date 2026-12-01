@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare, mistral_snapshot_rows, verify_mistral_transitions, mistral_button_pattern, mistral_regional_controls, set_mistral_region, mistral_select_buttons
+from verify_official_deepseek_xai_mistral_prices import Page, deepseek, xai, mistral, compare, mistral_snapshot_rows, verify_mistral_transitions, mistral_button_pattern, mistral_regional_controls, set_mistral_region, mistral_select_buttons, mistral_control_candidates, mistral_diagnostics
 
 CATALOG = json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 DAY = "2026-11-30"
@@ -83,6 +83,19 @@ class Test(unittest.TestCase):
                 self.assertTrue(page.get_by_label("Newsletter").is_checked())
                 self.assertEqual(mistral_select_buttons(page,"USD"),2)
                 self.assertEqual(mistral_select_buttons(page,"Batch"),1)
+                # Updated documentation uses alternative semantic controls.
+                page.set_content("""<div role="tablist"><button role="tab">Standard</button>
+                <button role="tab">Batch i</button><button role="tab">Priority i</button></div>
+                <label><input type="radio" name="currency">USD ($)</label>
+                <label><input type="radio" name="currency">EUR (€)</label>
+                <p>Standard</p><button hidden>Standard</button>""")
+                self.assertEqual(len(mistral_control_candidates(page,"Standard")),1)
+                self.assertEqual(mistral_select_buttons(page,"Standard"),1)
+                self.assertEqual(mistral_select_buttons(page,"USD"),1)
+                self.assertTrue(page.get_by_label("USD ($)").is_checked())
+                self.assertEqual(mistral_select_buttons(page,"EUR"),1)
+                self.assertTrue(page.get_by_label("EUR (€)").is_checked())
+                self.assertIn("controls",mistral_diagnostics(page))
             finally:
                 browser.close()
     def test_grok_without_space(self):

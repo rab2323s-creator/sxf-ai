@@ -268,7 +268,7 @@ def mistral_regional_controls(page):
     controls = page.locator('input[type="checkbox"], [role="checkbox"], [role="switch"]')
     candidates = controls.evaluate_all(r"""els => els.flatMap((e,i)=>{
       const norm=s=>(s||'').replace(/\s+/g,' ').trim();
-      const match=s=>/^Regional inference(?:\s*\(\+10%\))?$/i.test(norm(s));
+      const match=s=>/^Regional inference(?:\s*(?:\(\+10%\)|\+10%))?$/i.test(norm(s));
       const labels=[e.getAttribute('aria-label'),...Array.from(e.labels||[],l=>l.innerText)];
       const ids=(e.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
       labels.push(...ids.map(id=>document.getElementById(id)?.innerText));
@@ -304,24 +304,55 @@ def set_mistral_region(page,on):
 
 def mistral_button_pattern(name):
     if name in ("USD","EUR"):
-        return re.compile(r"^"+name+r"(?:\s*\([$\u20ac]\))?$")
+        return re.compile(r"^"+name+r"(?:\s*(?:\([$\u20ac]\)|[$\u20ac]))?$", re.I)
     if name in ("Standard","Batch","Priority"):
-        return re.compile(r"^"+name+r"(?:\s+i)?$")
+        return re.compile(r"^"+name+r"(?:\s*[iⓘ])?$", re.I)
     raise ValueError("Unknown Mistral pricing control")
 
+def mistral_control_candidates(page,name):
+    """Match real controls by their labels, not presentation-specific roles."""
+    pattern=mistral_button_pattern(name)
+    # A selector list deduplicates elements matching several roles.
+    controls=page.locator('button, [role="button"], [role="tab"], [role="radio"], label, input[type="radio"]')
+    descriptors=controls.evaluate_all(r"""els => els.map((e,i)=>{
+      const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+      const labels=[e.getAttribute('aria-label'),...Array.from(e.labels||[],l=>l.innerText)];
+      const ids=(e.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
+      labels.push(...ids.map(id=>document.getElementById(id)?.innerText));
+      labels.push(e.innerText,e.textContent);
+      const visible=e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';
+      return {i,visible,labels:labels.map(norm).filter(Boolean),nested:e.tagName==='LABEL'&&!!e.querySelector('button,[role="button"],[role="tab"],[role="radio"]'),
+        associatedRadio:e.tagName==='INPUT'&&e.type==='radio'&&e.labels?.length>0};
+    })""")
+    matched=[d["i"] for d in descriptors if d["visible"] and not d["nested"] and not d["associatedRadio"] and any(pattern.fullmatch(x) for x in d["labels"])]
+    if not matched or len(matched)>20:
+        raise ValueError("Mistral "+name+" control count: "+str(len(matched)))
+    return [controls.nth(i) for i in matched]
+
 def mistral_select_buttons(page,name):
-    buttons=page.get_by_role("button",name=mistral_button_pattern(name)).filter(visible=True)
-    count=buttons.count()
-    if not 1<=count<=20:
-        raise ValueError("Mistral "+name+" control count: "+str(count))
+    # Re-resolve every control after a click in case a framework replaced nodes.
+    count=len(mistral_control_candidates(page,name))
     for i in range(count):
-        if buttons.count()!=count:
+        buttons=mistral_control_candidates(page,name)
+        if len(buttons)!=count:
             raise ValueError("Mistral "+name+" control count changed")
-        button=buttons.nth(i)
+        button=buttons[i]
         if not button.is_enabled():
             raise ValueError("Mistral "+name+" control disabled")
         button.click()
     return count
+
+def mistral_diagnostics(page):
+    # Only public, bounded control labels and headings; never page HTML, cookies or headers.
+    return page.evaluate(r"""() => {
+      const norm=s=>(s||'').replace(/\s+/g,' ').trim().slice(0,90);
+      const relevant=/^(standard|batch|priority|usd|eur|regional inference)\b/i;
+      const controls=[...document.querySelectorAll('button,[role="button"],[role="tab"],[role="radio"],[role="switch"],input[type="checkbox"],label')]
+        .map(e=>({tag:e.tagName,role:e.getAttribute('role'),label:norm(e.getAttribute('aria-label')||e.innerText||Array.from(e.labels||[],l=>l.innerText).join(' ')),visible:!!e.getClientRects().length,checked:e.getAttribute('aria-checked')??(e.type==='checkbox'?e.checked:null)}))
+        .filter(x=>relevant.test(x.label)).slice(0,40);
+      return {title:document.title.slice(0,90),controls,table_count:document.querySelectorAll('table').length,
+        headings:[...document.querySelectorAll('h1,h2')].map(e=>norm(e.innerText)).slice(0,15)};
+    }""")
 
 def mistral_browser():
     from playwright.sync_api import sync_playwright
@@ -372,7 +403,18 @@ def mistral_browser():
             def select(name,previous=None):
                 mistral_select_buttons(page,name)
                 return stable(previous)
-            page.get_by_role("button",name=mistral_button_pattern("Standard")).filter(visible=True).first.wait_for()
+            page.wait_for_function("() => document.querySelectorAll('table').length > 0",timeout=20000)
+            # Controls may hydrate after the tables. Wait for actual supported
+            # candidates rather than one specific ARIA role.
+            deadline=time.monotonic()+15
+            while True:
+                try:
+                    mistral_control_candidates(page,"Standard")
+                    break
+                except ValueError:
+                    if time.monotonic()>=deadline:
+                        raise
+                    page.wait_for_timeout(250)
             select("Standard")
             set_mistral_region(page,False)
             select("USD")
@@ -392,6 +434,12 @@ def mistral_browser():
             rows=verify_mistral_transitions(batch,standard,euro,restored,regional,global_again)
             evidence=json.dumps({"tier":"Standard","currency":"USD","regional":False,"regional_controls":region_count,"tables":global_again},sort_keys=True,ensure_ascii=False).encode()
             return rows,evidence
+        except Exception:
+            try:
+                print("MISTRAL CONTROL DIAGNOSTICS "+json.dumps(mistral_diagnostics(page),ensure_ascii=False),flush=True)
+            except Exception:
+                pass
+            raise
         finally:
             browser.close()
 
