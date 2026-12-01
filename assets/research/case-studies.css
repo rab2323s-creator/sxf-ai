@@ -534,3 +534,6 @@
   .case-studies * { transition: none !important; }
   .case-card:hover img, .case-card:focus-within img { transform: none; }
 }
+
+.case-byline { display: block; }
+.case-byline a, .case-feature .case-meta a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

@@ -27,7 +27,7 @@ LAUNCH_DATE = "2026-12-01"
 PAGE_SIZE = 12
 PUBLISH_TYPES = {
     "Technical Case Study", "Original Research", "Technical Evaluation",
-    "Architecture Analysis", "Comparative Study", "Research Interview", "Benchmark Report",
+    "Architecture Analysis", "Editorial Analysis", "Comparative Study", "Research Interview", "Benchmark Report",
 }
 # Categories are sections of the hub and do not have separate indexable URLs.
 CATEGORIES = {
@@ -65,6 +65,7 @@ class Author(TypedDict):
     name: str
     type: str
     url: NotRequired[str]
+    sameAs: NotRequired[list[str]]
 
 
 class Artwork(TypedDict):
@@ -72,6 +73,7 @@ class Artwork(TypedDict):
     alt: str
     width: int
     height: int
+    caption: NotRequired[str]
 
 
 class Section(TypedDict):
@@ -118,6 +120,10 @@ class Publication(TypedDict):
     interviews: NotRequired[list[Link]]
     evidence: NotRequired[list[Link]]
     schema_type: NotRequired[str]
+    layout: NotRequired[str]
+    parent: NotRequired[str]
+    respondent: NotRequired[str]
+    research_period: NotRequired[str]
 
 
 def absolute(url: str) -> str:
@@ -141,6 +147,7 @@ def load_catalog(root: Path) -> list[Publication]:
     seen_titles: set[str] = set()
     seen_descriptions: set[str] = set()
     managed_links: set[str] = set()
+    parents: set[str] = set()
     published: list[Publication] = []
     for row in rows:
         slug = row["slug"]
@@ -164,7 +171,14 @@ def load_catalog(root: Path) -> list[Publication]:
                 or pub["type"] not in PUBLISH_TYPES):
             raise ValueError(f"Invalid type or category: {slug}")
         canonical = pub["canonical"]
-        if canonical not in {f"/research/{slug}/", f"{HUB}{slug}/"}:
+        parent = pub.get("parent")
+        if parent:
+            if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", parent)
+                    or not slug.startswith(parent + "-") or pub.get("layout") != "monograph"
+                    or canonical != f"{HUB}{parent}/{slug.removeprefix(parent + '-')}/"):
+                raise ValueError(f"Invalid companion publication URL: {slug}")
+            parents.add(f"{HUB}{parent}/")
+        elif canonical not in {f"/research/{slug}/", f"{HUB}{slug}/"}:
             raise ValueError(f"Invalid publication URL: {slug}")
         if canonical in seen_urls or pub["seo_title"] in seen_titles or pub["description"] in seen_descriptions:
             raise ValueError(f"Duplicate research canonical, SEO title or meta description: {slug}")
@@ -178,6 +192,8 @@ def load_catalog(root: Path) -> list[Publication]:
         revisions = pub.get("revisions", [])
         is_native = canonical.startswith(HUB)
         if is_native:
+            if pub.get("layout") not in {None, "monograph"} or (pub.get("layout") == "monograph" and not pub.get("social")):
+                raise ValueError(f"Invalid native publication layout or social image: {slug}")
             if (not pub.get("primary_sources") or not pub.get("limitations")
                     or not pub.get("disclosures") or not (pub.get("social") or pub.get("cover"))):
                 raise ValueError(f"Native publications require a paper, sources, limitations, disclosures and an image: {slug}")
@@ -201,6 +217,7 @@ def load_catalog(root: Path) -> list[Publication]:
         links = [link["href"] for field in ("primary_sources", "interviews", "evidence") for link in pub.get(field, [])]
         links.extend(href for href in (pub.get("method_url"), pub.get("full_paper"), pub.get("pdf")) if href)
         links.extend(a["url"] for a in pub["authors"] if "url" in a)
+        links.extend(url for a in pub["authors"] for url in a.get("sameAs", []))
         for artwork in (pub.get("cover"), pub.get("social"), pub.get("card_cover")):
             if artwork:
                 if not artwork["alt"].strip() or min(artwork["width"], artwork["height"]) < 1:
@@ -210,9 +227,10 @@ def load_catalog(root: Path) -> list[Publication]:
             raise ValueError(f"Invalid research link: {slug}")
         for href in links:
             if absolute(href).startswith(BASE + HUB):
-                target = urlsplit(absolute(href)).path.removeprefix(HUB).split("/", 1)[0]
-                if target:
-                    managed_links.add(HUB + target + "/")
+                target = urlsplit(absolute(href)).path
+                if (target != HUB and "/assets/" not in target
+                        and not re.fullmatch(rf"{HUB}page/[1-9][0-9]*/", target)):
+                    managed_links.add(target)
         if "pdf" in pub:
             pdf = pub["pdf"]
             parsed = urlsplit(pdf)
@@ -220,9 +238,13 @@ def load_catalog(root: Path) -> list[Publication]:
                     or (is_native and absolute(pdf).startswith(BASE + "/") and not pdf.startswith(canonical + "assets/"))):
                 raise ValueError(f"Invalid PDF address: {slug}")
         published.append(pub)
-    if missing := managed_links - seen_urls:
+    if missing := (managed_links | parents) - seen_urls:
         raise ValueError(f"Unpublished research targets in visible links: {', '.join(sorted(missing))}")
+    records = {pub["id"]: pub for pub in published}
     for pub in published:
+        if "parent" in pub and (pub["parent"] not in records or
+                records[pub["parent"]]["canonical"] != f'{HUB}{pub["parent"]}/'):
+            raise ValueError(f"Invalid companion parent: {pub['slug']}")
         if set(pub["related"]) - seen_ids or pub["id"] in pub["related"]:
             raise ValueError(f"Invalid related research: {pub['slug']}")
     return sorted(published, key=lambda pub: (pub["published"], pub["id"]), reverse=True)
@@ -261,8 +283,10 @@ def date_html(value: str) -> str:
     return f'<time datetime="{value}">{day:%b} {day.day}, {day.year}</time>'
 
 
-def breadcrumbs(path: str, label: str) -> tuple[str, dict]:
+def breadcrumbs(path: str, label: str, parent: tuple[str, str] | None = None) -> tuple[str, dict]:
     crumbs = [("/", "SXF / AI"), ("/research/", "Research"), (HUB, "Case Studies")]
+    if parent:
+        crumbs.append(parent)
     if path != HUB:
         crumbs.append((path, label))
     html = '<nav class="case-crumbs" aria-label="Breadcrumb"><ol>' + "".join(
@@ -281,7 +305,8 @@ def asset_url(path: str) -> str:
 
 
 def document(title: str, description: str, path: str, graph: list[dict], main: str,
-             *, social: Artwork, article: bool = False, search: bool = False) -> str:
+             *, social: Artwork, article: bool = False, search: bool = False,
+             monograph: Publication | None = None) -> str:
     canonical = absolute(path)
     schema = {"@context": "https://schema.org", "@graph": graph}
     head = page_head(title, description, canonical, schema,
@@ -291,6 +316,13 @@ def document(title: str, description: str, path: str, graph: list[dict], main: s
     stylesheet = asset_url("/assets/research/case-studies.css")
     head = head.replace("</head>", f'<link rel="stylesheet" href="{stylesheet}">\n</head>')
     script = f'<script src="{asset_url("/assets/research/library.js")}" defer></script>' if search else ''
+    if monograph:
+        byline = escape(" & ".join(author["name"] for author in monograph["authors"]), quote=True)
+        dates = "".join(f'<meta property="article:{key}_time" content="{monograph[field]}">\n'
+                        for key, field in (("published", "published"), ("modified", "revised")))
+        head = head.replace("</head>", f'<meta name="author" content="{byline}">\n{dates}'
+                            f'<link rel="stylesheet" href="{asset_url("/assets/research/monograph.css")}">\n</head>')
+        script = f'<script src="{asset_url("/assets/research/monograph.js")}" defer></script>'
     html = f'''<!doctype html>
 <html lang="en">{head}
 <body class="case-studies">
@@ -306,11 +338,20 @@ def document(title: str, description: str, path: str, graph: list[dict], main: s
     return '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
 
 
+def author_links(pub: Publication) -> str:
+    return " &amp; ".join(html_link(a["url"], a["name"]) if "url" in a else escape(a["name"])
+                          for a in pub["authors"])
+
+
+def research_byline(pub: Publication) -> str:
+    return f'<p class="case-meta case-byline">{author_links(pub)}</p>' if pub.get("layout") == "monograph" else ""
+
+
 def publication_meta(pub: Publication, *, expanded: bool = False) -> str:
     date_display = date_html(pub["published"])
     if not expanded:
         return f'<p class="case-meta"><span>{escape(pub["type"])}</span>{date_display}</p>'
-    authors = ", ".join(escape(a["name"]) for a in pub["authors"])
+    authors = author_links(pub)
     read_time = f'<span>{pub["reading_minutes"]} min read</span>' if "reading_minutes" in pub else ""
     modified = f'<span>Revised {date_html(pub["revised"])}</span>' if pub["revised"] != pub["published"] else ""
     return f'<p class="case-meta"><span>{authors}</span>{date_display}{modified}{read_time}</p>'
@@ -366,6 +407,7 @@ def publication_card(pub: Publication) -> str:
       <h3>{html_link(pub["canonical"], pub["title"])}</h3>
       <p class="case-abstract">{escape(pub["abstract"])}</p>
       {publication_meta(pub)}
+      {research_byline(pub)}
     </div>
   </article>
 </li>'''
@@ -600,7 +642,8 @@ def search_index(publications: list[Publication]) -> list[dict]:
              "date": p["published"], "type": p["type"], "category": CATEGORIES[p["category"]][0],
              "categories": [p["category"], *p["secondary_categories"]], "tags": p["tags"],
              "authors": [a["name"] for a in p["authors"]], "featured": p.get("featured", 0),
-             "artwork": card_art(p)} for p in publications]
+             "artwork": card_art(p),
+             **({"byline": p["authors"]} if p.get("layout") == "monograph" else {})} for p in publications]
 
 
 def build(root: Path = ROOT, *, check: bool = False) -> None:
@@ -618,7 +661,12 @@ def build(root: Path = ROOT, *, check: bool = False) -> None:
         if not pub["canonical"].startswith(HUB):
             continue
         public_dir = root / pub["canonical"].strip("/")
-        output[public_dir / "index.html"] = render_article(pub, load_manuscript(root, pub["slug"]), record_map).encode()
+        if pub.get("layout") == "monograph":
+            from research_monograph import render_monograph
+            html = render_monograph(root, pub, record_map)
+        else:
+            html = render_article(pub, load_manuscript(root, pub["slug"]), record_map)
+        output[public_dir / "index.html"] = html.encode()
         # Copy only assets declared on the published record. Draft source files
         # are never read from this Cloudflare-excluded subtree.
         assets = [link["href"] for field in ("evidence", "primary_sources") for link in pub.get(field, [])]

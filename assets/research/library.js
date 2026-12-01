@@ -20,7 +20,7 @@
     || !(heading instanceof HTMLElement)) return;
 
   /** @typedef {{src: string, alt: string, width: number, height: number}} Artwork */
-  /** @typedef {{path: string, title: string, abstract: string, date: string, type: string, category: string, categories: string[], tags: string[], authors: string[], featured: number, artwork: Artwork | null}} Study */
+  /** @typedef {{path: string, title: string, abstract: string, date: string, type: string, category: string, categories: string[], tags: string[], authors: string[], featured: number, artwork: Artwork | null, byline?: {name: string, url?: string}[]}} Study */
   /** @type {Study[]} */
   let catalog;
   try {
@@ -93,6 +93,20 @@
     meta.append(node("span", study.type), date);
     copy.append(node("p", study.category, "case-card-label"), title,
       node("p", study.abstract, "case-abstract"), meta);
+    if (study.byline) {
+      const byline = node("p", "", "case-meta case-byline");
+      study.byline.forEach((author, index) => {
+        if (index) byline.append(" & ");
+        if (author.url) {
+          const authorLink = node("a", author.name);
+          authorLink.href = author.url;
+          byline.append(authorLink);
+        } else {
+          byline.append(author.name);
+        }
+      });
+      copy.append(byline);
+    }
     article.append(art, copy);
     item.append(article);
     return item;
@@ -114,7 +128,7 @@
     const area = data.get("category") || "";
     const type = data.get("type") || "";
     const sort = data.get("sort") || "recent";
-    const active = Boolean(terms.length || area || type || sort !== "recent");
+    const active = Boolean(terms.length || area || type || sort !== "recent" || library.dataset.view === "list");
     const candidates = indexed.filter(({ study, text }) =>
       (!type || type === study.type) && terms.every(term => text.includes(term)));
     const totals = new Map([["", candidates.length]]);
@@ -165,6 +179,7 @@
     library.dataset.view = button.dataset.view;
     views.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
     button.setAttribute("aria-pressed", "true");
+    apply();
   }));
   for (const topic of document.querySelectorAll("[data-case-topic]")) {
     if (!(topic instanceof HTMLAnchorElement)) continue;

@@ -71,6 +71,7 @@ def test_viewports(server):
             print(f"PASS: {name} viewport={width} no horizontal overflow, clear cards/navigation, compact hero, working details and anchors")
             page.close()
         test_case_studies(browser, server.server_port)
+        test_hermoso(browser, server.server_port)
         browser.close()
 
 
@@ -108,6 +109,47 @@ def test_case_studies(browser, port):
     links = no_js.locator("#latest h3 a, #featured h3 a").evaluate_all("(nodes) => nodes.map(node => node.href)")
     assert links and len(set(links)) == len(links)
     no_js.close()
+
+
+def test_hermoso(browser, port):
+    series = "/research/case-studies/hermoso-agentic-marketing/"
+    for name, suffix, chapters in (("study", "", 19), ("analysis", "analysis/", 7),
+                                   ("interview", "interview/", 5)):
+        url = f"http://127.0.0.1:{port}{series}{suffix}"
+        for device, width, height in (("desktop", 1440, 1000), ("tablet", 768, 1024), ("mobile", 390, 844)):
+            page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            page.goto(url)
+            assert page.locator("h1").count() == 1
+            assert page.locator(".paper-chapter").count() == chapters
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if device in {"desktop", "mobile"}:
+                page.screenshot(path=str(ROOT / f"research-hermoso-{name}-{device}-test.png"))
+            drawer = page.locator(".paper-mobile-toc")
+            if drawer.is_visible():
+                drawer.locator("summary").click()
+                contents = drawer
+            else:
+                contents = page.locator(".paper-desktop-toc")
+            target = contents.locator("a").nth(1)
+            chapter = target.get_attribute("href")
+            target.click()
+            page.wait_for_function(
+                "(anchor) => location.hash === anchor && !!document.querySelector('.paper-rail a[aria-current=location]')",
+                arg=chapter,
+            )
+            link = page.locator(".paper-figure-link").first
+            if link.count():
+                link.click()
+                assert page.get_by_role("dialog").is_visible()
+                page.keyboard.press("Escape")
+                assert not page.get_by_role("dialog").is_visible()
+                assert link.evaluate("(el) => el === document.activeElement")
+            page.close()
+        page = browser.new_page(java_script_enabled=False)
+        page.goto(url)
+        assert page.locator(".paper-chapter").count() == chapters
+        assert page.locator("#paper-cite-text").is_visible()
+        page.close()
 
 
 def verify_discovery_controls(page):
