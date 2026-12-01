@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_specialist_prices import Page,runway,ideogram,bfl,elevenlabs,compare
+from verify_official_specialist_prices import Page,runway,ideogram,bfl,elevenlabs,compare,RenderedPage,rendered_snapshot,wait_rendered_prices
 
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 DAY="2026-12-01"
@@ -53,6 +53,33 @@ class Test(unittest.TestCase):
         self.assertEqual(by_id(rows,"eleven_v4")["status"],"new_observation_review_required")
         self.assertNotIn("scribe_v2",elevenlabs(Page(E.replace("Scribe v2</h3>","Scribe v2 Plus</h3>"))))
         with self.assertRaises(ValueError):elevenlabs(Page(E+E))
+    def test_rendered_nested_and_hydrated_prices(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            try:
+                page=browser.new_page()
+                # Nested layout tables must not mix row ownership. Hidden
+                # stale API prices must not count as a second matching table.
+                scope="<h2>API pricing</h2><p>Billed per generated image. Generate, remix, edit, reframe and replace-background endpoints share the model rate.</p>"
+                rates=[["Ideogram "+v+" "+mode,"—","US $"+rate] for v in ("3.0","4.0") for mode,rate in (("Turbo","0.03"),("Default","0.06"),("Quality","0.10"))]
+                inner=table(["Model / endpoint","Details","Price"],rates)
+                page.set_content(scope+"<table><tr><td>"+inner+"</td></tr></table><div hidden>"+inner.replace("US $0.03","US $9.99")+"</div>")
+                parsed=ideogram(RenderedPage(rendered_snapshot(page)))
+                self.assertEqual(len(parsed),2)
+                self.assertTrue(all(str(v["amount"])=="0.03" for v in parsed.values()))
+                # Reproduce the live failure: initial price cells contain
+                # only 'from', then provider-side rendering supplies amounts.
+                pending=B.replace("from $0.015","from <span id='base'></span>")
+                page.set_content(pending+"<script>setTimeout(()=>{document.getElementById('base').textContent='$0.015'},300)</script>")
+                rows,_=wait_rendered_prices(page,"Black Forest Labs",timeout=8)
+                self.assertEqual(str(rows["flux-2-klein-9b"]["amount"]),"0.015")
+                self.assertTrue(all(v["kind"]=="starting_price_only" for v in rows.values()))
+                page.set_content(B.replace("from $0.015","from <span hidden>$0.015</span>"))
+                with self.assertRaises(ValueError):
+                    bfl(RenderedPage(rendered_snapshot(page)))
+            finally:
+                browser.close()
     def test_read_only_and_dates(self):
         original=copy.deepcopy(CATALOG)
         for provider,parser,body in (("Runway",runway,R),("Ideogram",ideogram,I),("Black Forest Labs",bfl,B),("ElevenLabs",elevenlabs,E)):
