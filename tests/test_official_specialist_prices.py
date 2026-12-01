@@ -87,6 +87,16 @@ class Test(unittest.TestCase):
                     bfl(RenderedPage(rendered_snapshot(page)))
             finally:
                 browser.close()
+    def test_rendered_zero_rowspan(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            try:
+                page=browser.new_page()
+                page.set_content("<table><thead><tr><th>Model</th><th>Rate</th></tr></thead><tbody><tr><td rowspan='0'>First</td><td>1</td></tr><tr><td>2</td></tr></tbody><tbody><tr><td>Second</td><td>3</td></tr></tbody></table>")
+                self.assertEqual(RenderedPage(rendered_snapshot(page)).tables,[[["Model","Rate"],["First","1"],["First","2"],["Second","3"]]])
+            finally:
+                browser.close()
     def test_read_only_and_dates(self):
         original=copy.deepcopy(CATALOG)
         for provider,parser,body in (("Runway",runway,R),("Ideogram",ideogram,I),("Black Forest Labs",bfl,B),("ElevenLabs",elevenlabs,E)):
