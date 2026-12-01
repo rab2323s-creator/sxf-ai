@@ -73,6 +73,11 @@ def ideogram(page):
             prefix,width="",2
         elif new_scope and table[0]==["Model / endpoint","Details","Price"]:
             prefix,width="Ideogram ",3
+        elif new_scope and len(table[0])==4 and table[0][0] in ("","[unavailable cell]") and table[0][1:]==["Model / endpoint","Details","Price"]:
+            # The live API table has a leading layout/group column. Strip it
+            # only for this exact header, not arbitrary four-column tables.
+            table=[row[1:] for row in table if len(row)==4]
+            prefix,width="Ideogram ",3
         else:
             continue
         if {prefix+x for x in required}<={r[0] for r in table[1:] if len(r)==width}:
