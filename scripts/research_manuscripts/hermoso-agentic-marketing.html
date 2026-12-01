@@ -1,0 +1,850 @@
+<h2 id="section-1">Executive summary</h2>
+<p>A company can already ask a language model to write an advertisement, use another application to generate its artwork and open a third to distribute it. The difficult work starts when those operations have to agree with one another. The advertisement needs to express the right proposition, remain recognisable as part of the brand and serve a measurable business objective. Someone must also control the resources required to produce it.</p>
+<p>This is the problem Hermoso is attempting to solve. Its approach is to treat marketing as a coordinated workflow, with models and tools acting as replaceable components of a larger system. The distinction matters because advances in model quality do not, on their own, resolve the fragmentation of marketing operations.</p>
+<p>SXF / AI evaluated Hermoso against the requirements of its own AI intelligence and editorial business. Over 29–30 November 2026, we established brand context, produced promotional imagery and two video renders, commissioned a 30-day growth strategy, ran a multi-format campaign production experiment, and requested competitive intelligence covering five relevant organisations. We examined the model catalogue, task-oriented tools and developer interfaces, reconciled transaction records, and obtained a written technical interview from Andrew Donatello of Hermoso, with permission to quote his answers.</p>
+<p>Three findings stand out. First, the platform's brand context was useful across different kinds of work, from a visual explanation of a cost calculator to a strategy for retaining briefing readers. Second, orchestration involved more than choosing a generative model: for typography-sensitive advertisements, Hermoso deliberately selected a code-based layout method. Its review cycle subsequently identified and corrected a shared branding issue, and it reported that all nine corrected cards passed the final checks. Third, external research expanded the scope of the agent's work. A competitive intelligence exercise covering five organisations and 21 reported source requests produced an actionable strategy report for 83 credits according to the billing ledger.</p>
+<p>The economic evidence adds an important qualification. In a bounded video production window, the render represented approximately 90% of charges. In the later campaign window, Studio conversations represented 93.1% of recorded charges. These are different workflows, but the contrast demonstrates why the cost of a marketing agent cannot be inferred from its image or video price alone. The ability to finish work within a resource envelope is an engineering requirement as much as a financial one.</p>
+<p>Our central argument is that <strong>the next meaningful unit of competition in AI marketing may be the workflow rather than the model.</strong> Hermoso is a useful case because its architecture spans the reasoning, production and operational layers needed to test that argument. The resulting evidence supports a system-level view of AI adoption, while identifying the conditions that need to be established before such a system can be judged on autonomous commercial outcomes.</p>
+<figure><img alt="Research at a glance: creative outputs, campaign, competitive intelligence and engineering interfaces." decoding="async" height="294" loading="lazy" src="/assets/research/hermoso/evidence-overview.svg" width="920"/><figcaption>Figure 1. SXF / AI's research evidence at a glance. Counts describe this evaluation, not comparative performance.</figcaption></figure>
+<h2 id="section-2">1. Research design: a real business as the test environment</h2>
+<p>SXF / AI is an independent AI news, research and decision-support platform. Its work includes model comparisons, benchmark interpretation, API pricing intelligence, change monitoring and <a href="https://sxf.si/brief/">SXF Brief</a>, its daily editorial product. Its audience has a practical reason to distrust imprecise marketing: developers and technology decision-makers need accurate distinctions between model capabilities, costs and evidence.</p>
+<p>We used our own product as the working brand because it provided real constraints. We did not need invented testimonials, speculative savings figures or fictional product claims. We needed a way to communicate a technical service without diluting its editorial identity. The project was closer to a working B2B marketing brief than a demonstration of a generative model's visual abilities.</p>
+<p>The evaluation progressed through six complementary workstreams. The creative and strategy tests were commissioned through the Studio. The later campaign intentionally required multiple outputs, common copy, consistent visual treatment and a total resource ceiling. The competitive research test required actual external retrieval rather than relying solely on saved brand context. We inspected developer and operational documentation separately and requested written explanations of the engineering behind the product.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Workstream</th>
+<th scope="col">Evidence collected</th>
+<th scope="col">Evaluation question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand and visual production</td>
+<td>Saved brand profile, original calculator creative, review records</td>
+<td>Can business context inform coherent design?</td>
+</tr>
+<tr>
+<td>Video workflows</td>
+<td>Two production records, storyboards, user assessment, ledger</td>
+<td>Can a brief become structured cinematic production?</td>
+</tr>
+<tr>
+<td>Strategic planning</td>
+<td>Full 30-day organic growth report</td>
+<td>Is strategy specific to the business and its audience?</td>
+</tr>
+<tr>
+<td>Campaign orchestration</td>
+<td>Copy sheet, three format sets, two review passes and execution report</td>
+<td>Can one objective become coordinated deliverables under constraints?</td>
+</tr>
+<tr>
+<td>External intelligence</td>
+<td>Competitive report, returned source cards and billing entries</td>
+<td>Can outside information inform practical business decisions?</td>
+</tr>
+<tr>
+<td>Engineering and operations</td>
+<td>Catalogue snapshots, documentation, public repositories and technical interview</td>
+<td>What connects the creative layer to programmable execution?</td>
+</tr>
+</tbody>
+</table>
+<h3>Evidence and scope</h3>
+<p>We distinguish four forms of evidence throughout the study: directly inspected outputs and transaction records; Studio-reported checks and research results; documented product capabilities; and attributed explanations from Andrew Donatello. The first two support observations about our specific workflow, while the latter two explain the intended system and its engineering. SXF / AI's architectural diagrams and economic interpretations are analytical syntheses, not reverse-engineered descriptions of proprietary infrastructure.</p>
+<p>We assessed relevance to the brief, continuity of context, production choices, review behaviour, observable costs and usability. We did not activate paid campaigns, connect live publishing accounts, deploy a website through Launch, exercise the external API or run a head-to-head benchmark. No conversion, retention, time-saving percentage or return on advertising spend is claimed. Media specifications are stated as recorded or requested where independent file inspection was not possible. The competitive search was exploratory: individual returned source cards were not independently audited against the original platforms.</p>
+<p><strong>Disclosure.</strong> Hermoso provided complimentary Studio access and test credits. SXF / AI retained responsibility for research design, interpretation and editorial conclusions. All credit charges in the study are usage records rather than cash expenditure by SXF / AI. Product counts and pricing reflect the evaluation period, and the interview is attributed with the interviewee's permission.</p>
+<h2 id="section-3">2. The shift from AI tools to agentic marketing systems</h2>
+<p>The first generation of generative AI products was largely organised around a medium. A text model wrote copy, an image model produced a visual, and a video model generated motion. Each capability was useful in its own right. The burden of joining them into a coherent campaign, however, generally remained with the person using them.</p>
+<p>Marketing exposes the limits of that model particularly well. A campaign is not a collection of unrelated outputs. The audience informs the message; the message informs the creative; the creative leads to a destination; and the response informs the next decision. When these steps live in separate tools, the operator becomes the integration layer, repeatedly carrying context, files, decisions and constraints between systems.</p>
+<p>An agentic marketing system changes the unit of work. Rather than starting with a request for a particular medium, it can start with an objective: introduce a product, attract a relevant audience, explain a technical service or prepare a campaign. The system then needs to organise the capabilities required to reach that objective. Autonomy is only one part of the design. Continuity of context, appropriate approvals and observable execution matter just as much.</p>
+<h3>The SXF / AI analytical framework</h3>
+<p>We propose five dimensions for understanding this transition. They provide a way to evaluate a marketing system without confusing the number of models it offers with the quality of the work it coordinates.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Standalone AI tools</th>
+<th scope="col">Agentic marketing systems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context</td>
+<td>Task-specific instructions</td>
+<td>Reusable business, audience and brand knowledge</td>
+</tr>
+<tr>
+<td>Coordination</td>
+<td>Operator transfers decisions between tools</td>
+<td>Planning connects models, assets and actions</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Produces an individual output</td>
+<td>Organises multiple deliverables around one objective</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Controls mainly apply to individual operations</td>
+<td>Approvals, budgets, permissions and job state span the workflow</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Operator interprets results and starts again</td>
+<td>Measured outcomes can inform later decisions</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. SXF / AI's analytical framework; a conceptual comparison, not a scored comparison of products.</em></p>
+<figure><img alt="Functional architecture: business objective, brand context, reasoning, tool execution, review and distribution; results feed future strategy." decoding="async" height="494" loading="lazy" src="/assets/research/hermoso/functional-architecture.svg" width="920"/><figcaption>Figure 2. Functional architecture synthesised from the observed Studio workflows, public developer contracts and Andrew Donatello's explanation. The operational feedback layer is provider-described; it was not exercised in a live campaign.</figcaption></figure>
+<p>The significance of this architecture lies in the handoffs. In the campaign experiment, one approved copy sheet became the shared source for three creative concepts and three output formats. In the competitive research exercise, evidence from different channels became a set of strategic recommendations rather than merely a list of retrieved advertisements. Both examples concern the connection between capabilities, not the quality of any one underlying model.</p>
+<p>This also offers a more useful way to understand reliance on third-party AI models. The models remain essential, but the system layer has a different engineering responsibility: deciding how specialised capabilities should be assembled into work that makes sense for a business. As model capabilities change, the ability to preserve and execute business intent across those changes becomes a potential source of durable differentiation.</p>
+<h2 id="section-4">3. Inside Hermoso: reasoning, model routing and dynamic tool discovery</h2>
+<p>The written interview supplied a more specific architectural explanation than could be inferred from the interface alone. Andrew Donatello described a division of labour between a fast model that establishes the nature of the request, a stronger reasoning model that handles it, and specialised production systems. He did not identify proprietary routing algorithms, training data or internal model identities, and our analysis does not assume them.</p>
+<blockquote>
+<p>“Hermoso treats marketing as a whole workflow, not a single prompt.”</p>
+<p><cite>— Andrew Donatello, Hermoso, written interview for SXF / AI Research</cite></p>
+</blockquote>
+<p>A tiered reasoning approach can be useful because not every decision has the same complexity. A brief first has to be understood and scoped; complex decisions may then require stronger reasoning; the resulting production action may be better served by a media model or deterministic software. Treating every stage as an identical large-model call would ignore the different requirements of the work.</p>
+<p>Donatello said Hermoso considers concrete job properties, such as reference photographs, people, dialogue, duration, format and placement. He described the use of production telemetry — success, speed, cost and whether users retain, edit or redo work — to improve model defaults. Where a user explicitly selects a model, the company says it uses that model when available for the job. Some models also have alternative provider routes for failure recovery.</p>
+<p>Those details suggest a distinction between selecting a <strong>model</strong> and selecting a <strong>production method</strong>. The first asks which generative capability is suitable; the second asks whether the job requires generation at all. The nine-card experiment later illustrated the practical importance of the second question. Exact text was produced through a structured design tool rather than asking an image model to reproduce a long copy sheet.</p>
+<h3>Managing a large tool surface</h3>
+<blockquote>
+<p>“The Studio starts with a focused set and finds specialist tools as it needs them.”</p>
+<p><cite>— Andrew Donatello, Hermoso</cite></p>
+</blockquote>
+<p>With more than 1,800 callable tools, the challenge is not simply availability. Tool definitions consume context, overlapping capabilities complicate selection, and a poorly scoped action can produce unintended side effects. Loading every option for a straightforward creative task would make the model's decision problem unnecessarily large.</p>
+<p>Hermoso's account describes selective discovery within Studio: a focused initial tool set with specialist tools introduced when the task requires them. This is a credible design response to the problem of scaling a tool-using agent. It permits a broad execution surface without assuming that every request should reason over every possible integration. The developer-facing registry can remain extensive while the Studio's working context is more focused.</p>
+<figure><img alt="Tiered reasoning and production method selection: intent, reasoning, specialist tools, deterministic or generative execution, review." decoding="async" height="477" loading="lazy" src="/assets/research/hermoso/model-routing.svg" width="920"/><figcaption>Figure 3. SXF / AI's interpretation of the routing architecture described in the interview. The precise internal implementation and quantitative routing performance were not supplied.</figcaption></figure>
+<p>The interview also offers a useful interpretation of the business model. Donatello said qualifying paid plans price image, video and voice models at the provider's cost without a markup. This is a provider statement about the applicable pricing policy, not an independently audited margin calculation. It means model selection is intended to follow task suitability rather than a margin premium on particular models; it does not mean that all models cost the same. The workflow ledger still includes the cost of decisions, research and review.</p>
+<p>For technical readers, the resulting architecture has three separable concerns: reasoning and planning, method and tool selection, and execution. They can evolve independently. When a stronger model becomes available, it can improve one part of the workflow without requiring the brand profile, publication calendar or operational connectors to be rebuilt.</p>
+<h2 id="section-5">4. Brand intelligence as an operational asset</h2>
+<p>The first substantial task was not generating an advertisement. It was establishing what SXF / AI actually represents.</p>
+<p>The brand profile captured the service's core offerings, intended audience, editorial positioning, visual system and communication rules. In particular, the marketing direction emphasised traceability to primary sources, separation of evidence from vendor claims, practical comparisons and a calm, precise tone. The visual brief specified a dark interface treatment, clear typography and restrained colour accents. The saved context also included goals: increasing adoption of the comparison and cost-calculation tools and attracting readers to the daily briefing.</p>
+<p>For a marketing agent, these are not interchangeable pieces of copy. They are constraints with consequences. A brand that exists to reduce research time should not present itself as another feed demanding attention. A pricing intelligence product should not advertise unsupported savings. A research publisher benefits more from a credible source link than from a dramatic but unsubstantiated claim.</p>
+<p>The distinction became visible in the work. The image concept centred on comparing models and calculating costs. The corporate film used a signal-versus-noise metaphor. The growth strategy proposed using the site's actual tools and editorial output as entry points for different audiences. The second video concept was adapted to the editorial identity of SXF Brief, rather than simply recycling the corporate film.</p>
+<p>This is the significance of persistent brand context: it gives otherwise separate tasks a common reference point. A campaign concept and a strategic recommendation do not need to originate from an identical prompt to be compatible. In our evaluation, the shared context proved useful across these different tasks. For an agentic marketing system, that continuity is an architectural advantage because it reduces the need to reconstruct the same business intent at every handoff.</p>
+<p>For agencies, the potential is particularly interesting. A reusable brand profile could become a handover document expressed in machine-readable operational context, not just a presentation someone must interpret every time a new asset is commissioned. The system still depends on the quality and maintenance of that profile. Outdated product information or an incorrect reference asset can propagate across workstreams just as readily as correct information.</p>
+<h3>Beyond stored instructions</h3>
+<p>In our interview, Donatello described Hermoso's brand intelligence as a working model of a business, derived from information such as its site, social profiles or a description. The profile encompasses products, audiences, positioning, visual identity and voice. He also described a creative playbook built from real advertisements and competitor research, alongside retained feedback and performance signals.</p>
+<p>This provides an important distinction between remembering a preference and operationalising it. A preference for an understated tone has limited value as an isolated note. It becomes strategically useful when it influences the headline of an advertisement, the decision to avoid urgency-based claims, the audience selected for a campaign and the format of future content. Our brand work supports this narrower observation: saved context and subsequent user decisions were useful across different tasks.</p>
+<p>We observed two levels of brand identity in practice. The parent platform used a dark technical visual system with cool accents; SXF Brief used a warmer editorial design with gold and amber accents. The latter was not treated as an unrelated company. It became a distinct product identity within the same brand, while retaining the editorial commitment to source-linked information. The test therefore illustrates the need for brand systems to accommodate product-specific variation as well as consistency.</p>
+<p>The more ambitious feedback mechanisms described by Hermoso are considered in Section 14. They extend beyond the saved context demonstrated in our work.</p>
+<h2 id="section-6">5. A catalogue designed for production decisions</h2>
+<p>Our captured Studio model catalogue contained 210 priced entries, distributed across four categories. We counted the price-bearing entries within each category rather than treating every listing as a distinct foundation model. The voice category, for example, contains named voices, variants and audio capabilities; multiple versions and modes also appear elsewhere.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Catalogue category</th>
+<th scope="col" class="paper-numeric">Entries observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td class="paper-numeric">52</td>
+</tr>
+<tr>
+<td>Video</td>
+<td class="paper-numeric">49</td>
+</tr>
+<tr>
+<td>Voice and audio</td>
+<td class="paper-numeric">85</td>
+</tr>
+<tr>
+<td>Text</td>
+<td class="paper-numeric">24</td>
+</tr>
+<tr>
+<td>Total</td>
+<td class="paper-numeric">210</td>
+</tr>
+</tbody>
+</table>
+<p>The separate Studio tools catalogue listed 164 task-oriented entries. These ranged from advertisements and product photography to subtitles, resizing, upscaling, voiceover, carousel design and creative policy review. They are neither an additional count of models nor equivalent to the developer tool registry. A template, a voice preset, a model and an API action are four different things; adding their counts together would obscure the architecture rather than explain it.</p>
+<p>A multi-model environment is valuable because creative tasks have different requirements. Rapid exploration may favour a low-cost image model; a typography-heavy design needs more precise lettering; a commercial may require reference consistency, long motion continuity and synchronised audio. The model suitable for producing a first frame may not be the model best suited to animating it.</p>
+<p>The catalogue makes those trade-offs visible. For example, the test-window image listings ranged from 0.2 credits for FLUX.1 [schnell] and 0.4 for Recraft V4.1 Flash to 2.1 for Nano Banana 2.1 and 2.7 for GPT Image 2.6, using Hermoso's displayed model names. These are displayed catalogue rates; configuration can affect the final charge.</p>
+<p>The important design decision is allowing both an agent-led workflow and direct selection. A brand owner can request a business outcome, while a technical operator can specify model and delivery constraints. A model catalogue alone would not create that flexibility; the combination of selection, planning and execution does.</p>
+<p>A broad catalogue creates the opportunity to choose the right capability for each stage of a project. The more consequential engineering challenge is to make those choices repeatable and responsive to the objective, so that the strengths of individual models become useful properties of the wider system. The interview explains the decision factors and selective tool discovery, while the detailed routing implementation remains proprietary.</p>
+<p>Donatello reported more than 125 AI models and more than 1,800 agent tools. The figures are compatible with the idea of a catalogue containing variants, voice presets and task interfaces, but there is no one-to-one mapping between them. The 210 priced interface entries are our snapshot count, not a competing estimate of distinct models. Similarly, 164 Studio tools are user-facing task entries, whereas the much larger developer registry includes operations such as account management, analytics and campaign configuration.</p>
+<figure><img alt="Catalogue scope: 52 image, 49 video, 85 voice/audio and 24 text entries; 164 Studio tools and 1,800+ provider-reported callable tools." decoding="async" height="337" loading="lazy" src="/assets/research/hermoso/catalogue-snapshot.svg" width="920"/><figcaption>Figure 4. Catalogue snapshot, 29 November 2026, with the separate agent-tool count attributed to the interview. Counts measure different things and must not be added.</figcaption></figure>
+<p>The distinction is practical for procurement. A designer may use direct access to a specialist editor, a marketer may need a repeatable advertisement format, and a developer may need a tool that changes campaign state. A large catalogue only becomes useful when the interface and the agent help each of these users reach the appropriate capability.</p>
+<h2 id="section-7">6. Case study A: visualising AI pricing intelligence</h2>
+<p>For the static creative task, the objective was to communicate SXF / AI's practical usefulness to a technical audience. We requested concepts for AI intelligence and cost calculation, with a restrained visual treatment and no fabricated benchmark or pricing figures.</p>
+<p>The selected cost-calculator image is a useful example of translating a product function into promotional design. Rather than presenting a generic robot or an abstract AI brain, it places a stylised cost calculator beside a clear message. The left side depicts input and output token fields, model comparisons and estimated-cost bars. The right side carries the SXF / AI wordmark, a legible headline and the destination. The numerical fields remain unpopulated, avoiding the implication that illustrative prices are verified market data.</p>
+<figure><img alt="Actual Hermoso-generated SXF / AI cost calculator promotional creative, with dark teal interface, green accents and headline Make Better AI Decisions." decoding="async" height="1143" loading="lazy" src="/assets/research/hermoso/cost-calculator-creative.jpg" width="2048"/><figcaption>Figure 5. Selected Hermoso output from the SXF / AI evaluation. The calculator is a conceptual illustration, not a screenshot or measured pricing comparison. Original generated image retained without editorial retouching.</figcaption></figure>
+<p>The composition does several things well. The headline is readable, the product function is recognisable, and the visual language reflects the brand brief. The creative communicates a decision-making utility rather than just the existence of artificial intelligence. That is a useful distinction for B2B marketing: a prospective user can infer what the product does before reading a longer description.</p>
+<p>The selected image also illustrates the place of review in the production workflow. The Studio reported automated logo correction, and the resulting selected variant displayed a clean brand treatment. Reviewing and refining an asset within the same environment is more relevant to repeatable marketing work than treating the first generated result as the endpoint.</p>
+<p>The image is not a substitute for a product screenshot where exact interface fidelity matters. A campaign specifically demonstrating the calculator's behaviour should use actual interface captures and verified examples. In an awareness-oriented advertisement, however, the conceptual presentation is appropriate because its purpose is to explain the service at a glance.</p>
+<h2 id="section-8">7. Case studies B and C: cinematic production across two brand identities</h2>
+<p>The two video projects tested complementary uses of the same workspace. The first, <em>Signal from Noise</em>, introduced SXF / AI's broader service. The second focused on SXF Brief as an evergreen editorial product, using a distinct visual language and a short-form placement.</p>
+<h3>B. Signal from Noise — 30 seconds, horizontal</h3>
+<p>The first film set out to explain why an AI intelligence platform is useful in a market characterised by constant releases, conflicting claims and changing prices.</p>
+<p>The creative direction used data overload as its starting point. An abstract field of information would resolve into a clear signal, followed by references to model comparison, API cost calculation and evidence-backed intelligence. The film was specified as horizontal, without human presenters, using a cinematic rather than conventional product-demo treatment.</p>
+<p>The Studio separated the creative direction from the production stage. The recorded workflow included opening-frame preparation, visual references, a Seedance 2.5 render and quality checks. The interface also reported a correction of embedded caption text. The reviewer found the delivered visual treatment professional.</p>
+<p>The production record captures a 30-second preliminary visual render at a platform-reported 1280 × 720. Its cinematic treatment was well received by the evaluator. The recorded production stage is the basis of the economic analysis in Section 11; the original 1080p target and final finishing work are not counted as delivered. This separation lets the study connect the creative result to the exact stage of production being measured.</p>
+<p>For an agentic system, production is a sequence of decisions rather than a single model call. Storyboarding, visual continuity, rendering and finishing are different responsibilities. Coordinating them around the intended deliverable is the opportunity that a multi-stage creative environment offers.</p>
+<p>The film therefore demonstrates how an abstract brand proposition can become a structured visual narrative within an agent-led production workflow.</p>
+<h3>C. You Can't Keep Up. You Don't Have To. — 20 seconds, vertical</h3>
+<p>The second video brief tested a different question. Could the same workspace adapt its creative direction to a distinct editorial product while retaining the parent brand's positioning?</p>
+<p>SXF Brief is a daily AI news and analysis product. The requested advertisement was a 20-second vertical commercial suitable for short-form placements, with no people and no fixed number of stories or dated news headlines. Those constraints were deliberate: the asset needed to remain useful as the editorial product evolved. The opening three seconds were designated the highest creative priority.</p>
+<p>Hermoso developed the concept <em>You Can't Keep Up. You Don't Have To.</em> The storyboard made information overload a physical event: translucent news cards rush towards the viewer, freeze, and are then filtered by a single emerald line. The chaos resolves into a calm editorial column, culminating in the SXF Brief identity and destination. After the reviewer supplied screenshots of the real page, the creative direction moved towards warm gold lighting, a dark editorial aesthetic and the illuminated Earth motif.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Time</th>
+<th scope="col">Intended sequence</th>
+<th scope="col">Communication purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 s</td>
+<td>News fragments rush forward, then freeze</td>
+<td>Communicate information overload and relief</td>
+</tr>
+<tr>
+<td>3–8 s</td>
+<td>A precise signal organises the field</td>
+<td>Introduce a daily editorial filter</td>
+</tr>
+<tr>
+<td>8–13 s</td>
+<td>Calm reading layout and proof points</td>
+<td>Establish independent analysis and source verification</td>
+</tr>
+<tr>
+<td>13–17 s</td>
+<td>The layout recedes into quiet space</td>
+<td>Reinforce clarity rather than volume</td>
+</tr>
+<tr>
+<td>17–20 s</td>
+<td>SXF Brief identity and URL</td>
+<td>Provide a memorable destination</td>
+</tr>
+</tbody>
+</table>
+<p>The notable decision was not the use of a visual effect. It was removing elements that would shorten the asset's useful life, such as a daily headline or a fixed story count, and using a visual reference associated with the destination page. This connects creative direction to the product's operating model.</p>
+<p>The approved plan specified Seedance 2.5, one take and a native 1080 × 1920 target. A 570-credit Seedance 2.5 render was subsequently recorded on 29 November. During the campaign work the following day, the Studio reported reviewing the 20-second vertical film and considered it usable for Reels and Shorts. The render and duration are documented in the evaluation records; the 1080 × 1920 target, native generation resolution, complete audio mix and final export specification were not independently verified. We therefore treat this as a delivered render, not as certification of a finished advertising master.</p>
+<p>The second brief shows another form of continuity: a system can retain the parent brand's editorial principles while adapting to a specific product, audience placement and visual identity. That is a more demanding task than simply resizing the first commercial.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Production characteristic</th>
+<th scope="col">Signal from Noise</th>
+<th scope="col">SXF Brief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objective</td>
+<td>Communicate the intelligence platform</td>
+<td>Attract daily briefing readers</td>
+</tr>
+<tr>
+<td>Intended format</td>
+<td>30 s, 16:9</td>
+<td>20 s, 9:16</td>
+</tr>
+<tr>
+<td>Visual direction</td>
+<td>Cool, dark technical palette; green signal</td>
+<td>Warm dark editorial palette; gold, Earth and glass</td>
+</tr>
+<tr>
+<td>Video model as billed</td>
+<td>Seedance 2.5</td>
+<td>Seedance 2.5</td>
+</tr>
+<tr>
+<td>Render charge</td>
+<td>348 credits</td>
+<td>570 credits</td>
+</tr>
+<tr>
+<td>Evidence status</td>
+<td>Delivered preliminary render; 720p reported by platform</td>
+<td>Delivered render; vertical duration reported by Studio; 1080p target not independently verified</td>
+</tr>
+</tbody>
+</table>
+<p>The point of these projects is not that one generation should be compared against another by dividing credits by seconds. The production requirements differ. The relevant finding is that the workspace supported distinct creative treatments, and that both renders could later be considered as inputs for a coordinated campaign rather than starting each task from an empty asset library.</p>
+<h2 id="section-9">8. Strategic intelligence: the 30-day growth plan</h2>
+<p>An important early output of the evaluation did not involve image or video generation. It was a strategic planning report for the period from 30 November to 29 December 2026.</p>
+<p>We asked Hermoso to design an organic growth strategy from the SXF / AI brand profile and existing creative assets. Working without connected analytics or a live-site inspection, it differentiated workspace information from assumptions and recommendations. That distinction is particularly relevant for a technical publisher: a strategic plan should not turn a brand description into fictitious audience data.</p>
+<p>Its audience segmentation was specific enough to be useful. It identified developers and ML engineers, product and technology decision-makers, researchers, and a fourth group of amplifiers: newsletter writers, journalists and community moderators. For the last group, it proposed partnerships and reusable source-backed information. That recommendation fits an intelligence platform whose data and editorial work can be cited by others.</p>
+<p>The report also moved beyond a posting calendar. It proposed a journey from a model release or price change to discovery, first use of a comparison or calculator, recurring readership and eventual citation. In this interpretation, the calculator is not simply a page to promote; it is a point at which the user first obtains tangible value. A briefing subscription can then turn a one-off visit into a recurring relationship.</p>
+<p>Its operational recommendations included search-oriented pricing explainers, a source-backed release commentary format, selective participation in developer communities and partnerships with relevant newsletters. LinkedIn, X and owned editorial channels were prioritised over general-purpose short-form social networks for the organic strategy. This prioritisation reflected the business brief, not observed channel performance.</p>
+<p>The proposed measurement system was a stronger contribution than a speculative growth target. It identified net new briefing subscribers, calculator completions, comparison views, source clicks, returning readers and signup conversion rates. Rather than inventing target percentages, it recommended establishing a baseline before setting targets. The four-week plan then progressed from measurement and foundations to authority, partnerships and conversion improvements.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Strategy layer</th>
+<th scope="col">Example from the actual report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisition</td>
+<td>Search-oriented model pricing and comparison explainers</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>Calculator or comparison results as the first useful interaction</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Daily briefing and change alerts</td>
+</tr>
+<tr>
+<td>Advocacy</td>
+<td>Source citations, data-with-credit partnerships and shareable links</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td>Tagged links, event tracking and a recurring review of results</td>
+</tr>
+</tbody>
+</table>
+<p>The plan's value was its ability to connect the business model to an actionable acquisition and retention strategy. It also provided a bridge to the wider platform: the proposed editorial cadence, content assets and measurement events could become inputs for scheduling, campaign preparation and analytics. This is where strategic intelligence becomes a component of a marketing system rather than an isolated consulting-style response.</p>
+<h3>A strategy built around first value</h3>
+<p>For SXF / AI, an especially useful feature of the report was its emphasis on utility before conversion. A developer who arrives to compare model prices should be able to complete that task before being asked to subscribe. A source-linked result or shareable calculation then becomes a reason to return or recommend the site. This is a more appropriate growth model for a technical product than simply maximising the number of posts.</p>
+<p>The four-week programme was not a forecast. It was an operating hypothesis: establish tracking; publish material that demonstrates authority; build relevant partnerships; then concentrate on evergreen content and conversion opportunities. The plan recommended net new briefing subscribers as the principal metric, along with the behaviour that precedes or follows subscription. It also suggested tracking source-link clicks, an unusually relevant signal for a publisher whose differentiator is traceability.</p>
+<p>The report did not inspect the live site or connected analytics. Its recommendations therefore need to be prioritised against what the site already implements and measured against real baselines. This limitation also clarifies the role of the next experiment: adding external evidence to the context-led strategy.</p>
+<h2 id="section-10">9. Case study D: orchestrating a multi-format campaign</h2>
+<p>The campaign experiment put the system-level thesis under greater pressure. We asked Hermoso to attract readers and subscribers to SXF Brief, reuse existing creative work, prepare a coherent campaign for four distribution channels and conduct a final brand and quality review. The agreed ceiling was 250 credits, including planning, execution and reporting. No content was to be published or scheduled.</p>
+<p>The agent initially proposed three themes across awareness, trust and conversion, supported by audience-specific messaging and a four-week distribution plan. We refined the brief by retaining SXF Brief's gold editorial identity and requiring evergreen wording without a fixed story count. Those decisions were important because the work needed to remain valid as the publication evolved.</p>
+<p>The copy sheet gave every format a common message: “Read the signal. Skip the noise.” It described a daily AI briefing with primary-source links and used a consistent destination, <a href="https://sxf.si/brief/">sxf.si/brief/</a>. The agent produced different copy for LinkedIn, X, Instagram and YouTube, with tracking-link parameters for the campaign, channel and creative concept.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">Role</th>
+<th scope="col">Creative proposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signal</td>
+<td>Awareness</td>
+<td>Filter the information overload and present what matters</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Trust</td>
+<td>Distinguish a vendor's claim from the primary source</td>
+</tr>
+<tr>
+<td>Inside</td>
+<td>Conversion</td>
+<td>Show the kinds of model, pricing, benchmark and agent updates readers can expect</td>
+</tr>
+</tbody>
+</table>
+<p>Rather than create a separate image prompt for every asset, the agent used a single design specification and adapted the three concepts to 1:1, 4:5 and 16:9. This yielded nine static cards in the first pass. The deliberate decision to build text through an exact-layout design tool was particularly relevant: a dense technical advertisement has more to lose from a spelling error or incorrect URL than it has to gain from unrestricted visual generation.</p>
+<h3>The review loop</h3>
+<p>The Studio's first quality assessment reported that all nine designs met the copy and layout requirements but did not satisfy the shared brand-mark criterion. Following approval, the agent replaced the mark with the exact SXF / AI name in the approved type and palette and rendered another nine cards. It subsequently reported that all nine corrected designs passed its text, layout, brand and readability checks. Minor spacing and line-wrapping variations remained, and the second pass was a reconstruction from the design specification rather than a literal edit of the first files.</p>
+<p>The resulting 9/9 acceptance count is a Studio-reported quality assessment, not an independent panel rating. The test is nevertheless instructive: a shared constraint affected every format, and a coordinated correction addressed the issue across the entire set. The value of the review layer is not that it prevents every error, but that it can express a reason for rejection, obtain a correction decision and evaluate the revised output against the same criteria.</p>
+<figure><img alt="Campaign workflow: objective, copy sheet, three concepts, three aspect ratios, review, correction, accepted set." decoding="async" height="440" loading="lazy" src="/assets/research/hermoso/campaign-workflow.svg" width="920"/><figcaption>Figure 6. Campaign execution sequence reconstructed from the approval, design and review records. Pass/fail outcomes are from the Studio's own assessment.</figcaption></figure>
+<h3>Completed scope</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Deliverable</th>
+<th scope="col">Recorded outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Campaign narrative, audience segmentation, journey, rollout and KPIs</td>
+<td>Completed as a planning document</td>
+</tr>
+<tr>
+<td>Shared copy sheet, platform copy and tracking structure</td>
+<td>Completed for four channels</td>
+</tr>
+<tr>
+<td>Three concepts in three static formats</td>
+<td>Nine corrected cards, reported as passing review</td>
+</tr>
+<tr>
+<td>Existing creative assets</td>
+<td>Two video renders reviewed and assigned to proposed placements; one banner edited</td>
+</tr>
+<tr>
+<td>Additional key visuals, extended carousels, two short clips and thumbnail</td>
+<td>Not produced within this experiment</td>
+</tr>
+<tr>
+<td>Live distribution and campaign activation</td>
+<td>Outside the scope of the test</td>
+</tr>
+</tbody>
+</table>
+<p>The complete original scope was more extensive than the delivered package. The agent produced the static campaign core, but the available budget was exhausted before the additional carousels and clips could be made. The workflow included separate approval and status exchanges, and progress on larger batches sometimes required continuation. This is relevant evidence about the maturity of multi-stage execution, rather than a judgement on the quality of the resulting designs.</p>
+<p>For SXF / AI, the architectural lesson is that the same system can support strategic planning, reference reuse, deterministic asset production and brand review. It also reveals a constraint on operational autonomy: the system needs to manage remaining time and credits as actively as it manages the content of a brief. Section 11 examines the transaction evidence in detail.</p>
+<h2 id="section-11">10. Case study E: external intelligence and evidence-based marketing decisions</h2>
+<p>The next test extended the agent beyond the brand itself. We requested competitive intelligence on five direct or adjacent organisations: Artificial Analysis, OpenRouter, LMArena, Epoch AI and The Rundown AI. The brief required evidence from external sources, a distinction between retrieved information and analytical conclusions, and practical recommendations tailored to SXF / AI. We approved a total ceiling of 200 credits and excluded additional Google Ads research.</p>
+<p>The report is dated 30 November 2026 and describes a research interval of approximately six minutes. The recorded activity included competitor and keyword searches in ad libraries, social profile requests, LinkedIn posts, Reddit searches and a YouTube search. It reported 21 retrieval requests across the following source groups.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col" class="paper-numeric">Requests</th>
+<th scope="col">Returned evidence and coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta Ad Library</td>
+<td class="paper-numeric">7</td>
+<td>Five brand queries and two keyword queries; usable material for The Rundown and category examples</td>
+</tr>
+<tr>
+<td>LinkedIn Ad Library</td>
+<td class="paper-numeric">5</td>
+<td>Material attributed to Artificial Analysis and Epoch AI</td>
+</tr>
+<tr>
+<td>LinkedIn company posts</td>
+<td class="paper-numeric">2</td>
+<td>10 Artificial Analysis and 8 OpenRouter posts</td>
+</tr>
+<tr>
+<td>X profiles</td>
+<td class="paper-numeric">3</td>
+<td>Limited or unusable post-level evidence; profile information and an outdated account pointer</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td class="paper-numeric">3</td>
+<td>Exploratory discussions about API costs, benchmarks and news overload</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td class="paper-numeric">1</td>
+<td>Examples of videos about LLM cost and pricing</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="paper-numeric"><strong>21</strong></td>
+<td><strong>Source requests, not a count of verified unique records</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2. Source coverage as reported by Hermoso, reconciled with the exported result cards. Research time is platform-reported, not a stopwatch benchmark.</em></p>
+<h3>What the agent retrieved and how it interpreted it</h3>
+<p>The most interesting material concerned the distribution of research as a marketing asset. The returned Meta cards included ElevenLabs advertisements referencing Artificial Analysis rankings, while Artificial Analysis's sampled LinkedIn posts frequently presented the results of its own model indexes. This illustrates a mechanism by which reference data can circulate beyond its original publisher. It is not evidence that the rankings caused the advertiser's commercial success.</p>
+<p>OpenRouter's sampled posts connected cost questions with usage data and product decisions. Epoch AI's returned LinkedIn advertisements highlighted independent research and its newsletter, including messaging about finding signal amid noise. The Rundown AI's returned Meta advertisements used a broader proposition around keeping up with AI and avoiding professional disadvantage. LMArena's retrieved evidence was sparse; the result included an account that had moved, making any judgement about its overall strategy premature.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Organisation</th>
+<th scope="col">Sampled marketing pattern</th>
+<th scope="col">Relevance to SXF / AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artificial Analysis</td>
+<td>Benchmark findings that other organisations can cite</td>
+<td>Create reliable reference material with a clear methodology</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>Cost and usage insights connected to practical model selection</td>
+<td>Focus on transparent workload-based cost analysis</td>
+</tr>
+<tr>
+<td>LMArena</td>
+<td>Limited campaign evidence returned in this run</td>
+<td>Avoid conclusions about distribution without better coverage</td>
+</tr>
+<tr>
+<td>Epoch AI</td>
+<td>Research-led newsletter promotion on LinkedIn</td>
+<td>Translate technical analysis into recurring reader value</td>
+</tr>
+<tr>
+<td>The Rundown AI</td>
+<td>Broad audience and urgency-based briefing messages</td>
+<td>Position SXF Brief around technical decisions and traceable evidence</td>
+</tr>
+</tbody>
+</table>
+<p>The returned records included one Artificial Analysis LinkedIn ad dated 13–16 June and five Epoch AI newsletter ads dated 23–28 October; the initial brand-specific Meta search returned six Rundown ads. These are counts within the returned sample, not the total number of ads those brands ran. The research interface displayed 61 raw results at the end of retrieval, including unrelated matches and variants; we do not treat that number as a count of unique verified ads.</p>
+<p>The returned audience discussions suggested interest in realistic workload costs, confidence in benchmarks, per-customer cost attribution and the effort required to follow AI developments. These are useful directions for exploratory research, not a representative survey. For example, the report grouped an ExperiencedDevs thread about an internal user-activity leaderboard with model benchmark criticism; the returned text shows that it is not direct evidence about model rankings. Several news-overload threads also appeared to be cross-posts of the same message. We treat them as one weak signal rather than multiple independent observations.</p>
+<p>The study also surfaced irrelevant search matches, including an unrelated publisher with a similar name to Epoch AI. The agent explicitly excluded those from its competitor interpretation. Some result cards supplied only shortened excerpts and the copied report does not retain every original destination URL; the underlying claims, engagement numbers and current advertising status therefore remain source-retrieval observations rather than independently verified facts. Search absence cannot establish an absence of advertising, and ad duration cannot establish performance.</p>
+<h3>Turning research into strategic action</h3>
+<p>What made the report useful was its conversion of the research into product-specific ideas. We retained the following five as actionable hypotheses, not proven growth opportunities.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Opportunity for SXF / AI</th>
+<th scope="col">Proposed implementation</th>
+<th scope="col">Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workload-based pricing</td>
+<td>Calculator presets for coding agents, RAG and batch summarisation, with stated input assumptions</td>
+<td>Calculator completion and result sharing</td>
+</tr>
+<tr>
+<td>Traceable claims</td>
+<td>Link vendor-reported benchmark claims to the original methodology and independent results where available</td>
+<td>Source-link engagement and return visits</td>
+</tr>
+<tr>
+<td>Decision-oriented briefing</td>
+<td>Prioritise releases, pricing, deprecations and changes with consequences for a technical stack</td>
+<td>Briefing subscriptions and reader retention</td>
+</tr>
+<tr>
+<td>Citable data</td>
+<td>Publish reusable tables with date, units, methodology and source</td>
+<td>Citations, references and qualified referral visits</td>
+</tr>
+<tr>
+<td>Distribution through useful research</td>
+<td>Recurring same-workload cost comparisons, explanatory guides and relevant community participation</td>
+<td>Qualified tool visits and repeat engagement</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="External intelligence workflow: ad libraries and public channels feed filtered evidence, business context, growth hypotheses and measurement design." decoding="async" height="385" loading="lazy" src="/assets/research/hermoso/external-intelligence.svg" width="920"/><figcaption>Figure 7. Analytical view of the competitive research workflow. The recommendations are hypotheses to validate, not measured marketing outcomes.</figcaption></figure>
+<p>For our own business, the most valuable idea was not a recommendation to copy an existing advertisement. It was the suggestion to make research itself distributable: data that a developer can use and another publisher can cite is an acquisition asset with a different function from a conventional promotional image. The report connected this mechanism to our own product's source-based editorial identity.</p>
+<p>As a test of agentic marketing, the exercise is important for a second reason. It demonstrated that a research workflow could retrieve and filter external information, bring it together with existing brand knowledge and generate targeted recommendations in the same workspace used for creative production. The result is not a substitute for a human researcher checking the source material, but it does provide a practical starting point for strategic work. The research cost was materially lower than the approved ceiling, as the ledger shows.</p>
+<h2 id="section-12">11. The economics of agentic marketing: beyond model inference costs</h2>
+<p>The price per image or per second of video remains useful for selecting a model. It is much less useful as a standalone measure of a multi-stage workflow. Once an agent plans, retrieves information, selects tools, generates assets, reviews output and communicates its progress, the total resource cost includes the operations that connect those capabilities.</p>
+<p>We reconciled the itemised billing history supplied during the evaluation. The ledger lists the operation type, timestamp and credit charge, but not a unique identifier tying every line to a specific campaign. We therefore use bounded transaction windows rather than calling every total an exact project invoice. Earlier or later work outside each stated window is excluded. No monetary conversion or hypothetical subscription return is claimed.</p>
+<h3>A. Video: a production-dominated cost profile</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Recorded operation</th>
+<th scope="col" class="paper-numeric">Horizontal film, 29 Nov 14:15–14:25</th>
+<th scope="col" class="paper-numeric">Vertical film, 29 Nov 15:35–15:55</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Studio chat</td>
+<td class="paper-numeric">18</td>
+<td class="paper-numeric">76</td>
+</tr>
+<tr>
+<td>Ad planning</td>
+<td class="paper-numeric">9</td>
+<td class="paper-numeric">11</td>
+</tr>
+<tr>
+<td>Image generation (opening/reference frames)</td>
+<td class="paper-numeric">10</td>
+<td class="paper-numeric">3</td>
+</tr>
+<tr>
+<td>Refinement</td>
+<td class="paper-numeric">0</td>
+<td class="paper-numeric">11</td>
+</tr>
+<tr>
+<td>Quality check</td>
+<td class="paper-numeric">2</td>
+<td class="paper-numeric">1</td>
+</tr>
+<tr>
+<td>Seedance 2.5 video</td>
+<td class="paper-numeric">348</td>
+<td class="paper-numeric">570</td>
+</tr>
+<tr>
+<td><strong>Window total</strong></td>
+<td class="paper-numeric"><strong>387</strong></td>
+<td class="paper-numeric"><strong>672</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The first render accounts for 89.9% of its production window; the second accounts for 84.8%. These are charges for materially different requested specifications. The platform reported the first as 720p; the second was requested at 1080 × 1920, which we could not independently certify. The comparison establishes the relative contribution of rendering to each workflow, not a claim that one model configuration is cheaper at equal quality. The 387-credit window starts with the logged 14:15 conversation and excludes earlier discussions. The vertical window excludes earlier concept development and does not establish that all finishing steps were delivered.</p>
+<h3>B. Multi-format campaign: an orchestration-dominated profile</h3>
+<p>The later campaign is a contrasting example. In the 30 November 11:40–12:26 window, billing records six custom-template operations at two credits each, one three-credit image edit, two video-analysis entries, one quality-check entry, one logo-read entry and Studio conversations. The resulting total is 275 credits.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Cost category</th>
+<th scope="col" class="paper-numeric">Ledger credits</th>
+<th scope="col" class="paper-numeric">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Studio conversations</td>
+<td class="paper-numeric">256</td>
+<td class="paper-numeric">93.1%</td>
+</tr>
+<tr>
+<td>Template design and image edit</td>
+<td class="paper-numeric">15</td>
+<td class="paper-numeric">5.5%</td>
+</tr>
+<tr>
+<td>Separately billed analysis, logo read and quality check</td>
+<td class="paper-numeric">4</td>
+<td class="paper-numeric">1.5%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="paper-numeric"><strong>275</strong></td>
+<td class="paper-numeric"><strong>100% (rounding)</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Campaign cost breakdown: 256 credits Studio chat, 15 production, 4 checks; total 275." decoding="async" height="320" loading="lazy" src="/assets/research/hermoso/campaign-cost-breakdown.svg" width="920"/><figcaption>Figure 8. Credits charged in the 11:40–12:26 campaign-associated window, grouped by the operation names in the billing history.</figcaption></figure>
+<p>The agent's final execution report estimated 250 credits before its own report and approximately six more for reporting. It also gave a slightly different split between rendering and other work. The itemised ledger is stronger evidence for the charges actually recorded, while its lack of project IDs limits exact attribution. The 275-credit associated window exceeds the intended 250-credit envelope by 25 credits; we cannot allocate the discrepancy to individual project boundaries beyond the observed sequence. The campaign did not complete its entire planned scope. Both observations are relevant to system-level resource governance.</p>
+<p>A cost distribution of this kind should not be read as a general claim that agentic systems spend 93% on chat. It is the outcome of this particular task, which used low-cost deterministic templates, multiple planning and approval exchanges, and repeated asset review. In contrast, video rendering dominated both video windows. The result is that pricing depends on the shape of the workflow, not just its subject matter.</p>
+<h3>C. Competitive intelligence: research within a defined envelope</h3>
+<p>The competitive research window contains two charges: a 21-credit planning conversation and a 62-credit Studio research operation. Together they total <strong>83 credits</strong>, or 41.5% of the 200-credit ceiling. This is more reliable than the provisional 77-credit estimate inside the report. The 62-credit line includes research and associated processing as billed; the ledger does not split it by platform, and we do not invent a cost for each external request.</p>
+<figure><img alt="Four transaction windows with render, conversation, production and research cost breakdowns." decoding="async" height="402" loading="lazy" src="/assets/research/hermoso/recorded-credits.svg" width="920"/><figcaption>Figure 9. Selected recorded windows, not normalised benchmarks. The campaign includes the review and correction cycle; the research run includes its planning charge. Source: itemised evaluation ledger.</figcaption></figure>
+<p>Across the displayed 30 November transactions through 12:42, the ledger sums to 360 credits: 275 in the campaign-associated window, two for a separate profile memory update, and 83 for competitive research. The account displayed 2,416 remaining credits at that point. The two video windows and the day's displayed transactions together account for 1,419 credits. This is a sum of selected non-overlapping windows, not the complete history of the evaluation.</p>
+<h3>A framework for measuring the cost of accepted work</h3>
+<p>For systems like Hermoso, SXF / AI proposes measuring three layers separately:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Metric</th>
+<th scope="col">Definition</th>
+<th scope="col">Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production cost</td>
+<td>Generation, template rendering and editing charges</td>
+<td>Measures the direct cost of making assets</td>
+</tr>
+<tr>
+<td>Coordination cost</td>
+<td>Planning, conversation, retrieval, selection and review attributable to the task</td>
+<td>Exposes the cost of organising a workflow</td>
+</tr>
+<tr>
+<td>Acceptance cost</td>
+<td>Total attributable workflow cost divided by accepted deliverables, when a meaningful common unit exists</td>
+<td>Captures rework and quality rather than first-pass generation alone</td>
+</tr>
+</tbody>
+</table>
+<p>Acceptance cost is meaningful only when the deliverable and acceptance criteria are defined. A video and a static card should not be averaged into a single cost-per-asset metric as if they were interchangeable. Nor should the entire campaign's strategic planning cost be assigned to nine cards without acknowledging that the same work also produced useful copy, a distribution plan and asset reviews. For the static templates alone, the six recorded renders cost 12 credits across both passes; the total campaign cost is broader.</p>
+<p>The published <a href="https://hermoso.ai/pricing">pricing policy</a> describes credit use for model computation and Ad Spy research, including Studio conversations. Many ordinary connected-account operations are not separately charged in credits, subject to provider-specific exceptions and additional AI processing. External advertising expenditure is separate. This distinction is essential for businesses planning a marketing budget.</p>
+<p>The economic lesson is broader than any particular credit rate. A system that can choose inexpensive production methods is only as predictable as its ability to govern the operations around them. Forecasting, reservation, explicit approvals, attribution and stopping criteria are integral to making agentic work commercially manageable.</p>
+<h2 id="section-13">12. Quality engineering, human oversight and the operator experience</h2>
+<p>The evaluation showed three different ways in which quality enters a marketing workflow: the instructions that prevent unwanted output, the production method that reduces error risk, and the review that catches remaining problems.</p>
+<p>Donatello described quality as beginning before generation, with brand and product grounding, concept planning and script development. For still imagery, he said Hermoso can compare a generated product with its real reference, check packaging and repair label text. He also described programmatic placement of the actual brand logo, including conforming the mark to curved objects. The latter is a provider-described capability; we did not test a physical-product fidelity benchmark.</p>
+<p>The observed work illustrates why deterministic operations are valuable within a generative system. Exact-layout cards make text accuracy a property of the rendering method rather than a probabilistic capability of an image model. Yet the initial card review still found a brand-level issue. In other words, predictable typesetting does not guarantee that the input brand reference is correct. The review stage remains useful, and the corrected set shows how a shared constraint can be addressed consistently across formats.</p>
+<p>The human operator also remains part of the architecture. Storyboards, asset libraries, explicit model choices and quoted costs provide decision points. A creative concept is not equivalent to a paid render, and a prepared campaign is not equivalent to its activation. During the campaign experiment, the system proposed corrections and asked for approval before re-rendering. The workflow also needed resource monitoring and continuation instructions, demonstrating the importance of observable state for longer tasks.</p>
+<h3>User experience as a product capability</h3>
+<p>The SXF / AI evaluator described the site as unusually smooth, fast and easy to use during practical interaction. Navigation between the Studio, asset library, research surfaces, catalogues and billing records felt coherent despite the breadth of the platform. This is qualitative evidence from the operator, not a measured latency, availability or usability benchmark.</p>
+<p>That distinction should not diminish its importance. A multi-model, multi-tool product can easily expose the complexity of its internal ecosystem to the end user. Hermoso's interactive workspace offers a different design: the operator can begin with an objective, inspect visible work stages and move into specialist functions without constructing a new integration for every task. For everyday adoption, reducing interface friction is a material part of the proposition.</p>
+<p>Interface responsiveness should nevertheless be distinguished from the completion of a long agentic job. The campaign experiment shows that a smooth interactive experience can coexist with a workflow that requires multiple exchanges. The two should be evaluated separately. A mature system needs both an accessible interaction layer and predictable task completion.</p>
+<p>Technical support was another constructive part of the evaluation. The Hermoso team responded directly to our feedback, examined activity records, provided specific technical explanations and engaged with the engineering questions raised by our research. Effective support in an agentic product requires understanding the sequence of actions and their context, not merely explaining individual features. The direct interview added particular value by allowing observed behaviour to be considered alongside the company's stated design choices.</p>
+<h2 id="section-14">13. Developer infrastructure: marketing as a programmable execution layer</h2>
+<p>A web Studio gives marketing professionals a workspace. Hermoso's developer interfaces address a different user: the software agent, the engineer and the organisation that wants to incorporate marketing operations into an existing system.</p>
+<p>The captured developer material reported 1,831 callable tools during the evaluation; Donatello described the scale as more than 1,800. Public snapshots of some older pages contain smaller counts. We use the dated interview and captured reference for the research-period scale, rather than treating a rapidly changing registry count as a permanent product specification. The <a href="https://hermoso.ai/docs/">developer overview</a> describes the agent-accessible tool surface. This is a provider-documented registry count, not a count of distinct AI models or tools successfully exercised by SXF / AI. The documentation distinguishes its agent-accessible surfaces from a more narrowly versioned core REST contract, with an additional REST tool-discovery and invocation layer. The distinction is important because a changing tool registry and a stable integration interface solve different engineering problems.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Access surface</th>
+<th scope="col">Intended engineering role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Studio</td>
+<td>Human-directed, interactive creative and marketing work</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Tool discovery and context-dependent invocation by an AI client</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>Shell-based execution, scripts and repeatable terminal workflows</td>
+</tr>
+<tr>
+<td>REST API</td>
+<td>Integration into applications, services and backends</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="/guides/model-context-protocol-mcp/">Model Context Protocol (MCP)</a> is an especially interesting part of the design. An agent that already understands a product launch, a customer segment or a campaign brief can call marketing capabilities within its existing environment instead of handing the work off to an unrelated chat application. This places Hermoso in a different architectural category from a conventional media editor: it can potentially serve as the execution backend for another agent's reasoning.</p>
+<p>The <a href="https://hermoso.ai/docs/">developer documentation</a> identifies capability and credit discovery as useful initial operations: <code>hermoso_capabilities</code> and <code>hermoso_credits</code>. They are documented as free calls; saved profile information provides the brand context. Together they establish which capabilities are available, what resources remain and which brand context is already saved. For an agent, this discovery step matters because available actions depend on the current workspace and its authorised integrations.</p>
+<p>The <a href="https://hermoso.ai/docs/api/">REST reference</a> describes scoped authentication and asynchronous generation. A long-running video job is not treated as a short chat completion: an application can retain a job identifier and obtain its eventual status. The same reference documents idempotent retries, allowing a client to recover from ambiguous network conditions without necessarily initiating another paid render. It also explains how connector-dependent availability is exposed.</p>
+<p>These are consequential interface decisions. A media generation service may produce a result after a client times out, and a repeated invocation could create a second charge. An agent that acts on real marketing accounts needs an explicit distinction between reading, preparing, publishing and changing live expenditure. The <a href="https://hermoso.ai/docs/errors/">error reference</a> further differentiates missing connections, insufficient balance, permissions and policy-related failures, so callers can respond to the cause instead of retrying indiscriminately.</p>
+<p>A reasonable integration pattern, inferred from those contracts rather than executed in this evaluation, is:</p>
+<pre><code class="language-text">Resolve brand and available capabilities
+    -&gt; obtain job-specific price and validate limits
+    -&gt; request human approval when required
+    -&gt; submit with a stable idempotency key
+    -&gt; retain job ID and observe status
+    -&gt; validate output and save approved asset
+    -&gt; prepare distribution separately from activation
+</code></pre>
+<p>The public <a href="https://github.com/hermoso-ai/hermoso">Hermoso MCP and CLI repository</a> and companion resources reinforce this positioning. The <a href="https://github.com/hermoso-ai/social-media-specs">social-media-specs repository</a> focuses on platform-specific creative and publishing requirements; <a href="https://github.com/hermoso-ai/marketing-skills">marketing-skills</a> packages reusable marketing instructions; and <a href="https://github.com/hermoso-ai/awesome-ai-ads">awesome-ai-ads</a> curates resources for developers working in the field. Together, they provide practical entry points into the ecosystem alongside the hosted platform.</p>
+<h3>The integration contract matters more than a tool count</h3>
+<p>Donatello confirmed that the same capabilities are intended to be available to external agents through MCP, CLI, REST and SDKs in eight programming languages. An external agent can bring its own planning context; Hermoso supplies the operational surface. This enables a software architecture in which marketing is a backend service rather than a sequence of instructions transferred manually between unrelated applications.</p>
+<p>The <a href="https://hermoso.ai/docs/api/">REST documentation</a> describes scoped keys and idempotent requests. The creative tool references include parameters for an expected price and stable retry identity on applicable calls. For example, the documented <a href="https://hermoso.ai/docs/reference/create/generate_text/">text generation operation</a> can refuse a request if its expected credit price no longer matches the live cost. This is a concrete interface mechanism that developers can use to manage expenditure at a tool boundary. It is not, by itself, proof that every autonomous Studio workflow enforces a global budget.</p>
+<figure><img alt="Developer integration: external agents, MCP, CLI and REST, shared brand workspace, scoped tools, job state and connectors." decoding="async" height="460" loading="lazy" src="/assets/research/hermoso/developer-integration.svg" width="920"/><figcaption>Figure 10. Functional view of the developer and operational interfaces, based on the company documentation and interview. External API calls were not exercised in our evaluation.</figcaption></figure>
+<p>For an engineering team considering adoption, several questions follow from the contract: what permission is required for a call, whether the operation reads or changes external state, whether its cost can be quoted, how asynchronous completion is observed, and how a retry is deduplicated. A large tool catalogue becomes much more usable when these questions have consistent answers across operations. The supplied advertising reference, for instance, documents operations with read-back checks and explicit confirmation requirements for some changes to live campaigns. These are important design patterns for software that can act on consequential business resources.</p>
+<p>Public repositories also serve a complementary function. Platform media specifications can be reused by tooling that checks dimensions, captions and placement requirements; marketing skills can encode repeatable planning and analysis practices; and the MCP/CLI project provides an entry point for agent clients. Our review concerns their published interfaces and stated purposes, not a security or source-code audit.</p>
+<h2 id="section-15">14. Operational breadth: from market research to closed-loop marketing</h2>
+<p>The creative work is one portion of Hermoso's proposed operating model. A generated advertisement becomes commercially meaningful when it reaches an appropriate audience, leads to a relevant destination and produces a measurable outcome.</p>
+<p>Donatello described 18 organic publishing channels and 14 advertising platforms in the interview. The captured advertising tool reference described 759 campaign-management operations across its then-current categories. These counts indicate the breadth of the documented execution surface, not identical feature coverage across every network. Different platforms expose different permissions, inventory, formats, targeting and reporting.</p>
+<h3>The operational layers</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Layer</th>
+<th scope="col">Product capability described in the research material</th>
+<th scope="col">System-level role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research</td>
+<td>Ad Spy &amp; Creators, competitor discovery, reference collections and monitoring</td>
+<td>Market context and creative inputs</td>
+</tr>
+<tr>
+<td>Publishing</td>
+<td>Calendar, scheduled posts and supported channel connectors</td>
+<td>Coordinated distribution</td>
+</tr>
+<tr>
+<td>Paid campaigns</td>
+<td>Campaign preparation, audience, creatives, budgets and reporting</td>
+<td>Controlled acquisition operations</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>Unified customer interactions and channel-specific automation</td>
+<td>Follow-up and customer relationships</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Performance data, conversion events and attribution</td>
+<td>Link action to outcomes</td>
+</tr>
+<tr>
+<td>Creator campaigns</td>
+<td>Recruitment, approved content and verified-view compensation workflows</td>
+<td>Include human-created content in the same marketing system</td>
+</tr>
+<tr>
+<td>Launch</td>
+<td>Agent-built websites and apps, deployment and associated infrastructure</td>
+<td>Control the campaign destination</td>
+</tr>
+</tbody>
+</table>
+<p>The supplied developer reference describes campaign objects being created in a paused state and confirmation requirements for consequential changes. Preparing a campaign should not be confused with authorising media spend. A company can use the creative and planning layers without activating a live advertising account. For an organisation moving towards agentic operations, permission boundaries and verifiable state changes are as relevant as creative quality.</p>
+<p>The messaging surface extends beyond publication into conversations and customer relationships. An agent capable of generating a reply, updating a campaign or processing a conversion needs to operate within the permissions of the underlying service. Connector availability, consent and human approval remain central to how such capabilities should be deployed.</p>
+<h3>Learning from measured outcomes</h3>
+<p>The interview added an important description of Autopilot. Donatello said it uses channel-specific measured post performance and retained feedback to shape subsequent work. For Meta advertisements run through Hermoso, he described relating creative to reported leads and purchases, identifying patterns among better-performing advertisements and using those patterns in later creative planning.</p>
+<blockquote>
+<p>“That closes the loop: research, create, launch, measure, then make the next ads with what you've learned.”</p>
+<p><cite>— Andrew Donatello, Hermoso</cite></p>
+</blockquote>
+<figure><img alt="Feedback loop: research, strategy, create, launch, measure, improve, with shared brand intelligence at the centre." decoding="async" height="488" loading="lazy" src="/assets/research/hermoso/feedback-loop.svg" width="920"/><figcaption>Figure 11. Closed-loop marketing as described in the technical interview. SXF / AI tested research, planning, production and review; no live performance loop was operated.</figcaption></figure>
+<p>This is potentially one of the most consequential elements of the architecture. It means the objective is not simply to retain a static profile but to relate that profile to new evidence. If measured behaviour can inform which message, format or creative direction is used next, marketing becomes a system of repeated decisions rather than a series of independent production jobs.</p>
+<p>That claim needs careful evaluation in real deployments. A reliable feedback loop must distinguish creative effects from changes in audience, spend, placement and timing. A high-performing advertisement may owe its results to factors unrelated to the creative itself. No quantitative performance metric or controlled attribution experiment was supplied in the interview. Our study establishes the relevance of the design and the company's description, not independently measured optimisation lift.</p>
+<h2 id="section-16">15. Launch: integrating the destination</h2>
+<p>Hermoso's <a href="https://hermoso.ai/launch/">Launch</a> capability broadens the product's scope beyond content distribution. Its documentation describes deploying websites and applications generated by an external AI agent, with custom domains, version previews, rollback, business email and optional payments. It also describes visitor and conversion measurement for those projects.</p>
+<p>A landing page is the other half of many advertising workflows. If creative and destination are developed in separate systems, the claims, visual design and conversion event can drift apart. Bringing the destination into the same operational environment could make it easier to develop a coherent campaign and test alternative messages.</p>
+<p>There is a meaningful distinction between a platform that generates website code and one that provides infrastructure for deploying and operating that code. In the documented Launch workflow, the connected AI writes the application and Hermoso handles the deployment layer. That is consistent with the broader product strategy of exposing execution capabilities to external agents.</p>
+<p>Launch is therefore a logical extension of the system's scope. It brings the destination of a marketing workflow into the same product architecture as its creative and operational components. Its role in this study is architectural: we inspected the Launch interface and its documented deployment surface. No new project or external-agent integration was created.</p>
+<p>The Launch workspace displayed project, domain, email, payments and analytics areas, with examples of application and landing-page deployments. Version previews, rollback and custom error pages or redirects were presented as project-level features. These mechanisms address a practical gap between creative production and a working destination: the page has to be deployable, observable and reversible.</p>
+<p>The <a href="https://hermoso.ai/launch/">Launch product documentation</a> describes operations for publishing, updating and rolling back pages, along with domain and payment-related capabilities. This broadens the possible meaning of a marketing system. For an external agent building a product, the same execution environment could help establish its destination and manage the marketing around it. It is not necessary for Hermoso itself to generate the code in order for its deployment and operational interfaces to be useful.</p>
+<h2 id="section-17">16. Where value accumulates: the system as the product</h2>
+<p>When multiple applications have access to similar classes of generative models, differentiation moves up the stack. The decisive questions become what the application knows about the business, how it converts that knowledge into decisions, and how effectively those decisions survive the transition from plan to action.</p>
+<blockquote>
+<p>“Models will keep changing. Our advantage is the marketing system we've built around them.”</p>
+<p><cite>— Andrew Donatello, Hermoso</cite></p>
+</blockquote>
+<p>The interview confirms that this is a deliberate product direction. Donatello described the difficulty of bringing together platforms with different rules, permissions, formats and data, and said the company's goal is to provide a system that agents can use across the full marketing process. The developer layer is not incidental to that ambition. It allows external software to bring its own reasoning while using the platform's execution capabilities.</p>
+<p>The results of our evaluation are consistent with that positioning. The promotional creative translated the site's utility into a recognisable design. The two video projects shared a business context but adapted to distinct visual identities. The growth plan connected the service to its audiences and a proposed measurement framework. The campaign reused prior assets, shared its copy across formats and exercised a correction cycle. The competitive report retrieved external information and turned it into growth hypotheses. The observed value lies in the links between those activities.</p>
+<h3>Implications for businesses and agencies</h3>
+<p>For a small business, a shared workspace could reduce the number of tools and context handoffs required for ordinary marketing work. For an agency, brand profiles and repeatable production methods could form the basis of more consistent client workflows. For a developer, the programmable surface offers the possibility of embedding marketing actions in a product or building a specialist agent around the capabilities that already exist.</p>
+<p>These are different adoption paths. A marketer may care most about creative control and ease of use. An agency may need approval chains, access boundaries, resource allocation and reliable handoff between team members. A developer will need stable contracts, meaningful error messages, idempotency and job observability. Hermoso's architecture is notable for addressing all three through related access surfaces, even though the depth of support must be assessed against each organisation's requirements.</p>
+<h3>What the next generation must demonstrate</h3>
+<p>As agentic marketing expands, we expect evaluation to shift from isolated output quality towards the reliability of work over time. SXF / AI proposes a research agenda built around the following measurable questions:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Research dimension</th>
+<th scope="col">Suitable evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context fidelity</td>
+<td>Repeat the same brand rules across sessions and tasks; assess consistency against a fixed rubric</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Measure completion of predefined multi-stage deliverables, required human interventions and recoveries</td>
+</tr>
+<tr>
+<td>Economic control</td>
+<td>Compare quoted and billed costs using job-level attribution and defined acceptance criteria</td>
+</tr>
+<tr>
+<td>External evidence quality</td>
+<td>Check retrieval coverage, source identity, citation accuracy and the treatment of missing data</td>
+</tr>
+<tr>
+<td>Operational safety</td>
+<td>Verify permissions, approval requirements, retry behaviour and read-back of changes</td>
+</tr>
+<tr>
+<td>Feedback effectiveness</td>
+<td>Compare controlled, instrumented campaign iterations using measurable outcomes</td>
+</tr>
+</tbody>
+</table>
+<p>This framework is not a rating system disguised as a product review. It is a proposal for a more useful kind of AI research, in which a system is evaluated against the workflow it is intended to perform. A product can produce excellent individual assets yet still need improvements in task completion or cost control. Conversely, a carefully designed execution layer can create lasting value even as its underlying models change.</p>
+<h3>The long-term vision</h3>
+<p>Asked whether Hermoso sees itself as an autonomous marketing platform or infrastructure for other agents, Donatello answered that the company sees the opportunity in combining both. He expects businesses increasingly to use specialised agents with shared understanding and the ability to take real action. His description of Hermoso Launch links that ambition to establishing and growing new businesses, not just generating advertisements.</p>
+<blockquote>
+<p>“Our goal is for Hermoso to be where AI agents go to launch and grow a business.”</p>
+<p><cite>— Andrew Donatello, Hermoso</cite></p>
+</blockquote>
+<p>That is an ambitious view of the market. The practical path towards it will require precisely the properties highlighted by this research: reliable context, appropriate tool selection, observable execution, human governance and validated feedback. The architecture makes that path visible; the results of future operational deployments will determine how far it can be realised.</p>
+<h2 id="section-18">Conclusion: a different unit of competition</h2>
+<p>The important shift examined in this study is not from manual content to generated content. It is from fragmented AI capabilities to coordinated systems of work.</p>
+<p>Hermoso offers a concrete example. In our evaluation, a persistent brand context supported visual production, distinct cinematic briefs, a structured growth strategy and a multi-format campaign. A code-based design method produced text-focused assets, and the review process addressed a shared brand constraint. External research brought competitor and audience information into the same environment. The billing record exposed a dimension that conventional model comparisons rarely capture: the cost of organising work as well as generating it.</p>
+<p>The evidence is strongest for brand-aware planning, creative production, structured research and the qualitative experience of using the Studio. The full planned campaign was not completed within its resource envelope, a useful indication of where orchestration and cost governance can be strengthened. The documented publishing, campaign management, developer interfaces and Launch capabilities, together with the engineering interview, explain the broader architectural proposition without requiring us to claim unmeasured campaign results.</p>
+<p>From the perspective of SXF / AI, the defining challenge for agentic marketing systems will be preserving intent as it moves across models, assets, people and external services. The quality of the system cannot be reduced to the quality of any single generation. It depends on how well capabilities work together, how clearly an operator can govern them and how intelligently future decisions can respond to evidence.</p>
+<p>This is also what makes Hermoso a valuable subject for technical research. It brings several of the problems now facing AI product engineering into one practical environment: dynamic tool discovery, context continuity, generative and deterministic execution, structured quality review, resource observability and connections to consequential external actions. Evaluating those mechanisms gives businesses a more substantive basis for understanding the product than a conventional feature inventory.</p>
+<p>The models will continue to change. The enduring question is whether the surrounding system can transform those changing capabilities into coherent, accountable work. <strong>That is the transition from AI tools to Agentic Marketing Systems.</strong></p>
+<h2 id="section-19">Research sources and evidence record</h2>
+<h3>Primary evaluation records</h3>
+<p>SXF / AI Research, 29–30 November 2026. The evidence base comprises the brand profile and Studio task instructions; original promotional image files; the two video planning and render records; the 30-day strategy report (29 November, covering 30 November–29 December); the multi-format campaign copy, approvals, execution and review reports (30 November); the competitive intelligence report and exported result cards (30 November); the itemised billing history through 12:42 on 30 November; captured model and task-tool catalogues; and the platform workspace inspection. The figures attributed to Studio reports are treated as such. Figure 5 reproduces an actual creative output; the remaining figures are research illustrations. Original private records are retained as evaluation material and are not represented as publicly accessible datasets.</p>
+<p><strong>Original interview:</strong> Andrew Donatello, Hermoso, <a href="/research/case-studies/hermoso-agentic-marketing/interview/">written responses to five SXF / AI research questions</a>, received by the finalisation of this study on 1 December 2026. Donatello explicitly authorised quotation with attribution. Quotes in the study are verbatim excerpts of those responses. His explanations of internal mechanisms and future product direction are attributed, not independently benchmarked.</p>
+<h3>Public technical sources</h3>
+<p>The following provider documentation and public repositories support the product-contract and architecture discussion. Search-indexed versions of the public documents were checked during finalisation on 1 December 2026; where live retrieval was unavailable or older snapshots differed, dated evaluation captures and the interview were used rather than silently updating counts. These links provide points of entry to the evolving documentation.</p>
+<ul>
+<li><a href="https://hermoso.ai/">Hermoso product overview</a> and <a href="https://hermoso.ai/about">About Hermoso</a> — Studio and agent-accessible product surfaces.</li>
+<li><a href="https://hermoso.ai/docs/">Developer documentation</a> and <a href="https://hermoso.ai/docs/quickstart/">Quickstart</a> — tool discovery and integration context.</li>
+<li><a href="https://hermoso.ai/mcp/">MCP and CLI</a> and <a href="https://hermoso.ai/docs/api/">REST API</a> — authentication, invocation, retries and external agent access.</li>
+<li><a href="https://hermoso.ai/docs/reference/create/">Creative generation reference</a> and <a href="https://hermoso.ai/docs/reference/create/generate_text/">generate_text contract</a> — creative operations and applicable pricing/idempotency parameters.</li>
+<li><a href="https://hermoso.ai/pricing">Pricing and credit policy</a> and <a href="https://hermoso.ai/changelog/no-markup-on-models/">No markup on models changelog</a> — provider pricing descriptions. Recorded credits, not public estimates, are used in Section 11.</li>
+<li><a href="https://hermoso.ai/launch/">Launch</a> and <a href="https://hermoso.ai/ugc-platform/">Creator campaigns</a> — deployment and creator operations.</li>
+<li><a href="https://github.com/hermoso-ai/hermoso">Hermoso MCP and CLI repository</a>, <a href="https://github.com/hermoso-ai/social-media-specs">social-media-specs</a>, <a href="https://github.com/hermoso-ai/marketing-skills">marketing-skills</a> and <a href="https://github.com/hermoso-ai/awesome-ai-ads">awesome-ai-ads</a> — public developer resources; README-level review, not a security audit.</li>
+</ul>
+<h3>Editorial note</h3>
+<p>This research examines an individual platform and a bounded real-world workflow. It is not a comprehensive benchmark of the marketing technology industry or a prediction of financial returns. The framework and conclusions are those of SXF / AI Research. Product capabilities, registry contents and pricing may evolve after the research period.</p>

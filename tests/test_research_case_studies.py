@@ -41,7 +41,7 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         self.assertEqual(doc.values("meta", "content", name="description"), [DESCRIPTION])
         self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + HUB])
         self.assertEqual(sum(name == "h1" for name, _ in doc.tags), 1)
-        self.assertNotIn("AI Industry Research &amp; Expert Interviews", html)
+        self.assertIn("AI Industry Research &amp; Expert Interviews", html)
         self.assertNotIn("publication-index.json", html)
         schema = json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
         graph = schema["@graph"]
@@ -75,10 +75,53 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         locations = [loc.text for loc in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         for route, _, _ in sitemap_routes(ROOT):
             self.assertEqual(locations.count(BASE + route), 1, route)
-        self.assertTrue(all("/hermoso-agentic-marketing/" not in url for url in locations if url))
-        self.assertFalse((ROOT / HUB.strip("/") / "hermoso-agentic-marketing").exists())
+        series = BASE + HUB + "hermoso-agentic-marketing/"
+        for route in (series, series + "analysis/", series + "interview/"):
+            self.assertEqual(locations.count(route), 1)
+        self.assertFalse(any(url and url.endswith(".pdf") for url in locations))
         self.assertIn(HUB, Document(ROOT / "research/index.html").values("a", "href"))
         self.assertIn("scripts", (ROOT / ".assetsignore").read_text(encoding="utf-8").splitlines())
+
+    def test_hermoso_publications(self):
+        catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
+        key = "hermoso-agentic-marketing"
+        linkedin = "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        expected = {"": (19, 17, 11), "-analysis": (7, 1, 3), "-interview": (5, 0, 0)}
+        for suffix, (chapters, tables, figures) in expected.items():
+            pub = catalog[key + suffix]
+            with self.subTest(path=pub["canonical"]):
+                path = ROOT / pub["canonical"].strip("/") / "index.html"
+                html = path.read_text(encoding="utf-8")
+                doc = Document(path)
+                self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + pub["canonical"]])
+                self.assertEqual(doc.values("meta", "content", name="author"),
+                                 ["Rabeh Abou Ghazy & SXF / AI Research Team"])
+                self.assertEqual(sum(name == "h1" for name, _ in doc.tags), 1)
+                self.assertEqual(len(doc.values("section", "aria-labelledby", **{"class": "paper-chapter"})), chapters)
+                self.assertEqual(sum(name == "table" for name, _ in doc.tags), tables)
+                self.assertEqual(len(doc.values("a", "href", **{"class": "paper-figure-link"})), figures)
+                schema = json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+                article = schema["@graph"][0]
+                self.assertEqual(article["author"][0]["sameAs"], [linkedin])
+                self.assertEqual(article["publisher"]["name"], "SXF / AI Research")
+                self.assertNotIn("Andrew Donatello", json.dumps(article["author"]))
+                for link in doc.values("a", "href"):
+                    parsed = urlsplit(link)
+                    if parsed.netloc not in {"", "sxf.si"} or parsed.scheme == "mailto":
+                        continue
+                    target = ROOT / parsed.path.lstrip("/") if parsed.path else path
+                    if parsed.path.endswith("/"):
+                        target /= "index.html"
+                    self.assertTrue(target.is_file(), link)
+                    if parsed.fragment and target.suffix == ".html":
+                        self.assertTrue(any(attrs.get("id") == parsed.fragment for _, attrs in Document(target).tags), link)
+
+        primary = catalog[key]
+        self.assertEqual(primary["featured"], 1)
+        pdf_url = primary["pdf"]
+        self.assertTrue((ROOT / pdf_url.lstrip("/")).read_bytes().startswith(b"%PDF-"))
+        self.assertIn(f'{pdf_url}\n  Link: <{BASE}{primary["canonical"]}>; rel="canonical"',
+                      (ROOT / "_headers").read_text(encoding="utf-8"))
 
     def test_scale_and_lifecycle(self):
         with tempfile.TemporaryDirectory() as temporary:
