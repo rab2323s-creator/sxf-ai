@@ -17,6 +17,8 @@ on:
       - "tests/test_official_deepseek_xai_mistral_prices.py"
       - "scripts/verify_official_specialist_prices.py"
       - "tests/test_official_specialist_prices.py"
+      - "scripts/verify_official_remaining_prices.py"
+      - "tests/test_official_remaining_prices.py"
       - "scripts/pricing_data_engine.cjs"
       - "scripts/pricing_discovery_sources.cjs"
       - "scripts/run_pricing_data_engine.cjs"
@@ -115,6 +117,10 @@ jobs:
         run: |
           python tests/test_official_specialist_prices.py
           python scripts/verify_official_specialist_prices.py .pricing-monitor/official-specialist-prices.json
+      - name: Observe remaining provider scopes and dated Ideogram evidence
+        run: |
+          python tests/test_official_remaining_prices.py
+          python scripts/verify_official_remaining_prices.py .pricing-monitor/official-remaining-prices.json
       - name: Collect external price observations
         continue-on-error: true
         run: |
@@ -140,6 +146,7 @@ jobs:
             .pricing-monitor/official-anthropic-google-prices.json
             .pricing-monitor/official-deepseek-xai-mistral-prices.json
             .pricing-monitor/official-specialist-prices.json
+            .pricing-monitor/official-remaining-prices.json
             .pricing-monitor/data-engine.json
             .pricing-monitor/pending-candidates.json
           retention-days: 30
