@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "8b6037880e1fe660e9f6dd77cba913fdad296ff4f9b1a50e5a527fadb33f0b1b",
-  "candidate_count": 3,
+  "snapshot_hash": "ebb2204a650f90a176d45235eba8ec886d8e26110e72ca4ea823f0700d74747a",
+  "candidate_count": 2,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -657,79 +657,6 @@
         "models": [],
         "source_urls": [
           "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 3,
-      "signal_slug": "github-copilot-evals-setup-testing-2026",
-      "signal_url": "https://sxf.si/signals/github-copilot-evals-setup-testing-2026/",
-      "title": "GitHub Copilot Evals is now in public preview",
-      "source": "GitHub",
-      "category": "Tools",
-      "published": "2026-11-17T18:00:33Z",
-      "priority_score": 108,
-      "evidence_hash": "9e603f298b1d79ea44dcd3a1b1a699287d25315ef8b8bd70db05d73d9e1f2cd3",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "GitHub Copilot Evals is now in public preview",
-          "url": "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview",
-          "signal_url": "https://sxf.si/signals/github-copilot-evals-setup-testing-2026/",
-          "source": "GitHub",
-          "published": "2026-11-17T18:00:33Z",
-          "category": "Tools",
-          "tags": [
-            "GitHub Copilot"
-          ],
-          "summary": "GitHub introduced Copilot Evals in public preview on November 17, 2026. The tool creates and runs repeatable checks for Copilot skills, custom agents and MCP integrations, with human approval before each run and a local evaluation engine called Vally. SXF explains installation paths, a practical evaluation design and how to interpret failures and costs without mistaking demo results for evidence that an agent is safe or reliable in production.",
-          "signal_score": 38,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview"
         ]
       },
       "requested_output": {
