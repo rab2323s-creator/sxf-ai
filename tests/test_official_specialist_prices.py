@@ -26,11 +26,26 @@ class Test(unittest.TestCase):
         self.assertEqual(sum(r["status"]=="stored_values_match" for r in compare(CATALOG,"Ideogram",ideogram(Page(I)),DAY)),2)
         for bad in (I.replace("US $","EUR €"),I.replace("Priced per output image.","Priced per input image."),I+I):
             with self.assertRaises(ValueError):ideogram(Page(bad))
+    def test_ideogram_current_api_table(self):
+        scope="<h2>API pricing</h2><h3>Image generation</h3><p>Billed per generated image. Generate, remix, edit, reframe and replace-background endpoints share the model rate.</p>"
+        rows=[["Ideogram "+v+" "+mode,"—","US $"+rate] for v in ("3.0","4.0") for mode,rate in (("Turbo","0.03"),("Default","0.06"),("Quality","0.09"))]
+        rows.extend([["Ideogram 3.0 Turbo with Character Reference","—","US $0.10"],["Ideogram 4.0 Transparent Turbo 4K","—","US $0.19"]])
+        fixture=scope+table(["Model / endpoint","Details","Price"],rows)
+        observed=ideogram(Page(fixture))
+        self.assertEqual(sum(r["status"]=="stored_values_match" for r in compare(CATALOG,"Ideogram",observed,DAY)),2)
+        for bad in (fixture.replace("Billed per generated image.","Billed per megapixel."),fixture.replace("US $","EUR €"),fixture+fixture,fixture.replace("Ideogram 3.0 Turbo</td><td>—","Ideogram 3.0 Turbo</td><td>with reference"),fixture.replace("Ideogram 4.0 Turbo</td>","Ideogram 4.5 Turbo</td>")):
+            with self.assertRaises(ValueError):ideogram(Page(bad))
     def test_bfl(self):
         rows=compare(CATALOG,"Black Forest Labs",bfl(Page(B)),DAY)
         self.assertEqual(sum(r["status"]=="limited_scope_observation" for r in rows),3)
         self.assertFalse(any(r["status"]=="stored_values_match" for r in rows))
         with self.assertRaises(ValueError):bfl(Page(B.replace("from $","$")))
+        for variant in (B.replace("from $","From $"),B.replace("from $","starting at $ "),B.replace("from $","<span>From</span><br>$")):
+            self.assertEqual(bfl(Page(variant)),bfl(Page(B)))
+        plus=B.replace("from $0.015","$0.015+").replace("from $0.03","$0.03+").replace("from $0.07","$0.07+")
+        self.assertEqual(bfl(Page(plus)),bfl(Page(B)))
+        for bad in (B.replace("from $","from €"),B.replace("from $0.015","from $0.015 per additional MP"),B+B):
+            with self.assertRaises(ValueError):bfl(Page(bad))
     def test_elevenlabs(self):
         rows=compare(CATALOG,"ElevenLabs",elevenlabs(Page(E)),DAY)
         self.assertEqual(by_id(rows,"scribe_v2")["fields"][0]["status"],"existing_rate_review")
