@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from research_case_studies import (
-    BASE, CATEGORIES, Publication, absolute, breadcrumbs, document,
+    BASE, CATEGORIES, Publication, absolute, breadcrumbs, date_html, document,
     html_link, link_list, publication_meta, safe_href,
 )
 
@@ -199,6 +199,12 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
     if not parent and pub.get("primary_sources"):
         evidence = ('<details class="paper-evidence"><summary>Supporting evidence and source links</summary>'
                     + link_list(pub["primary_sources"]) + '</details>')
+    revision_items = "".join(
+        f'<li>{date_html(revision["date"])} · {escape(revision["note"])}</li>'
+        for revision in pub.get("revisions", [])
+    )
+    revisions = (f'<section class="paper-related" id="revisions"><h2>Revision history</h2><ul>{revision_items}</ul></section>'
+                 if revision_items else "")
     main = f'''{crumbs}<div class="paper-progress" aria-hidden="true"><i></i></div>
 <article class="paper" id="paper-top">
 <header class="paper-masthead{" has-cover" if cover else ""}">
@@ -217,7 +223,7 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
 <nav class="paper-desktop-toc" aria-label="Contents"><p>Contents</p>{toc}</nav>
 <details class="paper-mobile-toc"><summary>Contents</summary><nav aria-label="Contents">{toc}</nav></details>
 </aside>
-<div class="paper-prose">{abstract}{body}{evidence}{citation(pub)}
+<div class="paper-prose">{abstract}{body}{evidence}{revisions}{citation(pub)}
 {f'<section class="paper-related"><h2>Related research</h2>{link_list(related)}</section>' if related else ""}
 <p class="paper-return"><a href="#paper-top">Back to top ↑</a></p>
 </div></div></article>
