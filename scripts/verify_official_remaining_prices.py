@@ -19,11 +19,11 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCES={
-    "Meta":"https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+    "Meta":"https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
     "Alibaba Cloud":"https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
     "Cohere":"https://docs.cohere.com/docs/model-vault/standard/pricing",
     "Amazon":"https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/",
-    "Moonshot AI":"https://www.kimi.com/resources/kimi-k3-pricing",
+    "Moonshot AI":"https://www.kimi.com/en/blog/kimi-k3",
     "Z.ai":"https://docs.z.ai/guides/overview/pricing",
     "MiniMax":"https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise",
     "Kling AI":"https://kling.ai/quickstart/klingai-video-3-model-user-guide",
@@ -51,7 +51,7 @@ def evidence(scope,fields=None,status="review_required",**extra):
 # Explicit vendor-controlled hosts only. No wildcard suffixes, cross-provider
 # redirect, userinfo, HTTP downgrade, arbitrary ports or login credentials.
 HOSTS={
-    "Meta":{"ai.meta.com","www.meta.com","llama.com","www.llama.com"},
+    "Meta":{"github.com"},
     "Cohere":{"docs.cohere.com","cohere.com"},
     "MiniMax":{"platform.minimax.io"},
     "Stability AI":{"platform.stability.ai","stability.ai"},
@@ -63,7 +63,10 @@ def allowed_url(provider,url):
     try:
         parts=urlsplit(url)
         hosts=HOSTS.get(provider,{urlsplit(SOURCES.get(provider,IDEOGRAM_GUIDE)).hostname})
-        return parts.scheme=="https" and parts.hostname in hosts and parts.port in (None,443) and parts.username is None and parts.password is None
+        valid=parts.scheme=="https" and parts.hostname in hosts and parts.port in (None,443) and parts.username is None and parts.password is None
+        if provider=="Meta":
+            valid=valid and parts.path=="/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
+        return valid
     except ValueError:
         return False
 
@@ -75,7 +78,7 @@ class VendorRedirect(HTTPRedirectHandler):
         self.chain=[]
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         if not allowed_url(self.provider,newurl) or len(self.chain)>=4:
-            raise ValueError("Unapproved vendor redirect")
+            raise ValueError("Unapproved vendor redirect host: "+str(urlsplit(newurl).hostname))
         self.chain.append(newurl)
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
@@ -138,7 +141,7 @@ def deepgram_rates(page):
                 # Preserve multiple displayed numbers (e.g. promotion and
                 # list rate), do not infer which is streaming/pre-recorded.
                 value=norm(row[1])
-                if not re.fullmatch(r"\$\d+(?:\.\d+)?\s*/\s*min(?:\s+\$\d+(?:\.\d+)?\s*/\s*min)?",value): continue
+                if not re.fullmatch(r"(?:\$\d+(?:\.\d+)?\s*/\s*min(?:\s+\$\d+(?:\.\d+)?\s*/\s*min)?|\$\d+(?:\.\d+)?\s+was\s+\$\d+(?:\.\d+)?\s*/\s*min)",value): continue
                 amounts=[Decimal(v) for v in re.findall(r"\$(\d+(?:\.\d+)?)",value)]
                 found.setdefault(mid,set()).add(tuple(amounts))
     out={}
@@ -168,6 +171,10 @@ def parse(provider,page):
     out={}
     if provider=="Alibaba Cloud" and "Billing Item" in text:
         return qwen_card(page)
+    if provider=="Moonshot AI" and "Kimi K3: Open Frontier Intelligence" in text:
+        pattern=r"select\s+`?kimi-k3`?\. Pricing is \$(\d+(?:\.\d+)?)/MTok for cache-hit input, \$(\d+(?:\.\d+)?)/MTok for cache-miss input, and \$(\d+(?:\.\d+)?)/MTok for output\."
+        v=only(re.findall(pattern,text),"Kimi launch API price sentence missing or ambiguous")
+        return {"kimi-k3":evidence("Official launch announcement; current effective rate and cache-write policy require independent verification",dict(zip(("cached_input","input","output"),map(Decimal,v))),status="dated_example_only")}
     if provider=="Moonshot AI" and "Kimi K3 API pricing" in text:
         return kimi_card(page)
     if provider=="ByteDance" and "Input without video" in text:
@@ -298,14 +305,89 @@ def compare(catalog,provider,observed,day):
         row["existing_rate_reviews"]=m.get("rate_reviews",[])
     return result
 
+
+def bounded_diagnostics(provider,page):
+    # Log public table structure only. No raw HTML, account content, tokens,
+    # URL query parameters, arbitrary body text or cookie contents.
+    markers={
+        "Cohere":r"Embed 4|Rerank 4|Parse 5|Command A|North Mini|North Small",
+        "MiniMax":r"MiniMax-M3|Input M tokens|Cache read|Standard Priority",
+        "Stability AI":r"Stable Image Ultra|Price \(credits\)",
+        "ByteDance":r"dreamina-seedance-2-0-260128|Online inference|480p",
+        "Deepgram":r"Flux (?:STT )?English|Nova-3 Monolingual|Pay [Aa]s [Yy]ou [Gg]o",
+    }
+    pattern=markers.get(provider,r"(?!)")
+    summary=[]
+    for table in page.tables[:30]:
+        if not table: continue
+        summary.append({"header":[x[:100] for x in table[0][:8]],"rows":[[x[:140] for x in row[:8]] for row in table[1:] if row and re.search(pattern,row[0])][:8]})
+    return summary
+
+def browser_observe(provider,url):
+    from playwright.sync_api import sync_playwright
+    from verify_official_specialist_prices import RenderedPage,rendered_snapshot
+    import time
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        try:
+            page=browser.new_page(locale="en-US",accept_downloads=False)
+            # Guard main-frame navigation before any request to a new host.
+            def guard(route):
+                request=route.request
+                if request.is_navigation_request() and request.frame==page.main_frame and not allowed_url(provider,request.url):
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/*",guard)
+            response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
+            require(response and response.ok and allowed_url(provider,page.url),"Unexpected browser source response")
+            end=time.monotonic()+15
+            previous=None
+            stable_since=None
+            last_error="no stable evidence"
+            last=None
+            while time.monotonic()<end:
+                require(allowed_url(provider,page.url),"Unexpected browser navigation")
+                snap=rendered_snapshot(page)
+                last=RenderedPage(snap)
+                try:
+                    current=parse(provider,last)
+                    if current!=previous:
+                        previous=current
+                        stable_since=time.monotonic()
+                    elif time.monotonic()-stable_since>=2:
+                        return current,json.dumps(snap,ensure_ascii=False,sort_keys=True).encode(),page.url
+                except ValueError as exc:
+                    previous=None
+                    stable_since=None
+                    last_error=str(exc)
+                page.wait_for_timeout(500)
+            if last:
+                print(provider+" public table diagnostics "+json.dumps(bounded_diagnostics(provider,last),ensure_ascii=False),flush=True)
+            raise ValueError("Browser evidence unresolved: "+last_error)
+        finally:
+            browser.close()
+
 def observe(catalog,provider,url,now):
     report={"provider":provider,"source":url,"observed_at":now,"state":"unavailable","publication":"evidence_only","models":compare(catalog,provider,{},now[:10]),"summary":{}}
     try:
-        raw,final,chain=fetch_vendor(provider,url)
-        report["resolved_source"]=final
-        report["redirect_chain"]=chain
-        page=Page(raw.decode("utf-8"))
-        observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
+        try:
+            raw,final,chain=fetch_vendor(provider,url)
+            report["resolved_source"]=final
+            report["redirect_chain"]=chain
+            page=Page(raw.decode("utf-8"))
+            observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
+        except Exception as exc:
+            if provider not in ("Cohere","MiniMax","Deepgram","ByteDance","Stability AI"):
+                raise
+            report["static_error"]=str(exc)[:220]
+            # Do not bypass a rejected redirect. Browser navigation is also
+            # bounded, but a rejected destination needs manual source review.
+            if "Unapproved vendor redirect" in str(exc):
+                raise
+            observed,raw,final=browser_observe(provider,url)
+            report["resolved_source"]=final
+            report["evidence_method"]="stable_visible_browser_dom"
         report["models"]=compare(catalog,provider,observed,now[:10])
         report["source_sha256"]=hashlib.sha256(raw).hexdigest()
         report["state"]="available"
