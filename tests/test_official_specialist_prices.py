@@ -35,6 +35,13 @@ class Test(unittest.TestCase):
         self.assertEqual(sum(r["status"]=="stored_values_match" for r in compare(CATALOG,"Ideogram",observed,DAY)),2)
         for bad in (fixture.replace("Billed per generated image.","Billed per megapixel."),fixture.replace("US $","EUR €"),fixture+fixture,fixture.replace("Ideogram 3.0 Turbo</td><td>—","Ideogram 3.0 Turbo</td><td>with reference"),fixture.replace("Ideogram 4.0 Turbo</td>","Ideogram 4.5 Turbo</td>")):
             with self.assertRaises(ValueError):ideogram(Page(bad))
+    def test_ideogram_group_column(self):
+        scope="<h2>API pricing</h2><p>Billed per generated image. Generate, remix, edit, reframe and replace-background endpoints share the model rate.</p>"
+        rates=[[v,"Ideogram "+v+" "+mode,"—","US $"+rate] for v in ("3.0","4.0") for mode,rate in (("Turbo","0.03"),("Default","0.06"),("Quality","0.10"))]
+        fixture=scope+table(["","Model / endpoint","Details","Price"],rates)
+        self.assertEqual(len(ideogram(Page(fixture))),2)
+        for bad in (fixture.replace("US $","EUR €"),fixture+fixture,fixture.replace("<th></th>","<th>Plan</th>"),fixture.replace("Ideogram 3.0 Turbo</td>","Ideogram 3.0 Custom Turbo</td>")):
+            with self.assertRaises(ValueError):ideogram(Page(bad))
     def test_bfl(self):
         rows=compare(CATALOG,"Black Forest Labs",bfl(Page(B)),DAY)
         self.assertEqual(sum(r["status"]=="limited_scope_observation" for r in rows),3)
