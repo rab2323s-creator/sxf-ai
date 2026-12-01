@@ -224,3 +224,5 @@
   line-height: 1.45;
 }
 .paper-prose :is(p, li) > a, .paper .case-meta a { text-decoration: underline; }
+.paper-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.paper-masthead:not(.has-cover) h1 { font-size: clamp(2.55rem, 6vw, 5.25rem); }
