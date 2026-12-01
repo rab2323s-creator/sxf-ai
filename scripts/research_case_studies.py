@@ -6,6 +6,7 @@ import json
 import re
 from collections.abc import Iterable
 from datetime import date
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
@@ -36,7 +37,7 @@ CATEGORIES = {
          ("/research/ai-agent-memory/", "AI agent memory"),
          ("/research/ai-agent-reliability/", "AI agent reliability metrics"),
          ("/guides/ai-agent-frameworks-comparison/", "AI agent frameworks compared"))),
-    "benchmarks": ("Models & Benchmarks", "AI Models, Performance & Benchmarks",
+    "benchmarks": ("Benchmarks", "AI Models, Performance & Benchmarks",
         "Model evaluation, repeatable measurements and the conditions behind a performance result.",
         (("/evaluations/", "AI model benchmarks and evaluation evidence"),
          ("/compare/", "Compare AI models"),
@@ -98,6 +99,7 @@ class Publication(TypedDict):
     published: str
     revised: str
     cover: NotRequired[Artwork]
+    card_cover: NotRequired[Artwork]
     social: NotRequired[Artwork]
     seo_title: str
     description: str
@@ -199,7 +201,7 @@ def load_catalog(root: Path) -> list[Publication]:
         links = [link["href"] for field in ("primary_sources", "interviews", "evidence") for link in pub.get(field, [])]
         links.extend(href for href in (pub.get("method_url"), pub.get("full_paper"), pub.get("pdf")) if href)
         links.extend(a["url"] for a in pub["authors"] if "url" in a)
-        for artwork in (pub.get("cover"), pub.get("social")):
+        for artwork in (pub.get("cover"), pub.get("social"), pub.get("card_cover")):
             if artwork:
                 if not artwork["alt"].strip() or min(artwork["width"], artwork["height"]) < 1:
                     raise ValueError(f"Invalid artwork metadata: {slug}")
@@ -273,6 +275,11 @@ def breadcrumbs(path: str, label: str) -> tuple[str, dict]:
     return html, schema
 
 
+def asset_url(path: str) -> str:
+    version = sha256((ROOT / path.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={version}"
+
+
 def document(title: str, description: str, path: str, graph: list[dict], main: str,
              *, social: Artwork, article: bool = False, search: bool = False) -> str:
     canonical = absolute(path)
@@ -281,8 +288,9 @@ def document(title: str, description: str, path: str, graph: list[dict], main: s
                      page_type="article" if article else "website",
                      social_image=(absolute(social["src"]), social["alt"], social["width"], social["height"]),
                      intelligence_css=False)
-    head = head.replace("</head>", '<link rel="stylesheet" href="/assets/research/case-studies.css">\n</head>')
-    script = '<script src="/assets/research/library.js" defer></script>' if search else ''
+    stylesheet = asset_url("/assets/research/case-studies.css")
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{stylesheet}">\n</head>')
+    script = f'<script src="{asset_url("/assets/research/library.js")}" defer></script>' if search else ''
     html = f'''<!doctype html>
 <html lang="en">{head}
 <body class="case-studies">
@@ -344,12 +352,21 @@ def featured_html(pub: Publication, catalog: dict[str, Publication]) -> str:
 </article>'''
 
 
-def publication_row(pub: Publication) -> str:
-    return f'''<li class="case-row">
+def card_art(pub: Publication) -> Artwork | None:
+    return pub.get("card_cover") or pub.get("cover")
+
+
+def publication_card(pub: Publication) -> str:
+    artwork = card_art(pub)
+    return f'''<li class="case-card" data-area="{pub["category"]}">
   <article>
-    {publication_meta(pub)}
-    <div><h3>{html_link(pub["canonical"], pub["title"])}</h3><p class="case-abstract">{escape(pub["abstract"])}</p></div>
-    <p class="case-row-category">{escape(CATEGORIES[pub["category"]][0])}</p>
+    <div class="case-card-art">{artwork_html(artwork) if artwork else ""}</div>
+    <div class="case-card-copy">
+      <p class="case-card-label">{escape(CATEGORIES[pub["category"]][0])}</p>
+      <h3>{html_link(pub["canonical"], pub["title"])}</h3>
+      <p class="case-abstract">{escape(pub["abstract"])}</p>
+      {publication_meta(pub)}
+    </div>
   </article>
 </li>'''
 
@@ -364,35 +381,48 @@ def pagination(number: int, total: int) -> str:
 
 
 def search_form(publications: list[Publication]) -> str:
+    types = sorted({pub["type"] for pub in publications})
+    type_options = "".join(f'<option>{escape(kind)}</option>' for kind in types)
+    areas = [
+        (key, values[0], sum(key in [pub["category"], *pub["secondary_categories"]] for pub in publications))
+        for key, values in CATEGORIES.items()
+    ]
+    areas = [("", "All Research", len(publications)), *(area for area in areas if area[2])]
     options = "".join(
-        f'<option value="{key}">{escape(label)}</option>'
-        for key, (label, _, _, _) in CATEGORIES.items()
-        if any(key in [pub["category"], *pub["secondary_categories"]] for pub in publications)
+        f'<label class="case-filter"><input type="radio" name="category" value="{key}"'
+        f'{"" if key else " checked"}><span>{escape(label)} <small data-count aria-hidden="true">{count}</small></span></label>'
+        for key, label, count in areas
     )
-    return f'''<form class="case-controls" role="search" aria-label="Research publications" hidden>
-      <label>Search publications <input name="query" type="search" autocomplete="off"></label>
-      <label>Research area <select name="category"><option value="">All areas</option>{options}</select></label>
-      <label>Sort by <select name="sort"><option value="recent">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title</option></select></label>
-      <button type="submit">Search</button>
-    </form>
-    <p class="case-results-status" role="status"></p>
-    <ol class="case-list" id="case-results" hidden></ol>
-    <button class="case-more" type="button" hidden>Show more results</button>'''
+    return f'''<form class="case-controls" id="case-search" role="search" aria-label="Research publications" hidden>
+      <div class="case-search-row">
+        <label class="case-query"><span class="case-visually-hidden">Search publications</span>
+          <input name="query" type="search" placeholder="Search research, tools, or topics" autocomplete="off"></label>
+        <label class="case-select"><span class="case-visually-hidden">Publication type</span>
+          <select name="type"><option value="">All types</option>{type_options}</select></label>
+        <label class="case-select"><span class="case-visually-hidden">Sort publications</span>
+          <select name="sort"><option value="recent">Newest first</option><option value="oldest">Oldest first</option><option value="featured">Featured first</option></select></label>
+      </div>
+      <fieldset class="case-filters"><legend class="case-visually-hidden">Research area</legend>{options}</fieldset>
+    </form>'''
+
+
+def library_view_controls() -> str:
+    return '''<div class="case-views" role="group" aria-label="Publication view" hidden>
+      <button type="button" aria-pressed="true" data-view="grid">Grid</button>
+      <button type="button" aria-pressed="false" data-view="list">List</button>
+    </div>'''
 
 
 def category_html(publications: list[Publication]) -> str:
     sections = []
     for key, (_, heading, description, resources) in CATEGORIES.items():
-        members = [p for p in publications if key in [p["category"], *p["secondary_categories"]]]
-        if not members:
+        if not any(key in [pub["category"], *pub["secondary_categories"]] for pub in publications):
             continue
-        members.sort(key=lambda pub: pub["category"] != key)
-        entries: list[Link] = [{"href": pub["canonical"], "label": pub["title"]} for pub in members[:3]]
         links: list[Link] = [{"href": href, "label": label} for href, label in resources]
         sections.append(f'''<section class="case-topic" id="{key}">
   <h2>{escape(heading)}</h2><p>{escape(description)}</p>
-  {link_list(entries, "case-topic-publications")}
   {link_list(links, "case-topic-resources") if links else ""}
+  <a class="case-topic-filter" data-case-topic="{key}" href="#latest">Browse {escape(CATEGORIES[key][0])} research</a>
 </section>''')
     return '<div class="case-topics">' + "\n".join(sections) + '</div>' if sections else ""
 
@@ -400,6 +430,8 @@ def category_html(publications: list[Publication]) -> str:
 METHODOLOGY = '''<section class="case-section case-method" id="methodology">
   <div class="case-section-heading"><h2>AI Research Methodology &amp; Testing Standards</h2>
   <p>We examine how AI systems are designed, how they behave in real workflows and what the available evidence supports.</p></div>
+  <details class="case-method-details">
+  <summary>How we test and report</summary>
   <div class="case-method-grid">
     <div><h3>Define the test</h3><p>We specify the question, workflow, system versions and success criteria. Hands-on evaluations record the relevant configurations, inputs and observed outcomes.</p></div>
     <div><h3>Verify the evidence</h3><p>We trace claims to primary documentation, papers and datasets. In architecture analysis, we distinguish documented system design from inferred implementation.</p></div>
@@ -407,6 +439,7 @@ METHODOLOGY = '''<section class="case-section case-method" id="methodology">
     <div><h3>Disclose relationships and corrections</h3><p>We identify funding or complimentary access when applicable and date meaningful revisions. Send evidence or corrections to <a href="mailto:info@sxf.si">info@sxf.si</a>.</p></div>
   </div>
   <p class="case-method-reference">See <a href="/about/">SXF / AI’s editorial standards</a> and the <a href="/research/google-ai-mode-vs-chatgpt-search/full-study/#protocol">published AI search audit protocol</a>.</p>
+  </details>
 </section>
 <section class="case-section case-partnership" id="collaborations">
   <div><h2>AI Research Partnerships &amp; Collaborations</h2></div>
@@ -423,7 +456,6 @@ def render_hub(publications: list[Publication], pages: list[list[Publication]], 
     heading = HEADING if number == 1 else f"AI Case Studies & Technical Research — Page {number}"
     crumb, breadcrumb_schema = breadcrumbs(path, f"Page {number}")
     page = pages[number - 1]
-    search = len(publications) > PAGE_SIZE
     record_map = {p["id"]: p for p in publications}
     featured = (sorted((p for p in publications if p.get("featured")), key=lambda p: p.get("featured", 0))
                 if number == 1 else [])
@@ -451,21 +483,38 @@ def render_hub(publications: list[Publication], pages: list[list[Publication]], 
         lead = f'<header class="case-page-heading"><h1>{escape(heading)}</h1>{html_link(HUB, "Back to the research hub", "case-text-action")}</header>'
     if featured:
         lead += f'''<section class="case-section case-featured" id="featured">
-  <div class="case-section-heading"><h2>Featured AI Research &amp; Case Studies</h2></div>
+  <div class="case-section-heading case-featured-heading"><h2>Featured AI Research &amp; Case Studies</h2></div>
   {"".join(featured_html(p, record_map) for p in featured)}
 </section>'''
     library = ''
     if page:
-        library = f'''<section class="case-section" id="latest">
-  <div class="case-section-heading"><h2>Latest AI Case Studies &amp; Technical Evaluations</h2>
-    <p>Browse the publication record by date.</p></div>
-  {search_form(publications) if search else ""}
+        featured_ids = {pub["id"] for pub in featured}
+        cards = [pub for pub in page if pub["id"] not in featured_ids]
+        count_suffix = f' · {len(featured)} featured above' if featured else ''
+        count = f'{len(publications)} {"publication" if len(publications) == 1 else "publications"}{count_suffix}'
+        index_data = ({"url": HUB + "publication-index.json"} if len(publications) > PAGE_SIZE
+                      else {"records": search_index(publications)})
+        payload = json.dumps(index_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        library = f'''<section class="case-section case-library" id="latest" data-view="grid">
+  <div class="case-section-heading"><h2 id="case-library-heading" tabindex="-1">Latest AI Case Studies &amp; Technical Evaluations</h2></div>
+  {search_form(publications)}
+  <div class="case-library-toolbar">
+    <p class="case-results-status" id="case-results-status" role="status">{count}</p>
+    {library_view_controls()}
+  </div>
   <div id="case-static-library">
-    <ol class="case-list">{"".join(publication_row(p) for p in page)}</ol>
+    <ol class="case-list">{"".join(publication_card(p) for p in cards)}</ol>
     {pagination(number, len(pages))}
   </div>
+  <ol class="case-list" id="case-results" hidden></ol>
+  <div class="case-empty" hidden><p>Try a different search or clear the current filters.</p>
+    <button class="case-text-action" type="button" data-case-reset>Clear filters</button>
+  </div>
+  <button class="case-more" type="button" hidden>Show more results</button>
+  <script type="application/json" id="case-publications" data-page-size="{PAGE_SIZE}">{payload}</script>
 </section>'''
-    tail = category_html(publications) + METHODOLOGY if number == 1 else ''
+    tail = (category_html(publications) + '<div class="case-institution">' + METHODOLOGY + '</div>'
+            if number == 1 else '')
     collection: dict = {"@type": "CollectionPage", "@id": absolute(path) + "#webpage",
                         "url": absolute(path), "name": heading, "description": description,
                         "inLanguage": "en", "isPartOf": {"@id": BASE + "/#website"},
@@ -483,7 +532,7 @@ def render_hub(publications: list[Publication], pages: list[list[Publication]], 
             ]})
     return document(title, description, path, graph, crumb + lead + library + tail,
                     social={"src": SOCIAL, "alt": "SXF / AI Research, with an architectural wireframe", "width": 1200, "height": 630},
-                    search=search)
+                    search=bool(page))
 
 
 def load_manuscript(root: Path, slug: str) -> list[Section]:
@@ -550,7 +599,8 @@ def search_index(publications: list[Publication]) -> list[dict]:
     return [{"path": p["canonical"], "title": p["title"], "abstract": p["abstract"],
              "date": p["published"], "type": p["type"], "category": CATEGORIES[p["category"]][0],
              "categories": [p["category"], *p["secondary_categories"]], "tags": p["tags"],
-             "authors": [a["name"] for a in p["authors"]]} for p in publications]
+             "authors": [a["name"] for a in p["authors"]], "featured": p.get("featured", 0),
+             "artwork": card_art(p)} for p in publications]
 
 
 def build(root: Path = ROOT, *, check: bool = False) -> None:
@@ -572,7 +622,7 @@ def build(root: Path = ROOT, *, check: bool = False) -> None:
         # Copy only assets declared on the published record. Draft source files
         # are never read from this Cloudflare-excluded subtree.
         assets = [link["href"] for field in ("evidence", "primary_sources") for link in pub.get(field, [])]
-        for art in (pub.get("cover"), pub.get("social")):
+        for art in (pub.get("cover"), pub.get("social"), pub.get("card_cover")):
             if art:
                 assets.append(art["src"])
         if "pdf" in pub:

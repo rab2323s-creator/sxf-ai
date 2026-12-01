@@ -1,4 +1,5 @@
 """Desktop, tablet and mobile layout smoke tests for the Research hub."""
+import json
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -95,8 +96,55 @@ def test_case_studies(browser, port):
         assert page.evaluate('document.activeElement.id === "case-main"')
         page.get_by_role("link", name="Browse publications", exact=True).click()
         assert page.evaluate('location.hash === "#latest"')
+        if name in {"mobile", "desktop"}:
+            verify_discovery_controls(page)
         page.close()
         print(f"PASS: case studies {name} has no horizontal overflow, loads imagery and supports keyboard navigation")
+
+
+    no_js = browser.new_page(java_script_enabled=False)
+    no_js.goto(url)
+    assert no_js.locator("#case-search").is_hidden()
+    links = no_js.locator("#latest h3 a, #featured h3 a").evaluate_all("(nodes) => nodes.map(node => node.href)")
+    assert links and len(set(links)) == len(links)
+    no_js.close()
+
+
+def verify_discovery_controls(page):
+    index = json.loads(page.locator("#case-publications").text_content())
+    records = index["records"] if "records" in index else page.request.get(page.url.split("/research/")[0] + index["url"]).json()
+    search = page.get_by_role("searchbox", name="Search publications")
+    search.wait_for()
+    status = page.locator("#case-results-status")
+    assert str(len(records)) in status.inner_text()
+    sort = page.get_by_role("combobox", name="Sort publications")
+    sort.select_option("featured")
+    expected = min(records, key=lambda record: record["featured"] or float("inf"))
+    shown = page.locator("#case-results h3")
+    assert shown.first.inner_text() == expected["title"]
+    assert page.locator("#featured").is_hidden()
+    page.get_by_role("button", name="List", exact=True).click()
+    assert page.locator(".case-library").get_attribute("data-view") == "list"
+    page.get_by_role("button", name="Grid", exact=True).click()
+    assert page.locator(".case-library").get_attribute("data-view") == "grid"
+
+    sort.select_option("oldest")
+    assert shown.first.inner_text() == min(records, key=lambda record: record["date"])["title"]
+    kind = records[0]["type"]
+    area = records[0]["categories"][0]
+    page.get_by_role("combobox", name="Publication type").select_option(kind)
+    page.locator(f'input[name=category][value="{area}"] + span').click()
+    matches = [record["title"] for record in records if record["type"] == kind and area in record["categories"]]
+    assert set(shown.all_text_contents()).issubset(matches)
+    assert str(len(matches)) in status.inner_text()
+    search.fill("test-no-publication-matches")
+    assert status.inner_text() == "0 publications"
+    page.get_by_role("button", name="Clear filters").click()
+    assert page.get_by_role("searchbox").evaluate("(el) => el === document.activeElement")
+    if any(record["featured"] for record in records):
+        assert page.locator("#featured").is_visible()
+    assert page.url.endswith("#latest")
+    print("PASS: live search, catalog counts, filters, sorting, view switching and reset")
 
 
 if __name__ == "__main__":

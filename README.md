@@ -45,6 +45,10 @@ Visit [sxf.si](https://sxf.si) to explore the platform, research, and interactiv
 self-canonical article or generate a new HTML publication at
 `/research/case-studies/<slug>/`. Use a positive `featured` rank to select and
 order the featured studies. Omit the ranking to list a study in the archive only.
+Add an optional `card_cover` with the same fields as `cover` to supply
+editorial artwork for the library without replacing the publication’s own
+artwork. The library derives its research areas, publication types, counts
+and search index from published records.
 
 For a new HTML publication, supply its sections as a JSON list of objects with
 `heading` and `paragraphs` fields in
