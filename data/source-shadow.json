@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T02:47:18.304762Z",
+  "updated_at": "2026-12-02T11:48:52.449186Z",
   "retention_days": 14,
   "max_items_per_source": 50,
   "max_rejected_items_per_source": 20,
@@ -12,7 +12,7 @@
     "archive_counts": {
       "OpenAI": 185,
       "Google AI": 30,
-      "Hugging Face": 71,
+      "Hugging Face": 73,
       "GitHub": 113,
       "Google Research": 19,
       "Anthropic": 4,
@@ -23,7 +23,7 @@
     "current_counts": {
       "OpenAI": 7,
       "Google AI": 2,
-      "Hugging Face": 2,
+      "Hugging Face": 4,
       "GitHub": 6,
       "Google Research": 1,
       "Anthropic": 0,
@@ -38,11 +38,11 @@
         "fetch_failure": false,
         "parsed_candidate_count": 1434,
         "relevance_accepted_count": 1434,
-        "quality_accepted_count": 102,
-        "accepted_candidate_count": 102,
-        "rejected_candidate_count": 1332,
+        "quality_accepted_count": 100,
+        "accepted_candidate_count": 100,
+        "rejected_candidate_count": 1334,
         "duplicate_count": 2,
-        "age_rejection_count": 1330,
+        "age_rejection_count": 1332,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
         "publish_count": 7,
@@ -52,7 +52,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "Google AI": {
@@ -75,7 +75,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "Hugging Face": {
@@ -91,14 +91,14 @@
         "age_rejection_count": 887,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 2,
+        "publish_count": 4,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "GitHub": {
@@ -121,7 +121,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "Google Research": {
@@ -144,7 +144,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "Anthropic": {
@@ -167,7 +167,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -192,7 +192,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "xAI": {
@@ -215,7 +215,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       },
       "Microsoft": {
@@ -238,7 +238,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-02T02:46:39.620909Z",
+        "last_successful_fetch": "2026-12-02T11:48:08.067943Z",
         "errors": []
       }
     },

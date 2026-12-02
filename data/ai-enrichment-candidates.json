@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "ebb2204a650f90a176d45235eba8ec886d8e26110e72ca4ea823f0700d74747a",
-  "candidate_count": 2,
+  "snapshot_hash": "dad369ea19acaedba40848388e124207a9ee16aa2f305e0d2af00faf46425021",
+  "candidate_count": 3,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -619,6 +619,77 @@
     },
     {
       "rank": 2,
+      "signal_slug": "ai2-olmicro-hybrid-models",
+      "signal_url": "https://sxf.si/signals/ai2-olmicro-hybrid-models/",
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "source": "Hugging Face",
+      "category": "Tools",
+      "published": "2026-11-30T16:17:39Z",
+      "priority_score": 136,
+      "evidence_hash": "c1537f221dfec594bc6ad3f65b0f20acbfeeecb00a2d7797b2f199ba18625056",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "signal_url": "https://sxf.si/signals/ai2-olmicro-hybrid-models/",
+          "source": "Hugging Face",
+          "published": "2026-11-30T16:17:39Z",
+          "category": "Tools",
+          "tags": [],
+          "summary": "Ai2 introduced Olmicro on November 30 as a controlled suite of five small base language models for research. The release couples a hybrid recurrent-attention design with intermediate checkpoints, training states and code. Its value lies in reproducible experiments and long-context memory trade-offs, rather than a promise to replace a finished instruction-tuned assistant.",
+          "signal_score": 46,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://huggingface.co/blog/allenai/olmicro"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 3,
       "signal_slug": "github-copilot-code-review-billing-december-2026",
       "signal_url": "https://sxf.si/signals/github-copilot-code-review-billing-december-2026/",
       "title": "Copilot code review billing will default to the organization",
