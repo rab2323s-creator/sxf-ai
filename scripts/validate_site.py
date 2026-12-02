@@ -522,7 +522,7 @@ def validate_model_pricing_catalog():
 
         previous_end = None
         open_ended_seen = False
-        covers_verified_date = False
+        covers_model_verification = False
         for index, period in enumerate(schedule):
             try:
                 start = datetime.fromisoformat(period["start"]).date()
@@ -563,11 +563,11 @@ def validate_model_pricing_catalog():
                 if any(field in period for field in ("input", "cached_input", "output")):
                     fail(f"{model_id}: non-token pricing must not use token price fields")
 
-            if start <= verified_date and (end is None or verified_date <= end):
-                covers_verified_date = True
+            if start <= model_verified_date and (end is None or model_verified_date <= end):
+                covers_model_verification = True
 
-        if calculator_eligible and not covers_verified_date:
-            fail(f"{model_id}: no Standard pricing period covers source_verified={verified}")
+        if calculator_eligible and not covers_model_verification:
+            fail(f"{model_id}: no Standard pricing period covers verified_at={model_verified}")
 
         long_context = model.get("pricing", {}).get("long_context")
         if long_context:
