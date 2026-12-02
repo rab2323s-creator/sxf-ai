@@ -10,6 +10,9 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+MODEL_COUNT=len(json.loads((ROOT / "data/model-pricing.json").read_text())["models"])
+# Preserve the 100-model budget and cap each added model's uncompressed HTML and JSON.
+INITIAL_BYTES_LIMIT=(800 + max(0, MODEL_COUNT - 100) * 6) * 1024
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
@@ -47,7 +50,7 @@ try:
             assert not history_requests, "History must not load before the user approaches its section"
             assert any(r.url.endswith("/data/model-pricing.json") for r in initial_requests)
             initial_bytes = sum(r.sizes()["responseBodySize"] for r in initial_requests)
-            assert 0 < initial_bytes < 800 * 1024, (width, initial_bytes)
+            assert 0 < initial_bytes < INITIAL_BYTES_LIMIT, (width, initial_bytes)
             if width in (320, 1440) and os.environ.get("SXF_AXE_SCRIPT"):
                 page.add_script_tag(path=os.environ["SXF_AXE_SCRIPT"])
                 violations=page.evaluate("""async () => (await axe.run('#pricing-main', {
@@ -124,7 +127,7 @@ try:
         page = browser.new_page(java_script_enabled=False)
         page.goto(url, wait_until="domcontentloaded")
         assert page.get_by_role("table").count() == 1
-        assert page.locator("[data-pricing-row]").count() == 100
+        assert page.locator("[data-pricing-row]").count() == MODEL_COUNT
         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://sxf.si/models/pricing/"
         page = browser.new_page()
         page.clock.set_fixed_time(datetime(2026, 11, 30, tzinfo=timezone.utc))
