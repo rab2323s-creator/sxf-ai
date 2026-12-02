@@ -1165,6 +1165,327 @@
         "reviewed_by": null,
         "reviewed_at": null
       }
+    },
+    {
+      "candidate_id": "cand_alibaba_qwen4_max",
+      "detected_at": "2026-12-02T14:57:15Z",
+      "provider": "Alibaba Cloud",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "qwen4-max",
+        "display_name": "Qwen4 Max"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "qwen4-max",
+        "model": "Qwen4 Max",
+        "provider": "Alibaba Cloud",
+        "family": "Qwen4",
+        "context_window": 1000000,
+        "thinking_max_output": 262144,
+        "non_thinking_max_output": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "reasoning",
+          "coding",
+          "tool-use",
+          "vision",
+          "video"
+        ],
+        "lifecycle": {
+          "status": "current"
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "qwen4-max"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "unapproved_regional_observation": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "currency": "USD",
+              "meter": "tokens",
+              "quantity": 1000000,
+              "service_tier": "Standard",
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+              "regions": [
+                {
+                  "scope": "Global",
+                  "endpoints": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)",
+                    "Japan (Tokyo)",
+                    "Hong Kong (China)"
+                  ],
+                  "input": "1.413",
+                  "output": "4.24"
+                },
+                {
+                  "scope": "International",
+                  "endpoints": [
+                    "Singapore"
+                  ],
+                  "input": "1.5",
+                  "output": "4.5"
+                },
+                {
+                  "scope": "Virginia",
+                  "endpoints": [
+                    "US (Virginia)"
+                  ],
+                  "input": "1.5",
+                  "output": "4.5"
+                },
+                {
+                  "scope": "China",
+                  "endpoints": [
+                    "China (Beijing)"
+                  ],
+                  "input": "1.413",
+                  "output": "4.24"
+                }
+              ]
+            }
+          }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1000000
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-02T14:57:15Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-02T14:55:58Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-02T14:56:42Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Qwen4 Max Preview was retired on November 25 and routes at the stable model's rate. Do not publish a second model for it.",
+          "Output limits differ by thinking mode. Explicit cache, implicit cache and Batch need separate field-level review. Each scope and mode needs its own confirmed rate."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_alibaba_qwen35_tier_review",
+      "detected_at": "2026-12-02T14:56:41Z",
+      "provider": "Alibaba Cloud",
+      "canonical_model_id": "qwen3.5-397b-a17b",
+      "change_type": "price_change",
+      "observed_identity": {
+        "provider_native_id": "qwen3.5-397b-a17b",
+        "display_name": "Qwen3.5-397B-A17B"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "qwen3.5-397b-a17b",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "qwen3.5-397b-a17b",
+        "model": "Qwen3.5-397B-A17B",
+        "provider": "Alibaba Cloud"
+      },
+      "diff": {
+        "pricing": {
+          "before": {
+            "low_band_max_tokens": 131072,
+            "upper_band_max_tokens": 262144
+          },
+          "after": {
+            "unapproved_regional_observation": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "documented_low_band_max_tokens": 128000,
+              "documented_upper_band_max_tokens": 256000,
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-02T14:56:41Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-02T14:55:58Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "The central rate guide states K is decimal. The model detail uses 128K and 256K notation; published input/context limits are separate.",
+          "Preserve the older observed contract and verify exact billing thresholds before reapproving current rates.",
+          "Observed amounts match the stored Global, Singapore and Beijing list rates. A dated billing change was not established."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_alibaba_qwen38_max_rate_review",
+      "detected_at": "2026-12-02T14:56:39Z",
+      "provider": "Alibaba Cloud",
+      "canonical_model_id": "qwen3.8-max",
+      "change_type": "source_issue",
+      "observed_identity": {
+        "provider_native_id": "qwen3.8-max",
+        "display_name": "Qwen3.8 Max"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "qwen3.8-max",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "qwen3.8-max",
+        "model": "Qwen3.8 Max",
+        "provider": "Alibaba Cloud"
+      },
+      "diff": {
+        "provenance": {
+          "before": "2026-10-06",
+          "after": {
+            "observed_at": "2026-12-02"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-02T14:56:39Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-02T14:55:58Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Frankfurt Global and Virginia Global show USD 1.650 input, 0.206 implicit cache input and 4.951 output per million tokens.",
+          "Singapore and Virginia US routing show different list rates. Explicit Cache creation and read are separate dimensions.",
+          "Verify the observation and approved scope before refreshing the canonical record."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_alibaba_qwen3_coder_next_source_review",
+      "detected_at": "2026-12-02T14:57:10Z",
+      "provider": "Alibaba Cloud",
+      "canonical_model_id": "qwen3-coder-next",
+      "change_type": "source_issue",
+      "observed_identity": {
+        "provider_native_id": "qwen3-coder-next",
+        "display_name": "Qwen3-Coder-Next"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "qwen3-coder-next",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "qwen3-coder-next",
+        "model": "Qwen3-Coder-Next",
+        "provider": "Alibaba Cloud"
+      },
+      "diff": {
+        "source_issue": {
+          "before": null,
+          "after": "Model detail resolves to the directory; the current main price table does not list the exact ID."
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-02T14:56:42Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-02T14:55:58Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-02T14:56:41Z"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+          "source_type": "official_model_card",
+          "retrieved_at": "2026-12-02T14:57:10Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Archived release notes and the Apache 2.0 checkpoint establish distinct hosted and downloadable records.",
+          "Verify current hosted availability and replacement sources. Source absence alone does not establish retirement."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
     }
   ]
 }

@@ -9,7 +9,7 @@ import json
 from html import escape
 
 
-def page_header(active=""):
+def page_header(active="", *, brand_aria_label="SXF AI home"):
     links = [
         ("/models/", "Models", "models"),
         ("/compare/", "Compare", "compare"),
@@ -22,25 +22,28 @@ def page_header(active=""):
         ("/brief/", "Brief", "brief"),
         ("/about/", "About", "about"),
     ]
+    brand_label = f' aria-label="{escape(brand_aria_label, quote=True)}"' if brand_aria_label else ""
     nav_parts = []
     for href, label, key in links:
         current = ' aria-current="page"' if key == active else ""
         nav_parts.append(f'<a href="{href}"{current}>{label}</a>')
     nav = "".join(nav_parts)
     return f'''<header class="site-header"><div class="header-inner">
-      <a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+      <a class="brand" href="/"{brand_label}><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
       <nav class="top-nav" aria-label="Primary navigation">{nav}</nav>
       <div class="header-status"><span class="pulse-dot"></span>LIVE</div>
     </div></header>'''
 
 
-def page_footer(home=False, *, contact_aria_label: str | None = "Email SXF at info@sxf.si"):
+def page_footer(home=False, *, contact_aria_label: str | None = "Email SXF at info@sxf.si",
+                brand_aria_label="SXF AI home"):
     attribution_url = "https://vivamediacreative.com/labs/" if home else "/about/#origin-title"
+    brand_label = f' aria-label="{escape(brand_aria_label, quote=True)}"' if brand_aria_label else ""
     contact_label = f' aria-label="{escape(contact_aria_label)}"' if contact_aria_label else ""
     return f'''<footer class="footer shell">
       <div class="footer-main">
         <div class="footer-identity">
-          <a class="brand footer-brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+          <a class="brand footer-brand" href="/"{brand_label}><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
           <p class="footer-statement">AI intelligence,<br><span>mapped in motion.</span></p>
           <p class="footer-description">Primary-source signals, model intelligence, expert guides and research context — organized for fast understanding.</p>
           <a class="footer-contact" href="mailto:info@sxf.si"{contact_label}><span class="footer-contact-dot" aria-hidden="true"></span><span class="footer-contact-label">CONTACT</span><strong>info@sxf.si</strong><b aria-hidden="true">↗</b></a>

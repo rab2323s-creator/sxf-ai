@@ -5880,6 +5880,16 @@ def provider_index_html(items):
 
 
 def provider_page_html(provider, items):
+    if provider == "Alibaba Cloud":
+        from alibaba_cloud_provider_page import render
+        return render(
+            [model for model in MODEL_PRICING_CATALOG["models"] if model["provider"] == provider],
+            currency=MODEL_PRICING_CATALOG["currency"],
+            base=BASE_URL, head=render_page_head, header=render_page_header, footer=render_page_footer,
+            history=load_model_history(), evaluations=MODEL_EVALUATION_CATALOG,
+            comparisons=MODEL_COMPARISON_CATALOG["comparisons"], signals=items,
+            is_approved=is_approved_indexable_signal,
+        )
     if provider == "Runway":
         from runway_provider_page import enrich_runway_provider
         models = [model for model in MODEL_PRICING_CATALOG["models"] if model["provider"] == "Runway"]
@@ -11655,6 +11665,9 @@ def build_discovery_pages(items, current_items):
     pricing_deep_dive_link = '<aside class="shell related-guide" aria-label="Anthropic API pricing guide"><a href="/guides/anthropic-api-pricing/">Anthropic API pricing: Claude prompt caching, Batch discounts and SXF cost lab</a></aside>'
     if '/guides/anthropic-api-pricing/' not in pricing_reference_page:
         pricing_reference_page = pricing_reference_page.replace("</main>", pricing_deep_dive_link + "</main>", 1)
+    qwen_pricing_link = ('<aside class="shell related-guide"><a href="/providers/alibaba-cloud/#cost-lab">'
+                         'Qwen Workload Cost Lab: compare Model Studio regions and request-length tiers</a></aside>')
+    pricing_reference_page = pricing_reference_page.replace("</main>", qwen_pricing_link + "\n</main>", 1)
     (PRICING_DIR / "index.html").write_text(pricing_reference_page, encoding="utf-8")
     (GUIDES_DIR / "index.html").write_text(guides_index_html(items, current_items), encoding="utf-8")
     from ai_receptionist_guide import guide_html as render_receptionist_guide

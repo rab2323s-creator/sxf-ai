@@ -1,0 +1,313 @@
+(function (root) {
+  "use strict";
+
+  const policy = typeof module === "object" && module.exports
+    ? require("../../assets/pricing-policy.js")
+    : root.SXFPricing;
+  const writeKinds = [
+    ["cache_write", "Cache write"], ["cache_write_5m", "5-minute write"],
+    ["cache_write_1h", "1-hour write"], ["cache_write_12h", "12-hour write"],
+  ];
+  const error = message => ({ok: false, message});
+  const finiteCount = count => Number.isSafeInteger(count) && count >= 0;
+  const modelDate = (model, mode) => mode === "Standard"
+    ? model.pricing?.tiered?.verified_at || model.provenance?.verified_at
+    : model.service_tiers?.[mode]?.observed_at;
+
+  function endpoints(model, reference = {}) {
+    const scoped = policy.scopesFor(model);
+    const groups = scoped.length ? scoped : reference.standard_scope && reference.standard_regions?.length
+      ? [{scope: reference.standard_scope, regions: reference.standard_regions}] : [];
+    return groups.flatMap(({scope, regions}) => regions.map(region => ({scope, region})));
+  }
+
+  function billingModes(model, endpoint) {
+    return policy.serviceTiersFor(model).filter(mode => mode === "Standard" || endpoint.scope === "Global");
+  }
+
+  function quote(model, reference, workload, today = policy.utcToday()) {
+    const {requests, input, output, cached, cacheWrite, cacheWriteKind, endpoint, mode, recorded, budget} = workload;
+    if (!model || !policy.canQuoteTokens(model)) return error("No compatible approved token contract.");
+    if (!endpoint || !endpoints(model, reference).some(row => row.scope === endpoint.scope && row.region === endpoint.region)) {
+      return error("This endpoint and scope have no approved contract for the model.");
+    }
+    if (!billingModes(model, endpoint).includes(mode)) return error("The selected billing mode is unavailable at this endpoint.");
+    if (![requests, input, output, cached, cacheWrite].every(finiteCount) ||
+        !Number.isSafeInteger(input + output)) return error("Enter non-negative whole request and token counts.");
+    if (cacheWrite > input || cached > input - cacheWrite) return error("Cache hits and writes must fit inside the total input.");
+    if (input === 0 && (requests > 0 || output > 0)) return error("A request requires at least one input token.");
+    if (budget !== null && (!Number.isFinite(budget) || budget < 0)) return error("Enter a non-negative budget.");
+    if (!Number.isSafeInteger(model.context_window) || !Number.isSafeInteger(model.max_output)) {
+      return error("The model lacks published limits for validating this workload.");
+    }
+    if (reference.max_input && input > reference.max_input) return error("Input exceeds the documented thinking-mode input limit.");
+    if (mode === "Standard" && model.pricing?.long_context) {
+      const rule = model.pricing.long_context;
+      const applies = input > Number(rule.threshold_input_tokens) ||
+        (input === Number(rule.threshold_input_tokens) && (rule.condition || "").includes("at or above"));
+      if (applies && [cached && "cached_input", cacheWrite && cacheWriteKind, "input", "output"]
+        .filter(Boolean).some(dimension => typeof rule.multipliers?.[dimension] !== "number")) {
+        return error("The long-context contract lacks a multiplier for a requested billing dimension.");
+      }
+    }
+
+    const observed = modelDate(model, mode);
+    const date = recorded ? workload.date || observed : today;
+    if (!observed || observed > today || !date || date > today) return error("No verified rate date is available.");
+    if (recorded && mode === "Standard" && model.pricing?.tiered && date !== observed) {
+      return error("Undated tier snapshot. Use its recorded verification date.");
+    }
+    if (recorded && mode !== "Standard" && date !== observed) {
+      return error("No service-tier observation for the selected recorded date.");
+    }
+    if (policy.reviewDue(model, date, observed)) {
+      return error(recorded ? "No rate verified for the same recorded date." :
+        "Current estimate withheld. The catalog rate needs reverification. Select Recorded observation to reproduce the dated example.");
+    }
+    if (!recorded && mode === "Standard" && reference.tier_ceiling_conflict) {
+      const {recorded: oldCeiling} = reference.tier_ceiling_conflict;
+      const scoped = policy.scopesFor(model).find(group => group.scope === endpoint.scope);
+      if (scoped?.tiers.some(tier => tier.max_input_tokens === oldCeiling)) {
+        return error("Current estimate withheld. The catalog and provider document different tier boundaries.");
+      }
+    }
+    if (!requests && !input && !output) {
+      return {ok: true, noWorkload: true, monthly: 0, daily: 0, annual: 0};
+    }
+    const result = policy.tokenQuote(model, {
+      today, date, scope: endpoint.scope, serviceTier: mode,
+      input: input - cached - cacheWrite, cached, cacheWrite, cacheWriteKind, output,
+    });
+    if (!result.ok) return result;
+    const monthly = result.total * requests;
+    const annual = monthly * 12;
+    if (!Number.isFinite(annual)) return error("Volume exceeds the numeric range for this estimate.");
+    const capacity = budget !== null && result.total > 0 ? Math.floor(budget / result.total) : null;
+    return {
+      ...result, date, observed, recorded, monthly, annual, daily: monthly / 30,
+      capacity: Number.isSafeInteger(capacity) ? capacity : null,
+    };
+  }
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = {billingModes, endpoints, modelDate, quote};
+    return;
+  }
+
+  const container = document.querySelector("[data-qwen-lab]");
+  const data = document.querySelector("#qwen-catalog");
+  if (!policy || !container || !data) return;
+  const {models, currency, reference} = JSON.parse(data.textContent);
+  const modelById = new Map(models.map(model => [model.model_id, model]));
+  const form = container.querySelector("form");
+  const results = container.querySelector("[data-quote-results]");
+  const status = container.querySelector("[data-quote-status]");
+  const copySummary = container.querySelector("[data-copy-summary]");
+  const currentModel = () => modelById.get(form.elements.model.value);
+  const currentEndpoint = () => {
+    const model = currentModel();
+    return endpoints(model, reference[model?.model_id])[Number(form.elements.region.value)];
+  };
+  const names = new Intl.NumberFormat("en-US");
+  const formatter = currency ? new Intl.NumberFormat("en-US", {
+    style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 8,
+  }) : null;
+  const money = value => value > 0 && value < 0.00000001
+    ? "< " + formatter.format(0.00000001) : formatter.format(value);
+
+  function node(tag, value) {
+    const element = document.createElement(tag);
+    if (value !== undefined) element.textContent = value;
+    return element;
+  }
+
+  function setModes() {
+    const field = form.elements.mode;
+    const old = field.value;
+    const endpoint = currentEndpoint();
+    field.replaceChildren(...(endpoint ? billingModes(currentModel(), endpoint) : [])
+      .map(value => new Option(value === "Standard" ? "Standard pay-as-you-go" : value, value)));
+    if ([...field.options].some(option => option.value === old)) field.value = old;
+    const prices = currentModel()?.pricing || {};
+    const service = currentModel()?.service_tiers?.[field.value];
+    const bands = service ? [...service.bands, ...(service.scheduled?.bands || [])].map(band => band.rates) :
+      [...(prices.standard || []), ...(prices.tiered?.scopes || []).flatMap(group => group.tiers)];
+    const writes = writeKinds.filter(([key]) => bands.some(band => typeof band[key] === "number"));
+    for (const label of form.querySelectorAll("[data-write], [data-write-kind]")) label.hidden = !writes.length;
+    form.elements.cacheWriteKind.replaceChildren(...writes.map(([key, label]) => new Option(label, key)));
+    form.elements.cacheWrite.disabled = !writes.length;
+    if (!writes.length) form.elements.cacheWrite.value = "0";
+  }
+
+  function setEndpoints(preferred) {
+    const model = currentModel();
+    const options = endpoints(model, reference[model?.model_id]);
+    form.elements.region.replaceChildren(...options.map(({scope, region}, index) =>
+      new Option(scope + " · " + region, index)));
+    const same = options.findIndex(item => preferred && preferred.scope === item.scope && preferred.region === item.region);
+    if (same >= 0) form.elements.region.value = same;
+    setModes();
+  }
+
+  function resultCard(model, result, workload) {
+    const card = node("article");
+    card.className = "qwen-result";
+    card.append(node("h4", model.model));
+    if (!result.ok) {
+      card.append(node("p", result.message));
+      return card;
+    }
+    if (result.noWorkload) {
+      card.append(node("p", "Zero requests and tokens · " + money(0) + " in projected usage."));
+      return card;
+    }
+
+    const main = node("p", money(result.monthly) + " " + currency);
+    main.className = "qwen-estimated-cost";
+    card.append(main, node("p", "Estimated per month · " + names.format(workload.requests) + " requests"),
+      node("p", names.format(workload.input) + " input · " + names.format(workload.output) + " output tokens per request"));
+    const costs = [
+      ["Per request", money(result.total)], ["Daily average", money(result.daily)], ["Annual", money(result.annual)],
+      ["Uncached input / month", money(result.inputCost * workload.requests)],
+      ["Output / month", money(result.outputCost * workload.requests)],
+    ];
+    if (workload.cached) costs.push(["Cache hits / month", money(result.cachedCost * workload.requests)]);
+    if (workload.cacheWrite) costs.push(["Cache writes / month", money(result.cacheWriteCost * workload.requests)]);
+    if (result.capacity !== null) costs.push(["Requests within budget", names.format(result.capacity)]);
+    const breakdown = node("dl");
+    for (const [label, value] of costs) {
+      const row = node("div");
+      row.append(node("dt", label), node("dd", value));
+      breakdown.append(row);
+    }
+    card.append(breakdown);
+    card.append(node("p", (result.recorded ? "Recorded estimate" : "Current eligible estimate") +
+      " · " + result.date + " · " + workload.mode + " · " + workload.endpoint.region + " · " + result.label));
+    const basis = model.pricing_basis.display_unit || ("per " + names.format(model.pricing_basis.quantity) + " tokens");
+    const dimensions = "Input " + money(result.rates.input) + " · Output " + money(result.rates.output) +
+      (workload.cached ? " · Cache hit " + money(result.rates.cached_input) : "") +
+      (workload.cacheWrite ? " · Cache write " + money(result.rates[workload.cacheWriteKind]) : "");
+    card.append(node("p", dimensions + " " + currency + " " + basis + " · verified " + result.observed));
+    if (result.sourceUrl) {
+      const source = node("a", "Official billing evidence");
+      source.href = result.sourceUrl;
+      card.append(source);
+    }
+    return card;
+  }
+
+  function calculate() {
+    results.replaceChildren();
+    copySummary.hidden = true;
+    if (!form.checkValidity()) {
+      status.textContent = "Check the highlighted workload inputs before estimating.";
+      return;
+    }
+    const primary = currentModel();
+    if (!formatter || !primary) {
+      status.textContent = "No cataloged models with a supported billing currency are available.";
+      return;
+    }
+    const fields = form.elements;
+    const workload = {
+      endpoint: currentEndpoint(), mode: fields.mode.value, recorded: fields.dateMode.value === "recorded",
+      requests: fields.requests.valueAsNumber, input: fields.input.valueAsNumber, output: fields.output.valueAsNumber,
+      cached: fields.cached.valueAsNumber, cacheWrite: fields.cacheWrite.valueAsNumber,
+      cacheWriteKind: fields.cacheWriteKind.value, budget: fields.budget.value ? fields.budget.valueAsNumber : null,
+    };
+    const secondary = modelById.get(fields.compare.value);
+    if (secondary === primary) {
+      status.textContent = "Choose a different model for comparison.";
+      return;
+    }
+    if (workload.recorded) {
+      const firstDate = modelDate(primary, workload.mode);
+      const secondDate = secondary && modelDate(secondary, workload.mode);
+      workload.date = firstDate && secondDate && firstDate < secondDate ? secondDate : firstDate;
+    }
+    const first = quote(primary, reference[primary.model_id] || {}, workload);
+    results.append(resultCard(primary, first, workload));
+    if (secondary) {
+      const second = quote(secondary, reference[secondary.model_id] || {}, workload);
+      results.append(resultCard(secondary, second, workload));
+      if (first.ok && second.ok && !first.noWorkload && !second.noWorkload &&
+          first.date === second.date && first.monthly !== second.monthly) {
+        const lower = first.monthly < second.monthly ? primary.model : secondary.model;
+        const savings = money(Math.abs(first.monthly - second.monthly));
+        results.append(node("p", lower + " estimates " + savings + " less per month for this request shape and billing scope."));
+      } else if (!first.ok || !second.ok) {
+        results.append(node("p", "A comparable estimate requires both models to support the same endpoint, rate date and billing dimensions."));
+      }
+    }
+    status.textContent = first.ok ? "Estimate updated." : "Primary estimate unavailable.";
+    copySummary.hidden = !navigator.clipboard || !results.querySelector(".qwen-estimated-cost");
+  }
+
+  function loadExample() {
+    const eligible = [...form.elements.model.options].map(option => modelById.get(option.value));
+    const tiered = eligible.find(model => policy.scopesFor(model).length);
+    const flat = eligible.find(model => !policy.scopesFor(model).length && endpoints(model, reference[model.model_id]).length);
+    const primary = tiered || flat || currentModel();
+    if (!primary) return;
+    form.elements.model.value = primary.model_id;
+    const shared = endpoints(primary, reference[primary.model_id]).find(row =>
+      flat && flat !== primary && endpoints(flat, reference[flat.model_id]).some(item =>
+        row.scope === item.scope && row.region === item.region));
+    setEndpoints(shared);
+    form.elements.compare.value = shared ? flat.model_id : "";
+    form.elements.mode.value = "Standard";
+    form.elements.dateMode.value = "recorded";
+    for (const [key, value] of Object.entries({input: 4000, output: 800, requests: 10000, cached: 0, cacheWrite: 0, budget: ""})) {
+      form.elements[key].value = value;
+    }
+    calculate();
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate();
+  });
+  form.elements.model.addEventListener("change", () => setEndpoints());
+  form.elements.region.addEventListener("change", setModes);
+  form.elements.mode.addEventListener("change", setModes);
+  form.addEventListener("input", () => {
+    if (results.childElementCount) {
+      results.replaceChildren();
+      copySummary.hidden = true;
+      status.textContent = "Workload changed. Estimate cost to update the results.";
+    }
+  });
+  container.querySelector("[data-worked-example]").addEventListener("click", loadExample);
+  container.querySelector("[data-currency]").textContent = currency ? "(" + currency + ")" : "";
+  for (const row of document.querySelectorAll("[data-rate-check][data-interval]")) {
+    const age = Date.parse(policy.utcToday()) - Date.parse(row.dataset.rateCheck);
+    row.textContent = age < 0 || age >= Number(row.dataset.interval) * 86400000
+      ? "Reverification due" : "Within catalog review window";
+  }
+
+  const copyStatus = node("span");
+  copyStatus.setAttribute("role", "status");
+  copySummary.after(copyStatus);
+  async function copy(value, target) {
+    try {
+      await navigator.clipboard.writeText(value);
+      target.textContent = "Copied.";
+    } catch {
+      target.textContent = "Clipboard unavailable. Select the text to copy it.";
+    }
+  }
+  if (navigator.clipboard) {
+    copySummary.addEventListener("click", () => copy(results.innerText, copyStatus));
+    for (const button of document.querySelectorAll("[data-copy]")) {
+      const target = document.getElementById(button.dataset.copy);
+      const feedback = node("span");
+      feedback.setAttribute("role", "status");
+      button.after(feedback);
+      button.hidden = false;
+      button.addEventListener("click", () => copy(target.textContent, feedback));
+    }
+  }
+  document.querySelector("[data-lab-fallback]").hidden = true;
+  container.hidden = false;
+  loadExample();
+})(typeof window !== "undefined" ? window : globalThis);

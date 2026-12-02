@@ -249,6 +249,10 @@ jobs:
         run: |
           python scripts/build_pricing_api.py
           python scripts/build_pricing_api.py --check
+      - name: Verify Alibaba Cloud provider regeneration and workload quote policy
+        run: |
+          python tests/test_alibaba_cloud_provider.py
+          node tests/test_alibaba_cloud_cost_lab.cjs
       - name: Validate generated site
         run: python scripts/validate_site.py
       - name: Confirm current source checks and historical ledger baselines
