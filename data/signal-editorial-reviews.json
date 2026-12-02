@@ -9906,6 +9906,622 @@
         "alt": "Editorial diagram of Google Fuse showing a simulated social event, a partial user narrative and an assistant response with an observer-information boundary.",
         "caption": "Observer information ≠ assistant information"
       }
+    },
+    "granite-docling-v2-500m-vs-2b": {
+      "reviewed_at": "2026-12-02",
+      "sxf_published_at": "2026-12-02",
+      "seo_title": "Granite Docling V2: 500M vs 2B, OCR and Benchmarks",
+      "h1": "Granite Docling V2: 500M vs 2B for PDF parsing, OCR and RAG",
+      "meta_description": "Compare Granite Docling V2 500M and 2B: DocLang, OCR accuracy, H100 throughput, local deployment, licensing and a practical PDF-to-RAG evaluation plan.",
+      "source_name": "IBM Granite / Hugging Face",
+      "primary_source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "sources": [
+        "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+        "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+        "https://arxiv.org/abs/2611.37727",
+        "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+        "https://docling.ai/benchmarks/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "IBM's November 30 release introduces two Apache-2.0 document conversion models, Granite Docling V2 500M and 2B. They generate DocLang from page images, retaining structure for downstream extraction. The decisive trade-off is not simply model size: throughput, document complexity, structural accuracy and the cost of correcting errors determine which checkpoint belongs in a production ingestion pipeline.",
+      "keywords": [
+        "Granite Docling V2",
+        "Granite Docling V2 500M",
+        "Granite Docling V2 2B",
+        "Docling OCR",
+        "PDF parsing",
+        "DocLang",
+        "document conversion",
+        "PDF to JSON RAG"
+      ],
+      "longtail_keywords": [
+        "Granite Docling V2 500M vs 2B benchmark",
+        "Granite Docling V2 vs Nemotron 3.5 Parse",
+        "how to convert PDF to JSON with Docling",
+        "Granite Docling V2 local inference requirements",
+        "DocLang vs OCR for RAG"
+      ],
+      "search_intent": "Technical and informational comparison with deployment evaluation intent: select a model, interpret benchmark scores, estimate throughput and plan structured document ingestion.",
+      "search_questions": [
+        "What is Granite Docling V2?",
+        "Which model is better for large PDF collections?",
+        "What does the benchmark actually measure?",
+        "What is DocLang and how is it different from OCR?",
+        "How can developers run the models locally?",
+        "What does open licensing mean for cost?"
+      ],
+      "editorial": {
+        "what_changed": "IBM released two page-to-DocLang checkpoints on November 30, with a choice between adaptive high-throughput conversion and a larger accuracy-oriented model.",
+        "why_it_matters": "Structured document ingestion can retain the relationship between a table heading, cell and source page rather than treating every document as a stream of unrelated text.",
+        "what_to_verify": "Compare the same page set and output validation criteria; measure layout, field correctness, tail latency, failed pages and total review cost before selecting a deployment."
+      },
+      "evidence": [
+        {
+          "label": "Release date",
+          "fact": "IBM announced the family on November 30, 2026; its technical report is dated November 27.",
+          "source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "label": "Checkpoint scope",
+          "fact": "The 500M model has 0.54B model parameters and 0.58B including its draft heads.",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+        },
+        {
+          "label": "Larger checkpoint",
+          "fact": "IBM counts 2.2B for the core model, 2.48B with its separate output head and 2.68B for all checkpoint weights.",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        },
+        {
+          "label": "Structured format",
+          "fact": "DocLang records document elements, page positions and reading order.",
+          "source": "https://arxiv.org/abs/2611.37727"
+        },
+        {
+          "label": "License",
+          "fact": "Both checkpoints use Apache 2.0.",
+          "source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "label": "Evaluation set",
+          "fact": "The model card pools content similarity across 20,502 pages in ten datasets; unreadable converted outputs receive zero.",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+        },
+        {
+          "label": "Deployment paths",
+          "fact": "IBM lists Transformers, vLLM, MLX-VLM and Docling integrations.",
+          "source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "label": "Related capabilities",
+          "fact": "IBM separately offers models for visual extraction and page-image retrieval; those functions are not identical to conversion.",
+          "source": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work"
+        },
+        {
+          "label": "Throughput configuration",
+          "fact": "The card reports end-to-end throughput on an H100 80GB at the best tested concurrency, using system-specific decoding settings.",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+        }
+      ],
+      "limitations": "IBM supplies the comparisons, not an independent SXF benchmark. Its 26 November model-card snapshot uses re-annotated DocLang ground truth, includes private held-out pages, and is not directly comparable with original leaderboard scores. IBM Research's separate nine-benchmark announcement uses a different evaluation snapshot and reports different speeds and scores; do not merge the two. Character-weighted text similarity cannot establish accurate cell relationships, exact monetary values, language coverage or production latency on your hardware. No managed-service price is assumed.",
+      "analysis": [
+        {
+          "heading": "What changed from Granite Docling 258M?",
+          "source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "paragraphs": [
+            "The release is a meaningful change for teams that already use document conversion to prepare text for search. A parser that predicts the page representation can replace several separately maintained extraction stages in some workflows. It does not remove the need for rendering a PDF, validating results or resolving document-wide relationships across pages.",
+            "The new decision is between two model sizes rather than between OCR and no OCR. If the input is a native digital PDF with accessible text and usable structure, a deterministic parser may be enough. If the page is scanned, contains multiple columns or includes tables in which reading order changes the meaning, a vision-language conversion step becomes more useful. The right baseline is the simplest reliable pipeline already available to your team."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "DocLang versus flat OCR: why structure matters",
+          "source": "https://arxiv.org/abs/2611.37727",
+          "paragraphs": [
+            "Consider a financial statement with the headings Revenue, 2025 and 2026. A text-only result can contain every printed number and still attach a value to the wrong year. A document representation that identifies rows, columns and coordinates offers a better starting point for validating the association. That is a structural advantage, not proof that the extracted values are always correct.",
+            "For a retrieval-augmented generation system, keep a durable page identifier and the original document reference alongside each converted block. Store a structured representation before producing a text view for embeddings. A query about a single table cell can then resolve to its header and source page instead of retrieving an isolated number. The SXF vector database for RAG guide explains the subsequent retrieval layer; conversion quality and retrieval quality need separate acceptance tests."
+          ],
+          "inline_links": [
+            {
+              "text": "vector database for RAG guide",
+              "url": "/guides/vector-database-for-rag/"
+            }
+          ]
+        },
+        {
+          "heading": "500M versus 2B: compare the same evaluation snapshot",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+          "paragraphs": [
+            "The model-card benchmark table is a useful starting point because the published content scores share a scorer and a page pool. The smaller model is only 1.8 percentage points below the 2B model on the pooled content measure, yet the difference is much larger on individual datasets: MDPBench is 83.3 versus 92.5. That variation is more informative than treating the pooled score as a universal probability of correctness.",
+            "The end-to-end speed comparison depends on concurrency and speculative decoding. When those features are enabled, the reported 500M throughput is about 1.83 times the 2B throughput; without multi-token prediction the ratio is about 2.09. These are ratios calculated from IBM's numbers, not measurements performed by SXF. Teams serving an interactive upload request should separately measure time to first useful result and p95 completion time under their own workload."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "SXF analysis: route pages by expected review cost",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+          "paragraphs": [
+            "A high-volume archive rarely contains only one kind of page. Start by stratifying a representative sample into ordinary prose, dense tables, mixed-layout documents, low-quality scans and formula-heavy pages. Record the source page, expected structure and high-risk fields before comparing any output. Evaluate both checkpoints on this same sample, and measure abstentions or invalid output as failures rather than silently dropping them.",
+            "A simple routing policy can send low-risk pages to 500M and pages that fail validation to 2B or human review. For a hypothetical 100,000-page queue on the same H100 configuration, dividing by the model-card rates gives about 1.50 GPU-hours for 500M with MTP and 2.75 GPU-hours for 2B with MTP, assuming peak throughput is sustained. These estimates omit queueing, retries outside the benchmark, model loading and human review. At an assumed hourly compute price of R, multiply those hours by R; no particular provider or actual bill is implied.",
+            "The useful unit of comparison is cost per correctly accepted page, not raw GPU cost per converted page. If a smaller model increases correction time, its hardware savings can disappear. Conversely, for a verified low-risk document set, a larger model may add little practical value. Track downstream extraction failures and a small manually checked audit sample even after deployment."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "How to run the models and plan real capacity",
+          "source": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+          "paragraphs": [
+            "Start from the linked model cards and use the exact supported package versions and prompts. Transformers is a convenient reference implementation; vLLM is an option for batched service, while MLX-VLM is a separate Apple-silicon path. IBM's multi-token prediction heads and density routing are configuration-dependent, so report whether you enabled them rather than presenting a peak rate as a default.",
+            "Parameter names are rounded product labels, not complete memory budgets. For example, the larger checkpoint stores weights for its separate output head and speculative decoder as well as the core model. GPU allocation must account for weights, image processing, activations, request state and serving buffers. The open-weight LLM hosting guide provides a general cost and capacity framework, while the local LLM VRAM finder is useful for understanding why weights alone do not determine runtime memory. Neither supplies a measured Granite Docling hardware requirement."
+          ],
+          "inline_links": [
+            {
+              "text": "open-weight LLM hosting guide",
+              "url": "/guides/open-weight-llm-hosting/"
+            },
+            {
+              "text": "local LLM VRAM finder",
+              "url": "/tools/local-llm-vram-finder/"
+            }
+          ]
+        },
+        {
+          "heading": "When to use an alternative instead",
+          "source": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "paragraphs": [
+            "A document workflow has several distinct jobs. Converting a page to structure, extracting values into a fixed business schema, and finding the relevant page for a question are not interchangeable. In an invoice pipeline, a conversion step can provide evidence for field extraction, but amounts and tax totals should still be checked against the source and domain rules.",
+            "For teams comparing a self-hosted approach with a managed OCR endpoint, the SXF Mistral OCR 4.1 model page is a useful separate reference. Compare the end-to-end task with identical page samples and field tolerances, not an IBM content metric against a differently constructed provider leaderboard. A managed endpoint may reduce maintenance; a locally controlled model may better suit certain data-handling constraints. Neither choice guarantees correctness or compliance by itself."
+          ],
+          "inline_links": [
+            {
+              "text": "Mistral OCR 4.1 model page",
+              "url": "/models/mistral-ocr-4-1/"
+            }
+          ]
+        },
+        {
+          "heading": "How to evaluate the first production batch",
+          "source": "https://docling.ai/benchmarks/",
+          "paragraphs": [
+            "Define a small acceptance corpus before touching production data. Measure character errors, table-cell relationships, numeric field exact match, reading-order accuracy, parse failures and source-page attribution. Record median and tail latency separately for short and dense pages, and keep a log of fallback rates. A good test should include examples the current pipeline already handles, not only documents chosen to showcase the new model.",
+            "Choose an acceptance threshold based on downstream consequences, and set a manual review rule for sensitive records. Keep the original file and versioned conversion result so corrections can be audited without losing the source. Consult the AI model benchmarks explained guide for methodology boundaries. Once a baseline has been captured, repeat the same test after runtime or checkpoint updates."
+          ],
+          "inline_links": [
+            {
+              "text": "AI model benchmarks explained guide",
+              "url": "/guides/ai-model-benchmarks-explained/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Mistral OCR 4.1",
+          "url": "/models/mistral-ocr-4-1/",
+          "description": "Compare the separate managed OCR option without mixing benchmark scores."
+        },
+        {
+          "title": "Vector database for RAG",
+          "url": "/guides/vector-database-for-rag/",
+          "description": "Connect conversion to document retrieval with provenance."
+        },
+        {
+          "title": "Open-weight LLM hosting",
+          "url": "/guides/open-weight-llm-hosting/",
+          "description": "Plan compute, hosting and operational costs."
+        },
+        {
+          "title": "Local LLM VRAM finder",
+          "url": "/tools/local-llm-vram-finder/",
+          "description": "Understand the difference between weights and runtime memory."
+        },
+        {
+          "title": "AI model benchmarks explained",
+          "url": "/guides/ai-model-benchmarks-explained/",
+          "description": "Interpret methodology and comparable tests."
+        },
+        {
+          "title": "Best embedding models for RAG",
+          "url": "/guides/best-embedding-models-for-rag/",
+          "description": "Choose a downstream retrieval model separately."
+        }
+      ],
+      "reader_checklist": [
+        "Pin the model revision and runtime version.",
+        "Keep a representative page set with ground-truth structures and values.",
+        "Compare MTP settings and batch concurrency explicitly.",
+        "Record invalid outputs, field errors and review time, not just character similarity.",
+        "Preserve source page identifiers and original files.",
+        "Calculate cost per accepted page on your own hardware."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / BENCHMARK CONTEXT",
+        "source": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+        "heading": "Granite Docling V2 versus document conversion alternatives",
+        "columns": [
+          "Model",
+          "Pooled content 1 − NED",
+          "H100 pages/s",
+          "Decode configuration"
+        ],
+        "rows": [
+          [
+            "Granite Docling V2 500M",
+            "94.0%",
+            "18.5",
+            "MTP, density router"
+          ],
+          [
+            "Granite Docling V2 2B",
+            "95.8%",
+            "10.1",
+            "MTP"
+          ],
+          [
+            "Nemotron 3.5 Parse",
+            "91.6%",
+            "20.4",
+            "DFlash2"
+          ],
+          [
+            "Granite Docling 258M",
+            "76.7%",
+            "12.9",
+            "Model-card configuration"
+          ],
+          [
+            "MinerU 2.5 Pro",
+            "93.0%",
+            "3.1",
+            "Two passes/page"
+          ]
+        ],
+        "intro": "IBM model-card snapshot: content scores pool 20,502 pages; throughput uses 2,078 ParseBench pages, H100 80GB and each system's recommended decoding. These are two different benchmark measurements, not a single joint experiment.",
+        "note": "Provider-reported results, not SXF measurements. Scores are not interchangeable with original dataset leaderboards; the private subset and converter choices limit external reproducibility.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Granite Docling V2 FAQ",
+      "faq": [
+        {
+          "question": "Is Granite Docling V2 free to use?",
+          "answer": "Both model cards list Apache 2.0. Self-hosting still requires compute, storage and maintenance; managed watsonx costs depend on its commercial terms."
+        },
+        {
+          "question": "Which is faster, 500M or 2B?",
+          "answer": "IBM's model-card test reports 18.5 versus 10.1 pages per second using multi-token prediction on one H100 80GB. Actual rates depend on the input and runtime."
+        },
+        {
+          "question": "Can Granite Docling convert PDF to JSON?",
+          "answer": "The models produce DocLang from page images, and Docling can export the representation to JSON, Markdown or HTML. PDF rendering and document-wide assembly are pipeline steps."
+        },
+        {
+          "question": "Is 95.8% a guaranteed extraction accuracy?",
+          "answer": "No. It is the provider's pooled character-level content similarity under its specific evaluation, not guaranteed field or table accuracy."
+        },
+        {
+          "question": "Can I use the 500M model on a laptop?",
+          "answer": "IBM lists local runtime options, including MLX-VLM; usable speed and memory depend on the specific device and implementation. SXF has not measured laptop performance."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/granite-docling-v2-500m-vs-2b.svg",
+        "alt": "SXF editorial diagram showing PDF page conversion into DocLang and the distinct evaluation of structure and retrieval.",
+        "caption": "Structured conversion • validate before retrieval"
+      }
+    },
+    "ai2-olmicro-hybrid-models": {
+      "reviewed_at": "2026-12-02",
+      "sxf_published_at": "2026-12-02",
+      "seo_title": "Ai2 Olmicro: 275M–2.7B, 64K Context and Benchmarks",
+      "h1": "Ai2 Olmicro: five small hybrid models, 64K context and open checkpoints",
+      "meta_description": "Explore Ai2 Olmicro's five small base models, Gated DeltaNet architecture, 64K context, memory estimates, benchmark trade-offs and reproducible research.",
+      "source_name": "Ai2 / Hugging Face",
+      "primary_source": "https://huggingface.co/blog/allenai/olmicro",
+      "sources": [
+        "https://huggingface.co/blog/allenai/olmicro",
+        "https://allenai.org/blog/olmicro",
+        "https://huggingface.co/allenai/olmicro-2.7b-base",
+        "https://github.com/allenai/olmicro",
+        "https://allenai.org/papers/olmicro",
+        "https://huggingface.co/collections/allenai/olmicro"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "Ai2 introduced Olmicro on November 30 as a controlled suite of five small base language models for research. The release couples a hybrid recurrent-attention design with intermediate checkpoints, training states and code. Its value lies in reproducible experiments and long-context memory trade-offs, rather than a promise to replace a finished instruction-tuned assistant.",
+      "keywords": [
+        "Ai2 Olmicro",
+        "Olmicro 2.7B",
+        "Olmicro models",
+        "Gated DeltaNet",
+        "small language models",
+        "hybrid language model",
+        "64K context",
+        "open model checkpoints"
+      ],
+      "longtail_keywords": [
+        "Olmicro 2.7B vs SmolLM3 3B",
+        "Olmicro 64K context memory requirements",
+        "how to load Olmicro intermediate checkpoints",
+        "Olmicro Gated DeltaNet vs full attention",
+        "Olmicro base model vs instruction model"
+      ],
+      "search_intent": "Technical research and model-selection intent: understand the five sizes, model openness, long-context memory, evaluation limitations and reproduction of experiments.",
+      "search_questions": [
+        "What is Ai2 Olmicro?",
+        "How does Gated DeltaNet reduce context memory?",
+        "How much memory does Olmicro require?",
+        "Is Olmicro an instruction-tuned chatbot?",
+        "How do intermediate checkpoints support research?",
+        "How does Olmicro compare to other small base models?"
+      ],
+      "editorial": {
+        "what_changed": "Ai2 released a five-size suite of base models with consistent training recipes and intermediate training artifacts.",
+        "why_it_matters": "Researchers can study the effect of training stage and model scale rather than treating a final checkpoint as an opaque artifact.",
+        "what_to_verify": "Pin exact revisions and runtime kernels; separate context-state memory from total memory, and evaluate base and post-trained variants using matching settings."
+      },
+      "evidence": [
+        {
+          "label": "Release",
+          "fact": "Ai2 published the Olmicro family on November 30, 2026.",
+          "source": "https://huggingface.co/blog/allenai/olmicro"
+        },
+        {
+          "label": "Five sizes",
+          "fact": "The family ranges from 275M to 2.7B parameters; these are base models.",
+          "source": "https://huggingface.co/collections/allenai/olmicro"
+        },
+        {
+          "label": "Context",
+          "fact": "All five final base checkpoints support 65,536 tokens according to the model card.",
+          "source": "https://huggingface.co/allenai/olmicro-2.7b-base"
+        },
+        {
+          "label": "Architecture",
+          "fact": "The 2.7B card lists 24 recurrent layers and six attention layers.",
+          "source": "https://huggingface.co/allenai/olmicro-2.7b-base"
+        },
+        {
+          "label": "Training artifacts",
+          "fact": "The code repository reports 1,707 intermediate checkpoints across three training stages and five sizes.",
+          "source": "https://github.com/allenai/olmicro"
+        },
+        {
+          "label": "Base comparison",
+          "fact": "Ai2 reports a five-cluster OlmoBaseEval average of 56.5 for Olmicro 2.7B and 56.7 for SmolLM3 3B.",
+          "source": "https://allenai.org/blog/olmicro"
+        },
+        {
+          "label": "Memory estimate",
+          "fact": "At a 65,536-token context Ai2 estimates 1.55 GiB of context memory for Olmicro 2.7B, versus 7.50 GiB for its hypothetical all-attention counterpart.",
+          "source": "https://allenai.org/blog/olmicro"
+        },
+        {
+          "label": "License",
+          "fact": "The official repository states Apache 2.0 for code and model weights and describes their research and education intent.",
+          "source": "https://github.com/allenai/olmicro"
+        },
+        {
+          "label": "Post-training",
+          "fact": "The technical report describes separate math reasoning experiments using RL and supervised fine-tuning; the released base checkpoint must not be equated with those scores.",
+          "source": "https://allenai.org/papers/olmicro"
+        },
+        {
+          "label": "Runtime support",
+          "fact": "The repository supplies Transformers and vLLM bridges for its architecture rather than assuming native upstream support.",
+          "source": "https://github.com/allenai/olmicro"
+        }
+      ],
+      "limitations": "Ai2's evaluation scores and memory estimates are provider-reported; SXF has not run the models. The reported context memory excludes weights and other runtime allocations. Long-context comparisons at 32,768 tokens do not prove accuracy at the 65,536-token maximum. Training token counts are not a complete measure of training FLOPs or cost, and the five-size experiments use different token budgets. Base models are not production assistants; the reported post-training runs are separate experiments. No hosted API tariff is established here.",
+      "analysis": [
+        {
+          "heading": "What Olmicro releases that a normal model launch does not",
+          "source": "https://huggingface.co/collections/allenai/olmicro",
+          "paragraphs": [
+            "A single final model is adequate for testing a product on today's input distribution, but it cannot reveal when a capability appeared during training. Olmicro makes earlier states available to researchers, enabling a controlled comparison of training stages. The collection distinguishes lightweight inference weights from full states needed to resume training, which can include optimizer and data-loader state.",
+            "This is a research asset rather than an immediately polished end-user tool. A team studying memorization might select several checkpoints from the same size, while a team exploring architecture scaling might select matched stages from all five sizes. In either case, record the checkpoint branch, evaluation harness and data version. A larger final score alone does not reveal the cause of the improvement."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "How Gated DeltaNet and full attention share the work",
+          "source": "https://allenai.org/blog/olmicro",
+          "paragraphs": [
+            "A conventional attention layer must retain key and value representations for the tokens that it can attend to. With a long sequence, that stored state grows with sequence length. Olmicro combines a recurrent state for most layers with a smaller set of full-attention layers. The recurrent part compresses previous information into a state that does not expand token by token in the same way.",
+            "There is an architectural trade-off. Compressed recurrent state is not equivalent to unrestricted access to every past token, and the remaining attention layers still incur context-dependent memory costs. That is why a long-context claim should be evaluated on specific retrieval and reasoning tasks rather than accepted from a model's maximum input length. The SXF guide to RAG, fine-tuning and long context describes alternative ways to provide evidence when a model cannot reliably use a whole document."
+          ],
+          "inline_links": [
+            {
+              "text": "RAG, fine-tuning and long context",
+              "url": "/guides/rag-vs-fine-tuning-vs-long-context/"
+            }
+          ]
+        },
+        {
+          "heading": "SXF analysis: what 64K context costs in memory",
+          "source": "https://huggingface.co/allenai/olmicro-2.7b-base",
+          "paragraphs": [
+            "The 2.7B model card lists 2.69 billion parameters. As an illustrative calculation, two bytes per weight gives 5.38 billion bytes, approximately 5.01 GiB for weights alone at 16 bits. Add Ai2's 1.55 GiB context estimate for a full 65,536-token sequence and the resulting subtotal is about 6.56 GiB. This is a lower-bound accounting exercise, not a tested device requirement.",
+            "For the same illustrative accounting, four-bit weight storage would be about 1.25 GiB before quantization scales, packing and other overhead. That does not automatically make context memory four-bit or guarantee a compatible inference kernel. With weights shared across concurrent requests, context state may be replicated per active sequence; allocator behavior and padding can change the total. Benchmark memory usage at the actual batch size, context length, precision and runtime.",
+            "The local LLM VRAM finder helps users distinguish raw weight estimates from deployment overhead. A device advertised with 8 GB of memory is not guaranteed to fit a 6.56 GiB subtotal, particularly if other processes or the operating system reserve memory. Prefer measured headroom over an exact-looking minimum derived only from model parameters."
+          ],
+          "inline_links": [
+            {
+              "text": "local LLM VRAM finder",
+              "url": "/tools/local-llm-vram-finder/"
+            }
+          ]
+        },
+        {
+          "heading": "How Olmicro compares with other small base models",
+          "source": "https://allenai.org/blog/olmicro",
+          "paragraphs": [
+            "The closest reported aggregate comparison is Olmicro 2.7B at 56.5 versus SmolLM3 3B at 56.7 on the same OlmoBaseEval task-cluster average. Ai2 reports 5.27 trillion training tokens for Olmicro compared with 11.2 trillion for SmolLM3. Dividing the token counts gives roughly 47%; it is not valid to infer a 53% reduction in training expense because model architecture, hardware, utilization and recipe differ.",
+            "For long documents, do not generalize a smaller context cache into universal superiority. Ai2 reports that several newer hybrid or sliding-window models have stronger aggregate long-context results in the 32K comparison. If a team wants a finished assistant for customer-facing workflows, the relevant benchmark is an instruction-following and safety evaluation on the actual task, rather than this base-model research average. The AI model benchmarks explained guide provides background on these distinctions."
+          ],
+          "inline_links": [
+            {
+              "text": "AI model benchmarks explained guide",
+              "url": "/guides/ai-model-benchmarks-explained/"
+            }
+          ]
+        },
+        {
+          "heading": "What the math post-training experiments establish",
+          "source": "https://allenai.org/papers/olmicro",
+          "paragraphs": [
+            "The research report examines learning after the base training stages. It presents separate reinforcement-learning and supervised-fine-tuning experiments, not a single final assistant score. The smaller models can be useful controlled starting points for testing a method before paying for a larger run. Nevertheless, resource requirements for long response rollouts and optimizer state differ sharply from simple inference.",
+            "An experiment on reasoning should freeze the evaluation set, document sampling parameters and response limits, and report variation across runs. A researcher choosing only the highest observed run can overstate typical performance. Where training prompts or filtering differ by size, the comparison should not be described as a pure parameter-count intervention. Reproducibility requires the experiment setup as well as the weights."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "How to run Olmicro or resume a released checkpoint",
+          "source": "https://github.com/allenai/olmicro",
+          "paragraphs": [
+            "Ai2's repository documents inference with Transformers, a vLLM plugin and commands for resuming a released training state. Native runtime support is evolving, so check the current documented dependency versions rather than assuming the architecture is recognized by a generic local-model tool. Download an exact model revision rather than a moving branch if repeatability matters.",
+            "The reference Transformers instructions use trust_remote_code, which executes model-repository code locally. Review that code, pin the revision and run in an isolated environment before loading an unfamiliar checkpoint. Alternatively, inspect the separately documented plugin path. Do not copy entire full-state buckets when an inference checkpoint is sufficient; the collection lists multi-terabyte full-state archives. The run AI models locally guide explains general local-deployment planning, but is not a verified Olmicro installation test."
+          ],
+          "inline_links": [
+            {
+              "text": "run AI models locally guide",
+              "url": "/guides/run-ai-models-locally/"
+            }
+          ]
+        },
+        {
+          "heading": "When Olmicro is the right choice",
+          "source": "https://github.com/allenai/olmicro",
+          "paragraphs": [
+            "Olmicro is a good candidate when your primary question is how training evolves, how a recurrent-attention architecture behaves, or whether a specialized task can be adapted at a smaller scale. If the primary question is simply whether a support agent answers requests safely and reliably, first compare instruction-tuned models in the deployment conditions that matter. The SXF open-source AI models guide provides a separate perspective on openness and practical model selection.",
+            "A practical experiment can start with one small checkpoint and a documented evaluation set, then move to the next size only when the measured error profile justifies the extra resources. Compare repeatable outputs, context-memory usage, and calibration on the same task. Keep an experiment manifest with the model revision, license, prompt template, dataset split, hardware and software versions. This makes the release useful beyond the initial news cycle."
+          ],
+          "inline_links": [
+            {
+              "text": "open-source AI models guide",
+              "url": "/guides/open-source-ai-models/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Run AI models locally",
+          "url": "/guides/run-ai-models-locally/",
+          "description": "Plan local inference without assuming runtime compatibility."
+        },
+        {
+          "title": "Local LLM VRAM finder",
+          "url": "/tools/local-llm-vram-finder/",
+          "description": "Estimate weight memory and reserve runtime headroom."
+        },
+        {
+          "title": "AI model benchmarks explained",
+          "url": "/guides/ai-model-benchmarks-explained/",
+          "description": "Distinguish evaluation clusters and test settings."
+        },
+        {
+          "title": "Open-source AI models",
+          "url": "/guides/open-source-ai-models/",
+          "description": "Understand licensing and the distinction between weights and open training."
+        },
+        {
+          "title": "RAG vs fine-tuning vs long context",
+          "url": "/guides/rag-vs-fine-tuning-vs-long-context/",
+          "description": "Evaluate alternatives for long documents."
+        },
+        {
+          "title": "Open-weight LLM hosting",
+          "url": "/guides/open-weight-llm-hosting/",
+          "description": "Consider concurrency, memory and serving cost."
+        }
+      ],
+      "reader_checklist": [
+        "Decide whether you need inference weights or a resumable training state.",
+        "Pin model revision, data version, runtime and evaluation settings.",
+        "Inspect any model-repository code before execution.",
+        "Measure total memory and context-state memory separately.",
+        "Compare base checkpoints to base checkpoints, and post-trained models to equivalent variants.",
+        "Report trial variation, task-specific scores and failures."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / MODEL SCALE",
+        "source": "https://huggingface.co/allenai/olmicro-2.7b-base",
+        "heading": "Olmicro family: model sizes, attention layers and training budgets",
+        "columns": [
+          "Model",
+          "Recurrent + attention layers",
+          "Training tokens (all stages)",
+          "BF16 weight estimate"
+        ],
+        "rows": [
+          [
+            "275M (275.5M)",
+            "8 + 2",
+            "623B",
+            "0.51 GiB"
+          ],
+          [
+            "450M (454.2M)",
+            "12 + 3",
+            "954B",
+            "0.85 GiB"
+          ],
+          [
+            "810M (810.4M)",
+            "12 + 3",
+            "1.62T",
+            "1.51 GiB"
+          ],
+          [
+            "1.4B (1.42B)",
+            "16 + 4",
+            "2.79T",
+            "2.64 GiB"
+          ],
+          [
+            "2.7B (2.69B)",
+            "24 + 6",
+            "5.27T",
+            "5.01 GiB"
+          ]
+        ],
+        "intro": "Model counts, layer splits and training tokens come from the Ai2 2.7B model card. All final models have 65,536-token context. SXF calculated the last column as total parameters × two bytes ÷ 2^30.",
+        "note": "Weight-only estimates, not measured VRAM requirements. Excludes context state, activation buffers, allocator overhead, loading and runtime-specific memory. Rounded parameter counts make these estimates approximate.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Ai2 Olmicro FAQ",
+      "faq": [
+        {
+          "question": "Is Olmicro open source?",
+          "answer": "Ai2 publishes Apache-2.0 code and weights, intermediate checkpoints and training artifacts. Review its release terms and responsible-use guidance."
+        },
+        {
+          "question": "Is Olmicro a ready-to-use chatbot?",
+          "answer": "The five named releases are base models, not instruction-tuned assistants. Separate post-training experiments in the paper must not be confused with these checkpoints."
+        },
+        {
+          "question": "Does the 2.7B model require only 1.55 GiB of memory?",
+          "answer": "No. Ai2 estimates that amount for context state at 65,536 tokens. Model weights and runtime overhead are additional."
+        },
+        {
+          "question": "What is the maximum context length?",
+          "answer": "The final base checkpoints are specified for 65,536 tokens. That limit does not establish accuracy on every long input."
+        },
+        {
+          "question": "How do I access earlier training checkpoints?",
+          "answer": "The Hugging Face repositories expose intermediate weight revisions as branches, and Ai2 documents separate full training states for resuming training."
+        },
+        {
+          "question": "Does Olmicro have a fixed API price?",
+          "answer": "The release provides model weights and code. No verified hosted API tariff is assumed here; hosting cost depends on your chosen service or infrastructure."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/ai2-olmicro-hybrid-models.svg",
+        "alt": "SXF editorial diagram of four recurrent Gated DeltaNet layers and one attention layer, distinguishing fixed state from growing context cache.",
+        "caption": "Hybrid architecture • four recurrent layers per attention layer"
+      }
     }
   }
 }

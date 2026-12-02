@@ -61,7 +61,8 @@ def signal_page_html(item, items, context: SignalArticleContext):
     page_title = item["title"] + " | SXF / AI"
     page_h1 = item["title"]
     description = compact_description(item)
-    modified = item.get("modified_at") or item["published"]
+    published = review.get("sxf_published_at", item["published"]) if review else item["published"]
+    modified = max(item.get("modified_at") or item["published"], published)
     if is_async_merge_deep_dive:
         page_title = "GitHub Async Merge API: GA, Stacked PRs & Merge Queues | SXF / AI"
         page_h1 = "GitHub Async Merge API: GA, Stacked PRs & Merge Queues"
@@ -109,7 +110,7 @@ def signal_page_html(item, items, context: SignalArticleContext):
                 "@id": canonical + "#article",
                 "headline": page_h1,
                 "description": description,
-                "datePublished": item["published"],
+                "datePublished": published,
                 "dateModified": modified,
                 "mainEntityOfPage": {"@id": canonical + "#webpage"},
                 "url": canonical,
@@ -405,7 +406,7 @@ def signal_page_html(item, items, context: SignalArticleContext):
           <h1>{escape(page_h1)}</h1>
           <div class="signal-meta-strip">
             <div><span>SOURCE</span><strong>{escape(source_name)}</strong></div>
-            <div><span>PUBLISHED</span><strong>{escape(display_date(item["published"]))}</strong></div>
+            <div><span>{"SXF PUBLISHED" if review and review.get("sxf_published_at") else "PUBLISHED"}</span><strong>{escape(display_date(published))}</strong></div>
             <div><span>LAYER</span><strong>{escape(item["category"])}</strong></div>
             <div><span>SIGNAL SCORE</span><strong>{item.get("signal_score", 0):02d}/100</strong></div>
           </div>
