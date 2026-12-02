@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-11-26",
+  "source_verified": "2026-12-02",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -138,7 +138,20 @@
       "gemini-3.1-pro-preview",
       "gemini-3.1-flash-image",
       "gemini-3.8-live-extended-thinking",
-      "stable-image-ultra"
+      "stable-image-ultra",
+      "qwen4-max",
+      "qwen3.8-flash",
+      "qwen3.7-plus",
+      "qwen3.8-27b",
+      "qwen3.6-flash",
+      "qwen3.6-35b-a3b",
+      "qwen3-8b",
+      "qwen3.5-9b",
+      "qwen3-vl-8b-instruct",
+      "qwen-image-2.1-pro",
+      "qwen3-embedding-8b",
+      "qwen3-tts-flash",
+      "qwen3-asr-flash"
     ]
   },
   "verification_policy": {

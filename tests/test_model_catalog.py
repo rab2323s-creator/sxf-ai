@@ -176,7 +176,7 @@ for slug in ("gpt-image-2-vs-gpt-image-2-5-flare", "ideogram-4-vs-ideogram-3", "
 print(f"Catalog regression tests OK: {len(catalog['models'])} models")
 
 # Verified 100-model release gates
-assert len(catalog["models"]) == 100
+assert len(catalog["models"]) >= 100
 for mid in ["claude-haiku-5-5","gemini-3.1-pro-preview","gemini-3.1-flash-image","gemini-3.8-live-extended-thinking","stable-image-ultra"]:
     row = next(x for x in catalog["models"] if x["model_id"] == mid)
     assert row["official_sources"] and row["calculator_eligible"] is False
