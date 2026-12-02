@@ -259,10 +259,10 @@ def render_source_observations(models):
         model = by_id.get(observation["model_id"])
         if model is None:
             continue
-        source = link(observation["source_url"], "Official model price source")
-        if observation.get("tier_definition_source"):
-            source += " · " + link(observation["tier_definition_source"], "Official tier definition")
         for contract in observation["contracts"]:
+            source = link(contract.get("source_url", observation["source_url"]), "Official model price source")
+            if observation.get("tier_definition_source"):
+                source += " · " + link(observation["tier_definition_source"], "Official tier definition")
             prices = "<br>".join(
                 f'{e(label)}: {e(observation["currency"])} {e(amount)} {e(unit)}'
                 for label, (amount, unit) in contract["rates"].items()
@@ -277,7 +277,7 @@ def render_source_observations(models):
         return ""
     return (
         '<h3>Additional official price observations</h3>'
-        '<p class="qwen-note">These dated provider list prices are reference-only, not approved catalog rate contracts or Cost Lab inputs. '
+        '<p class="qwen-note">These dated provider list prices support the separate regional observation estimate, not approved catalog rate contracts or cross-provider calculator inputs. '
         'Effective start dates are unconfirmed. The Hero count excludes these observations. '
         'Use the exact deployment scope, billing unit and cache type; verify the source before budgeting. '
         'The Qwen3.5 source bands below use the provider’s decimal tier definition; the historical catalog snapshot is unchanged.</p>'
@@ -439,6 +439,30 @@ def render_lab(models, records):
         </div>
       </div>
 {specialist}
+      <form class="qwen-workload qwen-specialist" data-regional-observation-lab hidden>
+      <h3>Regional and specialist list-price estimate</h3>
+      <p>Estimate from the dated provider observations above. These estimates are separate from approved catalog contracts. No effective start date, discounts, quota, tax or invoice rounding is inferred.</p>
+      <div class="qwen-fields">
+        <label>Observed model<select name="model"></select></label>
+        <label>Observed region and scope<select name="endpoint"></select></label>
+        <label>Observation mode<select name="freshness"><option value="recorded">Recorded list rate</option><option value="current">Within review window</option></select></label>
+      </div>
+      <div class="qwen-fields" data-observed-tokens>
+        <label>Monthly requests<input name="requests" type="number" min="0" step="1" value="10000" required></label>
+        <label>Total billable input tokens per request<input name="input" type="number" min="1" step="1" value="4000" required></label>
+        <label>Billable output tokens per request (including thinking)<input name="output" type="number" min="0" step="1" value="800" required></label>
+        <label>Cache billing mode<select name="cacheMode"><option value="none">Uncached</option><option value="implicit">Implicit cache</option><option value="explicit">Explicit cache</option></select></label>
+        <label>Cache read tokens per request<input name="read" type="number" min="0" step="1" value="0" required></label>
+        <label>Explicit cache creation tokens per request<input name="write" type="number" min="0" step="1" value="0" required></label>
+      </div>
+      <div class="qwen-fields" data-observed-native hidden>
+        <label>Monthly billed units <span data-observed-unit></span><input name="units" type="number" min="0" step="1" value="100" required></label>
+      </div>
+      <p data-observed-help></p>
+      <button type="submit" class="qwen-button qwen-primary">Estimate observed cost</button>
+      <p role="status" data-observed-result></p>
+      <p data-observed-source></p>
+    </form>
       <p class="qwen-note">Compare the flat and tiered rates using the recorded example. Daily cost divides the monthly estimate by 30. Annual cost assumes 12 months at the same usage and rates. These estimates are independent of Alibaba’s quotes, taxes, quota and discounts.</p>
     </section>'''
 
@@ -494,6 +518,7 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     verified = max((value for model in models if (value := (model.get("provenance") or {}).get("verified_at"))), default=None)
     payload = json.dumps({"currency": currency, "models": models, "reference": references}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
+    observed_payload = json.dumps(json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": canonical + "#page", "url": canonical,
          "name": TITLE, "description": DESCRIPTION, "about": {"@type": "Organization", "name": "Alibaba Cloud",
@@ -517,7 +542,8 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     assets = f'''<link rel="stylesheet" href="{ROUTE}reference.css?v={versions["reference.css"]}" />
       <script src="/assets/pricing-policy.js" defer></script>
       <script src="{ROUTE}explorer.js?v={versions["explorer.js"]}" defer></script>
-      <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>'''
+      <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>
+      <script src="{ROUTE}regional-observation-lab.v1.js" defer></script>'''
     page_head = head(TITLE, DESCRIPTION, canonical, schema, intelligence_css=False)
     page_head = page_head.replace("\n      \n", "\n").replace("</head>", assets + "\n</head>", 1)
     with_rates = [model for model in models if model.get("pricing_status") == "official-paid"
@@ -602,5 +628,5 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
         {render_changes(models, history, signals, is_approved)}
         <p class="qwen-note qwen-review">Provider documentation reviewed {date_label(reviewed)}. See each row for its approved catalog verification date.</p>
         {sections["method"]}{sections["faq"]}
-      </main>{footer(contact_aria_label=None, brand_aria_label=None)}<script type="application/json" id="qwen-catalog">{payload}</script>
+      </main>{footer(contact_aria_label=None, brand_aria_label=None)}<script type="application/json" id="qwen-catalog">{payload}</script><script type="application/json" id="qwen-observed-rates">{observed_payload}</script>
     </body></html>'''

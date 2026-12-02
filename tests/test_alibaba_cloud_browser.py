@@ -155,6 +155,15 @@ def check_page(browser, origin, width):
                 whole, cents = formatted.split(".")
                 expect(lab.locator(".qwen-estimated-cost")).to_have_text(f"${whole}.{cents.ljust(2, '0')} USD")
 
+    observed = page.locator("[data-regional-observation-lab]")
+    expect(observed).to_be_visible()
+    observed.get_by_label("Observed model").select_option("qwen-image-2.1-pro")
+    observed.get_by_label("Observed region and scope").select_option(label="International · Singapore")
+    observed.get_by_label("Monthly billed units").fill("1000")
+    observed.get_by_role("button", name="Estimate observed cost").click()
+    expect(observed.locator("[data-observed-result]")).to_have_text("USD 40.00 estimated monthly list charge")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+
     assert not errors, (width, errors)
     assert not unexpected_requests, (width, unexpected_requests)
     assert not failed_requests, (width, failed_requests)
