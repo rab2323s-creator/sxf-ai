@@ -1,0 +1,33 @@
+{
+  "reviewed_at": "2026-12-02",
+  "models": {
+    "qwen3.8-max": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+      "standard_scope": "Global",
+      "standard_regions": ["Germany (Frankfurt)", "US (Virginia)"],
+      "max_input": 983616,
+      "tool_calling": true,
+      "cache_read": "Implicit cache"
+    },
+    "qwen3.5-397b-a17b": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+      "max_input": 258048,
+      "tool_calling": true,
+      "weights": {
+        "license": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+      },
+      "tier_ceiling_conflict": {
+        "recorded": 131072,
+        "documented": 128000
+      }
+    },
+    "qwen3-coder-next": {
+      "hosted_review": "Hosted listing needs reverification",
+      "weights": {
+        "license": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+      }
+    }
+  }
+}

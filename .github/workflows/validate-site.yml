@@ -311,6 +311,10 @@ jobs:
         run: |
           node --check assets/research/library.js
           python tests/test_research_case_studies.py
+      - name: Verify Alibaba Cloud provider regeneration and workload quote policy
+        run: |
+          python tests/test_alibaba_cloud_provider.py
+          node tests/test_alibaba_cloud_cost_lab.cjs
       - name: Validate generated site
         run: python scripts/validate_site.py
       - name: Confirm current source checks and historical ledger baselines
@@ -361,6 +365,18 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/pricing-a11y" --no-package-lock --no-audit --no-fund axe-core@4.10.3
           python tests/test_pricing_intelligence_browser.py
+      - name: Test Alibaba Cloud intake, workload estimates and responsive accessibility
+        env:
+          SXF_AXE_SCRIPT: ${{ runner.temp }}/pricing-a11y/node_modules/axe-core/axe.min.js
+          SXF_ALIBABA_SCREENSHOTS: alibaba-browser-screenshots
+        run: python tests/test_alibaba_cloud_browser.py
+      - name: Keep Alibaba Cloud browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alibaba-browser-screenshots
+          path: alibaba-browser-screenshots/*.png
+          if-no-files-found: ignore
       - name: Test Compare UI in desktop and mobile Chromium
         run: python tests/test_compare_browser.py
       - name: Test Atlas decisions, mobile and no-JavaScript experience

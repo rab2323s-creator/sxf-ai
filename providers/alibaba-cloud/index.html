@@ -2,8 +2,8 @@
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="color-scheme" content="dark" />
-      <title>Alibaba Cloud AI Models — Specs, Pricing &amp; History | SXF / AI</title>
-      <meta name="description" content="Verified Alibaba Cloud model portfolio with context windows, output policies, pricing availability, official sources and model history." />
+      <title>Alibaba Cloud Qwen Models: API Pricing &amp; Comparison | SXF</title>
+      <meta name="description" content="Compare Alibaba Cloud Qwen models, regional API rates, context windows and Token Plan. Explore verified model records and estimate workload costs." />
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
       <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
       <meta name="theme-color" content="#07090d" />
@@ -13,8 +13,8 @@
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="SXF / AI" />
-      <meta property="og:title" content="Alibaba Cloud AI Models — Specs, Pricing &amp; History | SXF / AI" />
-      <meta property="og:description" content="Verified Alibaba Cloud model portfolio with context windows, output policies, pricing availability, official sources and model history." />
+      <meta property="og:title" content="Alibaba Cloud Qwen Models: API Pricing &amp; Comparison | SXF" />
+      <meta property="og:description" content="Compare Alibaba Cloud Qwen models, regional API rates, context windows and Token Plan. Explore verified model records and estimate workload costs." />
       <meta property="og:url" content="https://sxf.si/providers/alibaba-cloud/" />
       <meta property="og:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
       <meta property="og:image:width" content="1200" />
@@ -23,60 +23,262 @@
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
-      <meta name="twitter:title" content="Alibaba Cloud AI Models — Specs, Pricing &amp; History | SXF / AI" />
-      <meta name="twitter:description" content="Verified Alibaba Cloud model portfolio with context windows, output policies, pricing availability, official sources and model history." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Alibaba Cloud AI models | SXF / AI","url":"https://sxf.si/providers/alibaba-cloud/","description":"Verified Alibaba Cloud model specifications, pricing availability, official sources and related primary-source signals.","about":{"@type":"Organization","name":"Alibaba Cloud"},"isPartOf":{"@id":"https://sxf.si/#website"},"inLanguage":"en"},{"@type":"ItemList","name":"Alibaba Cloud models tracked by SXF / AI","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Qwen3.8 Max","url":"https://sxf.si/models/qwen3-8-max/"},{"@type":"ListItem","position":2,"name":"Qwen3-Coder-Next","url":"https://sxf.si/models/qwen3-coder-next/"},{"@type":"ListItem","position":3,"name":"Qwen3.5-397B-A17B","url":"https://sxf.si/models/qwen3-5-397b-a17b/"}]}]}</script>
+      <meta name="twitter:title" content="Alibaba Cloud Qwen Models: API Pricing &amp; Comparison | SXF" />
+      <meta name="twitter:description" content="Compare Alibaba Cloud Qwen models, regional API rates, context windows and Token Plan. Explore verified model records and estimate workload costs." />
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://sxf.si/providers/alibaba-cloud/#page","url":"https://sxf.si/providers/alibaba-cloud/","name":"Alibaba Cloud Qwen Models: API Pricing & Comparison | SXF","description":"Compare Alibaba Cloud Qwen models, regional API rates, context windows and Token Plan. Explore verified model records and estimate workload costs.","about":{"@type":"Organization","name":"Alibaba Cloud","url":"https://www.alibabacloud.com/"},"publisher":{"@id":"https://vivamediacreative.com/labs/#organization"},"isPartOf":{"@id":"https://sxf.si/#website"},"inLanguage":"en","mainEntity":{"@id":"https://sxf.si/providers/alibaba-cloud/#model-list"},"breadcrumb":{"@id":"https://sxf.si/providers/alibaba-cloud/#breadcrumbs"}},{"@type":"ItemList","@id":"https://sxf.si/providers/alibaba-cloud/#model-list","name":"Qwen models tracked by SXF / AI","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Qwen3.8 Max","url":"https://sxf.si/models/qwen3-8-max/"},{"@type":"ListItem","position":2,"name":"Qwen3-Coder-Next","url":"https://sxf.si/models/qwen3-coder-next/"},{"@type":"ListItem","position":3,"name":"Qwen3.5-397B-A17B","url":"https://sxf.si/models/qwen3-5-397b-a17b/"}]},{"@type":"BreadcrumbList","@id":"https://sxf.si/providers/alibaba-cloud/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Providers","item":"https://sxf.si/providers/"},{"@type":"ListItem","position":3,"name":"Alibaba Cloud","item":"https://sxf.si/providers/alibaba-cloud/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
-    </head>
-    <body class="intel-page model-page"><header class="site-header"><div class="header-inner">
+    <link rel="stylesheet" href="/providers/alibaba-cloud/reference.css" />
+      <script src="/assets/pricing-policy.js" defer></script>
+      <script src="/providers/alibaba-cloud/explorer.js" defer></script>
+      <script src="/providers/alibaba-cloud/cost-lab.js" defer></script>
+</head>
+    <body class="intel-page qwen-reference">
+      <a class="qwen-skip" href="#qwen-main">Skip to content</a><header class="site-header"><div class="header-inner">
       <a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
       <nav class="top-nav" aria-label="Primary navigation"><a href="/models/">Models</a><a href="/compare/">Compare</a><a href="/topics/">Topics</a><a href="/tools/">Tools</a><a href="/research/">Research</a><a href="/open-source/">Open Source</a><a href="/guides/">Guides</a><a href="/superintelligence/">Superintelligence</a><a href="/brief/">Brief</a><a href="/about/">About</a></nav>
       <div class="header-status"><span class="pulse-dot"></span>LIVE</div>
-    </div></header><main>
-      <section class="collection-hero shell">
-        <nav class="intel-breadcrumb"><a href="/">SXF</a><span>/</span><a href="/providers/">Providers</a><span>/</span><span>Alibaba Cloud</span></nav>
-        <p class="eyebrow">PROVIDER INTELLIGENCE</p>
-        <h1>Alibaba Cloud.<br><span>Verified model portfolio.</span></h1>
-        <p>Specs, pricing availability and source-backed change history are normalized from the same canonical database used across SXF / AI.</p>
-        <div class="collection-stats">
-          <div><strong>3</strong><span>tracked models</span></div>
-          <div><strong>1</strong><span>calculator-priced</span></div>
-          <div><strong>2026-10-09</strong><span>last verified</span></div>
-        </div>
-      </section>
+    </div></header>
+      <main id="qwen-main" class="shell qwen-main" tabindex="-1">
+        <section class="qwen-hero">
+          <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span aria-hidden="true">/</span><a href="/providers/">Providers</a><span aria-hidden="true">/</span><span aria-current="page">Alibaba Cloud</span></nav>
+          <p class="eyebrow">Independent provider reference</p>
+          <h1>Alibaba Cloud Qwen Models &amp; API Pricing</h1>
+          <p>Qwen is Alibaba’s AI model family. Use this SXF reference to compare approved model records, choose a Model Studio endpoint and estimate the cost of a workload. It also covers Qwen Cloud, Token Plan and downloadable weights.</p>
+          <div class="qwen-actions"><a class="qwen-button qwen-primary" href="#explorer">Compare models</a><a class="qwen-button" href="#cost-lab">Estimate API costs</a></div>
+          <dl class="qwen-stats"><div><dt>Tracked models</dt><dd>3</dd></div>
+            <div><dt>Models with recorded rates</dt><dd>2</dd></div>
+            <div><dt>Latest catalog verification</dt><dd><time datetime="2026-10-09">2026-10-09</time></dd></div></dl>
+        </section>
+        <nav class="qwen-nav" aria-label="On this page"><a href="#ecosystem">Ecosystem</a><a href="#explorer">Model explorer</a><a href="#selection">Model selection</a><a href="#pricing">API pricing</a><a href="#cost-lab">Cost Lab</a><a href="#token-plan">Token Plan</a><a href="#quickstart">API quickstart</a><a href="#deployment">Open weights</a><a href="#evaluations">Evaluations</a><a href="#changes">Changes</a><a href="#method">Sources</a><a href="#faq">FAQ</a></nav>
+        <section id="ecosystem" class="qwen-section">
+  <h2>Qwen, Model Studio and Qwen Cloud</h2>
+  <dl class="qwen-paths">
+    <div><dt>Qwen</dt><dd>Alibaba’s model family spans text, reasoning, visual understanding, coding, audio and image generation. Qwen Chat is the consumer assistant. For software integration, choose an API and a deployment scope.</dd></div>
+    <div><dt>Alibaba Cloud Model Studio</dt><dd>The managed developer platform for Qwen and third-party models, with regional endpoints, API keys, pay-as-you-go inference and separate subscription access. <a href="https://www.alibabacloud.com/help/en/model-studio/models">Model directory</a></dd></div>
+    <div><dt>Qwen Cloud</dt><dd>Alibaba’s developer-facing portal for model discovery, API access, trials, Token Plan and cloud deployment offerings. Confirm your console, endpoint and billing arrangement when moving between integrations. <a href="https://qwencloud.com/">Qwen Cloud portal</a></dd></div>
+    <div><dt>Downloadable checkpoints</dt><dd>Qwen publishes some weights under model-specific terms. Use the exact repository and license for self-hosting or redistribution. <a href="https://huggingface.co/Qwen">Qwen model publisher</a></dd></div>
+  </dl>
+</section>
 
-      <section class="model-reference model-reference-deep shell">
-        <div class="model-section-head"><p class="eyebrow">MODEL PORTFOLIO</p><h2>Alibaba Cloud models in the canonical DB.</h2></div>
-        <div class="model-family-grid"><article class="model-family-card">
-              <span>Qwen 3.8</span>
-              <h3><a href="/models/qwen3-8-max/">Qwen3.8 Max</a></h3>
-              <p>Alibaba Cloud flagship Qwen model for long-horizon coding, professional knowledge work, multimodal understanding and agentic workflows.</p>
-              <div class="model-family-spec"><b>1,000,000 context</b><small>131,072 max output</small></div>
-              <div class="model-family-price"><strong>$1.65 input · $4.951 output per 1 million tokens</strong><small>official-paid</small></div>
-            </article><article class="model-family-card">
-              <span>Qwen3 Coder</span>
-              <h3><a href="/models/qwen3-coder-next/">Qwen3-Coder-Next</a></h3>
-              <p>Qwen code-generation model optimized for repository-level understanding, multi-turn tool interactions and agentic coding compatibility.</p>
-              <div class="model-family-spec"><b>262,144 context</b><small>65,536 max output</small></div>
-              <div class="model-family-price"><strong>official-paid</strong><small>official-paid</small></div>
-            </article><article class="model-family-card">
-              <span>Qwen3.5</span>
-              <h3><a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></h3>
-              <p>Alibaba Cloud Qwen3.5 native vision-language model for reasoning, coding, agentic tasks and image/video understanding.</p>
-              <div class="model-family-spec"><b>262,144 context</b><small>65,536 max output</small></div>
-              <div class="model-family-price"><strong>Tiered Global · from $0.172 in · $1.032 out / MTok (≤131,072 input/request; see documented scopes)</strong><small>official-paid</small></div>
-            </article></div>
-        <div class="model-related-links">
-          <a href="/models/pricing/"><span>ECONOMICS</span><strong>Pricing explorer</strong><b>↗</b></a>
-          <a href="/compare/"><span>DECISIONS</span><strong>Comparison hub</strong><b>↗</b></a>
-          <a href="/data/model-history.json"><span>PROVENANCE</span><strong>Open change ledger</strong><b>↗</b></a>
-        </div>
-      </section>
+        <section id="explorer" class="qwen-section" data-qwen-explorer>
+          <h2>Qwen Model Explorer</h2>
+          <p>Find exact API IDs, hosted specs and licensing evidence for the models SXF tracks. See the <a href="https://www.alibabacloud.com/help/en/model-studio/models">official directory</a> for Alibaba’s wider portfolio.</p>
+          <form class="qwen-filters" data-filters hidden aria-label="Filter Qwen models">
+            <label class="qwen-search">Name or API ID<input type="search" name="query" placeholder="Search models"></label>
+            <label>Family<select name="family"><option value="">All</option></select></label><label>Use case<select name="use"><option value="">All</option></select></label><label>Modality<select name="modality"><option value="">All</option></select></label><label>Access<select name="access"><option value="">All</option></select></label><label>Lifecycle<select name="lifecycle"><option value="">All</option></select></label><label>Pricing status<select name="price"><option value="">All</option></select></label><label>Pricing scope<select name="scope"><option value="">All</option></select></label><label>Minimum context<select name="context"><option value="">All</option><option value="128000">128,000 tokens</option><option value="256000">256,000 tokens</option><option value="1000000">1 million tokens</option></select></label>
+            <label>Sort models<select name="sort"><option value="">Catalog order</option><option value="name">Name A–Z</option><option value="context">Largest context</option><option value="verified">Newest verification</option></select></label>
+            <button type="reset" class="qwen-button">Reset filters</button>
+          </form>
+          <p class="qwen-count" role="status" data-filter-count>3 tracked models</p>
+          <p class="qwen-scroll-hint">Scroll the table to see all model specifications and sources.</p>
+          <p data-filter-empty hidden>No models match these filters. Reset the filters to see the full catalog.</p>
+          <div class="qwen-table-wrap" role="region" aria-label="Approved Qwen model records" tabindex="0">
+      <table class="qwen-table qwen-model-table" data-model-table><caption>Approved Qwen model records</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Token limits</th><th scope="col">Modalities</th><th scope="col">Capabilities</th><th scope="col">Access and license</th><th scope="col">API pricing</th><th scope="col">Verification</th></tr></thead><tbody><tr id="qwen-model-qwen3.8-max" data-model-id="qwen3.8-max" data-name="Qwen3.8 Max" data-family="Qwen 3.8" data-use="general|reasoning|vision|video|long-context|coding|agents" data-modality="image|text|video" data-access="Hosted API" data-lifecycle="current" data-context="1000000" data-price="Recorded rates" data-scope="Global" data-verified="2026-10-06" data-search="Qwen3.8 Max qwen3.8-max Qwen 3.8 qwen3.8-max-0902 qwen3.8-max-2026-09-02 Alibaba Cloud flagship Qwen model for long-horizon coding, professional knowledge work, multimodal understanding and agentic workflows.">
+      <th scope="row"><a href="/models/qwen3-8-max/">Qwen3.8 Max</a><small><code>qwen3.8-max</code></small><small>Qwen 3.8 · Current</small></th>
+      <td><small>Context</small>1,000,000<small>Maximum output</small>131,072</td>
+      <td><small>Input</small>text, image, video<small>Output</small>text</td>
+      <td><small>Reasoning</small>thinking mode<small>Tool calling</small>Documented<small>Coding</small>Provider positions for coding</td>
+      <td>Hosted API<small>License unlisted</small></td>
+      <td>Official paid<small><a href="#qwen-rate-qwen3.8-max">Global</a></small><small>per 1 million tokens</small></td>
+      <td><time datetime="2026-10-06">2026-10-06</time><details><summary>Evidence</summary><ul><li><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max">model identity, context window, max output, modalities, reasoning, capabilities, access, lifecycle</a></li><li><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing">pricing</a></li><li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max">hosted features</a></li><li><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models">Official documentation</a></li></ul></details></td>
+    </tr><tr id="qwen-model-qwen3-coder-next" data-model-id="qwen3-coder-next" data-name="Qwen3-Coder-Next" data-family="Qwen3 Coder" data-use="coding|agents" data-modality="text" data-access="Hosted API|Downloadable weights" data-lifecycle="current" data-context="262144" data-price="No stored rate" data-scope="Unrecorded" data-verified="2026-10-07" data-search="Qwen3-Coder-Next qwen3-coder-next Qwen3 Coder  Qwen code-generation model optimized for repository-level understanding, multi-turn tool interactions and agentic coding compatibility.">
+      <th scope="row"><a href="/models/qwen3-coder-next/">Qwen3-Coder-Next</a><small><code>qwen3-coder-next</code></small><small>Qwen3 Coder · Current</small></th>
+      <td><small>Context</small>262,144<small>Maximum output</small>65,536</td>
+      <td><small>Input</small>text<small>Output</small>text</td>
+      <td><small>Reasoning</small>Unrecorded<small>Tool calling</small>Unrecorded<small>Coding</small>Provider positions for coding</td>
+      <td>Hosted API<small><a href="https://huggingface.co/Qwen/Qwen3-Coder-Next">Apache 2.0 weights</a></small><small>Hosted listing needs reverification</small></td>
+      <td>Official paid<small>No stored rate</small><small>per 1 million tokens</small></td>
+      <td><time datetime="2026-10-07">2026-10-07</time><details><summary>Evidence</summary><ul><li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next">model identity, context window, max output, modalities, reasoning, capabilities, access, lifecycle, pricing</a></li></ul></details></td>
+    </tr><tr id="qwen-model-qwen3.5-397b-a17b" data-model-id="qwen3.5-397b-a17b" data-name="Qwen3.5-397B-A17B" data-family="Qwen3.5" data-use="general|reasoning|coding|agents|tool-use|vision|video" data-modality="image|text|video" data-access="Hosted API|Downloadable weights" data-lifecycle="current" data-context="262144" data-price="Recorded rates" data-scope="Global|International|China" data-verified="2026-10-09" data-search="Qwen3.5-397B-A17B qwen3.5-397b-a17b Qwen3.5  Alibaba Cloud Qwen3.5 native vision-language model for reasoning, coding, agentic tasks and image/video understanding.">
+      <th scope="row"><a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a><small><code>qwen3.5-397b-a17b</code></small><small>Qwen3.5 · Current</small></th>
+      <td><small>Context</small>262,144<small>Maximum output</small>65,536</td>
+      <td><small>Input</small>text, image, video<small>Output</small>text</td>
+      <td><small>Reasoning</small>thinking mode<small>Tool calling</small>Documented<small>Coding</small>Provider positions for coding</td>
+      <td>Hosted API<small><a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B">Apache 2.0 weights</a></small></td>
+      <td>Official paid<small><a href="#qwen-rate-qwen3.5-397b-a17b">Global, International, China</a></small><small>per 1 million tokens</small></td>
+      <td><time datetime="2026-10-09">2026-10-09</time><details><summary>Evidence</summary><ul><li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">model identity, context window, max output, modalities, reasoning, capabilities, access, pricing, hosted features</a></li><li><a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">lifecycle</a></li><li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Official documentation</a></li></ul></details></td>
+    </tr></tbody>
+      </table>
+    </div>
+          <p><a href="/models/">Explore all AI models</a> · <a href="/models/pricing/">Compare API pricing across providers</a></p>
+        </section>
+        <section id="selection" class="qwen-section" data-provider-comparisons="alibaba-cloud">
+      <h2>Which Qwen model fits your workload?</h2>
+      <p>SXF’s shortlist uses published capabilities and limits. For multilingual documents, compare accuracy and structured output in your target languages. For local inference, start with a <a href="#deployment">downloadable checkpoint</a>.</p>
+      <dl class="qwen-paths"><div><dt>Coding agents</dt><dd>Check repository context and function calling. Test multi-file edits and tool reliability on your own repository.<small>Catalog shortlist · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a>, <a href="/models/qwen3-coder-next/">Qwen3-Coder-Next</a>, <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></small></dd></div><div><dt>Reasoning</dt><dd>Include thinking tokens in the output budget when the provider bills them.<small>Catalog shortlist · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a>, <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></small></dd></div><div><dt>General chat</dt><dd>Test the quality and latency you need on representative conversations before paying for longer context.<small>Catalog shortlist · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a>, <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></small></dd></div><div><dt>Documents and multimodal work</dt><dd>Check input formats, then test on your own images, pages or video frames. Visual understanding differs from media generation.<small>Catalog shortlist · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a>, <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></small></dd></div><div><dt>Long context</dt><dd>Keep room for generated output and check per-model request limits before quoting a workload.<small>Catalog shortlist · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a></small></dd></div></dl>
+      <p><a href="/compare/?a=qwen3.8-max&amp;b=qwen3-coder-next">Compare Qwen models in the SXF Compare Engine</a></p>
 
-      
-      
-    </main><footer class="footer shell">
+    </section>
+        <section id="pricing" class="qwen-section">
+          <h2>Alibaba Cloud Qwen API pricing</h2>
+          <p>Model Studio prices can vary by endpoint, deployment scope and request length. A tier applies to the whole request. Use input and output rates from the same billing contract. <a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Official Model Studio pricing</a></p>
+          <p class="qwen-note">The table preserves recorded dates and tiers. Alibaba’s current pricing guide defines 128K as 128,000 tokens. The recorded Qwen3.5-397B-A17B tier uses 131,072. The recorded example reproduces the catalog contract for comparison. Current estimates suppress stale or conflicting rates.</p>
+          <div class="qwen-table-wrap" role="region" aria-label="Recorded catalog rate dimensions" tabindex="0">
+      <table class="qwen-table qwen-rate-table" ><caption>Recorded catalog rate dimensions</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Mode and scope</th><th scope="col">Input tokens per request</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Cache</th><th scope="col">Billing unit</th><th scope="col">Evidence and validity</th></tr></thead><tbody><tr id="qwen-rate-qwen3.8-max" data-rate-model="qwen3.8-max">
+              <th scope="row">Qwen3.8 Max</th><td>Standard · Global<small>Germany (Frankfurt), US (Virginia)</small></td>
+              <td>Flat</td><td>$1.65</td><td>$4.951</td><td>Implicit cache $0.206</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-06">2026-10-06</time><small data-rate-check="2026-10-06" data-interval="30"></small><small>From 2026-09-02 · no end recorded</small><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing">Rate source</a></td>
+            </tr><tr id="qwen-rate-qwen3.5-397b-a17b" data-rate-model="qwen3.5-397b-a17b">
+              <th scope="row">Qwen3.5-397B-A17B</th><td>Tiered Global<small>Germany (Frankfurt), US (Virginia)</small></td>
+              <td>1–131,072</td><td>$0.172</td><td>$1.032</td><td>—</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-09">2026-10-09</time><small data-rate-check="2026-10-09" data-interval="30"></small><small>Observation only</small><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Rate source</a></td>
+            </tr><tr data-rate-model="qwen3.5-397b-a17b">
+              <th scope="row">Qwen3.5-397B-A17B</th><td>Tiered Global<small>Germany (Frankfurt), US (Virginia)</small></td>
+              <td>131,073–262,144</td><td>$0.43</td><td>$2.58</td><td>—</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-09">2026-10-09</time><small data-rate-check="2026-10-09" data-interval="30"></small><small>Observation only</small><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Rate source</a></td>
+            </tr><tr data-rate-model="qwen3.5-397b-a17b">
+              <th scope="row">Qwen3.5-397B-A17B</th><td>Tiered International<small>Singapore</small></td>
+              <td>1+</td><td>$0.6</td><td>$3.6</td><td>—</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-09">2026-10-09</time><small data-rate-check="2026-10-09" data-interval="30"></small><small>Observation only</small><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Rate source</a></td>
+            </tr><tr data-rate-model="qwen3.5-397b-a17b">
+              <th scope="row">Qwen3.5-397B-A17B</th><td>Tiered China<small>China (Beijing)</small></td>
+              <td>1–131,072</td><td>$0.172</td><td>$1.032</td><td>—</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-09">2026-10-09</time><small data-rate-check="2026-10-09" data-interval="30"></small><small>Observation only</small><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Rate source</a></td>
+            </tr><tr data-rate-model="qwen3.5-397b-a17b">
+              <th scope="row">Qwen3.5-397B-A17B</th><td>Tiered China<small>China (Beijing)</small></td>
+              <td>131,073–262,144</td><td>$0.43</td><td>$2.58</td><td>—</td>
+              <td>USD · per 1 million tokens</td>
+              <td><time datetime="2026-10-09">2026-10-09</time><small data-rate-check="2026-10-09" data-interval="30"></small><small>Observation only</small><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Rate source</a></td>
+            </tr></tbody>
+      </table>
+    </div>
+
+        </section>
+        <section id="cost-lab" class="qwen-section">
+      <h2>Qwen API Workload Cost Lab</h2>
+      <p>Price a single request shape at your monthly volume. Run separate estimates for short and long requests when their input lengths cross a tier boundary. Estimates describe the listed usage charges.</p>
+      <p data-lab-fallback>Enable JavaScript to estimate costs. The <a href="#pricing">recorded rate table</a> is available above.</p>
+      <div class="qwen-lab" data-qwen-lab hidden>
+        <form class="qwen-workload" data-workload>
+          <div class="qwen-fields">
+            <label>Primary model<select name="model"><option value="qwen3.8-max">Qwen3.8 Max</option><option value="qwen3.5-397b-a17b">Qwen3.5-397B-A17B</option></select></label>
+            <label>Compare with<select name="compare"><option value="">None</option><option value="qwen3.8-max">Qwen3.8 Max</option><option value="qwen3.5-397b-a17b">Qwen3.5-397B-A17B</option></select></label>
+            <label>Endpoint and scope<select name="region"></select></label>
+            <label>Billing mode<select name="mode"></select></label>
+            <label>Rate date<select name="dateMode"><option value="current">Current eligible rates</option><option value="recorded">Recorded observation</option></select></label>
+            <label>Monthly requests<input name="requests" type="number" min="0" step="1" value="10000" required></label>
+            <label>Input tokens per request<input name="input" type="number" min="0" step="1" value="4000" required aria-describedby="cache-help"></label>
+            <label>Output tokens per request<input name="output" type="number" min="0" step="1" value="800" required></label>
+            <label>Cache-hit tokens per request<input name="cached" type="number" min="0" step="1" value="0" required aria-describedby="cache-help"></label>
+            <label data-write hidden>Cache-write tokens per request<input name="cacheWrite" type="number" min="0" step="1" value="0" required aria-describedby="cache-help"></label>
+            <label data-write-kind hidden>Cache-write dimension<select name="cacheWriteKind"></select></label>
+            <label>Monthly budget <span data-currency></span><input name="budget" type="number" min="0" step="0.01" placeholder="Optional"></label>
+          </div>
+          <p id="cache-help">Input is the total prompt length, including any cache hits or writes. Output includes billable thinking tokens where applicable.</p>
+          <div class="qwen-actions">
+            <button type="submit" class="qwen-button qwen-primary">Estimate cost</button>
+            <button type="button" class="qwen-button" data-worked-example>Load recorded example</button>
+          </div>
+        </form>
+        <div class="qwen-results">
+          <h3>Workload estimate</h3>
+          <p role="status" data-quote-status></p>
+          <div data-quote-results></div>
+          <button type="button" class="qwen-button" data-copy-summary hidden>Copy workload summary</button>
+        </div>
+      </div>
+      <p class="qwen-note">Compare the flat and tiered rates using the recorded example. Daily cost divides the monthly estimate by 30. Annual cost assumes 12 months at the same usage and rates. These estimates are independent of Alibaba’s quotes, taxes, quota and discounts.</p>
+    </section>
+        <section id="token-plan" class="qwen-section qwen-prose">
+  <h2>Alibaba Cloud Token Plan</h2>
+  <p>Token Plan is a Singapore-region Model Studio subscription for individual developers and teams. It uses dedicated credentials, a dedicated API base URL and a quota denominated in Credits. Pay-as-you-go Model Studio meters actual model usage against its own billing account.</p>
+  <div class="qwen-table-wrap" role="region" aria-label="Token Plan editions" tabindex="0">
+    <table class="qwen-table qwen-plan-table">
+      <caption>Published monthly list terms, reviewed <time datetime="2026-12-02">December 2, 2026</time></caption>
+      <thead><tr><th scope="col">Edition</th><th scope="col">Tier</th><th scope="col">USD per month</th><th scope="col">Monthly Credits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Personal</th><td>Lite</td><td>$6</td><td>20,000</td></tr>
+        <tr><th scope="row">Personal</th><td>Essential</td><td>$10</td><td>45,000</td></tr>
+        <tr><th scope="row">Personal</th><td>Standard</td><td>$18</td><td>80,000</td></tr>
+        <tr><th scope="row">Personal</th><td>Pro</td><td>$43</td><td>200,000</td></tr>
+        <tr><th scope="row">Team</th><td>Standard</td><td>$20 per seat</td><td>25,000 per seat</td></tr>
+        <tr><th scope="row">Team</th><td>Advanced</td><td>$75 per seat</td><td>100,000 per seat</td></tr>
+        <tr><th scope="row">Team</th><td>Premium</td><td>$180 per seat</td><td>250,000 per seat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Personal Edition is for interactive individual development through designated tools. Its terms prohibit production automation, batch scripts and scheduled background jobs. Team Edition adds per-member credentials, administration and optional shared usage packs. Check the current edition-specific model lists. They include Qwen4 Max, Qwen3.8 variants and selected Qwen image and audio models alongside other providers. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview">Personal Edition terms</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview">Team Edition terms</a></p>
+  <h3>Credits, quota resets and overages</h3>
+  <p>A Credit is a plan billing unit. Usage depends on the model, uncached and cached tokens, output, thinking, tools and media parameters. Conditional discounts can change the charge. Allowances reset each subscription month and unused plan Credits expire. Upgrades can prorate fees and extra Credits. After plan and add-on Credits run out, plan calls are blocked until quota is restored. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-usage-quota">Credit and quota rules</a></p>
+  <h3>When pay-as-you-go fits</h3>
+  <p>Use metered API billing for production automation, irregular usage, a required region outside Singapore or a model absent from your plan. For an eligible interactive workload, compare a representative task’s measured Credit consumption in the plan console with its API usage. A reliable break-even point requires that workload’s measured Credits and the applicable API rates. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-faq">Plan limits and free-quota FAQ</a></p>
+</section>
+<section id="quickstart" class="qwen-section qwen-prose">
+  <h2>Qwen API quickstart</h2>
+  <p>Use your Singapore workspace ID and its Model Studio API key for this OpenAI-compatible text request. Export <code>DASHSCOPE_API_KEY</code> and <code>MODEL_STUDIO_WORKSPACE_ID</code> in your shell first. Running the request can consume quota or incur API charges.</p>
+  <pre id="qwen-api-example"><code>curl --fail-with-body --silent --show-error \
+  "https://${MODEL_STUDIO_WORKSPACE_ID}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions" \
+  -H "Authorization: Bearer ${DASHSCOPE_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen3.8-max",
+    "messages": [{"role": "user", "content": "Summarize why regional API prices differ."}],
+    "enable_thinking": false
+  }'</code></pre>
+  <button type="button" class="qwen-button" data-copy="qwen-api-example" hidden>Copy API example</button>
+  <p>For authentication errors, check the key and workspace region together. If the model is missing, verify its exact ID and regional availability. For a 429, distinguish rate limiting from exhausted quota before retrying. Keep the key server-side. <a href="https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope">OpenAI-compatible API guide</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/regions/">Regional endpoints and keys</a></p>
+</section>
+<section id="deployment" class="qwen-section qwen-prose">
+  <h2>Open weights and deployment</h2>
+  <p>Use the managed Model Studio API when you want hosted access and usage billing. Evaluate dedicated inference infrastructure when you need resource isolation or capacity controls. For self-hosting, use a downloadable checkpoint with a compatible runtime, the license for that release, and hardware sized for the weights, cache, precision and concurrency you need.</p>
+  <p>Open weights provide access to parameters. The exact license governs modification, redistribution and commercial use. Qwen’s Apache 2.0 model cards for Coder Next and Qwen3.5 397B describe their downloadable checkpoints. Hosted context limits, model billing and feature availability apply to the API service. <a href="https://github.com/QwenLM/Qwen3-Coder">Qwen Coder distribution</a> · <a href="/guides/ai-model-licensing/">AI model licensing guide</a> · <a href="/guides/run-ai-models-locally/">Local inference guide</a> · <a href="/tools/local-llm-vram-finder/">Local LLM VRAM Finder</a></p>
+</section>
+
+        <section id="evaluations" class="qwen-section">
+      <h2>Independent evaluations and evidence</h2>
+      <p>These are configuration-specific observations from the SXF evaluation catalog. Compare scores only where the benchmark version, methodology and model configuration align.</p>
+<p>Published comparable scores are missing from the catalog for Qwen3-Coder-Next.</p>
+      <div class="qwen-table-wrap" role="region" aria-label="Selected published benchmark observations" tabindex="0">
+      <table class="qwen-table " ><caption>Selected published benchmark observations</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Benchmark and methodology</th><th scope="col">Score</th><th scope="col">Configuration</th><th scope="col">Observation and source</th></tr></thead><tbody><tr><th scope="row"><a href="/models/qwen3-8-max/">Qwen3.8 Max</a></th><td><a href="https://artificialanalysis.ai/methodology">Artificial Analysis Intelligence Index 4.3.2</a></td>
+              <td>45 points</td><td>reasoning effort: not published — Qwen3.8 Max 0902, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/qwen3-8-max-vs-glm-5-3-low">Artificial Analysis</a></small></td></tr><tr><th scope="row"><a href="/models/qwen3-8-max/">Qwen3.8 Max</a></th><td><a href="https://artificialanalysis.ai/evaluations">AA-Briefcase 1.1</a></td>
+              <td>1621 Elo</td><td>reasoning effort: not published — Qwen3.8 Max 0902, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/qwen3-8-max-vs-glm-5-3-low">Artificial Analysis</a></small></td></tr><tr><th scope="row"><a href="/models/qwen3-8-max/">Qwen3.8 Max</a></th><td><a href="https://artificialanalysis.ai/evaluations">GDPval-AA 2.1</a></td>
+              <td>1671 Elo</td><td>reasoning effort: not published — Qwen3.8 Max 0902, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/qwen3-8-max-vs-glm-5-3-low">Artificial Analysis</a></small></td></tr><tr><th scope="row"><a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></th><td><a href="https://artificialanalysis.ai/methodology">Artificial Analysis Intelligence Index 4.3.2</a></td>
+              <td>18 points</td><td>reasoning effort: reasoning, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-qwen3-5-397b-a17b">Artificial Analysis</a></small></td></tr><tr><th scope="row"><a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></th><td><a href="https://artificialanalysis.ai/evaluations">AA-Briefcase 1.1</a></td>
+              <td>561 Elo</td><td>reasoning effort: reasoning, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-qwen3-5-397b-a17b">Artificial Analysis</a></small></td></tr><tr><th scope="row"><a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a></th><td><a href="https://artificialanalysis.ai/evaluations">GDPval-AA 2.1</a></td>
+              <td>780 Elo</td><td>reasoning effort: reasoning, tools: benchmark-defined</td>
+              <td><time datetime="2026-10-08">2026-10-08</time><small><a href="https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-qwen3-5-397b-a17b">Artificial Analysis</a></small></td></tr></tbody>
+      </table>
+    </div>
+      <p><a href="/evaluations/explorer/">Explore benchmark evidence</a> · <a href="/guides/ai-model-benchmarks-explained/">How to interpret AI benchmarks</a></p>
+    </section>
+        <section id="changes" class="qwen-section qwen-prose">
+      <h2>Qwen releases and catalog changes</h2>
+      <p>Alibaba lists Qwen4 Max as a stable model and says <code>qwen4-max-preview</code> was retired on November 25, 2026. Calls to the old ID route to the stable model at its standard rate. Qwen4 Max is outside SXF’s approved model and calculator coverage while its record is under review. <a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">Alibaba model release notes</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4 Max documentation</a></p>
+      <h3>SXF catalog history</h3>
+      <ul><li><time datetime="2026-10-09">2026-10-09</time> · <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a> · Catalog updated · pricing · <a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Source</a></li><li><time datetime="2026-10-07">2026-10-07</time> · <a href="/models/qwen3-5-397b-a17b/">Qwen3.5-397B-A17B</a> · Added to the SXF catalog · <a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b">Source</a></li><li><time datetime="2026-10-07">2026-10-07</time> · <a href="/models/qwen3-coder-next/">Qwen3-Coder-Next</a> · Added to the SXF catalog · <a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next">Source</a></li><li><time datetime="2026-10-06">2026-10-06</time> · <a href="/models/qwen3-8-max/">Qwen3.8 Max</a> · Added to the SXF catalog · <a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max">Source</a></li></ul>
+      <p><a href="/data/model-history.json">Open the SXF change ledger</a></p>
+
+    </section>
+        <p class="qwen-note qwen-review">Provider documentation reviewed <time datetime="2026-12-02">2026-12-02</time>. See each row for its approved catalog verification date.</p>
+        <section id="method" class="qwen-section qwen-prose">
+  <h2>Sources and verification method</h2>
+  <p>The explorer lists models in the approved SXF catalog. The price table reproduces recorded rates and dates from that same catalog. A source review date marks when a value was observed. A dated rate interval requires separate evidence. A blank dimension means the catalog lacks a usable rate for that billing dimension.</p>
+  <p>Current estimates require a rate within its documented date window and the SXF reverification interval. The historical mode uses the recorded observation and displays its date. Explicit cache storage, tool fees, regional contracts outside the catalog, discounts and subscription Credits are outside the lab’s pricing scope. Check the provider console and invoice before budgeting production traffic. <a href="/api/v1/models.json">Public SXF model catalog</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/bill-query-and-cost-management">Model Studio billing and cost management</a></p>
+</section>
+<section id="faq" class="qwen-section qwen-prose">
+  <h2>Qwen and Alibaba Cloud FAQ</h2>
+  <details><summary>Is Qwen owned by Alibaba?</summary><p>Yes. Qwen is Alibaba’s model family. Alibaba Cloud provides managed Qwen endpoints through Model Studio. <a href="https://www.alibabacloud.com/en/solutions/generative-ai/qwen">Alibaba Cloud Qwen overview</a></p></details>
+  <details><summary>Can I use Qwen for free?</summary><p>Eligible Model Studio models may offer time-limited free inference quota. Check the region and account in the console. Downloadable weights can be used under their model license, with compute costs borne by the operator. Token Plan has no free trial quota. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-faq">Alibaba quota FAQ</a></p></details>
+  <details><summary>Do Qwen API prices vary by region?</summary><p>Yes. Match the endpoint region, deployment scope, service mode and input-length band on the provider’s price table. Virginia Global and Virginia US routing can carry different rates. <a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Official pricing</a></p></details>
+  <details><summary>Which model should I try for coding or documents?</summary><p>For repository edits, shortlist candidates with published coding and tool capabilities. For document analysis, check accepted modalities and allow space for generated text and thinking tokens. Compare candidates on your own representative prompts. <a href="#selection">Workload shortlist</a></p></details>
+  <details><summary>Can I reuse my Model Studio key with Token Plan?</summary><p>Use the credentials and base URL issued for the plan. Personal and Team have independent credentials and quotas. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-usage-quota">Credential and billing rules</a></p></details>
+</section>
+
+      </main><footer class="footer shell">
       <div class="footer-main">
         <div class="footer-identity">
           <a class="brand footer-brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
@@ -91,4 +293,5 @@
         </nav>
       </div>
       <div class="footer-bottom"><span>© <span id="year"></span> SXF / AI</span><span>Curated AI intelligence · Built for signal.</span><span>Developed within <a href="/about/#origin-title">VMC Labs</a></span></div>
-    </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
+    </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script><script type="application/json" id="qwen-catalog">{"currency":"USD","models":[{"provider":"Alibaba Cloud","family":"Qwen 3.8","model":"Qwen3.8 Max","model_id":"qwen3.8-max","aliases":["qwen3.8-max-0902","qwen3.8-max-2026-09-02"],"context_window":1000000,"max_output":131072,"knowledge_cutoff":null,"reasoning":{"type":"thinking mode","levels":["none","thinking"],"default":null},"modalities":{"input":["text","image","video"],"output":["text"]},"positioning":"Alibaba Cloud flagship Qwen model for long-horizon coding, professional knowledge work, multimodal understanding and agentic workflows.","sxf_url":"/models/qwen3-8-max/","page_template":"catalog-reference","official_sources":["https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing","https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models"],"notes":["SXF stores the Global list price; Alibaba Cloud publishes separate pricing for some regional scopes.","The official model page lists a 1,000,000-token context window and 131,072-token maximum output.","The current stable alias supports both non-thinking and thinking modes.","Knowledge cutoff remains unknown because the cited official documentation does not publish one."],"pricing":{"standard":[{"start":"2026-09-02","end":null,"input":1.65,"cached_input":0.206,"output":4.951}]},"provenance":{"verified_at":"2026-10-06","verification_method":"manual primary-source verification","evidence":{"model_identity":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","context_window":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","max_output":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","knowledge_cutoff":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","reasoning":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","modalities":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","pricing":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing","access":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","lifecycle":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max","capabilities":"https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-max"}},"pricing_status":"official-paid","calculator_eligible":true,"access":{"official_api":true,"open_weight":false,"self_hostable":false},"lifecycle":{"status":"current"},"capabilities":["general","reasoning","vision","video","long-context","coding","agents"],"pricing_basis":{"meter":"tokens","quantity":1000000,"dimensions":["input","cached_input","output"],"display_unit":"per 1 million tokens"}},{"provider":"Alibaba Cloud","family":"Qwen3 Coder","model":"Qwen3-Coder-Next","model_id":"qwen3-coder-next","context_window":262144,"max_output":65536,"knowledge_cutoff":null,"reasoning":null,"modalities":{"input":["text"],"output":["text"]},"positioning":"Qwen code-generation model optimized for repository-level understanding, multi-turn tool interactions and agentic coding compatibility.","sxf_url":"/models/qwen3-coder-next/","page_template":"catalog-reference","official_sources":["https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"],"notes":["Alibaba Cloud publishes three input-length pricing bands for EU and international endpoints.","Schema 1.6 cannot losslessly encode all three bands with the current long-context contract."],"pricing":{},"provenance":{"verified_at":"2026-10-07","verification_method":"manual primary-source verification","evidence":{"model_identity":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","context_window":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","max_output":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","knowledge_cutoff":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","reasoning":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","modalities":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","pricing":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","access":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","lifecycle":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next","capabilities":"https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"}},"pricing_status":"official-paid","calculator_eligible":false,"access":{"official_api":true,"open_weight":false,"self_hostable":false},"lifecycle":{"status":"current"},"capabilities":["coding","agents"],"pricing_basis":{"meter":"tokens","quantity":1000000,"dimensions":["input","output"],"display_unit":"per 1 million tokens"}},{"provider":"Alibaba Cloud","family":"Qwen3.5","model":"Qwen3.5-397B-A17B","model_id":"qwen3.5-397b-a17b","context_window":262144,"max_output":65536,"knowledge_cutoff":null,"reasoning":{"type":"thinking mode","levels":["supported"],"default":null},"modalities":{"input":["text","image","video"],"output":["text"]},"positioning":"Alibaba Cloud Qwen3.5 native vision-language model for reasoning, coding, agentic tasks and image/video understanding.","sxf_url":"/models/qwen3-5-397b-a17b/","page_template":"catalog-reference","official_sources":["https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","https://www.alibabacloud.com/help/en/model-studio/newly-released-models","https://www.alibabacloud.com/help/en/model-studio/model-pricing"],"notes":["Alibaba Cloud publishes Global list prices in Frankfurt and Virginia in two request-input-length tiers: up to 128K and above 128K to 256K tokens. The per-token rate for a request follows its input-size tier.","Singapore (International scope) has separate list prices; China (Beijing) also publishes tiered rates. SXF does not mix regional rates or treat minimum Global prices as universal.","Rates were checked against official Alibaba Cloud documentation on 2026-10-09; this verification date is not an asserted historical pricing effective-from date. Promotions are excluded."],"pricing":{"tiered":{"basis":"input_tokens_per_request","verified_at":"2026-10-09","source_url":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","scopes":[{"scope":"Global","regions":["Germany (Frankfurt)","US (Virginia)"],"tiers":[{"min_input_tokens":1,"max_input_tokens":131072,"input":0.172,"output":1.032},{"min_input_tokens":131073,"max_input_tokens":262144,"input":0.43,"output":2.58}]},{"scope":"International","regions":["Singapore"],"tiers":[{"min_input_tokens":1,"max_input_tokens":null,"input":0.6,"output":3.6}]},{"scope":"China","regions":["China (Beijing)"],"tiers":[{"min_input_tokens":1,"max_input_tokens":131072,"input":0.172,"output":1.032},{"min_input_tokens":131073,"max_input_tokens":262144,"input":0.43,"output":2.58}]}]}},"provenance":{"verified_at":"2026-10-09","verification_method":"manual primary-source verification","evidence":{"model_identity":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","context_window":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","max_output":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","knowledge_cutoff":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","reasoning":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","modalities":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","pricing":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","access":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","lifecycle":"https://www.alibabacloud.com/help/en/model-studio/newly-released-models","capabilities":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b"}},"pricing_status":"official-paid","calculator_eligible":false,"access":{"official_api":true,"open_weight":false,"self_hostable":false},"lifecycle":{"status":"current"},"capabilities":["general","reasoning","coding","agents","tool-use","vision","video"],"pricing_basis":{"meter":"tokens","quantity":1000000,"dimensions":["input","output"],"display_unit":"per 1 million tokens"}}],"reference":{"qwen3.8-max":{"source":"https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max","standard_scope":"Global","standard_regions":["Germany (Frankfurt)","US (Virginia)"],"max_input":983616,"tool_calling":true,"cache_read":"Implicit cache"},"qwen3.5-397b-a17b":{"source":"https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b","max_input":258048,"tool_calling":true,"weights":{"license":"Apache 2.0","url":"https://huggingface.co/Qwen/Qwen3.5-397B-A17B"},"tier_ceiling_conflict":{"recorded":131072,"documented":128000}},"qwen3-coder-next":{"hosted_review":"Hosted listing needs reverification","weights":{"license":"Apache 2.0","url":"https://huggingface.co/Qwen/Qwen3-Coder-Next"}}}}</script>
+    </body></html>

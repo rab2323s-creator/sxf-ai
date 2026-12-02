@@ -38,7 +38,7 @@ start=model_page.index('data-model-id="qwen3.5-397b-a17b"')
 row=model_page[start:model_page.index("</tr>",start)]
 assert "From $0.172" in row and "From $1.032" in row
 provider=(ROOT/"providers/alibaba-cloud/index.html").read_text()
-start=provider.index('href="/models/qwen3-5-397b-a17b/"')
-row=provider[start:provider.index("</article>",start)]
-assert "Tiered Global" in row and "$0.172" in row
+start=provider.index('id="qwen-rate-qwen3.5-397b-a17b"')
+row=provider[start:provider.index("</tr>",start)]
+assert "Tiered Global" in row and "$0.172" in row and "$1.032" in row
 print("PASS: Qwen exact tiered regional API prices, exclusions and generated views")
