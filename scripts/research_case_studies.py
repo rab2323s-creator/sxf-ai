@@ -54,6 +54,9 @@ CATEGORIES = {
         "Original technical conversations with founders, engineers and researchers.", ()),
 }
 HEADERS_MARKER = "# SXF research PDF canonical headers"
+INDEXABLE_RESEARCH_PDFS = {
+    "/research/case-studies/hermoso-agentic-marketing/assets/hermoso-agentic-marketing-research.pdf",
+}
 
 
 class Link(TypedDict):
@@ -676,7 +679,10 @@ def build(root: Path = ROOT, *, check: bool = False) -> None:
         if "pdf" in pub:
             assets.append(pub["pdf"])
             if pub["pdf"].startswith(pub["canonical"] + "assets/"):
-                pdf_rules.append(f'{pub["pdf"]}\n  Link: <{absolute(pub["canonical"])}>; rel="canonical"\n  X-Robots-Tag: noindex')
+                indexable = pub["pdf"] in INDEXABLE_RESEARCH_PDFS
+                canonical = pub["pdf"] if indexable else pub["canonical"]
+                robots = "index, follow" if indexable else "noindex"
+                pdf_rules.append(f'{pub["pdf"]}\n  Link: <{absolute(canonical)}>; rel="canonical"\n  X-Robots-Tag: {robots}')
         prefix = pub["canonical"] + "assets/"
         for asset in set(assets):
             normalized = urlsplit(asset).path

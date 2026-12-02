@@ -120,7 +120,7 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         self.assertEqual(primary["featured"], 1)
         pdf_url = primary["pdf"]
         self.assertTrue((ROOT / pdf_url.lstrip("/")).read_bytes().startswith(b"%PDF-"))
-        self.assertIn(f'{pdf_url}\n  Link: <{BASE}{primary["canonical"]}>; rel="canonical"',
+        self.assertIn(f'{pdf_url}\n  Link: <{BASE}{pdf_url}>; rel="canonical"\n  X-Robots-Tag: index, follow',
                       (ROOT / "_headers").read_text(encoding="utf-8"))
 
     def test_scale_and_lifecycle(self):
@@ -177,7 +177,7 @@ class ResearchCaseStudiesTest(unittest.TestCase):
             self.assertNotIn('private-draft', article)
             self.assertTrue((published / "assets/report.pdf").is_file())
             self.assertFalse((published / "assets/private-notes.txt").exists())
-            self.assertIn(f'Link: <{BASE}{target["canonical"]}>; rel="canonical"',
+            self.assertIn(f'Link: <{BASE}{target["canonical"]}>; rel="canonical"\n  X-Robots-Tag: noindex',
                           (root / "_headers").read_text(encoding="utf-8"))
 
             self.assertIn("Search publications", (hub / "index.html").read_text(encoding="utf-8"))
