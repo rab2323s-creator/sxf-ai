@@ -21,17 +21,22 @@
     return groups.flatMap(({scope, regions}) => regions.map(region => ({scope, region})));
   }
 
-  function billingModes(model, endpoint) {
-    return policy.serviceTiersFor(model).filter(mode => mode === "Standard" || endpoint.scope === "Global");
+  const sameEndpoint = (left, right) => left?.scope === right?.scope && left?.region === right?.region;
+  const isTextGeneration = model => model?.pricing_basis?.meter === "tokens"
+    && model.access?.official_api === true && model.modalities?.input?.includes("text") && model.modalities?.output?.includes("text");
+
+  function billingModes(model, endpoint, reference = {}) {
+    return policy.serviceTiersFor(model).filter(mode => mode === "Standard" ||
+      (endpoint.scope === "Global" && reference.service_regions?.[mode]?.includes(endpoint.region)));
   }
 
-  function quote(model, reference, workload, today = policy.utcToday()) {
+  function quote(model, reference = {}, workload, today = policy.utcToday()) {
     const {requests, input, output, cached, cacheWrite, cacheWriteKind, endpoint, mode, recorded, budget} = workload;
-    if (!model || !policy.canQuoteTokens(model)) return error("No compatible approved token contract.");
-    if (!endpoint || !endpoints(model, reference).some(row => row.scope === endpoint.scope && row.region === endpoint.region)) {
+    if (!isTextGeneration(model) || !policy.canQuoteTokens(model)) return error("No compatible approved token contract.");
+    if (!endpoint || !endpoints(model, reference).some(row => sameEndpoint(row, endpoint))) {
       return error("This endpoint and scope have no approved contract for the model.");
     }
-    if (!billingModes(model, endpoint).includes(mode)) return error("The selected billing mode is unavailable at this endpoint.");
+    if (!billingModes(model, endpoint, reference).includes(mode)) return error("The selected billing mode is unavailable at this endpoint.");
     if (![requests, input, output, cached, cacheWrite].every(finiteCount) ||
         !Number.isSafeInteger(input + output)) return error("Enter non-negative whole request and token counts.");
     if (cacheWrite > input || cached > input - cacheWrite) return error("Cache hits and writes must fit inside the total input.");
@@ -51,6 +56,9 @@
       }
     }
 
+    if (!recorded && model.lifecycle?.status === "deprecated") {
+      return error("Current estimate withheld. The catalog marks this model deprecated.");
+    }
     const observed = modelDate(model, mode);
     const date = recorded ? workload.date || observed : today;
     if (!observed || observed > today || !date || date > today) return error("No verified rate date is available.");
@@ -64,10 +72,10 @@
       return error(recorded ? "No rate verified for the same recorded date." :
         "Current estimate withheld. The catalog rate needs reverification. Select Recorded observation to reproduce the dated example.");
     }
-    if (!recorded && mode === "Standard" && reference.tier_ceiling_conflict) {
-      const {recorded: oldCeiling} = reference.tier_ceiling_conflict;
+    if (!recorded && mode === "Standard") {
       const scoped = policy.scopesFor(model).find(group => group.scope === endpoint.scope);
-      if (scoped?.tiers.some(tier => tier.max_input_tokens === oldCeiling)) {
+      const conflicts = reference.tier_ceiling_conflicts || [];
+      if (scoped?.tiers.some(tier => conflicts.some(band => band.recorded === tier.max_input_tokens))) {
         return error("Current estimate withheld. The catalog and provider document different tier boundaries.");
       }
     }
@@ -89,8 +97,54 @@
     };
   }
 
+  function quoteSpecialist(model, reference = {}, {endpoint, dimension, units, recorded}, today = policy.utcToday()) {
+    if (model?.access?.official_api !== true) return error("No approved hosted specialist contract.");
+    if (!endpoint || !endpoints(model, reference).some(row => sameEndpoint(row, endpoint))) {
+      return error("This endpoint and scope have no approved specialist rate.");
+    }
+    const meter = model?.pricing_basis?.meter;
+    const fractional = ["minutes", "instance_hours"].includes(meter);
+    if (!Number.isFinite(units) || units < 0 || units > Number.MAX_SAFE_INTEGER ||
+        (!fractional && !Number.isSafeInteger(units))) return error("Enter valid units for this meter.");
+    const observed = modelDate(model, "Standard");
+    if (!observed || observed > today || policy.reviewDue(model, observed, observed)) {
+      return error("No verified specialist rate date is available.");
+    }
+    if (!recorded && (policy.reviewDue(model, today, observed) || model.lifecycle?.status === "deprecated")) {
+      return error("Current estimate withheld. Check the verification date and model lifecycle.");
+    }
+    const date = recorded ? observed : today;
+    const result = policy.nativeQuote(model, {date, dimension, units});
+    return result.ok ? {...result, date, observed, recorded,
+      sourceUrl: model.provenance?.evidence?.pricing} : result;
+  }
+
+  function exampleWorkload(model, reference, today = policy.utcToday(), recorded = false) {
+    if (!isTextGeneration(model)) return null;
+    const scopes = policy.scopesFor(model);
+    for (const endpoint of endpoints(model, reference)) {
+      for (const mode of billingModes(model, endpoint, reference)) {
+        const observed = modelDate(model, mode);
+        const date = recorded ? observed : today;
+        if (!date || date > today || policy.reviewDue(model, date, observed)) continue;
+        const service = model.service_tiers?.[mode];
+        const tiered = scopes.find(group => group.scope === endpoint.scope);
+        const bands = service?.scheduled && date >= service.scheduled.start
+          ? service.scheduled.bands : service?.bands || tiered?.tiers || [];
+        for (const input of new Set([4000, 1, ...bands.map(band => band.min_input_tokens)])) {
+          const output = Math.min(800, model.max_output, model.context_window - input);
+          if (!(output > 0)) continue;
+          const workload = {endpoint, mode, input, output, requests: 10000, cached: 0,
+            cacheWrite: 0, budget: null, date, recorded};
+          if (quote(model, reference, workload, today).ok) return workload;
+        }
+      }
+    }
+    return null;
+  }
+
   if (typeof module === "object" && module.exports) {
-    module.exports = {billingModes, endpoints, modelDate, quote};
+    module.exports = {billingModes, endpoints, modelDate, quote, quoteSpecialist, exampleWorkload};
     return;
   }
 
@@ -125,7 +179,7 @@
     const field = form.elements.mode;
     const old = field.value;
     const endpoint = currentEndpoint();
-    field.replaceChildren(...(endpoint ? billingModes(currentModel(), endpoint) : [])
+    field.replaceChildren(...(endpoint ? billingModes(currentModel(), endpoint, reference[currentModel().model_id]) : [])
       .map(value => new Option(value === "Standard" ? "Standard pay-as-you-go" : value, value)));
     if ([...field.options].some(option => option.value === old)) field.value = old;
     const prices = currentModel()?.pricing || {};
@@ -144,7 +198,7 @@
     const options = endpoints(model, reference[model?.model_id]);
     form.elements.region.replaceChildren(...options.map(({scope, region}, index) =>
       new Option(scope + " · " + region, index)));
-    const same = options.findIndex(item => preferred && preferred.scope === item.scope && preferred.region === item.region);
+    const same = options.findIndex(item => preferred && sameEndpoint(item, preferred));
     if (same >= 0) form.elements.region.value = same;
     setModes();
   }
@@ -220,11 +274,7 @@
       status.textContent = "Choose a different model for comparison.";
       return;
     }
-    if (workload.recorded) {
-      const firstDate = modelDate(primary, workload.mode);
-      const secondDate = secondary && modelDate(secondary, workload.mode);
-      workload.date = firstDate && secondDate && firstDate < secondDate ? secondDate : firstDate;
-    }
+    if (workload.recorded) workload.date = modelDate(primary, workload.mode);
     const first = quote(primary, reference[primary.model_id] || {}, workload);
     results.append(resultCard(primary, first, workload));
     if (secondary) {
@@ -243,24 +293,35 @@
     copySummary.hidden = !navigator.clipboard || !results.querySelector(".qwen-estimated-cost");
   }
 
-  function loadExample() {
-    const eligible = [...form.elements.model.options].map(option => modelById.get(option.value));
-    const tiered = eligible.find(model => policy.scopesFor(model).length);
-    const flat = eligible.find(model => !policy.scopesFor(model).length && endpoints(model, reference[model.model_id]).length);
-    const primary = tiered || flat || currentModel();
-    if (!primary) return;
-    form.elements.model.value = primary.model_id;
-    const shared = endpoints(primary, reference[primary.model_id]).find(row =>
-      flat && flat !== primary && endpoints(flat, reference[flat.model_id]).some(item =>
-        row.scope === item.scope && row.region === item.region));
-    setEndpoints(shared);
-    form.elements.compare.value = shared ? flat.model_id : "";
-    form.elements.mode.value = "Standard";
-    form.elements.dateMode.value = "recorded";
-    for (const [key, value] of Object.entries({input: 4000, output: 800, requests: 10000, cached: 0, cacheWrite: 0, budget: ""})) {
-      form.elements[key].value = value;
-    }
+  const eligible = [...form.elements.model.options].map(option => modelById.get(option.value));
+
+  function applyExample(model, workload) {
+    const fields = form.elements;
+    fields.model.value = model.model_id;
+    setEndpoints(workload.endpoint);
+    fields.mode.value = workload.mode;
+    setModes();
+    fields.dateMode.value = workload.recorded ? "recorded" : "current";
+    for (const [key, value] of Object.entries({
+      input: workload.input, output: workload.output, requests: workload.requests, cached: 0, cacheWrite: 0, budget: "",
+    })) fields[key].value = value;
+    const comparable = eligible.find(other => other !== model &&
+      quote(other, reference[other.model_id], workload, today).ok);
+    fields.compare.value = comparable?.model_id || "";
     calculate();
+  }
+
+  function loadExample() {
+    const candidates = [...eligible.filter(model => policy.scopesFor(model).length),
+      ...eligible.filter(model => !policy.scopesFor(model).length)];
+    for (const model of candidates) {
+      const workload = exampleWorkload(model, reference[model.model_id], today, true);
+      if (workload) {
+        applyExample(model, workload);
+        return;
+      }
+    }
+    status.textContent = "No compatible recorded request could be reproduced.";
   }
 
   form.addEventListener("submit", event => {
@@ -279,10 +340,96 @@
   });
   container.querySelector("[data-worked-example]").addEventListener("click", loadExample);
   container.querySelector("[data-currency]").textContent = currency ? "(" + currency + ")" : "";
-  for (const row of document.querySelectorAll("[data-rate-check][data-interval]")) {
-    const age = Date.parse(policy.utcToday()) - Date.parse(row.dataset.rateCheck);
-    row.textContent = age < 0 || age >= Number(row.dataset.interval) * 86400000
-      ? "Reverification due" : "Within catalog review window";
+  const today = policy.utcToday();
+  const expiredModels = new Set();
+  for (const check of document.querySelectorAll("[data-rate-check][data-interval]")) {
+    if (!check.dataset.rateCheck || !check.dataset.interval) continue;
+    const age = Date.parse(today) - Date.parse(check.dataset.rateCheck);
+    const due = age < 0 || age >= Number(check.dataset.interval) * 86400000;
+    check.textContent = due ? "Reverification due" : "Within review window";
+    const row = check.closest("[data-rate-model]");
+    if (due && row) expiredModels.add(row.dataset.rateModel);
+  }
+  const current = new Map(eligible.map(model => [model.model_id,
+    exampleWorkload(model, reference[model.model_id], today)]).filter(([, workload]) => workload));
+  const specialist = document.querySelector("[data-specialist]");
+  const specialistModels = specialist
+    ? [...specialist.elements.model.options].map(option => modelById.get(option.value)) : [];
+  function specialistExample(model) {
+    for (const endpoint of endpoints(model, reference[model.model_id])) {
+      for (const dimension of model.pricing_basis.dimensions) {
+        const workload = {endpoint, dimension, units: 100, recorded: false};
+        if (quoteSpecialist(model, reference[model.model_id], workload, today).ok) return workload;
+      }
+    }
+    return null;
+  }
+  const specialistCurrent = new Map(specialistModels.map(model => [model.model_id, specialistExample(model)])
+    .filter(([, workload]) => workload));
+  for (const [selector, value] of [
+    ["[data-current-coverage]", current.size + specialistCurrent.size],
+    ["[data-overdue-coverage]", expiredModels.size],
+  ]) {
+    const cell = document.querySelector(selector);
+    cell.textContent = value;
+    cell.parentElement.hidden = false;
+  }
+
+  if (specialist) {
+    const fields = specialist.elements;
+    const model = () => modelById.get(fields.model.value);
+    const output = specialist.querySelector("[data-specialist-status]");
+    const evidence = specialist.querySelector("[data-specialist-source]");
+    function specialistFields(workload) {
+      const currentModel = model();
+      const scoped = endpoints(currentModel, reference[currentModel.model_id]);
+      fields.region.replaceChildren(...scoped.map(({scope, region}, index) =>
+        new Option(scope + " · " + region, index)));
+      fields.dimension.replaceChildren(...currentModel.pricing_basis.dimensions.map(dimension =>
+        new Option(dimension.replaceAll("_", " "), dimension)));
+      specialist.querySelector("[data-specialist-unit]").textContent =
+        "(" + currentModel.pricing_basis.meter.replaceAll("_", " ") + ")";
+      if (workload) {
+        fields.region.value = scoped.findIndex(endpoint => sameEndpoint(endpoint, workload.endpoint));
+        fields.dimension.value = workload.dimension;
+      }
+      output.textContent = "";
+      evidence.replaceChildren();
+    }
+    function calculateSpecialist() {
+      const currentModel = model();
+      const ref = reference[currentModel.model_id];
+      const endpoint = endpoints(currentModel, ref)[Number(fields.region.value)];
+      const result = quoteSpecialist(currentModel, ref, {endpoint, dimension: fields.dimension.value,
+        units: fields.units.valueAsNumber, recorded: fields.dateMode.value === "recorded"});
+      evidence.replaceChildren();
+      output.textContent = result.ok
+        ? money(result.total) + " " + currency + " estimated per month for this dimension"
+        : result.message;
+      if (result.ok) {
+        evidence.append((result.recorded ? "Recorded" : "Current") + " · " + endpoint.region + " · " +
+          money(result.rate) + " " + currency + " " + result.displayUnit + " · verified " + result.observed + " · ");
+        if (result.sourceUrl) {
+          const source = node("a", "Official billing evidence");
+          source.href = result.sourceUrl;
+          evidence.append(source);
+        }
+      }
+    }
+    specialist.addEventListener("input", () => {
+      output.textContent = "";
+      evidence.replaceChildren();
+    });
+    fields.model.addEventListener("change", () => specialistFields());
+    specialist.addEventListener("submit", event => {
+      event.preventDefault();
+      calculateSpecialist();
+    });
+    const first = specialistCurrent.entries().next().value;
+    if (first) fields.model.value = first[0];
+    specialistFields(first?.[1]);
+    specialist.hidden = false;
+    if (first) calculateSpecialist();
   }
 
   const copyStatus = node("span");
@@ -309,5 +456,7 @@
   }
   document.querySelector("[data-lab-fallback]").hidden = true;
   container.hidden = false;
-  loadExample();
+  const first = current.entries().next().value;
+  if (first) applyExample(modelById.get(first[0]), first[1]);
+  else loadExample();
 })(typeof window !== "undefined" ? window : globalThis);

@@ -4,6 +4,7 @@
   const form = explorer?.querySelector("[data-filters]");
   if (!form) return;
 
+  const panel = explorer.querySelector("[data-filter-panel]");
   const body = explorer.querySelector("tbody");
   const rows = [...body.rows];
   const count = explorer.querySelector("[data-filter-count]");
@@ -50,7 +51,10 @@
       const value = params.get(key) || "";
       field.value = key === "query" || [...field.options].some(option => option.value === value) ? value : "";
     }
-    if (hasFilters) explorer.scrollIntoView();
+    if (hasFilters) {
+      panel.open = true;
+      explorer.scrollIntoView();
+    }
     update();
   }
 
@@ -72,6 +76,8 @@
     save();
   });
   window.addEventListener("hashchange", restore);
+  panel.open = !matchMedia("(max-width: 575px)").matches;
   restore();
+  panel.hidden = false;
   form.hidden = false;
 })();

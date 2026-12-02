@@ -255,3 +255,20 @@
 @media (max-width: 1000px) {
   .qwen-scroll-hint { display: block; font-size: .85rem; }
 }
+
+.qwen-hero > .qwen-updated { font-size: .88rem; margin: .85rem 0 0; }
+.qwen-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .6rem;
+  margin: 1.15rem 0;
+}
+.qwen-coverage div { padding: .55rem .75rem; border-inline-start: 2px solid var(--qwen-border); }
+.qwen-coverage dt { font-size: .82rem; color: var(--qwen-muted); }
+.qwen-coverage dd { margin: .25rem 0 0; font-weight: 650; }
+.qwen-filter-panel { margin-top: 1rem; }
+.qwen-filter-panel > summary { cursor: pointer; min-height: 44px; padding: .6rem 0; font-weight: 650; }
+.qwen-filter-panel .qwen-filters { margin-top: .2rem; }
+.qwen-specialist { margin-top: 1rem; }
+.qwen-specialist h3 { margin-top: 0; }
+.qwen-specialist button { margin-block: .8rem 0; }

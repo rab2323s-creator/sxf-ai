@@ -2,8 +2,10 @@
 """Exercise the provider route in Chromium against the checkout or production."""
 
 from datetime import datetime, timezone
+from decimal import Decimal
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 from threading import Thread
@@ -14,11 +16,24 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = "/providers/alibaba-cloud/"
 WIDTHS = (320, 360, 390, 430, 768, 1024, 1440, 1920)
+AS_OF = datetime.now(timezone.utc)
+MODELS = [model for model in json.loads((ROOT / "data/model-pricing.json").read_text())["models"]
+          if model["provider"] == "Alibaba Cloud"]
+REFERENCES = json.loads((ROOT / "data/provider-page-content/alibaba-cloud-evidence.json").read_text())["models"]
+WEIGHT_COUNT = sum(model.get("access", {}).get("open_weight") is True
+                   or bool(REFERENCES.get(model["model_id"], {}).get("weights")) for model in MODELS)
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def open_filters(page):
+    panel = page.locator("[data-filter-panel]")
+    if panel.get_attribute("open") is None:
+        panel.locator("summary").click()
+    return panel.locator("[data-filters]")
 
 
 def check_page(browser, origin, width):
@@ -29,7 +44,7 @@ def check_page(browser, origin, width):
     page.on("request", lambda request: unexpected_requests.append(request.url)
             if urlsplit(request.url).netloc != urlsplit(origin).netloc else None)
     page.on("response", lambda response: failed_requests.append(response.url) if response.status >= 400 else None)
-    page.clock.set_fixed_time(datetime(2026, 12, 2, tzinfo=timezone.utc))
+    page.clock.set_fixed_time(AS_OF)
     response = page.goto(origin + ROUTE, wait_until="networkidle")
     assert response.status == 200
     expect(page.get_by_role("heading", level=1)).to_have_count(1)
@@ -40,9 +55,15 @@ def check_page(browser, origin, width):
         assert "noindex" not in response.headers["x-robots-tag"]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     expect(page.locator("[data-qwen-lab]")).to_be_visible()
-    expect(page.locator(".qwen-estimated-cost")).to_have_text(["$15.136 USD", "$105.608 USD"])
-    expect(page.locator("[data-rate-check]").first).to_have_text("Reverification due")
-    expect(page.locator("[data-filter-count]")).to_have_text("3 of 3 models")
+    expect(page.locator('[data-coverage="tracked"]')).to_have_text(str(len(MODELS)))
+    expect(page.locator('[data-coverage="weights"]')).to_have_text(str(WEIGHT_COUNT))
+    expect(page.locator("[data-filter-count]")).to_have_text(f"{len(MODELS)} of {len(MODELS)} models")
+    for badge in page.locator("[data-rate-check]").all():
+        reviewed = badge.get_attribute("data-rate-check")
+        interval = badge.get_attribute("data-interval")
+        if reviewed and interval:
+            age = (AS_OF.date() - datetime.fromisoformat(reviewed).date()).days
+            expect(badge).to_have_text("Within review window" if 0 <= age < int(interval) else "Reverification due")
     page.keyboard.press("Tab")
     expect(page.get_by_role("link", name="Skip to content")).to_be_focused()
     page.keyboard.press("Enter")
@@ -69,41 +90,70 @@ def check_page(browser, origin, width):
             page.locator("#explorer").screenshot(path=path / f"alibaba-{width}-explorer.png")
             page.locator("#cost-lab").screenshot(path=path / f"alibaba-{width}-cost-lab.png")
     if width in (320, 390, 1440, 1920):
-        filters = page.locator("[data-filters]")
+        filters = open_filters(page)
         query = filters.get_by_role("searchbox")
         rows = page.locator("[data-model-table] tbody tr:visible")
-        query.fill("coder-next")
-        expect(rows).to_have_count(1)
-        assert "#explorer?query=coder-next" in page.url
+        searched = MODELS[0]["model_id"]
+        matches = sum(searched.casefold() in " ".join((model["model"], model["model_id"], model.get("family", ""),
+                      " ".join(model.get("aliases", [])), model.get("positioning", ""))).casefold() for model in MODELS)
+        query.fill(searched)
+        expect(rows).to_have_count(matches)
+        assert "#explorer?query=" in page.url
         page.reload(wait_until="networkidle")
-        expect(query).to_have_value("coder-next")
-        expect(rows).to_have_count(1)
-        query.fill("unavailable")
+        expect(query).to_have_value(searched)
+        expect(rows).to_have_count(matches)
+        query.fill("__missing-alibaba-fixture-id__")
         expect(page.locator("[data-filter-empty]")).to_be_visible()
         filters.get_by_role("button", name="Reset filters").click()
-        expect(rows).to_have_count(3)
-        filters.get_by_label("Access").select_option("Downloadable weights")
-        expect(rows).to_have_count(2)
+        expect(rows).to_have_count(len(MODELS))
+        if WEIGHT_COUNT:
+            filters.get_by_label("Access").select_option("Downloadable weights")
+            expect(rows).to_have_count(WEIGHT_COUNT)
         filters.get_by_role("button", name="Reset filters").click()
         filters.get_by_label("Sort models").select_option("context")
-        expect(rows.first).to_have_attribute("data-model-id", "qwen3.8-max")
+        largest = max(MODELS, key=lambda model: model.get("context_window") or 0)
+        expect(rows.first).to_have_attribute("data-model-id", largest["model_id"])
         rows.first.get_by_text("Evidence", exact=True).click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
         lab = page.locator("[data-qwen-lab]")
         estimate = lab.get_by_role("button", name="Estimate cost")
-        lab.get_by_label("Rate date").select_option("current")
-        estimate.click()
-        expect(lab.get_by_text("Primary estimate unavailable.")).to_be_visible()
-        expect(lab.get_by_text("Current estimate withheld.", exact=False).first).to_be_visible()
+        date_mode = lab.get_by_label("Rate date")
+        initial = date_mode.input_value()
+        if initial == "current":
+            expect(lab.get_by_text("Current eligible estimate", exact=False).first).to_be_visible()
+        else:
+            expect(date_mode).to_have_value("recorded")
         lab.get_by_role("button", name="Load recorded example").click()
-        lab.get_by_label("Endpoint and scope").select_option(label="International · Singapore")
+        expect(date_mode).to_have_value("recorded")
+        expect(lab.get_by_text("Recorded estimate", exact=False).first).to_be_visible()
+        date_mode.select_option("current")
         estimate.click()
-        expect(lab.locator(".qwen-estimated-cost")).to_have_text(["$52.80 USD"])
-        expect(lab.get_by_text("This endpoint and scope have no approved contract for the model.")).to_be_visible()
+        if page.locator("[data-current-coverage]").inner_text() == "0":
+            expect(lab.get_by_text("Primary estimate unavailable.")).to_be_visible()
+        lab.get_by_role("button", name="Load recorded example").click()
         lab.get_by_label("Cache-hit tokens per request").fill("5000")
         estimate.click()
         expect(lab.get_by_text("Cache hits and writes must fit inside the total input.").first).to_be_visible()
+
+        for model in MODELS:
+            for scope in model.get("pricing", {}).get("tiered", {}).get("scopes", []):
+                if scope["scope"] != "International" or "Singapore" not in scope["regions"]:
+                    continue
+                tier = next((band for band in scope["tiers"] if band["min_input_tokens"] <= 4000
+                             and (band["max_input_tokens"] is None or band["max_input_tokens"] >= 4000)), None)
+                if tier is None:
+                    continue
+                lab.get_by_role("button", name="Load recorded example").click()
+                lab.get_by_label("Primary model").select_option(model["model_id"])
+                lab.get_by_label("Compare with").select_option("")
+                lab.get_by_label("Endpoint and scope").select_option(label="International · Singapore")
+                estimate.click()
+                monthly = (Decimal(str(tier["input"])) * 4000 + Decimal(str(tier["output"])) * 800)
+                monthly *= Decimal(10000) / Decimal(str(model["pricing_basis"]["quantity"]))
+                formatted = format(monthly, ",.8f").rstrip("0")
+                whole, cents = formatted.split(".")
+                expect(lab.locator(".qwen-estimated-cost")).to_have_text(f"${whole}.{cents.ljust(2, '0')} USD")
 
     assert not errors, (width, errors)
     assert not unexpected_requests, (width, unexpected_requests)
@@ -123,7 +173,7 @@ def main():
                 check_page(browser, origin, width)
             page = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 900})
             assert page.goto(origin + ROUTE).status == 200
-            expect(page.locator("[data-model-table] tbody tr:visible")).to_have_count(3)
+            expect(page.locator("[data-model-table] tbody tr:visible")).to_have_count(len(MODELS))
             expect(page.get_by_role("heading", name="Alibaba Cloud Token Plan")).to_be_visible()
             expect(page.locator("[data-filters]")).to_be_hidden()
             expect(page.locator("[data-qwen-lab]")).to_be_hidden()

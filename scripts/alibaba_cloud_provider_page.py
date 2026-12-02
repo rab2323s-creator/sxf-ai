@@ -1,6 +1,8 @@
 """Render the Alibaba Cloud reference from published SXF catalogs and editorial evidence."""
 
 import json
+from datetime import date, datetime, timezone
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
@@ -20,10 +22,11 @@ SECTIONS = (
 )
 PRICING_LABELS = {
     "official-paid": "Official paid",
-    "official-free": "Official free",
+    "free-preview": "Free preview",
+    "self-hosted": "Self-hosted",
     "not-published": "Pricing not published",
     "not-applicable": "Not applicable",
-    "third-party": "Third-party pricing",
+    "partner-priced": "Partner pricing",
 }
 CACHE_FIELDS = ("cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h")
 
@@ -41,7 +44,9 @@ def date_label(value):
 
 
 def count_label(value):
-    return f"{value:,}" if value is not None else "Unpublished"
+    if isinstance(value, int):
+        return f"{value:,}"
+    return "Unlimited" if value == "unlimited" else "Unpublished"
 
 
 def text_list(values):
@@ -101,8 +106,7 @@ def rate_rows(model, reference):
         interval = f"{start} to {end}" if end else f"From {start} · no end recorded"
         notes = "Base rate†" if pricing.get("long_context") else "Flat"
         if period.get("rates"):
-            notes = ", ".join(f"{key.replace('_', ' ')}: {value}"
-                              for key, value in period["rates"].items())
+            notes = "Native billing unit"
         rows.append((f"Standard · {scope or 'scope unconfirmed'}", reference.get("standard_regions", []),
                      notes, period, verified, interval, evidence.get("pricing")))
     for tier, contract in (model.get("service_tiers") or {}).items():
@@ -121,6 +125,31 @@ def rate_rows(model, reference):
     return rows
 
 
+TASKS = (
+    ("Coding and agents", {"coding", "agents"}),
+    ("Reasoning", {"reasoning"}),
+    ("Vision and multimodal", {"vision", "video"}),
+    ("Image generation", {"image-generation"}),
+    ("Embeddings", {"embeddings"}),
+    ("Speech synthesis", {"tts"}),
+    ("Speech recognition", {"transcription"}),
+    ("Audio generation", {"music-generation", "speech-to-speech"}),
+    ("Text generation", {"general"}),
+)
+
+
+def has_weights(model, reference):
+    access = model.get("access") or {}
+    return bool(reference.get("weights") or access.get("open_weight") is True)
+
+
+def review_status(checked, interval, as_of):
+    if not checked or not interval:
+        return "Verification date unavailable"
+    days = (as_of - date.fromisoformat(checked)).days
+    return "Reverification due" if days < 0 or days >= interval else "Within review window"
+
+
 def model_row(model, reference, rows):
     model_id = model["model_id"]
     basis = model.get("pricing_basis") or {}
@@ -128,7 +157,8 @@ def model_row(model, reference, rows):
     weights = reference.get("weights") or {}
     modalities = model.get("modalities") or {}
     reasoning = model.get("reasoning") or {}
-    capabilities = model.get("capabilities") or []
+    capabilities = set(model.get("capabilities") or [])
+    tasks = [label for label, tags in TASKS if tags & capabilities]
     checked = (model.get("provenance") or {}).get("verified_at")
     source_note = reference.get("hosted_review")
     lifecycle = (model.get("lifecycle") or {}).get("status") or ""
@@ -138,7 +168,7 @@ def model_row(model, reference, rows):
     access_tags = []
     if access.get("official_api") is True:
         access_tags.append("Hosted API")
-    if weights or access.get("open_weight") is True or access.get("self_hostable") is True:
+    if has_weights(model, reference):
         access_tags.append("Downloadable weights")
     weights_label = link(weights["url"], weights["license"] + " weights") if weights else (
         "Open weights recorded" if access.get("open_weight") is True else "License unlisted"
@@ -156,7 +186,7 @@ def model_row(model, reference, rows):
     available = ["Recorded rates"] if rows else ["No stored rate"]
     tags = {
         "model-id": model_id, "name": model["model"], "family": model.get("family") or "",
-        "use": "|".join(capabilities), "modality": "|".join(sorted(set((modalities.get("input") or []) +
+        "use": "|".join(tasks), "modality": "|".join(sorted(set((modalities.get("input") or []) +
                                                                       (modalities.get("output") or [])))),
         "access": "|".join(access_tags) or "Unrecorded", "lifecycle": lifecycle or "Unrecorded",
         "context": model.get("context_window") or "", "price": "|".join(available),
@@ -168,7 +198,7 @@ def model_row(model, reference, rows):
     evidence = evidence_links(model, reference)
     row_id = f'qwen-model-{model_id}'
     return f'''<tr id="{e(row_id)}" {attrs}>
-      <th scope="row">{model_link(model)}<small><code>{e(model_id)}</code></small><small>{e(model.get("family") or "Unrecorded family")} · {e(lifecycle.capitalize() or "Unrecorded lifecycle")}</small></th>
+      <th scope="row">{model_link(model)}<small><code>{e(model_id)}</code></small><small>{e(model.get("family") or "Unrecorded family")} · {e(lifecycle.capitalize() or "Unrecorded lifecycle")}</small><small>{text_list(tasks) if tasks else ""}</small></th>
       <td><small>Context</small>{count_label(model.get("context_window"))}<small>Maximum output</small>{count_label(model.get("max_output"))}</td>
       <td><small>Input</small>{text_list(modalities.get("input"))}<small>Output</small>{text_list(modalities.get("output"))}</td>
       <td><small>Reasoning</small>{e(reasoning.get("type") or "Unrecorded")}<small>Tool calling</small>{tool_label}<small>Coding</small>{coding}</td>
@@ -187,7 +217,7 @@ def table(title, columns, rows, css="", extra=""):
     </div>'''
 
 
-def render_rates(models, records, references, currency):
+def render_rates(models, records, references, currency, as_of):
     rows = []
     for model in models:
         model_id = model["model_id"]
@@ -208,7 +238,7 @@ def render_rates(models, records, references, currency):
             native_rates = "<br>".join(f'{e(key.replace("_", " "))} {e(currency or "")} {e(value)}'
                                        for key, value in native.items())
             age = settings(model)
-            due = f'<small data-rate-check="{e(checked)}" data-interval="{age}"></small>' if checked and age else ""
+            due = f'<small data-rate-check="{e(checked or "")}" data-interval="{age or ""}">{review_status(checked, age, as_of)}</small>'
             rows.append(f'''<tr{row_id} data-rate-model="{e(model_id)}">
               <th scope="row">{e(model["model"])}</th><td>{e(mode)}<small>{text_list(regions)}</small></td>
               <td>{e(limits)}</td><td>{amount("input")}</td><td>{amount("output")}</td><td>{cache}</td>
@@ -216,7 +246,7 @@ def render_rates(models, records, references, currency):
               <td>{date_label(checked)}{due}<small>{e(interval)}</small>{link(source, "Rate source")}</td>
             </tr>''')
     return table("Recorded catalog rate dimensions",
-                 ("Model", "Mode and scope", "Input tokens per request", "Input", "Output", "Cache", "Billing unit", "Evidence and validity"),
+                 ("Model", "Mode and scope", "Request band or meter", "Input", "Output", "Cache", "Billing unit", "Evidence and validity"),
                  "".join(rows), "qwen-rate-table") if rows else "<p>The catalog has no stored rate dimensions for this provider.</p>"
 
 
@@ -227,13 +257,22 @@ def render_selection(models, comparisons):
         ("General chat", "general", "Test the quality and latency you need on representative conversations before paying for longer context."),
         ("Documents and multimodal work", "vision", "Check input formats, then test on your own images, pages or video frames. Visual understanding differs from media generation."),
         ("Long context", "long-context", "Keep room for generated output and check per-model request limits before quoting a workload."),
+        ("Embeddings", "embeddings", "Evaluate retrieval quality, vector size and indexing cost together."),
+        ("Image generation", "image-generation", "Compare generation or editing features and the billed number of images."),
+        ("Speech synthesis", "tts", "Match voices, languages and character billing to your application."),
+        ("Speech recognition", "transcription", "Compare supported formats and audio-duration billing."),
     )
     rows = []
     for label, capability, guidance in uses:
         fits = ", ".join(model_link(model) for model in models if capability in (model.get("capabilities") or []))
+        if not fits and capability in {"embeddings", "image-generation", "tts", "transcription"}:
+            continue
         rows.append(f'<div><dt>{e(label)}</dt><dd>{e(guidance)}'
                     + (f'<small>Catalog shortlist · {fits}</small>' if fits else "") + "</dd></div>")
-    pair = urlencode(dict(zip(("a", "b"), [model["model_id"] for model in models[:2]])))
+    chat_models = [model for model in models if "text" in (model.get("modalities") or {}).get("output", [])
+                   and "text" in (model.get("modalities") or {}).get("input", [])
+                   and (model.get("pricing_basis") or {}).get("meter") == "tokens"]
+    pair = urlencode(dict(zip(("a", "b"), [model["model_id"] for model in chat_models[:2]])))
     related = [entry for entry in comparisons if entry.get("indexable") is True
                and any(model["model_id"] in entry.get("model_ids", []) for model in models)]
     curated = "".join(f'<li>{link("/compare/" + entry["slug"] + "/", entry["title"])}</li>' for entry in related[:6])
@@ -307,8 +346,28 @@ def render_changes(models, history, signals, is_approved):
 
 
 def render_lab(models, records):
+    text_models = [model for model in models if (model.get("pricing_basis") or {}).get("meter") == "tokens"
+                   and "text" in (model.get("modalities") or {}).get("output", [])
+                   and "text" in (model.get("modalities") or {}).get("input", [])]
     options = "".join(f'<option value="{e(model["model_id"])}">{e(model["model"])}</option>'
-                      for model in models if records[model["model_id"]])
+                      for model in text_models if records[model["model_id"]])
+    native_options = "".join(f'<option value="{e(model["model_id"])}">{e(model["model"])}</option>'
+                             for model in models if records[model["model_id"]] and
+                             (model.get("pricing_basis") or {}).get("meter") not in {None, "tokens"})
+    specialist = f'''<form class="qwen-workload qwen-specialist" data-specialist hidden>
+      <h3>Specialist workload costs</h3>
+      <p>Estimate one approved billing dimension, such as generated images or billed audio duration.</p>
+      <div class="qwen-fields">
+        <label>Specialist model<select name="model">{native_options}</select></label>
+        <label>Endpoint and scope<select name="region"></select></label>
+        <label>Billable dimension<select name="dimension"></select></label>
+        <label>Rate date<select name="dateMode"><option value="current">Current eligible rates</option><option value="recorded">Recorded observation</option></select></label>
+        <label>Monthly units <span data-specialist-unit></span><input name="units" type="number" min="0" step="any" value="100" required></label>
+      </div>
+      <button type="submit" class="qwen-button qwen-primary">Estimate specialist cost</button>
+      <p data-specialist-status role="status"></p>
+      <p data-specialist-source></p>
+    </form>''' if native_options else ""
     return f'''<section id="cost-lab" class="qwen-section">
       <h2>Qwen API Workload Cost Lab</h2>
       <p>Price a single request shape at your monthly volume. Run separate estimates for short and long requests when their input lengths cross a tier boundary. Estimates describe the listed usage charges.</p>
@@ -342,8 +401,36 @@ def render_lab(models, records):
           <button type="button" class="qwen-button" data-copy-summary hidden>Copy workload summary</button>
         </div>
       </div>
+{specialist}
       <p class="qwen-note">Compare the flat and tiered rates using the recorded example. Daily cost divides the monthly estimate by 30. Annual cost assumes 12 months at the same usage and rates. These estimates are independent of Alibaba’s quotes, taxes, quota and discounts.</p>
     </section>'''
+
+
+def render_token_plan(section, plan, as_of):
+    observed = plan["reviewed_at"]
+    interval = plan["review_interval_days"]
+    currency = plan["currency"]
+    rates = []
+    for edition in plan["editions"]:
+        for tier in edition["tiers"]:
+            basis = " per seat" if edition["basis"] == "seat" else ""
+            rates.append(f'<tr><th scope="row">{e(edition["name"])}</th><td>{e(tier["name"])}</td>'
+                         f'<td>{currency} {tier["monthly_price"]:,}{basis}</td>'
+                         f'<td>{tier["monthly_credits"]:,}{basis}</td><td>{link(edition["source"], "Edition terms")}</td></tr>')
+    badge = (f'<p>List terms observed {date_label(observed)} · '
+             f'<span data-rate-check="{observed}" data-interval="{interval}">{review_status(observed, interval, as_of)}</span>. '
+             'Confirm applicable prices and eligibility in the subscription console.</p>')
+    terms = badge + table("Token Plan monthly list terms", ("Edition", "Tier", "Monthly price", "Monthly Credits", "Source"),
+                          "".join(rates), "qwen-plan-table")
+    example = plan["credit_example"]
+    dimensions = " · ".join(f'{row["label"]}: {row["tokens"]:,} tokens for {row["credits"]} Credits'
+                            for row in example["dimensions"])
+    evidence = (f'<p>Alibaba’s {e(example["edition"])} example for <code>{e(example["model"])}</code> uses '
+                f'{e(dimensions)}. Use your console’s measured consumption to assess your workload. '
+                f'{link(example["source"], "Provider billing example")}</p>')
+    return (section.replace("<!-- TOKEN_PLAN_TERMS -->", terms)
+            .replace("<!-- TOKEN_PLAN_REGION -->", e(plan["region"]))
+            .replace("<!-- TOKEN_PLAN_EXAMPLE -->", evidence))
 
 
 def explorer_filter(key, label, options=None):
@@ -360,6 +447,8 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     reference = json.loads((CONTENT / "alibaba-cloud-evidence.json").read_text(encoding="utf-8"))
     references = reference["models"]
     reviewed = reference["reviewed_at"]
+    as_of = datetime.now(timezone.utc).date()
+    plan = json.loads((CONTENT / "alibaba-cloud-token-plan.json").read_text(encoding="utf-8"))
     editorial = (CONTENT / "alibaba-cloud.html").read_text(encoding="utf-8")
     sections = {section.split('"', 1)[0]: '<section id="' + section
                 for section in editorial.split('<section id="')[1:]}
@@ -385,21 +474,34 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
                                              ("Alibaba Cloud", canonical)), 1)
         ]},
     ]}
-    assets = f'''<link rel="stylesheet" href="{ROUTE}reference.css" />
+    asset_dir = CONTENT.parents[1] / ROUTE.strip("/")
+    versions = {name: sha256((asset_dir / name).read_bytes()).hexdigest()[:10]
+                for name in ("reference.css", "explorer.js", "cost-lab.js")}
+    assets = f'''<link rel="stylesheet" href="{ROUTE}reference.css?v={versions["reference.css"]}" />
       <script src="/assets/pricing-policy.js" defer></script>
-      <script src="{ROUTE}explorer.js" defer></script>
-      <script src="{ROUTE}cost-lab.js" defer></script>'''
+      <script src="{ROUTE}explorer.js?v={versions["explorer.js"]}" defer></script>
+      <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>'''
     page_head = head(TITLE, DESCRIPTION, canonical, schema, intelligence_css=False)
     page_head = page_head.replace("\n      \n", "\n").replace("</head>", assets + "\n</head>", 1)
-    rate_count = sum(bool(group) for group in records.values())
+    with_rates = [model for model in models if model.get("pricing_status") == "official-paid"
+                  and records[model["model_id"]]]
+    rate_count = len(with_rates)
+    weights_count = sum(has_weights(model, references.get(model["model_id"], {})) for model in models)
+    active_count = sum((model.get("lifecycle") or {}).get("status") == "current" for model in models)
+    pricing_dates = [row[4] for model in with_rates for row in records[model["model_id"]] if row[4]]
+    changed = max([reviewed, plan["reviewed_at"]] +
+                  [event["verified_at"] for event in history["events"]
+                   if event.get("model_id") in records and event.get("verified_at")])
     conflicts = []
     for model in models:
         contract = (model.get("pricing") or {}).get("tiered") or {}
-        conflict = references.get(model["model_id"], {}).get("tier_ceiling_conflict")
-        if conflict and any(band.get("max_input_tokens") == conflict["recorded"]
-                            for group in contract.get("scopes", []) for band in group["tiers"]):
-            conflicts.append(f'Alibaba’s current pricing guide defines 128K as {conflict["documented"]:,} tokens. '
-                             f'The recorded {model["model"]} tier uses {conflict["recorded"]:,}.')
+        ceilings = {band.get("max_input_tokens")
+                    for group in contract.get("scopes", []) for band in group["tiers"]}
+        for conflict in references.get(model["model_id"], {}).get("tier_ceiling_conflicts", []):
+            if conflict["recorded"] in ceilings:
+                conflicts.append(f'Alibaba’s current guide defines {conflict["documented"] // 1000}K as '
+                                 f'{conflict["documented"]:,} tokens. The recorded {model["model"]} '
+                                 f'band ends at {conflict["recorded"]:,}.')
     filter_controls = "".join(explorer_filter(key, label) for key, label in (
         ("family", "Family"), ("use", "Use case"), ("modality", "Modality"), ("access", "Access"),
         ("lifecycle", "Lifecycle"), ("price", "Pricing status"), ("scope", "Pricing scope"),
@@ -415,23 +517,26 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
           <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span aria-hidden="true">/</span><a href="/providers/">Providers</a><span aria-hidden="true">/</span><span aria-current="page">Alibaba Cloud</span></nav>
           <p class="eyebrow">Independent provider reference</p>
           <h1>Alibaba Cloud Qwen Models &amp; API Pricing</h1>
-          <p>Qwen is Alibaba’s AI model family. Use this SXF reference to compare approved model records, choose a Model Studio endpoint and estimate the cost of a workload. It also covers Qwen Cloud, Token Plan and downloadable weights.</p>
+          <p>Qwen is Alibaba’s AI model family. Find the right model for coding, reasoning or multimodal work, check Model Studio regions and estimate API costs. The hub also covers Qwen Cloud, Token Plan and downloadable weights.</p>
           <div class="qwen-actions"><a class="qwen-button qwen-primary" href="#explorer">Compare models</a><a class="qwen-button" href="#cost-lab">Estimate API costs</a></div>
-          <dl class="qwen-stats"><div><dt>Tracked models</dt><dd>{len(models)}</dd></div>
-            <div><dt>Models with recorded rates</dt><dd>{rate_count}</dd></div>
-            <div><dt>Latest catalog verification</dt><dd>{date_label(verified)}</dd></div></dl>
+          <dl class="qwen-stats"><div><dt>Tracked models</dt><dd data-coverage="tracked">{len(models)}</dd></div>
+            <div><dt>Models with official rate records</dt><dd data-coverage="priced">{rate_count}</dd></div>
+            <div><dt>Models with downloadable weights</dt><dd data-coverage="weights">{weights_count}</dd></div></dl>
+          <p class="qwen-updated">Reference updated {date_label(changed)} · <a href="#pricing-coverage">See pricing coverage</a></p>
         </section>
         <nav class="qwen-nav" aria-label="On this page">{"".join(f'<a href="#{key}">{label}</a>' for key, label in SECTIONS)}</nav>
         {sections["ecosystem"]}
         <section id="explorer" class="qwen-section" data-qwen-explorer>
           <h2>Qwen Model Explorer</h2>
           <p>Find exact API IDs, hosted specs and licensing evidence for the models SXF tracks. See the <a href="https://www.alibabacloud.com/help/en/model-studio/models">official directory</a> for Alibaba’s wider portfolio.</p>
+          <details class="qwen-filter-panel" data-filter-panel open hidden>
+            <summary>Filter and sort models</summary>
           <form class="qwen-filters" data-filters hidden aria-label="Filter Qwen models">
             <label class="qwen-search">Name or API ID<input type="search" name="query" placeholder="Search models"></label>
             {filter_controls}
             <label>Sort models<select name="sort"><option value="">Catalog order</option><option value="name">Name A–Z</option><option value="context">Largest context</option><option value="verified">Newest verification</option></select></label>
             <button type="reset" class="qwen-button">Reset filters</button>
-          </form>
+          </form></details>
           <p class="qwen-count" role="status" data-filter-count>{len(models)} tracked models</p>
           <p class="qwen-scroll-hint">Scroll the table to see all model specifications and sources.</p>
           <p data-filter-empty hidden>No models match these filters. Reset the filters to see the full catalog.</p>
@@ -443,11 +548,18 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
           <h2>Alibaba Cloud Qwen API pricing</h2>
           <p>Model Studio prices can vary by endpoint, deployment scope and request length. A tier applies to the whole request. Use input and output rates from the same billing contract. <a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Official Model Studio pricing</a></p>
           <p class="qwen-note">The table preserves recorded dates and tiers. {e(" ".join(conflicts))} The recorded example reproduces the catalog contract for comparison. Current estimates suppress stale or conflicting rates.</p>
-          {render_rates(models, records, references, currency)}
+          <dl id="pricing-coverage" class="qwen-coverage">
+            <div><dt>Catalog lifecycle marked current</dt><dd data-coverage="active">{active_count}</dd></div>
+            <div><dt>Newest model verification</dt><dd>{date_label(verified)}</dd></div>
+            <div><dt>Newest approved rate observation</dt><dd>{date_label(max(pricing_dates, default=None))}</dd></div>
+            <div hidden><dt>Models with a valid current Cost Lab estimate</dt><dd data-current-coverage></dd></div>
+            <div hidden><dt>Models with overdue rate verification</dt><dd data-overdue-coverage></dd></div>
+          </dl>
+          {render_rates(models, records, references, currency, as_of)}
 {('<p>† The stored base rate may have a long-context adjustment. See the rate source and applicable tier in the lab.</p>' if any((model.get("pricing") or {}).get("long_context") for model in models) else '')}
         </section>
         {render_lab(models, records)}
-        {sections["token-plan"]}{sections["quickstart"]}{sections["deployment"]}
+        {render_token_plan(sections["token-plan"], plan, as_of)}{sections["quickstart"]}{sections["deployment"]}
         {render_evaluations(models, evaluations)}
         {render_changes(models, history, signals, is_approved)}
         <p class="qwen-note qwen-review">Provider documentation reviewed {date_label(reviewed)}. See each row for its approved catalog verification date.</p>

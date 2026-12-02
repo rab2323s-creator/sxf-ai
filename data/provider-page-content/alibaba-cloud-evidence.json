@@ -4,7 +4,10 @@
     "qwen3.8-max": {
       "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
       "standard_scope": "Global",
-      "standard_regions": ["Germany (Frankfurt)", "US (Virginia)"],
+      "standard_regions": [
+        "Germany (Frankfurt)",
+        "US (Virginia)"
+      ],
       "max_input": 983616,
       "tool_calling": true,
       "cache_read": "Implicit cache"
@@ -17,13 +20,19 @@
         "license": "Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
       },
-      "tier_ceiling_conflict": {
-        "recorded": 131072,
-        "documented": 128000
-      }
+      "tier_ceiling_conflicts": [
+        {
+          "recorded": 131072,
+          "documented": 128000
+        },
+        {
+          "recorded": 262144,
+          "documented": 256000
+        }
+      ]
     },
     "qwen3-coder-next": {
-      "hosted_review": "Hosted listing needs reverification",
+      "hosted_review": "Current hosted listing and pricing unconfirmed",
       "weights": {
         "license": "Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"

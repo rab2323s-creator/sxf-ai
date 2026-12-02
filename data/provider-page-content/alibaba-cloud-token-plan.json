@@ -1,0 +1,39 @@
+{
+  "region": "Singapore",
+  "currency": "USD",
+  "reviewed_at": "2026-12-02",
+  "review_interval_days": 30,
+  "editions": [
+    {
+      "name": "Personal",
+      "basis": "subscription",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+      "tiers": [
+        {"name": "Lite", "monthly_price": 6, "monthly_credits": 20000},
+        {"name": "Essential", "monthly_price": 10, "monthly_credits": 45000},
+        {"name": "Standard", "monthly_price": 18, "monthly_credits": 80000},
+        {"name": "Pro", "monthly_price": 43, "monthly_credits": 200000}
+      ]
+    },
+    {
+      "name": "Team",
+      "basis": "seat",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+      "tiers": [
+        {"name": "Standard", "monthly_price": 20, "monthly_credits": 25000},
+        {"name": "Advanced", "monthly_price": 75, "monthly_credits": 100000},
+        {"name": "Premium", "monthly_price": 180, "monthly_credits": 250000}
+      ]
+    }
+  ],
+  "credit_example": {
+    "model": "qwen3.6-plus",
+    "edition": "Team",
+    "dimensions": [
+      {"label": "Input", "tokens": 8349, "credits": 1.67},
+      {"label": "Cache hit", "tokens": 40794, "credits": 0.82},
+      {"label": "Output", "tokens": 573, "credits": 0.69}
+    ],
+    "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-usage-quota"
+  }
+}
