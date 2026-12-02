@@ -250,6 +250,43 @@ def render_rates(models, records, references, currency, as_of):
                  "".join(rows), "qwen-rate-table") if rows else "<p>The catalog has no stored rate dimensions for this provider.</p>"
 
 
+def render_source_observations(models):
+    """Display dated official evidence without changing canonical quote contracts."""
+    data = json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text(encoding="utf-8"))
+    by_id = {model["model_id"]: model for model in models}
+    rows = []
+    for observation in data["observations"]:
+        model = by_id.get(observation["model_id"])
+        if model is None:
+            continue
+        source = link(observation["source_url"], "Official model price source")
+        if observation.get("tier_definition_source"):
+            source += " · " + link(observation["tier_definition_source"], "Official tier definition")
+        for contract in observation["contracts"]:
+            prices = "<br>".join(
+                f'{e(label)}: {e(observation["currency"])} {e(amount)} {e(unit)}'
+                for label, (amount, unit) in contract["rates"].items()
+            )
+            rows.append(
+                f'<tr><th scope="row">{model_link(model)}</th>'
+                f'<td>{e(contract["scope"])}<small>{text_list(contract["regions"])}</small></td>'
+                f'<td>{e(contract.get("request_band") or "Listed rate")}</td>'
+                f'<td>{prices}</td><td>{date_label(observation["reviewed_on"])}<small>{source}</small></td></tr>'
+            )
+    if not rows:
+        return ""
+    return (
+        '<h3>Additional official price observations</h3>'
+        '<p class="qwen-note">These dated provider list prices are reference-only, not approved catalog rate contracts or Cost Lab inputs. '
+        'Effective start dates are unconfirmed. The Hero count excludes these observations. '
+        'Use the exact deployment scope, billing unit and cache type; verify the source before budgeting. '
+        'The Qwen3.5 source bands below use the provider’s decimal tier definition; the historical catalog snapshot is unchanged.</p>'
+        + table("Provider-listed regional prices — reference only",
+                ("Model", "Deployment scope and regions", "Request band or mode", "List rates", "Observed and source"),
+                "".join(rows), "qwen-rate-table", "data-source-rate-table")
+    )
+
+
 def render_selection(models, comparisons):
     uses = (
         ("Coding agents", "coding", "Check repository context and function calling. Test multi-file edits and tool reliability on your own repository."),
@@ -520,7 +557,7 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
           <p>Qwen is Alibaba’s AI model family. Find the right model for coding, reasoning or multimodal work, check Model Studio regions and estimate API costs. The hub also covers Qwen Cloud, Token Plan and downloadable weights.</p>
           <div class="qwen-actions"><a class="qwen-button qwen-primary" href="#explorer">Compare models</a><a class="qwen-button" href="#cost-lab">Estimate API costs</a></div>
           <dl class="qwen-stats"><div><dt>Tracked models</dt><dd data-coverage="tracked">{len(models)}</dd></div>
-            <div><dt>Models with official rate records</dt><dd data-coverage="priced">{rate_count}</dd></div>
+            <div><dt>Models with approved rate records</dt><dd data-coverage="priced">{rate_count}</dd></div>
             <div><dt>Models with downloadable weights</dt><dd data-coverage="weights">{weights_count}</dd></div></dl>
           <p class="qwen-updated">Reference updated {date_label(changed)} · <a href="#pricing-coverage">See pricing coverage</a></p>
         </section>
@@ -556,6 +593,7 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
             <div hidden><dt>Models with overdue rate verification</dt><dd data-overdue-coverage></dd></div>
           </dl>
           {render_rates(models, records, references, currency, as_of)}
+          {render_source_observations(models)}
 {('<p>† The stored base rate may have a long-context adjustment. See the rate source and applicable tier in the lab.</p>' if any((model.get("pricing") or {}).get("long_context") for model in models) else '')}
         </section>
         {render_lab(models, records)}

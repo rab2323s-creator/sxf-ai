@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Dated official list-price observations for reader reference only; not canonical pricing or quote inputs.",
+  "observations": [
+    {
+      "model_id": "qwen3.8-27b",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "rates": {
+            "Input": [
+              "0.424",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "1.696",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.085",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "0.53",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.042",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "Input": [
+              "0.5",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "3",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.1",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "0.625",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.05",
+              "Per 1M tokens"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen-image-2.1-pro",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "rates": {
+            "Image Generation": [
+              "0.035333",
+              "Per image"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "Image Generation": [
+              "0.04",
+              "Per image"
+            ]
+          }
+        },
+        {
+          "scope": "Global",
+          "regions": [
+            "US (Virginia)",
+            "Germany (Frankfurt)",
+            "Japan (Tokyo)",
+            "Hong Kong (China)"
+          ],
+          "rates": {
+            "Image Generation": [
+              "0.035333",
+              "Per image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3-tts-flash",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "rates": {
+            "TTS": [
+              "0.114682",
+              "Per 10,000 characters"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "TTS": [
+              "0.1",
+              "Per 10,000 characters"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3-asr-flash",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "rates": {
+            "Audio Duration": [
+              "0.000032",
+              "Per second"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "Audio Duration": [
+              "0.000035",
+              "Per second"
+            ]
+          }
+        },
+        {
+          "scope": "US",
+          "regions": [
+            "US (Virginia)"
+          ],
+          "rates": {
+            "Audio Duration": [
+              "0.000035",
+              "Per second"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3.8-max",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "rates": {
+            "Input": [
+              "1.65",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "4.951",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.206",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "2.063",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.137",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "Input": [
+              "2",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "6",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.25",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "2.5",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.17",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "Global",
+          "regions": [
+            "Germany (Frankfurt)",
+            "US (Virginia)",
+            "Japan (Tokyo)",
+            "Hong Kong (China)"
+          ],
+          "rates": {
+            "Input": [
+              "1.65",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "4.951",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.206",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "2.063",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.137",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "US",
+          "regions": [
+            "US (Virginia)"
+          ],
+          "rates": {
+            "Input": [
+              "2",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "6",
+              "Per 1M tokens"
+            ],
+            "Input(Implicit Cache)": [
+              "0.25",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Creation": [
+              "2.5",
+              "Per 1M tokens"
+            ],
+            "Explicit Cache Read": [
+              "0.17",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "request_band": "Batch File",
+          "rates": {
+            "Input(Batch File)": [
+              "0.825",
+              "Per 1M tokens"
+            ],
+            "Output(Batch File)": [
+              "2.475",
+              "Per 1M tokens"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3.5-397b-a17b",
+      "reviewed_on": "2026-12-02",
+      "currency": "USD",
+      "effective_from": null,
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+      "tier_definition_source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "contracts": [
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "request_band": "1–128,000 input tokens",
+          "rates": {
+            "Input": [
+              "0.172",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "1.032",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "China",
+          "regions": [
+            "China (Beijing)"
+          ],
+          "request_band": "128,001–256,000 input tokens",
+          "rates": {
+            "Input": [
+              "0.43",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "2.58",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "Global",
+          "regions": [
+            "Germany (Frankfurt)",
+            "US (Virginia)"
+          ],
+          "request_band": "1–128,000 input tokens",
+          "rates": {
+            "Input": [
+              "0.172",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "1.032",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "Global",
+          "regions": [
+            "Germany (Frankfurt)",
+            "US (Virginia)"
+          ],
+          "request_band": "128,001–256,000 input tokens",
+          "rates": {
+            "Input": [
+              "0.43",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "2.58",
+              "Per 1M tokens"
+            ]
+          }
+        },
+        {
+          "scope": "International",
+          "regions": [
+            "Singapore"
+          ],
+          "rates": {
+            "Input": [
+              "0.6",
+              "Per 1M tokens"
+            ],
+            "Output": [
+              "3.6",
+              "Per 1M tokens"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -145,6 +145,51 @@ class AlibabaReferenceTests(unittest.TestCase):
         finally:
             generator.MODEL_PRICING_CATALOG = catalog
 
+    def test_supplemental_price_observations(self):
+        from decimal import Decimal
+        from alibaba_cloud_provider_page import render_source_observations
+
+        data = json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text())
+        archive = json.loads((ROOT / "data/model-candidates/approved-alibaba-2026-12-02.json").read_text())
+        prior = {c["observed_identity"]["provider_native_id"]:
+                 c["diff"]["pricing"]["after"].get("unapproved_regional_observation")
+                 for c in archive["approved_candidates"]
+                 if isinstance(c.get("diff", {}).get("pricing", {}).get("after"), dict)}
+        models = {model["model_id"]: model for model in self.models}
+        seen = set()
+        for observation in data["observations"]:
+            model_id = observation["model_id"]
+            self.assertIn(model_id, models)
+            self.assertNotIn(model_id, seen)
+            seen.add(model_id)
+            self.assertEqual(observation["currency"], "USD")
+            self.assertIsNone(observation["effective_from"])
+            self.assertEqual(urlsplit(observation["source_url"]).hostname, "www.alibabacloud.com")
+            self.assertIn(observation["source_url"], models[model_id]["official_sources"])
+            date.fromisoformat(observation["reviewed_on"])
+            self.assertTrue(observation["contracts"])
+            for contract in observation["contracts"]:
+                self.assertTrue(contract["regions"])
+                self.assertTrue(contract["rates"])
+                for amount, unit in contract["rates"].values():
+                    self.assertIsInstance(amount, str)
+                    value = Decimal(amount)
+                    self.assertTrue(value.is_finite() and value > 0)
+                    self.assertIn(unit, {"Per 1M tokens", "Per image", "Per 10,000 characters", "Per second"})
+        for model_id in ("qwen3.8-27b", "qwen-image-2.1-pro", "qwen3-tts-flash", "qwen3-asr-flash"):
+            observation = next(o for o in data["observations"] if o["model_id"] == model_id)
+            self.assertEqual({key: value for key, value in observation.items() if key != "model_id"}, prior[model_id])
+        q35 = next(o for o in data["observations"] if o["model_id"] == "qwen3.5-397b-a17b")
+        self.assertEqual({c.get("request_band") for c in q35["contracts"] if c["scope"] == "Global"},
+                         {"1–128,000 input tokens", "128,001–256,000 input tokens"})
+        rendered = render_source_observations(self.models)
+        self.assertIn(rendered, self.page)
+        self.assertIn("not approved catalog rate contracts or Cost Lab inputs", rendered)
+        self.assertIn("Per second", rendered)
+        self.assertNotIn("data-rate-check=", rendered)
+        self.assertNotIn("data-rate-model=", rendered)
+        self.assertEqual(render_source_observations([]), "")
+
     def test_structured_token_plan_and_review_cutoff(self):
         plan = json.loads((CONTENT / "alibaba-cloud-token-plan.json").read_text())
         self.assertEqual(len(plan["editions"]), 2)
