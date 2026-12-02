@@ -40,7 +40,8 @@ assert.equal(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-30",dimension:
 for(const m of data.models.filter(m=>m.pricing?.tiered)){
  for(const scope of m.pricing.tiered.scopes)for(const t of scope.tiers){
   const n=t.min_input_tokens;
-  const result=policy.tokenQuote(m,{date:"2026-11-30",today:"2026-11-30",input:n,cached:0,output:0,scope:scope.scope});
+  const date=m.pricing.tiered.verified_at;
+  const result=policy.tokenQuote(m,{date,today:date,input:n,cached:0,output:0,scope:scope.scope});
   assert.equal(result.ok,true,m.model_id);assert.equal(result.rates.input,t.input);
  }
 }

@@ -37,6 +37,53 @@
         "license": "Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
       }
+    },
+    "qwen4-max": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "max_input": 983616,
+      "tool_calling": true
+    },
+    "qwen3.8-flash": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
+      "max_input": 983616,
+      "tool_calling": true
+    },
+    "qwen3.7-plus": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-plus",
+      "max_input": 983616,
+      "tool_calling": true
+    },
+    "qwen3.8-27b": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+      "max_input": 983616,
+      "tool_calling": true,
+      "weights": {
+        "license": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      }
+    },
+    "qwen3.6-flash": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-6-flash",
+      "max_input": 983616,
+      "tool_calling": true
+    },
+    "qwen3.6-35b-a3b": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-6-35b-a3b",
+      "max_input": 258048,
+      "tool_calling": true,
+      "weights": {
+        "license": "Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+      }
+    },
+    "qwen-image-2.1-pro": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro"
+    },
+    "qwen3-tts-flash": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash"
+    },
+    "qwen3-asr-flash": {
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash"
     }
   }
 }
