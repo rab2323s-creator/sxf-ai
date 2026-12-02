@@ -8,7 +8,7 @@
     "qwen3-tts-flash": ["TTS", "Per 10,000 characters", 10000, "provider-billed characters"],
     "qwen3-asr-flash": ["Audio Duration", "Per second", 1, "provider-billed whole seconds"]
   };
-  const decimal = /^(?:0|[1-9]\\d*)(?:\\.\\d+)?$/;
+  const decimal = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;
   function rate(contract, name, unit) {
     const row = contract.rates?.[name];
     if (!Array.isArray(row) || row.length !== 2 || row[1] !== unit ||
@@ -37,7 +37,7 @@
     if (!observation || !model || model.model_id !== observation.model_id ||
         model.access?.official_api !== true || observation.currency !== "USD" ||
         observation.effective_from !== null) return fail("No compatible observed contract.");
-    const day = /^\\d{4}-\\d{2}-\\d{2}$/;
+    const day = /^\d{4}-\d{2}-\d{2}$/;
     const observed = observation.reviewed_on;
     if (!day.test(observed) || !day.test(today) || !Number.isFinite(Date.parse(observed)) ||
         !Number.isFinite(Date.parse(today)) || observed > today) return fail("Invalid or future observation date.");
@@ -155,7 +155,7 @@
       " estimated monthly list charge";
     source.append(q.scope+" · "+q.region+" · observed "+q.observed+" · ");
     const a=document.createElement("a");
-    if (typeof q.source === "string" && /^https:\\/\\/www\\.alibabacloud\\.com\\//.test(q.source)) {
+    if (typeof q.source === "string" && q.source.startsWith("https://www.alibabacloud.com/")) {
       a.href=q.source; a.textContent="Official rate source"; source.append(a);
     }
   });
