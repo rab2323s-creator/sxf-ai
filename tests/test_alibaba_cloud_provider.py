@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import update_news as generator
-from alibaba_cloud_provider_page import DESCRIPTION, ROUTE, SECTIONS, TITLE
+from alibaba_cloud_provider_page import CONTENT, DESCRIPTION, ROUTE, SECTIONS, TITLE, has_weights, rate_rows, review_status
+from datetime import date
 
 
 class Links(HTMLParser):
@@ -64,9 +65,21 @@ class AlibabaReferenceTests(unittest.TestCase):
         data = json.loads(re.search(r'<script type="application/json" id="qwen-catalog">(.*?)</script>', page).group(1))
         self.assertEqual(data["models"], self.models)
         self.assertEqual(data["currency"], generator.MODEL_PRICING_CATALOG["currency"])
-        self.assertNotIn('"model_id":"qwen4-max"', page)
-        self.assertIn("Latest catalog verification", page)
-        self.assertIn("Models with recorded rates</dt><dd>2", page)
+        refs = data["reference"]
+        priced = sum(model.get("pricing_status") == "official-paid" and
+                     bool(rate_rows(model, refs.get(model["model_id"], {}))) for model in self.models)
+        weights = sum(has_weights(model, refs.get(model["model_id"], {})) for model in self.models)
+        active = sum(model["lifecycle"]["status"] == "current" for model in self.models)
+        for key, value in (("tracked", len(self.models)), ("priced", priced), ("weights", weights), ("active", active)):
+            self.assertIn(f'data-coverage="{key}">{value}</dd>', page)
+        queue = json.loads((ROOT / "data/model-candidates/queue.json").read_text())
+        for candidate in queue["candidates"]:
+            if candidate["provider"] == "Alibaba Cloud" and candidate["review"]["status"] == "pending":
+                native_id = candidate["observed_identity"]["provider_native_id"]
+                if native_id not in catalog_ids:
+                    self.assertNotIn(f'data-model-id="{native_id}"', page)
+        self.assertIn("Newest model verification", page)
+        self.assertIn("Newest approved rate observation", page)
         self.assertIn("Recorded catalog rate dimensions", page)
         self.assertIn("data-rate-check=", page)
         self.assertIn("Official Model Studio pricing", page)
@@ -102,7 +115,15 @@ class AlibabaReferenceTests(unittest.TestCase):
             updated = [model for model in generator.MODEL_PRICING_CATALOG["models"]
                        if model["provider"] == "Alibaba Cloud"]
             updated[0]["pricing"]["standard"][0]["input"] = 0.123456
-            generator.MODEL_PRICING_CATALOG["models"] = updated + [future]
+            future["lifecycle"] = {"status": "deprecated"}
+            specialist = {
+                **future, "model_id": "test-qwen-image", "model": "Test image",
+                "sxf_url": "/models/test-qwen-image/", "capabilities": ["image-generation"],
+                "access": {"open_weight": True}, "pricing_status": "official-paid",
+                "pricing": {"standard": [{"start": "2026-01-02", "rates": {"image": 0.04}}]},
+                "pricing_basis": {"meter": "images", "quantity": 1, "dimensions": ["image"], "display_unit": "per image"},
+            }
+            generator.MODEL_PRICING_CATALOG["models"] = updated + [future, specialist]
             page = generator.provider_page_html("Alibaba Cloud", [])
             self.assertIn("Test &lt;Qwen&gt;", page)
             new_row = re.search(r'data-model-id="test-qwen-new".*?</tr>', page, re.S).group()
@@ -110,12 +131,31 @@ class AlibabaReferenceTests(unittest.TestCase):
             self.assertIn("Access unrecorded", new_row)
             self.assertIn("No stored rate", new_row)
             self.assertIn("$0.123456", page)
-            self.assertIn(f'"numberOfItems":{len(updated) + 1}', page)
+            self.assertIn(f'"numberOfItems":{len(updated) + 2}', page)
+            self.assertIn(f'data-coverage="tracked">{len(updated) + 2}', page)
+            self.assertIn('data-use="Image generation"', page)
+            self.assertIn('data-lifecycle="deprecated"', new_row)
+            self.assertIn('data-specialist hidden', page)
+            self.assertIn('image USD 0.04', page)
+            text_options = re.search(r'<select name="compare">(.*?)</select>', page).group(1)
+            self.assertNotIn('test-qwen-image', text_options)
             generator.MODEL_PRICING_CATALOG["models"] = updated[1:]
             self.assertNotIn(f'data-model-id="{updated[0]["model_id"]}"',
                              generator.provider_page_html("Alibaba Cloud", []))
         finally:
             generator.MODEL_PRICING_CATALOG = catalog
+
+    def test_structured_token_plan_and_review_cutoff(self):
+        plan = json.loads((CONTENT / "alibaba-cloud-token-plan.json").read_text())
+        self.assertEqual(len(plan["editions"]), 2)
+        for edition in plan["editions"]:
+            self.assertIn(edition["source"], self.page)
+            for tier in edition["tiers"]:
+                self.assertIn(f'<td>{tier["name"]}</td>', self.page)
+                self.assertIn(f'{tier["monthly_credits"]:,}', self.page)
+        self.assertIn(plan["credit_example"]["source"], self.page)
+        self.assertEqual(review_status("2026-12-02", 30, date(2026, 12, 31)), "Within review window")
+        self.assertEqual(review_status("2026-12-02", 30, date(2027, 1, 1)), "Reverification due")
 
 
 if __name__ == "__main__":

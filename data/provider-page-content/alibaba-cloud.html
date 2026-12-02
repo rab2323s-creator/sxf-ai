@@ -9,25 +9,12 @@
 </section>
 <section id="token-plan" class="qwen-section qwen-prose">
   <h2>Alibaba Cloud Token Plan</h2>
-  <p>Token Plan is a Singapore-region Model Studio subscription for individual developers and teams. It uses dedicated credentials, a dedicated API base URL and a quota denominated in Credits. Pay-as-you-go Model Studio meters actual model usage against its own billing account.</p>
-  <div class="qwen-table-wrap" role="region" aria-label="Token Plan editions" tabindex="0">
-    <table class="qwen-table qwen-plan-table">
-      <caption>Published monthly list terms, reviewed <time datetime="2026-12-02">December 2, 2026</time></caption>
-      <thead><tr><th scope="col">Edition</th><th scope="col">Tier</th><th scope="col">USD per month</th><th scope="col">Monthly Credits</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Personal</th><td>Lite</td><td>$6</td><td>20,000</td></tr>
-        <tr><th scope="row">Personal</th><td>Essential</td><td>$10</td><td>45,000</td></tr>
-        <tr><th scope="row">Personal</th><td>Standard</td><td>$18</td><td>80,000</td></tr>
-        <tr><th scope="row">Personal</th><td>Pro</td><td>$43</td><td>200,000</td></tr>
-        <tr><th scope="row">Team</th><td>Standard</td><td>$20 per seat</td><td>25,000 per seat</td></tr>
-        <tr><th scope="row">Team</th><td>Advanced</td><td>$75 per seat</td><td>100,000 per seat</td></tr>
-        <tr><th scope="row">Team</th><td>Premium</td><td>$180 per seat</td><td>250,000 per seat</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Personal Edition is for interactive individual development through designated tools. Its terms prohibit production automation, batch scripts and scheduled background jobs. Team Edition adds per-member credentials, administration and optional shared usage packs. Check the current edition-specific model lists. They include Qwen4 Max, Qwen3.8 variants and selected Qwen image and audio models alongside other providers. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview">Personal Edition terms</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview">Team Edition terms</a></p>
+  <p>Token Plan is a Model Studio subscription available in <!-- TOKEN_PLAN_REGION --> for individual developers and teams. It uses dedicated credentials, a dedicated API base URL and a quota denominated in Credits. Pay-as-you-go Model Studio meters actual model usage against its own billing account.</p>
+  <!-- TOKEN_PLAN_TERMS -->
+  <p>Personal Edition is for interactive individual development through designated tools. Its terms prohibit production automation, batch scripts and scheduled background jobs. Team Edition adds per-member credentials, administration and optional shared usage packs. Check the edition-specific model lists for the exact Qwen and third-party model IDs available on your plan. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview">Personal Edition terms</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview">Team Edition terms</a></p>
   <h3>Credits, quota resets and overages</h3>
-  <p>A Credit is a plan billing unit. Usage depends on the model, uncached and cached tokens, output, thinking, tools and media parameters. Conditional discounts can change the charge. Allowances reset each subscription month and unused plan Credits expire. Upgrades can prorate fees and extra Credits. After plan and add-on Credits run out, plan calls are blocked until quota is restored. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-usage-quota">Credit and quota rules</a></p>
+  <p>A Credit is a plan billing unit. Alibaba applies model-specific charges to uncached input, cache hits and output, with consumption also affected by thinking, tools and media parameters. Selected models can qualify for off-peak discounts. Allowances reset at the start of each subscription month and unused plan Credits expire. Upgrades can prorate fees and extra Credits. Once plan and add-on Credits run out, calls stop until quota is restored. Eligible Model Studio free API quotas are managed separately. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-usage-quota">Credit and quota rules</a></p>
+  <!-- TOKEN_PLAN_EXAMPLE -->
   <h3>When pay-as-you-go fits</h3>
   <p>Use metered API billing for production automation, irregular usage, a required region outside Singapore or a model absent from your plan. For an eligible interactive workload, compare a representative task’s measured Credit consumption in the plan console with its API usage. A reliable break-even point requires that workload’s measured Credits and the applicable API rates. <a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-faq">Plan limits and free-quota FAQ</a></p>
 </section>
@@ -49,12 +36,14 @@
 <section id="deployment" class="qwen-section qwen-prose">
   <h2>Open weights and deployment</h2>
   <p>Use the managed Model Studio API when you want hosted access and usage billing. Evaluate dedicated inference infrastructure when you need resource isolation or capacity controls. For self-hosting, use a downloadable checkpoint with a compatible runtime, the license for that release, and hardware sized for the weights, cache, precision and concurrency you need.</p>
+  <h3>Match the endpoint or checkpoint to the workload</h3>
+  <p>For a hosted flagship, check <a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4 Max</a>. For a faster general-purpose option, compare <a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash">Qwen3.8 Flash</a>. Alibaba’s hosted <a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b">Qwen3.8-27B endpoint</a> and the <a href="https://huggingface.co/Qwen/Qwen3.8-27B">downloadable checkpoint</a> have different default context limits. For retrieval, check the exact embedding model and vector dimensions before planning index storage.</p>
   <p>Open weights provide access to parameters. The exact license governs modification, redistribution and commercial use. Qwen’s Apache 2.0 model cards for Coder Next and Qwen3.5 397B describe their downloadable checkpoints. Hosted context limits, model billing and feature availability apply to the API service. <a href="https://github.com/QwenLM/Qwen3-Coder">Qwen Coder distribution</a> · <a href="/guides/ai-model-licensing/">AI model licensing guide</a> · <a href="/guides/run-ai-models-locally/">Local inference guide</a> · <a href="/tools/local-llm-vram-finder/">Local LLM VRAM Finder</a></p>
 </section>
 <section id="method" class="qwen-section qwen-prose">
   <h2>Sources and verification method</h2>
   <p>The explorer lists models in the approved SXF catalog. The price table reproduces recorded rates and dates from that same catalog. A source review date marks when a value was observed. A dated rate interval requires separate evidence. A blank dimension means the catalog lacks a usable rate for that billing dimension.</p>
-  <p>Current estimates require a rate within its documented date window and the SXF reverification interval. The historical mode uses the recorded observation and displays its date. Explicit cache storage, tool fees, regional contracts outside the catalog, discounts and subscription Credits are outside the lab’s pricing scope. Check the provider console and invoice before budgeting production traffic. <a href="/api/v1/models.json">Public SXF model catalog</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/bill-query-and-cost-management">Model Studio billing and cost management</a></p>
+  <p>Current estimates require an in-force rate within the SXF reverification window, together with a compatible endpoint and billing mode. The coverage count tests one supported workload per model. The historical mode uses the recorded observation and displays its date. Explicit cache storage, tool fees, regional contracts outside the catalog, discounts and subscription Credits are outside the lab’s pricing scope. Check the provider console and invoice before budgeting production traffic. <a href="/api/v1/models.json">Public SXF model catalog</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/bill-query-and-cost-management">Model Studio billing and cost management</a></p>
 </section>
 <section id="faq" class="qwen-section qwen-prose">
   <h2>Qwen and Alibaba Cloud FAQ</h2>

@@ -60,3 +60,46 @@ near(price(future, {requests: 1, input: 1000, output: 0}).monthly, 1.65);
 future.pricing.standard[0].output = undefined;
 assert.match(price(future).message, /Output|output/);
 console.log("PASS: Alibaba costs, exact scope and tiers, dates, usage, cache, limits and units");
+
+const {currentExample, quoteSpecialist} = require("../providers/alibaba-cloud/cost-lab.js");
+const fresh = structuredClone(max);
+fresh.provenance.verified_at = date;
+const example = currentExample(fresh, evidence[max.model_id], date);
+assert(example && !example.recorded);
+near(quote(fresh, evidence[max.model_id], example, date).monthly, 105.608);
+assert.equal(currentExample(fresh, evidence[max.model_id], "2027-01-01"), null);
+assert.equal(currentExample(fresh, {}, date), null);
+fresh.lifecycle.status = "deprecated";
+assert.equal(currentExample(fresh, evidence[max.model_id], date), null);
+const refreshedTier = structuredClone(tiered);
+refreshedTier.pricing.tiered.verified_at = date;
+const updatedScope = currentExample(refreshedTier, evidence[tiered.model_id], date);
+assert.deepEqual(updatedScope.endpoint, singapore, "Only the documented scope with unaffected bands may be quoted");
+const globalTiers = refreshedTier.pricing.tiered.scopes.find(scope => scope.scope === "Global").tiers;
+globalTiers[0].max_input_tokens = 128000;
+globalTiers[1].min_input_tokens = 128001;
+assert.deepEqual(currentExample(refreshedTier, evidence[tiered.model_id], date).endpoint, singapore);
+globalTiers[1].max_input_tokens = 256000;
+assert.deepEqual(currentExample(refreshedTier, evidence[tiered.model_id], date).endpoint, global);
+const tierModel = {...max, service_tiers: {Batch: {}}};
+assert(!billingModes(tierModel, global, evidence[max.model_id]).includes("Batch"));
+assert(billingModes(tierModel, global, {service_regions: {Batch: [global.region]}}).includes("Batch"));
+
+const image = {
+  model_id: "fixture-image", access: {official_api: true}, lifecycle: {status: "current"}, pricing_status: "official-paid",
+  provenance: {verified_at: date, evidence: {pricing: "https://example.com/image"}},
+  pricing_basis: {meter: "images", quantity: 1, dimensions: ["image"], display_unit: "per image"},
+  pricing: {standard: [{start: "2026-10-01", rates: {image: 0.04}}]},
+};
+const nativeRef = {standard_scope: singapore.scope, standard_regions: [singapore.region]};
+const images = {endpoint: singapore, dimension: "image", units: 275, recorded: false};
+near(quoteSpecialist(image, nativeRef, images, date).total, 11);
+assert.equal(quoteSpecialist(image, nativeRef, {...images, units: 0.5}, date).ok, false);
+assert.equal(quoteSpecialist(image, nativeRef, {...images, dimension: "editing"}, date).ok, false);
+assert.equal(quoteSpecialist(image, nativeRef, {...images, endpoint: global}, date).ok, false);
+assert.equal(quoteSpecialist(image, nativeRef, images, "2027-01-01").ok, false);
+near(quoteSpecialist(image, nativeRef, {...images, recorded: true}, "2027-01-01").total, 11);
+assert.equal(quote(image, nativeRef, workload, date).ok, false);
+const speech = {...image, pricing_basis: {...image.pricing_basis, meter: "minutes", display_unit: "per minute"}};
+near(quoteSpecialist(speech, nativeRef, {...images, units: 1.5}, date).total, 0.06);
+console.log("PASS: verified current quote defaults, deprecated and conflicting scopes, and independent native billing");
