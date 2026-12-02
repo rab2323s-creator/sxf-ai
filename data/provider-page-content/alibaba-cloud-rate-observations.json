@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "purpose": "Dated official list-price observations for reader reference only; not canonical pricing or quote inputs.",
+  "purpose": "Dated official list-price observations for provider-specific recorded estimates only. Not canonical catalog pricing intervals or cross-provider quote inputs.",
   "observations": [
     {
       "model_id": "qwen3.8-27b",
@@ -84,7 +84,8 @@
               "0.035333",
               "Per image"
             ]
-          }
+          },
+          "request_band": "Beijing listed rate; scope label differs in pricing guide"
         },
         {
           "scope": "International",
@@ -300,37 +301,9 @@
             "Output": [
               "6",
               "Per 1M tokens"
-            ],
-            "Input(Implicit Cache)": [
-              "0.25",
-              "Per 1M tokens"
-            ],
-            "Explicit Cache Creation": [
-              "2.5",
-              "Per 1M tokens"
-            ],
-            "Explicit Cache Read": [
-              "0.17",
-              "Per 1M tokens"
             ]
-          }
-        },
-        {
-          "scope": "China",
-          "regions": [
-            "China (Beijing)"
-          ],
-          "request_band": "Batch File",
-          "rates": {
-            "Input(Batch File)": [
-              "0.825",
-              "Per 1M tokens"
-            ],
-            "Output(Batch File)": [
-              "2.475",
-              "Per 1M tokens"
-            ]
-          }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       ]
     },
@@ -426,7 +399,9 @@
               "3.6",
               "Per 1M tokens"
             ]
-          }
+          },
+          "request_band": "1–256,000 input tokens",
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       ]
     }

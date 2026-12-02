@@ -178,13 +178,18 @@ class AlibabaReferenceTests(unittest.TestCase):
                     self.assertIn(unit, {"Per 1M tokens", "Per image", "Per 10,000 characters", "Per second"})
         for model_id in ("qwen3.8-27b", "qwen-image-2.1-pro", "qwen3-tts-flash", "qwen3-asr-flash"):
             observation = next(o for o in data["observations"] if o["model_id"] == model_id)
-            self.assertEqual({key: value for key, value in observation.items() if key != "model_id"}, prior[model_id])
+            expected = copy.deepcopy(prior[model_id])
+            if model_id == "qwen-image-2.1-pro":
+                next(c for c in expected["contracts"] if c["scope"] == "China")["request_band"] = "Beijing listed rate; scope label differs in pricing guide"
+            self.assertEqual({key: value for key, value in observation.items() if key != "model_id"}, expected)
         q35 = next(o for o in data["observations"] if o["model_id"] == "qwen3.5-397b-a17b")
         self.assertEqual({c.get("request_band") for c in q35["contracts"] if c["scope"] == "Global"},
                          {"1–128,000 input tokens", "128,001–256,000 input tokens"})
         rendered = render_source_observations(self.models)
         self.assertIn(rendered, self.page)
-        self.assertIn("not approved catalog rate contracts or Cost Lab inputs", rendered)
+        self.assertIn("not approved catalog rate contracts or cross-provider calculator inputs", rendered)
+        self.assertIn("data-regional-observation-lab hidden", self.page)
+        self.assertEqual(json.loads(re.search(r'<script type="application/json" id="qwen-observed-rates">(.*?)</script>', self.page).group(1)), data)
         self.assertIn("Per second", rendered)
         self.assertNotIn("data-rate-check=", rendered)
         self.assertNotIn("data-rate-model=", rendered)
