@@ -11,11 +11,11 @@
   },
   "summary": {
     "total": 113,
-    "fresh": 55,
+    "fresh": 56,
     "due": 0,
-    "overdue": 58,
+    "overdue": 57,
     "critical": 0,
-    "high": 47
+    "high": 46
   },
   "items": [
     {
@@ -679,31 +679,6 @@
       "source_urls": [
         "https://docs.x.ai/developers/rest-api-reference/inference/voice",
         "https://x.ai/news/grok-voice-think-fast-2"
-      ]
-    },
-    {
-      "model_id": "qwen3.5-397b-a17b",
-      "provider": "Alibaba Cloud",
-      "model": "Qwen3.5-397B-A17B",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-10-09",
-      "age_days": 54,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-11-08",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 24,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
-        "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b"
       ]
     },
     {
@@ -2123,6 +2098,31 @@
       "source_urls": [
         "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
         "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash"
+      ]
+    },
+    {
+      "model_id": "qwen3.5-397b-a17b",
+      "provider": "Alibaba Cloud",
+      "model": "Qwen3.5-397B-A17B",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-02",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-01",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b"
       ]
     },
     {

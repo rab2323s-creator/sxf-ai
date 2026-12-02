@@ -63,9 +63,35 @@
   };
   // A dated Standard period and an undated tier snapshot are distinct contracts.
   const scopesFor = model => model?.pricing?.tiered?.scopes || [];
+  const regionalFor = model => model?.pricing?.regional;
+  const regionalUnit = model => regionalFor(model)?.native_unit;
+  const endpointGroups = (model, date) => {
+    const regional = regionalFor(model);
+    if (!regional) return scopesFor(model);
+    if (!date || date >= regional.observed_at) return regional.contracts;
+    return regional.legacy_standard ? [regional.legacy_standard] : scopesFor(model);
+  };
+  const error = message => ({ok:false,message});
+  const validRate = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
+  const validCount = value => Number.isSafeInteger(value) && value >= 0;
+
+  function regionalContract(model, {date, today, scope, region}) {
+    const snapshot = regionalFor(model);
+    const observed = snapshot.observed_at;
+    if (!isoDate(date) || !isoDate(today) || observed > today ||
+        (date !== observed && date !== today))
+      return error("Choose the recorded observation date or today's date for this regional rate.");
+    if (date !== observed && (reviewDue(model, today, observed) || model.lifecycle?.status !== "current"))
+      return error("Reverification is due. Use the recorded observation date.");
+    const contract = snapshot.contracts.find(entry => entry.scope === scope && entry.regions.includes(region));
+    if (!contract) return error("Select a documented endpoint and deployment scope.");
+    return {ok:true, contract, observed, sourceUrl:contract.source_url,
+      label:scope+" · "+region+" · observed "+observed};
+  }
+
   const serviceTiersFor = model => ["Standard", ...Object.keys(model?.service_tiers || {})];
   const canQuoteTokens = model => model?.pricing_status === "official-paid" &&
-    model?.pricing_basis?.meter === "tokens" && (model.calculator_eligible === true || scopesFor(model).length > 0);
+    model?.pricing_basis?.meter === "tokens" && (model.calculator_eligible === true || scopesFor(model).length > 0 || Boolean(regionalFor(model)));
   const reviewInterval = model => ({
     preview: 7, current: model?.pricing_status === "official-paid" ? 30 : 45, legacy: 90, deprecated: 180
   })[model?.lifecycle?.status];
@@ -76,8 +102,7 @@
   };
   const reviewWarning = "Reverification required. Treat this as a provisional estimate.";
   const tokenQuote = (model, options) => {
-    const {date, input, cached=0, cacheWrite=0, cacheWriteKind="cache_write", output, scope, serviceTier="Standard", today=utcToday()}=options;
-    const error=(message)=>({ok:false,message});
+    const {date, input, cached=0, cacheWrite=0, cacheWriteKind="cache_write", output, scope, region, cacheMode, serviceTier="Standard", today=utcToday()}=options;
     const standard = serviceTier === "Standard";
     const service = Object.hasOwn(model?.service_tiers || {}, serviceTier) ? model.service_tiers[serviceTier] : null;
     if (!standard && !service) return error("No cataloged rate for the selected service tier.");
@@ -92,9 +117,39 @@
       return error("Input plus output exceeds the published context window.");
     if(Number.isFinite(model.max_output) && output>model.max_output)
       return error("Output exceeds the published maximum output.");
-    let rates, label, long=false, longRule=null, snapshot=false, sourceUrl;
+    let rates, label, long=false, longRule=null, snapshot=false, sourceUrl, observed;
+    let readDimension="cached_input", writeDimension=cacheWriteKind;
     const tiered=model.pricing?.tiered;
-    if (!standard) {
+    const regional=regionalFor(model);
+    const useRegional=standard && regional && date>=regional.observed_at;
+    if (standard && regional && !useRegional && (scope || region) &&
+        !endpointGroups(model,date).some(group=>group.scope===scope && (!region || group.regions.includes(region))))
+      return error("This endpoint and scope have no historical contract.");
+    if (useRegional) {
+      const match=regionalContract(model,{date,today,scope,region});
+      if(!match.ok) return match;
+      if(totalInput>regional.max_input_tokens) return error("Input exceeds the documented thinking-mode input limit.");
+      const pricingBand=match.contract.bands.find(band =>
+        totalInput>=band.min_input_tokens && totalInput<=band.max_input_tokens);
+      if(!pricingBand) return error("No published tier covers this request's input length.");
+      rates=reviewedRates(model,pricingBand.rates,date);
+      const mode=cacheMode ?? (cacheWriteKind==="explicit_cache_creation" && cacheWrite ? "explicit" : cached ? "implicit" : "none");
+      if(!["none","implicit","explicit"].includes(mode) || (mode==="none" && (cached || cacheWrite)) ||
+         (mode==="implicit" && cacheWrite))
+        return error("Cache counts do not match the selected cache mode.");
+      if ((cached || cacheWrite) && totalInput < (regional.cache_min_input_tokens ?? 1))
+        return error("Cache estimate requires at least "+regional.cache_min_input_tokens.toLocaleString("en-US")+" input tokens.");
+      if(mode==="explicit"){
+        readDimension="explicit_cache_read";
+        writeDimension="explicit_cache_creation";
+        if (!validRate(rates[readDimension]) || !validRate(rates[writeDimension]))
+          return error("Explicit cache rates are not documented at this endpoint.");
+      }
+      if(mode==="implicit" && !validRate(rates[readDimension]))
+        return error("Implicit cache rates are not documented at this endpoint.");
+      ({label,sourceUrl,observed}=match);
+      snapshot=true;
+    } else if (!standard) {
       if (scope && scope !== "Global") return error("This service-tier rate covers Global routing only.");
       const {observed_at: observed, valid_through: expires, scheduled} = service;
       if (!isoDate(observed) || observed > today) return error("Service-tier observation date is unavailable.");
@@ -117,6 +172,9 @@
       // The verified date documents an observation, not an effective start.
       // No historical or scheduled rates are inferred for these snapshots.
       if(date!==today && date!==tiered.verified_at) return error("Undated tier snapshot: choose today's date or its recorded verification date.");
+      if(model.provider==="Alibaba Cloud" && date!==tiered.verified_at &&
+         (reviewDue(model,today,tiered.verified_at) || model.lifecycle?.status!=="current"))
+        return error("Reverification is due. Use the recorded observation date.");
       const selected=scopesFor(model).find(s=>s.scope===scope);
       if(!selected) return error("Select an explicitly documented billing region.");
       const tier=selected.tiers.find(t=>totalInput>=t.min_input_tokens &&
@@ -136,30 +194,41 @@
       sourceUrl=model.provenance?.evidence?.pricing;
     }
     const requestedRates = ["input", "output"];
-    if (cached > 0) requestedRates.push("cached_input");
-    if (cacheWrite > 0) requestedRates.push(cacheWriteKind);
+    if (cached > 0) requestedRates.push(readDimension);
+    if (cacheWrite > 0) requestedRates.push(writeDimension);
     if (standard && requestedRates.some(dimension => rateReview(model, dimension, date))) {
       return error("A requested rate is unconfirmed or conflicting. Choose a workload with confirmed billing dimensions.");
     }
-    const valid=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0;
-    if(!valid(rates.input)||!valid(rates.output)) return error("Input or output rate is not published.");
-    if(cached>0 && !valid(rates.cached_input)) return error("No published cached-input rate for this billing period. Use uncached input instead.");
-    if(cacheWrite>0 && (!cacheWriteKinds.includes(cacheWriteKind)||!valid(rates[cacheWriteKind])))
+    if(!validRate(rates.input)||!validRate(rates.output)) return error("Input or output rate is not published.");
+    if(cached>0 && !validRate(rates[readDimension])) return error("No published cached-input rate for this billing period. Use uncached input instead.");
+    if(cacheWrite>0 && ((!useRegional && !cacheWriteKinds.includes(writeDimension)) || !validRate(rates[writeDimension])))
       return error("No published rate for the selected cache write.");
-    const inputCost=input/quantity*rates.input, cachedCost=cached/quantity*(rates.cached_input??0), outputCost=output/quantity*rates.output;
-    const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[cacheWriteKind]:0;
+    const inputCost=input/quantity*rates.input, cachedCost=cached/quantity*(rates[readDimension]??0), outputCost=output/quantity*rates.output;
+    const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[writeDimension]:0;
     const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");
-    const checked = standard ? model.provenance?.verified_at : service.observed_at;
-    return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
+    const checked = observed || (standard ? model.provenance?.verified_at : service.observed_at);
+    return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,readDimension,writeDimension,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
   };
   // Native-unit quotes are estimates for the explicitly stored dimension only.
   // Never extrapolate a starting megapixel rate into a full image price.
-  const nativeQuote = (model,{date,dimension,units,serviceTier="Standard"}) => {
+  const nativeQuote = (model,{date,dimension,units,scope,region,today=utcToday(),serviceTier="Standard"}) => {
     if(serviceTier!=="Standard") return {ok:false,message:"No cataloged rate for the selected service tier."};
     if(!isoDate(date) || model?.pricing_status!=="official-paid" || !model?.pricing_basis || model.pricing_basis.meter==="tokens" ||
        !Number.isFinite(units)||units<0) return {ok:false,message:"No compatible native-unit quote."};
     if (rateReview(model, dimension, date)) return {ok:false,message:"The requested rate is unconfirmed or conflicting."};
+    const regional=regionalUnit(model);
+    if (regional) {
+      if(!validCount(units) || dimension!==regional.dimension) return error("Enter whole provider-billed units for the documented dimension.");
+      const match=regionalContract(model,{date,today,scope,region});
+      if(!match.ok) return match;
+      const rate=match.contract.rates[dimension];
+      if(!validRate(rate)) return error("No published rate for this dimension and endpoint.");
+      const total=units/regional.quantity*rate;
+      return Number.isFinite(total)?{ok:true,total,rate,quantity:regional.quantity,displayUnit:regional.display_unit,
+        observed:match.observed,sourceUrl:match.sourceUrl,label:match.label,snapshot:true,
+        reviewRequired:reviewDue(model,today,match.observed)}:error("Workload cost exceeds numeric limits.");
+    }
     const basis=model.pricing_basis, period=periodForDate(model,date);
     const rate=period?.rates?.[dimension];
     if(!basis.dimensions.includes(dimension)||!Number.isFinite(rate)||rate<0||
@@ -168,7 +237,7 @@
     return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,reviewRequired:reviewDue(model)}:
       {ok:false,message:"Workload cost exceeds numeric limits."};
   };
-  const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, serviceTiersFor, canQuoteTokens,
+  const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, regionalFor, regionalUnit, endpointGroups, serviceTiersFor, canQuoteTokens,
     rateReview, reviewedRates, reviewInterval, reviewDue, reviewWarning, tokenQuote, nativeQuote});
   if (root) root.SXFPricing = api;
   if (typeof module === "object" && module.exports) module.exports = api;

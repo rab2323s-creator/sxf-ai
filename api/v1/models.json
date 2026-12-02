@@ -2791,7 +2791,7 @@
         "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max"
       ],
       "notes": [
-        "SXF stores the Global list price; Alibaba Cloud publishes separate pricing for some regional scopes.",
+        "The dated Standard period records Global pricing for Frankfurt and Virginia. Regional observations include other endpoints and cache dimensions.",
         "The official model page lists a 1,000,000-token context window and 131,072-token maximum output.",
         "The current stable alias supports both non-thinking and thinking modes.",
         "Knowledge cutoff remains unknown because the cited official documentation does not publish one."
@@ -2805,7 +2805,105 @@
             "cached_input": 0.206,
             "output": 4.951
           }
-        ]
+        ],
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 1.65,
+                    "output": 4.951,
+                    "cached_input": 0.206,
+                    "explicit_cache_creation": 2.063,
+                    "explicit_cache_read": 0.137
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 2.0,
+                    "output": 6.0,
+                    "cached_input": 0.25,
+                    "explicit_cache_creation": 2.5,
+                    "explicit_cache_read": 0.17
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "Global",
+              "regions": [
+                "Germany (Frankfurt)",
+                "US (Virginia)",
+                "Japan (Tokyo)",
+                "Hong Kong (China)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 1.65,
+                    "output": 4.951,
+                    "cached_input": 0.206,
+                    "explicit_cache_creation": 2.063,
+                    "explicit_cache_read": 0.137
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "US",
+              "regions": [
+                "US (Virginia)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 2.0,
+                    "output": 6.0,
+                    "cached_input": 0.25,
+                    "explicit_cache_creation": 2.5,
+                    "explicit_cache_read": 0.17
+                  }
+                }
+              ]
+            }
+          ],
+          "max_input_tokens": 983616,
+          "cache_min_input_tokens": 1024,
+          "legacy_standard": {
+            "scope": "Global",
+            "regions": [
+              "Germany (Frankfurt)",
+              "US (Virginia)"
+            ]
+          }
+        }
       },
       "provenance": {
         "verified_at": "2026-12-02",
@@ -7445,7 +7543,7 @@
       "notes": [
         "Alibaba Cloud publishes Global list prices in Frankfurt and Virginia in two request-input-length tiers: up to 128K and above 128K to 256K tokens. The per-token rate for a request follows its input-size tier.",
         "Singapore (International scope) has separate list prices; China (Beijing) also publishes tiered rates. SXF does not mix regional rates or treat minimum Global prices as universal.",
-        "Rates were checked against official Alibaba Cloud documentation on 2026-10-09; this verification date is not an asserted historical pricing effective-from date. Promotions are excluded."
+        "The October 9 pricing snapshot is preserved. The December 2 observation uses decimal request bands. The transition date is unknown."
       ],
       "pricing": {
         "tiered": {
@@ -7509,10 +7607,85 @@
               ]
             }
           ]
+        },
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 128000,
+                  "rates": {
+                    "input": 0.172,
+                    "output": 1.032
+                  }
+                },
+                {
+                  "min_input_tokens": 128001,
+                  "max_input_tokens": 256000,
+                  "rates": {
+                    "input": 0.43,
+                    "output": 2.58
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "Global",
+              "regions": [
+                "Germany (Frankfurt)",
+                "US (Virginia)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 128000,
+                  "rates": {
+                    "input": 0.172,
+                    "output": 1.032
+                  }
+                },
+                {
+                  "min_input_tokens": 128001,
+                  "max_input_tokens": 256000,
+                  "rates": {
+                    "input": 0.43,
+                    "output": 2.58
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 256000,
+                  "rates": {
+                    "input": 0.6,
+                    "output": 3.6
+                  }
+                }
+              ]
+            }
+          ],
+          "max_input_tokens": 258048
         }
       },
       "provenance": {
-        "verified_at": "2026-10-09",
+        "verified_at": "2026-12-02",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
@@ -11124,10 +11297,58 @@
       ],
       "notes": [
         "Hosted limits apply to the API. The downloadable Apache 2.0 weights have a 262,144-token native context.",
-        "Downloadable checkpoint license: Apache 2.0.",
-        "See Model Studio for regional API rates. The catalog has no compatible rate for a workload quote."
+        "Downloadable checkpoint license: Apache 2.0."
       ],
-      "pricing": {},
+      "pricing": {
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 0.424,
+                    "output": 1.696,
+                    "cached_input": 0.085,
+                    "explicit_cache_creation": 0.53,
+                    "explicit_cache_read": 0.042
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+              "bands": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "rates": {
+                    "input": 0.5,
+                    "output": 3.0,
+                    "cached_input": 0.1,
+                    "explicit_cache_creation": 0.625,
+                    "explicit_cache_read": 0.05
+                  }
+                }
+              ]
+            }
+          ],
+          "max_input_tokens": 983616,
+          "cache_min_input_tokens": 1024
+        }
+      },
       "provenance": {
         "verified_at": "2026-12-02",
         "verification_method": "manual primary-source verification",
@@ -11753,9 +11974,44 @@
       ],
       "notes": [
         "The Pro API endpoint is the selected identity. The downloadable Qwen-Image-2.1 checkpoint is separately licensed and is not assumed to be the Pro endpoint.",
-        "See Model Studio for regional API rates. The catalog has no compatible rate for a workload quote."
+        "The Beijing rate is withheld from scoped estimates because the official sources label its deployment scope differently."
       ],
-      "pricing": {},
+      "pricing": {
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+              "rates": {
+                "image": 0.04
+              }
+            },
+            {
+              "scope": "Global",
+              "regions": [
+                "US (Virginia)",
+                "Germany (Frankfurt)",
+                "Japan (Tokyo)",
+                "Hong Kong (China)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+              "rates": {
+                "image": 0.035333
+              }
+            }
+          ],
+          "native_unit": {
+            "dimension": "image",
+            "quantity": 1,
+            "display_unit": "per image"
+          }
+        }
+      },
       "provenance": {
         "verified_at": "2026-12-02",
         "verification_method": "manual primary-source verification",
@@ -11891,9 +12147,41 @@
         "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
       ],
       "notes": [
-        "See Model Studio for regional API rates. The catalog has no compatible rate for a workload quote."
+        "Quotes use provider-billed characters. Chinese characters, kanji and hanja count twice. SSML tags are excluded."
       ],
-      "pricing": {},
+      "pricing": {
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+              "rates": {
+                "character": 0.114682
+              }
+            },
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+              "rates": {
+                "character": 0.1
+              }
+            }
+          ],
+          "native_unit": {
+            "dimension": "character",
+            "quantity": 10000,
+            "display_unit": "per 10,000 billable characters"
+          }
+        }
+      },
       "provenance": {
         "verified_at": "2026-12-02",
         "verification_method": "manual primary-source verification",
@@ -11959,10 +12247,51 @@
         "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
       ],
       "notes": [
-        "Source rates are per second. Review equivalent per-minute normalization and any duration rounding before publishing a canonical interval.",
-        "See Model Studio for regional API rates. The catalog has no compatible rate for a workload quote."
+        "Regional rates apply to provider-billed whole audio seconds. SXF does not infer duration rounding."
       ],
-      "pricing": {},
+      "pricing": {
+        "regional": {
+          "observed_at": "2026-12-02",
+          "effective_from": null,
+          "contracts": [
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+              "rates": {
+                "second": 3.2e-05
+              }
+            },
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+              "rates": {
+                "second": 3.5e-05
+              }
+            },
+            {
+              "scope": "US",
+              "regions": [
+                "US (Virginia)"
+              ],
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+              "rates": {
+                "second": 3.5e-05
+              }
+            }
+          ],
+          "native_unit": {
+            "dimension": "second",
+            "quantity": 1,
+            "display_unit": "per billable whole second"
+          }
+        }
+      },
       "provenance": {
         "verified_at": "2026-12-02",
         "verification_method": "manual primary-source verification",
@@ -12040,6 +12369,12 @@
         "cache_write_12h"
       ],
       "standard_tiered_scopes": true,
+      "regional_standard_observations": true,
+      "regional_cache_dimensions": [
+        "cached_input",
+        "explicit_cache_read",
+        "explicit_cache_creation"
+      ],
       "non_standard_scope": "Global",
       "native_standard_rates": true,
       "media_billing_dimensions": true,

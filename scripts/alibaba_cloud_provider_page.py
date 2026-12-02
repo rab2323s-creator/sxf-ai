@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from build_reverification_queue import review_interval
+from regional_pricing import DIMENSIONS, regional_rate_rows
 
 CONTENT = Path(__file__).resolve().parents[1] / "data/provider-page-content"
 ROUTE = "/providers/alibaba-cloud/"
@@ -28,7 +29,7 @@ PRICING_LABELS = {
     "not-applicable": "Not applicable",
     "partner-priced": "Partner pricing",
 }
-CACHE_FIELDS = ("cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h")
+CACHE_FIELDS = ("explicit_cache_read", "explicit_cache_creation", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h")
 
 
 def e(value):
@@ -93,6 +94,11 @@ def rate_rows(model, reference):
     scope = reference.get("standard_scope")
     tiered = pricing.get("tiered") or {}
     rows = []
+    for name, regions, limits, rates, observed, unit, source in regional_rate_rows(model):
+        row = dict(rates) if "input" in rates else {"rates": rates}
+        row["display_unit"] = unit
+        rows.append((f"Observed Standard · {name}", regions, limits, row, observed,
+                     "Effective start unconfirmed", source))
     for group in tiered.get("scopes") or []:
         for band in group["tiers"]:
             limits = f'{band["min_input_tokens"]:,}'
@@ -174,7 +180,8 @@ def model_row(model, reference, rows):
         "Open weights recorded" if access.get("open_weight") is True else "License unlisted"
     )
     tiered = (model.get("pricing") or {}).get("tiered") or {}
-    scopes = dict.fromkeys(group["scope"] for group in tiered.get("scopes") or [])
+    regional = model.get("pricing", {}).get("regional", {})
+    scopes = dict.fromkeys(group["scope"] for group in regional.get("contracts", []) or tiered.get("scopes", []))
     if reference.get("standard_scope"):
         scopes[reference["standard_scope"]] = None
     tools = reference.get("tool_calling")
@@ -233,7 +240,7 @@ def render_rates(models, records, references, currency, as_of):
                     return "—"
                 prefix = "$" if currency == "USD" else ""
                 return f'{prefix}{value}{(" · under review" if field in reviewed else "")}'
-            cache = "<br>".join(f'{e(reference.get("cache_read", "Cached input") if field == "cached_input" else field.replace("_", " "))} {amount(field)}'
+            cache = "<br>".join(f'{e(reference.get("cache_read", DIMENSIONS["cached_input"] if rates.get("display_unit") else "Cached input") if field == "cached_input" else DIMENSIONS.get(field, field.replace("_", " ")))} {amount(field)}'
                                 for field in CACHE_FIELDS if rates.get(field) is not None) or "—"
             native_rates = "<br>".join(f'{e(key.replace("_", " "))} {e(currency or "")} {e(value)}'
                                        for key, value in native.items())
@@ -242,49 +249,12 @@ def render_rates(models, records, references, currency, as_of):
             rows.append(f'''<tr{row_id} data-rate-model="{e(model_id)}">
               <th scope="row">{e(model["model"])}</th><td>{e(mode)}<small>{text_list(regions)}</small></td>
               <td>{e(limits)}</td><td>{amount("input")}</td><td>{amount("output")}</td><td>{cache}</td>
-              <td>{e(currency or "Currency unrecorded")} · {e(basis.get("display_unit") or "Unit unrecorded")}{f"<small>{native_rates}</small>" if native_rates else ""}</td>
+              <td>{e(currency or "Currency unrecorded")} · {e(rates.get("display_unit") or basis.get("display_unit") or "Unit unrecorded")}{f"<small>{native_rates}</small>" if native_rates else ""}</td>
               <td>{date_label(checked)}{due}<small>{e(interval)}</small>{link(source, "Rate source")}</td>
             </tr>''')
     return table("Recorded catalog rate dimensions",
                  ("Model", "Mode and scope", "Request band or meter", "Input", "Output", "Cache", "Billing unit", "Evidence and validity"),
                  "".join(rows), "qwen-rate-table") if rows else "<p>The catalog has no stored rate dimensions for this provider.</p>"
-
-
-def render_source_observations(models):
-    """Display dated official evidence without changing canonical quote contracts."""
-    data = json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text(encoding="utf-8"))
-    by_id = {model["model_id"]: model for model in models}
-    rows = []
-    for observation in data["observations"]:
-        model = by_id.get(observation["model_id"])
-        if model is None:
-            continue
-        for contract in observation["contracts"]:
-            source = link(contract.get("source_url", observation["source_url"]), "Official model price source")
-            if observation.get("tier_definition_source"):
-                source += " · " + link(observation["tier_definition_source"], "Official tier definition")
-            prices = "<br>".join(
-                f'{e(label)}: {e(observation["currency"])} {e(amount)} {e(unit)}'
-                for label, (amount, unit) in contract["rates"].items()
-            )
-            rows.append(
-                f'<tr><th scope="row">{model_link(model)}</th>'
-                f'<td>{e(contract["scope"])}<small>{text_list(contract["regions"])}</small></td>'
-                f'<td>{e(contract.get("request_band") or "Listed rate")}</td>'
-                f'<td>{prices}</td><td>{date_label(observation["reviewed_on"])}<small>{source}</small></td></tr>'
-            )
-    if not rows:
-        return ""
-    return (
-        '<h3>Additional official price observations</h3>'
-        '<p class="qwen-note">These dated provider list prices support the separate regional observation estimate, not approved catalog rate contracts or cross-provider calculator inputs. '
-        'Effective start dates are unconfirmed. The Hero count excludes these observations. '
-        'Use the exact deployment scope, billing unit and cache type; verify the source before budgeting. '
-        'The Qwen3.5 source bands below use the provider’s decimal tier definition; the historical catalog snapshot is unchanged.</p>'
-        + table("Provider-listed regional prices — reference only",
-                ("Model", "Deployment scope and regions", "Request band or mode", "List rates", "Observed and source"),
-                "".join(rows), "qwen-rate-table", "data-source-rate-table")
-    )
 
 
 def render_selection(models, comparisons):
@@ -402,6 +372,7 @@ def render_lab(models, records):
         <label>Monthly units <span data-specialist-unit></span><input name="units" type="number" min="0" step="any" value="100" required></label>
       </div>
       <button type="submit" class="qwen-button qwen-primary">Estimate specialist cost</button>
+      <p data-specialist-help></p>
       <p data-specialist-status role="status"></p>
       <p data-specialist-source></p>
     </form>''' if native_options else ""
@@ -416,10 +387,11 @@ def render_lab(models, records):
             <label>Compare with<select name="compare"><option value="">None</option>{options}</select></label>
             <label>Endpoint and scope<select name="region"></select></label>
             <label>Billing mode<select name="mode"></select></label>
-            <label>Rate date<select name="dateMode"><option value="current">Current eligible rates</option><option value="recorded">Recorded observation</option></select></label>
+            <label>Rate date<select name="dateMode"><option value="current">Current eligible rates</option><option value="recorded">Recorded observation</option><option value="historical" hidden disabled>Earlier recorded tier snapshot</option></select></label>
             <label>Monthly requests<input name="requests" type="number" min="0" step="1" value="10000" required></label>
             <label>Input tokens per request<input name="input" type="number" min="0" step="1" value="4000" required aria-describedby="cache-help"></label>
             <label>Output tokens per request<input name="output" type="number" min="0" step="1" value="800" required></label>
+            <label hidden>Cache billing mode<select name="cacheMode"></select></label>
             <label>Cache-hit tokens per request<input name="cached" type="number" min="0" step="1" value="0" required aria-describedby="cache-help"></label>
             <label data-write hidden>Cache-write tokens per request<input name="cacheWrite" type="number" min="0" step="1" value="0" required aria-describedby="cache-help"></label>
             <label data-write-kind hidden>Cache-write dimension<select name="cacheWriteKind"></select></label>
@@ -439,30 +411,7 @@ def render_lab(models, records):
         </div>
       </div>
 {specialist}
-      <form class="qwen-workload qwen-specialist" data-regional-observation-lab hidden>
-      <h3>Regional and specialist list-price estimate</h3>
-      <p>Estimate from the dated provider observations above. These estimates are separate from approved catalog contracts. No effective start date, discounts, quota, tax or invoice rounding is inferred.</p>
-      <div class="qwen-fields">
-        <label>Observed model<select name="model"></select></label>
-        <label>Observed region and scope<select name="endpoint"></select></label>
-        <label>Observation mode<select name="freshness"><option value="recorded">Recorded list rate</option><option value="current">Within review window</option></select></label>
-      </div>
-      <div class="qwen-fields" data-observed-tokens>
-        <label>Monthly requests<input name="requests" type="number" min="0" step="1" value="10000" required></label>
-        <label>Total billable input tokens per request<input name="input" type="number" min="1" step="1" value="4000" required></label>
-        <label>Billable output tokens per request (including thinking)<input name="output" type="number" min="0" step="1" value="800" required></label>
-        <label>Cache billing mode<select name="cacheMode"><option value="none">Uncached</option><option value="implicit">Implicit cache</option><option value="explicit">Explicit cache</option></select></label>
-        <label>Cache read tokens per request<input name="read" type="number" min="0" step="1" value="0" required></label>
-        <label>Explicit cache creation tokens per request<input name="write" type="number" min="0" step="1" value="0" required></label>
-      </div>
-      <div class="qwen-fields" data-observed-native hidden>
-        <label>Monthly billed units <span data-observed-unit></span><input name="units" type="number" min="0" step="1" value="100" required></label>
-      </div>
-      <p data-observed-help></p>
-      <button type="submit" class="qwen-button qwen-primary">Estimate observed cost</button>
-      <p role="status" data-observed-result></p>
-      <p data-observed-source></p>
-    </form>
+
       <p class="qwen-note">Compare the flat and tiered rates using the recorded example. Daily cost divides the monthly estimate by 30. Annual cost assumes 12 months at the same usage and rates. These estimates are independent of Alibaba’s quotes, taxes, quota and discounts.</p>
     </section>'''
 
@@ -518,7 +467,6 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     verified = max((value for model in models if (value := (model.get("provenance") or {}).get("verified_at"))), default=None)
     payload = json.dumps({"currency": currency, "models": models, "reference": references}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
-    observed_payload = json.dumps(json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": canonical + "#page", "url": canonical,
          "name": TITLE, "description": DESCRIPTION, "about": {"@type": "Organization", "name": "Alibaba Cloud",
@@ -542,8 +490,7 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     assets = f'''<link rel="stylesheet" href="{ROUTE}reference.css?v={versions["reference.css"]}" />
       <script src="/assets/pricing-policy.js" defer></script>
       <script src="{ROUTE}explorer.js?v={versions["explorer.js"]}" defer></script>
-      <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>
-      <script src="{ROUTE}regional-observation-lab.v1.js" defer></script>'''
+      <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>'''
     page_head = head(TITLE, DESCRIPTION, canonical, schema, intelligence_css=False)
     page_head = page_head.replace("\n      \n", "\n").replace("</head>", assets + "\n</head>", 1)
     with_rates = [model for model in models if model.get("pricing_status") == "official-paid"
@@ -555,16 +502,6 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     changed = max([reviewed, plan["reviewed_at"]] +
                   [event["verified_at"] for event in history["events"]
                    if event.get("model_id") in records and event.get("verified_at")])
-    conflicts = []
-    for model in models:
-        contract = (model.get("pricing") or {}).get("tiered") or {}
-        ceilings = {band.get("max_input_tokens")
-                    for group in contract.get("scopes", []) for band in group["tiers"]}
-        for conflict in references.get(model["model_id"], {}).get("tier_ceiling_conflicts", []):
-            if conflict["recorded"] in ceilings:
-                conflicts.append(f'Alibaba’s current guide defines {conflict["documented"] // 1000}K as '
-                                 f'{conflict["documented"]:,} tokens. The recorded {model["model"]} '
-                                 f'band ends at {conflict["recorded"]:,}.')
     filter_controls = "".join(explorer_filter(key, label) for key, label in (
         ("family", "Family"), ("use", "Use case"), ("modality", "Modality"), ("access", "Access"),
         ("lifecycle", "Lifecycle"), ("price", "Pricing status"), ("scope", "Pricing scope"),
@@ -610,7 +547,7 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
         <section id="pricing" class="qwen-section">
           <h2>Alibaba Cloud Qwen API pricing</h2>
           <p>Model Studio prices can vary by endpoint, deployment scope and request length. A tier applies to the whole request. Use input and output rates from the same billing contract. <a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Official Model Studio pricing</a></p>
-          <p class="qwen-note">The table preserves recorded dates and tiers. {e(" ".join(conflicts))} The recorded example reproduces the catalog contract for comparison. Current estimates suppress stale or conflicting rates.</p>
+          <p class="qwen-note">The table preserves older rate records and their dates. The December Qwen3.5 observation uses decimal request bands. The transition date is unknown. Current estimates suppress stale rates. The Beijing image rate is withheld because official sources label its deployment scope differently.</p>
           <dl id="pricing-coverage" class="qwen-coverage">
             <div><dt>Catalog lifecycle marked current</dt><dd data-coverage="active">{active_count}</dd></div>
             <div><dt>Newest model verification</dt><dd>{date_label(verified)}</dd></div>
@@ -619,7 +556,6 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
             <div hidden><dt>Models with overdue rate verification</dt><dd data-overdue-coverage></dd></div>
           </dl>
           {render_rates(models, records, references, currency, as_of)}
-          {render_source_observations(models)}
 {('<p>† The stored base rate may have a long-context adjustment. See the rate source and applicable tier in the lab.</p>' if any((model.get("pricing") or {}).get("long_context") for model in models) else '')}
         </section>
         {render_lab(models, records)}
@@ -628,5 +564,5 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
         {render_changes(models, history, signals, is_approved)}
         <p class="qwen-note qwen-review">Provider documentation reviewed {date_label(reviewed)}. See each row for its approved catalog verification date.</p>
         {sections["method"]}{sections["faq"]}
-      </main>{footer(contact_aria_label=None, brand_aria_label=None)}<script type="application/json" id="qwen-catalog">{payload}</script><script type="application/json" id="qwen-observed-rates">{observed_payload}</script>
+      </main>{footer(contact_aria_label=None, brand_aria_label=None)}<script type="application/json" id="qwen-catalog">{payload}</script>
     </body></html>'''

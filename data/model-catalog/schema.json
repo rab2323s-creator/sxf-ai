@@ -154,7 +154,58 @@
             }
           },
           "pricing": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "regional": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["observed_at", "effective_from", "contracts"],
+                "properties": {
+                  "observed_at": {"type": "string", "format": "date"},
+                  "effective_from": {"type": "null"},
+                  "max_input_tokens": {"type": "integer", "minimum": 1},
+                  "cache_min_input_tokens": {"type": "integer", "minimum": 1},
+                  "legacy_standard": {"type": "object", "required": ["scope", "regions"]},
+                  "native_unit": {
+                    "type": "object",
+                    "required": ["dimension", "quantity", "display_unit"],
+                    "properties": {
+                      "dimension": {"enum": ["image", "character", "second"]},
+                      "quantity": {"type": "integer", "minimum": 1},
+                      "display_unit": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "contracts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["scope", "regions", "source_url"],
+                      "oneOf": [{"required": ["bands"]}, {"required": ["rates"]}],
+                      "properties": {
+                        "scope": {"type": "string", "minLength": 1},
+                        "regions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+                        "source_url": {"type": "string", "pattern": "^https://"},
+                        "rates": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}},
+                        "bands": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "required": ["min_input_tokens", "max_input_tokens", "rates"],
+                            "properties": {
+                              "min_input_tokens": {"type": "integer", "minimum": 1},
+                              "max_input_tokens": {"type": "integer", "minimum": 1},
+                              "rates": {"type": "object", "required": ["input", "output"], "additionalProperties": {"type": "number", "minimum": 0}}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "provenance": {
             "type": "object",

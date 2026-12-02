@@ -90,11 +90,13 @@
 
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {tokenQuote, rateReview, reviewWarning, utcToday} = window.SXFPricing;
+  const {tokenQuote, regionalFor, endpointGroups, rateReview, reviewWarning, utcToday} = window.SXFPricing;
 
   const estimate = (model, date, input, cached, output) => {
     if (!isTokenCalculatorModel(model)) return {ok: false, message: "No compatible Standard token rate."};
-    return tokenQuote(model, {date, input, cached, output});
+    const legacy = regionalFor(model)?.legacy_standard;
+    const endpoint = legacy && endpointGroups(model,date).find(group => group.scope === legacy.scope);
+    return tokenQuote(model, {date, input, cached, output, scope: endpoint?.scope, region: endpoint?.regions[0]});
   };
 
   const appendModelGroups = (select, includeEmpty = false) => {
@@ -341,7 +343,8 @@
     cachedCostNode.textContent = money(result.cachedCost);
     outputCostNode.textContent = money(result.outputCost);
 
-    const periodLabel = result.rates.end ? result.rates.start + " → " + result.rates.end : result.rates.start + " onward";
+    const periodLabel = result.snapshot ? result.label :
+      result.rates.end ? result.rates.start + " → " + result.rates.end : result.rates.start + " onward";
     rateProfileNode.textContent = [
       result.long ? "Long-context Standard" : "Standard API",
       periodLabel,

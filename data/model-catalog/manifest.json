@@ -191,6 +191,8 @@
         "cache_write_12h"
       ],
       "standard_tiered_scopes": true,
+      "regional_standard_observations": true,
+      "regional_cache_dimensions": ["cached_input", "explicit_cache_read", "explicit_cache_creation"],
       "non_standard_scope": "Global",
       "native_standard_rates": true,
       "media_billing_dimensions": true,

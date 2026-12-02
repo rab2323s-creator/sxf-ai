@@ -31,14 +31,16 @@ for term in ("REGIONAL TIERED PRICING","$0.172","$1.032","$0.43","$2.58","$0.60"
 pricing=(ROOT/"models/pricing/index.html").read_text()
 start=pricing.index("<small>qwen3.5-397b-a17b</small>")
 row=pricing[start:pricing.index("</tr>",start)]
-for term in ("From $0.172","From $1.032","$0.43","$2.58","Singapore"):
+for term in ("$0.172","$1.032","128,000","All regional rates and sources"):
     assert term in row,term
+assert "131,072" in details and "128,001–256,000" in details
 model_page=(ROOT/"models/index.html").read_text()
 start=model_page.index('data-model-id="qwen3.5-397b-a17b"')
 row=model_page[start:model_page.index("</tr>",start)]
-assert "From $0.172" in row and "From $1.032" in row
+assert "$0.172" in row and "$1.032" in row and "128,000" in row
 provider=(ROOT/"providers/alibaba-cloud/index.html").read_text()
-start=provider.index('id="qwen-rate-qwen3.5-397b-a17b"')
-row=provider[start:provider.index("</tr>",start)]
-assert "Tiered Global" in row and "$0.172" in row and "$1.032" in row
+import re
+rows=re.findall(r'<tr[^>]*data-rate-model="qwen3.5-397b-a17b">.*?</tr>',provider,re.S)
+assert any("Tiered Global" in item and "131,072" in item and "$0.172" in item and "$1.032" in item for item in rows)
+assert any("Observed Standard · Global" in item and "128,000" in item and "$0.172" in item and "$1.032" in item for item in rows)
 print("PASS: Qwen exact tiered regional API prices, exclusions and generated views")

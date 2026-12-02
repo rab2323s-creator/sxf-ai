@@ -93,3 +93,14 @@ Do not edit `data/model-pricing.json` directly.
 - Generated output is deterministic and reviewable.
 - Public data contracts stay stable while internal source organization evolves.
 - Human review remains required for factual/pricing changes.
+
+
+### Regional Standard observations
+
+API v1 optionally includes `pricing.regional` for verified regional list prices. Match the deployment `scope` and an exact member of `regions` together. Two scopes at the same endpoint can have different prices. Each contract cites its official rate source.
+
+`observed_at` is the check date. `effective_from: null` means the effective start is unknown. A calculator can reproduce the observation on its recorded date or use it for a current estimate within the model's review window. Earlier `standard` periods and `tiered` snapshots retain their existing fields and meanings. When present, `legacy_standard` identifies the documented endpoints for the earlier flat period.
+
+Token bands apply to the entire request using total input, including cache reads and creation. Rates are USD per million tokens. `cached_input` covers implicit cache reads. `explicit_cache_read` and `explicit_cache_creation` are independent dimensions for explicit cache. Missing dimensions are unavailable. Regional native rates use the dimension and quantity in `regional.native_unit`. Alibaba ASR's observation is billed in whole seconds. Its legacy model-level `pricing_basis` remains unchanged for API compatibility.
+
+These observations cover the stored Standard charges. Quotas, discounts, Batch, storage, and invoice rounding are outside the estimate. Retained provider observations under `data/provider-page-content/` are approval evidence. Calculation inputs and generated pages come from the canonical catalog.

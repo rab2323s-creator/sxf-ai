@@ -11,11 +11,11 @@
   const error = message => ({ok: false, message});
   const finiteCount = count => Number.isSafeInteger(count) && count >= 0;
   const modelDate = (model, mode) => mode === "Standard"
-    ? model.pricing?.tiered?.verified_at || model.provenance?.verified_at
+    ? policy.regionalFor(model)?.observed_at || model.pricing?.tiered?.verified_at || model.provenance?.verified_at
     : model.service_tiers?.[mode]?.observed_at;
 
-  function endpoints(model, reference = {}) {
-    const scoped = policy.scopesFor(model);
+  function endpoints(model, reference = {}, date) {
+    const scoped = policy.endpointGroups(model, date);
     const groups = scoped.length ? scoped : reference.standard_scope && reference.standard_regions?.length
       ? [{scope: reference.standard_scope, regions: reference.standard_regions}] : [];
     return groups.flatMap(({scope, regions}) => regions.map(region => ({scope, region})));
@@ -33,7 +33,10 @@
   function quote(model, reference = {}, workload, today = policy.utcToday()) {
     const {requests, input, output, cached, cacheWrite, cacheWriteKind, endpoint, mode, recorded, budget} = workload;
     if (!isTextGeneration(model) || !policy.canQuoteTokens(model)) return error("No compatible approved token contract.");
-    if (!endpoint || !endpoints(model, reference).some(row => sameEndpoint(row, endpoint))) {
+    const regional = mode === "Standard" && policy.regionalFor(model);
+    const observed = modelDate(model, mode);
+    const date = recorded ? workload.date || observed : today;
+    if (!endpoint || !endpoints(model, reference, date).some(row => sameEndpoint(row, endpoint))) {
       return error("This endpoint and scope have no approved contract for the model.");
     }
     if (!billingModes(model, endpoint, reference).includes(mode)) return error("The selected billing mode is unavailable at this endpoint.");
@@ -59,40 +62,38 @@
     if (!recorded && model.lifecycle?.status === "deprecated") {
       return error("Current estimate withheld. The catalog marks this model deprecated.");
     }
-    const observed = modelDate(model, mode);
-    const date = recorded ? workload.date || observed : today;
     if (!observed || observed > today || !date || date > today) return error("No verified rate date is available.");
-    if (recorded && mode === "Standard" && model.pricing?.tiered && date !== observed) {
+    if (!regional && recorded && mode === "Standard" && model.pricing?.tiered && date !== observed) {
       return error("Undated tier snapshot. Use its recorded verification date.");
     }
     if (recorded && mode !== "Standard" && date !== observed) {
       return error("No service-tier observation for the selected recorded date.");
     }
-    if (policy.reviewDue(model, date, observed)) {
+    if (!regional && policy.reviewDue(model, date, observed)) {
       return error(recorded ? "No rate verified for the same recorded date." :
         "Current estimate withheld. The catalog rate needs reverification. Select Recorded observation to reproduce the dated example.");
     }
-    if (!recorded && mode === "Standard") {
+    if (!regional && !recorded && mode === "Standard") {
       const scoped = policy.scopesFor(model).find(group => group.scope === endpoint.scope);
       const conflicts = reference.tier_ceiling_conflicts || [];
       if (scoped?.tiers.some(tier => conflicts.some(band => band.recorded === tier.max_input_tokens))) {
         return error("Current estimate withheld. The catalog and provider document different tier boundaries.");
       }
     }
-    if (!requests && !input && !output) {
-      return {ok: true, noWorkload: true, monthly: 0, daily: 0, annual: 0};
-    }
+    const empty = !requests && !input && !output;
+    if (empty && !regional) return {ok: true, noWorkload: true, monthly: 0, daily: 0, annual: 0};
     const result = policy.tokenQuote(model, {
-      today, date, scope: endpoint.scope, serviceTier: mode,
-      input: input - cached - cacheWrite, cached, cacheWrite, cacheWriteKind, output,
+      today, date, ...endpoint, serviceTier: mode, cacheMode: workload.cacheMode,
+      input: empty ? 1 : input - cached - cacheWrite, cached, cacheWrite, cacheWriteKind, output,
     });
     if (!result.ok) return result;
+    if (empty) return {ok: true, noWorkload: true, monthly: 0, daily: 0, annual: 0};
     const monthly = result.total * requests;
     const annual = monthly * 12;
     if (!Number.isFinite(annual)) return error("Volume exceeds the numeric range for this estimate.");
     const capacity = budget !== null && result.total > 0 ? Math.floor(budget / result.total) : null;
     return {
-      ...result, date, observed, recorded, monthly, annual, daily: monthly / 30,
+      ...result, date, observed: regional && date < observed ? (model.pricing.tiered?.verified_at || date) : observed, recorded, monthly, annual, daily: monthly / 30,
       capacity: Number.isSafeInteger(capacity) ? capacity : null,
     };
   }
@@ -114,9 +115,9 @@
       return error("Current estimate withheld. Check the verification date and model lifecycle.");
     }
     const date = recorded ? observed : today;
-    const result = policy.nativeQuote(model, {date, dimension, units});
+    const result = policy.nativeQuote(model, {date, today, dimension, units, ...endpoint});
     return result.ok ? {...result, date, observed, recorded,
-      sourceUrl: model.provenance?.evidence?.pricing} : result;
+      sourceUrl: result.sourceUrl || model.provenance?.evidence?.pricing} : result;
   }
 
   function exampleWorkload(model, reference, today = policy.utcToday(), recorded = false) {
@@ -158,9 +159,11 @@
   const status = container.querySelector("[data-quote-status]");
   const copySummary = container.querySelector("[data-copy-summary]");
   const currentModel = () => modelById.get(form.elements.model.value);
+  const selectedDate = () => form.elements.dateMode.value === "historical"
+    ? currentModel()?.pricing?.tiered?.verified_at : undefined;
   const currentEndpoint = () => {
     const model = currentModel();
-    return endpoints(model, reference[model?.model_id])[Number(form.elements.region.value)];
+    return endpoints(model, reference[model?.model_id], selectedDate())[Number(form.elements.region.value)];
   };
   const names = new Intl.NumberFormat("en-US");
   const formatter = currency ? new Intl.NumberFormat("en-US", {
@@ -186,16 +189,41 @@
     const service = currentModel()?.service_tiers?.[field.value];
     const bands = service ? [...service.bands, ...(service.scheduled?.bands || [])].map(band => band.rates) :
       [...(prices.standard || []), ...(prices.tiered?.scopes || []).flatMap(group => group.tiers)];
-    const writes = writeKinds.filter(([key]) => bands.some(band => typeof band[key] === "number"));
+    const regional = field.value === "Standard" && !selectedDate() && policy.regionalFor(currentModel());
+    const scoped = regional?.contracts?.find(contract => contract.scope === endpoint?.scope &&
+      contract.regions.includes(endpoint?.region));
+    const implicit = scoped?.bands?.some(band => band.rates.cached_input != null);
+    const explicit = scoped?.bands?.some(band => band.rates.explicit_cache_read != null && band.rates.explicit_cache_creation != null);
+    const cacheMode = form.elements.cacheMode;
+    const prior = cacheMode.value;
+    const cacheOptions = [["none","Uncached"], ...(implicit ? [["implicit","Implicit cache"]] : []),
+      ...(explicit ? [["explicit","Explicit cache"]] : [])];
+    cacheMode.replaceChildren(...cacheOptions.map(([key,label])=>new Option(label,key)));
+    cacheMode.value = cacheOptions.some(([key])=>key===prior) ? prior : implicit ? "implicit" : "none";
+    cacheMode.closest("label").hidden = !regional || cacheOptions.length===1;
+    const writes = regional ? (explicit ? [["explicit_cache_creation","Explicit cache creation"]] : [])
+      : writeKinds.filter(([key]) => bands.some(band => typeof band[key] === "number"));
     for (const label of form.querySelectorAll("[data-write], [data-write-kind]")) label.hidden = !writes.length;
     form.elements.cacheWriteKind.replaceChildren(...writes.map(([key, label]) => new Option(label, key)));
-    form.elements.cacheWrite.disabled = !writes.length;
-    if (!writes.length) form.elements.cacheWrite.value = "0";
+    syncCacheWrite();
+  }
+
+  function syncCacheWrite() {
+    const fields = form.elements;
+    const explicitOnly = fields.cacheWriteKind.value === "explicit_cache_creation";
+    fields.cacheWrite.disabled = !fields.cacheWriteKind.options.length ||
+      (explicitOnly && fields.cacheMode.value !== "explicit");
+    if (fields.cacheWrite.disabled) fields.cacheWrite.value = "0";
   }
 
   function setEndpoints(preferred) {
     const model = currentModel();
-    const options = endpoints(model, reference[model?.model_id]);
+    const dateMode = form.elements.dateMode;
+    const historical = dateMode.querySelector('option[value="historical"]');
+    historical.hidden = !(policy.regionalFor(model) && model?.pricing?.tiered);
+    historical.disabled = historical.hidden;
+    if (historical.disabled && dateMode.value === "historical") dateMode.value = "recorded";
+    const options = endpoints(model, reference[model?.model_id], selectedDate());
     form.elements.region.replaceChildren(...options.map(({scope, region}, index) =>
       new Option(scope + " · " + region, index)));
     const same = options.findIndex(item => preferred && sameEndpoint(item, preferred));
@@ -239,8 +267,8 @@
       " · " + result.date + " · " + workload.mode + " · " + workload.endpoint.region + " · " + result.label));
     const basis = model.pricing_basis.display_unit || ("per " + names.format(model.pricing_basis.quantity) + " tokens");
     const dimensions = "Input " + money(result.rates.input) + " · Output " + money(result.rates.output) +
-      (workload.cached ? " · Cache hit " + money(result.rates.cached_input) : "") +
-      (workload.cacheWrite ? " · Cache write " + money(result.rates[workload.cacheWriteKind]) : "");
+      (workload.cached ? " · Cache hit " + money(result.rates[result.readDimension]) : "") +
+      (workload.cacheWrite ? " · Cache write " + money(result.rates[result.writeDimension]) : "");
     card.append(node("p", dimensions + " " + currency + " " + basis + " · verified " + result.observed));
     if (result.sourceUrl) {
       const source = node("a", "Official billing evidence");
@@ -264,7 +292,7 @@
     }
     const fields = form.elements;
     const workload = {
-      endpoint: currentEndpoint(), mode: fields.mode.value, recorded: fields.dateMode.value === "recorded",
+      endpoint: currentEndpoint(), mode: fields.mode.value, recorded: fields.dateMode.value !== "current",
       requests: fields.requests.valueAsNumber, input: fields.input.valueAsNumber, output: fields.output.valueAsNumber,
       cached: fields.cached.valueAsNumber, cacheWrite: fields.cacheWrite.valueAsNumber,
       cacheWriteKind: fields.cacheWriteKind.value, budget: fields.budget.value ? fields.budget.valueAsNumber : null,
@@ -274,7 +302,9 @@
       status.textContent = "Choose a different model for comparison.";
       return;
     }
-    if (workload.recorded) workload.date = modelDate(primary, workload.mode);
+    if (policy.regionalFor(primary) && !selectedDate() && workload.mode === "Standard")
+      workload.cacheMode = fields.cacheMode.value;
+    if (workload.recorded) workload.date = selectedDate() || modelDate(primary, workload.mode);
     const first = quote(primary, reference[primary.model_id] || {}, workload);
     results.append(resultCard(primary, first, workload));
     if (secondary) {
@@ -331,6 +361,8 @@
   form.elements.model.addEventListener("change", () => setEndpoints());
   form.elements.region.addEventListener("change", setModes);
   form.elements.mode.addEventListener("change", setModes);
+  form.elements.cacheMode.addEventListener("change", syncCacheWrite);
+  form.elements.dateMode.addEventListener("change", () => setEndpoints(currentEndpoint()));
   form.addEventListener("input", () => {
     if (results.childElementCount) {
       results.replaceChildren();
@@ -341,23 +373,25 @@
   container.querySelector("[data-worked-example]").addEventListener("click", loadExample);
   container.querySelector("[data-currency]").textContent = currency ? "(" + currency + ")" : "";
   const today = policy.utcToday();
-  const expiredModels = new Set();
+  const newestChecks = new Map();
   for (const check of document.querySelectorAll("[data-rate-check][data-interval]")) {
     if (!check.dataset.rateCheck || !check.dataset.interval) continue;
     const age = Date.parse(today) - Date.parse(check.dataset.rateCheck);
     const due = age < 0 || age >= Number(check.dataset.interval) * 86400000;
     check.textContent = due ? "Reverification due" : "Within review window";
     const row = check.closest("[data-rate-model]");
-    if (due && row) expiredModels.add(row.dataset.rateModel);
+    if (row && (!newestChecks.has(row.dataset.rateModel) || check.dataset.rateCheck > newestChecks.get(row.dataset.rateModel).date))
+      newestChecks.set(row.dataset.rateModel, {date: check.dataset.rateCheck, due});
   }
   const current = new Map(eligible.map(model => [model.model_id,
     exampleWorkload(model, reference[model.model_id], today)]).filter(([, workload]) => workload));
   const specialist = document.querySelector("[data-specialist]");
   const specialistModels = specialist
     ? [...specialist.elements.model.options].map(option => modelById.get(option.value)) : [];
+  const nativeDimensions = model => policy.regionalUnit(model) ? [policy.regionalUnit(model).dimension] : model.pricing_basis.dimensions;
   function specialistExample(model) {
     for (const endpoint of endpoints(model, reference[model.model_id])) {
-      for (const dimension of model.pricing_basis.dimensions) {
+      for (const dimension of nativeDimensions(model)) {
         const workload = {endpoint, dimension, units: 100, recorded: false};
         if (quoteSpecialist(model, reference[model.model_id], workload, today).ok) return workload;
       }
@@ -368,7 +402,7 @@
     .filter(([, workload]) => workload));
   for (const [selector, value] of [
     ["[data-current-coverage]", current.size + specialistCurrent.size],
-    ["[data-overdue-coverage]", expiredModels.size],
+    ["[data-overdue-coverage]", [...newestChecks.values()].filter(check => check.due).length],
   ]) {
     const cell = document.querySelector(selector);
     cell.textContent = value;
@@ -385,10 +419,15 @@
       const scoped = endpoints(currentModel, reference[currentModel.model_id]);
       fields.region.replaceChildren(...scoped.map(({scope, region}, index) =>
         new Option(scope + " · " + region, index)));
-      fields.dimension.replaceChildren(...currentModel.pricing_basis.dimensions.map(dimension =>
+      fields.dimension.replaceChildren(...nativeDimensions(currentModel).map(dimension =>
         new Option(dimension.replaceAll("_", " "), dimension)));
       specialist.querySelector("[data-specialist-unit]").textContent =
-        "(" + currentModel.pricing_basis.meter.replaceAll("_", " ") + ")";
+        "(" + (policy.regionalUnit(currentModel)?.display_unit || currentModel.pricing_basis.meter.replaceAll("_", " ")) + ")";
+      specialist.querySelector("[data-specialist-help]").textContent = ({
+        image: "Enter the count of generated images.",
+        second: "Enter already-billed whole audio seconds. No per-file rounding is assumed.",
+        character: "Enter provider-billed characters. Chinese characters, kanji and hanja count twice. SSML tags are excluded.",
+      })[policy.regionalUnit(currentModel)?.dimension] || "";
       if (workload) {
         fields.region.value = scoped.findIndex(endpoint => sameEndpoint(endpoint, workload.endpoint));
         fields.dimension.value = workload.dimension;
@@ -407,7 +446,7 @@
         ? money(result.total) + " " + currency + " estimated per month for this dimension"
         : result.message;
       if (result.ok) {
-        evidence.append((result.recorded ? "Recorded" : "Current") + " · " + endpoint.region + " · " +
+        evidence.append((result.recorded ? "Recorded" : "Current") + " · " + endpoint.scope + " · " + endpoint.region + " · " +
           money(result.rate) + " " + currency + " " + result.displayUnit + " · verified " + result.observed + " · ");
         if (result.sourceUrl) {
           const source = node("a", "Official billing evidence");
