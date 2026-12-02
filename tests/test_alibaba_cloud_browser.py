@@ -45,13 +45,17 @@ def check_page(browser, origin, width):
     expect(page.locator("[data-filter-count]")).to_have_text("3 of 3 models")
     page.keyboard.press("Tab")
     expect(page.get_by_role("link", name="Skip to content")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("main")).to_be_focused()
+    page.evaluate("document.activeElement.blur(); window.scrollTo(0, 0)")
+
 
     if width in (320, 390, 1440, 1920):
         axe = os.environ.get("SXF_AXE_SCRIPT")
         if axe:
             page.add_script_tag(path=axe)
-            violations = page.evaluate("""async () => (await axe.run('main', {
-                runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}
+            violations = page.evaluate("""async () => (await axe.run(document, {
+                runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']}
             })).violations.map(({id, nodes}) => [id, nodes.map(node => node.target)])""")
             assert not violations, (width, violations)
 

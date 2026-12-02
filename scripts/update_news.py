@@ -5885,7 +5885,7 @@ def provider_page_html(provider, items):
         return render(
             [model for model in MODEL_PRICING_CATALOG["models"] if model["provider"] == provider],
             currency=MODEL_PRICING_CATALOG["currency"],
-            base=BASE_URL, head=page_head, header=page_header, footer=page_footer,
+            base=BASE_URL, head=render_page_head, header=render_page_header, footer=render_page_footer,
             history=load_model_history(), evaluations=MODEL_EVALUATION_CATALOG,
             comparisons=MODEL_COMPARISON_CATALOG["comparisons"], signals=items,
             is_approved=is_approved_indexable_signal,

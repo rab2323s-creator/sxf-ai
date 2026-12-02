@@ -389,7 +389,8 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
       <script src="/assets/pricing-policy.js" defer></script>
       <script src="{ROUTE}explorer.js" defer></script>
       <script src="{ROUTE}cost-lab.js" defer></script>'''
-    page_head = head(TITLE, DESCRIPTION, canonical, schema).replace("</head>", assets + "\n</head>", 1)
+    page_head = head(TITLE, DESCRIPTION, canonical, schema, intelligence_css=False)
+    page_head = page_head.replace("\n      \n", "\n").replace("</head>", assets + "\n</head>", 1)
     rate_count = sum(bool(group) for group in records.values())
     conflicts = []
     for model in models:
@@ -407,8 +408,8 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
         ("128000", "128,000 tokens"), ("256000", "256,000 tokens"), ("1000000", "1 million tokens"),
     ])
     return f'''<!doctype html><html lang="en">{page_head}
-    <body class="intel-page qwen-reference">
-      <a class="qwen-skip" href="#qwen-main">Skip to content</a>{header("models")}
+    <body class="qwen-reference">
+      <a class="qwen-skip" href="#qwen-main">Skip to content</a>{header("models", brand_aria_label=None)}
       <main id="qwen-main" class="shell qwen-main" tabindex="-1">
         <section class="qwen-hero">
           <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span aria-hidden="true">/</span><a href="/providers/">Providers</a><span aria-hidden="true">/</span><span aria-current="page">Alibaba Cloud</span></nav>
@@ -451,5 +452,5 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
         {render_changes(models, history, signals, is_approved)}
         <p class="qwen-note qwen-review">Provider documentation reviewed {date_label(reviewed)}. See each row for its approved catalog verification date.</p>
         {sections["method"]}{sections["faq"]}
-      </main>{footer()}<script type="application/json" id="qwen-catalog">{payload}</script>
+      </main>{footer(contact_aria_label=None, brand_aria_label=None)}<script type="application/json" id="qwen-catalog">{payload}</script>
     </body></html>'''

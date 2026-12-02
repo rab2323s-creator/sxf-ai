@@ -6,6 +6,7 @@
 }
 
 .qwen-reference .site-header { position: static; }
+.qwen-reference .header-inner > .brand { min-height: 44px; }
 .qwen-reference [hidden] { display: none !important; }
 .qwen-main { min-width: 0; padding-bottom: 3rem; }
 .qwen-main a:not(.qwen-button, .intel-breadcrumb a, .qwen-nav a) {
@@ -39,7 +40,16 @@
   border-bottom: 1px solid var(--qwen-border);
   padding: 2.4rem 0 1.6rem;
 }
-.qwen-hero .intel-breadcrumb { margin-bottom: 2.2rem; }
+.qwen-hero .intel-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: 2.2rem;
+  color: var(--qwen-muted);
+  font-size: .79rem;
+}
+.qwen-hero .intel-breadcrumb a:hover { color: var(--text); }
 .qwen-hero h1 {
   margin: 0;
   max-width: 19ch;
