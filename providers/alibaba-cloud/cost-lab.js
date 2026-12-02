@@ -119,22 +119,23 @@
       sourceUrl: model.provenance?.evidence?.pricing} : result;
   }
 
-  function currentExample(model, reference, today = policy.utcToday()) {
+  function exampleWorkload(model, reference, today = policy.utcToday(), recorded = false) {
     if (!isTextGeneration(model)) return null;
     const scopes = policy.scopesFor(model);
     for (const endpoint of endpoints(model, reference)) {
       for (const mode of billingModes(model, endpoint, reference)) {
         const observed = modelDate(model, mode);
-        if (policy.reviewDue(model, today, observed)) continue;
+        const date = recorded ? observed : today;
+        if (!date || date > today || policy.reviewDue(model, date, observed)) continue;
         const service = model.service_tiers?.[mode];
         const tiered = scopes.find(group => group.scope === endpoint.scope);
-        const bands = service?.scheduled && today >= service.scheduled.start
+        const bands = service?.scheduled && date >= service.scheduled.start
           ? service.scheduled.bands : service?.bands || tiered?.tiers || [];
         for (const input of new Set([4000, 1, ...bands.map(band => band.min_input_tokens)])) {
           const output = Math.min(800, model.max_output, model.context_window - input);
           if (!(output > 0)) continue;
           const workload = {endpoint, mode, input, output, requests: 10000, cached: 0,
-            cacheWrite: 0, budget: null, recorded: false};
+            cacheWrite: 0, budget: null, date, recorded};
           if (quote(model, reference, workload, today).ok) return workload;
         }
       }
@@ -143,7 +144,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = {billingModes, endpoints, modelDate, quote, quoteSpecialist, currentExample};
+    module.exports = {billingModes, endpoints, modelDate, quote, quoteSpecialist, exampleWorkload};
     return;
   }
 
@@ -273,11 +274,7 @@
       status.textContent = "Choose a different model for comparison.";
       return;
     }
-    if (workload.recorded) {
-      const firstDate = modelDate(primary, workload.mode);
-      const secondDate = secondary && modelDate(secondary, workload.mode);
-      workload.date = firstDate && secondDate && firstDate < secondDate ? secondDate : firstDate;
-    }
+    if (workload.recorded) workload.date = modelDate(primary, workload.mode);
     const first = quote(primary, reference[primary.model_id] || {}, workload);
     results.append(resultCard(primary, first, workload));
     if (secondary) {
@@ -298,23 +295,33 @@
 
   const eligible = [...form.elements.model.options].map(option => modelById.get(option.value));
 
-  function loadExample() {
-    const tiered = eligible.find(model => policy.scopesFor(model).length);
-    const flat = eligible.find(model => !policy.scopesFor(model).length && endpoints(model, reference[model.model_id]).length);
-    const primary = tiered || flat || currentModel();
-    if (!primary) return;
-    form.elements.model.value = primary.model_id;
-    const shared = endpoints(primary, reference[primary.model_id]).find(row =>
-      flat && flat !== primary && endpoints(flat, reference[flat.model_id]).some(item =>
-        row.scope === item.scope && row.region === item.region));
-    setEndpoints(shared);
-    form.elements.compare.value = shared ? flat.model_id : "";
-    form.elements.mode.value = "Standard";
-    form.elements.dateMode.value = "recorded";
-    for (const [key, value] of Object.entries({input: 4000, output: 800, requests: 10000, cached: 0, cacheWrite: 0, budget: ""})) {
-      form.elements[key].value = value;
-    }
+  function applyExample(model, workload) {
+    const fields = form.elements;
+    fields.model.value = model.model_id;
+    setEndpoints(workload.endpoint);
+    fields.mode.value = workload.mode;
+    setModes();
+    fields.dateMode.value = workload.recorded ? "recorded" : "current";
+    for (const [key, value] of Object.entries({
+      input: workload.input, output: workload.output, requests: workload.requests, cached: 0, cacheWrite: 0, budget: "",
+    })) fields[key].value = value;
+    const comparable = eligible.find(other => other !== model &&
+      quote(other, reference[other.model_id], workload, today).ok);
+    fields.compare.value = comparable?.model_id || "";
     calculate();
+  }
+
+  function loadExample() {
+    const candidates = [...eligible.filter(model => policy.scopesFor(model).length),
+      ...eligible.filter(model => !policy.scopesFor(model).length)];
+    for (const model of candidates) {
+      const workload = exampleWorkload(model, reference[model.model_id], today, true);
+      if (workload) {
+        applyExample(model, workload);
+        return;
+      }
+    }
+    status.textContent = "No compatible recorded request could be reproduced.";
   }
 
   form.addEventListener("submit", event => {
@@ -344,7 +351,7 @@
     if (due && row) expiredModels.add(row.dataset.rateModel);
   }
   const current = new Map(eligible.map(model => [model.model_id,
-    currentExample(model, reference[model.model_id], today)]).filter(([, workload]) => workload));
+    exampleWorkload(model, reference[model.model_id], today)]).filter(([, workload]) => workload));
   const specialist = document.querySelector("[data-specialist]");
   const specialistModels = specialist
     ? [...specialist.elements.model.options].map(option => modelById.get(option.value)) : [];
@@ -450,20 +457,6 @@
   document.querySelector("[data-lab-fallback]").hidden = true;
   container.hidden = false;
   const first = current.entries().next().value;
-  if (first) {
-    const [id, example] = first;
-    form.elements.model.value = id;
-    setEndpoints(example.endpoint);
-    form.elements.mode.value = example.mode;
-    setModes();
-    form.elements.input.value = example.input;
-    form.elements.output.value = example.output;
-    form.elements.dateMode.value = "current";
-    const comparable = eligible.find(model => model.model_id !== id &&
-      quote(model, reference[model.model_id], example, today).ok);
-    form.elements.compare.value = comparable?.model_id || "";
-    calculate();
-  } else {
-    loadExample();
-  }
+  if (first) applyExample(modelById.get(first[0]), first[1]);
+  else loadExample();
 })(typeof window !== "undefined" ? window : globalThis);
