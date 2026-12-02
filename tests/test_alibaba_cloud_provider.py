@@ -147,7 +147,8 @@ class AlibabaReferenceTests(unittest.TestCase):
 
     def test_supplemental_price_observations(self):
         from decimal import Decimal
-        from alibaba_cloud_provider_page import render_source_observations
+        from regional_pricing import regional_rate_rows
+        from build_model_catalog import CatalogError, validate_model
 
         data = json.loads((CONTENT / "alibaba-cloud-rate-observations.json").read_text())
         archive = json.loads((ROOT / "data/model-candidates/approved-alibaba-2026-12-02.json").read_text())
@@ -185,15 +186,47 @@ class AlibabaReferenceTests(unittest.TestCase):
         q35 = next(o for o in data["observations"] if o["model_id"] == "qwen3.5-397b-a17b")
         self.assertEqual({c.get("request_band") for c in q35["contracts"] if c["scope"] == "Global"},
                          {"1–128,000 input tokens", "128,001–256,000 input tokens"})
-        rendered = render_source_observations(self.models)
-        self.assertIn(rendered, self.page)
-        self.assertIn("not approved catalog rate contracts or cross-provider calculator inputs", rendered)
-        self.assertIn("data-regional-observation-lab hidden", self.page)
-        self.assertEqual(json.loads(re.search(r'<script type="application/json" id="qwen-observed-rates">(.*?)</script>', self.page).group(1)), data)
-        self.assertIn("Per second", rendered)
-        self.assertNotIn("data-rate-check=", rendered)
-        self.assertNotIn("data-rate-model=", rendered)
-        self.assertEqual(render_source_observations([]), "")
+        approved = json.loads((ROOT / "data/model-candidates/approved-alibaba-regional-2026-12-02.json").read_text())
+        self.assertEqual(set(approved["approved_models"]), seen)
+        from hashlib import sha256
+        original = (ROOT / approved["evidence"]).read_bytes()
+        self.assertEqual(sha256(original).hexdigest(), approved["evidence_sha256"])
+        rate_ids = {"Input":"input", "Output":"output", "Input(Implicit Cache)":"cached_input",
+                    "Explicit Cache Read":"explicit_cache_read", "Explicit Cache Creation":"explicit_cache_creation",
+                    "Image Generation":"image", "TTS":"character", "Audio Duration":"second"}
+        for observation in data["observations"]:
+            mid = observation["model_id"]
+            regional = models[mid]["pricing"]["regional"]
+            encoded = json.dumps(regional, sort_keys=True, separators=(",", ":")).encode()
+            self.assertEqual(sha256(encoded).hexdigest(), approved["approved_models"][mid]["record_sha256"])
+            for index, row in enumerate(observation["contracts"]):
+                contracts = [item for item in regional["contracts"] if item["scope"] == row["scope"]]
+                if mid == "qwen-image-2.1-pro" and row["scope"] == "China":
+                    self.assertFalse(contracts)
+                    continue
+                contract, = contracts
+                self.assertEqual(contract["regions"], row["regions"])
+                band_index = sum(item["scope"] == row["scope"] for item in observation["contracts"][:index])
+                rates = contract["bands"][band_index]["rates"] if "bands" in contract else contract["rates"]
+                for key, (amount, _) in row["rates"].items():
+                    self.assertEqual(Decimal(str(rates[rate_ids[key]])), Decimal(amount))
+        self.assertTrue(all(models[mid]["pricing"]["regional"]["effective_from"] is None for mid in seen))
+        self.assertNotIn("qwen-observed-rates", self.page)
+        self.assertNotIn("data-regional-observation-lab", self.page)
+        self.assertEqual(sum(len(list(regional_rate_rows(models[mid]))) for mid in seen), 18)
+        for mid in seen:
+            model = models[mid]
+            for scope, regions, band, rates, observed, unit, source in regional_rate_rows(model):
+                self.assertIn(f"Observed Standard · {scope}", self.page)
+                self.assertIn(source, self.page)
+                self.assertIn(unit, self.page)
+            detail = (ROOT / model["sxf_url"].strip("/") / "index.html").read_text()
+            self.assertIn("Verified list-price observations", detail)
+            self.assertIn("Effective start dates are unknown", detail)
+        invalid = copy.deepcopy(models["qwen3.5-397b-a17b"])
+        invalid["pricing"]["regional"]["contracts"][0]["bands"][1]["min_input_tokens"] -= 1
+        with self.assertRaisesRegex(CatalogError, "contiguous"):
+            validate_model(invalid, "Alibaba Cloud", set(), set())
 
     def test_structured_token_plan_and_review_cutoff(self):
         plan = json.loads((CONTENT / "alibaba-cloud-token-plan.json").read_text())

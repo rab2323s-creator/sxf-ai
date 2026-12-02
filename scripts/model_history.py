@@ -219,7 +219,18 @@ def sync_history(catalog, history):
         if not changes:
             continue
 
-        if verified_at <= prior["last_event_verified_at"]:
+        # A reviewed same-day publication may add a new observation while leaving
+        # all previously verified facts and dated rates intact.
+        previous_pricing = prior["snapshot"].get("pricing", {})
+        regional = snapshot.get("pricing", {}).get("regional")
+        adds_regional = (regional and regional["observed_at"] == verified_at
+                         and {change["field"] for change in changes} == {"pricing"}
+                         and "regional" not in previous_pricing
+                         and {key: value for key, value in snapshot["pricing"].items()
+                              if key != "regional"} == previous_pricing)
+        if verified_at < prior["last_event_verified_at"] or (
+            verified_at == prior["last_event_verified_at"] and not adds_regional
+        ):
             raise RuntimeError(
                 f"{model_id}: factual changes require a newer provenance verified_at "
                 f"than {prior['last_event_verified_at']}; got {verified_at}"

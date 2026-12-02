@@ -3,8 +3,13 @@ const {quote, endpoints, billingModes} = require("../providers/alibaba-cloud/cos
 const {models} = require("../data/model-pricing.json");
 const {models: evidence} = require("../data/provider-page-content/alibaba-cloud-evidence.json");
 const find = id => models.find(model => model.model_id === id);
-const max = find("qwen3.8-max");
-const tiered = find("qwen3.5-397b-a17b");
+const legacy = id => {
+  const model = structuredClone(find(id));
+  delete model.pricing.regional;
+  return model;
+};
+const max = legacy("qwen3.8-max");
+const tiered = legacy("qwen3.5-397b-a17b");
 const global = {scope: "Global", region: "Germany (Frankfurt)"};
 const singapore = {scope: "International", region: "Singapore"};
 const date = "2026-12-02";
@@ -74,7 +79,7 @@ assert.match(price(qwen4, {cached: 50}).message, /cached-input rate/);
 const flash = find("qwen3.6-flash");
 near(price(flash, {input: 256000, recorded: false}).rates.input, 0.165);
 near(price(flash, {input: 256001, recorded: false}).rates.input, 0.66);
-assert.equal(price(find("qwen3.8-27b")).ok, false);
+assert.equal(price(legacy("qwen3.8-27b")).ok, false);
 const example = exampleWorkload(fresh, evidence[max.model_id], date);
 assert(example && !example.recorded);
 near(quote(fresh, evidence[max.model_id], example, date).monthly, 105.608);
@@ -122,15 +127,22 @@ near(quoteSpecialist(speech, nativeRef, {...images, units: 1.5}, date).total, 0.
 console.log("PASS: verified current quote defaults, deprecated and conflicting scopes, and independent native billing");
 
 {
-  const {quote: observedQuote, endpoints: observedEndpoints} = require("../providers/alibaba-cloud/regional-observation-lab.v1.js");
-  const observationData = require("../data/provider-page-content/alibaba-cloud-rate-observations.json");
-  const catalogData = require("../data/model-catalog/providers/alibaba-cloud.json");
-  const ref = require("../data/provider-page-content/alibaba-cloud-evidence.json").models;
-  const estimate = (id, scope, region, work = {}, today = "2026-12-02") => {
-    const o = observationData.observations.find(x => x.model_id === id);
-    const m = catalogData.models.find(x => x.model_id === id);
-    return observedQuote(o, m, ref[id], {scope, region, freshness:"recorded", requests:10000,
-      input:4000, output:800, cacheMode:"none", read:0, write:0, units:100, ...work}, today);
+  const policy = require("../assets/pricing-policy.js");
+  const estimate = (id, scope, region, work = {}, today = date) => {
+    const model = find(id), endpoint = {scope, region};
+    const {freshness="recorded", read=0, write=0, units=100, ...fields} = work;
+    const recorded = freshness === "recorded";
+    const unit = policy.regionalUnit(model);
+    if (unit) {
+      const result = quoteSpecialist(model, evidence[id], {endpoint, dimension:unit.dimension, units, recorded}, today);
+      const direct = policy.nativeQuote(model,{...endpoint, dimension:unit.dimension, units,
+        today, date:recorded?date:today});
+      assert.equal(result.ok, direct.ok);
+      if(result.ok) near(result.total,direct.total);
+      return result;
+    }
+    const result = price(model, {endpoint, recorded, cached:read, cacheWrite:write, ...fields}, today);
+    return {...result, total:result.monthly};
   };
   const sg = "Singapore", de = "Germany (Frankfurt)", cn = "China (Beijing)";
   near(estimate("qwen3.8-27b","International",sg).total,44);
@@ -138,7 +150,12 @@ console.log("PASS: verified current quote defaults, deprecated and conflicting s
   near(estimate("qwen3.8-27b","International",sg,{cacheMode:"explicit",read:1000,write:1000}).total,40.75);
   near(estimate("qwen3.8-max","Global",de).total,105.608);
   near(estimate("qwen3.8-max","US","US (Virginia)").total,128);
-  assert.equal(estimate("qwen3.8-max","US","US (Virginia)",{cacheMode:"explicit",read:1000}).ok,false);
+  near(estimate("qwen3.8-max","US","US (Virginia)",{cacheMode:"explicit",read:1000}).total,109.7);
+  near(estimate("qwen3.8-max","US","US (Virginia)",{cacheMode:"explicit",write:1000}).total,133);
+  near(estimate("qwen3.8-max","Global","US (Virginia)").total,105.608);
+  assert.equal(estimate("qwen3.8-max","US","US (Virginia)",{mode:"Batch"}).ok,false);
+  assert.equal(estimate("qwen3.8-max","US","US (Virginia)",{date:"2026-10-09"}).ok,false);
+  near(estimate("qwen3.8-max","Global",de,{date:"2026-10-09"}).total,105.608);
   assert.equal(estimate("qwen3.8-27b","Global",de).ok,false);
   assert.equal(estimate("qwen3.8-27b","International",sg,{cacheMode:"implicit",write:1}).ok,false);
   assert.equal(estimate("qwen3.8-27b","International",sg,{cacheMode:"explicit",read:4001}).ok,false);
@@ -157,8 +174,11 @@ console.log("PASS: verified current quote defaults, deprecated and conflicting s
   assert.equal(estimate("qwen3-tts-flash","International",sg,{freshness:"current"},"2027-01-01").ok,false);
   assert.equal(estimate("qwen3-tts-flash","International",sg,{freshness:"recorded"},"2027-01-01").ok,true);
   assert.equal(estimate("qwen3-tts-flash","International",sg,{},"2026-12-01").ok,false);
-  const max = observationData.observations.find(x => x.model_id === "qwen3.8-max");
-  assert.equal(max.contracts.some(c => c.request_band === "Batch File"),false);
-  assert.equal(observedEndpoints(max).length,7);
+  assert.equal(estimate("qwen-image-2.1-pro","China",cn,{units:1000}).ok,false);
+  assert.equal(estimate("qwen3.5-397b-a17b","Global",de,{date:"2026-10-10"}).ok,false);
+  near(estimate("qwen3.5-397b-a17b","Global",de,{date:"2026-10-09",requests:1,input:131072,output:0}).total,0.022544384);
+  assert.equal(estimate("qwen3.8-27b","International",sg,{cacheMode:"explicit",read:1,input:1023}).ok,false);
+  assert.equal(estimate("qwen3.8-27b","International",sg,{freshness:"current"},"2027-01-01").ok,false);
+  assert.equal(endpoints(find("qwen3.8-max")).length,7);
   console.log("PASS: dated regional observation quotes and specialist units, cache isolation, decimal band boundaries, freshness");
 }

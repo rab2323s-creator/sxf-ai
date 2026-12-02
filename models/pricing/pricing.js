@@ -47,8 +47,11 @@
 
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
-  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, canQuoteTokens, reviewWarning, rateReview, serviceTiersFor} = window.SXFPricing;
+  const {periodForDate, utcToday, tokenQuote, nativeQuote, scopesFor, regionalFor, regionalUnit, endpointGroups, canQuoteTokens, reviewWarning, rateReview, serviceTiersFor} = window.SXFPricing;
   const scopeSelect=document.getElementById("pricingScope"), scopeField=document.getElementById("pricingScopeField");
+  const regionSelect=document.getElementById("pricingRegion"), regionField=document.getElementById("pricingRegionField");
+  const regionalCache=document.getElementById("pricingCacheMode"), cacheField=document.getElementById("pricingCacheModeField");
+  const nativeEndpoint=document.getElementById("pricingNativeEndpoint"), nativeEndpointField=document.getElementById("pricingNativeEndpointField");
   const serviceSelect=document.getElementById("pricingServiceTier"), serviceField=document.getElementById("pricingServiceTierField");
   const rateSource=document.getElementById("pricingRateSource"), nativeSource=document.getElementById("pricingNativeSource");
   const showSource=(link,url)=>{
@@ -59,6 +62,26 @@
   const comparison=document.getElementById("pricingComparison");
   const nativeModel=document.getElementById("pricingNativeModel"), nativeDimension=document.getElementById("pricingNativeDimension"), nativeUnits=document.getElementById("pricingNativeUnits");
   const option=(value,label)=>{const node=document.createElement("option");node.value=value;node.textContent=label;return node;};
+  const billingDate=()=>pricingDate.value||utcToday();
+  const regionalActive=model=>Boolean(regionalFor(model) && billingDate()>=regionalFor(model).observed_at);
+  function syncRegion(){
+    const model=byId.get(modelSelect.value);
+    const group=serviceSelect.value==="Standard" ? endpointGroups(model,billingDate())
+      .find(entry=>entry.scope===scopeSelect.value) : null;
+    const prior=regionSelect.value, priorCache=regionalCache.value;
+    const regions=regionalFor(model) ? group?.regions || [] : [];
+    regionSelect.replaceChildren(...regions.map(region=>option(region,region)));
+    if(regions.includes(prior)) regionSelect.value=prior;
+    regionField.hidden=!regions.length;
+    const bands=regionalActive(model)?group?.bands||[]:[];
+    const modes=[["none","Uncached"]];
+    if(bands.some(band=>band.rates.cached_input!=null)) modes.push(["implicit","Implicit cache"]);
+    if(bands.some(band=>band.rates.explicit_cache_read!=null&&band.rates.explicit_cache_creation!=null))
+      modes.push(["explicit","Explicit cache"]);
+    regionalCache.replaceChildren(...modes.map(([value,label])=>option(value,label)));
+    regionalCache.value=modes.some(([value])=>value===priorCache)?priorCache:(modes[1]?.[0]||"none");
+    cacheField.hidden=modes.length===1;
+  }
   const syncScope=()=>{
     if(!scopeSelect||!scopeField)return;
     const model=byId.get(modelSelect.value), prior=scopeSelect.value;
@@ -67,11 +90,12 @@
     serviceSelect.replaceChildren(...available.map(tier=>option(tier,tier)));
     serviceSelect.value=available.includes(service)?service:"Standard";
     serviceField.hidden=available.length===1;
-    const scopes=serviceSelect.value==="Standard"?scopesFor(model):[];
+    const scopes=serviceSelect.value==="Standard"?endpointGroups(model,billingDate()):[];
     scopeSelect.replaceChildren(...scopes.map(s=>option(s.scope,s.scope+" · "+s.regions.join(", "))));
     if(scopes.some(s=>s.scope===prior))scopeSelect.value=prior;
     else if(scopes.some(s=>s.scope==="Global"))scopeSelect.value="Global";
     scopeField.hidden=!scopes.length;
+    syncRegion();
   };
   const renderComparison=(workload,count)=>{
     if(!comparison||!catalog)return;
@@ -79,8 +103,10 @@
     const ranked=[];
     for(const model of catalog.models||[]){
       if(model.lifecycle?.status!=="current"||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
-      if(scopesFor(model).length && scopeSelect?.value && scopeSelect.value!=="Global")continue;
-      const quote=tokenQuote(model,{...workload,scope:"Global"});
+      if((scopesFor(model).length || regionalFor(model)) && scopeSelect?.value && scopeSelect.value!=="Global")continue;
+      const global=endpointGroups(model,workload.date).find(group=>group.scope==="Global");
+      const region=regionalFor(model)?global?.regions[0]:undefined;
+      const quote=tokenQuote(model,{...workload,scope:"Global",region});
       if(quote.ok&&!quote.reviewRequired)ranked.push({model,total:quote.total*count,snapshot:quote.snapshot});
     }
     ranked.sort((a,b)=>a.total-b.total||a.model.model.localeCompare(b.model.model));
@@ -96,17 +122,26 @@
     const model=byId.get(nativeModel.value), total=document.getElementById("pricingNativeTotal"), basis=document.getElementById("pricingNativeBasis"), note=document.getElementById("pricingNativeNote");
     if(!model){total.textContent="—";return;}
     const options = [];
+    const unit=regionalUnit(model);
+    if(unit) options.push(option(unit.dimension,unit.dimension));
     if(model.pricing_basis.meter!=="tokens"&&model.pricing?.standard?.length){
       options.push(...model.pricing_basis.dimensions.map(d=>option(d,d.replaceAll("_"," "))));
     }
     options.push(...(model.media_billing?.dimensions||[]).map(d=>option(d.id,d.label)));
-    if(reset)nativeDimension.replaceChildren(...options);
+    if(reset) {
+      nativeDimension.replaceChildren(...options);
+      const endpoints=unit ? regionalFor(model).contracts.flatMap(group=>group.regions.map(region=>
+        option(JSON.stringify([group.scope,region]),group.scope+" · "+region))) : [];
+      nativeEndpoint.replaceChildren(...endpoints);
+      nativeEndpointField.hidden=!endpoints.length;
+    }
     const units=nativeUnits.value===""?NaN:Number(nativeUnits.value);
     const dimension=nativeDimension.value, date=pricingDate.value||utcToday();
     const media=model.media_billing?.dimensions?.find(d=>d.id===dimension);
-    const result=media ? window.SXFMedia.quote(model,{date,dimension,units}) : nativeQuote(model,{date,dimension,units});
-    basis.textContent=media?media.label+" · "+media.unit:model.pricing_basis.display_unit;
-    showSource(nativeSource,media?model.media_billing.source_url:model.provenance.evidence.pricing);
+    const [scope,region]=nativeEndpoint.value?JSON.parse(nativeEndpoint.value):[];
+    const result=media ? window.SXFMedia.quote(model,{date,dimension,units}) : nativeQuote(model,{date,dimension,units,scope,region});
+    basis.textContent=media?media.label+" · "+media.unit:unit?.display_unit||model.pricing_basis.display_unit;
+    showSource(nativeSource,media?model.media_billing.source_url:result.sourceUrl||model.provenance.evidence.pricing);
     total.textContent=result.ok?money(result.total):"—";
     note.textContent=(result.ok ? [result.label,rateMoney(result.rate)+" "+result.displayUnit,
       "Individual billing charge."].filter(Boolean).join(" · ") : result.message)+
@@ -177,7 +212,8 @@
     const date=pricingDate.value||utcToday();
     const validCount=Number.isSafeInteger(count)&&count>=1&&count<=1000000000;
     const workload={date,input,cached,cacheWrite,cacheWriteKind:cacheWriteKind.value,output,serviceTier:serviceSelect.value};
-    const quote=tokenQuote(model,{...workload,scope:scopeSelect?.value});
+    const quote=tokenQuote(model,{...workload,scope:scopeSelect?.value,region:regionSelect.value || undefined,
+      cacheMode:regionalActive(model) && serviceSelect.value==="Standard"?regionalCache.value:undefined});
     if(validCount&&values.every(n=>Number.isSafeInteger(n)&&n>=0))renderComparison(workload,count);
     else if(comparison)comparison.textContent="Enter valid workload quantities.";
     showSource(rateSource,quote.ok&&validCount?quote.sourceUrl:null);
@@ -191,13 +227,13 @@
     if(monthly)monthly.textContent=money(total*count);
     inputCostNode.textContent=money(inputCost);cachedCostNode.textContent=money(cachedCost);cacheWriteCostNode.textContent=money(cacheWriteCost);outputCostNode.textContent=money(outputCost);
     rateProfileNode.textContent=[quote.label,"Input "+rateMoney(rates.input)+" "+pricingDisplayUnit(model),
-      "Cached "+(rates.cached_input==null?"not published":rateMoney(rates.cached_input)+" "+pricingDisplayUnit(model)),
-      ...(cacheWrite>0?["Cache write "+rateMoney(rates[workload.cacheWriteKind])+" "+pricingDisplayUnit(model)]:[]),
+      "Cached "+(rates[quote.readDimension]==null?"not published":rateMoney(rates[quote.readDimension])+" "+pricingDisplayUnit(model)),
+      ...(cacheWrite>0?["Cache write "+rateMoney(rates[quote.writeDimension])+" "+pricingDisplayUnit(model)]:[]),
       "Output "+rateMoney(rates.output)+" "+pricingDisplayUnit(model)].join(" · ");
     const warnings=[];
     if(quote.reviewRequired)warnings.push("Last recorded verification: "+quote.checked+". "+reviewWarning);
     if(model.lifecycle?.status==="deprecated")warnings.push("Historical model; verify routing and billing before use.");
-    if(snapshot)warnings.push("Undated observed tier snapshot, not a historically or prospectively confirmed price.");
+    if(snapshot)warnings.push("Observed list-price snapshot. An effective pricing interval is unavailable.");
     if(long&&longRule)warnings.push("Long-context pricing applies to the entire request at the documented threshold of "+longRule.threshold_input_tokens.toLocaleString()+" tokens.");
     if(model.context_window==null||model.max_output==null)warnings.push("Some workload limits are not published.");
     warningNode.hidden=!warnings.length;warningNode.textContent=warnings.join(" ");
@@ -241,7 +277,7 @@
       let state=node.textContent.split(" · ")[0];
       const blocked=dimension=>model&&rateReview(model,dimension,today);
       const review=model?.rate_reviews?.some(item=>today>=item.observed_at);
-      if(model && period && (node.dataset.from!==period.start||review) && model.pricing_status==="official-paid"){
+      if(model && !regionalFor(model) && period && (node.dataset.from!==period.start||review) && model.pricing_status==="official-paid"){
         const basis=model.pricing_basis;
         const labels=basis.meter==="tokens"
           ? ["input","cached_input","output"].map(key=>blocked(key)?"Under review":rateMoney(period[key]))
@@ -264,6 +300,13 @@
   const historyNode=document.getElementById("pricingHistory"), historySelect=document.getElementById("pricingHistoryModel");
   const priceSummary=record=>{
     if(!record)return "No recorded price";
+    const regional=record.regional;
+    if(regional)return regional.contracts.map(contract=>
+      contract.scope+" ("+contract.regions.join(", ")+"): "+(contract.rates
+        ? Object.entries(contract.rates).map(([key,value])=>key+" "+rateMoney(value)).join(", ")+" "+regional.native_unit.display_unit
+        : contract.bands.map(band=>band.min_input_tokens.toLocaleString("en-US")+"–"+band.max_input_tokens.toLocaleString("en-US")+
+          " tokens "+Object.entries(band.rates).map(([key,value])=>key+" "+rateMoney(value)).join(", ")).join("; "))
+    ).join(" · ")+" · observed "+regional.observed_at+" · effective start unknown";
     if(record.tiered)return record.tiered.scopes.map(s=>s.scope+": "+s.tiers.map(t=>
       t.min_input_tokens.toLocaleString("en-US")+(t.max_input_tokens==null?"+":"–"+t.max_input_tokens.toLocaleString("en-US"))+
       " tokens "+rateMoney(t.input)+" in / "+rateMoney(t.output)+" out").join("; ")).join(" · ");
@@ -300,13 +343,15 @@
     historyObserver.observe(historyNode);
   }
   modelSelect.addEventListener("change",()=>{syncScope();updateCalculator();});
-  scopeSelect?.addEventListener("change",updateCalculator);
+  scopeSelect?.addEventListener("change",()=>{syncRegion();updateCalculator();});
+  regionSelect.addEventListener("change",updateCalculator);
+  regionalCache.addEventListener("change",updateCalculator);
+  nativeEndpoint.addEventListener("change",()=>updateNative());
   serviceSelect.addEventListener("change",()=>{syncScope();updateCalculator();});
   nativeModel?.addEventListener("change",()=>updateNative(true));
   nativeDimension?.addEventListener("change",()=>updateNative());
   nativeUnits?.addEventListener("input",()=>updateNative());
-  pricingDate.addEventListener("input",()=>updateNative());
-  pricingDate.addEventListener("change",()=>updateNative());
+  for(const event of ["input","change"])pricingDate.addEventListener(event,()=>{syncScope();updateCalculator();updateNative();});
   cacheWriteKind.addEventListener("change",updateCalculator);
   [pricingDate, uncachedInput, cachedInput, cacheWriteTokens, outputTokens, requests].forEach(node => {
     node?.addEventListener("input", updateCalculator);
@@ -333,7 +378,7 @@
       refreshVerification();
       pricingDate.value = utcToday();
       populateModels(data.models || []);
-      if(nativeModel){nativeModel.replaceChildren(...data.models.filter(m=>m.pricing_status==="official-paid"&&(m.media_billing||m.pricing_basis.meter!=="tokens"&&m.pricing?.standard?.length)).map(m=>option(m.model_id,m.model+" · "+m.provider)));updateNative(true);}
+      if(nativeModel){nativeModel.replaceChildren(...data.models.filter(m=>m.pricing_status==="official-paid"&&(m.media_billing||regionalUnit(m)||m.pricing_basis.meter!=="tokens"&&m.pricing?.standard?.length)).map(m=>option(m.model_id,m.model+" · "+m.provider)));updateNative(true);}
       updateCalculator();
       updateFilters();
     })

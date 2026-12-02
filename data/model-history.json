@@ -1075,9 +1075,9 @@
       }
     },
     "qwen3.8-max": {
-      "last_event_verified_at": "2026-10-06",
-      "last_event_id": "evt_2ea333e862b9c02e69d5",
-      "snapshot_hash": "213bf53c57769564ce6ec58418dc0949587688465ad5b9d3f00cd1509bf45c69",
+      "last_event_verified_at": "2026-12-02",
+      "last_event_id": "evt_7d82ba4357cb97a7a997",
+      "snapshot_hash": "52212a25acd86d3fe71d885f220244345454e34c516aed3653cfa17cdb98b98f",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen 3.8",
@@ -1116,7 +1116,105 @@
               "cached_input": 0.206,
               "output": 4.951
             }
-          ]
+          ],
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 1.65,
+                      "output": 4.951,
+                      "cached_input": 0.206,
+                      "explicit_cache_creation": 2.063,
+                      "explicit_cache_read": 0.137
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 2.0,
+                      "output": 6.0,
+                      "cached_input": 0.25,
+                      "explicit_cache_creation": 2.5,
+                      "explicit_cache_read": 0.17
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)",
+                  "Japan (Tokyo)",
+                  "Hong Kong (China)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 1.65,
+                      "output": 4.951,
+                      "cached_input": 0.206,
+                      "explicit_cache_creation": 2.063,
+                      "explicit_cache_read": 0.137
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "US",
+                "regions": [
+                  "US (Virginia)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 2.0,
+                      "output": 6.0,
+                      "cached_input": 0.25,
+                      "explicit_cache_creation": 2.5,
+                      "explicit_cache_read": 0.17
+                    }
+                  }
+                ]
+              }
+            ],
+            "max_input_tokens": 983616,
+            "cache_min_input_tokens": 1024,
+            "legacy_standard": {
+              "scope": "Global",
+              "regions": [
+                "Germany (Frankfurt)",
+                "US (Virginia)"
+              ]
+            }
+          }
         }
       }
     },
@@ -2733,9 +2831,9 @@
       }
     },
     "qwen3.5-397b-a17b": {
-      "last_event_verified_at": "2026-10-09",
-      "last_event_id": "evt_ec2cb6c65a6e3ddf3f04",
-      "snapshot_hash": "094fb723332d80fee0ebe6db528c13851501aeecbbbc079faf0859d960a8cb5d",
+      "last_event_verified_at": "2026-12-02",
+      "last_event_id": "evt_ee07f820638653a3232e",
+      "snapshot_hash": "003996410f9e9e52c268d208a3c86d98c74654b49106f050c950dbafbb826253",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen3.5",
@@ -2822,6 +2920,81 @@
                 ]
               }
             ]
+          },
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 128000,
+                    "rates": {
+                      "input": 0.172,
+                      "output": 1.032
+                    }
+                  },
+                  {
+                    "min_input_tokens": 128001,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 128000,
+                    "rates": {
+                      "input": 0.172,
+                      "output": 1.032
+                    }
+                  },
+                  {
+                    "min_input_tokens": 128001,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.6,
+                      "output": 3.6
+                    }
+                  }
+                ]
+              }
+            ],
+            "max_input_tokens": 258048
           }
         }
       }
@@ -3931,8 +4104,8 @@
     },
     "qwen-image-2.1-pro": {
       "last_event_verified_at": "2026-12-02",
-      "last_event_id": "evt_e09b11921b9a728c0029",
-      "snapshot_hash": "b2ab540cd61d2348185a79f7de5a250c48f594fe1d11b266dad1f365cabaebbe",
+      "last_event_id": "evt_7d445b4be5ddfa2d46a6",
+      "snapshot_hash": "3c008ccb44149ee882541db7b336c334b08921e6e86fdaa4a90f90201f07f50d",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen-Image",
@@ -3951,7 +4124,42 @@
             "image"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+                "rates": {
+                  "image": 0.04
+                }
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "US (Virginia)",
+                  "Germany (Frankfurt)",
+                  "Japan (Tokyo)",
+                  "Hong Kong (China)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+                "rates": {
+                  "image": 0.035333
+                }
+              }
+            ],
+            "native_unit": {
+              "dimension": "image",
+              "quantity": 1,
+              "display_unit": "per image"
+            }
+          }
+        }
       }
     },
     "qwen3-8b": {
@@ -3986,8 +4194,8 @@
     },
     "qwen3-asr-flash": {
       "last_event_verified_at": "2026-12-02",
-      "last_event_id": "evt_8fbdaac7c02857d546ec",
-      "snapshot_hash": "80ae7f5b38cabe357d97524b00d946900d2651b536473b5bbb95872b380ccb77",
+      "last_event_id": "evt_2ec9b291c6b3a78c30b3",
+      "snapshot_hash": "598d2c28d3298a4c0b6bed0ba0fb9b241efabd5bbbf02f63936656da536c9015",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen3 ASR",
@@ -4005,7 +4213,49 @@
             "text"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                "rates": {
+                  "second": 3.2e-05
+                }
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                "rates": {
+                  "second": 3.5e-05
+                }
+              },
+              {
+                "scope": "US",
+                "regions": [
+                  "US (Virginia)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                "rates": {
+                  "second": 3.5e-05
+                }
+              }
+            ],
+            "native_unit": {
+              "dimension": "second",
+              "quantity": 1,
+              "display_unit": "per billable whole second"
+            }
+          }
+        }
       }
     },
     "qwen3-embedding-8b": {
@@ -4034,8 +4284,8 @@
     },
     "qwen3-tts-flash": {
       "last_event_verified_at": "2026-12-02",
-      "last_event_id": "evt_e3ce980a8e739c6781f3",
-      "snapshot_hash": "05cc3099e561590523ccb51039c9d81a58ea927fe4ebc6b99cdd8a08052d3074",
+      "last_event_id": "evt_d450457756ba38114a12",
+      "snapshot_hash": "8af9039b2851866956827627769be55494757cf9f25710c3fbb1884631a71f5d",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen3 TTS",
@@ -4053,7 +4303,39 @@
             "audio"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+                "rates": {
+                  "character": 0.114682
+                }
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+                "rates": {
+                  "character": 0.1
+                }
+              }
+            ],
+            "native_unit": {
+              "dimension": "character",
+              "quantity": 10000,
+              "display_unit": "per 10,000 billable characters"
+            }
+          }
+        }
       }
     },
     "qwen3-vl-8b-instruct": {
@@ -4447,8 +4729,8 @@
     },
     "qwen3.8-27b": {
       "last_event_verified_at": "2026-12-02",
-      "last_event_id": "evt_66cd23e7d3c9df47cc51",
-      "snapshot_hash": "ca81b31d397b4424f1eb247357732298bf591766bd10379eee3133d03b676e27",
+      "last_event_id": "evt_3f15ed7b3a4a076cb97d",
+      "snapshot_hash": "5107c4a57050c867450a051ae31840747437bba453c63b03c20b709476b3ebb0",
       "snapshot": {
         "provider": "Alibaba Cloud",
         "family": "Qwen 3.8",
@@ -4474,7 +4756,56 @@
             "text"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 0.424,
+                      "output": 1.696,
+                      "cached_input": 0.085,
+                      "explicit_cache_creation": 0.53,
+                      "explicit_cache_read": 0.042
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "rates": {
+                      "input": 0.5,
+                      "output": 3.0,
+                      "cached_input": 0.1,
+                      "explicit_cache_creation": 0.625,
+                      "explicit_cache_read": 0.05
+                    }
+                  }
+                ]
+              }
+            ],
+            "max_input_tokens": 983616,
+            "cache_min_input_tokens": 1024
+          }
+        }
       }
     },
     "qwen3.8-flash": {
@@ -11738,7 +12069,592 @@
       },
       "event_id": "evt_8b042295c73f97b30de1",
       "event_hash": "8b042295c73f97b30de142e64d0fee84f0caa34f22b15fca09f03310816c825e"
+    },
+    {
+      "sequence": 127,
+      "type": "model_changed",
+      "model_id": "qwen-image-2.1-pro",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "8b042295c73f97b30de142e64d0fee84f0caa34f22b15fca09f03310816c825e",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+                  "rates": {
+                    "image": 0.04
+                  }
+                },
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "US (Virginia)",
+                    "Germany (Frankfurt)",
+                    "Japan (Tokyo)",
+                    "Hong Kong (China)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro",
+                  "rates": {
+                    "image": 0.035333
+                  }
+                }
+              ],
+              "native_unit": {
+                "dimension": "image",
+                "quantity": 1,
+                "display_unit": "per image"
+              }
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-pro"
+        }
+      ],
+      "event_id": "evt_7d445b4be5ddfa2d46a6",
+      "event_hash": "7d445b4be5ddfa2d46a6a5dc9e816c5c3aaddaad5452f54ad889c553edb97ea7"
+    },
+    {
+      "sequence": 128,
+      "type": "model_changed",
+      "model_id": "qwen3-asr-flash",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "7d445b4be5ddfa2d46a6a5dc9e816c5c3aaddaad5452f54ad889c553edb97ea7",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                  "rates": {
+                    "second": 3.2e-05
+                  }
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                  "rates": {
+                    "second": 3.5e-05
+                  }
+                },
+                {
+                  "scope": "US",
+                  "regions": [
+                    "US (Virginia)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash",
+                  "rates": {
+                    "second": 3.5e-05
+                  }
+                }
+              ],
+              "native_unit": {
+                "dimension": "second",
+                "quantity": 1,
+                "display_unit": "per billable whole second"
+              }
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-asr-flash"
+        }
+      ],
+      "event_id": "evt_2ec9b291c6b3a78c30b3",
+      "event_hash": "2ec9b291c6b3a78c30b38e14134bb0ef81bf78088f9cf6ff9a010e54c7c0a84c"
+    },
+    {
+      "sequence": 129,
+      "type": "model_changed",
+      "model_id": "qwen3-tts-flash",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "2ec9b291c6b3a78c30b38e14134bb0ef81bf78088f9cf6ff9a010e54c7c0a84c",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+                  "rates": {
+                    "character": 0.114682
+                  }
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash",
+                  "rates": {
+                    "character": 0.1
+                  }
+                }
+              ],
+              "native_unit": {
+                "dimension": "character",
+                "quantity": 10000,
+                "display_unit": "per 10,000 billable characters"
+              }
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-tts-flash"
+        }
+      ],
+      "event_id": "evt_d450457756ba38114a12",
+      "event_hash": "d450457756ba38114a12419b04d8d1ca1caa99df4581745244156b8d2a0a753b"
+    },
+    {
+      "sequence": 130,
+      "type": "model_changed",
+      "model_id": "qwen3.5-397b-a17b",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "d450457756ba38114a12419b04d8d1ca1caa99df4581745244156b8d2a0a753b",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-10-09",
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 131072,
+                      "input": 0.172,
+                      "output": 1.032
+                    },
+                    {
+                      "min_input_tokens": 131073,
+                      "max_input_tokens": 262144,
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  ]
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 0.6,
+                      "output": 3.6
+                    }
+                  ]
+                },
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 131072,
+                      "input": 0.172,
+                      "output": 1.032
+                    },
+                    {
+                      "min_input_tokens": 131073,
+                      "max_input_tokens": 262144,
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-10-09",
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 131072,
+                      "input": 0.172,
+                      "output": 1.032
+                    },
+                    {
+                      "min_input_tokens": 131073,
+                      "max_input_tokens": 262144,
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  ]
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 0.6,
+                      "output": 3.6
+                    }
+                  ]
+                },
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 131072,
+                      "input": 0.172,
+                      "output": 1.032
+                    },
+                    {
+                      "min_input_tokens": 131073,
+                      "max_input_tokens": 262144,
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  ]
+                }
+              ]
+            },
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 128000,
+                      "rates": {
+                        "input": 0.172,
+                        "output": 1.032
+                      }
+                    },
+                    {
+                      "min_input_tokens": 128001,
+                      "max_input_tokens": 256000,
+                      "rates": {
+                        "input": 0.43,
+                        "output": 2.58
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 128000,
+                      "rates": {
+                        "input": 0.172,
+                        "output": 1.032
+                      }
+                    },
+                    {
+                      "min_input_tokens": 128001,
+                      "max_input_tokens": 256000,
+                      "rates": {
+                        "input": 0.43,
+                        "output": 2.58
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 256000,
+                      "rates": {
+                        "input": 0.6,
+                        "output": 3.6
+                      }
+                    }
+                  ]
+                }
+              ],
+              "max_input_tokens": 258048
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b"
+        }
+      ],
+      "event_id": "evt_ee07f820638653a3232e",
+      "event_hash": "ee07f820638653a3232e4ce8db58cae058e6d519e8a80ffa7364cdf8d36a309f"
+    },
+    {
+      "sequence": 131,
+      "type": "model_changed",
+      "model_id": "qwen3.8-27b",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "ee07f820638653a3232e4ce8db58cae058e6d519e8a80ffa7364cdf8d36a309f",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 0.424,
+                        "output": 1.696,
+                        "cached_input": 0.085,
+                        "explicit_cache_creation": 0.53,
+                        "explicit_cache_read": 0.042
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 0.5,
+                        "output": 3.0,
+                        "cached_input": 0.1,
+                        "explicit_cache_creation": 0.625,
+                        "explicit_cache_read": 0.05
+                      }
+                    }
+                  ]
+                }
+              ],
+              "max_input_tokens": 983616,
+              "cache_min_input_tokens": 1024
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b"
+        }
+      ],
+      "event_id": "evt_3f15ed7b3a4a076cb97d",
+      "event_hash": "3f15ed7b3a4a076cb97d19cd6398ddde78a2edb407a9a04ac9e96e55c7429448"
+    },
+    {
+      "sequence": 132,
+      "type": "model_changed",
+      "model_id": "qwen3.8-max",
+      "verified_at": "2026-12-02",
+      "previous_event_hash": "3f15ed7b3a4a076cb97d19cd6398ddde78a2edb407a9a04ac9e96e55c7429448",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-09-02",
+                "end": null,
+                "input": 1.65,
+                "cached_input": 0.206,
+                "output": 4.951
+              }
+            ]
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-09-02",
+                "end": null,
+                "input": 1.65,
+                "cached_input": 0.206,
+                "output": 4.951
+              }
+            ],
+            "regional": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 1.65,
+                        "output": 4.951,
+                        "cached_input": 0.206,
+                        "explicit_cache_creation": 2.063,
+                        "explicit_cache_read": 0.137
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 2.0,
+                        "output": 6.0,
+                        "cached_input": 0.25,
+                        "explicit_cache_creation": 2.5,
+                        "explicit_cache_read": 0.17
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)",
+                    "Japan (Tokyo)",
+                    "Hong Kong (China)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 1.65,
+                        "output": 4.951,
+                        "cached_input": 0.206,
+                        "explicit_cache_creation": 2.063,
+                        "explicit_cache_read": 0.137
+                      }
+                    }
+                  ]
+                },
+                {
+                  "scope": "US",
+                  "regions": [
+                    "US (Virginia)"
+                  ],
+                  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+                  "bands": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 1000000,
+                      "rates": {
+                        "input": 2.0,
+                        "output": 6.0,
+                        "cached_input": 0.25,
+                        "explicit_cache_creation": 2.5,
+                        "explicit_cache_read": 0.17
+                      }
+                    }
+                  ]
+                }
+              ],
+              "max_input_tokens": 983616,
+              "cache_min_input_tokens": 1024,
+              "legacy_standard": {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)"
+                ]
+              }
+            }
+          },
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max"
+        }
+      ],
+      "event_id": "evt_7d82ba4357cb97a7a997",
+      "event_hash": "7d82ba4357cb97a7a997cfaad13074a22652ca7addf43e65ea7e9347545fd5ef"
     }
   ],
-  "chain_head": "8b042295c73f97b30de142e64d0fee84f0caa34f22b15fca09f03310816c825e"
+  "chain_head": "7d82ba4357cb97a7a997cfaad13074a22652ca7addf43e65ea7e9347545fd5ef"
 }

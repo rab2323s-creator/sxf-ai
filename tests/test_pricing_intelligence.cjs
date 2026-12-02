@@ -26,7 +26,8 @@ close(quote("claude-haiku-5-5",100000).total,.0105);
 close(quote("claude-haiku-5-5",100001).total,.0525005);
 close(quote("gemini-3.1-pro-preview",200000).total,.412);
 close(quote("gemini-3.1-pro-preview",200001).total,.818004);
-close(quote("qwen3.5-397b-a17b",100000,"International").total,.0636);
+close(quote("qwen3.5-397b-a17b",100000,"International","2026-10-09").total,.0636);
+assert.equal(quote("qwen3.5-397b-a17b",100000,"International").ok,false);
 assert.equal(quote("qwen3.5-397b-a17b",100000,"unknown").ok,false);
 assert.equal(quote("qwen3.5-397b-a17b",100000,"Global","2026-11-29").ok,false);
 assert.equal(quote("qwen3.5-397b-a17b",100000,"Global","2026-11-30",1).ok,false);
@@ -100,6 +101,8 @@ for(const m of data.models){
 }
 assert.equal(contract.non_standard_scope,"Global");
 assert.equal(contract.standard_tiered_scopes,true);
+assert.equal(contract.regional_standard_observations,true);
+assert.deepEqual(contract.regional_cache_dimensions,["cached_input","explicit_cache_read","explicit_cache_creation"]);
 assert.equal(contract.native_standard_rates,true);
 assert.equal(contract.media_billing_dimensions,true);
 assert.equal(contract.cache_storage_charges,false);

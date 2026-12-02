@@ -1763,6 +1763,23 @@ def catalog_price_label(value):
     return "$" + rendered
 
 
+def catalog_regional_rates(model):
+    from regional_pricing import DIMENSIONS, regional_rate_rows
+
+    for scope, regions, band, rates, observed, unit, source in regional_rate_rows(model):
+        amounts = " · ".join(f"{DIMENSIONS[key]} {catalog_price_label(value)}" for key, value in rates.items())
+        yield f'{scope} ({", ".join(regions)}) · {band} · {observed}', f"{amounts} {unit}", source
+
+
+def catalog_regional_summary(model):
+    snapshot = model.get("pricing", {}).get("regional")
+    if not snapshot:
+        return None
+    rows = list(catalog_regional_rates(model))
+    label, price, _ = next((row for row in rows if row[0].startswith("Global (")), rows[0])
+    return f"{price} · {label}"
+
+
 def catalog_tiered_global(model):
     """Return explicitly scoped list-price tiers, never a fictitious flat rate."""
     tiered = model.get("pricing", {}).get("tiered")
@@ -3915,6 +3932,11 @@ def model_explorer_html():
             output_label = f'From {catalog_price_label(tier["output"])} {basis.get("display_unit", "")} (Global {qualifier}; tiered)'
             # Keep numeric sort as unavailable: a conditional tier rate is not a flat price.
 
+        if regional := catalog_regional_summary(model):
+            input_value = output_value = float("inf")
+            input_label = regional
+            cached_label = output_label = "—"
+
         context = model.get("context_window")
         context_value = "" if context is None else str(int(context))
         context_label = "Not published" if context is None else f"{int(context):,}<small>tokens</small>"
@@ -5140,6 +5162,26 @@ def catalog_model_reference_html(model_id, items):
             'See the documented request-length tiers and geographic scopes below'
         )
 
+    if regional := catalog_regional_summary(model):
+        rows = "".join(
+            f'<div><span>{escape(label)}</span><p>{escape(price)} · '
+            f'<a href="{escape(source, quote=True)}">Official rates</a></p></div>'
+            for label, price, source in catalog_regional_rates(model)
+        )
+        tiered_details = (
+            '<section class="model-deep-section"><div class="model-section-head">'
+            '<p class="eyebrow">REGIONAL STANDARD PRICING</p><h2>Verified list-price observations</h2></div>'
+            f'<div class="model-caveat-list">{rows}</div><p class="reference-note">'
+            'Effective start dates are unknown. Estimates cover the listed billing dimensions.</p></section>'
+            + tiered_details
+        )
+        pricing_summary = regional
+        primary_label = "REGIONAL PRICING"
+        primary_price = "See rates below"
+        output_price = "—"
+        display_unit = model["pricing"]["regional"].get("native_unit", {}).get("display_unit", display_unit)
+        output_fact_label = "SCOPED RATES"
+
     source_links = "".join(
         f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
         f'<span>{escape(urlparse(url).netloc + urlparse(url).path)}</span><b>↗</b></a>'
@@ -5947,6 +5989,8 @@ def generic_provider_page_html(provider, items):
                     pricing = f'{catalog_price_label(rates[dimensions[0]])} {display_unit}'.strip()
         elif catalog_tiered_global(model):
             pricing = catalog_tiered_short_label(model)
+        if regional := catalog_regional_summary(model):
+            pricing = regional
         context = model.get("context_window")
         context_label = "Not published" if context is None else f"{int(context):,}"
         model_cards.append(
@@ -11196,7 +11240,12 @@ def model_pricing_page_html():
         schedule = model.get("pricing", {}).get("standard", [])
         period = catalog_period_for_date(model, today)
         notes = []
-        if not period and not catalog_tiered_global(model):
+        regional = catalog_regional_summary(model)
+        if regional:
+            display_unit = model["pricing"]["regional"].get("native_unit", {}).get("display_unit", display_unit)
+            notes.append(escape(regional))
+            notes.append(f'<a href="{escape(model["sxf_url"], quote=True)}">All regional rates and sources</a>')
+        if not period and not regional and not catalog_tiered_global(model):
             notes.append(f'Pricing status: {escape(pricing_status)}')
         if display_unit:
             notes.append(f'Pricing basis: {escape(display_unit)}')
@@ -11262,6 +11311,9 @@ def model_pricing_page_html():
             primary_label = f'From {catalog_price_label(tier["input"])}'
             output_label = f'From {catalog_price_label(tier["output"])}'
 
+        if regional:
+            primary_label, cached_label, output_label = "Regional rates", "—", "—"
+
         note_html = "".join(f'<span class="pricing-rule">{note}</span>' for note in notes)
         if note_html:
             note_html = '<details class="pricing-details"><summary>Billing details</summary>' + note_html + '</details>'
@@ -11276,7 +11328,7 @@ def model_pricing_page_html():
             state = "Rates under review"
         elif lifecycle == "deprecated":
             state = "Historical"
-        elif not period and not catalog_tiered_global(model):
+        elif not period and not regional and not catalog_tiered_global(model):
             state = "No active rate"
         verification = f'<span class="pricing-verification" data-checked="{checked}" data-due="{due}" data-from="{valid_from}" data-until="{valid_until}">{state} · {checked}</span>'
         search = " ".join([
@@ -11308,7 +11360,7 @@ def model_pricing_page_html():
           <td><a href="{escape(source, quote=True)}" target="_blank" rel="noopener noreferrer">Official ↗</a></td>
         </tr>'''
 
-    rows = "".join(row_html(model) for model in models)
+    rows = "".join(re.sub(r"\n +(?=<)", "\n", row_html(model)) for model in models)
     filter_buttons = ['<button class="pricing-filter is-active" type="button" data-pricing-filter="all" aria-pressed="true">All</button>'] + [
         f'<button class="pricing-filter" type="button" data-pricing-filter="{escape(provider, quote=True)}" aria-pressed="false">{escape(provider)}</button>'
         for provider in providers
@@ -11489,7 +11541,7 @@ def model_pricing_page_html():
               <h3>Request assumptions.</h3>
               <p>Direct token charges for the selected service tier and billing scope. Tool and storage charges are outside this estimate.</p>
               <div class="pricing-form">
-                <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label>
+                <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label><label class="pricing-field" id="pricingRegionField" hidden><span>Regional endpoint</span><select id="pricingRegion"></select></label><label class="pricing-field" id="pricingCacheModeField" hidden><span>Cache billing mode</span><select id="pricingCacheMode"></select></label>
                 <label class="pricing-field" id="pricingServiceTierField" hidden><span>Service tier</span><select id="pricingServiceTier" aria-label="Service tier"><option value="Standard">Standard</option></select></label>
                 <label class="pricing-field"><span>Billing date</span><input id="pricingDate" type="date" value="{escape(verified, quote=True)}"></label>
                 <div class="pricing-token-grid">
@@ -11534,6 +11586,7 @@ def model_pricing_page_html():
             <article class="pricing-calculator"><div class="pricing-form">
               <label class="pricing-field"><span>Model or service</span><select id="pricingNativeModel"></select></label>
               <label class="pricing-field"><span>Billing dimension</span><select id="pricingNativeDimension"></select></label>
+              <label class="pricing-field" id="pricingNativeEndpointField" hidden><span>Regional specialist endpoint</span><select id="pricingNativeEndpoint"></select></label>
               <label class="pricing-field"><span>Units per month</span><input id="pricingNativeUnits" type="number" min="0" step="any" value="1000"></label>
               <p id="pricingNativeBasis" class="pricing-rate-profile"></p>
             </div></article>
@@ -11563,9 +11616,9 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261202-regional" defer></script>
       <script src="/assets/pricing-media.js?v=20261130-v1-rc" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130-v1-final" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261202-regional" defer></script>
     </body></html>'''
 
 

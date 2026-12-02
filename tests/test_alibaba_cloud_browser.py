@@ -146,6 +146,8 @@ def check_page(browser, origin, width):
                     continue
                 lab.get_by_role("button", name="Load recorded example").click()
                 lab.get_by_label("Primary model").select_option(model["model_id"])
+                if model.get("pricing", {}).get("regional"):
+                    date_mode.select_option("historical")
                 lab.get_by_label("Compare with").select_option("")
                 lab.get_by_label("Endpoint and scope").select_option(label="International · Singapore")
                 estimate.click()
@@ -155,13 +157,25 @@ def check_page(browser, origin, width):
                 whole, cents = formatted.split(".")
                 expect(lab.locator(".qwen-estimated-cost")).to_have_text(f"${whole}.{cents.ljust(2, '0')} USD")
 
-    observed = page.locator("[data-regional-observation-lab]")
-    expect(observed).to_be_visible()
-    observed.get_by_label("Observed model").select_option("qwen-image-2.1-pro")
-    observed.get_by_label("Observed region and scope").select_option(label="International · Singapore")
-    observed.get_by_label("Monthly billed units").fill("1000")
-    observed.get_by_role("button", name="Estimate observed cost").click()
-    expect(observed.locator("[data-observed-result]")).to_have_text("USD 40.00 estimated monthly list charge")
+    specialist = page.locator("[data-specialist]")
+    expect(specialist).to_be_visible()
+    for model, count, amount in (("qwen-image-2.1-pro", "1000", "$40.00"),
+                                 ("qwen3-tts-flash", "100000", "$1.00"),
+                                 ("qwen3-asr-flash", "3600", "$0.126")):
+        specialist.get_by_label("Specialist model").select_option(model)
+        specialist.get_by_label("Endpoint and scope").select_option(label="International · Singapore")
+        specialist.get_by_label("Rate date").select_option("recorded")
+        specialist.get_by_label("Monthly units").fill(count)
+        specialist.get_by_role("button", name="Estimate specialist cost").click()
+        expect(specialist.locator("[data-specialist-status]")).to_have_text(
+            amount + " USD estimated per month for this dimension")
+    lab = page.locator("[data-qwen-lab]")
+    lab.get_by_role("button", name="Load recorded example").click()
+    lab.get_by_label("Primary model").select_option("qwen3.8-27b")
+    lab.get_by_label("Compare with").select_option("")
+    lab.get_by_label("Endpoint and scope").select_option(label="International · Singapore")
+    lab.get_by_role("button", name="Estimate cost").click()
+    expect(lab.locator(".qwen-estimated-cost")).to_have_text("$44.00 USD")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
     assert not errors, (width, errors)

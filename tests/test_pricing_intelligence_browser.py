@@ -124,6 +124,27 @@ try:
         transitioned = page.locator('[data-model-id="gemini-3.8-flash"]')
         assert transitioned.locator(".price").all_text_contents() == ["$1.50", "$0.15", "$7.50"]
         page.close()
+        page = browser.new_page()
+        page.clock.set_fixed_time(datetime(2026, 12, 2, tzinfo=timezone.utc))
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#pricingModel option").first.wait_for(state="attached")
+        page.locator("#pricingModel").select_option("qwen3.8-max")
+        page.locator("#pricingInput").fill("3000")
+        page.locator("#pricingCached").fill("1000")
+        page.locator("#pricingOutput").fill("800")
+        page.locator("#pricingRequests").fill("10000")
+        page.locator("#pricingScope").select_option("US")
+        page.locator("#pricingRegion").select_option("US (Virginia)")
+        page.locator("#pricingCacheMode").select_option("explicit")
+        assert page.locator("#pricingMonthly").inner_text()=="$109.7"
+        page.locator("#pricingScope").select_option("Global")
+        page.locator("#pricingRegion").select_option("US (Virginia)")
+        assert page.locator("#pricingMonthly").inner_text()=="$90.478"
+        page.locator("#pricingNativeModel").select_option("qwen3-asr-flash")
+        page.locator("#pricingNativeEndpoint").select_option(label="International · Singapore")
+        page.locator("#pricingNativeUnits").fill("3600")
+        assert page.locator("#pricingNativeTotal").inner_text()=="$0.126"
+        page.close()
         page = browser.new_page(java_script_enabled=False)
         page.goto(url, wait_until="domcontentloaded")
         assert page.get_by_role("table").count() == 1

@@ -212,6 +212,81 @@ def validate_media_billing(model: dict, label: str) -> None:
                 f"{label}: invalid media billing unit contract")
 
 
+def validate_regional_pricing(model, snapshot, label):
+    label += ".pricing.regional"
+    require(isinstance(snapshot, dict), f"{label}: expected an object")
+    require(model["pricing_status"] == "official-paid" and model["access"]["official_api"],
+            f"{label}: requires an official paid endpoint")
+    required = {"observed_at", "effective_from", "contracts"}
+    optional = {"native_unit", "max_input_tokens", "cache_min_input_tokens", "legacy_standard"}
+    require(required <= snapshot.keys() <= required | optional and snapshot["effective_from"] is None,
+            f"{label}: expected an undated observation")
+    validate_iso_date(snapshot["observed_at"], f"{label}.observed_at")
+    require(snapshot["observed_at"] <= model["provenance"]["verified_at"],
+            f"{label}: observation is newer than its verification")
+    token = model["pricing_basis"]["meter"] == "tokens"
+    native = snapshot.get("native_unit")
+    if token:
+        limit = snapshot.get("max_input_tokens")
+        require(native is None and model["pricing_basis"]["quantity"] == 1_000_000 and
+                type(limit) is int and type(model["context_window"]) is int and
+                0 < limit <= model["context_window"] and type(model["max_output"]) is int,
+                f"{label}: invalid documented token limits or billing quantity")
+        cache_limit = snapshot.get("cache_min_input_tokens")
+        require(cache_limit is None or type(cache_limit) is int and 0 < cache_limit <= limit,
+                f"{label}: invalid cache input threshold")
+    else:
+        units = {"images": ("image", 1), "characters": ("character", 10_000), "minutes": ("second", 1)}
+        require(isinstance(native, dict) and set(native) == {"dimension", "quantity", "display_unit"}
+                and (native["dimension"], native["quantity"]) == units.get(model["pricing_basis"]["meter"])
+                and isinstance(native["display_unit"], str) and native["display_unit"].strip()
+                and set(snapshot).isdisjoint({"max_input_tokens", "cache_min_input_tokens", "legacy_standard"}),
+                f"{label}: invalid native unit")
+
+    def validate_rates(rates, required_rates, allowed_rates):
+        require(isinstance(rates, dict) and required_rates <= rates.keys() <= allowed_rates and
+                all(type(rate) in (float, int) and isfinite(rate) and rate >= 0 for rate in rates.values()),
+                f"{label}: invalid billing dimensions or amounts")
+
+    def valid_endpoint(contract):
+        regions = contract["regions"]
+        return (isinstance(contract["scope"], str) and bool(contract["scope"].strip()) and
+                isinstance(regions, list) and bool(regions) and
+                all(isinstance(region, str) and region.strip() for region in regions) and
+                len(set(regions)) == len(regions))
+
+    scopes = {}
+    contracts = snapshot["contracts"]
+    require(isinstance(contracts, list) and contracts, f"{label}: contracts required")
+    for contract in contracts:
+        billing_key = "bands" if token else "rates"
+        require(isinstance(contract, dict) and set(contract) == {"scope", "regions", "source_url", billing_key}
+                and valid_endpoint(contract) and contract["scope"] not in scopes
+                and contract["source_url"] in model["official_sources"], f"{label}: invalid endpoint or source")
+        scopes[contract["scope"]] = contract["regions"]
+        if not token:
+            validate_rates(contract["rates"], {native["dimension"]}, {native["dimension"]})
+            continue
+        bands = contract["bands"]
+        require(isinstance(bands, list) and bands, f"{label}: input bands required")
+        next_input = 1
+        for band in bands:
+            require(isinstance(band, dict) and set(band) == {"min_input_tokens", "max_input_tokens", "rates"},
+                    f"{label}: malformed band")
+            lower, upper = band["min_input_tokens"], band["max_input_tokens"]
+            require(type(lower) is int and type(upper) is int and lower == next_input and upper >= lower,
+                    f"{label}: input bands must be contiguous, starting at 1")
+            next_input = upper + 1
+            validate_rates(band["rates"], {"input", "output"},
+                           {"input", "output", "cached_input", "explicit_cache_read", "explicit_cache_creation"})
+    legacy = snapshot.get("legacy_standard")
+    if legacy is not None:
+        require(token and model["pricing"].get("standard") and isinstance(legacy, dict)
+                and set(legacy) == {"scope", "regions"} and valid_endpoint(legacy)
+                and set(legacy["regions"]) <= set(scopes.get(legacy["scope"], [])),
+                f"{label}: invalid historical Standard endpoint mapping")
+
+
 def validate_pricing(model: dict, label: str):
     pricing = model.get("pricing")
     require(isinstance(pricing, dict), f"{label}.pricing must be an object")
@@ -445,6 +520,8 @@ def validate_model(model: dict, provider: str, seen_ids: set[str], seen_aliases:
         require(isinstance(source, str) and valid_https(source), f"{label}.provenance.evidence.{key} must be an https URL")
 
     validate_pricing(model, label)
+    if "regional" in model["pricing"]:
+        validate_regional_pricing(model, model["pricing"]["regional"], label)
     validate_media_billing(model, label)
     validate_service_tiers(model, label)
 

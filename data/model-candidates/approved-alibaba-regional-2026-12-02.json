@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "reviewed_by": "rab2323s-creator",
+  "reviewed_at": "2026-12-02T22:53:31Z",
+  "decision": "Owner authorized publication in the Final Alibaba Cloud Pricing Integration request. Reviewed official evidence from PRs #332 and #333.",
+  "evidence": "data/provider-page-content/alibaba-cloud-rate-observations.json",
+  "evidence_sha256": "bdd1849acee52a424ddba33f4d30078e8cd6f5d24cb24775bedc37fc8e2091d0",
+  "approved_models": {
+    "qwen3.8-27b": {
+      "observed_at": "2026-12-02",
+      "contracts": 2,
+      "record_sha256": "ea52d036cdb13fd38a623b8b0115ce937ef8a1c234f86d15e3a36e9caacf00d4"
+    },
+    "qwen-image-2.1-pro": {
+      "observed_at": "2026-12-02",
+      "contracts": 2,
+      "record_sha256": "af5cff30bf84db1810a029fb808af976960268be9e42426daeb357aba1c6d466"
+    },
+    "qwen3-tts-flash": {
+      "observed_at": "2026-12-02",
+      "contracts": 2,
+      "record_sha256": "f302a0b2c240d677cca34b58572a3922f0821f2b3918968c4f989326f13204cf"
+    },
+    "qwen3-asr-flash": {
+      "observed_at": "2026-12-02",
+      "contracts": 3,
+      "record_sha256": "058c167c3e9e5b28dec71d2eb008dfc38ab363ed15dffb3eae21ad69898cb209"
+    },
+    "qwen3.8-max": {
+      "observed_at": "2026-12-02",
+      "contracts": 4,
+      "record_sha256": "6851c629353943f2c14fb68544a06a83bff494beedefdd0cd7334386c377ae02"
+    },
+    "qwen3.5-397b-a17b": {
+      "observed_at": "2026-12-02",
+      "contracts": 3,
+      "record_sha256": "8a521e1efc7a691b97f007bc60f311c1303d09bc4d43830517e9c30deb6cbb02"
+    }
+  },
+  "approved_candidates": [
+    {
+      "candidate_id": "cand_alibaba_qwen35_tier_review",
+      "detected_at": "2026-12-02T15:59:15Z",
+      "provider": "Alibaba Cloud",
+      "canonical_model_id": "qwen3.5-397b-a17b",
+      "change_type": "price_change",
+      "observed_identity": {
+        "provider_native_id": "qwen3.5-397b-a17b",
+        "display_name": "Qwen3.5-397B-A17B"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "qwen3.5-397b-a17b",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Alibaba Cloud",
+        "family": "Qwen3.5",
+        "model": "Qwen3.5-397B-A17B",
+        "model_id": "qwen3.5-397b-a17b",
+        "context_window": 262144,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking mode",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Alibaba Cloud Qwen3.5 native vision-language model for reasoning, coding, agentic tasks and image/video understanding.",
+        "sxf_url": "/models/qwen3-5-397b-a17b/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+          "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+        ],
+        "notes": [
+          "Alibaba Cloud publishes Global list prices in Frankfurt and Virginia in two request-input-length tiers: up to 128K and above 128K to 256K tokens. The per-token rate for a request follows its input-size tier.",
+          "Singapore (International scope) has separate list prices; China (Beijing) also publishes tiered rates. SXF does not mix regional rates or treat minimum Global prices as universal.",
+          "The October 9 pricing snapshot is preserved. The December 2 observation uses decimal request bands. The transition date is unknown."
+        ],
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-10-09",
+            "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 131072,
+                    "input": 0.172,
+                    "output": 1.032
+                  },
+                  {
+                    "min_input_tokens": 131073,
+                    "max_input_tokens": 262144,
+                    "input": 0.43,
+                    "output": 2.58
+                  }
+                ]
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.6,
+                    "output": 3.6
+                  }
+                ]
+              },
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 131072,
+                    "input": 0.172,
+                    "output": 1.032
+                  },
+                  {
+                    "min_input_tokens": 131073,
+                    "max_input_tokens": 262144,
+                    "input": 0.43,
+                    "output": 2.58
+                  }
+                ]
+              }
+            ]
+          },
+          "regional": {
+            "observed_at": "2026-12-02",
+            "effective_from": null,
+            "contracts": [
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 128000,
+                    "rates": {
+                      "input": 0.172,
+                      "output": 1.032
+                    }
+                  },
+                  {
+                    "min_input_tokens": 128001,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 128000,
+                    "rates": {
+                      "input": 0.172,
+                      "output": 1.032
+                    }
+                  },
+                  {
+                    "min_input_tokens": 128001,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.43,
+                      "output": 2.58
+                    }
+                  }
+                ]
+              },
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+                "bands": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 256000,
+                    "rates": {
+                      "input": 0.6,
+                      "output": 3.6
+                    }
+                  }
+                ]
+              }
+            ],
+            "max_input_tokens": 258048
+          }
+        },
+        "provenance": {
+          "verified_at": "2026-12-02",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "context_window": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "max_output": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "knowledge_cutoff": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "access": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+            "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+            "capabilities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b"
+          }
+        },
+        "pricing_status": "official-paid",
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "coding",
+          "agents",
+          "tool-use",
+          "vision",
+          "video"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        }
+      },
+      "diff": {
+        "pricing": {
+          "before": {
+            "low_band_max_tokens": 131072,
+            "upper_band_max_tokens": 262144
+          },
+          "after": {
+            "unapproved_regional_observation": {
+              "observed_at": "2026-12-02",
+              "effective_from": null,
+              "documented_low_band_max_tokens": 128000,
+              "documented_upper_band_max_tokens": 256000,
+              "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+              "reviewed_on": "2026-12-02",
+              "currency": "USD",
+              "contracts": [
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "request_band": "Input<=128k",
+                  "rates": {
+                    "Input": [
+                      "0.172",
+                      "Per 1M tokens"
+                    ],
+                    "Output": [
+                      "1.032",
+                      "Per 1M tokens"
+                    ]
+                  }
+                },
+                {
+                  "scope": "China",
+                  "regions": [
+                    "China (Beijing)"
+                  ],
+                  "request_band": "128k<Input<=256k",
+                  "rates": {
+                    "Input": [
+                      "0.43",
+                      "Per 1M tokens"
+                    ],
+                    "Output": [
+                      "2.58",
+                      "Per 1M tokens"
+                    ]
+                  }
+                },
+                {
+                  "scope": "International",
+                  "regions": [
+                    "Singapore"
+                  ],
+                  "rates": {
+                    "Input": [
+                      "0.6",
+                      "Per 1M tokens"
+                    ],
+                    "Output": [
+                      "3.6",
+                      "Per 1M tokens"
+                    ]
+                  }
+                },
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)"
+                  ],
+                  "request_band": "Input<=128k",
+                  "rates": {
+                    "Input": [
+                      "0.172",
+                      "Per 1M tokens"
+                    ],
+                    "Output": [
+                      "1.032",
+                      "Per 1M tokens"
+                    ]
+                  }
+                },
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Germany (Frankfurt)",
+                    "US (Virginia)"
+                  ],
+                  "request_band": "128k<Input<=256k",
+                  "rates": {
+                    "Input": [
+                      "0.43",
+                      "Per 1M tokens"
+                    ],
+                    "Output": [
+                      "2.58",
+                      "Per 1M tokens"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-397b-a17b",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-02T15:58:04Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-02T15:58:05Z"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+          "source_type": "official_model_card",
+          "retrieved_at": "2026-12-02T15:59:15Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "December decimal request bands are a separate observation. The October rates and unknown transition date are preserved."
+        ]
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "rab2323s-creator",
+        "reviewed_at": "2026-12-02T22:53:31Z"
+      }
+    }
+  ],
+  "exclusions": [
+    "Beijing image price has conflicting deployment scope labels.",
+    "Qwen3.8 Max Batch File and Batch Chat observations are outside this Standard-only release.",
+    "Qwen3-Coder-Next hosted identity and current price remain unconfirmed."
+  ]
+}
