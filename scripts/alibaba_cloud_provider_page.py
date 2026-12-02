@@ -487,8 +487,9 @@ def render(models, *, currency, base, head, header, footer, history, evaluations
     asset_dir = CONTENT.parents[1] / ROUTE.strip("/")
     versions = {name: sha256((asset_dir / name).read_bytes()).hexdigest()[:10]
                 for name in ("reference.css", "explorer.js", "cost-lab.js")}
+    policy_version = sha256((CONTENT.parents[1] / "assets/pricing-policy.js").read_bytes()).hexdigest()[:10]
     assets = f'''<link rel="stylesheet" href="{ROUTE}reference.css?v={versions["reference.css"]}" />
-      <script src="/assets/pricing-policy.js" defer></script>
+      <script src="/assets/pricing-policy.js?v={policy_version}" defer></script>
       <script src="{ROUTE}explorer.js?v={versions["explorer.js"]}" defer></script>
       <script src="{ROUTE}cost-lab.js?v={versions["cost-lab.js"]}" defer></script>'''
     page_head = head(TITLE, DESCRIPTION, canonical, schema, intelligence_css=False)

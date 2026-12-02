@@ -43,8 +43,8 @@ for (const js of ["models/pricing/pricing.js","tools/ai-model-cost-calculator/ca
 }
 const assetVersions = {
  "compare/index.html": "20261130-v1-final",
- "models/pricing/index.html": "20261130-v1-final",
- "tools/ai-model-cost-calculator/index.html": "20261130-v1-final"
+ "models/pricing/index.html": "20261202-regional",
+ "tools/ai-model-cost-calculator/index.html": "20261202-regional"
 };
 for (const [page, version] of Object.entries(assetVersions)) {
  const html=fs.readFileSync(page,"utf8");

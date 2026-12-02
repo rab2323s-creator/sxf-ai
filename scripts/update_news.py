@@ -11616,9 +11616,9 @@ def model_pricing_page_html():
         </section>
       </main>
       {page_footer()}
-      <script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script>
+      <script src="/assets/pricing-policy.js?v=20261202-regional" defer></script>
       <script src="/assets/pricing-media.js?v=20261130-v1-rc" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261130-v1-final" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261202-regional" defer></script>
     </body></html>'''
 
 
