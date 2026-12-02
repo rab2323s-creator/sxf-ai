@@ -10,7 +10,7 @@ import threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from functools import partial
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://example.org/sxf-editorial-browser-fixture"
@@ -86,7 +86,7 @@ def main():
             page.locator("#token").fill("fixture-token-only")
             page.locator("#connect").click()
             page.get_by_text("Connected as editor-fixture", exact=False).wait_for()
-            assert page.locator(".approve").first.is_enabled()
+            expect(page.locator(".approve").first).to_be_enabled()
             page.locator(".approve").nth(1).click()
             page.get_by_text("Approval blocked:", exact=False).wait_for()
             assert not written, "SEO-ineligible story must never be approved"
