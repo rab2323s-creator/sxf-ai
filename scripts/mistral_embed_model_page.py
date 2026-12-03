@@ -18,10 +18,10 @@ DESCRIPTION=("Mistral Embed guide: $0.10/1M tokens, 8K context, 1024-dimension "
 SOURCES=[
     "https://docs.mistral.ai/models/mistral-embed-23-12",
     "https://docs.mistral.ai/studio/search/search-toolkit/concepts/embedding-model",
-    "https://docs.mistral.ai/inference/embeddings/text_embeddings",
+    "https://docs.mistral.ai/inference/embeddings/text-embeddings",
     "https://docs.mistral.ai/api/endpoint/embeddings",
     "https://docs.mistral.ai/inference/quickstarts/create-embeddings",
-    "https://docs.mistral.ai/inference/embeddings/code_embeddings",
+    "https://docs.mistral.ai/inference/embeddings/code-embeddings",
     "https://docs.mistral.ai/models/codestral-embed-25-05",
     "https://docs.mistral.ai/inference/embeddings",
 ]

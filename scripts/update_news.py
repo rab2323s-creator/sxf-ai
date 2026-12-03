@@ -1318,6 +1318,16 @@ def change_event_summary(event):
     return " · ".join(chunks)
 
 
+def history_evidence_display_url(source):
+    """Resolve moved official evidence links without modifying the historical ledger."""
+    return {
+        "https://api.bfl.ai/docs": "https://docs.bfl.ai/quick_start/introduction",
+        "https://docs.mistral.ai/studio/conversations/reasoning": "https://docs.mistral.ai/inference/conversations/reasoning",
+        "https://docs.mistral.ai/studio/knowledge-rag/embeddings/code_embeddings": "https://docs.mistral.ai/inference/embeddings/code-embeddings",
+        "https://docs.mistral.ai/models/mistral-large-latest": "https://docs.mistral.ai/models/mistral-large-4-0",
+    }.get(source, source)
+
+
 def model_change_watch_html(model_ids, heading="What changed"):
     history = load_model_history()
     wanted = set(model_ids)
@@ -1350,7 +1360,7 @@ def model_change_watch_html(model_ids, heading="What changed"):
             f'''<article class="change-watch-card" data-change-event="{escape(event["event_id"], quote=True)}" data-model-id="{escape(event["model_id"], quote=True)}">
               <div class="change-watch-meta"><span>{escape(model.get("model", event["model_id"]))}</span><time datetime="{escape(event["verified_at"], quote=True)}">{escape(event["verified_at"])}</time></div>
               <div class="change-deltas">{item_html}</div>
-              <a href="{escape(source, quote=True)}" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+              <a href="{escape(history_evidence_display_url(source), quote=True)}" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
             </article>'''
         )
 
@@ -1454,7 +1464,7 @@ def model_history_html(model_ids, heading="Verified model history"):
             f'''<article class="model-history-event" data-history-event="{escape(event["event_id"], quote=True)}" data-model-id="{escape(event["model_id"], quote=True)}">
               <div class="model-history-meta"><span>{kind}</span><time datetime="{escape(event["verified_at"], quote=True)}">{escape(event["verified_at"])}</time></div>
               <h3>{escape(model_name)}</h3><p>{escape(summary)}</p>
-              <a href="{escape(source, quote=True)}" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+              <a href="{escape(history_evidence_display_url(source), quote=True)}" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article>'''
         )
 
