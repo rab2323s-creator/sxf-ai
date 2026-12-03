@@ -204,7 +204,7 @@
       "text": "Mistral lists the February 2026 batch transcription model as deprecated and recommends Voxtral Mini Transcribe 3 for new integrations. The version-pinned replacement is voxtral-mini-transcribe-3-0; the migration guide also names voxtral-mini-transcribe-3 and voxtral-mini-transcribe-latest as V3 aliases. Do not assume the old voxtral-mini-latest alias is interchangeable. Recheck response schemas and timing requirements before switching. V2 prices and capabilities are historical reference values; confirm retirement and continued access with Mistral.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/voxtral-mini-transcribe-2",
+          "https://docs.mistral.ai/models/voxtral-mini-transcribe-26-02",
           "Mistral V2 model lifecycle"
         ],
         [
@@ -459,7 +459,7 @@
       "text": "The current Mistral Large 3 card marks the hosted model deprecated and recommends Large 4 for new integrations. The original model remains a 675B-total, 41B-active multimodal MoE with 256K context and Apache 2.0 weights. The official card distinguishes hosted lifecycle from downloadable weights and lists an approximate 1,800–450 GB GPU RAM range from BF16 to FP4; this is a model-card estimate, not total memory for every serving configuration. The earlier $0.50/$1.50 token prices describe the historical hosted reference, not guaranteed future API availability.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/mistral-large-3",
+          "https://docs.mistral.ai/models/mistral-large-3-25-12",
           "Current Mistral Large 3 model card"
         ],
         [
@@ -484,7 +484,7 @@
       "text": "Mistral published Large 4 weights on October 29, 2026. The November 5 model card lists GA and $0.70 input, $0.07 cached input, $2.10 output per million tokens. The older October rates remain historical; the GA card provides the dated evidence boundary, not an independently confirmed billing-transition date. The model now always reasons: low, medium and high (default), with none removed. The official 1T-A52B checkpoint uses Mistral Ecosystem Open Weight License, not Apache 2.0. Mistral reports 41% on Terminal-Bench 4.0 versus 28.3% at preview, and 48% on the Artificial Analysis Coding Agent Index; these are vendor-reported or attributed results, not new SXF measurements.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/mistral-large-latest",
+          "https://docs.mistral.ai/models/mistral-large-4-0",
           "November 5 GA model card"
         ],
         [
@@ -1176,7 +1176,7 @@
           "Provider documentation"
         ],
         [
-          "https://docs.mistral.ai/resources/release-note/2025-07-30-codestral-2508-release",
+          "https://docs.mistral.ai/resources/release-notes/2025-07-30-codestral-2508-release",
           "Provider release notes"
         ]
       ],
@@ -1192,7 +1192,7 @@
           "Provider documentation"
         ],
         [
-          "https://docs.mistral.ai/inference/embeddings/code_embeddings",
+          "https://docs.mistral.ai/inference/embeddings/code-embeddings",
           "Provider documentation"
         ],
         [
@@ -1240,11 +1240,11 @@
       "text": "Mistral lists the 14B dense model as GA with a 256K context and separate Apache 2.0 base, instruct and reasoning weights. The dated API identifier is ministral-14b-2512; a separate reasoning checkpoint is not a guarantee of hosted reasoning_effort support. The provider's weight table estimates roughly 93 GB at BF16 and 24 GB at FP4 for its documented context configuration, not minimum weight-only VRAM. Standard API rates are $0.20 input, $0.02 cached input and $0.20 output per million tokens. Function calling, structured outputs, document Q&A and Batch are documented.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/ministral-3-14b",
+          "https://docs.mistral.ai/models/ministral-3-14b-25-12",
           "Provider documentation"
         ],
         [
-          "https://docs.mistral.ai/resources/release-note/2025-12-02-mistral-large-3-and-ministral-3-release",
+          "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
           "Provider release notes"
         ],
         [
@@ -1260,11 +1260,11 @@
       "text": "The 8B dense model remains listed in the active portfolio with 256K context. Mistral provides Apache 2.0 base, instruct and reasoning checkpoints with vision support; the dated hosted endpoint is ministral-8b-2512. The weight table estimates approximately 67 GB BF16 to 17 GB FP4 GPU RAM for its documented configuration, not a universal minimum. Standard API rates are $0.15 input, $0.015 cached input and $0.15 output per million tokens. Use the appropriate checkpoint locally; hosted function calling, structured outputs and Batch are documented separately.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/ministral-3-8b",
+          "https://docs.mistral.ai/models/ministral-3-8b-25-12",
           "Provider documentation"
         ],
         [
-          "https://docs.mistral.ai/resources/release-note/2025-12-02-mistral-large-3-and-ministral-3-release",
+          "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
           "Provider release notes"
         ],
         [
@@ -1280,11 +1280,11 @@
       "text": "The 3B dense model remains listed with a 256K context and text/image understanding. Apache 2.0 base, instruct and reasoning checkpoints are distinct from the hosted ministral-3b-2512 endpoint. Mistral's weight table estimates roughly 43 GB BF16 to 11 GB FP4 GPU RAM for its documented configuration; shorter contexts and other runtimes may differ. The Standard API rate is $0.10 input, $0.01 cached input and $0.10 output per million tokens. Document Q&A, structured outputs, function calling and Batch are available; an independent maximum output limit remains unpublished.",
       "sources": [
         [
-          "https://docs.mistral.ai/models/ministral-3-3b",
+          "https://docs.mistral.ai/models/ministral-3-3b-25-12",
           "Provider documentation"
         ],
         [
-          "https://docs.mistral.ai/resources/release-note/2025-12-02-mistral-large-3-and-ministral-3-release",
+          "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
           "Provider release notes"
         ],
         [
