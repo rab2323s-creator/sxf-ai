@@ -1,34 +1,15 @@
 import "../../assets/project-economics.js";
-import "../local-llm-vram-finder/selector.js";
-import {makeNode, modelTypes} from "./scenario.mjs";
+import {localEstimate} from "./local.mjs";
+export {localEstimate, vramFinder} from "./local.mjs";
+import {makeNode, modelTypes, types} from "./scenario.mjs";
 import {lifecycle, quote} from "./catalog.mjs";
 import {simulate} from "./graph.mjs";
 
 export const {reviewCost, summarize} = globalThis.SXFProjectEconomics;
-export const vramFinder = globalThis.SXFLocalVRAM;
-const monthlyHours = 730;
-
-export function localEstimate(s, localCatalog) {
-  const {local} = s;
-  const artifact = localCatalog?.find(row => row.id === local.artifact);
-  const memory = artifact ? vramFinder.estimate(artifact, local.context, local.workload) : null;
-  const modelContext = s.context || (s.meter === "tokens" ? s.workload.input + s.workload.cached + s.workload.cacheWrite + s.workload.output : 0);
-  const compatible = memory && local.context >= modelContext && local.vram > 0 && memory.total <= local.vram;
-  const hardware = local.acquisition / local.months;
-  const watts = local.idleWatts * (1 - local.utilization) + local.activeWatts * local.utilization;
-  const energy = monthlyHours * watts / 1000 * local.powerPrice;
-  const monthly = hardware + energy + local.hosting + local.maintenance + local.operations;
-  const costsDefined = [local.acquisition, energy, local.hosting, local.maintenance, local.operations].some(value => value > 0);
-  return {artifact, memory, compatible, hardware, energy, monthly, costsDefined,
-    availableHours: monthlyHours * local.utilization,
-    requiredRequestsPerSecond: local.utilization > 0 ? s.requests / (monthlyHours * local.utilization * 3600) : null};
-}
-
 function nodeQuote(s, node, catalog, today, local) {
   if (node.type === "local") {
-    const model = catalog.byId.get(node.modelId);
-    if (model && model.access?.self_hostable !== true) return {ok: false, message: "Selected catalog model has no documented self-hosting."};
-    if (!local.compatible || !local.costsDefined) return {ok: false, message: "Set a supported local artifact, memory budget and local cost assumptions."};
+    if (!local.modelFits) return {ok: false, message: "Selected artifact does not document the intended catalog model."};
+    if (!local.compatible || !local.costsDefined) return {ok: false, message: "Set a matching local artifact, context, memory and cost assumptions."};
     return {ok: true, total: 0, label: "Local hardware pool charged once per month", sourceUrl: local.artifact.sourceUrl,
       checked: local.artifact.checkedAt};
   }
@@ -37,39 +18,98 @@ function nodeQuote(s, node, catalog, today, local) {
   const contract = lifecycle(model, s.workload.date);
   if (contract.redirected) return {ok: false, message: "This identifier redirects to " + contract.redirected.target_id + ". Choose a documented billing contract for the target."};
   if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) return {ok: false, message: "Enable historical records to model this catalog entry."};
-  const capability = modelTypes[node.type];
-  if (capability && !model.capabilities?.includes(capability)) return {ok: false, message: "Selected model has no documented " + capability + " capability."};
-  const cost = quote(model, {...(node.custom ? node : s.workload), date: s.workload.date}, today, s.priceFactor);
+  if (!isSuitableNode(node.type, model) && !(node.custom && ["model", "fallback"].includes(node.type)))
+    return {ok: false, message: "The model has no documented fit for this node type. Choose a matching model or configure an explicit workload override."};
+  const w = workloadForNode(s, node, model);
+  const cost = quote(model, w, today, s.priceFactor);
   if (cost.ok && cost.reviewRequired && s.verifiedOnly) return {ok: false, message: "Pricing requires model-specific reverification."};
   return cost;
 }
 
+export function workloadForNode(s, node, model) {
+  const w = {...(node.custom ? node : s.workload), date: s.workload.date};
+  if (node.custom) return w;
+  if (node.type === "embedding" || model.capabilities?.includes("embeddings") && !model.pricing_basis?.dimensions?.includes("output")) {
+    w.output = 0;
+    w.cacheWrite = 0;
+  }
+  if (model.pricing_basis?.meter !== "tokens") {
+    const sameMeter = s.meter === model.pricing_basis?.meter || s.meter === "catalog";
+    w.dimension = sameMeter ? w.dimension : "";
+    w.units = sameMeter ? w.units : 0;
+  } else {
+    w.dimension = "";
+  }
+  return w;
+}
+
+export function nodeTypeFor(model) {
+  if (model?.capabilities?.includes("embeddings")) return "embedding";
+  return isSuitableNode("model", model) ? "model" : "specialist";
+}
+
+export function isSuitableNode(type, model) {
+  if (!model) return false;
+  const capability = modelTypes[type];
+  if (capability) return model.capabilities?.includes(capability);
+  if (type === "specialist") return model.pricing_basis?.meter !== "tokens" ||
+    model.modalities?.output?.some(value => value !== "text") ||
+    !model.pricing_basis?.dimensions?.includes("output");
+  if (type !== "model" && type !== "fallback") return true;
+  return model.modalities?.output?.includes("text") &&
+    model.pricing_basis?.meter === "tokens" && model.pricing_basis.dimensions?.includes("output");
+}
+
 export function compute(s, catalog, today, localCatalog, shortlist) {
-  const local = localEstimate(s, localCatalog);
+  let local = localEstimate(s, localCatalog, s.requests, undefined, catalog);
   const auto = s.nodes.length === 1;
   let using = s;
   if (auto && s.deployment !== "local") {
-    const selection = s.workload.modelId || shortlist.find(row => row.quote?.ok)?.model.model_id;
-    if (selection) using = single(s, selection);
+    const selection = s.workload.modelId || shortlist.find(row => row.quote?.ok && row.autoEligible !== false)?.model.model_id;
+    if (selection) using = single(s, selection, nodeTypeFor(catalog.byId.get(selection)));
   }
-  if (auto && s.deployment === "local" && local.compatible && local.costsDefined) using = single(s, "", "local");
+  if (auto && s.deployment === "local" && local.feasible) using = single(s, "", "local");
+  const e = s.economics;
+  const projectReview = reviewCost(s.requests, e.reviewRate, e.reviewMinutes, e.reviewHourly);
   let graph;
   try {
-    graph = simulate(using, node => nodeQuote(using, node, catalog, today, local), reviewCost);
+    graph = simulate(using, node => nodeQuote(using, node, catalog, today, node.type === "local" ?
+      localEstimate(using, localCatalog, 0, [node], catalog) : local), reviewCost);
+    const localRows = graph.rows.filter(row => row.node.type === "local" && row.calls > 0);
+    if (localRows.length) local = localEstimate(using, localCatalog,
+      localRows.reduce((total, row) => total + row.calls, 0), localRows.map(row => row.node), catalog);
+    const graphReview = graph.rows.reduce((total, row) => total + row.review, 0);
+    if (projectReview > 0 && graphReview > 0 && e.reviewLayers === "project")
+      graph = simulate(using, node => nodeQuote(using, node, catalog, today, node.type === "local" ?
+      localEstimate(using, localCatalog, 0, [node], catalog) : local), () => 0);
   } catch (error) {
     return {ok: false, error: error.message, auto, local, scenario: using};
   }
-  // Aggregate reviewer load only once and allocate dedicated review nodes separately.
-  const e = s.economics;
-  const review = reviewCost(s.requests, e.reviewRate, e.reviewMinutes, e.reviewHourly);
-  const localFixed = graph.rows.some(row => row.node.type === "local" && row.reach > 0) ? local.monthly : 0;
+  const graphReview = graph.rows.reduce((total, row) => total + row.review, 0);
+  const reviewConflict = projectReview > 0 && graphReview > 0 && e.reviewLayers === "unconfirmed";
+  const review = graphReview > 0 && e.reviewLayers === "graph" ? 0 : projectReview;
+  const hasLocal = graph.rows.some(row => row.node.type === "local" && row.calls > 0);
+  const localFixed = hasLocal ? local.monthly : 0;
   const fixed = e.infrastructure + e.storage + e.operations + e.maintenance + localFixed;
-  const total = graph.complete ? summarize({
+  const only = graph.rows.length === 2 ? graph.rows.find(row => row.id !== "source" && row.reach === 1) : null;
+  const modeledCompletion = only && Object.hasOwn(modelTypes, only.node.type) ?
+    1 - only.terminalFailure : null;
+  const completion = e.completion ?? modeledCompletion;
+  const completionMismatch = e.completion !== null && modeledCompletion !== null &&
+    Math.abs(e.completion - modeledCompletion) > 0.0001;
+  const failures = graph.rows.filter(row => !row.api.ok).map(row =>
+    (row.node.label || types[row.node.type]) + " [" + row.id + "]" +
+    (row.node.modelId ? " · " + row.node.modelId : "") + ": " + row.api.message);
+  if (hasLocal && !local.compatible && !failures.length) failures.push("The active local stages do not fit the configured deployment.");
+  if (hasLocal && local.capacityFits === false) failures.push("The local pool cannot serve the modeled invocation volume. Increase measured capacity or device count.");
+  if (reviewConflict) failures.push("Graph and project-wide review are both active. Choose which review layers to charge in Scenarios.");
+  const total = graph.complete && !failures.length ? summarize({
     requests: s.requests, variable: graph.variable + review, fixed, implementation: e.build,
-    completion: e.completion, acceptance: e.acceptance, valuePerAccepted: e.value
+    completion, acceptance: e.acceptance, valuePerAccepted: hasLocal && !local.feasible ? null : e.value
   }) : null;
-  return {ok: graph.complete, error: graph.complete ? null : "At least one component has no complete rate for its configured workload.",
-    auto, scenario: using, local, graph, review, fixed, localFixed, total,
+  return {ok: total !== null, error: failures.length ? failures.join(" ") : null,
+    auto, scenario: using, local, hasLocal, noCapacity: hasLocal && !local.feasible,
+    reviewConflict, graph, review, graphReview, projectReview, modeledCompletion, completionMismatch, fixed, localFixed, total,
     knownMonthly: graph.knownSubtotal + review + fixed,
     overBudget: s.budget !== null && total !== null && total.monthly > s.budget};
 }
@@ -124,6 +164,7 @@ export function optimize(s, shortlist, catalog, today, localCatalog, settings) {
     ["hybrid", "Local + cloud escalation", "Uses local inference first and escalates after terminal failure. Verify local quality, throughput and privacy."],
     ["sequential", "Multi-stage workflow", "The reference model runs after each primary success. Validate whether a second stage improves acceptance."]
   ]) {
+    if (["economy", "classified"].includes(kind) && !(settings.share > 0 && settings.share < 1)) continue;
     if (settings.share > 0 && ["fallback", "hybrid", "sequential"].includes(kind)) {
       const expectedShare = kind === "sequential" ? 1 - settings.failure ** (settings.retries + 1) : settings.failure ** (settings.retries + 1);
       if (expectedShare < settings.share) continue;

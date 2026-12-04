@@ -157,7 +157,8 @@
         return error("Service-tier verification is due. Only its original observation date can be quoted.");
       }
       const scheduledRate = scheduled && date >= scheduled.start;
-      if (!scheduledRate && (date !== today && date !== observed || expires && date > expires)) {
+      const datedWindow = isoDate(expires) && date >= observed && date <= expires;
+      if (!scheduledRate && (expires && date > expires || !datedWindow && date !== today && date !== observed)) {
         return error("No service-tier pricing is documented for this date.");
       }
       const band = (scheduledRate ? scheduled.bands : service.bands).find(period =>
@@ -180,12 +181,21 @@
       const tier=selected.tiers.find(t=>totalInput>=t.min_input_tokens &&
          (t.max_input_tokens==null||totalInput<=t.max_input_tokens));
       if(!tier) return error("No published tier covers this request's input length.");
+      const cacheMinimum = tiered.cache_min_input_tokens ?? 1;
+      if (tiered.cache_min_basis === "charged_prefix") {
+        if ((cached > 0 && cached < cacheMinimum) || (cacheWrite > 0 && cached + cacheWrite < cacheMinimum))
+          return error("Cache estimate requires a billed prefix of at least " + cacheMinimum.toLocaleString("en-US") + " tokens.");
+      } else if ((cached || cacheWrite) && totalInput < cacheMinimum) {
+        return error("Cache estimate requires at least " + cacheMinimum.toLocaleString("en-US") + " input tokens.");
+      }
+      // Tier prices are absolute endpoint prices, including any documented uplift.
       rates=reviewedRates(model, tier, date);
       label=selected.scope+" ("+selected.regions.join(", ")+") · "+tier.min_input_tokens.toLocaleString("en-US")+
         (tier.max_input_tokens==null?"+":"–"+tier.max_input_tokens.toLocaleString("en-US"))+
         " input tokens · observed "+tiered.verified_at;
       snapshot=true;
       sourceUrl=tiered.source_url;
+      observed=tiered.verified_at;
     } else {
       const effective=effectiveRates(model,date,totalInput);
       if(!effective) return error("No Standard pricing period is stored for this date.");

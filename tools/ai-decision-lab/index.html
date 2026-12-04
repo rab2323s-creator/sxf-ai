@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Plan your AI stack using verified model specifications, published pricing and your own workload.">
   <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./lab.css?v=20261204-hardening">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SXF AI Decision Lab","url":"https://sxf.si/tools/ai-decision-lab/","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"An AI model selection and architecture planning tool with workload estimates, scenario comparisons, and decision reports."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://sxf.si/tools/"},{"@type":"ListItem","position":3,"name":"AI Decision Lab","item":"https://sxf.si/tools/ai-decision-lab/"}]}]}
   </script>
@@ -44,46 +44,52 @@
         <h1>AI Decision <span>Lab</span></h1>
         <p>Find the right models, design your workflow, and estimate what it will cost to run.</p>
       </div>
-      <div class="lab-actions" id="workspace-actions" hidden>
+      <div class="lab-actions" id="workspace-actions" inert>
         <button type="button" class="quiet" id="import-button">Import scenario</button>
         <button type="button" class="accent" id="report-button">Decision report</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden aria-label="Import scenario JSON">
       </div>
     </div>
-    <div id="lab-loading" class="loading" role="status">Loading the SXF model catalog…</div>
-    <noscript><style>#lab-loading{display:none}</style><p class="loading">Enable JavaScript for the interactive workspace. The methodology and linked reference tools are available below.</p></noscript>
-    <div id="workspace" class="workspace" hidden>
-      <aside class="rail" aria-label="Workspace controls">
+    <noscript><style>#workspace,#workspace-actions{display:none!important}</style><p class="loading">Enable JavaScript for the interactive workspace. The methodology and linked reference tools are available below.</p></noscript>
+    <div id="workspace" class="workspace" aria-busy="true">
+      <aside class="rail" aria-label="Workspace controls" inert>
         <div class="scenario-control">
           <label for="scenario-select">Project scenario</label>
-          <select id="scenario-select"></select>
+          <select id="scenario-select"><option>Baseline</option></select>
           <div class="scenario-actions">
             <button type="button" class="quiet" id="new-scenario">+ New</button>
             <button type="button" class="quiet" id="save-scenario">Save</button>
           </div>
+          <button type="button" class="quiet storage-button" id="recovery-button">Local data &amp; recovery</button>
         </div>
         <nav class="workspace-nav" aria-label="Decision Lab workspace">
-          <button type="button" data-view="requirements" aria-current="page"><span class="rail-icon" aria-hidden="true">◈</span> Requirements</button>
-          <button type="button" data-view="architecture"><span class="rail-icon" aria-hidden="true">⊞</span> Architecture</button>
-          <button type="button" data-view="scenarios"><span class="rail-icon" aria-hidden="true">◒</span> Scenarios</button>
-          <button type="button" data-view="deployment"><span class="rail-icon" aria-hidden="true">▤</span> Deployment</button>
-          <button type="button" data-view="evidence"><span class="rail-icon" aria-hidden="true">≡</span> Evidence &amp; evaluation</button>
-          <button type="button" data-view="report"><span class="rail-icon" aria-hidden="true">▧</span> Decision report</button>
+          <button type="button" data-view="requirements" aria-current="page">Requirements</button>
+          <button type="button" data-view="architecture">Architecture</button>
+          <button type="button" data-view="scenarios">Scenarios</button>
+          <button type="button" data-view="deployment">Deployment</button>
+          <button type="button" data-view="evidence">Evidence &amp; evaluation</button>
+          <button type="button" data-view="report">Decision report</button>
         </nav>
         <div class="catalog-note"><span class="catalog-dot" aria-hidden="true"></span><span id="catalog-note"></span></div>
       </aside>
       <div class="work-area">
-        <div id="summary" class="summary" aria-label="Scenario summary"></div>
+        <div id="summary" class="summary" aria-label="Scenario summary">
+          <div class="kpi kpi-skeleton" aria-hidden="true"></div><div class="kpi kpi-skeleton" aria-hidden="true"></div>
+          <div class="kpi kpi-skeleton" aria-hidden="true"></div><div class="kpi kpi-skeleton" aria-hidden="true"></div>
+        </div>
         <div id="message" class="message" role="status" hidden></div>
-        <div id="active-view" class="work-panel" aria-labelledby="view-heading"></div>
+        <div id="active-view" class="work-panel" aria-labelledby="view-heading">
+          <h2 id="view-heading">Project requirements</h2>
+          <p id="lab-loading" class="section-copy" role="status">Loading the SXF model catalog…</p>
+        </div>
       </div>
     </div>
     <section class="methodology" id="methodology">
       <div><h2>How Decision Lab works</h2><p>Screen the documented model catalog against a project’s requirements, then model the costs of a single endpoint or a multi-stage workflow. Validate the final shortlist with representative tasks and review actual invoices before committing to a deployment.</p></div>
       <div class="method-grid">
-        <article><h3>Requirements and evidence</h3><p>Confirmed specifications, absent evidence, and incompatible requirements have different outcomes. Benchmarks retain their source, date and configuration. Use identical protocols for direct comparisons.</p><a href="/guides/how-to-choose-ai-model/">Model selection guide ↗</a></article>
-        <article><h3>Pricing and architecture</h3><p>Apply published rate periods and billing dimensions to expected component invocations. Exclusive routes divide traffic. Parallel paths incur the cost of each invocation. Annual costs assume twelve identical months.</p><a href="/models/pricing/">Pricing database ↗</a></article>
-        <article><h3>Deployment and outcomes</h3><p>Local memory results are planning allowances. Verify runtime compatibility and sustained throughput on your hardware. Cost per accepted outcome depends on your completion and acceptance assumptions.</p><a href="/tools/local-llm-vram-finder/">Local LLM VRAM Finder ↗</a></article>
+        <article><h3>Requirements and evidence</h3><p>Confirmed specifications, absent evidence, and incompatible requirements have different outcomes. Benchmarks retain their source, date and configuration. Use identical protocols for direct comparisons.</p><a href="/guides/how-to-choose-ai-model/">Model selection guide</a></article>
+        <article><h3>Pricing and architecture</h3><p>Apply published rate periods and billing dimensions to expected component invocations. Exclusive routes divide traffic. Parallel paths incur the cost of each invocation. Annual costs assume twelve identical months.</p><a href="/models/pricing/">Pricing database</a></article>
+        <article><h3>Deployment and outcomes</h3><p>Local memory results are planning allowances. Verify runtime compatibility and sustained throughput on your hardware. Cost per accepted outcome depends on your completion and acceptance assumptions.</p><a href="/tools/local-llm-vram-finder/">Local LLM VRAM Finder</a></article>
       </div>
     </section>
   </main>
@@ -104,6 +110,26 @@
       <h2 id="delete-dialog-title">Remove scenario</h2>
       <p>Remove <strong id="delete-scenario-name"></strong> from this workspace?</p>
       <div class="lab-actions"><button value="cancel" class="quiet">Cancel</button><button value="delete" class="accent">Remove scenario</button></div>
+    </form>
+  </dialog>
+  <dialog id="recovery-dialog" aria-labelledby="recovery-title">
+    <form method="dialog">
+      <h2 id="recovery-title">Local data and recovery</h2>
+      <p id="recovery-status" role="status"></p>
+      <div class="lab-actions">
+        <button type="button" class="quiet" id="download-recovery">Download original</button>
+        <button type="button" class="quiet" id="restore-readable">Restore readable records</button>
+        <button type="button" class="quiet" id="clear-recovery-backup">Clear recovery backup</button>
+        <button type="button" class="quiet" id="clear-local-data">Clear saved local data</button>
+        <button value="close" class="accent">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="clear-local-dialog" aria-labelledby="clear-local-title">
+    <form method="dialog">
+      <h2 id="clear-local-title">Clear saved local data?</h2>
+      <p id="clear-local-note">This clears saved scenarios and recovery backups from this browser. You can export your work first.</p>
+      <div class="lab-actions"><button value="cancel" class="quiet">Cancel</button><button value="clear" class="accent">Clear local data</button></div>
     </form>
   </dialog>
   <dialog id="share-dialog" aria-labelledby="share-dialog-title">

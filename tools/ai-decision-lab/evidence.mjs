@@ -64,7 +64,7 @@ export function evaluationPlan(s) {
     ...taskTests[s.project],
     "Freeze the rubric, acceptance threshold, test split, prompt version, model ID and settings before running comparisons.",
     "Use the same held-out cases for each candidate. Log completion, correctness, human acceptance and exceptions.",
-    "Record p95 end-to-end latency and observed input, output and cached token usage at " + s.concurrency + " concurrent requests.",
+    "Record p95 end-to-end latency and observed input, output and cached token usage at " + s.concurrency + (s.concurrency === 1 ? " concurrent request." : " concurrent requests."),
     "Exercise timeouts, retries, fallbacks and manual review with fixed seeds or repeated runs where supported.",
     "Verify retention, endpoint location, access boundaries and sensitive-data handling before using project data.",
     "Reconcile actual invoices and review labor. Divide the total by accepted outcomes and report the sample size."
@@ -76,4 +76,22 @@ export function measured(s) {
   return {completion: tested > 0 && completed !== null ? completed / tested : null,
     acceptance: completed > 0 && accepted !== null ? accepted / completed : null,
     outcomeCost: accepted > 0 && cost !== null ? cost / accepted : null};
+}
+
+export function screenMeasured(scenarios, constraints) {
+  return scenarios.map(scenario => {
+    const {tested, completed, accepted, cost} = scenario.measurements;
+    const completionFailure = tested > 0 && completed !== null ? 1 - completed / tested : null;
+    const acceptance = tested > 0 && accepted !== null ? accepted / tested : null;
+    const outcomeCost = accepted > 0 && cost !== null ? cost / accepted : null;
+    const checks = [
+      [constraints.acceptance, acceptance, (value, threshold) => value >= threshold, "acceptance"],
+      [constraints.failure, completionFailure, (value, threshold) => value <= threshold, "failure"],
+      [constraints.maxCost, outcomeCost, (value, threshold) => value <= threshold, "cost per accepted"]
+    ];
+    const gaps = checks.filter(([threshold, value]) => threshold !== null && value === null).map(row => row[3]);
+    const rejects = checks.filter(([threshold, value, pass]) => threshold !== null && value !== null &&
+      !pass(value, threshold)).map(row => row[3]);
+    return {scenario, tested, completionFailure, acceptance, outcomeCost, gaps, rejects};
+  });
 }

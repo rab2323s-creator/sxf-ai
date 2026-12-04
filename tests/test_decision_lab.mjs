@@ -185,7 +185,8 @@ assert.throws(() => fromShare("x".repeat(16001)));
 assert.throws(() => validate({...base, requests: Infinity}));
 assert.throws(() => validate({...base, requests: "1"}));
 assert.throws(() => validate({...base, __proto__: null, surprise: true}));
-assert.throws(() => validate({...base, measurements: {...base.measurements, accepted: 1}}));
+assert.equal(validate({...base, measurements: {...base.measurements, accepted: 1}}).measurements.accepted, 1);
+assert.throws(() => validate({...base, measurements: {...base.measurements, tested: 2, completed: 1, accepted: 2}}));
 assert.equal(validate({...task, requests: 100000000}).requests, 100000000);
 assert.equal(usePreset(base, "documents").meter, "pages");
 assert.match(csv([["=cmd()", 6], ["double\"quote", null]]), /"'=cmd\(\)","6"\r\n"double""quote",""/);
@@ -194,3 +195,179 @@ assert.deepEqual(prefill.parse("?" + prefill.query(payload), x => x === payload.
 assert.equal(prefill.parse("?" + prefill.query({...payload, requests: "1e9"}), () => true), null);
 assert.equal(pricing.reviewDue(economy, today), false);
 console.log("PASS: canonical catalog, dated and regional pricing, hard gates, routing and enterprise economics, evidence, local VRAM, and scenario contracts.");
+
+const {restoreRecords, saveRecords, storageKey, backupKey, importScenario, worksheetFromQuery} =
+  await import("../tools/ai-decision-lab/storage.mjs");
+const {capacityKey, equivalentComparison} = await import("../tools/ai-decision-lab/local.mjs");
+const {workloadForNode, isSuitableNode} = await import("../tools/ai-decision-lab/economics.mjs");
+const {screenMeasured} = await import("../tools/ai-decision-lab/evidence.mjs");
+const pending = json("data/model-candidates/queue.json").candidates;
+const targets = ["gpt-6.2-astra", "gpt-6.2-sol", "claude-fable-5-2", "gemini-4-argon",
+  "gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"];
+for (const id of targets) {
+  const match = pending.find(item => item.observed_identity.provider_native_id === id);
+  assert.ok(suite.byId.has(id) || match?.evidence.length, id + " must be cataloged or tracked with official evidence");
+}
+assert.equal(lifecycle(suite.byId.get("gemini-3.7-flash"), today).redirected.target_id, "gemini-3.8-flash");
+
+// Corrupt and legacy workspaces recover record-by-record. Simulate browser quota failure.
+const legacy = structuredClone(base);
+legacy.version = 1;
+delete legacy.worksheet;
+delete legacy.nativeContract;
+delete legacy.economics.reviewLayers;
+for (const key of ["capacityKey", "throughput", "costsConfirmed", "devices", "deviceHosting"]) delete legacy.local[key];
+legacy.name = "مرحبا עברית";
+const malformed = JSON.stringify({active: 2, scenarios: [legacy, {version: 99}, {...base, name: "Keep me"}]});
+const recovered = restoreRecords(malformed);
+assert.deepEqual(recovered.scenarios.map(s => s.name), ["مرحبا עברית", "Keep me"]);
+assert.equal(recovered.active, 1);
+assert.equal(recovered.original, malformed);
+assert.equal(restoreRecords("[malformed").original, "[malformed");
+assert.equal(restoreRecords(JSON.stringify({scenarios: [base], active: -9})).active, 0);
+assert.throws(() => validate({...base, name: "abc\u202etxt"}));
+assert.match(csv([["\u202e=SUM(A1)"], ["\tbegin"]]), /"'=SUM\(A1\)"\r\n"'\tbegin"/);
+const store = new Map([[storageKey, malformed]]);
+const browserStorage = {
+  getItem: key => store.get(key) ?? null,
+  setItem: (key, value) => store.set(key, value)
+};
+assert.throws(() => saveRecords({...browserStorage, setItem: () => { throw new DOMException("Quota", "QuotaExceededError"); }},
+  recovered.scenarios, recovered.active, recovered.original), {name: "QuotaExceededError"});
+assert.equal(store.get(storageKey), malformed);
+saveRecords(browserStorage, recovered.scenarios, recovered.active, recovered.original);
+saveRecords(browserStorage, recovered.scenarios, recovered.active, null);
+assert.equal(store.get(backupKey), malformed);
+assert.equal(restoreRecords(store.get(storageKey)).scenarios.length, 2);
+assert.throws(() => saveRecords(browserStorage, [base], 0, "a different corrupt workspace"), /existing|already/i);
+const eleven = Array.from({length: 11}, (_, i) => ({...base, name: "Saved " + i}));
+const worksheet = worksheetFromQuery("?v=1&project=rag&deployment=api", today);
+assert.equal(importScenario(eleven, worksheet, true), 11);
+assert.equal(importScenario(eleven, worksheetFromQuery("?v=1&project=rag&deployment=api", "2026-12-05"), true), 11);
+assert.equal(eleven.length, 12);
+assert.throws(() => importScenario(eleven, worksheetFromQuery("?v=1&project=coding", today), true), /has 12/);
+assert.equal(eleven.length, 12);
+assert.equal(importScenario(eleven, JSON.parse(JSON.stringify(worksheet)), true), 11);
+
+// Native costs are comparable only inside the same verified operating class.
+const voice = {...usePreset(base, "voice"), budget: null, requests: 5000};
+const allVoice = discovery(suite, voice, today);
+assert.ok(allVoice.eligible.some(row => row.monthly > 0) && !allVoice.comparable);
+assert.equal(allVoice.eligible.some(row => row.autoEligible), false);
+assert.equal(compute(voice, suite, today, [], allVoice.eligible).total, undefined);
+const recorded = {...voice, nativeContract: "recorded-en"};
+const voiceRows = discovery(suite, recorded, today);
+assert.ok(voiceRows.comparable);
+assert.match(voiceRows.rows.find(row => row.model.model_id === "scribe_v2").uncertain.join(), /conflicting/);
+const independentlySorted = ["nova-3", "gpt-transcribe"].map(id => {
+  const model = suite.byId.get(id);
+  const x = model.pricing.standard.find(period => period.start <= today && (!period.end || period.end >= today));
+  return [id, 5000 * x.rates.minute / model.pricing_basis.quantity];
+}).sort((a,b) => a[1] - b[1]);
+assert.deepEqual(voiceRows.eligible.map(row => row.model.model_id), independentlySorted.map(row => row[0]));
+near(compute(recorded, suite, today, [], voiceRows.eligible).total.monthly, independentlySorted[0][1]);
+assert.ok(allVoice.eligible.some(row => row.model.model_id === "flux-general-en"));
+const documents = {...usePreset(base, "documents"), nativeContract: "ocr-pages", budget: null};
+near(compute(documents, suite, today, [], discovery(suite, documents, today).eligible).total.monthly, 40);
+assert.equal(quote(suite.byId.get("flux-2-pro"), input({units: 1}), today).ok, false);
+
+const haiku = suite.byId.get("claude-haiku-5-5");
+const haikuShape = input({input: 1300, output: 260});
+near(quote(haiku, haikuShape, today).total, 0.00026);
+assert.equal(quote(haiku, {...haikuShape, region: "United States"}, today).ok, false);
+const pendingHaiku = pending.find(x => x.candidate_id === "cand_decision_lab_claude_haiku_5_5_pricing");
+const pendingGemini = pending.find(x => x.candidate_id === "cand_decision_lab_gemini_3_1_pro_preview_pricing");
+const memo = input({input: 1000, cached: 512, cacheWrite: 512, cacheKind: "cache_write_5m", output: 200});
+const cost = (1000*.1 + 512*.01 + 512*.125 + 200*.5) / 1e6;
+near(quote(pendingHaiku.proposed_record, {...memo, scope: "Global"}, today).total, cost);
+near(quote(pendingHaiku.proposed_record, {...memo, scope: "US-only inference"}, today).total, cost * 1.1);
+assert.match(quote(pendingHaiku.proposed_record, {...memo, scope: "Global", input: 1, cached: 1, cacheWrite: 0}, today).message, /512/);
+near(quote(pendingGemini.proposed_record, input({input: 4000, cached: 500, output: 200}), today).total, (8000+100+2400)/1e6);
+assert.equal(pendingHaiku.review.status, "pending");
+assert.match(quote(haiku, {...memo, scope: "Global"}, today).message, /cached-input/);
+const flash = suite.byId.get("gemini-3.8-flash");
+const flex = input({tier: "Flex", date: "2026-12-20", input: 5000, output: 2000});
+near(quote(flash, flex, today).total, .005625);
+const flexSeries = sensitivity({...single(base,flash.model_id), workload: {...flex, date: today}}, {},
+  "date", "2027-01-03", item => compute(item, suite, today, [], []));
+near(flexSeries[0].monthly, 56.25);
+near(flexSeries.at(-1).monthly, 112.5);
+
+const huge = {...local, requests: 100_000_000, deployment: "local", local: {
+  ...local.local, utilization: 0.25, devices: 16, idleWatts:100, activeWatts: 100,
+  throughput: 10, costsConfirmed: true, hosting: 20, deviceHosting: 1
+}};
+huge.local.capacityKey = capacityKey(huge);
+const hugeEstimate = localEstimate(huge, artifacts);
+near(hugeEstimate.requiredRate, 100000000/(730*.25*3600));
+assert.equal(hugeEstimate.requiredDevices, 16);
+near(hugeEstimate.hardware, 1600);
+near(hugeEstimate.energy, 292);
+near(hugeEstimate.monthly, 1928);
+assert.ok(hugeEstimate.feasible);
+assert.ok(!localEstimate({...huge, local:{...huge.local, devices:1}}, artifacts).feasible);
+assert.equal(localEstimate({...huge, concurrency: 8}, artifacts).measured, null);
+const hybrid = routed({...task, local: {...huge.local}}, "", "premium", 0.25, "local");
+hybrid.nodes.find(n => n.type === "local").failure = .5;
+hybrid.nodes.find(n => n.type === "local").retries = 1;
+hybrid.local.capacityKey = capacityKey(hybrid);
+const hybridResult = compute(hybrid, models, today, artifacts, []);
+near(hybridResult.local.invocations, 112500);
+assert.ok(hybridResult.ok && !hybridResult.noCapacity);
+const localBaseline = single({...task, local: {...huge.local}}, "");
+localBaseline.nodes[1].type = "local";
+localBaseline.local.capacityKey = capacityKey(localBaseline);
+const mixedNodes = {...localBaseline, nodes:[...localBaseline.nodes, makeNode("second","local"), makeNode("review","review")],
+  edges:[...localBaseline.edges, e("source", "second"), e("primary","review","success")]};
+near(compute(mixedNodes, models, today, artifacts, []).local.invocations, task.requests * 2);
+const behindFallback = {...mixedNodes, nodes: mixedNodes.nodes.map(node => node.id === "primary" ? {...node, type:"model", modelId:"economy", failure:.25} : node),
+  edges:[e("source","primary"),e("primary","second","failure"), e("primary","review","success")]};
+near(compute(behindFallback, models, today, artifacts, []).local.invocations, task.requests * .25);
+const unknownPool = {...hybrid, local: {...hybrid.local, throughput: null}};
+assert.ok(compute(unknownPool, models, today, artifacts, []).noCapacity);
+assert.equal(compute({...huge, local:{...huge.local, throughput:null}}, models, today, artifacts, []).ok, false);
+const wrongPool = single({...task, local:huge.local}, "economy", "local");
+assert.match(compute(wrongPool, models, today, artifacts, []).error, /artifact/i);
+
+const costAssumptions = {...task, economics: {...task.economics, infrastructure: 500, reviewRate:.1, reviewMinutes: 1, reviewHourly: 60}};
+const cloud = compute(single(costAssumptions, "economy"), models, today, artifacts, []);
+const deploymentCost = equivalentComparison(costAssumptions, cloud, hugeEstimate);
+near(deploymentCost.cloudTotal, 500 + 500 + 10000);
+near(deploymentCost.localTotal, 1928 + 500 + 10000);
+assert.equal(deploymentCost.breakEven, 385600);
+assert.equal(equivalentComparison(costAssumptions, cloud, {...hugeEstimate, maxInvocations:100000}).breakEven, null);
+assert.equal(equivalentComparison(costAssumptions, cloud, {...hugeEstimate, feasible:false}).localTotal, null);
+const reviewPair = {...single(costAssumptions, "economy"), nodes:[source,makeNode("primary","model","economy"),
+  {...makeNode("review","review"),minutes:1,hourly:6}], edges:[e("source","primary"),e("primary","review")]};
+assert.equal(run(reviewPair).reviewConflict, true);
+assert.equal(run(reviewPair).total, null);
+near(run({...reviewPair,economics:{...reviewPair.economics,reviewLayers:"both"}}).total.monthly, 21000);
+near(run({...reviewPair,economics:{...reviewPair.economics,reviewLayers:"graph"}}).total.monthly, 11000);
+near(run({...reviewPair,economics:{...reviewPair.economics,reviewLayers:"project"}}).total.monthly, 11000);
+const singleFailure = single(task,"economy");
+singleFailure.nodes[1].failure = .1;
+near(run(singleFailure).modeledCompletion, .9);
+assert.equal(run(routing).modeledCompletion, null);
+assert.equal(run({...singleFailure,economics:{...task.economics,completion:.99}}).completionMismatch, true);
+const finance = summarize({requests:100,variable:50,fixed:100,implementation:1200,completion:1,acceptance:.5,valuePerAccepted:10});
+near(finance.firstYear, 3000);
+near(finance.roi, 100);
+near(finance.payback, 24/7);
+assert.equal(screenMeasured([{...base, measurements:{tested:50,completed:40,accepted:30,cost:90}}],
+  {acceptance:.75,failure:.25,maxCost:3})[0].rejects.join(), "acceptance");
+
+const round = {nodes:[source,fixed,{...fixed,id:"another"},{...fixed,id:"third"}],
+  edges:[e("source","hard","route",.333333),e("source","another","route",.333333),e("source","third","route",.333333)],requests:100};
+near(simulate(round, () => 0, reviewCost).rows.slice(1).reduce((sum,row) => sum + row.calls, 0),100);
+assert.throws(() => layout(round.nodes, round.edges.map(edge => ({...edge,share:.33}))), /100%/);
+assert.throws(() => validate({...base, priceFactor:0}), /priceFactor/);
+assert.equal(isSuitableNode("model",suite.byId.get("mistral-ocr-4-1")),false);
+const embedding = makeNode("embed","embedding","mistral-embed-2312");
+assert.equal(workloadForNode(usePreset(base,"rag"),embedding,suite.byId.get(embedding.modelId)).output,0);
+const missingNode = run(single(task,"missing-price"));
+assert.match(missingNode.error,/primary.*missing-price/);
+const routes = optimize(task, screening.eligible, models, today, [], {premium:"premium",share:0,failure:.2,retries:0,overhead:0});
+assert.ok(!routes.some(item=>item.name === "Economy + premium"));
+near(routes.find(item=>item.name === "Primary + fallback").result.total.monthly,1500);
+near(routes.find(item=>item.name === "Multi-stage workflow").result.total.monthly,4500);
+console.log("PASS: P0 storage, native pricing and graph capacity, plus review, tiered dates, ROI, explicit optimization and measurement fixtures.");

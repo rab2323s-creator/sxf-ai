@@ -1,6 +1,7 @@
-import "../../assets/pricing-policy.js";
+import "../../assets/pricing-policy.js?v=20261204-hardening";
 import "../../assets/pricing-media.js";
 import {priorities} from "./scenario.mjs";
+import {comparisonKey, nativeProfile, nativeProfiles} from "./native.mjs";
 
 export const pricing = globalThis.SXFPricing;
 const mediaPricing = globalThis.SXFMedia;
@@ -38,15 +39,19 @@ export function dimensions(model) {
 
 export function quote(model, w, today, priceFactor = 1) {
   if (!model) return unavailable("Select a model from the SXF catalog.");
-  const options = {...w, today, serviceTier: w.tier, cacheWriteKind: w.cacheKind};
-  if (w.scope && !endpointOptions(model, w.date, w.tier).some(endpoint =>
-    endpoint.scope === w.scope && (!w.region || endpoint.region === w.region)) && w.tier === "Standard")
-    return unavailable("The selected scope is undocumented for this model.");
-  if (w.region && !endpointOptions(model, w.date, w.tier).some(endpoint =>
-    endpoint.scope === w.scope && endpoint.region === w.region))
-    return unavailable("The selected region is undocumented for this model and service tier.");
+  if (!(Number.isFinite(priceFactor) && priceFactor > 0)) return unavailable("Enter a positive price multiplier.");
+  const endpoints = endpointOptions(model, w.date, w.tier);
+  const matches = endpoints.filter(endpoint => (!w.scope || endpoint.scope === w.scope) &&
+    (!w.region || endpoint.region === w.region));
+  if (endpoints.length && matches.length !== 1)
+    return unavailable(matches.length ? "Select one of the documented billing endpoints." :
+      "The selected endpoint does not have a documented quote.");
+  if (!endpoints.length && (w.region || w.scope && (w.tier === "Standard" || w.scope !== "Global")))
+    return unavailable("The selected endpoint does not have a documented quote.");
+  const options = {...w, ...matches[0], today, serviceTier: w.tier, cacheWriteKind: w.cacheKind};
   const media = model.media_billing?.dimensions?.find(item => item.id === w.dimension);
   let result;
+  let dimension = w.dimension;
   if (media) {
     if (w.tier !== "Standard" || w.scope || w.region) return unavailable("This media rate is documented for Standard only, without an endpoint-specific quote.");
     if (!w.units) return unavailable("Enter the number of provider-billed media units per invocation.");
@@ -57,10 +62,11 @@ export function quote(model, w, today, priceFactor = 1) {
     result = model.capabilities?.includes("embeddings") && !model.pricing_basis.dimensions.includes("output")
       ? pricing.inputOnlyQuote(model, options) : pricing.tokenQuote(model, options);
   } else {
-    const [only, additional] = dimensions(model);
-    const dimension = w.dimension || (!additional ? only?.id : "");
+    const regionalDimension = pricing.regionalUnit(model)?.dimension;
+    const nativeDimensions = model.pricing_basis?.dimensions || [];
+    dimension = w.dimension || regionalDimension || (nativeDimensions.length === 1 ? nativeDimensions[0] : "");
     if (!dimension || !w.units) return unavailable("Select a billing dimension and enter its provider-billed units.");
-    if (model.pricing_basis?.meter === "images" && /first output megapixel/i.test(model.pricing_basis.display_unit))
+    if (model.pricing_basis?.meter === "images" && /first output (?:megapixel|MP\b)/i.test(model.pricing_basis.display_unit))
       return unavailable("The catalog stores a starting megapixel rate. A full generation price is unavailable.");
     if (model.pricing_basis?.meter === "tokens") return unavailable("No compatible billing dimension was selected.");
     result = pricing.nativeQuote(model, {...options, dimension});
@@ -71,7 +77,8 @@ export function quote(model, w, today, priceFactor = 1) {
   return {...result, label,
     checked: result.checked || result.observed || model.provenance?.verified_at,
     priceFactor, baseTotal: result.total, total: result.total * priceFactor,
-    meter: media ? media.unit : model.pricing_basis.meter,
+    meter: media ? media.unit : model.pricing_basis.meter, media: Boolean(media), dimension,
+    endpoint: matches[0] || null,
     displayUnit: result.displayUnit || model.pricing_basis.display_unit
   };
 }
@@ -118,6 +125,11 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
       uncertain.push("Maximum output is undocumented");
     if (s.deployment !== "local" && s.meter !== "catalog" && model.pricing_basis?.meter !== s.meter)
       excluded.push("Catalog billing meter differs from the selected workload meter");
+    const profile = nativeProfile(model);
+    if (s.nativeContract && s.meter !== "tokens" && s.deployment !== "local" && profile !== s.nativeContract) {
+      if (profile) excluded.push("Billing contract belongs to a different workload class");
+      else uncertain.push("No verified comparison contract for the chosen workload class");
+    }
     if (contract.status !== "current") warnings.push("Lifecycle: " + contract.status);
     if (!contract.transitions.length && !contract.source) warnings.push("No official lifecycle reference in the catalog");
 
@@ -125,8 +137,7 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
     let monthly = null;
     if (!excluded.length && api && s.deployment !== "local") {
       const w = s.workload;
-      const endpoints = endpointOptions(model, w.date, w.tier);
-      if (endpoints.length && !w.scope) uncertain.push("Select a documented billing endpoint");
+
       result = quote(model, w, today, s.priceFactor);
       if (result.ok) {
         monthly = result.total * s.requests;
@@ -144,20 +155,27 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
     if (!excluded.length && s.workload.region && s.deployment === "local")
       uncertain.push("An API region setting cannot verify a self-hosted location");
     return {model, excluded, uncertain, warnings, monthly, quote: result, contract,
+      priceGroup: comparisonKey(model, result, s.workload), priceProfile: nativeProfiles[profile] || null,
       evidence: evidenceIndex.get(model.model_id) || []};
   });
   const eligible = rows.filter(row => !row.excluded.length && !row.uncertain.length);
-  const pricedTokens = s.meter === "tokens";
+  const priced = eligible.filter(row => row.quote?.ok);
+  const groups = new Set(priced.map(row => row.priceGroup));
+  const comparable = groups.size === 1 && !groups.has(null);
+  for (const row of eligible) row.autoEligible = row.quote?.ok && comparable;
   const evidenceCount = row => new Set(row.evidence.filter(item => item.current && item.relevant &&
     item.row.evidence_type === "independent").map(item => item.benchmark.benchmark_id)).size;
   eligible.sort((a, b) => {
+    if (s.priority === "cost" && a.priceGroup !== b.priceGroup)
+      return (a.priceGroup || "~").localeCompare(b.priceGroup || "~", "en");
     const order = {
-      cost: pricedTokens ? (a.monthly ?? Infinity) - (b.monthly ?? Infinity) : 0,
+      cost: a.priceGroup && a.priceGroup === b.priceGroup ?
+        a.monthly - b.monthly || Number(a.quote.reviewRequired) - Number(b.quote.reviewRequired) : 0,
       capacity: (b.model.context_window || 0) - (a.model.context_window || 0),
       evidence: evidenceCount(b) - evidenceCount(a),
       privacy: Number(b.model.access?.self_hostable) - Number(a.model.access?.self_hostable)
     };
     return order[s.priority] || a.model.model.localeCompare(b.model.model, "en") || a.model.model_id.localeCompare(b.model.model_id);
   });
-  return {rows, eligible, strategy: priorities[s.priority]};
+  return {rows, eligible, comparable, strategy: priorities[s.priority]};
 }

@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from statistics import median
 from threading import Thread
+from time import perf_counter_ns
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright, expect
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE = "/tools/ai-decision-lab/"
 SCREENSHOTS = os.getenv("SXF_DECISION_LAB_SCREENSHOTS")
 AXE = os.getenv("SXF_AXE_SCRIPT")
+BASELINE = os.getenv("SXF_LAB_BASELINE_DIR")
 CANONICAL = "https://sxf.si" + ROUTE
 origin = os.getenv("SXF_DECISION_LAB_ORIGIN", "").rstrip("/")
 
@@ -65,9 +67,206 @@ def load(page):
     page.clock.set_fixed_time(datetime(2026, 12, 4, tzinfo=timezone.utc))
     response = page.goto(origin + ROUTE)
     assert response.status == 200
-    expect(page.locator("#workspace")).to_be_visible()
+    expect(page.locator("#workspace")).to_have_attribute("aria-busy", "false")
+    expect(page.locator("#project")).to_be_visible()
     assert page.locator("link[rel=canonical]").get_attribute("href") == CANONICAL
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+
+
+EDIT_BUDGET_MS = 180
+WORKSPACE_KEY = "sxf-decision-lab-v1"
+
+def edit_duration(page, requests, delay=0):
+    start = perf_counter_ns()
+    page.evaluate("""async ([requests, delay]) => {
+      const field = document.getElementById('requests');
+      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+      field.value = requests;
+      field.dispatchEvent(new Event('change'));
+    }""", [requests, delay])
+    return (perf_counter_ns() - start) / 1e6
+
+def assert_edit_budget(duration):
+    assert duration < EDIT_BUDGET_MS, f"Edit time {duration:.1f} ms exceeds {EDIT_BUDGET_MS} ms"
+
+def check_modalities(browser):
+    page = browser.new_page()
+    load(page)
+    page.locator("#deployment").select_option("local")
+    page.locator("#mode-advanced").click()
+    page.locator("#capabilities").select_option([])
+    page.locator("#output-media").select_option([])
+    change(page, "#workload-input", 0)
+    change(page, "#workload-output", 0)
+    catalog = page.request.get(origin + "/api/v1/models.json").json()["models"]
+    transitions = page.request.get(origin + "/data/model-lifecycle.json").json()["transitions"]
+    redirected = {row["model_id"] for row in transitions if row["kind"] == "redirected" and row["effective_at"] <= "2026-12-04"}
+    base = [m for m in catalog if m["access"]["self_hostable"] and m["lifecycle"]["status"] != "deprecated" and m["model_id"] not in redirected]
+    if page.locator("#show-models").is_visible():
+        page.locator("#show-models").click()
+    def eligible_ids():
+        return {value.rsplit(" · ", 1)[-1] for value in page.get_by_role("region", name="Eligible models").locator("th[scope=row] small").all_text_contents()}
+    for media in ("text", "audio", "image", ""):
+        expected = {m["model_id"] for m in base if not media or media in m.get("modalities", {}).get("input", [])}
+        page.locator("#input-mode").select_option(media)
+        assert eligible_ids() == expected, (media, eligible_ids(), expected)
+        page.locator("#input-media").select_option([media] if media else [])
+        assert eligible_ids() == expected, media
+    page.locator("#input-media").select_option(["text", "image"])
+    expect(page.locator("#input-mode")).to_have_value("multiple")
+    page.locator("#input-mode").select_option("")
+    assert eligible_ids() == {m["model_id"] for m in base}
+    page.close()
+
+def check_recovery(browser, scenario):
+    page = browser.new_page(accept_downloads=True)
+    load(page)
+    import_url = origin + ROUTE + "?v=1&project=rag&deployment=api"
+    saved = [dict(scenario, name=f"Saved {i}") for i in range(11)]
+    raw = json.dumps({"active": 10, "scenarios": saved})
+    page.evaluate("([key, raw])=>localStorage.setItem(key,raw)", [WORKSPACE_KEY, raw])
+    page.goto(import_url)
+    expect(page.locator("#scenario-select option")).to_have_count(12)
+    page.locator("#save-scenario").click()
+    page.reload()
+    expect(page.locator("#scenario-select option")).to_have_count(12)
+    expect(page.locator("#scenario-select option:checked")).to_have_text("Model selection worksheet")
+    before = page.evaluate("key=>localStorage.getItem(key)", WORKSPACE_KEY)
+    page.goto(import_url.replace("rag", "coding"))
+    expect(page.locator("#message")).to_contain_text("workspace has 12")
+    expect(page.locator("#scenario-select option")).to_have_count(12)
+    assert page.evaluate("key=>localStorage.getItem(key)", WORKSPACE_KEY) == before
+    corrupt = json.dumps({"active": 2, "scenarios": [saved[0], {"version": 500}, saved[1]]})
+    page.evaluate("([key, raw])=>localStorage.setItem(key,raw)", [WORKSPACE_KEY, corrupt])
+    page.goto(origin + ROUTE)
+    expect(page.locator("#scenario-select option:checked")).to_have_text("Saved 1")
+    expect(page.locator("#scenario-select option")).to_have_count(2)
+    expect(page.locator("#message")).to_contain_text("1 unreadable")
+    page.locator("#save-scenario").click()
+    page.reload()
+    expect(page.locator("#scenario-select option")).to_have_count(2)
+    page.locator("#recovery-button").click()
+    with page.expect_download() as downloaded:
+        page.locator("#download-recovery").click()
+    assert downloaded.value.path().read_text() == corrupt
+    page.locator("#restore-readable").click()
+    expect(page.locator("#recovery-status")).to_contain_text("0 scenarios added")
+    page.keyboard.press("Escape")
+    page.locator("#save-scenario").click()
+    assert page.evaluate("localStorage.getItem('sxf-decision-lab-recovery')") == corrupt
+    page.close()
+
+def check_blur_during_render(browser):
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    load(page)
+    page.evaluate("""() => {
+      const field = document.getElementById('requests');
+      field.focus();
+      field.value = '12000';
+      const view = document.getElementById('active-view');
+      const replace = view.replaceChildren;
+      // Model Chromium committing a focused input while replacing the view.
+      view.replaceChildren = function (...children) {
+        delete view.replaceChildren;
+        field.dispatchEvent(new Event('change'));
+        return replace.apply(view, children);
+      };
+      const priority = document.getElementById('priority');
+      priority.value = 'evidence';
+      priority.dispatchEvent(new Event('change'));
+    }""")
+    expect(page.locator("#requests")).to_have_value("12000")
+    expect(page.locator("#priority")).to_have_value("evidence")
+    page.locator("#save-scenario").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('sxf-decision-lab-v1')).scenarios[0].requests") == 12000
+    assert not errors, errors
+    page.close()
+
+def check_workflow_protections(browser):
+    page = browser.new_page()
+    load(page)
+    route(page, "architecture", "Workflow architecture")
+    page.locator("#edit-baseline").click()
+    page.locator("#add-component-type").select_option("review")
+    page.get_by_role("button", name="Add component", exact=True).click()
+    change(page, "#node-step-1-minutes", 1)
+    change(page, "#node-step-1-hourly", 60)
+    page.locator("[name=from]").select_option("primary")
+    page.locator("[name=to]").select_option("step-1")
+    page.get_by_role("button", name="Add connection", exact=True).click()
+    original = page.locator("#summary .kpi strong").first.inner_text()
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#economics-fields summary").click()
+    change(page, "#econ-reviewRate", 100)
+    change(page, "#econ-reviewMinutes", 1)
+    change(page, "#econ-reviewHourly", 60)
+    expect(page.locator("#active-view")).to_contain_text("Graph and project-wide review are both active")
+    page.locator("#review-layers").select_option("graph")
+    expect(page.locator("#summary .kpi strong").first).to_have_text(original)
+    page.locator("#new-scenario").click()
+    page.locator("#scenario-kind").select_option("reliable")
+    page.get_by_role("button", name="Create scenario").click()
+    route(page, "architecture", "Workflow architecture")
+    page.locator("#node-step-1 summary").click()
+    expect(page.locator("#node-step-1-failure")).to_have_value("0")
+    expect(page.locator("#node-step-1-retries")).to_have_value("0")
+    page.locator("#node-primary summary").click()
+    expect(page.locator("#node-primary-retries")).to_have_value("1")
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#opt-premium").select_option("gpt-6-astra")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    page.get_by_role("button", name="Apply One model").click()
+    expect(page.locator("#view-heading")).to_have_text("Scenario economics")
+
+    failed_once = []
+    def fetch_artifacts(network_route):
+        if not failed_once:
+            failed_once.append(True)
+            network_route.abort()
+        else:
+            network_route.fallback()
+    page.route("**/data/local-llm-catalog.json", fetch_artifacts)
+    route(page, "deployment", "Cloud and local deployment")
+    page.get_by_role("button", name="Retry artifact catalog").click()
+    expect(page.locator("#local-artifact option").nth(1)).to_be_attached()
+    page.close()
+
+def measure_layout(browser, target=origin, before=False):
+    scores = {}
+    monitor = """window.sxfShifts = [];
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) if (!entry.hadRecentInput)
+          window.sxfShifts.push([entry.startTime, entry.value]);
+      }).observe({type:'layout-shift', buffered:true});"""
+    for width in (320, 390, 768, 1440):
+        scores[width] = []
+        for attempt in range(5 if width in (390, 1440) else 1):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.add_init_script(monitor)
+            if before:
+                page.goto(target + ROUTE)
+                expect(page.locator("#project")).to_be_visible()
+            else:
+                load(page)
+            # Let the layout observer deliver the frame containing the ready workspace.
+            page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            score = page.evaluate("""() => {
+              let max=0, total=0, start=-1, previous=-1;
+              for (const [time,value] of window.sxfShifts) {
+                if (start<0 || time-previous>1000 || time-start>5000) { start=time; total=0; }
+                previous=time; total+=value; max=Math.max(max,total);
+              }
+              return max;
+            }""")
+            scores[width].append(round(score, 4))
+            if attempt == 0:
+                capture(page, f"{'before' if before else 'after'}-{width}")
+            page.close()
+        if not before:
+            assert max(scores[width]) < 0.1, (width, scores[width])
+    return scores
 
 
 with sync_playwright() as pw:
@@ -79,9 +278,10 @@ with sync_playwright() as pw:
     desktop.on("pageerror", lambda error: errors.append(str(error)))
     desktop.on("requestfinished", lambda request: requests.append(request))
     desktop.on("response", lambda response: failed.append((response.url, response.status)) if response.status >= 400 else None)
+    start = perf_counter_ns()
     load(desktop)
     desktop.wait_for_load_state("load")
-    first = desktop.evaluate("performance.now()")
+    first = (perf_counter_ns() - start) / 1e6
     initial_bytes = sum(item.sizes()["responseBodySize"] for item in requests)
     assert 0 < initial_bytes < 950000, initial_bytes
     assert all(urlparse(item.url).netloc == urlparse(origin).netloc for item in requests)
@@ -94,6 +294,11 @@ with sync_playwright() as pw:
     desktop.evaluate("scrollTo(0, 0)")
     capture(desktop, "desktop-requirements")
     audit(desktop, "desktop requirements")
+    expect(desktop.locator("#excluded-candidates tbody")).to_have_count(0)
+    desktop.locator("#excluded-candidates summary").click()
+    expect(desktop.locator("#excluded-candidates tbody tr").first).to_be_visible()
+    desktop.locator("#excluded-candidates summary").click()
+
 
     desktop.locator("#mode-advanced").focus()
     desktop.keyboard.press("Enter")
@@ -114,17 +319,15 @@ with sync_playwright() as pw:
     expect(calc.locator("#costPerMonth")).to_contain_text("$61")
     calc.close()
 
-    start = desktop.locator("#requests")
-    timings = []
-    for value in (1050, 1100, 1150, 1200, 1000):
-        timings.append(desktop.evaluate("""value => {
-          const field = document.getElementById('requests');
-          const start = performance.now();
-          field.value = value;
-          field.dispatchEvent(new Event('change'));
-          return performance.now() - start;
-        }""", value))
-    assert max(timings) < 1000, timings
+    timings = [edit_duration(desktop, value) for value in (1050, 1100, 1150, 1200, 1000)]
+    assert_edit_budget(max(timings))
+    delayed = edit_duration(desktop, 1000, delay=200)
+    try:
+        assert_edit_budget(delayed)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(f"Timing gate accepted a deliberate 200 ms delay ({delayed:.1f} ms)")
 
     route(desktop, "architecture", "Workflow architecture")
     desktop.locator("#edit-baseline").click()
@@ -165,12 +368,19 @@ with sync_playwright() as pw:
     change(desktop, "#local-acquisition", 3600)
     expect(desktop.locator("#active-view")).to_contain_text("Fits the configured memory screen")
     expect(desktop.get_by_role("region", name="Deployment costs")).to_contain_text("$100.00")
+    expect(desktop.locator("#active-view")).to_contain_text("Capacity unverified")
+    change(desktop, "#local-utilization", 25)
+    change(desktop, "#local-utilization", "")
+    expect(desktop.locator("#local-utilization")).to_have_attribute("aria-invalid", "true")
+    change(desktop, "#local-throughput", 10)
+    desktop.locator("#local-costsConfirmed").check()
+    expect(desktop.locator("#active-view")).to_contain_text("Measured pool capacity meets this volume")
 
     route(desktop, "evidence", "Evidence and validation")
     expect(desktop.locator("#active-view")).to_contain_text("Project evaluation plan")
-    change(desktop, "#measured-tested", 10)
-    change(desktop, "#measured-completed", 10)
     change(desktop, "#measured-accepted", 6)
+    change(desktop, "#measured-completed", 10)
+    change(desktop, "#measured-tested", 10)
     expect(desktop.locator("#active-view")).to_contain_text("acceptance after completion 60%")
 
     desktop.locator("#report-button").click()
@@ -180,7 +390,7 @@ with sync_playwright() as pw:
         desktop.locator("#export-json").click()
     scenario_json = downloaded.value.path().read_bytes()
     scenario = json.loads(scenario_json)
-    assert scenario["version"] == 1 and scenario["requests"] == 1500 and len(scenario["edges"]) == 2
+    assert scenario["version"] == 2 and scenario["requests"] == 1500 and len(scenario["edges"]) == 2
     with desktop.expect_download() as downloaded:
         desktop.locator("#export-report-json").click()
     engineering_report = json.loads(downloaded.value.path().read_bytes())
@@ -191,6 +401,11 @@ with sync_playwright() as pw:
     csv_rows = list(csv.reader(downloaded.value.path().read_text().splitlines()))
     assert ["Monthly budget (USD)", "250"] in csv_rows
     assert any("gpt-6-astra" in row for row in csv_rows)
+    expect(desktop.locator("#print-report")).to_have_count(1)
+    assert desktop.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length")
+    desktop.evaluate("dispatchEvent(new Event('beforeprint'))")
+    expect(desktop.locator("#report-reasons")).to_have_attribute("open", "")
+    desktop.evaluate("dispatchEvent(new Event('afterprint'))")
     assert desktop.pdf(format="A4").startswith(b"%PDF")
     desktop.locator("#share-report").click()
     expect(desktop.get_by_role("dialog", name="Share this scenario")).to_be_visible()
@@ -205,7 +420,8 @@ with sync_playwright() as pw:
     restored.locator("#import-file").set_input_files({"name": "invalid.json", "mimeType": "application/json", "buffer": b"{}"})
     expect(restored.locator("#message")).to_contain_text("Invalid")
     restored.locator("#import-file").set_input_files({"name": "scenario.json", "mimeType": "application/json", "buffer": scenario_json})
-    expect(restored.locator("#message")).to_contain_text("Scenario imported")
+    expect(restored.locator("#message")).to_contain_text("already exists")
+    expect(restored.locator("#scenario-select option")).to_have_count(2)
     restored.close()
     assert not errors, errors
     assert not failed, failed
@@ -215,6 +431,8 @@ with sync_playwright() as pw:
         mobile.on("pageerror", lambda error: errors.append(str(error)))
         load(mobile)
         audit(mobile, f"requirements {viewport}")
+        action = mobile.get_by_role("button", name="Use in workflow").first.bounding_box()
+        assert action and action["x"] >= 0 and action["x"] + action["width"] <= viewport and action["height"] >= 44, action
         if viewport == 390:
             capture(mobile, "mobile-requirements")
         route(mobile, "architecture", "Workflow architecture")
@@ -239,6 +457,17 @@ with sync_playwright() as pw:
     for hub in ("/tools/", "/guides/how-to-choose-ai-model/"):
         assert ROUTE in nojs.request.get(origin + hub).text(), hub
     nojs.close()
+    check_modalities(browser)
+    check_recovery(browser, scenario)
+    check_workflow_protections(browser)
+    check_blur_during_render(browser)
+    if BASELINE:
+        baseline_server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=BASELINE))
+        Thread(target=baseline_server.serve_forever, daemon=True).start()
+        print(f"Baseline layout shift cold-load samples {measure_layout(browser, f'http://127.0.0.1:{baseline_server.server_port}', before=True)}.")
+        baseline_server.shutdown()
+    cls = measure_layout(browser)
+    print(f"Layout shift cold-load samples {cls}. Deliberate 200 ms edit measured {delayed:.1f} ms and failed the timing gate.")
     print(f"PASS: Desktop and 320/390/768px, keyboard, report/PDF, import/export/share, separate tool pricing parity. "
           f"Initial response bodies {initial_bytes:,} bytes, ready within {first:.0f} ms, "
           f"edit median {median(timings):.1f} ms, max {max(timings):.1f} ms. "
