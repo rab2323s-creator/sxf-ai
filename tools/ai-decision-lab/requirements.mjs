@@ -2,7 +2,7 @@ import {nativeProfiles} from "./native.mjs";
 import "../../assets/workload-prefill.js";
 import {cacheKinds, capabilities, modalities, presets, priorities, usePreset} from "./scenario.mjs";
 import {dimensions, endpointOptions, pricing} from "./catalog.mjs";
-import {h, p, title, section, box, fields, numeric, input, select, many, check, btn, details, table, link, usd, num, notice} from "./dom.mjs";
+import {h, p, title, section, box, fields, numeric, input, select, many, check, btn, details, lazyDetails, table, link, usd, num, notice} from "./dom.mjs";
 
 export const deploymentLabels = {api: "Managed API", local: "Self-hosted or local", either: "Either deployment"};
 const contracts = {
@@ -146,6 +146,6 @@ export function requirements(ctx) {
     comparison,
     found.eligible.length > 5 ? btn(lab.allModels ? "Show five candidates" : "Show all " + found.eligible.length + " eligible models", () => ctx.toggleModels(), {id: "show-models"}) : null,
     notes,
-    details("uncertain-candidates", "Insufficient evidence (" + missing.length + ")", allReasons(missing)),
-    details("excluded-candidates", "Exclusion reasons (" + blocked.length + ")", allReasons(blocked))];
+    lazyDetails("uncertain-candidates", "Insufficient evidence (" + missing.length + ")", () => allReasons(missing)),
+    lazyDetails("excluded-candidates", "Exclusion reasons (" + blocked.length + ")", () => allReasons(blocked))];
 }

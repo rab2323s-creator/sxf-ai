@@ -266,6 +266,11 @@ with sync_playwright() as pw:
     desktop.evaluate("scrollTo(0, 0)")
     capture(desktop, "desktop-requirements")
     audit(desktop, "desktop requirements")
+    expect(desktop.locator("#excluded-candidates tbody")).to_have_count(0)
+    desktop.locator("#excluded-candidates summary").click()
+    expect(desktop.locator("#excluded-candidates tbody tr").first).to_be_visible()
+    desktop.locator("#excluded-candidates summary").click()
+
 
     desktop.locator("#mode-advanced").focus()
     desktop.keyboard.press("Enter")

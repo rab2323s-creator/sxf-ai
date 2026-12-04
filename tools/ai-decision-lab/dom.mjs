@@ -30,6 +30,16 @@ export const title = (name, description, actions) => h("div", {class: "heading"}
 export const section = (name, note) => h("div", {class: "section-head"}, h("h3", {}, name), note ? p(note) : null);
 export const notice = message => p(message, "notice");
 export const details = (id, label, ...children) => h("details", {id}, h("summary", {}, label), children);
+export function lazyDetails(id, label, content) {
+  const block = details(id, label);
+  const populate = () => {
+    if (!block.open) return;
+    block.removeEventListener("toggle", populate);
+    block.append(content());
+  };
+  block.addEventListener("toggle", populate);
+  return block;
+}
 export const field = (label, control, hint) => h("label", {class: "field"}, label, control, hint ? h("small", {}, hint) : null);
 
 export function input(id, label, value, set, attrs = {}, hint) {
