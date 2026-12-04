@@ -62,6 +62,10 @@ with sync_playwright() as p:
         cockpit = page.locator("#compareDecisionCockpit").inner_text()
         assert "No confirmed cost winner" in cockpit and "Reverification required" in cockpit
         assert page.locator("#compareEvidence .compare-evidence-card").count() >= 1
+        evidence = page.locator("#compareEvidence")
+        assert evidence.get_by_text("Source A unavailable", exact=True).count() >= 1
+        assert evidence.locator('a').get_by_text("Source B ↗", exact=True).count() >= 1
+        assert evidence.locator('a[href$="gpt-6-sol-high-vs-gpt-6-astra-low"]').count() == 0
         assert page.locator("#compareEvidence").get_by_text("Different evaluated configurations", exact=False).count() >= 1
         page.locator("#compareMonthlyRequests").fill("2000")
         assert "$164" in page.locator("#compareBuilderResults .compare-builder-summary").inner_text()

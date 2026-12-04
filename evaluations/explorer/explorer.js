@@ -133,7 +133,9 @@
         '<td>' + Number(model.context_window).toLocaleString() + '<small>tokens</small></td>' +
         '<td>' + (cost == null ? 'Not directly comparable' : money(cost)) + '<small>100K input + 10K output</small></td>' +
         '<td>' + esc(row.model_configuration?.reasoning_effort || 'not published') + '</td>' +
-        '<td><a href="' + esc(row.source_url) + '" target="_blank" rel="noopener noreferrer">Evidence ↗</a></td>' +
+        '<td>' + (evaluations.source_availability?.[row.source_url] === 'unavailable'
+          ? '<span data-evaluation-source-unavailable title="' + esc(row.source_url) + '">Original source unavailable</span>'
+          : '<a href="' + esc(row.source_url) + '" target="_blank" rel="noopener noreferrer">Evidence ↗</a>') + '</td>' +
       '</tr>';
     }).join("");
   };

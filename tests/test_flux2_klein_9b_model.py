@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import flux2_klein_9b_model_page as klein
+from model_editorial_updates import load_register
 
 URL = "https://sxf.si/models/flux-2-klein-9b/"
 PAGE = ROOT / "models/flux-2-klein-9b/index.html"
@@ -37,7 +38,9 @@ def verify(page: str) -> None:
     obj = json.loads(schema.group(1))
     assert obj["@context"] == "https://schema.org"
     article = next(x for x in obj["@graph"] if x["@type"] == "TechArticle")
-    assert article["dateModified"] == "2026-11-07"
+    update = load_register(ROOT)["updates"]["flux-2-klein-9b"]
+    assert article["dateModified"] == update["date"]
+    assert all(url in article["citation"] for url, _ in update["sources"])
     assert article["mainEntityOfPage"]["@id"] == URL
     assert len(article["citation"]) >= 5
     faq = next(x for x in obj["@graph"] if x["@type"] == "FAQPage")

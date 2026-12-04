@@ -6,6 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 import copy
 from datetime import datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -1147,7 +1148,7 @@ def validate_compare_contracts_and_model_histories():
         'data-compare-builder',
         '/data/model-comparisons.json',
         '/data/model-pricing.json',
-        '<script src="/compare/compare.js?v=20261130-v1-final" defer></script>',
+        '<script src="/compare/compare.js?v=20261204-source-availability" defer></script>',
     ):
         if marker_text not in hub_html:
             fail(f"compare hub missing v2 marker: {marker_text}")
@@ -2083,7 +2084,7 @@ def validate_evaluation_explorer():
         'data-eval-view="table"',
         'data-eval-view="cost"',
         'data-eval-view="context"',
-        '<script src="/evaluations/explorer/explorer.js" defer></script>',
+        '<script src="/evaluations/explorer/explorer.js?v=20261204-source-availability" defer></script>',
         "No speed view yet",
     )
     for marker in required_html:
@@ -2136,6 +2137,14 @@ def validate_model_evaluations():
         fail("model-evaluations.json must contain benchmark definitions")
     if not isinstance(observations, list) or not observations:
         fail("model-evaluations.json must contain observations")
+
+    source_availability = data.get("source_availability", {})
+    observation_sources = {row.get("source_url") for row in observations}
+    if not isinstance(source_availability, dict) or any(
+        url not in observation_sources or status != "unavailable"
+        for url, status in source_availability.items()
+    ):
+        fail("evaluation source availability must mark existing observation URLs as unavailable")
 
     benchmark_ids = [benchmark.get("benchmark_id") for benchmark in benchmarks]
     if any(not benchmark_id for benchmark_id in benchmark_ids) or len(benchmark_ids) != len(set(benchmark_ids)):
@@ -2204,6 +2213,12 @@ def validate_model_evaluations():
         html = benchmark_path.read_text(encoding="utf-8")
         if benchmark["methodology_url"] not in html:
             fail(f"{benchmark_id}: methodology link missing")
+        for row in observations:
+            source = row["source_url"]
+            if row["benchmark_id"] == benchmark_id and source in source_availability:
+                url = escape(source, quote=True)
+                if f'href="{url}"' in html or f'data-evaluation-source-unavailable title="{url}"' not in html:
+                    fail(f"{benchmark_id}: unavailable source must have a historical citation notice")
         if benchmark.get("status") == "under-review" and "UNDER-REVIEW" not in html:
             fail(f"{benchmark_id}: under-review warning is not surfaced")
 
