@@ -87,11 +87,22 @@ def review_queue(models, today):
         active=[p for p in periods if p["start"]<=target and (not p.get("end") or target<=p["end"])]
         upcoming=[p["end"] for p in active if lifecycle!="deprecated" and p.get("end")
                   and date.fromisoformat(p["end"])<=today+timedelta(days=7)]
-        if today>=due or upcoming or (periods and not active and lifecycle!="deprecated"):
+        tier_windows = []
+        if lifecycle != "deprecated":
+            week = (today + timedelta(days=7)).isoformat()
+            for name, tier in sorted(m.get("service_tiers", {}).items()):
+                end = tier.get("valid_through")
+                successor = tier.get("scheduled", {}).get("start")
+                if end and end <= week and (not successor or today.isoformat() < successor):
+                    tier_windows.append({"tier": name, "valid_through": end, "scheduled_start": successor,
+                                         "status": "expired" if end < target else "ending",
+                                         "source_url": tier["source_url"]})
+        if today>=due or upcoming or tier_windows or (periods and not active and lifecycle!="deprecated"):
             queue.append({"model_id":m["model_id"],"provider":m["provider"],"last_verified":checked.isoformat(),
-                          "review_due":due.isoformat(),"ending_periods":upcoming,"no_active_period":bool(periods and not active),
+                          "review_due":due.isoformat(),"ending_periods":upcoming,"service_tier_windows":tier_windows,
+                          "no_active_period":bool(periods and not active),
                           "source_url":m["provenance"]["evidence"]["pricing"]})
-    return sorted(queue,key=lambda r:(not r["no_active_period"],not bool(r["ending_periods"]),r["review_due"],r["model_id"]))
+    return sorted(queue,key=lambda r:(not r["no_active_period"],not bool(r["ending_periods"] or r["service_tier_windows"]),r["review_due"],r["model_id"]))
 
 def observation_record(result, prior, models):
     """Retain unresolved changes; repeat retrieval is not numeric verification."""
@@ -116,6 +127,27 @@ def observation_record(result, prior, models):
             "state": state}
 
 
+def monitored_urls(models, transitions):
+    urls = {}
+    for model in models:
+        sources = {model["provenance"]["evidence"]["pricing"]}
+        sources.update(tier["source_url"] for tier in model.get("service_tiers", {}).values())
+        if model.get("media_billing"):
+            sources.add(model["media_billing"]["source_url"])
+        pricing = model.get("pricing", {})
+        regional = pricing.get("regional", {})
+        sources.update(contract["source_url"] for contract in regional.get("contracts", []))
+        tiered = pricing.get("tiered", {})
+        if tiered.get("source_url"):
+            sources.add(tiered["source_url"])
+        sources.update(review["source_url"] for review in model.get("rate_reviews", []))
+        for url in sources:
+            urls.setdefault(url, set()).add(model["model_id"])
+    for transition in transitions:
+        urls.setdefault(transition["source_url"], set()).add(transition["model_id"])
+    return {url: sorted(ids) for url, ids in urls.items()}
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--previous",type=Path,required=True)
@@ -123,15 +155,8 @@ def main():
     args=parser.parse_args()
     models=json.loads((ROOT/"data/model-pricing.json").read_text())["models"]
     old=json.loads(args.previous.read_text()) if args.previous.exists() else {}
-    urls={}
-    for m in models:
-        sources = {m["provenance"]["evidence"]["pricing"]}
-        sources.update(tier["source_url"] for tier in m.get("service_tiers", {}).values())
-        if m.get("media_billing"):
-            sources.add(m["media_billing"]["source_url"])
-        sources.update(review["source_url"] for review in m.get("rate_reviews", []))
-        for url in sources:
-            urls.setdefault(url,[]).append(m["model_id"])
+    lifecycle=json.loads((ROOT/"data/model-lifecycle.json").read_text())["transitions"]
+    urls=monitored_urls(models, lifecycle)
     with ThreadPoolExecutor(max_workers=5) as pool:
         results=list(pool.map(observe_pricing_document,sorted(urls)))
     observations={}

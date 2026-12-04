@@ -5,28 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07090d">
-  <title>AI Decision Lab | AI Model Selection &amp; Architecture Costs | SXF / AI</title>
-  <meta name="description" content="Find AI models that meet your requirements, plan multi-model workflows, and simulate API, local deployment and review costs with source-linked SXF data.">
+  <title>AI Model Selector &amp; Workflow Cost Calculator | SXF AI</title>
+  <meta name="description" content="Choose AI models, simulate multi-model workflows, compare cloud and local costs, and calculate project ROI. Free AI decision tool with no signup required.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://sxf.si/tools/ai-decision-lab/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SXF / AI">
-  <meta property="og:title" content="AI Decision Lab | SXF / AI">
-  <meta property="og:description" content="Find, compare, design and simulate your AI stack using a source-linked model catalog and your own workload.">
+  <meta property="og:title" content="AI Model Selector &amp; Workflow Cost Calculator | SXF AI">
+  <meta property="og:description" content="Choose AI models, simulate multi-model workflows, compare cloud and local costs, and calculate project ROI. Free AI decision tool with no signup required.">
   <meta property="og:url" content="https://sxf.si/tools/ai-decision-lab/">
-  <meta property="og:image" content="https://sxf.si/assets/og/sxf-ai-social.webp">
-  <meta property="og:image:alt" content="SXF / AI">
+  <meta property="og:image" content="https://sxf.si/assets/og/ai-decision-lab.webp">
+  <meta property="og:image:alt" content="SXF AI Decision Lab model planning workspace">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Decision Lab | SXF / AI">
-  <meta name="twitter:description" content="Plan your AI stack using verified model specifications, published pricing and your own workload.">
-  <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp">
+  <meta name="twitter:title" content="AI Model Selector &amp; Workflow Cost Calculator | SXF AI">
+  <meta name="twitter:description" content="Choose AI models, simulate multi-model workflows, compare cloud and local costs, and calculate project ROI. Free AI decision tool with no signup required.">
+  <meta name="twitter:image:alt" content="SXF AI Decision Lab model planning workspace">
+  <meta name="twitter:image" content="https://sxf.si/assets/og/ai-decision-lab.webp">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="./lab.css?v=20261204-hardening">
+  <link rel="stylesheet" href="./lab.css?v=20261204-product">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SXF AI Decision Lab","url":"https://sxf.si/tools/ai-decision-lab/","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"An AI model selection and architecture planning tool with workload estimates, scenario comparisons, and decision reports."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://sxf.si/tools/"},{"@type":"ListItem","position":3,"name":"AI Decision Lab","item":"https://sxf.si/tools/ai-decision-lab/"}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SXF AI Decision Lab","url":"https://sxf.si/tools/ai-decision-lab/","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"Choose AI models, simulate multi-model workflows, compare cloud and local costs, and calculate project ROI. Free AI decision tool with no signup required.","isAccessibleForFree":true,"image":"https://sxf.si/assets/og/ai-decision-lab.webp","offers":{"@type":"Offer","price":0,"priceCurrency":"USD","url":"https://sxf.si/tools/ai-decision-lab/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://sxf.si/tools/"},{"@type":"ListItem","position":3,"name":"AI Decision Lab","item":"https://sxf.si/tools/ai-decision-lab/"}]}]}
   </script>
-  <script type="module" src="./lab.mjs"></script>
+  <script type="module" src="./lab.mjs?v=20261204-product"></script>
 </head>
 <body class="lab-page">
   <a class="skip-link" href="#lab-main">Skip to Decision Lab</a>
@@ -41,12 +44,13 @@
     <nav class="lab-breadcrumbs" aria-label="Breadcrumb"><a href="/">SXF / AI</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">AI Decision Lab</span></nav>
     <div class="lab-hero">
       <div>
-        <h1>AI Decision <span>Lab</span></h1>
-        <p>Find the right models, design your workflow, and estimate what it will cost to run.</p>
+        <h1>AI Decision Lab: <span>Model Selector &amp; Workflow Cost Calculator</span></h1>
+        <p>Find the right AI models for your project, design your architecture, and estimate the real cost of running it before you deploy.</p>
       </div>
       <div class="lab-actions" id="workspace-actions" inert>
+        <button type="button" class="accent" id="start-planning">Plan my project</button>
         <button type="button" class="quiet" id="import-button">Import scenario</button>
-        <button type="button" class="accent" id="report-button">Decision report</button>
+        <button type="button" class="quiet" id="report-button">Decision report</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden aria-label="Import scenario JSON">
       </div>
     </div>
@@ -79,19 +83,79 @@
         </div>
         <div id="message" class="message" role="status" hidden></div>
         <div id="active-view" class="work-panel" aria-labelledby="view-heading">
-          <h2 id="view-heading">Project requirements</h2>
+          <h2 id="view-heading" tabindex="-1">Project requirements</h2>
           <p id="lab-loading" class="section-copy" role="status">Loading the SXF model catalog…</p>
         </div>
       </div>
     </div>
-    <section class="methodology" id="methodology">
-      <div><h2>How Decision Lab works</h2><p>Screen the documented model catalog against a project’s requirements, then model the costs of a single endpoint or a multi-stage workflow. Validate the final shortlist with representative tasks and review actual invoices before committing to a deployment.</p></div>
-      <div class="method-grid">
-        <article><h3>Requirements and evidence</h3><p>Confirmed specifications, absent evidence, and incompatible requirements have different outcomes. Benchmarks retain their source, date and configuration. Use identical protocols for direct comparisons.</p><a href="/guides/how-to-choose-ai-model/">Model selection guide</a></article>
-        <article><h3>Pricing and architecture</h3><p>Apply published rate periods and billing dimensions to expected component invocations. Exclusive routes divide traffic. Parallel paths incur the cost of each invocation. Annual costs assume twelve identical months.</p><a href="/models/pricing/">Pricing database</a></article>
-        <article><h3>Deployment and outcomes</h3><p>Local memory results are planning allowances. Verify runtime compatibility and sustained throughput on your hardware. Cost per accepted outcome depends on your completion and acceptance assumptions.</p><a href="/tools/local-llm-vram-finder/">Local LLM VRAM Finder</a></article>
-      </div>
-    </section>
+    <div class="methodology" aria-label="Decision Lab examples and methodology">
+      <section id="model-selection">
+        <h2>Find the Right AI Model for Your Project</h2>
+        <p>Start with the task, monthly request volume, input type and budget. A document assistant may need long context and image input. A structured extraction job may need reliable JSON or tool calling. Screen for those requirements first, then compare the eligible models. Models with missing evidence need a separate check before you rely on them.</p>
+        <p>Use the <a href="/guides/how-to-choose-ai-model/">model selection guide</a> to define requirements and tests. Use <a href="/compare/">SXF model comparisons</a> when you already know which models you want to compare.</p>
+      </section>
+      <section id="workflow-cost">
+        <h2>AI Workflow and Architecture Cost Calculator</h2>
+        <p>Build a workflow from model calls, conditional routes, retries, fallbacks and human review. Estimate a stage’s usage by multiplying incoming requests by the share that reaches it and the expected calls per request. Each parallel stage incurs its own cost. In a retrieval-augmented generation (RAG) workflow, budget for query embeddings, generation with retrieved context, and any separate vector storage, indexing and retrieval charges.</p>
+        <p>For a single endpoint’s input, output and cached token bill, use the <a href="/tools/ai-model-cost-calculator/">API token cost calculator</a>.</p>
+      </section>
+      <section id="compare-workflows">
+        <h2>Compare Single-Model and Multi-Model Workflows</h2>
+        <p>Save a one-model baseline, then create a second scenario with the same request volume and acceptance criteria. Add a router, a lower-cost path for routine requests and a model for escalations. Include the cost of misroutes, retries and review. Compare the cost per accepted outcome after testing both paths on the same representative sample, including rare or difficult requests.</p>
+      </section>
+      <section id="local-vs-cloud">
+        <h2>Cloud vs Local AI Deployment Costs</h2>
+        <p>Start with the same workload and reporting period on both sides. Cloud costs include the chosen endpoint and applicable usage charges. Local costs include the device pool, power and operations. Size the pool with measured invocations per second at your intended batch size and context, with headroom for traffic peaks. A model that fits in memory can still miss a throughput or latency target.</p>
+        <p>Use the <a href="/tools/local-llm-vram-finder/">VRAM Finder to screen GPU memory</a>, then record measured throughput in Deployment to evaluate a local pool.</p>
+      </section>
+      <section id="roi">
+        <h2>Calculate AI Project ROI and Break-Even</h2>
+        <p>Multiply accepted outcomes by the value you can justify per outcome. Subtract recurring spend to estimate monthly net benefit. Add implementation cost to twelve months of spend for first-year cost. A positive monthly net benefit lets you estimate payback as implementation cost divided by monthly net benefit. For agent workflows, include tool calls and human oversight in the <a href="/guides/ai-agent-cost/">full cost per successful task</a>.</p>
+      </section>
+      <section id="examples" class="lab-reference-wide">
+        <h2>AI Project Cost Examples</h2>
+        <p>These are hypothetical estimates in USD. The example rates and volumes are assumptions, and the results exclude any charges outside the stated scope.</p>
+        <div class="lab-examples">
+          <article id="routing-example">
+            <h3>Route customer support requests</h3>
+            <p>A single model serves 100,000 requests at $0.006 each, or <strong>$600 per month</strong>. A router at $0.0002 per request adds $20. The routine model handles 80,000 requests at $0.001 each ($80), and the specialist handles 20,000 at $0.006 each ($120). The routed estimate is <strong>$220 per month</strong> before retries and review. Compare acceptance on the two paths before relying on the $380 difference.</p>
+          </article>
+          <article id="rag-example">
+            <h3>Budget a document search assistant</h3>
+            <p>For 20,000 searches, a $0.0001 query embedding costs $2 per month and $0.004 generation with retrieved context costs $80. With a $45 monthly hosted retrieval budget, the estimate is <strong>$127 per month</strong>. Add re-indexing and reranking separately if your architecture requires them. The generator’s assumed rate includes the retrieved text.</p>
+          </article>
+          <article id="local-example">
+            <h3>Size a local extraction pool</h3>
+            <p>Three million monthly invocations over 200 active hours require about 4.17 invocations per second. At an assumed sustained rate of 2.5 per device, round up to two devices. At $250 per device per month and $100 in shared operations, the pool costs <strong>$600 per month</strong>. A cloud endpoint at $0.0003 per call costs <strong>$900 per month</strong> on the same volume before any shared charges or implementation costs. Measure sustained throughput and test peak demand before buying capacity.</p>
+          </article>
+          <article id="roi-example">
+            <h3>Estimate invoice extraction payback</h3>
+            <p>About 8,000 accepted invoices per month at an assumed $0.30 of realized value each yield $2,400. At $1,200 in recurring spend and $3,600 in implementation, monthly net benefit is $1,200 and simple payback is <strong>3 months</strong>. Over a steady year, $28,800 of modeled value against $18,000 of costs yields <strong>60% first-year ROI</strong>. This excludes ramp-up, discounting and taxes.</p>
+          </article>
+        </div>
+      </section>
+      <section id="how-it-works">
+        <h2>How the AI Decision Lab Works</h2>
+        <ol>
+          <li>In Quick decision, choose a project preset and adjust the monthly requests and budget.</li>
+          <li>Check the shortlist and its assumed usage, then add a model to Architecture.</li>
+          <li>Save a second scenario to test routing, fallback or local deployment under the same workload.</li>
+          <li>Record measured completion and acceptance in Evidence &amp; evaluation. Export the Decision report with its assumptions and pricing sources.</li>
+        </ol>
+      </section>
+      <section id="methodology">
+        <h2>Pricing Sources and Calculation Methodology</h2>
+        <p>The <a href="/models/pricing/">SXF pricing database</a> records provider-published rates and source links. Estimates apply the contract and date for each component, with separate costs for input, output, eligible cache usage and native units such as minutes or pages. Pricing varies by model, endpoint, tier and region. Where a rate or billing detail is missing or needs reverification, inspect the quote status and confirm the provider terms before using it as a budget.</p>
+        <p>Expected monthly calls include modeled routes, retries and fallbacks. Annual recurring cost assumes twelve equal months. Project costs use the infrastructure and review assumptions you enter. Outcome cost divides recurring spend by completed or accepted outcomes under the supplied assumptions.</p>
+      </section>
+      <section id="faq" class="lab-reference-wide">
+        <h2>Frequently Asked Questions</h2>
+        <details><summary>Is AI Decision Lab free?</summary><p>Yes. The tool is free and requires no account. Provider APIs, hardware and review in your project may incur charges.</p></details>
+        <details><summary>Does the lowest estimate mean the model is the best fit?</summary><p>Use the shortlist as a starting point. Check documented capabilities and test quality, latency and failure rates on your own workload before selecting a model.</p></details>
+        <details><summary>Can I price image, audio and document workflows?</summary><p>Yes, where the pricing catalog records a compatible billing unit and workload. Use the actual image, audio or page counts and check the quote’s scope. Streaming and prerecorded audio, for example, can have different contracts.</p></details>
+        <details><summary>Where are my scenarios saved?</summary><p>Saved scenarios stay in your browser. Export a copy for another device. A share link carries the scenario, including its name and notes, so review those details before sending it.</p></details>
+      </section>
+    </div>
   </main>
   <footer class="lab-shell lab-footer">
     <a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>

@@ -37,6 +37,7 @@ button,input{font:inherit}
 .hero h1 span{display:inline-block;color:#667180}
 .hero-copy{max-width:710px;margin:35px 0 0;color:#a0abb8;font-size:clamp(17px,2vw,21px);line-height:1.55;letter-spacing:-.015em}
 .hero-actions{display:flex;gap:12px;align-items:center;margin-top:34px}
+.homepage-hero-actions{flex-wrap:wrap}
 .primary-cta,.secondary-cta{min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:0 18px;font-size:13px;font-weight:800;transition:transform .2s ease,background .2s ease,border-color .2s ease}
 .primary-cta{background:var(--accent);color:#080b07;gap:16px}.primary-cta:hover{transform:translateY(-2px);background:#d5ff72}
 .secondary-cta{border:1px solid var(--line);color:#b3bdc8;background:rgba(255,255,255,.02)}.secondary-cta:hover{border-color:rgba(255,255,255,.2);color:var(--text)}

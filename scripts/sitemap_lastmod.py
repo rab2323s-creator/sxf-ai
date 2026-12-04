@@ -26,6 +26,7 @@ DYNAMIC_DATA = {
     "/models/": ("model-index.json",),
     "/models/pricing/": ("model-pricing.json",),
     "/tools/ai-model-cost-calculator/": ("model-pricing.json",),
+    "/tools/ai-decision-lab/": ("model-pricing.json", "model-lifecycle.json"),
     "/compare/": ("model-pricing.json", "model-comparisons.json"),
     "/providers/": ("model-pricing.json",),
     "/evaluations/": ("model-evaluations.json",),

@@ -5328,6 +5328,7 @@ def catalog_model_reference_html(model_id, items):
             <a href="/providers/{escape(provider_slug(model["provider"]), quote=True)}/"><span>PROVIDER</span><strong>{escape(model["provider"])} model portfolio</strong><b>↗</b></a>
             <a href="/models/pricing/"><span>PRICING</span><strong>Compare verified API economics</strong><b>↗</b></a>
             <a href="/compare/"><span>COMPARE</span><strong>Model comparison hub</strong><b>↗</b></a>
+            {'<a href="/tools/ai-decision-lab/"><span>WORKFLOW PLANNING</span><strong>Check fit and cost for your project</strong><b>↗</b></a>' if model_id in {"claude-haiku-5-5", "claude-sonnet-5-5"} else ""}
           </div>
         </section>
 
@@ -10276,7 +10277,7 @@ def compare_index_html(items):
         <div class="compare-method-grid"><article><span>01</span><h3>Primary-source facts</h3><p>Core model fields come from official provider documentation stored with provenance.</p></article><article><span>02</span><h3>Dated economics</h3><p>Scheduled price changes and long-context multipliers are applied from the catalog, not hand-entered into each page.</p></article><article><span>03</span><h3>Explicit unknowns</h3><p>Missing output caps or direct paid prices remain unpublished rather than becoming synthetic zeros.</p></article><article><span>04</span><h3>Change-aware</h3><p>Dedicated comparison pages include the same model change ledger used by reference pages.</p></article></div>
       </section>
 
-      <section class="model-reference-lower shell compare-hub-faq"><div class="model-sources"><p class="eyebrow">DATA LAYER</p><a href="/data/model-pricing.json"><span>Canonical model database</span><b>↗</b></a><a href="/data/model-comparisons.json"><span>Curated comparison registry</span><b>↗</b></a><a href="/data/model-history.json"><span>Append-only model history</span><b>↗</b></a><a href="/models/pricing/"><span>Pricing database & calculator</span><b>↗</b></a></div><div class="model-faq"><p class="eyebrow">COMPARE FAQ</p>{faq_html}</div></section>
+      <section class="model-reference-lower shell compare-hub-faq"><div class="model-sources"><p class="eyebrow">DATA LAYER</p><a href="/tools/ai-decision-lab/"><span>Price a workflow using your shortlist</span><b>↗</b></a><a href="/data/model-pricing.json"><span>Canonical model database</span><b>↗</b></a><a href="/data/model-comparisons.json"><span>Curated comparison registry</span><b>↗</b></a><a href="/data/model-history.json"><span>Append-only model history</span><b>↗</b></a><a href="/models/pricing/"><span>Pricing database & calculator</span><b>↗</b></a></div><div class="model-faq"><p class="eyebrow">COMPARE FAQ</p>{faq_html}</div></section>
     </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script><script src="/compare/compare.js?v=20261204-source-availability" defer></script></body></html>'''
 
 
@@ -11538,6 +11539,7 @@ def model_pricing_page_html():
               <div class="pricing-hero-actions">
                 <a class="primary-cta" href="#calculator">Calculate cost <span>↓</span></a>
                 <a class="secondary-cta" href="/tools/ai-model-cost-calculator/">Full cost calculator</a>
+                <a class="secondary-cta" href="/tools/ai-decision-lab/">Estimate a multi-model workflow</a>
                 <a class="secondary-cta" href="/data/model-pricing.json">Open current dataset</a><a class="secondary-cta" href="/api/v1/models.json">Public API JSON</a><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a>
               </div>
             </div>

@@ -292,6 +292,8 @@ jobs:
         run: node scripts/agent_economics_stress_test.cjs --check
       - name: Refresh sitemap after post-render changes
         run: python scripts/sitemap_lastmod.py --refresh
+      - name: Verify Decision Lab discovery contracts after regeneration
+        run: python tests/test_decision_lab_seo.py
       - name: Verify complete Guides sitemap coverage
         run: python tests/test_guides_sitemap.py
       - name: Vibe coding original lab and SEO regression
@@ -426,3 +428,22 @@ jobs:
             research-*-test.png
             local-vram-*-test.png
           if-no-files-found: ignore
+
+  decision-lab-compat:
+    name: Decision Lab ${{ matrix.engine }} verification
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Exercise model selection and report
+        run: python tests/test_decision_lab_compat.py ${{ matrix.engine }}
