@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import llama4_scout_model_page as editorial
+from model_editorial_updates import load_register
 
 URL = "https://sxf.si/models/llama-4-scout/"
 PAGE = ROOT / "models/llama-4-scout/index.html"
@@ -62,8 +63,11 @@ def test_scout() -> None:
     article = next(x for x in schema["@graph"] if x["@type"] == "TechArticle")
     faq = next(x for x in schema["@graph"] if x["@type"] == "FAQPage")
     assert article["mainEntityOfPage"]["@id"] == URL
-    assert article["dateModified"] == "2026-11-07"
-    assert len(article["citation"]) == 8
+    register = load_register(ROOT)
+    update = register["updates"]["llama-4-scout"]
+    assert article["dateModified"] == update.get("date", register["date"])
+    expected_citations = dict.fromkeys([*editorial.SOURCES, *(url for url, _ in update["sources"])])
+    assert article["citation"] == list(expected_citations)
     assert len(faq["mainEntity"]) == 8
 
 

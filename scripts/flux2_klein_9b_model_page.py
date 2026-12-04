@@ -25,7 +25,7 @@ SOURCES = [
     "https://help.bfl.ai/articles/9272590838-self-serve-dev-license-overview-pricing",
     "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B",
     "https://docs.comfy.org/tutorials/flux/flux-2-klein",
-    "https://api.bfl.ai/docs",
+    "https://docs.bfl.ai/api-reference/models/generate-or-edit-an-image-with-flux2-%5Bklein%5D-9b",
 ]
 FAQ = [
     ("How much does FLUX.2 Klein 9B cost per image?",

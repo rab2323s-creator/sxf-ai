@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import gemini_38_live_model_page as editorial
+from model_editorial_updates import load_register
 
 URL = "https://sxf.si/models/gemini-3-8-live/"
 PAGE = ROOT / "models/gemini-3-8-live/index.html"
@@ -54,9 +55,12 @@ def test_page() -> None:
     doc = json.loads(schema_match.group(1))
     article = next(n for n in doc["@graph"] if n["@type"] == "TechArticle")
     faq = next(n for n in doc["@graph"] if n["@type"] == "FAQPage")
-    assert article["dateModified"] == "2026-11-07"
+    register = load_register(ROOT)
+    update = register["updates"]["gemini-3-8-live"]
+    assert article["dateModified"] == update.get("date", register["date"])
+    expected_citations = dict.fromkeys([*editorial.SOURCES, *(url for url, _ in update["sources"])])
+    assert article["citation"] == list(expected_citations)
     assert article["mainEntityOfPage"]["@id"] == URL
-    assert len(article["citation"]) >= 5
     assert len(faq["mainEntity"]) == 6
 
     # The source HTML is preserved by the generator on rebuild, not manually pasted once.

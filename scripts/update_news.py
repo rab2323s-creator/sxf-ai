@@ -14,6 +14,7 @@ from pathlib import Path
 from build_reverification_queue import review_interval
 from pricing_rate_review import active_rate_reviews, reviewed_standard_period
 from content_ownership import preserve_authored_pages
+from evaluation_sources import evidence_source_html
 from model_editorial_guard import protect_model_pages
 from gemini_family_page import enrich_gemini_family_page, add_gemini_discovery_links
 from zoneinfo import ZoneInfo
@@ -1095,6 +1096,7 @@ def load_model_evaluations():
 
 
 MODEL_EVALUATION_CATALOG, MODEL_BENCHMARK_BY_ID, MODEL_EVALUATION_OBSERVATIONS = load_model_evaluations()
+EVALUATION_SOURCE_AVAILABILITY = MODEL_EVALUATION_CATALOG.get("source_availability", {})
 
 
 def load_model_history():
@@ -9119,7 +9121,7 @@ def evaluation_model_block_html(model_id, limit=8):
               <h3>{escape(benchmark["name"])}{f' {escape(str(benchmark["version"]))}' if benchmark.get("version") else ''}</h3>
               <strong>{escape(evaluation_score_label(benchmark, observation["score"]))}</strong>
               <p>{escape(benchmark["category"].replace("-", " "))} · reasoning {escape(str(reasoning))}</p>
-              <a href="{escape(observation["source_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Evidence ↗</a>
+              {evidence_source_html(observation["source_url"], EVALUATION_SOURCE_AVAILABILITY)}
             </article>'''
         )
     return f'''<section class="evaluation-model-bridge shell" data-model-evaluations="{escape(model_id, quote=True)}">
@@ -9151,12 +9153,22 @@ def comparison_evidence_html(model_ids):
             for row in ordered
         )
         status = "Under review" if benchmark.get("status") == "under-review" else "Comparable"
+        unavailable = [
+            model_catalog_entry(row["model_id"])["model"]
+            for row in ordered
+            if EVALUATION_SOURCE_AVAILABILITY.get(row["source_url"]) == "unavailable"
+        ]
+        source_notice = (
+            f'<br><small data-evaluation-source-unavailable>Original source unavailable for '
+            f'{escape(", ".join(unavailable))}.</small>'
+            if unavailable else ""
+        )
         cards.append(
             f'''<article class="evaluation-compare-card">
               <div><span>{escape(status)}</span><small>{escape(benchmark["evaluator"])}</small></div>
               <h3>{escape(benchmark["name"])}{f' {escape(str(benchmark["version"]))}' if benchmark.get("version") else ''}</h3>
               <p>{escape(score_text)}</p>
-              <small>Group: {escape(str(comparable_group))}</small>
+              <small>Group: {escape(str(comparable_group))}</small>{source_notice}
             </article>'''
         )
 
@@ -9213,7 +9225,7 @@ def benchmark_page_html(benchmark):
               <td>{escape(evaluation_score_label(benchmark, row["score"]))}</td>
               <td>{escape(str(row.get("model_configuration", {}).get("reasoning_effort") or "not published"))}</td>
               <td>{escape(str(row.get("model_configuration", {}).get("tools") or "not published"))}</td>
-              <td><a href="{escape(row["source_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Evidence ↗</a></td>
+              <td>{evidence_source_html(row["source_url"], EVALUATION_SOURCE_AVAILABILITY)}</td>
             </tr>'''
             for row in rows
         )
@@ -9736,7 +9748,7 @@ def evaluation_explorer_html():
               <td>{"Not published" if model.get("context_window") is None else format(int(model["context_window"]), ",")}<small>tokens</small></td>
               <td>{escape(price_label)}<small>100K input + 10K output</small></td>
               <td>{escape(str(row.get("model_configuration", {}).get("reasoning_effort") or "not published"))}</td>
-              <td><a href="{escape(row["source_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Evidence ↗</a></td>
+              <td>{evidence_source_html(row["source_url"], EVALUATION_SOURCE_AVAILABILITY)}</td>
             </tr>'''
         )
 
@@ -9858,7 +9870,7 @@ def evaluation_explorer_html():
         <div class="compare-method-head"><p class="eyebrow">READING THE VIEWS</p><h2>Pareto means efficient, not universally best.</h2><p>A model is Pareto-efficient when no other visible model is both better on the selected benchmark and better on the second axis. Cost uses the SXF Standard workload assumption of 100K uncached input + 10K output tokens; context uses the provider-published context window.</p></div>
         <div class="compare-method-grid"><article><span>01</span><h3>Table</h3><p>Ranks only the selected comparable group by the benchmark's declared metric direction.</p></article><article><span>02</span><h3>Cost vs score</h3><p>Highlights models that offer a non-dominated tradeoff between direct token cost and benchmark score.</p></article><article><span>03</span><h3>Context vs score</h3><p>Shows whether a larger context window trades off against the selected evaluation result.</p></article><article><span>04</span><h3>No speed view yet</h3><p>Latency and throughput stay out until SXF has a methodology-pinned speed dataset with matching model configurations.</p></article></div>
       </section>
-    </main>{page_footer()}<script src="/evaluations/explorer/explorer.js" defer></script></body></html>'''
+    </main>{page_footer()}<script src="/evaluations/explorer/explorer.js?v=20261204-source-availability" defer></script></body></html>'''
 
 
 def evaluations_index_html():
@@ -10236,7 +10248,7 @@ def compare_index_html(items):
       </section>
 
       <section class="model-reference-lower shell compare-hub-faq"><div class="model-sources"><p class="eyebrow">DATA LAYER</p><a href="/data/model-pricing.json"><span>Canonical model database</span><b>↗</b></a><a href="/data/model-comparisons.json"><span>Curated comparison registry</span><b>↗</b></a><a href="/data/model-history.json"><span>Append-only model history</span><b>↗</b></a><a href="/models/pricing/"><span>Pricing database & calculator</span><b>↗</b></a></div><div class="model-faq"><p class="eyebrow">COMPARE FAQ</p>{faq_html}</div></section>
-    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script><script src="/compare/compare.js?v=20261130-v1-final" defer></script></body></html>'''
+    </main>{page_footer()}<script src="/assets/pricing-policy.js?v=20261130-v1-final" defer></script><script src="/compare/compare.js?v=20261204-source-availability" defer></script></body></html>'''
 
 
 def gpt6_comparison_html(items):

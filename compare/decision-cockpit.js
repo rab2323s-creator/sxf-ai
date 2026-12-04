@@ -67,12 +67,15 @@
       const p=priced[i];
       return cell(escapeHtml(m.model)+(i===0?" · A":" · B"),p.available?money(p.monthly)+"/mo":"Unavailable",p.reviewRequired?window.SXFPricing.reviewWarning:p.available?"Direct tokens · "+(p.long?"long-context":"standard")+" pricing":escapeHtml(p.reason||"Unavailable"));
     };
+    const evidenceSource = (row, label) => evals.source_availability?.[row.source_url] === "unavailable"
+      ? `<span data-evaluation-source-unavailable title="${escapeHtml(row.source_url)}">${label} unavailable</span>`
+      : `<a href="${escapeHtml(row.source_url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
     const shown=useful.slice(0,4);
     const evidenceCards=shown.map(p=>{
       const condition=p.configurationDiffers?"Different settings — not controlled":"Same recorded configuration";
       return cell(escapeHtml(p.benchmark.name),
         escapeHtml(p.left.score)+" vs "+escapeHtml(p.right.score)+" "+escapeHtml(p.benchmark.unit||""),
-        escapeHtml(condition)+" · <a href='"+escapeHtml(p.left.source_url)+"' target='_blank' rel='noopener noreferrer'>Source A ↗</a> · <a href='"+escapeHtml(p.right.source_url)+"' target='_blank' rel='noopener noreferrer'>Source B ↗</a>");
+        escapeHtml(condition)+" · "+evidenceSource(p.left, "Source A")+" · "+evidenceSource(p.right, "Source B"));
     }).join("");
     const capabilityComparison = cell("Documented features",
       escapeHtml(left.model)+" / "+escapeHtml(right.model),
