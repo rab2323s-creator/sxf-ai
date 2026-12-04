@@ -203,6 +203,9 @@
     results.innerHTML = `<div class="compare-builder-summary"><span>WORKLOAD RESULT</span><strong>${esc(verdict)}</strong><small>${monthlyNote}</small><small>Estimates use official catalog rates and illustrative token budgets; not quality, speed, or total ownership cost.</small></div>
       <div class="compare-builder-grid">${card(left,lc)}${card(right,rc)}</div>
       <div class="compare-engine-cautions">${leftWarnings.map(x=>"<p>"+esc(left.model)+": "+esc(x)+"</p>").join("")}${rightWarnings.map(x=>"<p>"+esc(right.model)+": "+esc(x)+"</p>").join("")}</div>`;
+    const evidenceSource = (row, label) => evaluations.source_availability?.[row.source_url] === "unavailable"
+      ? `<span data-evaluation-source-unavailable title="${esc(row.source_url)}">${label} unavailable</span>`
+      : `<a href="${esc(row.source_url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
     const pairs = engine.benchmarkPairs(evaluations, left.model_id, right.model_id);
     const benchmarks = pairs.length ? pairs.map(p => {
       const l = p.left, r = p.right, b = p.benchmark;
@@ -213,7 +216,7 @@
         <p>${esc(left.model)}: <strong>${esc(l.score)} ${esc(b.unit || "")}</strong> · ${esc(right.model)}: <strong>${esc(r.score)} ${esc(b.unit || "")}</strong></p>
         <p class="compare-evidence-note">${esc(qualifier)} Scores are specific to this benchmark, not a universal model rating.</p>
         <p class="compare-evidence-note">Configurations: ${esc(l.model_configuration?.reasoning_effort || "undisclosed")} vs ${esc(r.model_configuration?.reasoning_effort || "undisclosed")}. Verified data: ${esc(evaluations.source_verified || "undated")}.</p>
-        <a href="${esc(l.source_url)}" target="_blank" rel="noopener noreferrer">Source A ↗</a> · <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Source B ↗</a></article>`;
+        ${evidenceSource(l, "Source A")} · ${evidenceSource(r, "Source B")}</article>`;
     }).join("") : '<p>No directly comparable independent evaluation observations are available for this matchup.</p>';
     const aFit = engine.fit(left, ["coding","agents"]);
     const bFit = engine.fit(right, ["coding","agents"]);

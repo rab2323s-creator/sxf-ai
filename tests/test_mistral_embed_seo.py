@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 import mistral_embed_model_page as editorial
+from model_editorial_updates import load_register
 
 URL="https://sxf.si/models/mistral-embed/"
 PAGE=ROOT/"models/mistral-embed/index.html"
@@ -55,8 +56,11 @@ def test_model_page():
     article=next(x for x in graph if x["@type"]=="TechArticle")
     faq=next(x for x in graph if x["@type"]=="FAQPage")
     assert article["mainEntityOfPage"]["@id"]==URL
-    assert article["dateModified"]=="2026-11-08"
-    assert len(article["citation"])==8
+    register = load_register(ROOT)
+    update = register["updates"]["mistral-embed"]
+    assert article["dateModified"] == update.get("date", register["date"])
+    expected_citations = dict.fromkeys([*editorial.SOURCES, *(url for url, _ in update["sources"])])
+    assert article["citation"] == list(expected_citations)
     assert len(faq["mainEntity"])==8
     generator=(ROOT/"scripts/update_news.py").read_text(encoding="utf-8")
     assert "from mistral_embed_model_page import enrich_mistral_embed_page" in generator

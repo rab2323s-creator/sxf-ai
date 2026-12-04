@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import mistral_ocr41_model_page as editorial
+from model_editorial_updates import load_register
 
 URL = "https://sxf.si/models/mistral-ocr-4-1/"
 PAGE = ROOT / "models/mistral-ocr-4-1/index.html"
@@ -61,8 +62,11 @@ def test_seo_and_schema() -> None:
     article = next(x for x in schema["@graph"] if x["@type"] == "TechArticle")
     faq = next(x for x in schema["@graph"] if x["@type"] == "FAQPage")
     assert article["mainEntityOfPage"]["@id"] == URL
-    assert article["dateModified"] == "2026-11-07"
-    assert len(article["citation"]) >= 6
+    register = load_register(ROOT)
+    update = register["updates"]["mistral-ocr-4-1"]
+    assert article["dateModified"] == update.get("date", register["date"])
+    expected_citations = dict.fromkeys([*editorial.SOURCES, *(url for url, _ in update["sources"])])
+    assert article["citation"] == list(expected_citations)
     assert len(faq["mainEntity"]) == 8
 
     # A content update must persist through scheduled regeneration.

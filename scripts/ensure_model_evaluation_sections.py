@@ -15,6 +15,8 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+from evaluation_sources import evidence_source_html, refresh_evaluation_source_links
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "model-pricing.json"
 EVALS = ROOT / "data" / "model-evaluations.json"
@@ -35,7 +37,7 @@ def score_label(score: float | int, unit: str | None) -> str:
     return numeric + (" " + str(unit) if unit else "")
 
 
-def section(model: dict, rows: list[dict], benchmarks: dict[str, dict]) -> str:
+def section(model: dict, rows: list[dict], benchmarks: dict[str, dict], availability: dict) -> str:
     model_id = model["model_id"]
     cards = []
     for obs in rows:
@@ -55,8 +57,8 @@ def section(model: dict, rows: list[dict], benchmarks: dict[str, dict]) -> str:
             '<strong>' + escape(score_label(obs["score"], bench.get("unit"))) + '</strong>'
             '<p>' + escape(bench["category"].replace("-", " ")) + ' · reasoning ' + escape(reason) + '</p>'
             + warning
-            + '<a href="' + escape(source) + '" target="_blank" rel="noopener noreferrer">Independent source ↗</a>'
-            '</article>'
+            + evidence_source_html(source, availability, "Independent source")
+            + '</article>'
         )
     return (
         '\n    <section class="evaluation-model-bridge shell" data-model-evaluations="' + escape(model_id) + '">'
@@ -74,6 +76,7 @@ def main() -> None:
     check_only = "--check" in sys.argv
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     evaluations = json.loads(EVALS.read_text(encoding="utf-8"))
+    availability = evaluations.get("source_availability", {})
     benchmarks = {b["benchmark_id"]: b for b in evaluations["benchmarks"]}
     models = {m["model_id"]: m for m in catalog["models"]}
     observations = defaultdict(list)
@@ -94,7 +97,10 @@ def main() -> None:
 
     modified = 0
     for page, entries in pages.items():
-        body = page.read_text(encoding="utf-8")
+        original = page.read_text(encoding="utf-8")
+        body = refresh_evaluation_source_links(original, availability)
+        if check_only and body != original:
+            raise ValueError(f"{page}: stale evaluation source link")
         additions = []
         for model, rows in entries:
             marker = 'data-model-evaluations="' + escape(model["model_id"]) + '"'
@@ -104,11 +110,12 @@ def main() -> None:
                 raise ValueError(f"{model['model_id']}: duplicate evidence marker")
             if check_only:
                 raise ValueError(f"{model['model_id']}: model page missing independent evidence cards")
-            additions.append(section(model, rows, benchmarks))
+            additions.append(section(model, rows, benchmarks, availability))
         if additions:
             if body.count("</main>") != 1:
                 raise ValueError(f"{page}: missing or duplicated main close tag")
             body = body.replace("</main>", ''.join(additions) + "</main>", 1)
+        if body != original:
             page.write_text(body, encoding="utf-8")
             modified += 1
 

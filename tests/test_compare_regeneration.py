@@ -22,7 +22,7 @@ for start, end in blocks:
 for asset in (
     '<link rel="stylesheet" href="/compare/compare-enhancements.css">',
     '<script src="/compare/decision-engine.js?v=20261130-v1-final" defer></script>',
-    '<script src="/compare/decision-cockpit.js?v=20261130-v1-final" defer></script>',
+    '<script src="/compare/decision-cockpit.js?v=20261204-source-availability" defer></script>',
 ):
     assert asset in baseline
     baseline = baseline.replace(asset, "", 1)
