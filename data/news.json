@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T11:23:27.936293Z",
+  "updated_at": "2026-12-04T14:57:37.255460Z",
   "items": [
     {
       "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
@@ -195,30 +195,6 @@
         "OpenAI"
       ],
       "signal_score": 46
-    },
-    {
-      "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
-      "summary": "The ggml-org team announced version 1.0.0 of the llama.cpp and ggml libraries on November 13, 2026, clarifying semantic-versioning contracts for public C interfaces. Future API or ABI-breaking changes trigger major-version increments, while compatible features and bug fixes use minor and patch increments. The milestone matters to application integrators and package maintainers; it is not a claim that all backends have identical behaviour or that throughput improved by a measured percentage.",
-      "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-      "signal_url": "https://sxf.si/signals/llama-cpp-1-0-api-abi-stability-upgrade/",
-      "source": "Hugging Face",
-      "published": "2026-11-13T14:05:22Z",
-      "category": "Open Source",
-      "tags": [
-        "Open Source AI"
-      ],
-      "signal_score": 40
-    },
-    {
-      "title": "Manage AI Scan for repositories using the REST API",
-      "summary": "GitHub announced on November 13, 2026 a public-preview REST setting called repository_scan to manage AI Scan for repositories at organization and repository level. The update allows settings automation via GET and PATCH APIs but does not automatically run a scan; users with repository write access start scans on demand, consuming GitHub Code Security AI credits. SXF explains inheritance, enterprise policy, conflict errors and rollout checks, differentiating configuration from scanning results.",
-      "url": "https://github.blog/changelog/2026-11-13-manage-ai-scan-for-repositories-using-the-rest-api",
-      "signal_url": "https://sxf.si/signals/github-ai-scan-repository-rest-api-setup/",
-      "source": "GitHub",
-      "published": "2026-11-13T12:22:41Z",
-      "category": "Tools",
-      "tags": [],
-      "signal_score": 38
     }
   ],
   "feed_errors": [],
@@ -244,8 +220,8 @@
     "current_counts": {
       "OpenAI": 6,
       "Google AI": 0,
-      "Hugging Face": 4,
-      "GitHub": 6,
+      "Hugging Face": 3,
+      "GitHub": 5,
       "Google Research": 1,
       "Anthropic": 0,
       "Meta": 0,
@@ -273,7 +249,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "Google AI": {
@@ -296,7 +272,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "Hugging Face": {
@@ -312,14 +288,14 @@
         "age_rejection_count": 891,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 4,
+        "publish_count": 3,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "GitHub": {
@@ -335,14 +311,14 @@
         "age_rejection_count": 0,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 6,
+        "publish_count": 5,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "Google Research": {
@@ -365,7 +341,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "Anthropic": {
@@ -388,7 +364,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -413,7 +389,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "xAI": {
@@ -436,7 +412,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       },
       "Microsoft": {
@@ -459,7 +435,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-04T11:22:37.223834Z",
+        "last_successful_fetch": "2026-12-04T14:56:43.152535Z",
         "errors": []
       }
     },
