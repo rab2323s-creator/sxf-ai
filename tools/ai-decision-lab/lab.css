@@ -95,6 +95,7 @@
 .result-table td small, .result-table th small { display: block; color: var(--lab-muted); font-weight: 480; }
 .result-table .num { font-variant-numeric: tabular-nums; }
 .table-wrap { overflow-x: auto; }
+.report-overview .result-table { min-width: 0; overflow-wrap: anywhere; }
 .table-wrap:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 2px; }
 .result-table .quiet { padding-inline: 8px; min-height: 44px; }
 .work-panel a, .methodology a { color: #d0f49c; text-decoration: underline; text-underline-offset: .17em; }

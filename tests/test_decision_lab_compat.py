@@ -38,6 +38,8 @@ def main(engine):
             expect(page.get_by_role("heading", name="Workflow architecture")).to_be_visible()
             page.locator("#report-button").click()
             expect(page.get_by_role("heading", name="Executive summary")).to_be_visible()
+            region = page.get_by_role("region", name="Project economics at a glance")
+            assert region.evaluate("element => element.scrollWidth <= element.clientWidth + 1")
             with page.expect_download() as downloaded:
                 page.locator("#export-csv").click()
             assert "Estimate or status" in downloaded.value.path().read_text()
