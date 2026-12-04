@@ -9,6 +9,7 @@ const prices=JSON.parse(read("data/model-pricing.json"));
 const page=read("guides/ai-agent-cost/index.html");
 const js=read("guides/ai-agent-cost/study.js");
 const shell={module:{exports:{}},console};
+vm.runInNewContext(read("assets/project-economics.js"),shell,{filename:"project-economics.js"});
 vm.runInNewContext(js,shell,{filename:"study.js"});
 const compute=shell.module.exports.compute;
 const near=(a,b,epsilon=0.02)=>assert.ok(Math.abs(a-b)<epsilon,`Expected ${b}, got ${a}`);

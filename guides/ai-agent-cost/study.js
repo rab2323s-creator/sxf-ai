@@ -1,5 +1,7 @@
 (function(root){
   "use strict";
+  const economics = typeof require === "function"
+    ? require("../../assets/project-economics.js") : root.SXFProjectEconomics;
   // Pure scenario economics: no server writes and no live vendor-rate assumptions.
   function compute(c, rates, overrides) {
     overrides=overrides||{};
@@ -13,19 +15,16 @@
     const calls=v.monthly_tasks*v.calls_per_task*(1+v.retry_overhead);
     const api=calls*(v.input_tokens_per_call*input+v.output_tokens_per_call*output)/1e6;
     const tools=calls*v.tool_cost_per_call_usd;
-    const human=v.monthly_tasks*v.human_review_fraction*v.review_minutes/60*v.review_loaded_hourly_usd;
+    const human=economics.reviewCost(v.monthly_tasks,v.human_review_fraction,v.review_minutes,v.review_loaded_hourly_usd);
     const fixed=v.monthly_infrastructure_usd+v.monthly_operations_usd+v.monthly_maintenance_usd+v.monthly_security_usd+v.monthly_platform_usd;
-    const recurring=api+tools+human+fixed, firstYear=recurring*12+v.implementation_one_time_usd;
-    const successes=v.monthly_tasks*v.accepted_success_rate;
-    const captured=successes*v.manual_baseline_minutes_per_task/60*v.manual_baseline_loaded_hourly_usd*v.value_realization_fraction;
+    const capturedValue=v.manual_baseline_minutes_per_task/60*v.manual_baseline_loaded_hourly_usd*v.value_realization_fraction;
+    const totals=economics.summarize({requests:v.monthly_tasks,variable:api+tools+human,fixed,
+      implementation:v.implementation_one_time_usd,completion:v.accepted_success_rate,acceptance:1,valuePerAccepted:capturedValue});
+    const {monthly:recurring,firstYear,accepted:successes,monthlyValue:captured}=totals;
     const yearValue=captured*12, net=yearValue-firstYear;
-    const monthlyReturn=captured-recurring;
-    // Financial outcome applies only to accepted successes, not all attempted tasks.
     return {calls,api,tools,human,fixed,recurring,firstYear,successes,captured,yearValue,net,
-      roi:firstYear>0?100*net/firstYear:null,
-      costPerAccepted:successes>0?firstYear/(12*successes):null,
-      costPerAttempt:firstYear/(12*v.monthly_tasks),
-      payback:monthlyReturn>0?v.implementation_one_time_usd/monthlyReturn:null,
+      roi:totals.roi,costPerAccepted:totals.firstYearPerAccepted,
+      costPerAttempt:firstYear/(12*v.monthly_tasks),payback:totals.payback,
       breakEvenSuccess:(v.monthly_tasks*v.manual_baseline_minutes_per_task/60*v.manual_baseline_loaded_hourly_usd*v.value_realization_fraction)>0?
         (firstYear/12)/(v.monthly_tasks*v.manual_baseline_minutes_per_task/60*v.manual_baseline_loaded_hourly_usd*v.value_realization_fraction):null};
   }
@@ -97,4 +96,4 @@
   }
   if(typeof module!=="undefined"&&module.exports)module.exports={compute};
   if(root&&root.document)root.document.addEventListener("DOMContentLoaded",init);
-})(typeof window!=="undefined"?window:null);
+})(typeof globalThis!=="undefined"?globalThis:null);

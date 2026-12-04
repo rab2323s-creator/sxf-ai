@@ -163,6 +163,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/tools/", category_lastmod["Tools"]),
         sitemap_entry(f"{BASE_URL}/tools/ai-model-cost-calculator/", MODEL_PRICING_CATALOG["source_verified"]),
         sitemap_entry(f"{BASE_URL}/tools/local-llm-vram-finder/", generated_today),
+        sitemap_entry(f"{BASE_URL}/tools/ai-decision-lab/", "2026-12-04"),
         sitemap_entry(f"{BASE_URL}/research/", category_lastmod["Research"]),
         sitemap_entry(f"{BASE_URL}/research/google-ai-mode-vs-chatgpt-search/", "2026-11-05"),
         sitemap_entry(f"{BASE_URL}/research/google-ai-mode-vs-chatgpt-search/full-study/", "2026-11-05"),

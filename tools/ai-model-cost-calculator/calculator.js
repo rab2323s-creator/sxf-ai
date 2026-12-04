@@ -445,6 +445,16 @@
       appendModelGroups(compareSelect, true);
       if (byId.has("gpt-6-sol")) modelSelect.value = "gpt-6-sol";
       billingDate.value = utcToday();
+      const prefill = window.SXFWorkloadPrefill?.parse(location.search, id => isTokenCalculatorModel(byId.get(id)));
+      if (prefill) {
+        modelSelect.value = prefill.model;
+        billingDate.value = prefill.date;
+        inputTokens.value = prefill.input;
+        cachedTokens.value = prefill.cached;
+        outputTokens.value = prefill.output;
+        setVolumeMode("monthly", false);
+        requestsPerMonth.value = prefill.requests;
+      }
       modelCountNode.textContent = String(data.models.length);
       providerCountNode.textContent = String(new Set(data.models.map(model => model.provider)).size);
       verifiedDateNode.textContent = data.source_verified || "Current";

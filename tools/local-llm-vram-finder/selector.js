@@ -248,6 +248,8 @@ function initialize(){
   fetch('/data/local-llm-benchmarks.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(b=>{MODELS=joinBenchmarks(MODELS,b);render();}).catch(()=>{});
  }).catch(()=>{if(status)status.textContent='Catalog temporarily unavailable. The 13-entry source-linked comparison table below remains accessible.';render();});
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={ALLOWANCES,CAPACITIES,validate,joinBenchmarks,estimate,evaluate,hardwareFor,search,familyKey,groupFamilies,quantRank,visionEvidence,screeningAssessment,reviewedCaseStudy,reviewedCaseStudyHTML};
+const api={ALLOWANCES,CAPACITIES,validate,joinBenchmarks,estimate,evaluate,hardwareFor,search,familyKey,groupFamilies,quantRank,visionEvidence,screeningAssessment,reviewedCaseStudy,reviewedCaseStudyHTML};
+if(root)root.SXFLocalVRAM=api;
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();}
 })(typeof globalThis!=='undefined'?globalThis:this);

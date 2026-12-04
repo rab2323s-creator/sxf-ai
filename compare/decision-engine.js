@@ -52,29 +52,14 @@
         model.pricing_status !== "official-paid" || model.calculator_eligible !== true) {
       return {available: false, reason: "No directly comparable official Standard token pricing."};
     }
-    const period = activePeriod(model, date);
-    if (!period) return {available: false, reason: "No applicable verified Standard price period."};
-    if ((task.input && !validRate(period.input)) ||
-        (task.cached && !validRate(period.cached_input)) ||
-        (task.output && !validRate(period.output))) {
-      return {available: false, reason: "A required token rate is unpublished; no substitute rate is assumed."};
-    }
-    const unit = Number(model.pricing_basis.quantity);
-    if (!Number.isFinite(unit) || unit <= 0) return {available: false, reason: "Invalid pricing unit."};
-
-    const threshold = Number(model.pricing?.long_context?.threshold_input_tokens);
-    const rule = model.pricing?.long_context;
-    const long = Number.isFinite(threshold) && threshold > 0 && (task.input + task.cached > threshold ||
-      (task.input + task.cached === threshold && Boolean(rule.condition?.includes("at or above"))));
-    const factor = field => long && validRate(rule?.multipliers?.[field]) ? rule.multipliers[field] : 1;
-    const inputCost = (task.input / unit) * (period.input || 0) * factor("input");
-    const cachedCost = (task.cached / unit) * (period.cached_input || 0) * factor("cached_input");
-    const outputCost = (task.output / unit) * (period.output || 0) * factor("output");
-    const total = inputCost + cachedCost + outputCost;
-    if (!Number.isFinite(total)) return {available: false, reason: "Unable to compute this workload safely."};
-    return {available: true, total, monthly: total * task.requests, long, reviewRequired: sharedPolicy().reviewDue(model),
-      breakdown: {input: inputCost, cached: cachedCost, output: outputCost},
-      notes: long ? "Long-context multipliers applied from the published catalog." : "Standard rates applied."};
+    const quote = sharedPolicy().tokenQuote(model, {
+      date, input: task.input, cached: task.cached, output: task.output
+    });
+    if (!quote.ok) return {available: false, reason: quote.message};
+    return {available: true, total: quote.total, monthly: quote.total * task.requests,
+      long: quote.long, reviewRequired: quote.reviewRequired,
+      breakdown: {input: quote.inputCost, cached: quote.cachedCost, output: quote.outputCost},
+      notes: quote.label};
   }
 
   function capacityWarnings(model, task) {
@@ -89,6 +74,18 @@
         Number.isFinite(output) && output > 0 && task.output > output)
       warnings.push("Output exceeds the model's published output limit.");
     return warnings;
+  }
+
+  function canonicalConfiguration(value) {
+    if (Array.isArray(value)) return value.map(canonicalConfiguration);
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonicalConfiguration(value[key])]));
+  }
+
+  function configurationMatches(a, b) {
+    return Boolean(a.model_configuration && b.model_configuration &&
+      a.evaluator === b.evaluator &&
+      JSON.stringify(canonicalConfiguration(a.model_configuration)) === JSON.stringify(canonicalConfiguration(b.model_configuration)));
   }
 
   function benchmarkPairs(data, left, right) {
@@ -109,8 +106,7 @@
       if (!counterpart || !b) continue;
       seen.add(key);
       result.push({benchmark: b, left: first, right: counterpart,
-        configurationDiffers: JSON.stringify(first.model_configuration || {}) !==
-          JSON.stringify(counterpart.model_configuration || {})});
+        configurationDiffers: !configurationMatches(first, counterpart)});
     }
     return result;
   }
@@ -121,5 +117,5 @@
     return {listed, missing: required.filter(x => !capabilities.includes(x))};
   }
 
-  return {integer, workload, activePeriod, pricing, capacityWarnings, benchmarkPairs, fit};
+  return {integer, workload, activePeriod, pricing, capacityWarnings, benchmarkPairs, configurationMatches, fit};
 });
