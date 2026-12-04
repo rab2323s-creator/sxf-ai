@@ -4,7 +4,7 @@ import {evidenceIndex} from "./evidence.mjs";
 import {compute, nodeTypeFor, vramFinder} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs";
+import {deployment, evidence, report} from "./review.mjs?v=20261204-product";
 import {h, num, usd} from "./dom.mjs";
 
 import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery} from "./storage.mjs";
@@ -40,11 +40,11 @@ function replace(s, renderNow = true) {
 function update(fields) {
   replace({...activeScenario(), ...fields});
 }
-function focusHeading() {
+function focusHeading(block = "nearest") {
   byId("view-heading")?.focus({preventScroll: true});
-  byId("active-view").scrollIntoView({block: "nearest"});
+  byId("active-view").scrollIntoView({block});
 }
-function navigate(view) {
+function navigate(view, scrollBlock) {
   if (!Object.hasOwn(views, view)) return;
   lab.view = view;
   for (const control of document.querySelectorAll(".workspace-nav [data-view]")) {
@@ -52,7 +52,7 @@ function navigate(view) {
     else control.removeAttribute("aria-current");
   }
   render();
-  focusHeading();
+  focusHeading(scrollBlock);
 }
 
 async function read(url) {
@@ -305,6 +305,7 @@ function exportJson(s) {
 function exportCsv(s, rows) {
   download("sxf-decision-report.csv", "text/csv;charset=utf-8", csv([
     ["SXF AI Decision Lab", s.name], ["Format version", s.version], [],
+    ["Decision factor", "Estimate or status"], ...rows.overview, [],
     ["Requirement", "Value"], ...rows.requirements, [],
     ["Cost", "USD"], ...rows.costs, [],
     ["Component", "Model", "Calls per month", "Monthly USD", "Rate basis", "Source", "Verification date"], ...rows.components, [],
@@ -385,6 +386,7 @@ function wire() {
     render();
     status("Scenario removed from the workspace. Save to persist this change.");
   });
+  byId("start-planning").addEventListener("click", () => navigate("requirements", "start"));
   byId("report-button").addEventListener("click", () => navigate("report"));
   byId("import-button").addEventListener("click", () => byId("import-file").click());
   byId("import-file").addEventListener("change", async event => {

@@ -4,7 +4,7 @@ import {single, compute, nodeTypeFor, vramFinder} from "./economics.mjs";
 import {equivalentComparison, localEstimate} from "./local.mjs";
 import {contractNotes, deploymentLabels, modelLabel} from "./requirements.mjs";
 import {componentLabel, costTable, routingAlternatives, summaryRows} from "./workflows.mjs";
-import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, bars, usd, num, percent, link, notice, check} from "./dom.mjs";
+import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, usd, num, percent, link, notice, check} from "./dom.mjs";
 
 export function deployment(ctx) {
   const {s, localCatalog, result, catalog, update} = ctx;
@@ -143,7 +143,19 @@ export function evidence(ctx) {
 export function reportRows(ctx) {
   const {s, result, catalog, found} = ctx;
   const {workload: w, economics: e} = s;
+  const {total} = result;
+  const activeStages = result.graph?.rows.filter(row => row.id !== "source" && row.calls > 0) || [];
+  const workflow = activeStages.map(row => catalog.byId.get(row.node.modelId)?.model || componentLabel(row.node));
+  const budgetStatus = s.budget === null ? "No cap set" : !total ? "Quote unavailable" :
+    result.noCapacity ? "Illustrative until local capacity is verified" : result.overBudget ? "Over budget" : "Within budget";
   return {
+    overview: [
+      ["Active workflow", workflow.join(" · ") || null], ["Budget status", budgetStatus],
+      ["Monthly cost (USD)", total?.monthly], ["Annual recurring (USD)", total?.annual], ["First-year cost (USD)", total?.firstYear],
+      ["Cost per completed task (USD)", total?.costPerCompleted], ["Cost per accepted outcome (USD)", total?.costPerAccepted],
+      ["First-year ROI (%)", total?.roi], ["Simple payback (months)", total?.payback],
+      ["First-year break-even (requests per month)", total?.breakEvenRequests == null ? null : Math.ceil(total.breakEvenRequests)]
+    ],
     requirements: [
       ["Scenario", s.name], ["Project", presets[s.project].label], ["Priority", priorities[s.priority]],
       ["Volume", s.requests], ["Monthly budget (USD)", s.budget], ["Deployment", deploymentLabels[s.deployment]],
@@ -184,6 +196,12 @@ export function reportRows(ctx) {
 export function report(ctx) {
   const {s, result, catalog, found, lab} = ctx;
   const r = reportRows(ctx);
+  const metric = (label, value) => {
+    if (value == null) return "Unavailable";
+    if (label.endsWith("(USD)")) return usd(value);
+    if (label.endsWith("(%)")) return num(value) + "%";
+    return typeof value === "number" ? num(value) : value;
+  };
   const screen = value => value === null || value === undefined || value === "" ? "Unavailable or unspecified" : String(value);
   return [title("Decision report", s.name + " · Assumptions, economics, evidence and next validation steps.",
     h("div", {class: "lab-actions"},
@@ -193,15 +211,17 @@ export function report(ctx) {
       btn("Export CSV", () => ctx.exportCsv(r), {id: "export-csv"}),
       btn("Share link", ctx.openShare, {id: "share-report"}))),
     result.noCapacity ? notice("Local spending is illustrative. Confirm measured capacity and expenses before comparing savings.") : null,
-    result.ok ? bars("Scenario totals", [["Monthly", result.total.monthly], ["Annual", result.total.annual], ["First year", result.total.firstYear]]) : notice(result.error),
+    result.ok ? null : notice(result.error || "Configure an architecture with a complete quote to estimate project costs."),
+    section("Executive summary"),
+    h("div", {class: "report-overview"}, table("Project economics at a glance", ["Decision factor", "Estimate or status"],
+      r.overview.map(([label, value]) => [label, metric(label, value)]))),
     section("Requirements and assumptions"),
     table("Project requirements", ["Assumption", "Value"], r.requirements.map(([key, value]) => [key, screen(value)])),
     section("Workflow and economics"),
     costTable(result, catalog),
     r.connections.length ? table("Workflow connections", ["From", "To", "Condition", "Share"], r.connections.map(([a, b, c, d]) => [a, b, c, percent(d)])) : null,
     r.costs.length ? table("Project costs", ["Cost", "USD"], r.costs.map(([name, value]) => [name, usd(value)])) : null,
-    result.ok ? p("Cost per request " + usd(result.total.perRequest) + " · cost per completed task " + usd(result.total.costPerCompleted) +
-      " · cost per accepted outcome " + usd(result.total.costPerAccepted) + " · projected monthly value " + usd(result.total.monthlyValue) + ".") : null,
+    result.ok ? p("Cost per request " + usd(result.total.perRequest) + " · projected monthly value " + usd(result.total.monthlyValue) + ".") : null,
     section("Shortlist and source references"),
     found.eligible.slice(0, 5).map(row => box(h("h3", {}, modelLabel(row.model)),
       p("Catalog requirements met: " + [...s.required, ...s.inputMedia, ...s.outputMedia].join(", ")),

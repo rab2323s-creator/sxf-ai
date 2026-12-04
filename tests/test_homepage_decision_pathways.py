@@ -38,7 +38,7 @@ class HomepageParser(HTMLParser):
                 assert self.current_section == "decision-pathways", "Cards outside decision section"
                 self.paths.append(href)
             if "primary-cta" in cls.split() or "secondary-cta" in cls.split():
-                self.ctas[cls] = href
+                self.ctas.setdefault(cls, []).append(href)
 
     def handle_endtag(self, tag):
         if tag == "section" and self.section_stack:
@@ -51,8 +51,8 @@ def main():
     parser = HomepageParser()
     parser.feed(html)
     assert len(parser.headings) == 1, "Homepage needs exactly one H1"
-    assert parser.ctas.get("primary-cta") == "/compare/", parser.ctas
-    assert parser.ctas.get("secondary-cta") == "/models/pricing/", parser.ctas
+    assert parser.ctas.get("primary-cta") == ["/tools/ai-decision-lab/"], parser.ctas
+    assert parser.ctas.get("secondary-cta") == ["/compare/", "/models/pricing/"], parser.ctas
     assert parser.paths == list(EXPECTED), parser.paths
     assert parser.section_ids.index("decision-pathways") < parser.section_ids.index("what-changed shell")
     assert parser.section_ids.index("decision-pathways") < parser.section_ids.index("latest")

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from pricing_integrity_monitor import (GOOGLE_PRICING, GOOGLE_PRICING_FALLBACK,
-    fingerprint, observation_record, observe_pricing_document, review_queue)
+    fingerprint, monitored_urls, observation_record, observe_pricing_document, review_queue)
 
 
 class MonitorTests(unittest.TestCase):
@@ -44,6 +44,24 @@ class MonitorTests(unittest.TestCase):
         rows = review_queue([model], date(2026, 12, 1))
         self.assertEqual(len(rows), 1)
         self.assertTrue(rows[0]["no_active_period"])
+
+    def test_service_tier_window_and_sources(self):
+        source = "https://example.com/tier"
+        contract = "https://example.com/region"
+        lifecycle = "https://example.com/lifecycle"
+        model = {"model_id": "test", "provider": "Example", "pricing_status": "official-paid",
+                 "provenance": {"verified_at": "2026-12-01", "evidence": {"pricing": source}},
+                 "lifecycle": {"status": "current"}, "pricing": {"regional": {"contracts": [{"source_url": contract}]}},
+                 "service_tiers": {"Flex": {"source_url": source, "valid_through": "2026-12-07",
+                                            "scheduled": {"start": "2026-12-10"}}}}
+        ending = review_queue([model], date(2026, 12, 4))[0]["service_tier_windows"]
+        self.assertEqual(ending, [{"tier": "Flex", "valid_through": "2026-12-07", "scheduled_start": "2026-12-10",
+                                   "status": "ending", "source_url": source}])
+        expired = review_queue([model], date(2026, 12, 8))[0]["service_tier_windows"]
+        self.assertEqual(expired[0]["status"], "expired")
+        self.assertEqual(review_queue([model], date(2026, 12, 10)), [])
+        self.assertEqual(monitored_urls([model], [{"source_url": lifecycle, "model_id": "test"}]),
+                         {source: ["test"], contract: ["test"], lifecycle: ["test"]})
 
     def test_official_fallback_recovers_unreadable_primary(self):
         with patch("pricing_integrity_monitor.observe", side_effect=[{"error": "HTTP 429"}, {"sha256": "b"}]) as fetch:

@@ -49,3 +49,5 @@ For release, capture the Git SHA of the working production version. Merge throug
 Local storage is scoped to the current browser and origin. Save or export before switching browsers. A link contains a complete scenario in its fragment. The fragment is not transmitted with HTTP requests, but its recipient can decode it. Use private JSON files for confidential scenarios. Refetch the latest catalog when a regional snapshot or service tier reports that verification is due. Historic dates, undocumented billing dimensions, missing artifact data and missing workload measurements can legitimately produce an unavailable estimate.
 
 See the [hardening verification and F1–F30 audit disposition](decision-lab-hardening.md) for before-and-after checks, pricing evidence, and editorial review dependencies.
+
+See the [product and discovery release](decision-lab-product-release.md) for the acceptance scorecard, editorial package and indexing checks.

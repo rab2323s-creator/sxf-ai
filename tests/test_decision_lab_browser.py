@@ -279,9 +279,16 @@ with sync_playwright() as pw:
     desktop.on("requestfinished", lambda request: requests.append(request))
     desktop.on("response", lambda response: failed.append((response.url, response.status)) if response.status >= 400 else None)
     start = perf_counter_ns()
+    desktop.add_init_script("""new PerformanceObserver(list => {
+      window.sxfLcp = list.getEntries().at(-1).startTime;
+    }).observe({type:'largest-contentful-paint', buffered:true});""")
     load(desktop)
     desktop.wait_for_load_state("load")
     first = (perf_counter_ns() - start) / 1e6
+    desktop.wait_for_function("window.sxfLcp > 0")
+    lcp = desktop.evaluate("window.sxfLcp")
+    if not os.getenv("SXF_DECISION_LAB_ORIGIN"):
+        assert lcp < 2500, lcp
     initial_bytes = sum(item.sizes()["responseBodySize"] for item in requests)
     assert 0 < initial_bytes < 950000, initial_bytes
     assert all(urlparse(item.url).netloc == urlparse(origin).netloc for item in requests)
@@ -385,6 +392,8 @@ with sync_playwright() as pw:
 
     desktop.locator("#report-button").click()
     expect(desktop.locator("#view-heading")).to_have_text("Decision report")
+    expect(desktop.get_by_role("region", name="Project economics at a glance")).to_contain_text("Over budget")
+    capture(desktop, "desktop-report")
     audit(desktop, "report")
     with desktop.expect_download() as downloaded:
         desktop.locator("#export-json").click()
@@ -396,10 +405,12 @@ with sync_playwright() as pw:
     engineering_report = json.loads(downloaded.value.path().read_bytes())
     assert engineering_report["reportVersion"] == 1 and engineering_report["scenario"] == scenario
     assert engineering_report["outcome"]["monthly"] == 4591.5
+    assert dict(engineering_report["overview"])["Monthly cost (USD)"] == 4591.5
     with desktop.expect_download() as downloaded:
         desktop.locator("#export-csv").click()
     csv_rows = list(csv.reader(downloaded.value.path().read_text().splitlines()))
     assert ["Monthly budget (USD)", "250"] in csv_rows
+    assert ["Budget status", "Over budget"] in csv_rows
     assert any("gpt-6-astra" in row for row in csv_rows)
     expect(desktop.locator("#print-report")).to_have_count(1)
     assert desktop.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length")
@@ -426,11 +437,14 @@ with sync_playwright() as pw:
     assert not errors, errors
     assert not failed, failed
 
-    for viewport in (320, 390, 768):
+    for viewport in (320, 390, 430, 768, 1024, 1920):
         mobile = browser.new_page(viewport={"width": viewport, "height": 844}, is_mobile=True, has_touch=True)
         mobile.on("pageerror", lambda error: errors.append(str(error)))
         load(mobile)
         audit(mobile, f"requirements {viewport}")
+        mobile.get_by_role("button", name="Plan my project").click()
+        expect(mobile.get_by_role("heading", name="Project requirements")).to_be_focused()
+        expect(mobile.locator("#project")).to_be_in_viewport()
         action = mobile.get_by_role("button", name="Use in workflow").first.bounding_box()
         assert action and action["x"] >= 0 and action["x"] + action["width"] <= viewport and action["height"] >= 44, action
         if viewport == 390:
@@ -445,7 +459,11 @@ with sync_playwright() as pw:
 
     nojs = browser.new_page(java_script_enabled=False)
     nojs.goto(origin + ROUTE)
-    expect(nojs.get_by_role("heading", name="How Decision Lab works")).to_be_visible()
+    for label in ("How the AI Decision Lab Works", "AI Project Cost Examples", "Pricing Sources and Calculation Methodology"):
+        expect(nojs.get_by_role("heading", name=label)).to_be_visible()
+    expect(nojs.locator("#roi-example")).to_contain_text("60% first-year ROI")
+    nojs.get_by_text("Is AI Decision Lab free?").click()
+    expect(nojs.get_by_text("Yes. The tool is free", exact=False)).to_be_visible()
     expect(nojs.locator("#lab-loading")).to_be_hidden()
     assert nojs.locator("link[rel=canonical]").get_attribute("href") == CANONICAL
     assert len(json.loads(nojs.locator('script[type="application/ld+json"]').text_content())["@graph"]) == 2
@@ -468,7 +486,7 @@ with sync_playwright() as pw:
         baseline_server.shutdown()
     cls = measure_layout(browser)
     print(f"Layout shift cold-load samples {cls}. Deliberate 200 ms edit measured {delayed:.1f} ms and failed the timing gate.")
-    print(f"PASS: Desktop and 320/390/768px, keyboard, report/PDF, import/export/share, separate tool pricing parity. "
-          f"Initial response bodies {initial_bytes:,} bytes, ready within {first:.0f} ms, "
+    print(f"PASS: 320/390/430/768/1024/1440/1920px, keyboard, report/PDF, import/export/share, separate tool pricing parity. "
+          f"Initial response bodies {initial_bytes:,} bytes, ready within {first:.0f} ms, desktop lab LCP {lcp:.0f} ms, "
           f"edit median {median(timings):.1f} ms, max {max(timings):.1f} ms. "
           f"axe {'executed' if AXE else 'skipped'}.")

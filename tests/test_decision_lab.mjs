@@ -371,3 +371,26 @@ assert.ok(!routes.some(item=>item.name === "Economy + premium"));
 near(routes.find(item=>item.name === "Primary + fallback").result.total.monthly,1500);
 near(routes.find(item=>item.name === "Multi-stage workflow").result.total.monthly,4500);
 console.log("PASS: P0 storage, native pricing and graph capacity, plus review, tiered dates, ROI, explicit optimization and measurement fixtures.");
+
+// Independently specified assumed rates used by the static worked examples.
+const exampleQuote = node => ({ok: true, total: {routine: 0.001, specialist: 0.006,
+  embed: 0.0001, generate: 0.004}[node.modelId]});
+const exampleTask = {...base, requests: 100000};
+near(simulate(single(exampleTask, "specialist"), exampleQuote, reviewCost).variable, 600);
+near(simulate(routed(exampleTask, "routine", "specialist", 0.2, "model", "router", 0.0002), exampleQuote, reviewCost).variable, 220);
+const rag = {requests: 20000, nodes: [source, makeNode("embed", "embedding", "embed"), makeNode("answer", "model", "generate")],
+  edges: [e("source", "embed"), e("embed", "answer")]};
+near(simulate(rag, exampleQuote, reviewCost).variable + 45, 127);
+const hardwareHours = 200;
+const localCalls = 3000000;
+const devices = Math.ceil(localCalls / (3600 * hardwareHours * 2.5));
+assert.equal(devices, 2);
+assert.equal(devices * 250 + 100, 600);
+near(localCalls * 0.0003, 900);
+const invoice = summarize({requests: 10000, completion: 1, acceptance: 0.8, valuePerAccepted: 0.3,
+  variable: 0, fixed: 1200, implementation: 3600});
+near(invoice.monthlyValue, 2400);
+near(invoice.firstYear, 18000);
+near(invoice.payback, 3);
+near(invoice.roi, 60);
+console.log("PASS: four public Decision Lab worked examples.");
