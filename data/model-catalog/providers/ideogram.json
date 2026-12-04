@@ -17,7 +17,7 @@
       "positioning": "Ideogram 4.0 high-quality image creation with detailed prompt control, brand-style typography, designs and creative editing.",
       "notes": [
         "Ideogram API lists $0.03 per image for Ideogram 4.0 Turbo generation. DEFAULT is $0.06 and QUALITY $0.10 per image. This catalog rate is TURBO ONLY; changing speed or editing endpoints changes price.",
-        "Provider's canonical API endpoint is POST /v1/ideogram-v4/generate. Rendering_speed=FLASH is currently not accepted at this version; Turbo, Default and Quality are the published modes.",
+        "The v2 generation endpoint is POST /v2/image/generate/ideogram-4. The v1 endpoint has a documented successor. Turbo, Default and Quality are the documented v2 speed modes.",
         "Prices apply to single generated output images; custom models, special output resolutions and other operations may have distinct rates.",
         "Supported high-resolution and transparent-background variants have separate endpoints and settings."
       ],
@@ -53,7 +53,9 @@
       "page_template": "catalog-reference",
       "official_sources": [
         "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
-        "https://ideogram.ai/pricing/"
+        "https://ideogram.ai/pricing/",
+        "https://developer.ideogram.ai/v2/ideogram-api/models.md",
+        "https://ideogram.ai/api-pricing"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -97,7 +99,7 @@
       "positioning": "Ideogram's established 3.0 image generation/editing model for design, accurate typography, character references and remix workflows.",
       "notes": [
         "Ideogram 3.0 API TURBO output costs $0.03 per image. DEFAULT $0.06, QUALITY $0.09. Prices vary further for character reference and editing endpoints.",
-        "Native official API endpoint is POST /v1/ideogram-v3/generate; provider documentation describes the model as a prior stable generation relative to Ideogram 4.0.",
+        "The v2 generation endpoint is POST /v2/image/generate/ideogram-3. The v1 endpoint has a documented successor.",
         "Do not compare one per-image Turbo rate against an image-token or high-quality-output rate as if the configurations were equal."
       ],
       "pricing": {
@@ -132,7 +134,9 @@
       "page_template": "catalog-reference",
       "official_sources": [
         "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v3",
-        "https://ideogram.ai/pricing/"
+        "https://ideogram.ai/pricing/",
+        "https://developer.ideogram.ai/v2/ideogram-api/models.md",
+        "https://ideogram.ai/api-pricing"
       ],
       "provenance": {
         "verified_at": "2026-10-12",

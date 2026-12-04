@@ -677,64 +677,23 @@
       ]
     },
     "gemini-omni-1-1-flash": {
-      "title": "Omni Flash 1.1: corrected serving limits and December migration",
-      "text": "Google specifies 131,072 input tokens and 65,536 output tokens, with 3–10-second video output for Omni 1.1. Starting December 3, 2026 requests to its ID route to Omni 1.2 Flash and use its billing: $1.50 per million text/image/video input tokens, $9 per million text output tokens and $12 per million video output tokens (approximately $0.07/second for 720p). The $17.50 video output rate applies before the switch. Omni 1.2 supports up to 15 seconds of video; verify feature-specific duration limits and media handling before migrating.",
+      "title": "Omni Flash 1.1 specifications and automatic routing to 1.2",
+      "text": "Omni 1.1 Flash historically supported 3–10-second clips, 131,072 input tokens and 65,536 output tokens. Since December 3, 2026, requests to gemini-omni-1.1-flash run on gemini-omni-1.2-flash, which supports up to 15 seconds for generation or conversational editing. Frame interpolation and each extension turn have a 10-second limit. The current Standard rates are $1.50 per million text, image or video input tokens, $9 per million text output tokens and $12 per million video output tokens (about $0.07 per video second at 720p). The $17.50 video rate applied to Omni 1.1 before the switch.",
       "sources": [
         [
-          "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
-          "Official model card"
+          "https://aistudio.google.com/docs/models/gemini-omni-flash",
+          "Gemini Omni Flash model card"
         ],
         [
-          "https://ai.google.dev/gemini-api/docs/deprecations",
-          "Official lifecycle schedule"
+          "https://aistudio.google.com/docs/changelog#11-05-2026",
+          "Google release and routing notes"
         ],
         [
-          "https://ai.google.dev/gemini-api/docs/pricing",
-          "Official pricing"
+          "https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash",
+          "Gemini API pricing"
         ]
       ],
-      "replacements": [
-        [
-          "Google stable multimodal conversational video-generation and editing model with video extension, upscaling and iteration through the Interactions API.",
-          "Google's previous-generation conversational video model; scheduled to route to Omni 1.2 Flash on December 3, 2026."
-        ],
-        [
-          "Standard paid Gemini API input rate is $1.50 per 1 million input tokens across text/image/video/audio. Generated VIDEO output is $17.50 per 1 million VIDEO tokens; text output, when applicable, is $9.00 per 1 million text tokens.",
-          "Through December 2, Omni 1.1 Standard text/image/video input is $1.50 per million tokens; video output is $17.50 and text output $9 per million tokens. From December 3, routed requests use Omni 1.2's $12 video output rate."
-        ],
-        [
-          "Supports 3–10-second video output; video edit/extension inputs are limited to 10 seconds. The 1,048,576 context token window describes input capacity, not an output-video token quota.",
-          "Omni 1.1 supports 3–10-second video output and up to 10-second video edit/extension inputs. Its serving limits are 131,072 input and 65,536 output tokens, distinct from video duration."
-        ],
-        [
-          "Use provider-native ID gemini-omni-1.1-flash; Gemini Omni Flash is the product name. Text-only cost calculator disabled for mixed video/media pricing.",
-          "Use gemini-omni-1.2-flash for new integrations; the 1.1 identifier routes to 1.2 from December 3. Text-only calculator remains disabled."
-        ],
-        [
-          "Google documents a 1,048,576-token context window.",
-          "Google documents a 131,072-token input limit and 65,536-token output limit."
-        ],
-        [
-          "<strong>2026-10-12</strong><span>last verified</span>",
-          "<strong>2026-11-24</strong><span>last verified</span>"
-        ],
-        [
-          "<strong>1,048,576</strong>",
-          "<strong>131,072</strong>"
-        ],
-        [
-          "<strong>Not published</strong><span>max output</span>",
-          "<strong>65,536</strong><span>max output</span>"
-        ],
-        [
-          "<span>MAX OUTPUT</span><strong>Not published</strong>",
-          "<span>MAX OUTPUT</span><strong>65,536</strong>"
-        ],
-        [
-          "<strong>1,048,576</strong><span>context tokens</span>",
-          "<strong>131,072</strong><span>context tokens</span>"
-        ]
-      ]
+      "date": "2026-12-04"
     },
     "gemini-3-8-live": {
       "title": "Live API migration and per-query grounding billing",
@@ -1832,6 +1791,154 @@
         ]
       ],
       "replacements": []
+    }
+  },
+  "lifecycle": {
+    "omni-and-kling": {
+      "date": "2026-12-04",
+      "title": "Gemini Omni 1.1 requests now run on 1.2 Flash",
+      "text": "Since December 3, 2026, Google has routed gemini-omni-1.1-flash API requests to gemini-omni-1.2-flash at 1.2 rates. The routed model supports up to 15 seconds per generation or conversational edit and costs $12 per million video output tokens. Kling released the newer Kling 4.0 video API on October 28, 2026. Its API supports up to 30 seconds in a single generation and requires an eligible resource pack or a positive account balance. The comparison retains the published specifications of Omni 1.1 Flash and Kling VIDEO 3.0 under their original model names.",
+      "sources": [
+        [
+          "https://aistudio.google.com/docs/changelog#11-05-2026",
+          "Google release and routing notes"
+        ],
+        [
+          "https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash",
+          "Gemini API pricing"
+        ],
+        [
+          "https://kling.ai/document-api/updates/api",
+          "Kling API release notes"
+        ],
+        [
+          "https://kling.ai/document-api/api/usage-guide/kling-4-0",
+          "Kling 4.0 API access"
+        ],
+        [
+          "https://kling.ai/dev/pricing?scrollTo=video-package",
+          "Kling developer API pricing"
+        ]
+      ],
+      "routes": [
+        "compare/gemini-omni-flash-vs-kling-3-0"
+      ]
+    },
+    "kling": {
+      "date": "2026-12-04",
+      "title": "Kling 4.0 video API is available",
+      "text": "Kling released its newer Kling 4.0 video API on October 28, 2026. It supports up to 30 seconds in a single generation and requires an eligible resource pack or a positive account balance. The model-specific specifications and credit examples here refer to Kling VIDEO 3.0.",
+      "sources": [
+        [
+          "https://kling.ai/document-api/updates/api",
+          "Kling API release notes"
+        ],
+        [
+          "https://kling.ai/document-api/api/usage-guide/kling-4-0",
+          "Kling 4.0 API access"
+        ],
+        [
+          "https://kling.ai/dev/pricing?scrollTo=video-package",
+          "Kling developer API pricing"
+        ]
+      ],
+      "routes": [
+        "compare/kling-3-0-vs-seedance-2-0",
+        "compare/runway-gen-4-5-vs-kling-3-0",
+        "models/kling-3-0",
+        "providers/kling-ai"
+      ]
+    },
+    "ideogram": {
+      "date": "2026-12-04",
+      "title": "Ideogram 4.5 and 4.6 are available in the v2 API",
+      "text": "Ideogram lists 4.6 (ideogram-4-6) as its newest generation model and also offers 4.5 (ideogram-4-5). The v2 API still lists separate generation routes for Ideogram 4.0 (ideogram-4) and 3.0 (ideogram-3). The 4.0 and 3.0 specifications and rates apply to those versions.",
+      "sources": [
+        [
+          "https://developer.ideogram.ai/v2/ideogram-api/models.md",
+          "Ideogram v2 model catalog"
+        ],
+        [
+          "https://ideogram.ai/api-pricing",
+          "Ideogram API pricing"
+        ]
+      ],
+      "routes": [
+        "compare/ideogram-4-vs-ideogram-3",
+        "models/ideogram-v4",
+        "models/ideogram-v3",
+        "providers/ideogram"
+      ]
+    },
+    "flux": {
+      "date": "2026-12-04",
+      "title": "FLUX 3 availability depends on the release",
+      "text": "Black Forest Labs announced FLUX 3 in early access on July 23, 2026. The initial text- and image-to-video release became generally available through the BFL API and select partners on August 4. FLUX 3 Image is available via the BFL API. FLUX 3 Image Klein is available as open weights and via the BFL API. FLUX 3.1 Image became available in Image Studio and the BFL API on December 3. BFL still supports FLUX.2 for production image generation and editing.",
+      "sources": [
+        [
+          "https://bfl.ai/blog/flux-3",
+          "FLUX 3 early-access announcement"
+        ],
+        [
+          "https://bfl.ai/blog/flux-3-video",
+          "FLUX 3 Video general availability"
+        ],
+        [
+          "https://bfl.ai/models/flux-3-image/",
+          "FLUX 3 Image access"
+        ],
+        [
+          "https://bfl.ai/blog/flux-3-image-klein",
+          "FLUX 3 Image Klein access"
+        ],
+        [
+          "https://bfl.ai/blog/flux-3-1",
+          "FLUX 3.1 Image release"
+        ],
+        [
+          "https://docs.bfl.ai/quick_start/introduction",
+          "Current FLUX.2 support"
+        ]
+      ],
+      "routes": [
+        "compare/flux-2-max-vs-nano-banana-pro",
+        "compare/flux-2-pro-vs-flux-2-klein-9b",
+        "compare/stable-image-ultra-vs-flux-2-pro",
+        "models/flux-2-max",
+        "models/flux-2-pro",
+        "models/flux-2-klein-9b",
+        "providers/black-forest-labs"
+      ]
+    },
+    "meta": {
+      "date": "2026-12-04",
+      "title": "Meta’s current Muse lineup and Llama 4 weights",
+      "text": "Meta Model API lists Muse Wonder (preview), Muse Spark and Muse Ember for reasoning, coding and agentic work. It also lists Muse Image and Muse Voice Transcribe. Meta documents Muse Glimmer and Muse Spark Open as open-weight releases. Llama 4 Scout and Maverick remain listed for download under the Llama 4 Community License. Their published specifications and benchmark results are checkpoint-specific.",
+      "sources": [
+        [
+          "https://dev.meta.ai/docs/models.md",
+          "Meta Model API lineup"
+        ],
+        [
+          "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "Meta’s Scout checkpoint"
+        ],
+        [
+          "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+          "Meta’s Maverick checkpoint"
+        ],
+        [
+          "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE",
+          "Llama 4 Community License"
+        ]
+      ],
+      "routes": [
+        "compare/llama-4-scout-vs-llama-4-maverick",
+        "compare/llama-4-maverick-vs-gemini-3-8-flash",
+        "models/llama-4-scout",
+        "models/llama-4-maverick",
+        "providers/meta"
+      ]
     }
   }
 }

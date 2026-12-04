@@ -3314,9 +3314,9 @@
       }
     },
     "kling-3.0": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_ead2f63aed16dc37b6dc",
-      "snapshot_hash": "d1e4b15f7ae440eb3e6b8f7b3877f81fe1598b83966bea7b62016843385123db",
+      "last_event_verified_at": "2026-12-04",
+      "last_event_id": "evt_ba251857e581921e0860",
+      "snapshot_hash": "ff90472163b3b68795537c0f7353398a02346ba893baedf0d2940580734c9027",
       "snapshot": {
         "provider": "Kling AI",
         "family": "Kling VIDEO",
@@ -3335,7 +3335,8 @@
             "audio"
           ]
         },
-        "pricing": {}
+        "pricing": {},
+        "availability": "Kling VIDEO 3.0 remains API-documented. Kling 4.0, the newer video model, became available through the Kling API on October 28, 2026."
       }
     },
     "eleven_v4": {
@@ -3419,9 +3420,9 @@
       }
     },
     "gemini-omni-1.1-flash": {
-      "last_event_verified_at": "2026-11-24",
-      "last_event_id": "evt_5c989f32149bf7d58bd2",
-      "snapshot_hash": "d6b29b9f39a1dcae1ced0ecf2b11bc6533c0ac9ffebcd1df97d6c8867744fc91",
+      "last_event_verified_at": "2026-12-04",
+      "last_event_id": "evt_38de805dca6aab17ee42",
+      "snapshot_hash": "6f39c9275eedd0a4e0a9b0bf404f714f8511645cf5df37ca40ce2fac1f8e500a",
       "snapshot": {
         "provider": "Google",
         "family": "Gemini Omni",
@@ -3455,7 +3456,8 @@
               "output": 12
             }
           ]
-        }
+        },
+        "availability": "Since December 3, 2026, API requests route to gemini-omni-1.2-flash at 1.2 rates ($12 per million video output tokens)."
       }
     },
     "gpt-image-2.5-flare": {
@@ -12654,7 +12656,43 @@
       ],
       "event_id": "evt_7d82ba4357cb97a7a997",
       "event_hash": "7d82ba4357cb97a7a997cfaad13074a22652ca7addf43e65ea7e9347545fd5ef"
+    },
+    {
+      "sequence": 133,
+      "type": "model_changed",
+      "model_id": "gemini-omni-1.1-flash",
+      "verified_at": "2026-12-04",
+      "previous_event_hash": "7d82ba4357cb97a7a997cfaad13074a22652ca7addf43e65ea7e9347545fd5ef",
+      "changes": [
+        {
+          "field": "availability",
+          "change_type": "availability_change",
+          "before": null,
+          "after": "Since December 3, 2026, API requests route to gemini-omni-1.2-flash at 1.2 rates ($12 per million video output tokens).",
+          "source_url": "https://aistudio.google.com/docs/changelog#11-05-2026"
+        }
+      ],
+      "event_id": "evt_38de805dca6aab17ee42",
+      "event_hash": "38de805dca6aab17ee42c71fb98417f06f6b9cf2451b96339906b02874220c0b"
+    },
+    {
+      "sequence": 134,
+      "type": "model_changed",
+      "model_id": "kling-3.0",
+      "verified_at": "2026-12-04",
+      "previous_event_hash": "38de805dca6aab17ee42c71fb98417f06f6b9cf2451b96339906b02874220c0b",
+      "changes": [
+        {
+          "field": "availability",
+          "change_type": "availability_change",
+          "before": null,
+          "after": "Kling VIDEO 3.0 remains API-documented. Kling 4.0, the newer video model, became available through the Kling API on October 28, 2026.",
+          "source_url": "https://kling.ai/document-api/updates/api"
+        }
+      ],
+      "event_id": "evt_ba251857e581921e0860",
+      "event_hash": "ba251857e581921e0860868e1b1e21d889c7a78feb4ae77b5d974122cdb0ff4e"
     }
   ],
-  "chain_head": "7d82ba4357cb97a7a997cfaad13074a22652ca7addf43e65ea7e9347545fd5ef"
+  "chain_head": "ba251857e581921e0860868e1b1e21d889c7a78feb4ae77b5d974122cdb0ff4e"
 }

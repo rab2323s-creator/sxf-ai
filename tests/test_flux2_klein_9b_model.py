@@ -38,9 +38,11 @@ def verify(page: str) -> None:
     obj = json.loads(schema.group(1))
     assert obj["@context"] == "https://schema.org"
     article = next(x for x in obj["@graph"] if x["@type"] == "TechArticle")
-    update = load_register(ROOT)["updates"]["flux-2-klein-9b"]
-    assert article["dateModified"] == update["date"]
-    assert all(url in article["citation"] for url, _ in update["sources"])
+    register = load_register(ROOT)
+    update = register["updates"]["flux-2-klein-9b"]
+    lifecycle = register["lifecycle"]["flux"]
+    assert article["dateModified"] == max(update["date"], lifecycle["date"])
+    assert all(url in article["citation"] for url, _ in update["sources"] + lifecycle["sources"])
     assert article["mainEntityOfPage"]["@id"] == URL
     assert len(article["citation"]) >= 5
     faq = next(x for x in obj["@graph"] if x["@type"] == "FAQPage")

@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="Kling VIDEO 3.0 — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="Kling VIDEO 3.0 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Kling AI sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/kling-3-0/#article","headline":"Kling VIDEO 3.0 — API Specs, Context & Pricing","description":"Kling VIDEO 3.0 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Kling AI sources.","url":"https://sxf.si/models/kling-3-0/","dateModified":"2026-10-12","about":{"@type":"Thing","name":"Kling VIDEO 3.0"},"citation":["https://kling.ai/document-api/apiReference/model/textToVideo","https://kling.ai/quickstart/klingai-video-3-model-user-guide","https://kling.ai/blog/kling-video-3-0-credit-cost-guide"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Kling VIDEO 3.0","item":"https://sxf.si/models/kling-3-0/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/kling-3-0/#article","headline":"Kling VIDEO 3.0 — API Specs, Context & Pricing","description":"Kling VIDEO 3.0 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Kling AI sources.","url":"https://sxf.si/models/kling-3-0/","dateModified":"2026-12-04","about":{"@type":"Thing","name":"Kling VIDEO 3.0"},"citation":["https://kling.ai/document-api/apiReference/model/textToVideo","https://kling.ai/quickstart/klingai-video-3-model-user-guide","https://kling.ai/blog/kling-video-3-0-credit-cost-guide","https://kling.ai/document-api/updates/api","https://kling.ai/document-api/api/usage-guide/kling-4-0","https://kling.ai/document-api/productBilling/billingMethod","https://kling.ai/dev/pricing?scrollTo=video-package"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Kling VIDEO 3.0","item":"https://sxf.si/models/kling-3-0/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -38,13 +38,14 @@
         <nav class="intel-breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>Kling VIDEO 3.0</span></nav>
         <p class="eyebrow">MODEL REFERENCE / KLING AI</p>
         <h1>Kling VIDEO 3.0<br><span>verified model reference.</span></h1>
-        <p>Kling AI video generation model supporting text-to-video, image-to-video, multis-shot storyboards, character element references and optional native audio.</p>
+        <p>Kling AI video generation model supporting text-to-video, image-to-video, multi-shot storyboards, character element references and optional native audio.</p>
         <div class="collection-stats">
           <div><strong>Not published</strong><span>context not published</span></div>
           <div><strong>Not published</strong><span>max output</span></div>
-          <div><strong>2026-10-12</strong><span>last verified</span></div>
+          <div><strong>2026-12-04</strong><span>last verified</span></div>
         </div>
       </section>
+<section class="shell model-deep-section" id="sxf-model-lifecycle" data-model-lifecycle="kling"><div class="model-section-head"><p class="eyebrow">MODEL LIFECYCLE · 2026-12-04</p><h2>Kling 4.0 video API is available</h2><p>Kling released its newer Kling 4.0 video API on October 28, 2026. It supports up to 30 seconds in a single generation and requires an eligible resource pack or a positive account balance. The model-specific specifications and credit examples here refer to Kling VIDEO 3.0.</p></div><p class="reference-note">Primary sources: <a href="https://kling.ai/document-api/updates/api" target="_blank" rel="noopener noreferrer">Kling API release notes</a> · <a href="https://kling.ai/document-api/api/usage-guide/kling-4-0" target="_blank" rel="noopener noreferrer">Kling 4.0 API access</a> · <a href="https://kling.ai/dev/pricing?scrollTo=video-package" target="_blank" rel="noopener noreferrer">Kling developer API pricing</a></p></section>
 
       <section class="model-reference model-reference-deep shell">
         <div class="model-reference-intro">
@@ -58,7 +59,7 @@
             <div><span>CONTEXT WINDOW</span><strong>Not published</strong></div>
             <div><span>MAX OUTPUT</span><strong>Not published</strong></div>
             <div><span>KNOWLEDGE CUTOFF</span><strong>Not published</strong></div>
-            <div><span>STANDARD RATE</span><strong>Not published</strong><small>per generation task (official credits vary by second, resolution and audio)</small></div>
+            <div><span>STANDARD RATE</span><strong>Not published</strong><small>per generation task, metered in API units by output seconds, resolution and audio</small></div>
             <div><span>OUTPUT RATE</span><strong>—</strong><small>not-published</small></div>
           </div>
         </div>
@@ -80,7 +81,7 @@
           </div>
         </section>
 
-        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>The official developer API provides /text-to-video/kling-3.0 and supports both 720p/1080p/4K video settings; product and developer-plan access or pricing may differ.</p></div><div><span>02</span><p>Official creative product reference pricing: 720p without native audio 6 Credits/second, 720p with audio 9 Credits/second; 1080p without audio 8 Credits/second, 1080p with audio 12 Credits/second. Voice control adds 2 Credits/second. These are product CREDITS, not USD.</p></div><div><span>03</span><p>An exact public Standard USD-denominated developer API rate was not established from the official references. No credit-to-USD conversion is asserted and no flat USD rate is published in SXF.</p></div><div><span>04</span><p>Duration is documented as 3–15 seconds in the official user guide. Video output is not a token-generation output limit; no artificial context window or max_output tokens are claimed.</p></div><div><span>05</span><p>Reference credit rates come from Kling AI&#x27;s consumer-facing creative plan, not a verified USD-denominated developer API tariff.</p></div></div></section>
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Kling’s official developer API bills Kling VIDEO 3.0 by output duration, resolution and audio. At 720p it lists 0.6 units/second without native audio and 0.9 with audio; 1080p rates are 0.8 and 1.2 units/second. Check the API pricing page for the applicable unit package or balance price.</p></div><div><span>02</span><p>Kling’s creator product uses a separate credit schedule. At 720p the creator guide lists 6 credits/second without native audio and 9 with audio; at 1080p it lists 8 and 12 credits/second. Voice control adds 2 creator credits/second.</p></div><div><span>03</span><p>The developer API documents /text-to-video/kling-3.0 and 720p, 1080p and 4K video settings. The creator guide documents a 3–15-second generation range.</p></div></div></section>
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">EXPLORE</p><h2>Keep the model in context.</h2></div>
@@ -93,22 +94,35 @@
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">OFFICIAL SOURCES</p><h2>Verification links.</h2></div>
-          <div class="model-sources"><a href="https://kling.ai/document-api/apiReference/model/textToVideo" target="_blank" rel="noopener noreferrer"><span>kling.ai/document-api/apiReference/model/textToVideo</span><b>↗</b></a><a href="https://kling.ai/quickstart/klingai-video-3-model-user-guide" target="_blank" rel="noopener noreferrer"><span>kling.ai/quickstart/klingai-video-3-model-user-guide</span><b>↗</b></a><a href="https://kling.ai/blog/kling-video-3-0-credit-cost-guide" target="_blank" rel="noopener noreferrer"><span>kling.ai/blog/kling-video-3-0-credit-cost-guide</span><b>↗</b></a></div>
+          <div class="model-sources"><a href="https://kling.ai/document-api/apiReference/model/textToVideo" target="_blank" rel="noopener noreferrer"><span>kling.ai/document-api/apiReference/model/textToVideo</span><b>↗</b></a><a href="https://kling.ai/quickstart/klingai-video-3-model-user-guide" target="_blank" rel="noopener noreferrer"><span>kling.ai/quickstart/klingai-video-3-model-user-guide</span><b>↗</b></a><a href="https://kling.ai/blog/kling-video-3-0-credit-cost-guide" target="_blank" rel="noopener noreferrer"><span>kling.ai/blog/kling-video-3-0-credit-cost-guide</span><b>↗</b></a><a href="https://kling.ai/document-api/updates/api" target="_blank" rel="noopener noreferrer"><span>kling.ai/document-api/updates/api</span><b>↗</b></a><a href="https://kling.ai/document-api/api/usage-guide/kling-4-0" target="_blank" rel="noopener noreferrer"><span>kling.ai/document-api/api/usage-guide/kling-4-0</span><b>↗</b></a><a href="https://kling.ai/document-api/productBilling/billingMethod" target="_blank" rel="noopener noreferrer"><span>kling.ai/document-api/productBilling/billingMethod</span><b>↗</b></a><a href="https://kling.ai/dev/pricing?scrollTo=video-package" target="_blank" rel="noopener noreferrer"><span>kling.ai/dev/pricing</span><b>↗</b></a></div>
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="0" data-change-models="kling-3.0">
-          <div class="change-watch-empty"><div><p class="eyebrow">WHAT CHANGED</p><h2>Kling VIDEO 3.0: what changed.</h2><p>No post-baseline factual changes recorded for Kling VIDEO 3.0 since 2026-10-12.</p></div>
-          <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-12</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div></div>
-        </section>
+      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="kling-3.0">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Kling VIDEO 3.0: what changed.</h2></div><span>1 verified change since 2026-10-12</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_ba251857e581921e0860" data-model-id="kling-3.0">
+              <div class="change-watch-meta"><span>Kling VIDEO 3.0</span><time datetime="2026-12-04">2026-12-04</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="availability_change">
+              <span>Availability</span>
+              <div><del>not listed</del><b>→</b><ins>Kling VIDEO 3.0 remains API-documented. Kling 4.0, the newer video model, became available through the Kling API on October 28, 2026.</ins></div>
+            </div></div>
+              <a href="https://kling.ai/document-api/updates/api" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article></div>
+      <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-12</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div>
+      <div class="compare-live-foot"><span>Only source-backed factual changes enter this view.</span><a href="/data/model-history.json">Open full ledger ↗</a></div>
+    </section>
       <section class="model-history shell" data-model-history data-history-models="kling-3.0">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>Kling VIDEO 3.0 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_ead2f63aed16dc37b6dc" data-model-id="kling-3.0">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_ba251857e581921e0860" data-model-id="kling-3.0">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-04">2026-12-04</time></div>
+              <h3>Kling VIDEO 3.0</h3><p>Availability: not listed → Kling VIDEO 3.0 remains API-documented. Kling 4.0, the newer video model, became available through the Kling API on October 28, 2026.</p>
+              <a href="https://kling.ai/document-api/updates/api" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_ead2f63aed16dc37b6dc" data-model-id="kling-3.0">
               <div class="model-history-meta"><span>BASELINE</span><time datetime="2026-10-12">2026-10-12</time></div>
               <h3>Kling VIDEO 3.0</h3><p>Baseline verified: context not published · Not published max output</p>
               <a href="https://kling.ai/document-api/apiReference/model/textToVideo" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 1 verified event · chain head 7d82ba4357cb…</p>
+      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head ba251857e581…</p>
     </section>
       
     <section class="model-compare-bridge shell" data-model-comparisons="kling-3.0">

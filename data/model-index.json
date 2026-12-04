@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
-  "source_verified": "2026-12-02",
+  "source_verified": "2026-12-04",
   "model_count": 113,
   "provider_count": 21,
   "models": [
@@ -2587,9 +2587,9 @@
       "calculator_eligible": false,
       "pricing_basis": {
         "meter": "requests",
-        "display_unit": "per generation task (official credits vary by second, resolution and audio)"
+        "display_unit": "per generation task, metered in API units by output seconds, resolution and audio"
       },
-      "verified_at": "2026-10-12",
+      "verified_at": "2026-12-04",
       "standard_rate": null
     },
     {
@@ -2685,7 +2685,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million input / VIDEO output tokens (text output separate)"
       },
-      "verified_at": "2026-11-24",
+      "verified_at": "2026-12-04",
       "standard_rate": {
         "input": 1.5,
         "output": 12

@@ -1667,13 +1667,12 @@
           "video"
         ]
       },
-      "positioning": "Google's previous-generation conversational video model; scheduled to route to Omni 1.2 Flash on December 3, 2026.",
+      "positioning": "Google’s previous-generation conversational video model. Its API ID routes to Gemini Omni 1.2 Flash at 1.2 rates.",
       "notes": [
-        "Through December 2, Omni 1.1 Standard text/image/video input is $1.50 per million tokens; video output is $17.50 and text output $9 per million tokens. From December 3, routed requests use Omni 1.2's $12 video output rate.",
-        "Google specifies 5,792 tokens per second of 720p video, equivalent to approximately $0.10/second at the published Standard video-output rate. Other resolutions and input usage alter total cost.",
-        "Omni 1.1 supports 3–10-second video output and up to 10-second video edit/extension inputs. Its serving limits are 131,072 input and 65,536 output tokens, distinct from video duration.",
-        "Use gemini-omni-1.2-flash for new integrations; the 1.1 identifier routes to 1.2 from December 3. Text-only calculator remains disabled.",
-        "Automatic routing and replacement billing scheduled December 3, 2026. Until then $17.50 per million video output tokens applies; routed output costs $12 per million."
+        "Since December 3, 2026, requests to gemini-omni-1.1-flash are served by gemini-omni-1.2-flash. Standard pricing is $1.50 per million text, image or video input tokens, $9 per million text output tokens and $12 per million video output tokens.",
+        "At 720p, Google lists 5,792 video output tokens per second. This is about $0.07 per second on Omni 1.2 Flash before input charges. The historical Omni 1.1 Flash video output rate was $17.50 per million tokens through December 2.",
+        "Omni 1.1 Flash supported 3–10-second video output, 131,072 input tokens and 65,536 output tokens. These token limits are separate from clip duration.",
+        "Omni 1.2 Flash supports 3–15-second video generation and conversational editing. First/last-frame interpolation and each extension turn support 3–10 seconds, with extensions up to 30 seconds in total."
       ],
       "pricing": {
         "standard": [
@@ -1711,10 +1710,12 @@
       "official_sources": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
         "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/deprecations"
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://aistudio.google.com/docs/changelog#11-05-2026",
+        "https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash"
       ],
       "provenance": {
-        "verified_at": "2026-11-24",
+        "verified_at": "2026-12-04",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
@@ -1726,7 +1727,8 @@
           "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
           "access": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
           "lifecycle": "https://ai.google.dev/gemini-api/docs/deprecations",
-          "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash"
+          "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
+          "availability": "https://aistudio.google.com/docs/changelog#11-05-2026"
         }
       },
       "calculator_eligible": false,
@@ -1737,7 +1739,8 @@
       },
       "lifecycle": {
         "status": "deprecated"
-      }
+      },
+      "availability": "Since December 3, 2026, API requests route to gemini-omni-1.2-flash at 1.2 rates ($12 per million video output tokens)."
     },
     {
       "family": "Lyria",

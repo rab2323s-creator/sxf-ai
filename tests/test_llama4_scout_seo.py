@@ -65,8 +65,11 @@ def test_scout() -> None:
     assert article["mainEntityOfPage"]["@id"] == URL
     register = load_register(ROOT)
     update = register["updates"]["llama-4-scout"]
-    assert article["dateModified"] == update.get("date", register["date"])
-    expected_citations = dict.fromkeys([*editorial.SOURCES, *(url for url, _ in update["sources"])])
+    lifecycle = register["lifecycle"]["meta"]
+    assert article["dateModified"] == max(update.get("date", register["date"]), lifecycle["date"])
+    expected_citations = dict.fromkeys([
+        *editorial.SOURCES, *(url for url, _ in update["sources"] + lifecycle["sources"]),
+    ])
     assert article["citation"] == list(expected_citations)
     assert len(faq["mainEntity"]) == 8
 

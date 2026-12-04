@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -47,6 +48,33 @@ def main():
         stripped = re.sub(r'<section\b[^>]*' + re.escape(marker) + r'[^>]*>.*?</section>', '', page, count=1, flags=re.S)
         rebuilt = apply_update(stripped, slug, row, stamp)
         assert rebuilt.count(marker) == 1, slug
+    lifecycle_routes = set()
+    for slug, row in register["lifecycle"].items():
+        marker = f'data-model-lifecycle="{slug}"'
+        for route in row["routes"]:
+            assert route not in lifecycle_routes, route
+            lifecycle_routes.add(route)
+            page = (ROOT / route / "index.html").read_text(encoding="utf-8")
+            assert page.count(marker) == 1 and marker in page.split("</section>", 2)[1], route
+            assert apply_update(page, slug, row, row["date"], lifecycle=True) == page, route
+
+    for pair in ("gemini-omni-flash-vs-kling-3-0", "ideogram-4-vs-ideogram-3"):
+        page = (ROOT / "compare" / pair / "index.html").read_text(encoding="utf-8")
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])["@graph"]
+        faq = next(node for node in graph if node["@type"] == "FAQPage")
+        visible = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', page)
+        assert [(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]] == [
+            (unescape(question), unescape(answer)) for question, answer in visible
+        ], pair
+
+    page = (ROOT / "compare/gemini-omni-flash-vs-kling-3-0/index.html").read_text(encoding="utf-8")
+    assert 'data-model-ids="gemini-omni-1.1-flash,kling-3.0"' in page
+    assert "Gemini API video output / MTok</dt><dd>$12.00" in page
+    assert "3–15 seconds on 1.2 (historically 3–10 seconds on 1.1)" in page
+    assert "historical Omni 1.1 Flash rate was $17.50" in page
+    assert "720p developer API</dt><dd>0.6 units/s without native audio" in page
+    assert "720p creator product</dt><dd>6 credits/s without native audio" in page
+    assert '<section class="compare-v2-decisions shell"' in page
     # Partial catalog rebuilds run before the guarded full site build.
     for slug, expected in (
         ("gemini-3-8-flash-tts", "Editorial source check: November 24, 2026."),

@@ -20,27 +20,30 @@ def load_register(root=ROOT):
     return json.loads((Path(root) / REGISTER.relative_to(ROOT)).read_text(encoding="utf-8"))
 
 
-def update_fragment(slug, row, stamp):
+def update_fragment(slug, row, stamp, *, lifecycle=False):
     sources = " · ".join(
         f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
         for url, label in row["sources"]
     )
+    section = "model-lifecycle" if lifecycle else "verified-model-update"
+    label = "MODEL LIFECYCLE" if lifecycle else "SOURCE-VERIFIED EDITORIAL UPDATE"
     return (
-        f'<section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="{slug}">'
-        f'<div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · {stamp}</p>'
+        f'<section class="shell model-deep-section" id="sxf-{section}" data-{section}="{slug}">'
+        f'<div class="model-section-head"><p class="eyebrow">{label} · {stamp}</p>'
         f'<h2>{escape(row["title"])}</h2><p>{escape(row["text"])}</p></div>'
         f'<p class="reference-note">Primary sources: {sources}</p></section>'
     )
 
 
-def apply_update(page, slug, row, stamp):
+def apply_update(page, slug, row, stamp, *, lifecycle=False):
     for old, new in row.get("replacements", []):
         page = page.replace(old, new)
         escaped = escape(old)
         if escaped != old:
             page = page.replace(escaped, escape(new))
-    marker = f'data-verified-model-update="{slug}"'
-    fragment = update_fragment(slug, row, stamp)
+    section = "model-lifecycle" if lifecycle else "verified-model-update"
+    marker = f'data-{section}="{slug}"'
+    fragment = update_fragment(slug, row, stamp, lifecycle=lifecycle)
     if marker in page:
         pattern = re.compile(r'<section\b[^>]*' + re.escape(marker) + r'[^>]*>.*?</section>', re.S)
         page, count = pattern.subn(lambda _: fragment, page)
@@ -80,3 +83,10 @@ def apply_verified_model_updates(root=ROOT):
         after = apply_update(before, slug, row, row.get("date", register["date"]))
         if after != before:
             path.write_text(after, encoding="utf-8")
+    for slug, row in register.get("lifecycle", {}).items():
+        for route in row["routes"]:
+            path = root / route / "index.html"
+            before = path.read_text(encoding="utf-8")
+            after = apply_update(before, slug, row, row["date"], lifecycle=True)
+            if after != before:
+                path.write_text(after, encoding="utf-8")

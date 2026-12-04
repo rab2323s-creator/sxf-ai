@@ -1496,7 +1496,7 @@ def comparison_price_text(model_id, on_date=None):
     return f'{catalog_price_label(price["input"])}/{catalog_price_label(price["output"])}'
 
 
-def compare_live_facts_html(model_ids):
+def compare_live_facts_html(model_ids, video_facts=None):
     verified = MODEL_PRICING_CATALOG["source_verified"]
     cards = []
     for model_id in model_ids:
@@ -1508,6 +1508,22 @@ def compare_live_facts_html(model_ids):
         input_price = catalog_price_label(price["input"]) if price else ("See native rates" if specialist else "Not published")
         cached_price = catalog_price_label(price.get("cached_input")) if price and price.get("cached_input") is not None else "—"
         output_price = catalog_price_label(price["output"]) if price else ("See native rates" if specialist else "Not published")
+        pricing_facts = [("Input / MTok", input_price), ("Cached / MTok", cached_price), ("Output / MTok", output_price)]
+        if video_facts:
+            video = video_facts[model_id]
+            pricing_facts = [("Single-clip duration", video["duration"])]
+            if video.get("pricing"):
+                pricing_facts.extend(video["pricing"])
+            else:
+                period = catalog_period_for_date(model)
+                pricing_facts.extend((
+                    ("Gemini API input / MTok", catalog_price_label(period["input"])),
+                    ("Gemini API video output / MTok", catalog_price_label(period["output"])),
+                ))
+            pricing_facts.append(("API serving model", video["serving_model"]))
+        pricing_html = "\n                ".join(
+            f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label, value in pricing_facts
+        )
         cards.append(
             f'''<article class="compare-live-card" data-compare-model="{escape(model_id, quote=True)}"
               data-context="{"unknown" if model.get("context_window") is None else int(model["context_window"])}" data-max-output="{escape(str(model.get("max_output")), quote=True)}"
@@ -1517,9 +1533,7 @@ def compare_live_facts_html(model_ids):
               <dl>
                 <div><dt>Context</dt><dd>{"Not published" if model.get("context_window") is None else format(int(model["context_window"]), ",")}</dd></div>
                 <div><dt>Max output</dt><dd>{escape(model_output_label(model))}</dd></div>
-                <div><dt>Input / MTok</dt><dd>{escape(input_price)}</dd></div>
-                <div><dt>Cached / MTok</dt><dd>{escape(cached_price)}</dd></div>
-                <div><dt>Output / MTok</dt><dd>{escape(output_price)}</dd></div>
+                {pricing_html}
                 <div><dt>Input types</dt><dd>{escape(modalities)}</dd></div>
               </dl>
               <div class="compare-live-sources"><a href="{escape(evidence["model_identity"], quote=True)}" target="_blank" rel="noopener noreferrer">Specs ↗</a><a href="{escape(evidence["pricing"], quote=True)}" target="_blank" rel="noopener noreferrer">Pricing status ↗</a></div>
@@ -2470,6 +2484,13 @@ def homepage_change_cards(limit=3, on_date=None):
             price_text = f'{catalog_price_label(input_price)} in · {catalog_price_label(output_price)} out / MTok'
         elif catalog_tiered_global(model):
             price_text = catalog_tiered_short_label(model)
+        elif model.get("availability"):
+            unit = model["pricing_basis"]["display_unit"]
+            active = catalog_period_for_date(model, on_date) or {}
+            if active.get("output") is not None:
+                price_text = f'{catalog_price_label(active["output"])} output · {unit}'
+            else:
+                price_text = unit
         evidence = event.get("evidence", {})
         source = evidence.get("model") or evidence.get("provider") or evidence.get("pricing") or (model.get("official_sources") or [""])[0]
         verified = event.get("verified_at", "")
@@ -2480,6 +2501,10 @@ def homepage_change_cards(limit=3, on_date=None):
         else:
             label = "VERIFIED CHANGE"
             change_text = "Verified model facts changed"
+            availability = next((change for change in event.get("changes", []) if change["field"] == "availability"), None)
+            if availability:
+                source = availability["source_url"]
+                change_text = availability["after"]
 
         cards.append(f'''<article class="change-card">
           <div class="change-card-top"><span>{escape(label)}</span><small>{escape(provider)}</small></div>
@@ -10051,11 +10076,15 @@ def generic_comparison_page_html(comparison):
             related_html=related_html, verified=verified,
         )
 
-    faq = [
+    faq = comparison.get("faq") or [
         (f'Which has the larger context window: {left["model"]} or {right["model"]}?', compare_decision_items(model_ids)[0][1] if decision_items else "See the verified facts table."),
         (f'Which is cheaper: {left["model"]} or {right["model"]}?', next((text for label, text in decision_items if label == "Direct token cost"), "A directly comparable paid token rate is not available for both models.")),
         ("Does SXF declare an overall winner?", "No. This page compares source-backed specifications and economics. Quality, latency and task success require workload-specific evaluation evidence."),
     ]
+    video_facts = comparison.get("video_facts")
+    pricing_summary = comparison.get("pricing_summary") or (
+        f'{comparison_price_text(left["model_id"])} · {comparison_price_text(right["model_id"])}'
+    )
     schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -10103,14 +10132,14 @@ def generic_comparison_page_html(comparison):
         <div class="comparison-meta">
           <div><span>PROVIDERS</span><strong>{escape(left["provider"])} · {escape(right["provider"])}</strong></div>
           <div><span>CONTEXT</span><strong>{"Not published" if left.get("context_window") is None else f'{left["context_window"]:,}'} · {"Not published" if right.get("context_window") is None else f'{right["context_window"]:,}'}</strong></div>
-          <div><span>PRICING</span><strong>{escape(comparison_price_text(left["model_id"]))} · {escape(comparison_price_text(right["model_id"]))}</strong></div>
+          <div><span>PRICING</span><strong>{escape(pricing_summary)}</strong></div>
         </div>
       </section>
-      {compare_live_facts_html(model_ids)}
+      {compare_live_facts_html(model_ids, video_facts)}
       {specialist_html}
       {scout_guide_link}
 
-      <section class="compare-v2-decisions shell>
+      <section class="compare-v2-decisions shell">
         <div class="intel-section-head"><div><p class="eyebrow">DECISION FACTORS</p><h2>What materially changes the choice.</h2></div><span>No synthetic winner score</span></div>
         <div class="compare-v2-decision-grid">{decisions_html}</div>
       </section>

@@ -413,7 +413,7 @@
         },
         {
           "title": "Pricing is not directly interchangeable",
-          "detail": "Kling's product guide publishes Credits per generated second (e.g. 6 Credits/s for 720p without audio), while BytePlus publishes Seedance 2.0 USD per million metered service tokens, varying with resolution and video inputs. No universal USD-per-video winner can be calculated."
+          "detail": "Kling’s developer API lists units per output second by resolution and audio (0.6 units/s at 720p without native audio). Its creator guide lists a separate 6 credits/s for the same configuration. BytePlus publishes Seedance 2.0 USD per million metered service tokens, varying by resolution and video input."
         },
         {
           "title": "Official API availability",
@@ -507,7 +507,7 @@
       ],
       "title": "Gemini Omni Flash vs Kling VIDEO 3.0",
       "kicker": "Video generation and editing",
-      "summary": "Compare Google conversational video editing and Kling narrative video generation on input modes, video duration and incompatible per-token versus credit pricing.",
+      "summary": "Compare Gemini Omni Flash and Kling VIDEO 3.0, with current Omni 1.2 billing and duration, the Kling 4.0 release, and specifications for the original versions.",
       "tags": [
         "google",
         "kling",
@@ -518,21 +518,64 @@
       "indexable": true,
       "specialist_factors": [
         {
-          "title": "Conversational editing",
-          "detail": "Gemini Omni 1.1 Flash supports iterative video editing and extensions via Google Interactions API; Kling VIDEO 3.0 emphasizes creative text/image-to-video, multi-shot sequencing and optional audio."
+          "title": "Editing and generation",
+          "detail": "For a new Gemini API integration, use gemini-omni-1.2-flash for conversational editing. Kling VIDEO 3.0 supports text- and image-to-video, multi-shot sequencing and native audio."
         },
         {
-          "title": "Published duration",
-          "detail": "Gemini Omni Flash supports 3–10 seconds of video output, while Kling 3.0 product documentation references 3–15 seconds for supported modes. Actual constraints depend on configuration."
+          "title": "Clip length by mode",
+          "detail": "Omni 1.2 Flash generates or conversationally edits clips up to 15 seconds. First/last-frame interpolation and single extension turns are limited to 10 seconds. Kling VIDEO 3.0 supports up to 15 seconds in its documented generation modes."
         },
         {
-          "title": "Do not compare unlike rates",
-          "detail": "Gemini Omni quotes $17.50 per 1M video output tokens (about $0.10/sec at 720p) and separate input costs; Kling publishes consumer-plan Credits/second but not a verified equivalent USD API rate."
+          "title": "Output billing",
+          "detail": "Omni 1.2 Flash charges $12 per million video output tokens, about $0.07 per second at 720p before input charges. The historical Omni 1.1 Flash rate was $17.50 per million video output tokens. Kling’s developer API quotes units per video second by resolution and audio, and its creator product has a separate credit schedule."
         },
         {
-          "title": "Best evaluation",
-          "detail": "Compare storyboard consistency, editability, motion, sound and total clip cost on identical workflow settings."
+          "title": "Evaluate the versions you plan to use",
+          "detail": "Test storyboard consistency, editability, motion, audio and total clip cost on matched workflows. Keep results for Omni 1.1 Flash and Kling VIDEO 3.0 attached to their original versions."
         }
+      ],
+      "pricing_summary": "Gemini API tokens · Kling API units",
+      "video_facts": {
+        "gemini-omni-1.1-flash": {
+          "duration": "3–15 seconds on 1.2 (historically 3–10 seconds on 1.1)",
+          "serving_model": "gemini-omni-1.2-flash via automatic routing"
+        },
+        "kling-3.0": {
+          "duration": "3–15 seconds on VIDEO 3.0",
+          "serving_model": "kling-3.0",
+          "pricing": [
+            [
+              "720p developer API",
+              "0.6 units/s without native audio · 0.9 units/s with native audio"
+            ],
+            [
+              "720p creator product",
+              "6 credits/s without native audio · 9 credits/s with native audio"
+            ]
+          ]
+        }
+      },
+      "faq": [
+        [
+          "What happens to Gemini Omni 1.1 Flash API requests?",
+          "Since December 3, 2026, gemini-omni-1.1-flash requests have run on gemini-omni-1.2-flash at 1.2 rates. Use the 1.2 ID for new integrations."
+        ],
+        [
+          "How long can Gemini Omni 1.2 Flash videos be?",
+          "Generation and conversational editing support up to 15 seconds per clip. First/last-frame interpolation and each extension turn have a 10-second limit."
+        ],
+        [
+          "What does Gemini Omni Flash video output cost now?",
+          "The paid Standard rate is $12 per million video output tokens, about $0.07 per second at 720p. Text, image and video inputs are billed separately at $1.50 per million tokens."
+        ],
+        [
+          "Is Kling 4.0 available?",
+          "Yes. Kling released the 4.0 video API on October 28, 2026. Access requires an eligible resource pack or a positive account balance. The comparison’s Kling specs refer to VIDEO 3.0."
+        ],
+        [
+          "Can the two prices be compared directly?",
+          "Google bills Gemini API video output in tokens. Kling’s developer API bills units per second by resolution and audio. The creator product uses its own credits. Calculate each service’s total for the same clip and account plan."
+        ]
       ]
     },
     {
@@ -617,7 +660,7 @@
       ],
       "title": "Ideogram 4.0 vs Ideogram 3.0",
       "kicker": "Generational image design",
-      "summary": "Compare Ideogram 4.0 vs Ideogram 3.0 using official sources, cost units, supported workflows and provider access, with no fabricated benchmark winner.",
+      "summary": "Compare Ideogram 4.0 and 3.0 on pricing and creative controls, with current v2 API availability for Ideogram 4.5 and 4.6.",
       "tags": [
         "pricing",
         "specialist",
@@ -629,16 +672,30 @@
       "specialist_factors": [
         {
           "title": "Official TURBO prices",
-          "detail": "Both providers list $0.03 for a single TURBO output image. Ideogram 4.0 DEFAULT is $0.06 and QUALITY $0.10; Ideogram 3.0 DEFAULT is $0.06 and QUALITY $0.09."
+          "detail": "Ideogram lists $0.03 per Turbo image and $0.06 per Default image for both models. Quality is $0.10 on Ideogram 4.0 and $0.09 on Ideogram 3.0."
         },
         {
           "title": "Creative controls",
-          "detail": "Ideogram 4.0 supports structured prompting and newer layouts for text-centric design; Ideogram 3.0 has a stable established Remix, Edit and Reframe API contract."
+          "detail": "Ideogram 4.0 accepts structured JSON prompts and supports wide 1K and 2K formats. Ideogram 3.0 offers style references, negative prompts and dedicated inpaint and reframe routes."
         },
         {
           "title": "No synthetic quality winner",
           "detail": "Run identical logo, poster, typography and editing prompts across matched speed and size settings before deciding."
         }
+      ],
+      "faq": [
+        [
+          "Which Ideogram versions can I use in the v2 API?",
+          "Ideogram lists 4.6 (ideogram-4-6) as its newest generation model and also offers 4.5 (ideogram-4-5). The catalog still lists separate Ideogram 4.0 and 3.0 generation routes."
+        ],
+        [
+          "How do Ideogram 4.0 and 3.0 compare on price?",
+          "Both cost $0.03 per Turbo image or $0.06 per Default image. On Quality, Ideogram 4.0 costs $0.10 per image and Ideogram 3.0 costs $0.09. Special variants and resolutions can have different prices."
+        ],
+        [
+          "Does SXF declare an overall winner?",
+          "This comparison reports model-specific capabilities and pricing. Test the same design and editing prompts at matched settings to assess quality for your workload."
+        ]
       ]
     },
     {
@@ -667,7 +724,7 @@
         },
         {
           "title": "Native billing",
-          "detail": "Runway API sells credits at $0.01, resulting in $0.12/second for standard Gen-4.5 video, excluding HDR surcharges. Kling credits are consumer-plan references and must not be falsely converted into a universal USD API figure."
+          "detail": "The Runway Dev rates apply when using the Runway API. Kling’s own developer API charges units per output second by resolution and audio. Its creator product uses a separate credit schedule."
         },
         {
           "title": "Production tradeoffs",

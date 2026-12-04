@@ -95,6 +95,7 @@
 .model-reference-lower{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:22px}
 .model-sources,.model-faq{padding:26px}
 .model-sources>a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);color:#929da9;font-size:12px}
+.model-sources>a>span{min-width:0;overflow-wrap:anywhere}
 .model-sources>a:last-child{border-bottom:0}
 .model-sources>a:hover{color:var(--accent)}
 .model-faq details{border-bottom:1px solid var(--line)}

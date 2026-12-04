@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="Gemini Omni Flash 1.1 — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="Gemini Omni Flash 1.1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-omni-1-1-flash/#article","headline":"Gemini Omni Flash 1.1 — API Specs, Context & Pricing","description":"Gemini Omni Flash 1.1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-omni-1-1-flash/","dateModified":"2026-11-24","about":{"@type":"Thing","name":"Gemini Omni Flash 1.1"},"citation":["https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash","https://ai.google.dev/gemini-api/docs/pricing","https://ai.google.dev/gemini-api/docs/deprecations"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini Omni Flash 1.1","item":"https://sxf.si/models/gemini-omni-1-1-flash/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-omni-1-1-flash/#article","headline":"Gemini Omni Flash 1.1 — API Specs, Context & Pricing","description":"Gemini Omni Flash 1.1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-omni-1-1-flash/","dateModified":"2026-12-04","about":{"@type":"Thing","name":"Gemini Omni Flash 1.1"},"citation":["https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash","https://ai.google.dev/gemini-api/docs/pricing","https://ai.google.dev/gemini-api/docs/deprecations","https://aistudio.google.com/docs/changelog#11-05-2026","https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash","https://aistudio.google.com/docs/models/gemini-omni-flash"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini Omni Flash 1.1","item":"https://sxf.si/models/gemini-omni-1-1-flash/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -38,14 +38,14 @@
         <nav class="intel-breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>Gemini Omni Flash 1.1</span></nav>
         <p class="eyebrow">MODEL REFERENCE / GOOGLE</p>
         <h1>Gemini Omni Flash 1.1<br><span>verified model reference.</span></h1>
-        <p>Google&#x27;s previous-generation conversational video model; scheduled to route to Omni 1.2 Flash on December 3, 2026.</p>
+        <p>Google’s previous-generation conversational video model. Its API ID routes to Gemini Omni 1.2 Flash at 1.2 rates.</p>
         <div class="collection-stats">
           <div><strong>131,072</strong><span>context tokens</span></div>
           <div><strong>65,536</strong><span>max output</span></div>
-          <div><strong>2026-11-24</strong><span>last verified</span></div>
+          <div><strong>2026-12-04</strong><span>last verified</span></div>
         </div>
       </section>
-<section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="gemini-omni-1-1-flash"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-11-24</p><h2>Omni Flash 1.1: corrected serving limits and December migration</h2><p>Google specifies 131,072 input tokens and 65,536 output tokens, with 3–10-second video output for Omni 1.1. Starting December 3, 2026 requests to its ID route to Omni 1.2 Flash and use its billing: $1.50 per million text/image/video input tokens, $9 per million text output tokens and $12 per million video output tokens (approximately $0.07/second for 720p). The $17.50 video output rate applies before the switch. Omni 1.2 supports up to 15 seconds of video; verify feature-specific duration limits and media handling before migrating.</p></div><p class="reference-note">Primary sources: <a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer">Official model card</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">Official lifecycle schedule</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></p></section>
+<section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="gemini-omni-1-1-flash"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-12-04</p><h2>Omni Flash 1.1 specifications and automatic routing to 1.2</h2><p>Omni 1.1 Flash historically supported 3–10-second clips, 131,072 input tokens and 65,536 output tokens. Since December 3, 2026, requests to gemini-omni-1.1-flash run on gemini-omni-1.2-flash, which supports up to 15 seconds for generation or conversational editing. Frame interpolation and each extension turn have a 10-second limit. The current Standard rates are $1.50 per million text, image or video input tokens, $9 per million text output tokens and $12 per million video output tokens (about $0.07 per video second at 720p). The $17.50 video rate applied to Omni 1.1 before the switch.</p></div><p class="reference-note">Primary sources: <a href="https://aistudio.google.com/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer">Gemini Omni Flash model card</a> · <a href="https://aistudio.google.com/docs/changelog#11-05-2026" target="_blank" rel="noopener noreferrer">Google release and routing notes</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash" target="_blank" rel="noopener noreferrer">Gemini API pricing</a></p></section>
 
       <section class="model-reference model-reference-deep shell">
         <div class="model-reference-intro">
@@ -81,7 +81,7 @@
           </div>
         </section>
 
-        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Through December 2, Omni 1.1 Standard text/image/video input is $1.50 per million tokens; video output is $17.50 and text output $9 per million tokens. From December 3, routed requests use Omni 1.2&#x27;s $12 video output rate.</p></div><div><span>02</span><p>Google specifies 5,792 tokens per second of 720p video, equivalent to approximately $0.10/second at the published Standard video-output rate. Other resolutions and input usage alter total cost.</p></div><div><span>03</span><p>Omni 1.1 supports 3–10-second video output and up to 10-second video edit/extension inputs. Its serving limits are 131,072 input and 65,536 output tokens, distinct from video duration.</p></div><div><span>04</span><p>Use gemini-omni-1.2-flash for new integrations; the 1.1 identifier routes to 1.2 from December 3. Text-only calculator remains disabled.</p></div><div><span>05</span><p>Automatic routing and replacement billing scheduled December 3, 2026. Until then $17.50 per million video output tokens applies; routed output costs $12 per million.</p></div></div></section>
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Since December 3, 2026, requests to gemini-omni-1.1-flash are served by gemini-omni-1.2-flash. Standard pricing is $1.50 per million text, image or video input tokens, $9 per million text output tokens and $12 per million video output tokens.</p></div><div><span>02</span><p>At 720p, Google lists 5,792 video output tokens per second. This is about $0.07 per second on Omni 1.2 Flash before input charges. The historical Omni 1.1 Flash video output rate was $17.50 per million tokens through December 2.</p></div><div><span>03</span><p>Omni 1.1 Flash supported 3–10-second video output, 131,072 input tokens and 65,536 output tokens. These token limits are separate from clip duration.</p></div><div><span>04</span><p>Omni 1.2 Flash supports 3–15-second video generation and conversational editing. First/last-frame interpolation and each extension turn support 3–10 seconds, with extensions up to 30 seconds in total.</p></div></div></section>
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">EXPLORE</p><h2>Keep the model in context.</h2></div>
@@ -94,13 +94,20 @@
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">OFFICIAL SOURCES</p><h2>Verification links.</h2></div>
-          <div class="model-sources"><a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/models/gemini-omni-flash</span><b>↗</b></a><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/pricing</span><b>↗</b></a><a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/deprecations</span><b>↗</b></a></div>
+          <div class="model-sources"><a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/models/gemini-omni-flash</span><b>↗</b></a><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/pricing</span><b>↗</b></a><a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer"><span>ai.google.dev/gemini-api/docs/deprecations</span><b>↗</b></a><a href="https://aistudio.google.com/docs/changelog#11-05-2026" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/changelog</span><b>↗</b></a><a href="https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/pricing</span><b>↗</b></a></div>
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="gemini-omni-1.1-flash">
-      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Gemini Omni Flash 1.1: what changed.</h2></div><span>1 verified change since 2026-10-12</span></div>
-      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_5c989f32149bf7d58bd2" data-model-id="gemini-omni-1.1-flash">
+      <section class="model-change-watch shell" data-what-changed data-change-count="2" data-change-models="gemini-omni-1.1-flash">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Gemini Omni Flash 1.1: what changed.</h2></div><span>2 verified changes since 2026-10-12</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_38de805dca6aab17ee42" data-model-id="gemini-omni-1.1-flash">
+              <div class="change-watch-meta"><span>Gemini Omni Flash 1.1</span><time datetime="2026-12-04">2026-12-04</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="availability_change">
+              <span>Availability</span>
+              <div><del>not listed</del><b>→</b><ins>Since December 3, 2026, API requests route to gemini-omni-1.2-flash at 1.2 rates ($12 per million video output tokens).</ins></div>
+            </div></div>
+              <a href="https://aistudio.google.com/docs/changelog#11-05-2026" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article><article class="change-watch-card" data-change-event="evt_5c989f32149bf7d58bd2" data-model-id="gemini-omni-1.1-flash">
               <div class="change-watch-meta"><span>Gemini Omni Flash 1.1</span><time datetime="2026-11-24">2026-11-24</time></div>
               <div class="change-deltas"><div class="change-delta" data-change-type="context_change">
               <span>Context window</span>
@@ -119,7 +126,11 @@
     </section>
       <section class="model-history shell" data-model-history data-history-models="gemini-omni-1.1-flash">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>Gemini Omni Flash 1.1 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_5c989f32149bf7d58bd2" data-model-id="gemini-omni-1.1-flash">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_38de805dca6aab17ee42" data-model-id="gemini-omni-1.1-flash">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-04">2026-12-04</time></div>
+              <h3>Gemini Omni Flash 1.1</h3><p>Availability: not listed → Since December 3, 2026, API requests route to gemini-omni-1.2-flash at 1.2 rates ($12 per million video output tokens).</p>
+              <a href="https://aistudio.google.com/docs/changelog#11-05-2026" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_5c989f32149bf7d58bd2" data-model-id="gemini-omni-1.1-flash">
               <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-11-24">2026-11-24</time></div>
               <h3>Gemini Omni Flash 1.1</h3><p>Context window: 1.049M tokens → 131.1K tokens (−87.5%) · Max output: Not published → 65.5K tokens · Pricing schedule: 2026-10-12 to open-ended → 2026-10-12 to 2026-12-02; 2026-12-03 to open-ended</p>
               <a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
@@ -128,7 +139,7 @@
               <h3>Gemini Omni Flash 1.1</h3><p>Baseline verified: 1,048,576 context · Not published max output · $1.50 input / $17.50 output per 1 million input / VIDEO output tokens (text output separate)</p>
               <a href="https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head 7d82ba4357cb…</p>
+      <p class="reference-note">Append-only SXF ledger · 3 verified events · chain head ba251857e581…</p>
     </section>
       <section class="related-signals shell"><div class="intel-section-head"><div><p class="eyebrow">RELATED SIGNALS</p><h2>Recent Gemini Omni Flash 1.1 signals.</h2></div><a href="/signals/">All signals ↗</a></div><div class="signal-list"><a class="signal-row" href="/signals/gemini-omni-1-2-flash-video-pricing/">
       <div class="signal-row-meta"><span>Google AI</span><time datetime="2026-11-05T17:00:00Z">November 5, 2026</time></div>
