@@ -2,8 +2,11 @@
 """GPT-Live-Transcribe source, runtime UI, schema, and regeneration checks."""
 from __future__ import annotations
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 import update_news
@@ -36,9 +39,13 @@ def main():
     assert "verified model reference." not in catalog_page
     assert f'<link rel="canonical" href="{model.URL}"' in catalog_page
     assert "data-model-history" in catalog_page
-    # Whole catalog build must preserve the same source-backed content.
-    update_news.build_catalog_model_pages([])
-    rebuilt=(ROOT/"models/gpt-live-transcribe/index.html").read_text(encoding="utf-8")
+    # Exercise the whole catalog build without rewriting pages used by later tests.
+    with tempfile.TemporaryDirectory(prefix="sxf-live-transcribe-build-") as temp:
+        checkout=Path(temp)/"site"
+        shutil.copytree(ROOT,checkout,ignore=shutil.ignore_patterns(".git","__pycache__","*.pyc"))
+        with patch.object(update_news,"ROOT",checkout):
+            update_news.build_catalog_model_pages([])
+        rebuilt=(checkout/"models/gpt-live-transcribe/index.html").read_text(encoding="utf-8")
     assert "data-ltx-event-lab" in rebuilt
     assert "GPT-Live-Transcribe: Realtime API" in rebuilt
     rendered=update_news.model_page_html("GPT-Live-Transcribe",[])
