@@ -2034,6 +2034,163 @@
         "reviewed_by": null,
         "reviewed_at": null
       }
+    },
+    {
+      "candidate_id": "cand_decision_lab_gpt_5_6_sol_standard_and_service_rates",
+      "detected_at": "2026-12-04T22:45:18Z",
+      "provider": "OpenAI",
+      "canonical_model_id": "gpt-5.6-sol",
+      "change_type": "price_change",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.6-sol",
+        "display_name": "GPT-5.6 Sol"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "gpt-5.6-sol",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "pricing": {
+          "before": {
+            "standard": [
+              {
+                "start": "2026-07-09",
+                "end": "2026-11-30",
+                "input": 4,
+                "cached_input": 0.4,
+                "cache_write": 5,
+                "output": 20
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "observed_at": "2026-12-04",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "service_tier": "Standard",
+            "currency": "USD",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "5.00",
+                  "output": "30.00",
+                  "cached_input": "0.50",
+                  "cache_write_30m": "6.25",
+                  "cache_write_12h": "12.50"
+                }
+              }
+            ],
+            "context_bands_by_service_tier": {
+              "Standard": {
+                "short_context": {
+                  "input": "5.00",
+                  "output": "30.00",
+                  "cached_input": "0.50",
+                  "cache_write_30m": "6.25",
+                  "cache_write_12h": "12.50"
+                },
+                "long_context": {
+                  "input": "10.00",
+                  "output": "45.00",
+                  "cached_input": "1.00",
+                  "cache_write_30m": "12.50",
+                  "cache_write_12h": "25.00"
+                }
+              },
+              "Batch": {
+                "short_context": {
+                  "input": "2.50",
+                  "output": "15.00",
+                  "cached_input": "0.25",
+                  "cache_write_30m": "3.125",
+                  "cache_write_12h": "6.25"
+                },
+                "long_context": {
+                  "input": "5.00",
+                  "output": "22.50",
+                  "cached_input": "0.50",
+                  "cache_write_30m": "6.25",
+                  "cache_write_12h": "12.50"
+                }
+              },
+              "Flex": {
+                "short_context": {
+                  "input": "2.50",
+                  "output": "15.00",
+                  "cached_input": "0.25",
+                  "cache_write_30m": "3.125",
+                  "cache_write_12h": "6.25"
+                },
+                "long_context": {
+                  "input": "5.00",
+                  "output": "22.50",
+                  "cached_input": "0.50",
+                  "cache_write_30m": "6.25",
+                  "cache_write_12h": "12.50"
+                }
+              },
+              "Fast": {
+                "short_context": {
+                  "input": "10.00",
+                  "output": "60.00",
+                  "cached_input": "1.00",
+                  "cache_write_30m": "12.50",
+                  "cache_write_12h": "25.00"
+                },
+                "long_context": {
+                  "input": "20.00",
+                  "output": "90.00",
+                  "cached_input": "2.00",
+                  "cache_write_30m": "25.00",
+                  "cache_write_12h": "50.00"
+                }
+              }
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-04T22:45:18Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-04T22:45:18Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Observation date only. The provider does not date the transition in the observed pricing rows. Preserve the previous dated rates and leave the intervening billing interval unresolved.",
+          "The two context bands and cache-write durations are verbatim from the source. Review the endpoint, context threshold and effective coverage before forming a publishable record."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
     }
   ]
 }

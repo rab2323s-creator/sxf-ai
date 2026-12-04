@@ -87,6 +87,18 @@ def validate_observations(queue,registry):
             check({"input","cached_input","output"}<=set(rates),label+": incomplete token prices")
             for value in rates.values(): amount(value)
         check(current==1,label+": ambiguous observed rate")
+        bands = o.get("context_bands_by_service_tier")
+        if bands is not None:
+            check(set(bands) == {"Standard", "Batch", "Flex", "Fast"}, label + ": incomplete service tiers")
+            check(len(periods) == 1 and bands["Standard"]["short_context"] == periods[0]["rates"],
+                  label + ": inconsistent short-context Standard prices")
+            dimensions = {"input", "output", "cached_input", "cache_write_30m", "cache_write_12h"}
+            for tier in bands.values():
+                check(set(tier) == {"short_context", "long_context"}, label + ": incomplete context bands")
+                for rates in tier.values():
+                    check(set(rates) == dimensions, label + ": incomplete context-band dimensions")
+                    for rate in rates.values():
+                        amount(rate)
         check(c["review"]["status"]!="approved" or c["validation"]["status"]=="passed",label+": premature approval")
         verified.append(c)
     return verified
