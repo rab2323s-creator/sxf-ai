@@ -36,4 +36,4 @@
   const api = Object.freeze({quote});
   if (root) root.SXFMedia = api;
   if (typeof module === "object" && module.exports) module.exports = api;
-})(typeof window !== "undefined" ? window : null);
+})(typeof globalThis !== "undefined" ? globalThis : null);

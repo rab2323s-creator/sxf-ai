@@ -210,6 +210,29 @@
     const checked = observed || (standard ? model.provenance?.verified_at : service.observed_at);
     return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,readDimension,writeDimension,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
   };
+  // Input-only embedding endpoints have a published meter but no generative output charge.
+  const inputOnlyQuote = (model, options) => {
+    const {date, today=utcToday(), input, cached=0, cacheWrite=0, output=0, scope, region, serviceTier="Standard"} = options;
+    const basis = model?.pricing_basis;
+    if (model?.pricing_status !== "official-paid" || !model.capabilities?.includes("embeddings") ||
+        basis?.meter !== "tokens" || basis.dimensions.includes("output") ||
+        serviceTier !== "Standard" || scope || region || !isoDate(date) || !isoDate(today) ||
+        !validCount(input) || !validCount(cached) || !Number.isSafeInteger(input + cached) || output || cacheWrite) {
+      return error("No compatible published input-only token contract.");
+    }
+    if (Number.isFinite(model.context_window) && input + cached > model.context_window)
+      return error("Input exceeds the published context window.");
+    const rates = periodForDate(model, date);
+    if (!validRate(rates?.input) || (cached > 0 && !validRate(rates.cached_input)) ||
+        !Number.isFinite(basis.quantity) || basis.quantity <= 0) return error("A requested input rate is unpublished.");
+    const inputCost = input / basis.quantity * rates.input;
+    const cachedCost = cached > 0 ? cached / basis.quantity * rates.cached_input : 0;
+    const total = inputCost + cachedCost;
+    if (!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");
+    return {ok:true, total, rates, inputCost, cachedCost, outputCost:0, cacheWriteCost:0,
+      label:"Input-only Standard · " + rates.start + (rates.end ? " through " + rates.end : " onward"),
+      sourceUrl:model.provenance?.evidence?.pricing, checked:model.provenance?.verified_at, reviewRequired:reviewDue(model,today)};
+  };
   // Native-unit quotes are estimates for the explicitly stored dimension only.
   // Never extrapolate a starting megapixel rate into a full image price.
   const nativeQuote = (model,{date,dimension,units,scope,region,today=utcToday(),serviceTier="Standard"}) => {
@@ -234,11 +257,11 @@
     if(!basis.dimensions.includes(dimension)||!Number.isFinite(rate)||rate<0||
        !Number.isFinite(basis.quantity)||basis.quantity<=0) return {ok:false,message:"No published rate for this dimension and date."};
     const total=units/basis.quantity*rate;
-    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,reviewRequired:reviewDue(model)}:
+    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,sourceUrl:model.provenance?.evidence?.pricing,checked:model.provenance?.verified_at,reviewRequired:reviewDue(model,today)}:
       {ok:false,message:"Workload cost exceeds numeric limits."};
   };
   const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, regionalFor, regionalUnit, endpointGroups, serviceTiersFor, canQuoteTokens,
-    rateReview, reviewedRates, reviewInterval, reviewDue, reviewWarning, tokenQuote, nativeQuote});
+    rateReview, reviewedRates, reviewInterval, reviewDue, reviewWarning, tokenQuote, inputOnlyQuote, nativeQuote});
   if (root) root.SXFPricing = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null));

@@ -11,6 +11,8 @@ const data={
 };
 const concerns={quality:"Set a hard acceptance threshold before comparing price.",cost:"Compare cost per accepted outcome, including repeat attempts and reviewer time.",speed:"Make p95 end-to-end latency a release gate, not just tokens per second.",privacy:"Verify data retention, service region, tool permissions and contract terms first."};
 function render(){const task=$("useCase").value,host=$("hosting").value,p=$("priority").value,entry=data[task],candidates=entry[host];const out=$("selectorResult");out.textContent="";
+const decision=$("openDecisionLab");
+if(decision)decision.href="/tools/ai-decision-lab/?"+new URLSearchParams({v:"1",project:task,deployment:host,priority:p});
 const heading=document.createElement("strong");heading.textContent="Starting shortlist · "+(host==="local"?"self-hosted":"managed API");out.appendChild(heading);
 const para=document.createElement("p");para.textContent="Decision question: "+entry.question;out.appendChild(para);
 const list=document.createElement("ul");[["Hard gate",host==="local"?"Validate weights, license, GPU/RAM, local logs and network access.":"Validate endpoint access, region, retention and required features."],["Primary metric",entry.metrics],["Priority",concerns[p]],["Comparison method","Run the same 50 representative tests per candidate. This shortlist is not a model ranking."]].forEach(pair=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=pair[0]+": ";li.appendChild(b);li.appendChild(document.createTextNode(pair[1]));list.appendChild(li)});out.appendChild(list);
