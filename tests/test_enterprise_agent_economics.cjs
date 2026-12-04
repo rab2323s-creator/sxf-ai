@@ -13,7 +13,8 @@ vm.runInNewContext(js,shell,{filename:"study.js"});
 const compute=shell.module.exports.compute;
 const near=(a,b,epsilon=0.02)=>assert.ok(Math.abs(a-b)<epsilon,`Expected ${b}, got ${a}`);
 assert.equal(cases.cases.length,3);
-assert.equal(prices.source_verified,"2026-10-09");
+const catalogManifest=JSON.parse(read("data/model-catalog/manifest.json"));
+assert.equal(prices.source_verified,catalogManifest.source_verified);
 const expected={
   support:{api:16.8,tools:134.4,human:4900,recurring:8701.2,firstYear:122414.4,successes:8200,captured:18655,net:101445.6,roi:82.9,costPerAccepted:1.24},
   documents:{api:271.872,tools:158.592,human:5289.6,recurring:10190.064,firstYear:164280.768,successes:2160,captured:13305.6,net:-4613.568,roi:-2.8,costPerAccepted:6.34},
@@ -52,7 +53,7 @@ assert.ok(page.includes('<title>AI Agent Cost in 2026: Enterprise TCO, Reliabili
 assert.ok(page.includes('<link rel="canonical" href="https://sxf.si/guides/ai-agent-cost/">'));
 assert.ok(page.includes('href="/ai-agent-cost/"'));
 assert.ok(page.includes("study.css")&&page.includes("study.js"));
-assert.ok(page.includes("This is an independent, fully specified"));
+assert.ok(page.includes("The enterprise TCO and ROI analysis is an independent, fully specified <strong>scenario analysis</strong>"));
 assert.ok(read("scripts/update_news.py").includes('"href": "/guides/ai-agent-cost/"'));
 assert.ok(read("scripts/sitemap_generation.py").includes('sitemap_entry(f"{BASE_URL}/guides/ai-agent-cost/"'));
 assert.ok(read("sitemap.xml").includes("<loc>https://sxf.si/guides/ai-agent-cost/</loc>"));

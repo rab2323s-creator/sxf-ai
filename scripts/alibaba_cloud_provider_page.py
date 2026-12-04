@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from build_reverification_queue import review_interval
+from evaluation_sources import evidence_source_html
 from regional_pricing import DIMENSIONS, regional_rate_rows
 
 CONTENT = Path(__file__).resolve().parents[1] / "data/provider-page-content"
@@ -295,6 +296,7 @@ def render_selection(models, comparisons):
 def render_evaluations(models, data):
     benchmarks = {row["benchmark_id"]: row for row in data["benchmarks"]}
     observations = [row for row in data["observations"] if row.get("score") is not None]
+    availability = data.get("source_availability", {})
     rows = []
     for model in models:
         matching = [row for row in observations if row["model_id"] == model["model_id"]]
@@ -303,9 +305,12 @@ def render_evaluations(models, data):
             config = row.get("model_configuration") or {}
             context = ", ".join(f'{key.replace("_", " ")}: {value}' for key, value in config.items() if value is not None)
             label = " ".join(str(part) for part in (bench.get("name", row["benchmark_id"]), bench.get("version")) if part)
+            source = row["source_url"]
+            citation = (evidence_source_html(source, availability)
+                        if availability.get(source) == "unavailable" else link(source, row["evaluator"]))
             rows.append(f'''<tr><th scope="row">{model_link(model)}</th><td>{link(bench.get("methodology_url"), label)}</td>
               <td>{e(row["score"])} {e(bench.get("unit") or "")}</td><td>{e(context or "Unrecorded")}</td>
-              <td>{date_label(row["observed_at"])}<small>{link(row["source_url"], row["evaluator"])}</small></td></tr>''')
+              <td>{date_label(row["observed_at"])}<small>{citation}</small></td></tr>''')
     no_results = [model["model"] for model in models if not any(row["model_id"] == model["model_id"] for row in observations)]
     return f'''<section id="evaluations" class="qwen-section">
       <h2>Independent evaluations and evidence</h2>
