@@ -1,6 +1,6 @@
 import {edgeKinds, modelTypes, types} from "./scenario.mjs";
 
-const sameShare = sum => Math.abs(sum - 1) < 1e-9;
+const sameShare = sum => Math.abs(sum - 1) <= 0.00001;
 
 export function layout(nodes, edges) {
   const byId = new Map(nodes.map(node => [node.id, node]));
@@ -36,13 +36,16 @@ export function layout(nodes, edges) {
   visit("source");
   if (visited.size !== nodes.length) throw Error("Every component must be reachable from incoming requests.");
 
+  const routeTotals = new Map();
   for (const [id, links] of outgoing) {
     const routes = links.filter(edge => edge.kind === "route");
-    if (routes.length && !sameShare(routes.reduce((sum, edge) => sum + edge.share, 0))) {
+    const total = routes.reduce((sum, edge) => sum + edge.share, 0);
+    if (routes.length && !sameShare(total)) {
       throw Error((byId.get(id).label || types[byId.get(id).type]) + " route shares must total 100%.");
     }
+    if (routes.length) routeTotals.set(id, total);
   }
-  return {byId, outgoing, order: order.reverse()};
+  return {byId, outgoing, routeTotals, order: order.reverse()};
 }
 
 export function retries(failure, additionalAttempts) {
@@ -58,7 +61,7 @@ export function retries(failure, additionalAttempts) {
 // Each active incoming connection invokes its target. Parallel branches both execute.
 // Failures are independent per attempt. End-to-end acceptance comes from scenario inputs.
 export function simulate(s, quoteNode, reviewCost) {
-  const {byId, outgoing, order} = layout(s.nodes, s.edges);
+  const {byId, outgoing, routeTotals, order} = layout(s.nodes, s.edges);
   if (order.length === 1) throw Error("Add a model or workflow component before estimating architecture costs.");
   const arrivals = new Map([["source", {reach: 1, fallbackReach: 0}]]);
   const depth = new Map([["source", 0]]);
@@ -68,11 +71,12 @@ export function simulate(s, quoteNode, reviewCost) {
     const {reach, fallbackReach} = arrivals.get(id);
     const {count, terminalFailure} = retries(node.failure, node.retries);
     const api = Object.hasOwn(modelTypes, node.type) && reach > 0 ? quoteNode(node) : {ok: true, total: 0};
-    const fee = node.fee + (node.type === "review" ? reviewCost(1, 1, node.minutes, node.hourly) : 0);
+    const labor = node.type === "review" ? reviewCost(1, 1, node.minutes, node.hourly) : 0;
+    const fee = node.fee + labor;
     const base = api.ok ? api.total + fee : null;
     const calls = reach * count * s.requests;
     rows.push({
-      id, node, depth: depth.get(id), reach, fallbackReach, calls, terminalFailure, api,
+      id, node, depth: depth.get(id), reach, fallbackReach, calls, terminalFailure, api, review: labor * calls, reviewInitial: labor * reach * s.requests,
       monthly: base === null ? null : base * calls,
       direct: api.ok ? api.total * reach * s.requests : null,
       overhead: fee * reach * s.requests,
@@ -80,7 +84,7 @@ export function simulate(s, quoteNode, reviewCost) {
       fallback: base === null ? null : base * fallbackReach * count * s.requests
     });
     for (const edge of outgoing.get(id)) {
-      const multiplier = {next: 1, route: edge.share, success: 1 - terminalFailure, failure: terminalFailure}[edge.kind];
+      const multiplier = {next: 1, route: edge.share / routeTotals.get(id), success: 1 - terminalFailure, failure: terminalFailure}[edge.kind];
       const contribution = reach * multiplier;
       const previous = arrivals.get(edge.to) || {reach: 0, fallbackReach: 0};
       arrivals.set(edge.to, {

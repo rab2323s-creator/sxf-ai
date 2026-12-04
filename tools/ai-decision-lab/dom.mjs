@@ -1,5 +1,6 @@
+import {cleanDisplayText} from "./scenario.mjs";
 const dollars = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2});
-const cents = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 6});
+const cents = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 6});
 const count = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
 export const num = value => Number.isFinite(value) ? count.format(value) : "—";
 export const usd = value => Number.isFinite(value) ? (Math.abs(value) < 1 ? cents : dollars).format(value) : "—";
@@ -34,17 +35,22 @@ export const field = (label, control, hint) => h("label", {class: "field"}, labe
 export function input(id, label, value, set, attrs = {}, hint) {
   const control = h("input", {id, value: value ?? "", ...attrs, onchange: e => {
     const target = e.currentTarget;
-    if (!target.checkValidity()) { target.reportValidity(); return; }
+    if (!target.checkValidity()) {
+      target.setAttribute("aria-invalid", "true");
+      target.reportValidity();
+      return;
+    }
+    target.removeAttribute("aria-invalid");
     if (attrs.type === "number") set(target.value === "" ? null : target.valueAsNumber);
-    else set(target.value);
+    else set(cleanDisplayText(target.value));
   }});
   return field(label, control, hint);
 }
 
-export const numeric = (id, label, value, set, max, step = 1, hint) =>
-  input(id, label, value, set, {type: "number", min: 0, max, step, inputmode: step === 1 ? "numeric" : "decimal"}, hint);
-export const fraction = (id, label, value, set, hint) =>
-  numeric(id, label, value === null ? null : Number((value * 100).toFixed(8)), n => set(n === null ? null : n / 100), 100, "any", hint);
+export const numeric = (id, label, value, set, max, step = 1, hint, optional = false, min = 0) =>
+  input(id, label, value, set, {type: "number", required: !optional, min, max, step, inputmode: step === 1 ? "numeric" : "decimal"}, hint);
+export const fraction = (id, label, value, set, hint, optional = false) =>
+  numeric(id, label, value === null ? null : Number((value * 100).toFixed(8)), n => set(n === null ? null : n / 100), 100, "any", hint, optional);
 export function check(id, text, checked, action) {
   return h("label", {class: "field check"}, h("input", {id, type: "checkbox", checked, onchange: e => action(e.currentTarget.checked)}), text);
 }
@@ -73,10 +79,10 @@ export function link(label, url, className) {
 
 export function table(label, columns, rows) {
   return h("div", {class: "table-wrap", tabindex: "0", role: "region", "aria-label": label},
-    h("table", {class: "result-table"},
-      h("thead", {}, h("tr", {}, columns.map(name => h("th", {scope: "col"}, name)))),
-      h("tbody", {}, rows.map(row => h("tr", {}, row.map((value, i) => h(i === 0 ? "th" : "td",
-        i === 0 ? {scope: "row"} : {class: typeof value === "number" ? "num" : null}, value)))))));
+    h("table", {class: "result-table", role: "table"},
+      h("thead", {role: "rowgroup"}, h("tr", {role: "row"}, columns.map(name => h("th", {scope: "col", role: "columnheader"}, name)))),
+      h("tbody", {role: "rowgroup"}, rows.map(row => h("tr", {role: "row"}, row.map((value, i) => h(i === 0 ? "th" : "td",
+        i === 0 ? {scope: "row", role: "rowheader"} : {role: "cell", "data-label": columns[i], class: typeof value === "number" ? "num" : null}, value)))))));
 }
 
 export function bars(label, rows) {

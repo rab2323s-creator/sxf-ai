@@ -1,19 +1,22 @@
-import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, usePreset} from "./scenario.mjs";
+import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
-import {compute, vramFinder} from "./economics.mjs";
+import {compute, nodeTypeFor, vramFinder} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
 import {deployment, evidence, report} from "./review.mjs";
 import {h, num, usd} from "./dom.mjs";
 
-const storageKey = "sxf-decision-lab-v1";
+import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery} from "./storage.mjs";
+
+let recoveryOriginal = null;
 const today = pricing.utcToday();
 const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
   view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today)], active: 0,
   routing: {premium: "", share: 0.2, failure: 0.1, retries: 0, overhead: 0},
+  measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
 };
 const data = {catalog: null, localCatalog: null, evidenceData: null, evidenceRequested: false, localRequested: false};
@@ -64,6 +67,7 @@ function lazy(s) {
     read("/data/model-evaluations.json").then(value => {
       if (!Array.isArray(value.observations) || !Array.isArray(value.benchmarks)) throw Error("Invalid evidence registry.");
       data.evidenceData = value;
+      data.evidenceError = null;
     }).catch(() => { data.evidenceError = "The evaluation registry could not load. Catalog screening remains available."; }).finally(render);
   }
   const wantsLocal = lab.view === "deployment" || s.local.artifact || s.nodes.some(node => node.type === "local");
@@ -71,6 +75,7 @@ function lazy(s) {
     data.localRequested = true;
     read("/data/local-llm-catalog.json").then(value => {
       data.localCatalog = vramFinder.validate(value);
+      data.localError = null;
     }).catch(() => { data.localError = "The Local LLM VRAM Finder catalog could not load."; }).finally(render);
   }
 }
@@ -95,6 +100,17 @@ function render() {
     ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(),
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
+    apiReference: () => {
+      const rows = getFound({...s, deployment: "api", budget: null}).eligible;
+      return rows.find(row => s.workload.modelId && row.model.model_id === s.workload.modelId) ||
+        (!s.workload.modelId ? rows.find(row => row.autoEligible) : undefined);
+    },
+    retryData: kind => { data[kind + "Requested"] = false; data[kind + "Error"] = null; render(); },
+    replaceWorkflow: next => {
+      if (s.nodes.length > 1 && !window.confirm("Replace the current workflow? Export a scenario copy first if you want to keep it.")) return false;
+      replace(next);
+      return true;
+    },
     removeScenario,
     mode: value => {
       lab.mode = value;
@@ -114,8 +130,13 @@ function render() {
   };
   selection.replaceChildren(...lab.scenarios.map((scenario, i) => h("option", {value: i}, scenario.name)));
   selection.value = lab.active;
+  const estimatedModel = result.auto && result.scenario?.nodes.length === 2 ?
+    data.catalog.byId.get(result.scenario.nodes[1].modelId) : null;
+  const quoteHint = result.noCapacity ? "Illustrative local pool · costs or capacity unverified" :
+    result.overBudget ? "Over budget" : result.ok ?
+      estimatedModel ? "Single invocation · " + estimatedModel.model : "Recurring project cost" : "Quote unavailable";
   const summary = [
-    ["Estimated monthly", usd(result.total?.monthly), result.overBudget ? "Over budget" : result.ok ? "Recurring project cost" : "Quote unavailable"],
+    ["Estimated monthly", usd(result.total?.monthly), quoteHint],
     ["Annual recurring", usd(result.total?.annual), "12 modeled months"],
     ["Cost / accepted", usd(result.total?.costPerAccepted), result.total?.costPerAccepted == null ? "Set outcome assumptions" : "Recurring modeled cost"],
     ["Eligible models", num(found.eligible.length), found.rows.length + " catalog models screened"]
@@ -128,6 +149,7 @@ function render() {
 }
 
 function addModel(s, modelId, type) {
+  if (type !== "local") type = nodeTypeFor(data.catalog.byId.get(modelId));
   if (s.nodes.length === 1) {
     replace({...s, nodes: [...s.nodes, makeNode("primary", type, modelId)],
       edges: [{from: "source", to: "primary", kind: "next", share: 1}]});
@@ -154,72 +176,82 @@ function removeScenario() {
   dialog.showModal();
 }
 
+function openRecovery() {
+  const button = byId("download-recovery");
+  let raw = recoveryOriginal;
+  try { raw ??= localStorage.getItem(backupKey); } catch { /* Storage is restricted. */ }
+  button.disabled = raw === null;
+  byId("restore-readable").disabled = raw === null;
+  byId("restore-readable").onclick = () => restoreReadable(raw);
+  button.onclick = () => download("sxf-decision-lab-recovery.json", "application/json", raw);
+  byId("recovery-status").textContent = raw === null ? "No original recovery payload is available." :
+    "The original payload is available as JSON. Valid scenarios are shown in your workspace.";
+  byId("recovery-dialog").showModal();
+}
+
+function restoreReadable(raw) {
+  const recovered = restoreRecords(raw);
+  let added = 0;
+  let capped = 0;
+  for (const item of recovered.scenarios) {
+    const before = lab.scenarios.length;
+    try {
+      lab.active = importScenario(lab.scenarios, item, true);
+      added += lab.scenarios.length - before;
+    } catch { capped++; }
+  }
+  render();
+  byId("recovery-status").textContent = added + " scenarios added. " +
+    (capped ? capped + " could not fit. " : "") + "Save to keep the restored scenarios.";
+}
+
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({active: lab.active, scenarios: lab.scenarios}));
+    saveRecords(localStorage, lab.scenarios, lab.active, recoveryOriginal);
+    recoveryOriginal = null;
     status("Saved on this browser.");
-  } catch {
-    status("Browser storage is unavailable. Download the scenario as JSON to keep a copy.");
+  } catch (error) {
+    status(error.name === "QuotaExceededError" ? "Browser storage is full. Existing saved data is intact. Export the current scenario or open Recovery." :
+      (error.name === "SecurityError" ? "Browser storage is unavailable. Export the current scenario to keep a copy." : error.message));
   }
 }
 
 function restore() {
-  let warnings = [];
+  const warnings = [];
   try {
-    const raw = localStorage.getItem(storageKey);
-    if (raw && raw.length <= 960000) {
-      const loaded = JSON.parse(raw);
-      if (Array.isArray(loaded.scenarios) && loaded.scenarios.length > 0 && loaded.scenarios.length <= 12) {
-        lab.scenarios = loaded.scenarios.map(item => decode(JSON.stringify(item)));
-        lab.active = Number.isSafeInteger(loaded.active) && loaded.active >= 0 && loaded.active < loaded.scenarios.length ? loaded.active : 0;
-      }
+    const restored = restoreRecords(localStorage.getItem(storageKey));
+    if (restored.scenarios.length) {
+      lab.scenarios = restored.scenarios;
+      lab.active = restored.active;
     }
+    recoveryOriginal = restored.original;
+    warnings.push(...restored.warnings);
   } catch {
-    warnings.push("Saved scenarios could not be restored.");
+    warnings.push("Browser storage is unavailable. You can still import and export scenario files.");
   }
-  const fragment = location.hash.startsWith("#scenario=") ? location.hash.slice(10) : "";
-  if (fragment) {
-    try {
-      const shared = fromShare(fragment);
-      const existing = lab.scenarios.findIndex(item => JSON.stringify(item) === JSON.stringify(shared));
-      if (existing < 0) addScenario(shared);
-      else lab.active = existing;
-    }
-    catch (error) { warnings.push(error.message); }
-  } else {
-    const params = new URLSearchParams(location.search);
-    if (params.get("v") === "1" && params.get("project")) {
-      const project = params.get("project");
-      if (["general", "coding", "rag", "agent", "support", "research"].includes(project)) {
-        const s = applyWorksheet(activeScenario(), project, params);
-        addScenario(s);
-      }
-    }
+  try {
+    const fragment = location.hash.startsWith("#scenario=") ? location.hash.slice(10) : "";
+    const incoming = fragment ? fromShare(fragment) : worksheetFromQuery(location.search, today);
+    if (incoming) addScenario(incoming, true);
+  } catch (error) {
+    warnings.push(error.message);
   }
   if (warnings.length) status(warnings.join(" "));
 }
-function applyWorksheet(s, project, params) {
-  // The guide sends only its validated project, deployment and priority selections.
-  const privacy = params.get("deployment") === "local";
-  const updated = usePreset(s, project);
-  return {...updated, name: "Model selection worksheet", deployment: privacy ? "local" : "api",
-    priority: ["cost", "privacy"].includes(params.get("priority")) ? params.get("priority") : "evidence"};
-}
 
-function addScenario(s) {
-  if (lab.scenarios.length >= 12) throw Error("This workspace holds up to 12 scenarios. Download any scenario you want to keep and replace an existing one.");
-  lab.scenarios.push(validate(s));
-  lab.active = lab.scenarios.length - 1;
+function addScenario(s, deduplicate = false) {
+  lab.active = importScenario(lab.scenarios, s, deduplicate);
 }
 function namedScenario(kind, name) {
   const current = activeScenario();
   const next = structuredClone(kind === "baseline" ? baseline(today) : current);
+  next.worksheet = "";
   next.name = name || ({baseline: "Baseline", custom: current.name + " copy", budget: "Budget-optimized",
     growth: "Growth", reliable: "High-reliability"}[kind]).slice(0, 80);
   if (kind === "growth") next.requests = Math.min(100_000_000, Math.round(next.requests * (1 + next.economics.growth)));
   if (kind === "reliable") {
     const result = getResult(next, getFound(next));
-    next.nodes = (result.scenario?.nodes || next.nodes).map(node => node.type === "source" ? node :
+    next.nodes = (result.scenario?.nodes || next.nodes).map(node => !Object.hasOwn(modelTypes, node.type) ? node :
       {...node, retries: Math.max(1, node.retries), failure: node.failure || 0.05});
     next.edges = result.scenario?.edges || next.edges;
     // This is an editable what-if failure assumption, never a measured reliability gain.
@@ -231,7 +263,7 @@ function namedScenario(kind, name) {
       s: next, lab, catalog: data.catalog, today, localCatalog: data.localCatalog, found, result,
       routingCandidates: () => getFound({...next, budget: null}).eligible
     });
-    const cheapest = list.filter(item => item.result.ok && !item.result.overBudget)
+    const cheapest = list.filter(item => item.result.ok && !item.result.overBudget && !item.result.noCapacity)
       .sort((a, b) => a.result.total.monthly - b.result.total.monthly)[0];
     if (cheapest) return {...cheapest.scenario, name: next.name};
     status("No feasible cost alternative is available for this workload.");
@@ -248,7 +280,7 @@ function download(name, mime, content) {
   setTimeout(() => URL.revokeObjectURL(object), 1000);
 }
 function exportJson(s) {
-  download("sxf-decision-scenario-v1.json", "application/json", JSON.stringify(validate(s), null, 2));
+  download("sxf-decision-scenario-v2.json", "application/json", JSON.stringify(validate(s), null, 2));
 }
 function exportCsv(s, rows) {
   download("sxf-decision-report.csv", "text/csv;charset=utf-8", csv([
@@ -292,12 +324,40 @@ function wire() {
     if (scenarioDialog.returnValue !== "create") return;
     try {
       const kind = byId("scenario-kind").value;
-      const name = byId("scenario-name").value.trim();
+      const name = cleanDisplayText(byId("scenario-name").value.trim());
       addScenario(namedScenario(kind, name));
       render();
     } catch (error) { status(error.message); }
   });
   byId("save-scenario").addEventListener("click", save);
+  byId("recovery-button").addEventListener("click", openRecovery);
+  for (const id of ["clear-local-data", "clear-recovery-backup"]) {
+    byId(id).addEventListener("click", () => {
+      const dialog = byId("clear-local-dialog");
+      dialog.returnValue = "";
+      dialog.dataset.scope = id === "clear-local-data" ? "all" : "backup";
+      byId("clear-local-note").textContent = dialog.dataset.scope === "all" ?
+        "This clears saved scenarios and recovery backups from this browser. You can export your work first." :
+        "This clears the stored recovery backup. Download it first to keep its original contents.";
+      dialog.showModal();
+    });
+  }
+  byId("clear-local-dialog").addEventListener("close", event => {
+    if (event.currentTarget.returnValue === "clear") {
+      try {
+        if (event.currentTarget.dataset.scope === "all") {
+          localStorage.removeItem(storageKey);
+          recoveryOriginal = null;
+        }
+        localStorage.removeItem(backupKey);
+        byId("download-recovery").disabled = recoveryOriginal === null;
+        byId("restore-readable").disabled = recoveryOriginal === null;
+        byId("recovery-status").textContent = "The selected local data was cleared. The current session is still open.";
+      } catch {
+        byId("recovery-status").textContent = "Browser storage could not be cleared.";
+      }
+    }
+  });
   byId("delete-dialog").addEventListener("close", event => {
     if (event.currentTarget.returnValue !== "delete" || lab.scenarios.length < 2) return;
     lab.scenarios.splice(lab.active, 1);
@@ -313,12 +373,23 @@ function wire() {
     if (!file) return;
     try {
       if (file.size > maxBytes) throw Error("Scenario exceeds the 48 KB import limit.");
-      addScenario(decode(await file.text()));
-      status("Scenario imported. Select Save to keep it on this browser.");
+      const before = lab.scenarios.length;
+      addScenario(decode(await file.text()), true);
+      status(lab.scenarios.length === before ? "This scenario already exists in this workspace." :
+        "Scenario imported. Select Save to keep it on this browser.");
       render();
     } catch (error) { status(error.message); }
     finally { target.value = ""; }
   });
+  const expandedForPrint = [];
+  window.addEventListener("beforeprint", () => {
+    if (lab.view !== "report") return;
+    for (const block of document.querySelectorAll("#active-view details:not([open])")) {
+      expandedForPrint.push(block);
+      block.open = true;
+    }
+  });
+  window.addEventListener("afterprint", () => expandedForPrint.splice(0).forEach(block => { block.open = false; }));
   byId("copy-share").addEventListener("click", async () => {
     const input = byId("share-link");
     try {
@@ -340,15 +411,16 @@ async function init() {
     data.catalog = indexCatalog(catalog, lifecycle);
     restore();
     wire();
-    byId("catalog-note").textContent = "Catalog verified " + (data.catalog.verified || "date unavailable");
-    byId("workspace").hidden = false;
-    byId("workspace-actions").hidden = false;
+    byId("catalog-note").textContent = "Catalog snapshot " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
     render();
-    loading.hidden = true;
+    byId("workspace").setAttribute("aria-busy", "false");
+    document.querySelector(".rail").inert = false;
+    byId("workspace-actions").inert = false;
   } catch (error) {
-    byId("workspace").hidden = true;
-    byId("workspace-actions").hidden = true;
-    loading.textContent = "Decision Lab could not load its required data. Reload the page or use the linked SXF reference tools below.";
+    byId("workspace").setAttribute("aria-busy", "false");
+    const errorPanel = loading.isConnected ? loading : byId("active-view");
+    errorPanel.replaceChildren(h("p", {}, "Decision Lab could not load the model catalog. Your saved scenarios remain in this browser."),
+      h("button", {type: "button", class: "quiet", onclick: () => location.reload()}, "Retry loading"));
     console.error(error);
   }
 }

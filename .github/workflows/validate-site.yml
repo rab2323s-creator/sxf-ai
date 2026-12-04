@@ -379,6 +379,17 @@ jobs:
           name: alibaba-browser-screenshots
           path: alibaba-browser-screenshots/*.png
           if-no-files-found: ignore
+      - name: Prepare the Decision Lab pre-release snapshot
+        if: github.event_name == 'pull_request'
+        env:
+          SXF_LAB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$SXF_LAB_BASE_SHA"
+          if git cat-file -e "$SXF_LAB_BASE_SHA:tools/ai-decision-lab/index.html"; then
+            mkdir -p "$RUNNER_TEMP/decision-lab-baseline"
+            git archive "$SXF_LAB_BASE_SHA" | tar -x -C "$RUNNER_TEMP/decision-lab-baseline"
+            echo "SXF_LAB_BASELINE_DIR=$RUNNER_TEMP/decision-lab-baseline" >> "$GITHUB_ENV"
+          fi
       - name: Decision Lab desktop, mobile, accessibility and export verification
         env:
           SXF_AXE_SCRIPT: ${{ runner.temp }}/pricing-a11y/node_modules/axe-core/axe.min.js

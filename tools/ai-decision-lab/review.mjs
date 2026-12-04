@@ -1,53 +1,82 @@
 import {evaluationPlan, measured} from "./evidence.mjs";
-import {presets, priorities} from "./scenario.mjs";
-import {single, compute, vramFinder} from "./economics.mjs";
+import {cleanDisplayText, presets, priorities} from "./scenario.mjs";
+import {single, compute, nodeTypeFor, vramFinder} from "./economics.mjs";
+import {equivalentComparison, localEstimate} from "./local.mjs";
 import {contractNotes, deploymentLabels, modelLabel} from "./requirements.mjs";
 import {componentLabel, costTable, routingAlternatives, summaryRows} from "./workflows.mjs";
-import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, bars, usd, num, percent, link, notice} from "./dom.mjs";
+import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, bars, usd, num, percent, link, notice, check} from "./dom.mjs";
 
 export function deployment(ctx) {
-  const {s, localCatalog, result, catalog, update, replace} = ctx;
+  const {s, localCatalog, result, catalog, update} = ctx;
   const setting = s.local;
   const local = result.local;
   const set = key => value => update({local: {...setting, [key]: value}});
   const quantity = (key, label, max = 1e9, step = "any") => numeric("local-" + key, label, setting[key], set(key), max, step);
-  const api = ctx.found.eligible.find(row => row.quote?.ok);
-  const baseline = api ? compute(single(s, api.model.model_id), catalog, ctx.today, localCatalog, ctx.found.eligible) : null;
-  const cloudPerRequest = api?.quote?.total;
-  const breakEven = local.costsDefined && cloudPerRequest > 0 ? local.monthly / cloudPerRequest : null;
-  return [title("Cloud and local deployment", "Screen source-linked artifacts for memory fit, then estimate the economics of a local hardware pool."),
+  const api = ctx.apiReference();
+  const cloud = api ? compute(single({...s, deployment: "api"}, api.model.model_id, nodeTypeFor(api.model)), catalog, ctx.today, localCatalog, [api]) : null;
+  const localDirect = localEstimate(single(s, "", "local"), localCatalog);
+  const comparison = equivalentComparison(s, cloud, localDirect);
+  const capacityLabel = local.capacityFits === null ? "Capacity unverified" : local.capacityFits ? "Measured pool capacity meets this volume" : "Measured pool capacity is insufficient";
+  return [title("Cloud and local deployment", "Set an artifact and its measured capacity. Compare equivalent single-invocation deployments separately from your active graph."),
     localCatalog === null ? p(ctx.localError || "Loading the Local LLM VRAM Finder catalog…") : null,
+    ctx.localError ? btn("Retry artifact catalog", () => ctx.retryData("local")) : null,
     fields(
       select("local-artifact", "Quantized artifact", [["", "Choose artifact"], ...(localCatalog || []).map(item => [
         item.id, item.name + " · " + (item.quantization || item.tag || item.format) + " · " + num(item.sizeGb) + " GB"
       ])], setting.artifact, set("artifact")),
-      quantity("vram", "GPU memory budget (decimal GB)", 256),
+      quantity("vram", "GPU memory per device (decimal GB)", 256),
       select("local-context", "Screening context", Object.keys(vramFinder.ALLOWANCES).map(n => [n, num(Number(n)) + " tokens"]),
         String(setting.context), value => set("context")(Number(value))),
       select("local-workload", "Runtime workload", [["chat", "Text"], ["coding", "Coding"], ["vision", "Vision"]], setting.workload, set("workload"))),
-    local.memory ? box(h("h3", {}, local.compatible ? "Fits the configured memory screen" : "Outside the configured memory screen"),
+    local.memory ? box(h("h3", {}, local.memoryFits ? "Fits the configured memory screen" : "Outside the configured memory screen"),
       p(num(local.artifact.sizeGb) + " GB artifact + " + num(local.memory.allowance) + " GB planning allowance = " + num(local.memory.total) + " GB."),
-      p("Measure runtime, KV cache, throughput and GPU memory at the selected context and " + s.concurrency + " concurrent requests."),
-      link("Artifact source ↗", local.artifact.sourceUrl), p("Source checked " + local.artifact.checkedAt + ". Quantization: " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
+      p("Context requirement " + num(local.requiredContext) + " tokens · " + (local.contextFits ? "fits" : "exceeds configured context") +
+        ". Runtime workload " + (local.runtimeFits ? "listed for the artifact" : "unsupported or undocumented") +
+        ". " + (local.modelFits ? "Check runtime compatibility on the intended device." : "The artifact does not document the model selected in the graph.")),
+      link("Artifact source ↗", local.artifact.sourceUrl), p("Source checked " + local.artifact.checkedAt + ". Quantization " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
       : notice("Select a sourced artifact and a workload it lists for a memory estimate."),
-    section("Local cost assumptions", "A month uses 730 hours. Hardware is amortized across the entered term."),
+    section("Measured capacity", "Use an end-to-end capacity measurement per identical device at the configured workload, context and concurrency."),
     fields(
-      quantity("acquisition", "Hardware acquisition (USD)"), quantity("months", "Hardware amortization months", 120, 1),
-      quantity("idleWatts", "Idle system power (W)", 100000), quantity("activeWatts", "Active system power (W)", 100000),
-      quantity("powerPrice", "Electricity (USD/kWh)"),
-      numeric("local-utilization", "Active utilization (%)", setting.utilization * 100, value => set("utilization")(value / 100), 100, "any"),
-      quantity("hosting", "Monthly hosting (USD)"), quantity("maintenance", "Monthly maintenance (USD)"),
-      quantity("operations", "Monthly operations (USD)")),
-    section("Cloud versus local"),
-    table("Deployment costs", ["Deployment", "Monthly", "Assumptions"], [
-      ["Managed API", usd(baseline?.total?.monthly), api ? modelLabel(api.model) : "No eligible quote at current settings"],
-      ["Local hardware pool", usd(local.costsDefined ? local.monthly : null), "Amortization " + usd(local.hardware) + " · electricity " + usd(local.energy)],
-      ["Current workflow", usd(result.total?.monthly), "Includes explicit local and API components when configured"]
+      numeric("local-throughput", "Measured invocations per second per device", local.measured, value =>
+        update({local: {...setting, throughput: value, capacityKey: local.key}}), 1e6, "any", "Leave blank if unmeasured.", true, 0.000001),
+      numeric("local-utilization", "Active time per device (%)", setting.utilization * 100, value => set("utilization")(value / 100), 100, "any"),
+      numeric("local-devices", "Identical devices in the pool", setting.devices, set("devices"), 100000, 1, null, false, 1),
+      input("local-runtime", "Device and runtime label", setting.runtime, set("runtime"), {maxlength: 160},
+        "Optional. Use the same hardware and runtime as the measurement.")),
+    box(h("h3", {}, capacityLabel), p(num(local.invocations) + " expected local invocations/month · " +
+      num(local.requiredRate) + " required invocations/active second · " + num(local.requiredDevices) +
+      " minimum devices if measured throughput scales linearly."),
+      local.requiredDevices > 0 && local.requiredDevices <= 100000 && local.requiredDevices !== setting.devices ?
+        btn("Set pool to " + num(local.requiredDevices) + " devices", () => set("devices")(local.requiredDevices)) : null),
+    section("Local cost assumptions", "A month uses 730 hours. Acquisition, energy and device hosting scale per device. Shared expenses are charged once."),
+    fields(
+      quantity("acquisition", "Acquisition per device (USD)"), quantity("months", "Hardware amortization months", 120, 1),
+      quantity("idleWatts", "Idle power per device (W)", 100000), quantity("activeWatts", "Active power per device (W)", 100000),
+      quantity("powerPrice", "Electricity (USD/kWh)"), quantity("deviceHosting", "Device hosting per month (USD)"),
+      quantity("hosting", "Shared hosting per month (USD)"), quantity("maintenance", "Shared maintenance per month (USD)"),
+      quantity("operations", "Shared operations per month (USD)"),
+      check("local-costsConfirmed", "Confirm these costs, including any explicit zeros", setting.costsConfirmed, set("costsConfirmed"))),
+    section("Equivalent deployment costs", "One invocation per request in each alternative. Common infrastructure and review are charged to both."),
+    table("Deployment costs", ["Monthly cost (USD)", "Managed API", "Local hardware pool"], [
+      ["Inference", usd(comparison.cloudInference), "Included in device costs"],
+      ["Device amortization", "—", usd(localDirect.costsDefined ? localDirect.hardware : null)],
+      ["Device electricity", "—", usd(localDirect.costsDefined ? localDirect.energy : null)],
+      ["Device hosting and shared pool expenses", "—", usd(localDirect.costsDefined ? localDirect.monthly - localDirect.hardware - localDirect.energy : null)],
+      ["Common infrastructure and operations", usd(comparison.sharedFixed), usd(comparison.sharedFixed)],
+      ["Project-wide review", usd(comparison.review), usd(comparison.review)],
+      ["All-in recurring", usd(comparison.cloudTotal), usd(comparison.localTotal)],
+      ["Illustrative pool only", "—", usd(localDirect.costsDefined ? localDirect.monthly : null)],
+      ["One-time implementation", usd(comparison.build), usd(comparison.build)]
     ]),
-    p("Variable API versus local fixed-cost break-even: " + (breakEven === null ? "unavailable" : num(Math.ceil(breakEven)) + " requests/month") +
-      ". Required throughput during active hours: " + num(local.requiredRequestsPerSecond) + " requests/second. Verify it by measurement."),
-    btn("Use local deployment in workflow", () => { replace(single(s, "", "local")); ctx.navigate("architecture"); },
-      {disabled: !local.compatible || !local.costsDefined}), " ",
+    p(api ? "API reference " + modelLabel(api.model) + "." : "Select or confirm an eligible API reference under Requirements."),
+    s.budget !== null ? p("Monthly budget " + usd(s.budget) + (comparison.localTotal !== null ?
+      " · local total " + (comparison.localTotal <= s.budget ? "within budget" : "over budget") : " · local financial feasibility unverified") + ".") : null,
+    p(comparison.breakEven === null ? "Break-even unavailable without comparable quotes, confirmed costs and sufficient measured capacity." :
+      "Break-even within the configured pool capacity at " + num(comparison.breakEven) + " requests/month, at unchanged utilization and rates."),
+    p("Active workflow recurring estimate " + usd(result.total?.monthly) + (result.noCapacity ? " · illustrative local capacity." : ".")),
+    btn("Use local deployment in workflow", () => {
+      if (ctx.replaceWorkflow(single(s, "", "local"))) ctx.navigate("architecture");
+    }, {disabled: !localDirect.compatible || !localDirect.costsDefined}), " ",
     link("Open Local LLM VRAM Finder ↗", "/tools/local-llm-vram-finder/")];
 }
 
@@ -79,6 +108,7 @@ export function evidence(ctx) {
   const set = key => value => update({measurements: {...values, [key]: value}});
   return [title("Evidence and validation", "Inspect what the catalog can support and record what your project tests actually measure."),
     !evidenceData ? p(ctx.evidenceError || "Loading SXF’s evaluation registry…") : null,
+    ctx.evidenceError ? btn("Retry evaluation registry", () => ctx.retryData("evidence")) : null,
     p("Observations stay tied to their benchmark version, evaluator, tool settings, reasoning effort and fallback settings. Compare scores only under matching protocols."),
     listed.map(row => {
       const relevant = row.evidence.filter(item => item.current && item.relevant && item.row.evidence_type === "independent").length;
@@ -93,14 +123,14 @@ export function evidence(ctx) {
     h("ol", {class: "stat-list"}, tests.map(item => h("li", {}, item))),
     section("Your measured results", "Saved locally only when you save the scenario."),
     fields(
-      numeric("measured-tested", "Tasks tested", values.tested, set("tested"), 1e6),
-      numeric("measured-completed", "Tasks completed", values.completed, set("completed"), 1e6),
-      numeric("measured-accepted", "Tasks accepted", values.accepted, set("accepted"), 1e6),
-      numeric("measured-latency", "Measured p95 latency (seconds)", values.latency, set("latency"), 86400, "any"),
-      numeric("measured-input", "Mean input tokens per call", values.input, set("input"), 1e7),
-      numeric("measured-output", "Mean output tokens per call", values.output, set("output"), 1e7),
-      numeric("measured-cost", "Measured sample cost (USD)", values.cost, set("cost"), 1e9, "any"),
-      field("Evaluation notes", h("textarea", {id: "measured-notes", maxlength: 1000, onchange: e => set("notes")(e.currentTarget.value.replace(/[\u0000-\u001f\u007f]/g, " "))}, values.notes))),
+      numeric("measured-tested", "Tasks tested", values.tested, set("tested"), 1e6, 1, null, true),
+      numeric("measured-completed", "Tasks completed", values.completed, set("completed"), 1e6, 1, null, true),
+      numeric("measured-accepted", "Tasks accepted", values.accepted, set("accepted"), 1e6, 1, null, true),
+      numeric("measured-latency", "Measured p95 latency (seconds)", values.latency, set("latency"), 86400, "any", null, true),
+      numeric("measured-input", "Mean input tokens per call", values.input, set("input"), 1e7, 1, null, true),
+      numeric("measured-output", "Mean output tokens per call", values.output, set("output"), 1e7, 1, null, true),
+      numeric("measured-cost", "Measured sample cost (USD)", values.cost, set("cost"), 1e9, "any", null, true),
+      field("Evaluation notes", h("textarea", {id: "measured-notes", maxlength: 1000, onchange: e => set("notes")(cleanDisplayText(e.currentTarget.value.replace(/[\u0000-\u001f\u007f]/g, " ")))}, values.notes))),
     p("Measured completion " + percent(stats.completion) + " · acceptance after completion " + percent(stats.acceptance) +
       " · sample cost per accepted outcome " + usd(stats.outcomeCost) + "."),
     btn("Use measured outcome rates in scenario", () => update({
@@ -125,7 +155,11 @@ export function reportRows(ctx) {
       ["Cached tokens per invocation", w.cached], ["Cache-write tokens per invocation", w.cacheWrite],
       ["Cache-write charge", w.cacheKind], ["Output tokens per invocation", w.output],
       ["Native billed units", w.units], ["Native billing dimension", w.dimension || "Catalog default"],
-      ["Price multiplier", s.priceFactor], ["Completed fraction", e.completion], ["Accepted of completed fraction", e.acceptance],
+      ["Price multiplier", s.priceFactor], ["Review cost scope", e.reviewLayers],
+      ["Workflow review labor (USD/month)", result.graphReview], ["Project-wide review labor (USD/month)", result.review],
+      ["Modeled single-stage completion", result.modeledCompletion], ["Explicit completed fraction", e.completion],
+      ["Local invocations", result.hasLocal ? result.local.invocations : null],
+      ["Local capacity and costs confirmed", result.hasLocal ? String(result.local.feasible) : null], ["Accepted of completed fraction", e.acceptance],
       ["Projected value per accepted outcome (USD)", e.value]
     ],
     costs: summaryRows(s, result),
@@ -157,8 +191,8 @@ export function report(ctx) {
       btn("Export JSON", ctx.exportJson, {id: "export-json"}),
       btn("Report JSON", () => ctx.exportReport(r), {id: "export-report-json"}),
       btn("Export CSV", () => ctx.exportCsv(r), {id: "export-csv"}),
-      btn("Print / PDF", () => window.print(), {id: "print-report"}),
       btn("Share link", ctx.openShare, {id: "share-report"}))),
+    result.noCapacity ? notice("Local spending is illustrative. Confirm measured capacity and expenses before comparing savings.") : null,
     result.ok ? bars("Scenario totals", [["Monthly", result.total.monthly], ["Annual", result.total.annual], ["First year", result.total.firstYear]]) : notice(result.error),
     section("Requirements and assumptions"),
     table("Project requirements", ["Assumption", "Value"], r.requirements.map(([key, value]) => [key, screen(value)])),

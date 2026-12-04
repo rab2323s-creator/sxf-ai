@@ -372,8 +372,15 @@ def validate_pricing(model: dict, label: str):
         require(meter == "tokens" and {"input", "output"} <= set(dimensions),
                 f"{label}: tiered rates require token input and output dimensions")
         require(not schedules, f"{label}: tiered-only pricing must not impersonate dated flat Standard rates")
-        require(isinstance(tiered, dict) and set(tiered) == {"basis", "verified_at", "source_url", "scopes"},
+        tiered_fields = {"basis", "verified_at", "source_url", "scopes"}
+        require(isinstance(tiered, dict) and tiered_fields <= set(tiered) <= tiered_fields | {"cache_min_input_tokens", "cache_min_basis"},
                 f"{label}: invalid tiered pricing contract")
+        cache_basis = tiered.get("cache_min_basis", "total_input")
+        require(cache_basis in {"total_input", "charged_prefix"} and
+                ("cache_min_basis" not in tiered or "cache_min_input_tokens" in tiered),
+                f"{label}: invalid tiered cache minimum basis")
+        cache_minimum = tiered.get("cache_min_input_tokens", 1)
+        require(type(cache_minimum) is int and cache_minimum > 0, f"{label}: invalid tiered cache minimum")
         require(tiered["basis"] == "input_tokens_per_request", f"{label}: unsupported tiered billing basis")
         validate_iso_date(tiered["verified_at"], f"{label}.pricing.tiered.verified_at")
         require(tiered["source_url"] in model.get("official_sources", []),
@@ -396,8 +403,9 @@ def validate_pricing(model: dict, label: str):
             require(isinstance(tiers, list) and tiers, f"{label}: pricing tiers required")
             next_input = 1
             for index, tier in enumerate(tiers):
-                require(isinstance(tier, dict) and
-                        set(tier) == {"min_input_tokens", "max_input_tokens", "input", "output"},
+                mandatory = {"min_input_tokens", "max_input_tokens", "input", "output"}
+                optional = {"cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"}
+                require(isinstance(tier, dict) and mandatory <= set(tier) <= mandatory | optional,
                         f"{label}: invalid tier contract")
                 lower, upper = tier["min_input_tokens"], tier["max_input_tokens"]
                 require(type(lower) is int and lower == next_input,
@@ -406,7 +414,7 @@ def validate_pricing(model: dict, label: str):
                         f"{label}: invalid tier maximum")
                 require(upper is not None or index == len(tiers) - 1,
                         f"{label}: open-ended tier must be last")
-                for price_key in ("input", "output"):
+                for price_key in set(tier) & ({"input", "output"} | optional):
                     rate = tier[price_key]
                     require(type(rate) in (int, float) and 0 <= rate < float("inf"),
                             f"{label}: tier {price_key} must be finite and non-negative")

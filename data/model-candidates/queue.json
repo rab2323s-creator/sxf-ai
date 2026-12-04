@@ -878,7 +878,8 @@
         "model": "Gemini 4 Argon",
         "family": "Gemini 4",
         "notes": [
-          "Model ID and rates confirmed on pricing page; separate model specifications require verification. Implicit caching only."
+          "Model ID and rates confirmed on pricing page; separate model specifications require verification. Implicit caching only.",
+          "Official deprecation notice sets automatic routing to gemini-4-carbon from 2026-12-15 at Carbon rates. Keep historical Argon pricing separate."
         ]
       },
       "diff": {
@@ -941,6 +942,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon?frmapp=yes",
           "source_type": "official_model_doc",
           "retrieved_at": "2026-11-30T19:23:54Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-04T18:06:14Z"
         }
       ],
       "validation": {
@@ -1221,6 +1227,806 @@
         "warnings": [
           "The official detail URL redirects to the general Model Studio directory. The exact ID appears in the historical provider changelog but not the current pricing table.",
           "The downloadable Apache 2.0 checkpoint is confirmed. Ask Alibaba to verify present hosted availability, endpoint and prices before changing lifecycle or rates."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_haiku_5_5_pricing",
+      "detected_at": "2026-12-04T18:06:14Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-haiku-5-5",
+      "change_type": "price_change",
+      "observed_identity": {
+        "provider_native_id": "claude-haiku-5-5",
+        "display_name": "Claude Haiku 5.5"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-haiku-5-5",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Haiku 5.5",
+        "model_id": "claude-haiku-5-5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": false
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Fast, low-cost Claude for classification, extraction, routing, coding subagents and high-volume conversations.",
+        "notes": [
+          "Prompt-length tiered Standard API prices: <=100,000 input prompt tokens $0.10 input/$0.50 output per million; >100,000 prompt tokens $0.50 input/$2.50 output per million.",
+          "Caching, Batch discounts and US-only inference routing use different prices. Flat price calculator is disabled.",
+          "Native Claude API ID is claude-haiku-5-5. Standard max output 128K; Batch API beta provides a distinct 300K output option."
+        ],
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-04",
+            "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 100000,
+                    "input": 0.1,
+                    "output": 0.5,
+                    "cached_input": 0.01,
+                    "cache_write_5m": 0.125,
+                    "cache_write_1h": 0.2
+                  },
+                  {
+                    "min_input_tokens": 100001,
+                    "max_input_tokens": null,
+                    "input": 0.5,
+                    "output": 2.5,
+                    "cached_input": 0.05,
+                    "cache_write_5m": 0.625,
+                    "cache_write_1h": 1
+                  }
+                ]
+              },
+              {
+                "scope": "US-only inference",
+                "regions": [
+                  "United States"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 100000,
+                    "input": 0.11,
+                    "output": 0.55,
+                    "cached_input": 0.011,
+                    "cache_write_5m": 0.1375,
+                    "cache_write_1h": 0.22
+                  },
+                  {
+                    "min_input_tokens": 100001,
+                    "max_input_tokens": null,
+                    "input": 0.55,
+                    "output": 2.75,
+                    "cached_input": 0.055,
+                    "cache_write_5m": 0.6875,
+                    "cache_write_1h": 1.1
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        },
+        "pricing_status": "official-paid",
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "coding",
+          "agents",
+          "tool-use",
+          "long-context"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per million tokens, <=100K or >100K prompt tier"
+        },
+        "sxf_url": "/models/claude-haiku-5-5/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing"
+        ],
+        "provenance": {
+          "verified_at": "2026-10-12",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "context_window": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "max_output": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "reasoning": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "modalities": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "access": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "lifecycle": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "capabilities": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+          }
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "service_tiers": {
+          "Batch": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 100000,
+                "rates": {
+                  "input": 0.05,
+                  "output": 0.25,
+                  "cache_write_5m": 0.0625,
+                  "cache_write_1h": 0.1,
+                  "cached_input": 0.005
+                }
+              },
+              {
+                "min_input_tokens": 100001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 0.25,
+                  "output": 1.25,
+                  "cache_write_5m": 0.3125,
+                  "cache_write_1h": 0.5,
+                  "cached_input": 0.025
+                }
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "pricing": {
+          "before": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-10-12",
+              "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.1,
+                      "output": 0.5
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.5,
+                      "output": 2.5
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-04",
+              "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.1,
+                      "output": 0.5,
+                      "cached_input": 0.01,
+                      "cache_write_5m": 0.125,
+                      "cache_write_1h": 0.2
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.5,
+                      "output": 2.5,
+                      "cached_input": 0.05,
+                      "cache_write_5m": 0.625,
+                      "cache_write_1h": 1
+                    }
+                  ]
+                },
+                {
+                  "scope": "US-only inference",
+                  "regions": [
+                    "United States"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.11,
+                      "output": 0.55,
+                      "cached_input": 0.011,
+                      "cache_write_5m": 0.1375,
+                      "cache_write_1h": 0.22
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.55,
+                      "output": 2.75,
+                      "cached_input": 0.055,
+                      "cache_write_5m": 0.6875,
+                      "cache_write_1h": 1.1
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 512,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-04T18:06:14Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-04T18:06:14Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "First-party Claude API only. US-only inference is an absolute rate table, including the 1.1x uplift once. Google-managed and Bedrock prices are separate. No historical start is inferred."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_gemini_3_1_pro_preview_pricing",
+      "detected_at": "2026-12-04T18:06:14Z",
+      "provider": "Google",
+      "canonical_model_id": "gemini-3.1-pro-preview",
+      "change_type": "price_change",
+      "observed_identity": {
+        "provider_native_id": "gemini-3.1-pro-preview",
+        "display_name": "Gemini 3.1 Pro Preview"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "gemini-3.1-pro-preview",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "family": "Gemini 3",
+        "model": "Gemini 3.1 Pro Preview",
+        "model_id": "gemini-3.1-pro-preview",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Google's Preview long-context multimodal reasoning and coding model for complex agents and document analysis.",
+        "notes": [
+          "Official API ID gemini-3.1-pro-preview; preview availability may change.",
+          "Standard tiered input/output token prices per million: $2/$12 for prompts <=200K, $4/$18 above 200K; caching and grounding are additional.",
+          "Fixed token calculator disabled because the rate depends on prompt length.",
+          "Preview has no announced shutdown; customtools is a separate endpoint at the same pricing. Cache reads $0.20/$0.40 per million input tokens by prompt length; storage $4.50 per million token-hours."
+        ],
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-04",
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 200000,
+                    "input": 2,
+                    "output": 12,
+                    "cached_input": 0.2
+                  },
+                  {
+                    "min_input_tokens": 200001,
+                    "max_input_tokens": null,
+                    "input": 4,
+                    "output": 18,
+                    "cached_input": 0.4
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        },
+        "pricing_status": "official-paid",
+        "capabilities": [
+          "general",
+          "reasoning",
+          "coding",
+          "agents",
+          "tool-use",
+          "vision",
+          "video",
+          "audio",
+          "long-context"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per million tokens, <=200K or >200K prompt tier"
+        },
+        "sxf_url": "/models/gemini-3-1-pro-preview/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+          "https://ai.google.dev/gemini-api/docs/pricing",
+          "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+          "https://ai.google.dev/gemini-api/docs/deprecations",
+          "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+          "https://aistudio.google.com/docs/caching"
+        ],
+        "provenance": {
+          "verified_at": "2026-11-26",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "context_window": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "max_output": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "knowledge_cutoff": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "reasoning": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "modalities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "access": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "lifecycle": "https://ai.google.dev/gemini-api/docs/deprecations",
+            "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+            "pricing": "https://ai.google.dev/gemini-api/docs/pricing"
+          }
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "preview"
+        },
+        "service_tiers": {
+          "Batch": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 200000,
+                "rates": {
+                  "input": 1.0,
+                  "output": 6.0,
+                  "cached_input": 0.2
+                }
+              },
+              {
+                "min_input_tokens": 200001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.0,
+                  "output": 9.0,
+                  "cached_input": 0.4
+                }
+              }
+            ]
+          },
+          "Flex": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 200000,
+                "rates": {
+                  "input": 1.0,
+                  "output": 6.0,
+                  "cached_input": 0.2
+                }
+              },
+              {
+                "min_input_tokens": 200001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.0,
+                  "output": 9.0,
+                  "cached_input": 0.4
+                }
+              }
+            ]
+          },
+          "Priority": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 200000,
+                "rates": {
+                  "input": 3.6,
+                  "output": 21.6,
+                  "cached_input": 0.36
+                }
+              },
+              {
+                "min_input_tokens": 200001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 7.2,
+                  "output": 32.4,
+                  "cached_input": 0.72
+                }
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "pricing": {
+          "before": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-11-26",
+              "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 200000,
+                      "input": 2,
+                      "output": 12
+                    },
+                    {
+                      "min_input_tokens": 200001,
+                      "max_input_tokens": null,
+                      "input": 4,
+                      "output": 18
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-04",
+              "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 200000,
+                      "input": 2,
+                      "output": 12,
+                      "cached_input": 0.2
+                    },
+                    {
+                      "min_input_tokens": 200001,
+                      "max_input_tokens": null,
+                      "input": 4,
+                      "output": 18,
+                      "cached_input": 0.4
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 4096
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-04T18:06:14Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/caching",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-04T18:06:14Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Implicit cache reads at the published Standard bands. Cache writes and other service tiers require separately reviewed evidence."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_opus_5_5_tool_use",
+      "detected_at": "2026-12-04T18:07:46Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-opus-5-5",
+      "change_type": "capability_change",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-5-5",
+        "display_name": "Claude Opus 5.5"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-opus-5-5",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Opus 5.5",
+        "model_id": "claude-opus-5-5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Current Opus model for long-running agentic coding and complex knowledge work.",
+        "sxf_url": "/models/claude-opus-5-5/",
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        ],
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-09-22",
+              "end": null,
+              "input": 4,
+              "cached_input": 0.2,
+              "cache_write_5m": 5,
+              "cache_write_1h": 8,
+              "output": 20
+            }
+          ]
+        },
+        "provenance": {
+          "verified_at": "2026-09-27",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "access": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "lifecycle": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "capabilities": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+          }
+        },
+        "pricing_status": "official-paid",
+        "calculator_eligible": true,
+        "page_template": "catalog-reference",
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "long-context",
+          "coding",
+          "agents",
+          "tool-use"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "service_tiers": {
+          "Batch": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.0,
+                  "output": 10.0,
+                  "cache_write_5m": 2.5,
+                  "cache_write_1h": 4.0,
+                  "cached_input": 0.1
+                }
+              }
+            ]
+          },
+          "Fast": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 8.0,
+                  "output": 40.0,
+                  "cache_write_5m": 10.0,
+                  "cache_write_1h": 16.0,
+                  "cached_input": 0.4
+                }
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "capabilities": {
+          "before": [
+            "general",
+            "reasoning",
+            "vision",
+            "long-context",
+            "coding",
+            "agents"
+          ],
+          "after": [
+            "general",
+            "reasoning",
+            "vision",
+            "long-context",
+            "coding",
+            "agents",
+            "tool-use"
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-04T18:07:46Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "The official guide demonstrates the exact model ID with both client and server tools. Review the taxonomy addition before publishing."
         ]
       },
       "review": {

@@ -1,3 +1,4 @@
+import {nativeProfiles} from "./native.mjs";
 import "../../assets/workload-prefill.js";
 import {cacheKinds, capabilities, modalities, presets, priorities, usePreset} from "./scenario.mjs";
 import {dimensions, endpointOptions, pricing} from "./catalog.mjs";
@@ -65,10 +66,12 @@ export function requirements(ctx) {
   const filters = fields(
     project,
     numeric("requests", "Requests per month", s.requests, set("requests"), 100_000_000),
-    numeric("budget", "Monthly budget (USD)", s.budget, set("budget"), 1_000_000_000, "any", "Leave blank for no limit."),
+    numeric("budget", "Monthly budget (USD)", s.budget, set("budget"), 1_000_000_000, "any", "Leave blank for no limit.", true),
     select("deployment", "Where should it run?", Object.entries(deploymentLabels), s.deployment, set("deployment")),
-    select("input-mode", "Required input", [["", "Any"], ...modalities.map(m => [m, m])],
-      s.inputMedia.length > 1 ? "multiple" : s.inputMedia[0] || "", value => set("inputMedia", value ? [value] : [])),
+    select("input-mode", "Required input", [["", "Any"], ...(s.inputMedia.length > 1 ? [["multiple", "Multiple selected in Advanced"]] : []), ...modalities.map(m => [m, m])],
+      s.inputMedia.length > 1 ? "multiple" : s.inputMedia[0] || "", value => {
+        if (value !== "multiple") update({inputMedia: value ? [value] : []});
+      }),
     select("priority", "Most important constraint", Object.entries(priorities), s.priority, set("priority")));
   const tuning = details("advanced-details", "Workload, billing and capability filters",
     p("Token counts are per invocation. Cached and cache-write inputs are separate from uncached inputs. Native unit estimates apply to the documented charge only."),
@@ -77,7 +80,9 @@ export function requirements(ctx) {
         s.workload.modelId, modelId => updateW({...s.workload, modelId, dimension: "", scope: "", region: ""})),
       input("billing-date", "Billing date (UTC)", s.workload.date, date => updateW({...s.workload, date}), {type: "date", required: true}),
       select("meter", "Workload billing meter",
-        ["catalog", "tokens", "pages", "minutes", "images", "characters", "requests", "search_units", "instance_hours"].map(m => [m, m === "catalog" ? "Any catalog meter" : m.replaceAll("_", " ")]), s.meter, set("meter")),
+        ["catalog", "tokens", "pages", "minutes", "images", "characters", "requests", "search_units", "instance_hours"].map(m => [m, m === "catalog" ? "Any catalog meter" : m.replaceAll("_", " ")]), s.meter, meter => update({meter, nativeContract: ""})),
+      s.meter !== "tokens" && s.deployment !== "local" ? select("native-profile", "Comparable native workload", [["", "Show all documented contracts"], ...Object.entries(nativeProfiles)],
+        s.nativeContract, set("nativeContract"), "Compare charges only within a workload class.") : null,
       numeric("context", "Minimum context tokens", s.context, set("context"), 10_000_000),
       numeric("max-output", "Minimum maximum output", s.maxOutput, set("maxOutput"), 10_000_000),
       numeric("concurrency", "Evaluation concurrency", s.concurrency, set("concurrency"), 10000, 1, "Used in the measurement plan."),
@@ -91,6 +96,8 @@ export function requirements(ctx) {
     btn("Quick decision", () => ctx.mode("quick"), {id: "mode-quick", "aria-pressed": String(lab.mode === "quick")}),
     btn("Advanced lab", () => ctx.mode("advanced"), {id: "mode-advanced", "aria-pressed": String(lab.mode === "advanced")}));
   const current = presets[s.project];
+  const autoModel = ctx.result.auto && ctx.result.scenario?.nodes.length === 2 ?
+    found.rows.find(row => row.model.model_id === ctx.result.scenario.nodes[1].modelId) : null;
   const presetText = [current.label + " preset", s.workload.input + s.workload.cached + s.workload.cacheWrite > 0 ?
     num(s.workload.input + s.workload.cached + s.workload.cacheWrite) + " input / " + num(s.workload.output) + " output tokens per invocation" :
     num(s.workload.units) + " billed " + (s.meter === "catalog" ? "units" : s.meter) + " per invocation",
@@ -102,14 +109,14 @@ export function requirements(ctx) {
     modelCostsLink(ctx, reference), " ", link("Pricing source", reference.quote?.sourceUrl)) : null;
   if (lab.mode === "advanced") tuning.open = true;
 
-  const comparison = shortlist.length ? table("Eligible models", ["Model", "Capacity", "Monthly estimate", "Action"], shortlist.map(row => [
+  const comparison = shortlist.length ? h("div", {class: "shortlist"}, table("Eligible models", ["Model", "Capacity", "Monthly estimate", "Action"], shortlist.map(row => [
     [link(row.model.model, row.model.sxf_url) || row.model.model,
       h("small", {}, row.model.provider + " · " + row.model.model_id)],
     [num(row.model.context_window), h("small", {}, row.model.context_window == null ? "Context unpublished" : "context tokens")],
-    [usd(row.monthly), h("small", {}, row.quote?.ok ? row.quote.label : "Local analysis needed")],
+    [usd(row.monthly), h("small", {}, row.quote?.ok ? [row.quote.label, row.priceProfile ? " · " + row.priceProfile : "", " · " + row.quote.displayUnit] : "Local analysis needed")],
     btn("Use in workflow", () => ctx.addModel(row.model.model_id, s.deployment === "local" ? "local" : "model"),
       {id: "choose-" + row.model.model_id.replace(/[^\w-]/g, "-")})
-  ])) : notice("No models meet every documented requirement at these settings. Inspect the evidence gaps and exclusion reasons below.");
+  ]))) : notice("No models meet every documented requirement at these settings. Inspect the evidence gaps and exclusion reasons below.");
   const notes = shortlist.length ? details("candidate-notes", "Why these models are eligible", shortlist.map(row =>
     box(h("h3", {}, modelLabel(row.model)), p("Documented requirements met: " + [...s.required, ...s.inputMedia, ...s.outputMedia].join(", ")),
       p("Catalog verification: " + (row.model.provenance?.verified_at || "unavailable")),
@@ -123,10 +130,19 @@ export function requirements(ctx) {
     [link(row.model.model, row.model.sxf_url), h("small", {}, row.model.model_id)], [...row.excluded, ...row.uncertain].join(" · ")
   ])) : p("None.");
   return [title("Project requirements", "Screen the source-linked catalog against your workload and hard constraints.", options),
-    filters, h("p", {class: "section-copy", style: "margin-top:10px"}, presetText), tuning, referenceNote,
+    filters, h("p", {class: "section-copy", style: "margin-top:10px"}, presetText +
+      (s.budget !== null ? " · Budget " + usd(s.budget) + " per month" : " · No budget cap")),
+    autoModel?.quote?.ok ? p((s.workload.modelId ? "Selected reference " : "Initial estimate uses ") + autoModel.model.model +
+      (s.workload.modelId ? "" : " based on the shortlist order") + " · " + autoModel.quote.label +
+      (autoModel.quote.reviewRequired ? " · price reverification due." : ".")) : null,
+    tuning, referenceNote,
     section("Eligible shortlist", found.eligible.length + " eligible · " + missing.length + " need evidence · " + blocked.length + " excluded"),
-    p("Order: " + (s.priority === "cost" && (s.meter !== "tokens" || s.deployment === "local") ?
-      "Model name. Native billing contracts and self-hosted estimates require individual review." : found.strategy) + "."),
+    p(s.priority === "cost" && !found.comparable ?
+      "Costs are ordered within comparable workload classes. Choose a class or a reference model to calculate a single-model estimate." :
+      "Order by " + found.strategy.toLowerCase() + "."),
+    s.deployment !== "local" && s.meter !== "tokens" && lab.mode === "quick" ?
+      select("quick-native-profile", "Billing workload", [["", "Compare within documented classes"], ...Object.entries(nativeProfiles)],
+        s.nativeContract, set("nativeContract")) : null,
     comparison,
     found.eligible.length > 5 ? btn(lab.allModels ? "Show five candidates" : "Show all " + found.eligible.length + " eligible models", () => ctx.toggleModels(), {id: "show-models"}) : null,
     notes,

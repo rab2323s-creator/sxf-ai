@@ -1,5 +1,6 @@
+import {screenMeasured} from "./evidence.mjs";
 import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges} from "./scenario.mjs";
-import {optimize, sensitivity} from "./economics.mjs";
+import {isSuitableNode, optimize, sensitivity, workloadForNode} from "./economics.mjs";
 import {lifecycle} from "./catalog.mjs";
 import {rateFields, modelOptions, modelLabel} from "./requirements.mjs";
 import {h, btn, p, title, section, details, fields, box, select, input, check, numeric, fraction, table, bars, usd, num, percent, link, notice} from "./dom.mjs";
@@ -27,11 +28,12 @@ export function costTable(result, catalog) {
 export function summaryRows(s, result) {
   const {total, graph} = result;
   if (!total) return [];
+  const firstReview = graph.rows.reduce((sum, row) => sum + row.reviewInitial, 0);
   return [
     ["Model inference (first attempts)", graph.rows.reduce((sum, row) => sum + row.direct, 0)],
-    ["Component fees and review (first attempts)", graph.rows.reduce((sum, row) => sum + row.overhead, 0)],
-    ["Retry overhead", graph.retries],
-    ["Additional project-wide review", result.review],
+    ["Component fees (first attempts)", graph.rows.reduce((sum, row) => sum + row.overhead, 0) - firstReview],
+    ["Retry overhead excluding review labor", graph.retries - result.graphReview + firstReview],
+    ["Graph human-review labor", result.graphReview], ["Project-wide review labor", result.review],
     ["Infrastructure, storage, operations and maintenance", result.fixed - result.localFixed],
     ["Local hardware, energy and operations", result.localFixed],
     ["Recurring monthly total", total.monthly], ["Annual recurring", total.annual],
@@ -70,30 +72,36 @@ function nodeEditor(ctx, node) {
   const local = node.type === "local";
   const set = values => update({nodes: s.nodes.map(item => item.id === node.id ? {...node, ...values} : item)});
   const model = catalog.byId.get(node.modelId);
-  const {date: billingDate, modelId: ignoredReference, ...sharedWorkload} = s.workload;
+  const billingDate = s.workload.date;
+  const defaultWorkload = model ? workloadForNode(s, {...node, custom: false}, model) : s.workload;
+  const {date: unusedDate, modelId: unusedModel, ...sharedWorkload} = defaultWorkload;
   const prefix = "node-" + node.id;
   const remove = () => update({
     nodes: s.nodes.filter(item => item.id !== node.id),
     edges: s.edges.filter(edge => edge.from !== node.id && edge.to !== node.id)
   });
   const apiModels = catalog.models.filter(model => {
-    const capability = modelTypes[node.type];
     const status = lifecycle(model, ctx.today).status;
     return (s.historical || !["deprecated", "redirected"].includes(status)) &&
       (local ? model.access?.self_hostable : model.access?.official_api) &&
-      (!capability || model.capabilities?.includes(capability));
+      (node.custom || isSuitableNode(node.type, model));
   });
   return details(prefix, componentLabel(node) + " · " + node.id + (model ? " · " + model.model : ""),
     fields(
       input(prefix + "-label", "Component name", node.label, label => set({label}), {maxlength: 80}),
       modelStage ? select(prefix + "-model", "Catalog model", modelOptions(apiModels, local ? "Use selected local artifact" : "Choose catalog model"),
-        node.modelId, modelId => set({modelId, scope: "", region: "", dimension: ""})) : null,
+        node.modelId, modelId => {
+          const selected = catalog.byId.get(modelId);
+          const {date: omittedDate, modelId: omittedId, ...billing} = node.custom && selected ?
+            workloadForNode(s, {...node, custom: false}, selected) : {date: "", modelId: ""};
+          set({...billing, modelId, scope: "", region: "", dimension: ""});
+        }) : null,
       numeric(prefix + "-fee", "Additional USD per invocation", node.fee, fee => set({fee}), 1e9, "any"),
       fraction(prefix + "-failure", "Failure per attempt (%)", node.failure, failure => set({failure})),
       numeric(prefix + "-retries", "Maximum additional retries", node.retries, retries => set({retries}), 8),
       node.type === "review" ? numeric(prefix + "-minutes", "Review minutes per invocation", node.minutes, minutes => set({minutes}), 1440, "any") : null,
       node.type === "review" ? numeric(prefix + "-hourly", "Reviewer USD per hour", node.hourly, hourly => set({hourly}), 1e9, "any") : null,
-      modelStage && !local ? check(prefix + "-custom", "Override workload and billing", node.custom,
+      modelStage && !local ? check(prefix + "-custom", "Advanced override · show other models and edit billing", node.custom,
         custom => set(custom ? {...sharedWorkload, custom} : {custom})) : null),
     node.custom && modelStage && !local ? rateFields(ctx, node, set, model, prefix, billingDate) : null,
     local ? p("Uses the hardware pool and quantized artifact from Deployment. Verify that the artifact matches your intended model.") : null,
@@ -150,12 +158,13 @@ export function architecture(ctx) {
     result.auto && result.graph ? box(p("The summary uses a single catalog model. Edit this starting workflow to add routing, review or fallback stages."),
       btn("Edit this starting workflow", () => replace(result.scenario), {id: "edit-baseline"})) : null,
     result.error ? notice(result.error) : null,
+    result.noCapacity ? notice("Local spending is illustrative until costs and measured capacity are confirmed.") : null,
     result.overBudget ? notice("This workflow exceeds the monthly budget by " + usd(result.total.monthly - s.budget) + ".") : null,
     section("Components", s.nodes.length + " of " + maxNodes + " components"),
     p("Add components, then connect them. Always paths can run in parallel. Each active incoming connection invokes its target."),
     addComponent(ctx), s.nodes.filter(node => node.id !== "source").map(node => nodeEditor(ctx, node)),
     section("Connections"),
-    p("Exclusive route shares must total 100% per source component. Success and failure paths use the probability after the final retry."),
+    p("Exclusive routes total 100% per source, with up to 0.001 percentage points allowed for rounding. Success and failure paths use the probability after the final retry."),
     connectionEditor(ctx),
     section("Component estimates"),
     costTable(result, catalog),
@@ -172,30 +181,39 @@ function economicsFields(ctx) {
   const e = ctx.s.economics;
   const set = key => value => ctx.update({economics: {...e, [key]: value}});
   const expense = (key, label) => numeric("econ-" + key, label, e[key], set(key), 1e9, "any");
-  return details("economics-fields", "Enterprise costs and outcome assumptions",
+  const {result} = ctx;
+  const block = details("economics-fields", "Enterprise costs and outcome assumptions",
     fields(
-      fraction("econ-completion", "Completed requests (%)", e.completion, set("completion"), "Leave blank when unmeasured."),
-      fraction("econ-acceptance", "Accepted after completion (%)", e.acceptance, set("acceptance"), "Leave blank when unknown."),
-      expense("value", "Business value per accepted outcome (USD)"),
+      fraction("econ-completion", "Completed requests (%)", e.completion, set("completion"), result.modeledCompletion === null ? "Leave blank when unknown." : "Modeled single-stage completion " + percent(result.modeledCompletion) + ".", true),
+      fraction("econ-acceptance", "Accepted after completion (%)", e.acceptance, set("acceptance"), "Leave blank when unknown.", true),
+      numeric("econ-value", "Business value per accepted outcome (USD)", e.value, set("value"), 1e9, "any", null, true),
       fraction("econ-reviewRate", "Project-wide review (%)", e.reviewRate, set("reviewRate")),
       numeric("econ-reviewMinutes", "Review minutes per task", e.reviewMinutes, set("reviewMinutes"), 1440, "any"),
       expense("reviewHourly", "Loaded reviewer pay (USD/hour)"),
+      select("review-layers", "Review cost scope", [
+        ["unconfirmed", "Confirm if both are active"], ["graph", "Graph review only"], ["project", "Project-wide review only"], ["both", "Intentionally charge both"]
+      ], e.reviewLayers, set("reviewLayers")),
+      p("Graph review " + usd(result.graphReview) + " · configured project-wide review " + usd(result.projectReview)),
       expense("infrastructure", "Monthly infrastructure (USD)"), expense("storage", "Monthly storage (USD)"),
       expense("operations", "Monthly operations (USD)"), expense("maintenance", "Monthly maintenance (USD)"),
       expense("build", "One-time implementation (USD)"),
-      numeric("econ-growth", "Request volume growth assumption (%)", e.growth * 100, value => set("growth")(value / 100), 10000, "any")));
+      numeric("econ-growth", "Request volume growth assumption (%)", e.growth * 100, value => set("growth")(value / 100), 10000, "any")),
+    result.reviewConflict ? notice(result.error) : null,
+    result.completionMismatch ? notice("Your completion assumption differs from modeled single-stage success. Keep it only if it represents independently measured business completion.") : null);
+  if (result.reviewConflict) block.open = true;
+  return block;
 }
 
 function alternativeTable(ctx, list) {
   if (!list.length) return p("Choose an eligible reference model with a comparable token quote for this workload.");
-  const feasible = list.filter(item => item.result.ok && !item.result.overBudget).sort((a, b) => a.result.total.monthly - b.result.total.monthly);
+  const feasible = list.filter(item => item.result.ok && !item.result.overBudget && !item.result.noCapacity).sort((a, b) => a.result.total.monthly - b.result.total.monthly);
   const best = feasible[0];
   return [
     best ? p("Lowest modeled monthly cost inside the budget: " + best.name + " · " + usd(best.result.total.monthly) + ".") : notice("No tested configuration satisfies the modeled costs and budget."),
     table("Alternative workflow estimates", ["Configuration", "Monthly", "Annual", "Budget status", "Trade-off", "Action"], list.map(item => [
       item.name, usd(item.result.total?.monthly), usd(item.result.total?.annual),
-      item.result.ok ? item.result.overBudget ? "Over budget" : "Within modeled constraints" : item.result.error,
-      item.reason, btn("Apply", () => { ctx.replace(item.scenario); ctx.navigate("architecture"); }, {"aria-label": "Apply " + item.name})
+      item.result.ok ? item.result.noCapacity ? "Local capacity or costs unverified" : item.result.overBudget ? "Over budget" : "Within modeled constraints" : item.result.error,
+      item.reason, btn("Apply", () => { if (ctx.replaceWorkflow(item.scenario)) ctx.navigate("architecture"); }, {"aria-label": "Apply " + item.name})
     ]))
   ];
 }
@@ -204,15 +222,39 @@ export function routingAlternatives(ctx) {
   const settings = ctx.lab.routing;
   const eligible = ctx.routingCandidates();
   const candidates = eligible.filter(row => row.quote?.ok && row.quote.meter === "tokens");
-  const premium = settings.premium || candidates.at(-1)?.model.model_id || "";
+  const premium = settings.premium || ctx.s.workload.modelId || "";
   const list = optimize(ctx.s, eligible, ctx.catalog, ctx.today, ctx.localCatalog, {...settings, premium});
-  const set = key => value => ctx.preference("routing", key, value ?? 0);
-  return {list, premium, controls: fields(
+  const set = key => value => ctx.preference("routing", key, value);
+  const terminal = settings.failure ** (settings.retries + 1);
+  const reasons = premium ? [
+    list.length === 1 ? "No lower-cost eligible model has this reference’s token workload." : null,
+    settings.share === 0 || settings.share === 1 ? "A split requires a reference share strictly between 0% and 100%." : null,
+    terminal < settings.share ? "Fallback and local escalation miss the minimum reference share after retries." : null,
+    1 - terminal < settings.share ? "The sequential path misses the minimum reference share after retries." : null
+  ].filter(Boolean) : [];
+  return {list, premium, reasons, controls: fields(
     select("opt-premium", "Reference or premium model", modelOptions(candidates.map(row => row.model)), premium, set("premium")),
     fraction("opt-share", "Minimum reference share (%)", settings.share, set("share")),
     fraction("opt-failure", "Primary failure per attempt (%)", settings.failure, set("failure")),
     numeric("opt-retries", "Maximum additional retries", settings.retries, set("retries"), 8),
     numeric("opt-overhead", "Additional routing or primary fee (USD)", settings.overhead, set("overhead"), 1e9, "any"))};
+}
+
+function measuredAlternatives(ctx) {
+  const filters = ctx.lab.measuredFilter;
+  const set = key => value => ctx.preference("measuredFilter", key, value);
+  const items = screenMeasured(ctx.lab.scenarios.filter(item => item.measurements.tested > 0), filters);
+  return details("measured-alternatives", "Screen measured scenario outcomes",
+    p("Use equivalent tests before comparing these scenarios. Acceptance is accepted per tested request. Failure is incomplete per tested request."),
+    fields(
+      fraction("quality-min-acceptance", "Minimum measured acceptance (%)", filters.acceptance, set("acceptance"), "Optional", true),
+      fraction("quality-max-failure", "Maximum measured failure (%)", filters.failure, set("failure"), "Optional", true),
+      numeric("quality-max-cost", "Maximum measured USD per accepted outcome", filters.maxCost, set("maxCost"), 1e9, "any", "Optional", true)),
+    items.length ? table("Measured scenario constraints", ["Scenario", "Sample", "Acceptance", "Failure", "Per accepted", "Result"], items.map(item => [
+      item.scenario.name, num(item.tested), percent(item.acceptance), percent(item.completionFailure), usd(item.outcomeCost),
+      item.gaps.length ? "Missing measures for " + item.gaps.join(", ") :
+        item.rejects.length ? "Outside " + item.rejects.join(", ") + " constraints" : "Meets entered constraints"
+    ])) : p("Record a measured sample in Evidence and evaluation for each scenario you want to screen."));
 }
 
 export function scenarios(ctx) {
@@ -233,7 +275,7 @@ export function scenarios(ctx) {
       btn("Remove active scenario", ctx.removeScenario, {disabled: lab.scenarios.length < 2})) ,
     table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost]) => [
       scenario.name, num(scenario.requests), usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
-    result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 6)),
+    result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 7)),
       p("Per request " + usd(result.total.perRequest) + " · per completed task " + usd(result.total.costPerCompleted) +
         " · projected first-year ROI " + (result.total.roi === null ? "unavailable" : num(result.total.roi) + "%") +
         " · first-year break-even workload " + num(result.total.breakEvenRequests === null ? null : Math.ceil(result.total.breakEvenRequests)) + " requests/month.")) : null,
@@ -242,13 +284,14 @@ export function scenarios(ctx) {
       value => ctx.preference("sensitivity", "measure", value)),
       metric === "date" ? input("sens-end", "Compare through date (UTC)", end, setEnd, {type: "date", required: true}) :
         end === undefined ? null : numeric("sens-end", "High case (" + sensitivityOptions[metric].toLowerCase() + ")", end, setEnd,
-          {price: 100, failure: 1, input: 10_000_000, output: 10_000_000, cache: 10_000_000, infrastructure: 1e9}[metric], "any")),
+          {price: 100, failure: 1, input: 10_000_000, output: 10_000_000, cache: 10_000_000, infrastructure: 1e9}[metric], "any", null, false, metric === "price" ? 0.000001 : 0)),
     bars(metric === "acceptance" ? "Cost per accepted outcome" : "Monthly cost across assumptions", cases.map(item => [
       units(item.value), metric === "acceptance" ? item.accepted : item.monthly])),
     table("Sensitivity estimates", [sensitivityOptions[metric], "Monthly", "Annual", "Per accepted", "Status"], cases.map(item => [
       units(item.value), usd(item.monthly), usd(item.annual), usd(item.accepted), item.error || (item.value === first ? "Low case" : "Modeled")
     ])),
-    section("Routing and optimization"),
-    p("Cost-based scenarios use the same documented hard gates. Use your evaluation data to establish quality and operational feasibility."),
-    alt.controls, alternativeTable(ctx, alt.list)];
+    section("Routing cost alternatives"),
+    p("These templates compare estimated cost. Quality and operational feasibility require workload-specific evidence."),
+    alt.controls, alt.reasons.length ? h("ul", {class: "stat-list"}, alt.reasons.map(reason => h("li", {}, reason))) : null,
+    alternativeTable(ctx, alt.list), measuredAlternatives(ctx)];
 }
