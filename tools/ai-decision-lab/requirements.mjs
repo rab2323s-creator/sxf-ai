@@ -51,7 +51,7 @@ export function modelCostsLink(ctx, row) {
   const s = ctx.s;
   const query = globalThis.SXFWorkloadPrefill.query({model: row.model.model_id, input: s.workload.input, cached: s.workload.cached,
     output: s.workload.output, requests: s.requests, date: s.workload.date});
-  return link("Open cost calculator ↗", "/tools/ai-model-cost-calculator/?" + query);
+  return link("Open cost calculator", "/tools/ai-model-cost-calculator/?" + query);
 }
 
 export function requirements(ctx) {

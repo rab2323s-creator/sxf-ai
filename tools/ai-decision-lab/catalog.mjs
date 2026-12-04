@@ -1,4 +1,4 @@
-import "../../assets/pricing-policy.js";
+import "../../assets/pricing-policy.js?v=20261204-hardening";
 import "../../assets/pricing-media.js";
 import {priorities} from "./scenario.mjs";
 import {comparisonKey, nativeProfile, nativeProfiles} from "./native.mjs";
@@ -169,7 +169,8 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
     if (s.priority === "cost" && a.priceGroup !== b.priceGroup)
       return (a.priceGroup || "~").localeCompare(b.priceGroup || "~", "en");
     const order = {
-      cost: a.priceGroup && a.priceGroup === b.priceGroup ? a.monthly - b.monthly : 0,
+      cost: a.priceGroup && a.priceGroup === b.priceGroup ?
+        a.monthly - b.monthly || Number(a.quote.reviewRequired) - Number(b.quote.reviewRequired) : 0,
       capacity: (b.model.context_window || 0) - (a.model.context_window || 0),
       evidence: evidenceCount(b) - evidenceCount(a),
       privacy: Number(b.model.access?.self_hostable) - Number(a.model.access?.self_hostable)

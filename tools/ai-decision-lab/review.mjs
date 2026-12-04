@@ -33,7 +33,7 @@ export function deployment(ctx) {
       p("Context requirement " + num(local.requiredContext) + " tokens · " + (local.contextFits ? "fits" : "exceeds configured context") +
         ". Runtime workload " + (local.runtimeFits ? "listed for the artifact" : "unsupported or undocumented") +
         ". " + (local.modelFits ? "Check runtime compatibility on the intended device." : "The artifact does not document the model selected in the graph.")),
-      link("Artifact source ↗", local.artifact.sourceUrl), p("Source checked " + local.artifact.checkedAt + ". Quantization " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
+      link("Artifact source", local.artifact.sourceUrl), p("Source checked " + local.artifact.checkedAt + ". Quantization " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
       : notice("Select a sourced artifact and a workload it lists for a memory estimate."),
     section("Measured capacity", "Use an end-to-end capacity measurement per identical device at the configured workload, context and concurrency."),
     fields(
@@ -77,7 +77,7 @@ export function deployment(ctx) {
     btn("Use local deployment in workflow", () => {
       if (ctx.replaceWorkflow(single(s, "", "local"))) ctx.navigate("architecture");
     }, {disabled: !localDirect.compatible || !localDirect.costsDefined}), " ",
-    link("Open Local LLM VRAM Finder ↗", "/tools/local-llm-vram-finder/")];
+    link("Open Local LLM VRAM Finder", "/tools/local-llm-vram-finder/")];
 }
 
 function modelEvidence(item) {
@@ -136,7 +136,7 @@ export function evidence(ctx) {
     btn("Use measured outcome rates in scenario", () => update({
       economics: {...s.economics, completion: stats.completion, acceptance: stats.acceptance}
     }), {disabled: stats.completion === null || stats.acceptance === null}), " ",
-    link("Open SXF evaluation explorer ↗", "/evaluations/explorer/"),
+    link("Open SXF evaluation explorer", "/evaluations/explorer/"),
     result.overBudget ? notice("The current estimated workflow is over budget.") : null];
 }
 
