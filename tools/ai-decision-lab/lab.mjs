@@ -86,8 +86,28 @@ function getFound(s) {
   return discovery(data.catalog, s, today, evidenceIndex(data.evidenceData, s.project));
 }
 
+let rendering = false;
+let renderAgain = false;
+
 function render() {
   if (!data.catalog) return;
+  if (rendering) {
+    renderAgain = true;
+    return;
+  }
+  rendering = true;
+  try {
+    draw();
+  } finally {
+    rendering = false;
+    if (renderAgain) {
+      renderAgain = false;
+      queueMicrotask(render);
+    }
+  }
+}
+
+function draw() {
   const s = activeScenario();
   lazy(s);
   const target = byId("active-view");

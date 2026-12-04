@@ -156,6 +156,34 @@ def check_recovery(browser, scenario):
     assert page.evaluate("localStorage.getItem('sxf-decision-lab-recovery')") == corrupt
     page.close()
 
+def check_blur_during_render(browser):
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    load(page)
+    page.evaluate("""() => {
+      const field = document.getElementById('requests');
+      field.focus();
+      field.value = '12000';
+      const view = document.getElementById('active-view');
+      const replace = view.replaceChildren;
+      // Model Chromium committing a focused input while replacing the view.
+      view.replaceChildren = function (...children) {
+        delete view.replaceChildren;
+        field.dispatchEvent(new Event('change'));
+        return replace.apply(view, children);
+      };
+      const priority = document.getElementById('priority');
+      priority.value = 'evidence';
+      priority.dispatchEvent(new Event('change'));
+    }""")
+    expect(page.locator("#requests")).to_have_value("12000")
+    expect(page.locator("#priority")).to_have_value("evidence")
+    page.locator("#save-scenario").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('sxf-decision-lab-v1')).scenarios[0].requests") == 12000
+    assert not errors, errors
+    page.close()
+
 def check_workflow_protections(browser):
     page = browser.new_page()
     load(page)
@@ -432,6 +460,7 @@ with sync_playwright() as pw:
     check_modalities(browser)
     check_recovery(browser, scenario)
     check_workflow_protections(browser)
+    check_blur_during_render(browser)
     if BASELINE:
         baseline_server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=BASELINE))
         Thread(target=baseline_server.serve_forever, daemon=True).start()
