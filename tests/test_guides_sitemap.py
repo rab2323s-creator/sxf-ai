@@ -267,3 +267,47 @@ def test_voice_benchmark_research():
 
 if __name__ == "__main__":
     test_voice_benchmark_research()
+
+
+def test_upscaler_reciprocal_links():
+    """Editorial backlinks must survive every automated news/SEO rebuild."""
+    from content_ownership import is_authored_html, preserve_authored_pages
+    route = "/guides/best-ai-image-upscalers/"
+    source_slugs = (
+        "flux-3-image-klein",
+        "how-to-tell-if-an-image-is-ai-generated",
+        "ai-model-benchmarks-explained",
+    )
+    target = ROOT / "guides/best-ai-image-upscalers/index.html"
+    target_html = target.read_text(encoding="utf-8")
+    assert is_authored_html(target.relative_to(ROOT))
+    snapshots = {}
+    for slug in source_slugs:
+        relative = Path("guides") / slug / "index.html"
+        assert is_authored_html(relative), relative
+        html = (ROOT / relative).read_text(encoding="utf-8")
+        assert html.count('href="' + route + '"') == 1, relative
+        assert 'href="/guides/' + slug + '/"' in target_html, relative
+        snapshots[relative] = html
+    # Preserve the existing discovery backlink and persistent generator registry.
+    assert 'href="' + route + '"' in (ROOT / "guides/best-ai-image-generators/index.html").read_text(encoding="utf-8")
+    assert 'href="' + route + '"' in (ROOT / "guides/index.html").read_text(encoding="utf-8")
+    assert '"href": "' + route + '"' in (ROOT / "scripts/update_news.py").read_text(encoding="utf-8")
+    assert BASE + route in {node.findtext("s:loc", namespaces=NS) for node in ET.parse(ROOT / "sitemap.xml").findall("s:url", NS)}
+    # Exercise the actual ownership guard against destructive regeneration.
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for relative, html in snapshots.items():
+            dest = root / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(html, encoding="utf-8")
+        with preserve_authored_pages(root):
+            for relative in snapshots:
+                (root / relative).write_text("<html>regenerated without link</html>", encoding="utf-8")
+        for relative, html in snapshots.items():
+            assert (root / relative).read_text(encoding="utf-8") == html, relative
+    print("PASS: three contextual upscaler backlinks, reciprocal links and regeneration protection")
+
+
+if __name__ == "__main__":
+    test_upscaler_reciprocal_links()
