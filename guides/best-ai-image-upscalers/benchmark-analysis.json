@@ -1,0 +1,249 @@
+{
+  "analysis_date": "2026-12-05",
+  "scope": "SXF secondary analysis; no neural inference or human rating conducted by SXF",
+  "academic": {
+    "source": "https://github.com/Telecommunication-Telemedia-Assessment/ai_upscaling/blob/bce62eb9560024729d1617c73ad46d5f839291a0/evaluation/mos.csv",
+    "paper": "https://arxiv.org/abs/2502.14013",
+    "license": "GPL-3.0 repository; no original images or source CSV redistributed",
+    "total_rows": 1496,
+    "total_rating_count": 22006,
+    "reference_images": 136,
+    "reference_mean_mos": 3.497557,
+    "factors": {
+      "x2": {
+        "images": 136,
+        "groups": [
+          {
+            "method": "Real-ESRGAN",
+            "images": 136,
+            "ratings": 2012,
+            "mean_mos": 3.689522,
+            "unique_best_among_four_ai": 73
+          },
+          {
+            "method": "BSRGAN",
+            "images": 136,
+            "ratings": 1978,
+            "mean_mos": 3.532655,
+            "unique_best_among_four_ai": 36
+          },
+          {
+            "method": "waifu2x",
+            "images": 136,
+            "ratings": 2001,
+            "mean_mos": 3.31088,
+            "unique_best_among_four_ai": 11
+          },
+          {
+            "method": "KXNet",
+            "images": 136,
+            "ratings": 1965,
+            "mean_mos": 3.195933,
+            "unique_best_among_four_ai": 14
+          },
+          {
+            "method": "lanczos",
+            "images": 136,
+            "ratings": 2050,
+            "mean_mos": 2.900628,
+            "unique_best_among_four_ai": null
+          }
+        ],
+        "ties_among_four_ai": 2,
+        "real_esrgan_pairwise": [
+          {
+            "comparator": "BSRGAN",
+            "mean_difference": 0.156867,
+            "real_higher": 90,
+            "equal": 4,
+            "real_lower": 42
+          },
+          {
+            "comparator": "waifu2x",
+            "mean_difference": 0.378642,
+            "real_higher": 113,
+            "equal": 0,
+            "real_lower": 23
+          },
+          {
+            "comparator": "KXNet",
+            "mean_difference": 0.493589,
+            "real_higher": 112,
+            "equal": 1,
+            "real_lower": 23
+          },
+          {
+            "comparator": "lanczos",
+            "mean_difference": 0.788894,
+            "real_higher": 127,
+            "equal": 0,
+            "real_lower": 9
+          }
+        ]
+      },
+      "x4": {
+        "images": 136,
+        "groups": [
+          {
+            "method": "Real-ESRGAN",
+            "images": 136,
+            "ratings": 2050,
+            "mean_mos": 3.161859,
+            "unique_best_among_four_ai": 75
+          },
+          {
+            "method": "BSRGAN",
+            "images": 136,
+            "ratings": 1982,
+            "mean_mos": 3.14438,
+            "unique_best_among_four_ai": 50
+          },
+          {
+            "method": "waifu2x",
+            "images": 136,
+            "ratings": 1999,
+            "mean_mos": 2.539983,
+            "unique_best_among_four_ai": 6
+          },
+          {
+            "method": "KXNet",
+            "images": 136,
+            "ratings": 2009,
+            "mean_mos": 2.274035,
+            "unique_best_among_four_ai": 3
+          },
+          {
+            "method": "lanczos",
+            "images": 136,
+            "ratings": 2004,
+            "mean_mos": 2.02399,
+            "unique_best_among_four_ai": null
+          }
+        ],
+        "ties_among_four_ai": 2,
+        "real_esrgan_pairwise": [
+          {
+            "comparator": "BSRGAN",
+            "mean_difference": 0.017479,
+            "real_higher": 81,
+            "equal": 2,
+            "real_lower": 53
+          },
+          {
+            "comparator": "waifu2x",
+            "mean_difference": 0.621876,
+            "real_higher": 122,
+            "equal": 0,
+            "real_lower": 14
+          },
+          {
+            "comparator": "KXNet",
+            "mean_difference": 0.887824,
+            "real_higher": 130,
+            "equal": 0,
+            "real_lower": 6
+          },
+          {
+            "comparator": "lanczos",
+            "mean_difference": 1.137869,
+            "real_higher": 134,
+            "equal": 0,
+            "real_lower": 2
+          }
+        ]
+      }
+    },
+    "scale_drop": [
+      {
+        "method": "Real-ESRGAN",
+        "mos_drop_2x_to_4x": 0.527663
+      },
+      {
+        "method": "BSRGAN",
+        "mos_drop_2x_to_4x": 0.388275
+      },
+      {
+        "method": "waifu2x",
+        "mos_drop_2x_to_4x": 0.770897
+      },
+      {
+        "method": "KXNet",
+        "mos_drop_2x_to_4x": 0.921898
+      },
+      {
+        "method": "lanczos",
+        "mos_drop_2x_to_4x": 0.876638
+      }
+    ]
+  },
+  "external_2026": {
+    "source": "https://github.com/bradhinkel/SD_image_upscaler/blob/ff406a56439a6d661d38646c723440c8b4cf048a/README.md",
+    "subset": "https://github.com/bradhinkel/SD_image_upscaler/blob/ff406a56439a6d661d38646c723440c8b4cf048a/outputs/supir/subset.json",
+    "subset_selected_at": "2026-04-29",
+    "n_subset": 12,
+    "n_full": 60,
+    "metric": "mean LPIPS (lower is better), source values rounded to 3 decimals; raw per-image leaderboard not available in pinned tree",
+    "subset_results": [
+      {
+        "method": "HYPIR + per-image caption",
+        "mean_lpips": 0.254,
+        "relative_lower_vs_real_pct": 14.48
+      },
+      {
+        "method": "HYPIR generic prompt",
+        "mean_lpips": 0.254,
+        "relative_lower_vs_real_pct": 14.48
+      },
+      {
+        "method": "SUPIR Ultra",
+        "mean_lpips": 0.289,
+        "relative_lower_vs_real_pct": 2.69
+      },
+      {
+        "method": "Real-ESRGAN",
+        "mean_lpips": 0.297,
+        "relative_lower_vs_real_pct": 0
+      },
+      {
+        "method": "SD x4-upscaler",
+        "mean_lpips": 0.306,
+        "relative_lower_vs_real_pct": -3.03
+      },
+      {
+        "method": "our two-stage",
+        "mean_lpips": 0.425,
+        "relative_lower_vs_real_pct": -43.1
+      }
+    ],
+    "full_results": [
+      {
+        "method": "Real-ESRGAN",
+        "x4": 0.254,
+        "x5": 0.299,
+        "x10": 0.475,
+        "increase_4x_to_10x_pct": 87.01
+      },
+      {
+        "method": "SD x4-upscaler (stage A only)",
+        "x4": 0.29,
+        "x5": 0.334,
+        "x10": 0.543,
+        "increase_4x_to_10x_pct": 87.24
+      },
+      {
+        "method": "bicubic",
+        "x4": 0.441,
+        "x5": 0.517,
+        "x10": 0.692,
+        "increase_4x_to_10x_pct": 56.92
+      },
+      {
+        "method": "Lanczos",
+        "x4": 0.452,
+        "x5": 0.531,
+        "x10": 0.697,
+        "increase_4x_to_10x_pct": 54.2
+      }
+    ]
+  }
+}
