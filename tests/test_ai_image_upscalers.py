@@ -47,3 +47,12 @@ for factor in ("x2","x4"):
 assert bench["external_2026"]["n_subset"]==12
 assert (dir/"benchmark-analysis.mjs").is_file()
 print("PASS: secondary benchmark data and attribution")
+
+# Mobile shortlist and published-image viewer contract.
+assert 'id="visual-benchmarks"' in page
+assert 'id="visual-inspector"' in page
+assert page.count('data-up-tool=')==7
+assert 'grid_forest_hf_texture.png' in page and 'grid_dubai_fine_arch.png' in page
+assert 'redistribution rights' in page and 'instead of hosting them' in page
+assert (dir/"visual-comparison.js").is_file()
+print("PASS: responsive shortlist and attributed published image inspector")
