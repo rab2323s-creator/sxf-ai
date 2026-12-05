@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "description": "Synthetic grayscale fixture, area average 4x downsampling, conventional interpolation, no AI vendors executed",
+  "reference": [
+    64,
+    48
+  ],
+  "input": [
+    16,
+    12
+  ],
+  "scale": 4,
+  "nearest": {
+    "mse": 2814.048,
+    "psnr": 13.64
+  },
+  "bilinear": {
+    "mse": 2811.953,
+    "psnr": 13.64
+  }
+}

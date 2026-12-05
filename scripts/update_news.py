@@ -8446,6 +8446,17 @@ def guides_index_html(items, current_items):
             "read_time": "28 min",
         },
         {
+            "href": "/guides/best-ai-image-upscalers/",
+            "category": "Image Models · Comparison · Creative Tools",
+            "categories": ["models","tools","research","open-source"],
+            "kicker": "AI IMAGE UPSCALER / FREE & PAID",
+            "title": "Best AI Image Upscalers in 2026: 7 Free, Open-Source & Paid Tools Compared",
+            "description": "Compare seven AI image upscalers, verified prices and limits, an original measured resampling baseline and a free resolution, print and cost lab.",
+            "meta": "AI image upscaler · Upscayl · Topaz · Real-ESRGAN · 4K",
+            "updated": "Dec 5, 2026",
+            "read_time": "22 min",
+        },
+        {
             "href": "/guides/best-ai-image-generators/",
             "category": "Image Models · Comparison · Creative Tools",
             "categories": ["models", "tools", "research", "open-source"],
