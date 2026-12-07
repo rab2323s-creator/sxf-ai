@@ -1,0 +1,100 @@
+name: SXF expanded speech recognition research v2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sxf-stt-expanded.yml'
+      - 'research/speech-recognition-benchmark/**'
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python research/speech-recognition-benchmark/benchmark.py selftest
+          pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.13.1
+      - name: Fetch and verify official archives
+        run: |
+          for f in test-clean.tar.gz test-other.tar.gz md5sum.txt; do
+            curl --fail --location --retry 3 --max-time 600 -o "$RUNNER_TEMP/$f" "https://www.openslr.org/resources/12/$f"
+          done
+          cd "$RUNNER_TEMP"
+          grep -E ' (test-clean|test-other)\.tar\.gz$' md5sum.txt > selected.md5
+          test "$(wc -l < selected.md5)" -eq 2
+          md5sum --check selected.md5
+      - run: python research/speech-recognition-benchmark/benchmark.py prepare "$RUNNER_TEMP/test-clean.tar.gz" "$RUNNER_TEMP/test-other.tar.gz" "$RUNNER_TEMP/corpus"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sxf-v2-corpus
+          path: ${{ runner.temp }}/corpus/
+          if-no-files-found: error
+          retention-days: 30
+  model:
+    needs: corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [whisper-tiny-en, whisper-base-en, whisper-small-en, distil-small-en, parakeet-v2, moonshine-base]
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r research/speech-recognition-benchmark/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: sxf-v2-corpus
+          path: ${{ runner.temp }}/corpus
+      - name: Run 480 actual inference trials
+        run: python research/speech-recognition-benchmark/benchmark.py run "${{ matrix.model }}" "$RUNNER_TEMP/corpus" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sxf-v2-${{ matrix.model }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    needs: [corpus, model]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        with:
+          name: sxf-v2-corpus
+          path: ${{ runner.temp }}/corpus
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sxf-v2-*
+          path: ${{ runner.temp }}/inputs
+      - name: Verify all trials and compute SXF statistics
+        run: python research/speech-recognition-benchmark/benchmark.py aggregate "$RUNNER_TEMP/corpus" "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/analysis"
+      - name: Record actual aggregate results
+        run: |
+          echo '## SXF original research: verified aggregate' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~csv' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/analysis/summary.csv" >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sxf-v2-verified-analysis
+          path: ${{ runner.temp }}/analysis/
+          if-no-files-found: error
+          retention-days: 30
