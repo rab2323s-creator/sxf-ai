@@ -52,14 +52,21 @@ def main():
     assert source.index('id="signals"') < source.index('id="benchmark-evidence"')
     assert source.index('class="research-jump shell"') < source.index('id="featured-research-title"')
     assert source.count('class="research-faq-item"') == 3
-    # Current curated Research layout has one lead and five standard cards.
-    # Guard the six-card structure without reverting any editorial layout.
+    # Curated cards and the structured ItemList must agree as studies are added.
     assert source.count('class="research-featured-card research-featured-card-lead"') == 1
-    assert source.count('class="research-featured-card"') == 5
+    featured_card_urls = re.findall(
+        r'<article class="research-featured-card(?: research-featured-card-lead)?">\s*'
+        r'<a class="research-featured-link" href="([^"]+)"', source
+    )
+    assert len(featured_card_urls) >= 7, "Previously published studies must stay discoverable"
+    assert len(featured_card_urls) == len(set(featured_card_urls)), "Duplicate featured study"
     assert source.count('class="research-featured-grid"') == 1
     assert '/research/ai-agent-payment-negotiation/' in p.links
     assert '<details class="research-method-disclosure">' in source
     for required in (
+        "/research/speech-to-text-benchmark/",
+        "/research/google-ai-mode-vs-chatgpt-search/",
+        "/research/ai-agent-payment-negotiation/",
         "/research/ai-agent-memory/",
         "/research/ai-agent-reliability/",
         "/research/microsoft-mai-dxo-ai-diagnosis-science/",
@@ -89,9 +96,10 @@ def main():
     collection = next(x for x in schemas[0]["@graph"] if x.get("@type") == "CollectionPage")
     assert collection["url"] == "https://sxf.si/research/"
     featured = next(x for x in schemas[0]["@graph"] if x.get("@id", "").endswith("#featured-research"))
-    assert featured["numberOfItems"] == 6
-    assert len(featured["itemListElement"]) == 6
-    assert [row["position"] for row in featured["itemListElement"]] == list(range(1, 7))
+    assert featured["numberOfItems"] == len(featured_card_urls)
+    assert len(featured["itemListElement"]) == len(featured_card_urls)
+    assert [row["position"] for row in featured["itemListElement"]] == list(range(1, len(featured_card_urls) + 1))
+    assert [row["url"].replace("https://sxf.si", "") for row in featured["itemListElement"]] == featured_card_urls, "Featured cards and JSON-LD URLs must match in order"
     assert all(row["url"].replace("https://sxf.si", "") in p.links for row in featured["itemListElement"]), "Indexed research articles must also be linked from visible cards"
     assert any("microsoft-mai-dxo-ai-diagnosis-science" in row["url"] for row in featured["itemListElement"])
     assert any("ai-agent-payment-negotiation" in row["url"] for row in featured["itemListElement"])
