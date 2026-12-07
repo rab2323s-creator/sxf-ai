@@ -1,0 +1,86 @@
+name: Archive verified SXF speech benchmark v2 evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sxf-stt-v2-archive.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire immutable original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "16079767754:910dd38eec12b56540786713fa729d9858e00804f2b75251b756d9941d380750:analysis" "16079123255:4339638d69273283aae7ea987415885029c37f06e471ab69344120203b5ed9e2:corpus"; do
+            IFS=: read -r id digest name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o "$RUNNER_TEMP/$name.zip" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip"
+            echo "$digest  $RUNNER_TEMP/$name.zip" | sha256sum --check
+          done
+      - name: Verify raw evidence and materialize archive
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, os, re, zipfile, shutil
+          from pathlib import Path
+          target=Path("research/speech-to-text-benchmark/data")
+          temp=Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile(temp/"analysis.zip") as a, zipfile.ZipFile(temp/"corpus.zip") as c:
+              v=json.loads(a.read("validation.json"))
+              assert v==dict(status="complete",sources=40,variants=160,models=6,trials=2880,failures=0),v
+              trials=list(csv.DictReader(io.StringIO(a.read("trials.csv").decode())))
+              raw_manifest=c.read("manifest.csv")
+              manifest=list(csv.DictReader(io.StringIO(raw_manifest.decode())))
+              assert len(manifest)==160 and len({m["source_id"] for m in manifest})==40
+              assert len(trials)==2880 and len({(r["model"],r["case_id"],r["repeat"]) for r in trials})==2880
+              assert all(r["status"]=="ok" for r in trials)
+              meta=json.loads(a.read("metadata.json"))
+              assert all(m["run_id"]=="47859996407" and m["manifest_sha256"]==hashlib.sha256(raw_manifest).hexdigest() for m in meta.values())
+              cases={m["case_id"]:m for m in manifest}
+              for m in manifest:
+                  file=m["audio_file"]
+                  assert re.fullmatch(r"audio/[0-9-]+__(clean|noise_10db|noise_0db|telephone_band)\.wav",file)
+                  assert hashlib.sha256(c.read(file)).hexdigest()==m["audio_sha256"]
+              for r in trials:
+                  assert r["reference"]==cases[r["case_id"]]["reference"]
+              for f in ("summary.csv","trials.csv","metadata.json","paired_differences.csv","analysis.json","validation.json"):
+                  (target/("original-"+f)).write_bytes(a.read(f))
+              (target/"manifest.csv").write_bytes(raw_manifest)
+              (target/"dataset.json").write_bytes(c.read("dataset.json"))
+              (target/"audio").mkdir(exist_ok=True)
+              for m in manifest:
+                  if m["source_id"] in {"5442-32873-0015","1221-135767-0022","5639-40744-0040"} and m["condition"] in {"clean","telephone_band"}:
+                      (target/m["audio_file"]).write_bytes(c.read(m["audio_file"]))
+              # Full corpus archive remains compressed, below GitHub's 100 MB file limit.
+              shutil.copyfile(temp/"corpus.zip",target/"corpus.zip")
+              shutil.copyfile(temp/"analysis.zip",target/"original-evidence.zip")
+          page=Path("research/speech-to-text-benchmark/index.html")
+          s=page.read_text()
+          old='<div id="archive-status" class="stt-note">Permanent full-evidence archive is being validated separately. The aggregate data and execution record are already available.</div>'
+          new='<div id="archive-status" class="stt-downloads"><a href="/research/speech-to-text-benchmark/data/original-evidence.zip" download><strong>Verified original evidence ZIP</strong><span>2,880 trial records and run metadata</span></a><a href="/research/speech-to-text-benchmark/data/corpus.zip" download><strong>Full audio corpus ZIP</strong><span>160 waveform variants, manifest and attribution</span></a><a href="/research/speech-to-text-benchmark/data/original-trials.csv" download><strong>Raw trial transcripts</strong><span>CSV · all 2,880 trials</span></a><a href="/research/speech-to-text-benchmark/data/original-paired_differences.csv" download><strong>Paired bootstrap results</strong><span>Original confidence intervals</span></a><a href="/research/speech-to-text-benchmark/data/manifest.csv" download><strong>Waveform manifest</strong><span>Source IDs and SHA-256 hashes</span></a><a href="/research/speech-to-text-benchmark/data/original-metadata.json" download><strong>Runtime and model metadata</strong><span>Exact revisions and runner configuration</span></a></div>'
+          if old in s:
+              s=s.replace(old,new,1)
+              anchor='<h3>Suggested citation</h3>'
+              from html import escape
+              audio='''<h3>Listen to the observed telephone-band failure cases</h3><p>These are real selected utterances from the evaluated corpus, not synthetic speech. The original and filtered versions can be compared directly. On the telephone-band variants Parakeet returned empty text in every repeat; Whisper Small returned the transcripts in the original trial data.</p>'''
+              for source in ("5442-32873-0015","1221-135767-0022","5639-40744-0040"):
+                  r=next(r for r in trials if r["source_id"]==source and r["condition"]=="telephone_band" and r["model"]=="whisper-small-en" and r["repeat"]=="1")
+                  audio+=f'<details><summary>LibriSpeech {source}</summary><p>Original recording</p><audio controls preload="none" src="/research/speech-to-text-benchmark/data/audio/{source}__clean.wav"></audio><p>Telephone-band simulation</p><audio controls preload="none" src="/research/speech-to-text-benchmark/data/audio/{source}__telephone_band.wav"></audio><p><strong>Reference:</strong> {escape(r["reference"])}</p><p><strong>Parakeet:</strong> [empty transcript]</p><p><strong>Whisper Small:</strong> {escape(r["hypothesis"])}</p></details>'
+              s=s.replace(anchor,audio+anchor,1)
+              page.write_text(s)
+          PY
+      - name: Preserve exact evidence in main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "research/speech-to-text-benchmark/data" "research/speech-to-text-benchmark/index.html"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive verified SXF ASR v2 original trials, waveform corpus and failure audio"
+          git pull --rebase origin main
+          git push origin HEAD:main
