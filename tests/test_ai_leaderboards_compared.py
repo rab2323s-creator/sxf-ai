@@ -1,5 +1,6 @@
 """SXF AI leaderboards guide SEO, evidence, internal links and archive integrity."""
 from pathlib import Path
+import sys
 import csv,json,re,xml.etree.ElementTree as ET
 R=Path(__file__).resolve().parents[1]
 P=R/"guides/ai-leaderboards-compared"
@@ -34,5 +35,15 @@ assert 'href="/guides/ai-leaderboards-compared/"' in (R/"guides/index.html").rea
 assert "https://sxf.si/guides/ai-leaderboards-compared/" in (R/"sitemap.xml").read_text()
 assert '/guides/ai-leaderboards-compared/' in (R/"scripts/update_news.py").read_text()
 assert 'href="/guides/ai-leaderboards-compared/"' in (R/"guides/ai-model-benchmarks-explained/index.html").read_text()
-assert 'href="/guides/ai-leaderboards-compared/"' in (R/"scripts/ai_model_benchmarks_guide.py").read_text()
+# Verify the link survives regeneration regardless of how the renderer encodes it.
+sys.path.insert(0, str(R / "scripts"))
+from ai_model_benchmarks_guide import guide_html
+from update_news import page_footer, page_head, page_header
+
+generated = guide_html({
+    "page_head": page_head,
+    "page_header": page_header,
+    "page_footer": page_footer,
+})
+assert 'href="/guides/ai-leaderboards-compared/"' in generated
 print("PASS: SXF leaderboard SEO, schema, sources, AA v4-v5 transition, synthetic case audit and inbound links")

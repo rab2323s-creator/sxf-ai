@@ -7,6 +7,16 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+FEATURED_RESEARCH_ROUTES = (
+    "/research/voice-agent-benchmark-analysis/",
+    "/research/speech-to-text-benchmark/",
+    "/research/google-ai-mode-vs-chatgpt-search/",
+    "/research/microsoft-mai-dxo-ai-diagnosis-science/",
+    "/research/ai-agent-reliability/",
+    "/research/ai-agent-memory/",
+    "/research/ai-coding-agent-architecture/",
+    "/research/ai-agent-payment-negotiation/",
+)
 
 
 def main():
@@ -31,16 +41,24 @@ def test_viewports(server):
             page.goto(url, wait_until="domcontentloaded")
             page.locator("#research-heading").wait_for()
             assert page.locator("h1").count() == 1
-            assert page.locator(".research-featured-card").count() == 7
-            assert page.locator(".research-featured-grid a[href='/research/voice-agent-benchmark-analysis/']").count() == 1
-            assert page.locator(".research-featured-grid a[href='/research/ai-agent-payment-negotiation/']").count() == 1
+            assert page.locator(".research-featured-card").count() == len(FEATURED_RESEARCH_ROUTES)
+            for route in FEATURED_RESEARCH_ROUTES:
+                card_link = page.locator(f".research-featured-card a[href='{route}']")
+                assert card_link.count() == 1, f"Missing or duplicated featured research link: {route}"
             # Exercise native lazy loading, including cards below the mobile viewport.
             featured_images = page.locator(".research-featured-image img")
-            assert featured_images.count() == 7
+            assert featured_images.count() == len(FEATURED_RESEARCH_ROUTES)
             for image in featured_images.all():
                 image.scroll_into_view_if_needed()
             page.evaluate("window.scrollTo(0, 0)")
-            page.wait_for_function("() => [...document.querySelectorAll('.research-featured-image img')].length === 7 && [...document.querySelectorAll('.research-featured-image img')].every(img => img.complete)", timeout=15000)
+            page.wait_for_function(
+                """expectedCount => {
+                  const images = [...document.querySelectorAll('.research-featured-image img')];
+                  return images.length === expectedCount && images.every(img => img.complete);
+                }""",
+                arg=len(FEATURED_RESEARCH_ROUTES),
+                timeout=15000,
+            )
             image_status = page.locator(".research-featured-image img").evaluate_all(
                 "(imgs) => imgs.map(img => ({src: img.currentSrc, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight}))"
             )
