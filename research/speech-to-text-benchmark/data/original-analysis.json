@@ -1,0 +1,22 @@
+{
+  "accuracy_best": "parakeet-v2",
+  "cpu_rtf_lowest": "moonshine-base",
+  "descriptive_pareto_front": [
+    "parakeet-v2",
+    "moonshine-base"
+  ],
+  "cpu_models": [
+    "AMD EPYC 7763 64-Core Processor",
+    "AMD EPYC 9V45 96-Core Processor",
+    "AMD EPYC 9V74 80-Core Processor",
+    "INTEL(R) XEON(R) PLATINUM 8573C",
+    "Intel(R) Xeon(R) 6975P-C"
+  ],
+  "limitations": [
+    "Separate runners; hardware and shared-load variation may confound speed comparisons.",
+    "Model runtimes and decoding settings differ; whole-configuration comparison.",
+    "40 readers; read speech and synthetic perturbations; possible training overlap.",
+    "Bootstrap clusters are source readers; unadjusted exploratory intervals, not a population-wide ranking.",
+    "No commercial endpoints, no live latency."
+  ]
+}
