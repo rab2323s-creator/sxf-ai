@@ -63,3 +63,15 @@
   .sxbf-cover-dated .sxbf-cover-brand{font-size:clamp(53px,15vw,78px);margin:12px 0 6px}
   .sxbf-cover-dated h1.sxbf-cover-issue-title{font-size:clamp(18px,5vw,23px)}
 }
+
+/* Evergreen landing: retain the editorial masthead, separate the search H1. */
+.sxbf-cover-evergreen .sxbf-cover-brand{font:500 clamp(64px,7vw,100px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:7px 0 3px}
+.sxbf-cover-evergreen .sxbf-cover-brand span{color:var(--brief-bright)}
+.sxbf-cover-evergreen h1.sxbf-cover-issue-title{font:500 clamp(20px,2.2vw,30px)/1.24 Georgia,'Times New Roman',serif;letter-spacing:-.018em;color:#e1ddd5;max-width:950px;overflow-wrap:break-word;margin:5px 0 9px}
+.sxbf-cover-evergreen .sxbf-evergreen-intro{max-width:660px;font-size:13px;line-height:1.55;color:#dad6d0;margin-top:12px}
+.sxbf-shell>.sxbf-top-five-title{font-size:clamp(20px,2.2vw,30px);margin:0 0 12px;color:#e1ddd5;overflow-wrap:break-word}
+@media(max-width:580px){
+  .sxbf-cover-evergreen .sxbf-cover-brand{font-size:clamp(53px,15vw,78px);margin:12px 0 6px}
+  .sxbf-cover-evergreen h1.sxbf-cover-issue-title{font-size:clamp(18px,5vw,23px)}
+  .sxbf-cover-evergreen .sxbf-evergreen-intro{font-size:12px}
+}

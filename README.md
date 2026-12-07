@@ -68,3 +68,23 @@ Run `python scripts/update_news.py --render-only` to build the hub and sitemap
 using checked-in snapshots. Run `python scripts/research_case_studies.py --check`
 and `python tests/test_research_case_studies.py` to verify the generated pages
 and publishing rules.
+
+## SXF Brief daily editorial publishing
+
+The live `brief/index.html` is manually edited independently of the automated Signals feed.
+Keep its approved evergreen title, H1, meta description, intro, Open Graph/Twitter
+metadata and CollectionPage name/description unchanged (see
+`check_landing_seo` in `tests/test_brief_archive_seo.py`). Update the issue date,
+visible Top 5 H2, cover date, five reports, article schema, archive links, and full-report
+introduction/date/navigation for each edition. Set the cover's `data-issue-title`
+and `data-issue-description` to the new issue-specific dated title and description.
+These are editorial archive inputs, not alternative landing SEO tags.
+
+When archiving the previous edition, use those issue-specific values for the dated
+page's title, description, social metadata and CollectionPage name/description.
+Keep the archive's existing dated H1 convention and self-canonical URL, and update
+all its schema IDs/URLs accordingly. Remove the landing-only evergreen cover,
+intro and Top 5 heading when preparing the dated archive, preserving all five
+reports and the existing archive layout. Never overwrite prior archived issues.
+Run `python tests/test_brief_archive_seo.py` before publishing; for a daily rollover
+also run `python tests/test_brief_archive_seo.py --base-ref <previous-commit>`.

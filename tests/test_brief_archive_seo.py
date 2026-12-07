@@ -47,6 +47,52 @@ def issue_date(html: str) -> date:
     return issued
 
 
+LANDING_TITLE = "AI News Today: Generative AI, Models & Agents | SXF"
+LANDING_H1 = "AI News Today – Generative AI, Models & Research"
+LANDING_DESCRIPTION = ("Daily AI news covering generative AI, new model releases, AI agents, "
+                       "research breakthroughs and industry developments. Five essential stories "
+                       "with independent analysis.")
+LANDING_INTRO = ("SXF Brief delivers daily AI news and independent technical analysis, covering "
+                 "generative AI, frontier models, AI agents, open-source releases and the latest "
+                 "artificial intelligence research.")
+
+
+def check_landing_seo() -> None:
+    """Keep /brief/ evergreen; only the dated issue and its editorial content rotate."""
+    html = (ARCHIVE / "index.html").read_text(encoding="utf-8")
+    label = "Brief landing"
+    issued = issue_date(html)
+    displayed = f"{MONTH[issued.month]} {issued.day}, {issued.year}"
+    short_date = f"{MONTH[issued.month][:3]} {issued.day}, {issued.year}"
+    assert require_one(r"<title>(.*?)</title>", html, label, "title") == LANDING_TITLE
+    h1 = require_one(r"<h1\b[^>]*>(.*?)</h1>", html, label, "H1")
+    assert h1 == LANDING_H1
+    assert require_one(r'<p class="sxbf-evergreen-intro">(.*?)</p>', html, label, "intro") == LANDING_INTRO
+    for attr, key, expected in (
+        ("name", "description", LANDING_DESCRIPTION),
+        ("property", "og:title", LANDING_TITLE),
+        ("property", "og:description", LANDING_DESCRIPTION),
+        ("name", "twitter:title", LANDING_TITLE),
+        ("name", "twitter:description", LANDING_DESCRIPTION),
+    ):
+        assert require_one(r'<meta ' + attr + r'="' + key + r'" content="([^"]+)"', html, label, key) == expected
+    assert require_one(r'<link rel="canonical" href="([^"]+)"', html, label, "canonical") == BASE
+    nodes = schema_nodes(html, label)
+    collection = next(node for node in nodes if node.get("@type") == "CollectionPage")
+    assert collection["name"] == LANDING_TITLE and collection["description"] == LANDING_DESCRIPTION
+    assert require_one(r'<h2 class="sxbf-top-five-title">(.*?)</h2>', html, label, "dated H2") == f"Top 5 AI News Stories – {displayed}"
+    # A previous edition's introduction must not survive the daily rollover.
+    assert require_one(r'<div class="sxbf-full-intro"><p class="sxbf-eyebrow">(.*?)</p>', html, label, "report date") == f"IN-DEPTH AI NEWS / {displayed.upper()}"
+    # Preserve issue-specific metadata for tomorrow's immutable dated archive.
+    issue_title = require_one(r'data-issue-title="([^"]+)"', html, label, "archive title")
+    issue_description = require_one(r'data-issue-description="([^"]+)"', html, label, "archive description")
+    assert issue_title.startswith(f"AI News {short_date}: ") and issue_title.endswith(" | SXF Brief")
+    assert 45 <= len(issue_title) <= 90 and "AI News Today" not in issue_title
+    assert 90 <= len(issue_description) <= 185 and issue_description != LANDING_DESCRIPTION
+    assert "AI news today" not in issue_description.lower()
+    print("PASS: evergreen Brief metadata and intro, dated H2 and archive source metadata")
+
+
 def check_landing_social_image() -> None:
     """Keep the evergreen share image when publishing a new daily Brief."""
     html = (ARCHIVE / "index.html").read_text(encoding="utf-8")
@@ -181,6 +227,11 @@ def check_rollover(base_ref: str) -> None:
     path = ARCHIVE / slug / "index.html"
     assert path.is_file(), f"Archive the previous Brief issue at {path.relative_to(ROOT)}"
     archived = path.read_text(encoding="utf-8")
+    if 'data-issue-title="' in previous:
+        expected_title = require_one(r'data-issue-title="([^"]+)"', previous, slug, "previous issue title")
+        expected_description = require_one(r'data-issue-description="([^"]+)"', previous, slug, "previous issue description")
+        assert require_one(r"<title>(.*?)</title>", archived, slug, "archived title") == expected_title
+        assert require_one(r'<meta name="description" content="([^"]+)"', archived, slug, "archived description") == expected_description
     report_pattern = r'<article class="sxbf-full-article" id="story-[1-5]">.*?</article>'
     for pattern in (
         r'<section class="sxbf-lead sxbf-rule">.*?</section>',
@@ -205,6 +256,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-ref", help="Check that a new issue archives the edition on this Git base ref")
     args = parser.parse_args()
+    check_landing_seo()
     check_landing_social_image()
     check_archive()
     check_sitemap()
