@@ -1,0 +1,3 @@
+# SXF original Whisper pilot v1
+
+Measured Dec 7, 2026. Aggregate data transcribed from the verified original workflow log, not simulated. Original run: https://github.com/rab2323s-creator/sxf-ai/actions/runs/47811578493; original artifact SHA-256: 53f43490cedd51018be95ca87877493cb62a2210598cd9fd721da9d66aafe34a. Protocol: https://github.com/rab2323s-creator/sxf-ai/tree/a3ef2689e7bcd4f93736b40134561ca035f716d5/research/speech-to-text-pilot. Eight independent utterances, 24 matched variants, 3 models, 3 repeats, 216 successful attempts. Raw artifact preservation is handled separately by the one-shot archive workflow. LibriSpeech CC BY 4.0; see original protocol for attribution.

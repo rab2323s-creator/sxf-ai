@@ -1,0 +1,57 @@
+name: Preserve verified SXF STT pilot evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sxf-stt-pilot-preserve.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact original evidence ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o "$RUNNER_TEMP/evidence.zip" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16056691540/zip"
+          echo "53f43490cedd51018be95ca87877493cb62a2210598cd9fd721da9d66aafe34a  $RUNNER_TEMP/evidence.zip" | sha256sum --check
+      - name: Validate and preserve source evidence
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, os, re, statistics, zipfile
+          from pathlib import Path
+          target=Path("guides/best-speech-to-text-apis/data/sxf-pilot-v1")
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"])/"evidence.zip") as z:
+              validation=json.loads(z.read("validation.json"))
+              assert validation == dict(status="complete",unique_source_recordings=8,audio_conditions=24,model_configurations=3,trials=216,failures=0)
+              metadata=json.loads(z.read("metadata.json"))
+              assert metadata["run_id"] == "47811578493"
+              manifest=list(csv.DictReader(io.StringIO(z.read("manifest.csv").decode())))
+              trials=list(csv.DictReader(io.StringIO(z.read("trials.csv").decode())))
+              assert len(manifest)==24 and len({m["source_id"] for m in manifest})==8
+              assert len(trials)==216 and all(r["status"]=="ok" for r in trials)
+              assert len({(r["model"],r["case_id"],r["repeat"]) for r in trials})==216
+              for m in manifest:
+                  name=m["audio_file"]
+                  assert re.fullmatch(r"audio/[0-9-]+__(clean|white_noise_10db|telephone_band_simulation)\.wav",name)
+                  assert hashlib.sha256(z.read(name)).hexdigest()==m["audio_sha256"]
+              for name in ("manifest.csv","trials.csv","metadata.json","validation.json","pip-freeze.txt","ATTRIBUTION.txt"):
+                  (target/name).write_bytes(z.read(name))
+              (target/"audio").mkdir(exist_ok=True)
+              for m in manifest:
+                  (target/m["audio_file"]).write_bytes(z.read(m["audio_file"]))
+          PY
+      - name: Commit only reviewed pilot evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "guides/best-speech-to-text-apis/data/sxf-pilot-v1"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive original SXF pilot audio and 216 raw transcription trials"
+          git pull --rebase origin main
+          git push origin HEAD:main

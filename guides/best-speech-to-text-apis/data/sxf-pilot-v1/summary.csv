@@ -1,0 +1,13 @@
+model,condition,unique_cases,accuracy_cases,trials,failures,reference_words,word_edits,wer_pct,cer_pct,median_rtf,total_audio_s
+tiny.en,all,24,24,72,0,525,38,7.2381,4.1215,0.057192,194.64
+tiny.en,clean,8,8,24,0,175,13,7.4286,4.1215,0.057002,64.88
+tiny.en,white_noise_10db,8,8,24,0,175,12,6.8571,4.3384,0.057192,64.88
+tiny.en,telephone_band_simulation,8,8,24,0,175,13,7.4286,3.9046,0.056689,64.88
+base.en,all,24,24,72,0,525,31,5.9048,3.7961,0.099774,194.64
+base.en,clean,8,8,24,0,175,10,5.7143,3.5792,0.097073,64.88
+base.en,white_noise_10db,8,8,24,0,175,10,5.7143,3.5792,0.094478,64.88
+base.en,telephone_band_simulation,8,8,24,0,175,11,6.2857,4.2299,0.107145,64.88
+small.en,all,24,24,72,0,525,19,3.619,2.7115,0.255686,194.64
+small.en,clean,8,8,24,0,175,5,2.8571,2.3861,0.259929,64.88
+small.en,white_noise_10db,8,8,24,0,175,8,4.5714,3.1453,0.251611,64.88
+small.en,telephone_band_simulation,8,8,24,0,175,6,3.4286,2.603,0.26012,64.88
