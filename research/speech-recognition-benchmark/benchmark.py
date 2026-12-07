@@ -150,7 +150,7 @@ def run(key,dataset,out):
         write_csv(out/"trials.csv",rows)
         print(key,"repeat",rep,"complete",len(rows),"trials",flush=True)
     cpu_name=next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),"unknown")
-    meta.update(dict(model=key,run_id=os.getenv("GITHUB_RUN_ID"),git_sha=os.getenv("GITHUB_SHA"),utc=datetime.now(timezone.utc).isoformat(),cpu_model=cpu_name,cpu_threads=4,platform=platform.platform(),python=platform.python_version(),peak_process_rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,3),manifest_sha256=sha((dataset/"manifest.csv").read_bytes()),packages={p:md.version(p) for p in ("faster-whisper","ctranslate2","sherpa-onnx","numpy","soundfile","huggingface-hub","scipy")}))
+    meta.update(dict(model=key,run_id=os.getenv("GITHUB_RUN_ID"),git_sha=os.getenv("GITHUB_SHA"),utc=datetime.now(timezone.utc).isoformat(),cpu_model=cpu_name,cpu_threads=4,platform=platform.platform(),python=platform.python_version(),peak_process_rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,3),manifest_sha256=sha((dataset/"manifest.csv").read_bytes()),packages={p:md.version(p) for p in (("faster-whisper","ctranslate2") if MODELS[key][1]=="ct2" else ("sherpa-onnx",))+("numpy","soundfile","huggingface-hub","scipy")}))
     js(out/"metadata.json",meta)
     (out/"pip-freeze.txt").write_text(subprocess.check_output([os.sys.executable,"-m","pip","freeze"],text=True))
     assert len(rows)==480 and len({(r["case_id"],r["repeat"]) for r in rows})==480

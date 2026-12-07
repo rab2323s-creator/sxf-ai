@@ -52,7 +52,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r research/speech-recognition-benchmark/requirements.txt
+      - name: Install only the runtime needed by this model
+        run: |
+          case "${{ matrix.model }}" in
+            parakeet-v2|moonshine-base) pip install -r research/speech-recognition-benchmark/requirements-onnx.txt ;;
+            *) pip install -r research/speech-recognition-benchmark/requirements-whisper.txt ;;
+          esac
+          pip check
+          python research/speech-recognition-benchmark/benchmark.py selftest
       - uses: actions/download-artifact@v4
         with:
           name: sxf-v2-corpus
