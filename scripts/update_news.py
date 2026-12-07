@@ -8317,6 +8317,17 @@ def guides_index_html(items, current_items):
     description = "In-depth AI guides covering models, coding tools, agents, open-source AI, research and superintelligence, built from primary sources and SXF intelligence."
     published = [
         {
+            "href": "/guides/best-speech-to-text-apis/",
+            "category": "Models · Audio · Research",
+            "categories": ["models", "tools", "research"],
+            "kicker": "SPEECH INTELLIGENCE · SXF ACCEPTANCE LAB",
+            "title": "Best Speech-to-Text APIs in 2027: Accuracy, Pricing, Latency & Real-Time Benchmarks",
+            "description": "Compare 11 speech-to-text providers, source-linked prices, external benchmarks and a reproducible evaluation protocol.",
+            "meta": "Speech-to-Text · ASR · Pricing · Accuracy · Latency",
+            "updated": "Dec 7, 2026",
+            "read_time": "20 min",
+        },
+        {
             "href": "/guides/ai-bubble-explained/",
             "category": "Everyday AI · Economy · Research",
             "categories": ["research", "models", "tools"],
