@@ -111,6 +111,31 @@ def main():
     js = JS.read_text(encoding="utf-8")
     assert "if(!feedReady)return;" in js, "Never erase server-rendered research links while loading"
     assert "x.setAttribute('aria-pressed'" in js
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from sitemap_generation import GuideHeadParser
+
+    # Both original speech-to-text pages must survive every feed regeneration.
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+          "i": "http://www.google.com/schemas/sitemap-image/1.1"}
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    for route, images in (
+        ("/guides/best-speech-to-text-apis/", ["/assets/og/speech-to-text-benchmark.webp","/guides/best-speech-to-text-apis/images/decision.svg","/guides/best-speech-to-text-apis/images/latency.svg"]),
+        ("/research/speech-to-text-benchmark/", ["/assets/og/speech-to-text-benchmark.webp","/research/speech-to-text-benchmark/images/accuracy.svg","/research/speech-to-text-benchmark/images/robustness.svg","/research/speech-to-text-benchmark/images/efficiency.svg"]),
+    ):
+        canonical = "https://sxf.si" + route
+        matches = [node for node in sitemap.findall("s:url", ns)
+                   if node.findtext("s:loc", namespaces=ns) == canonical]
+        assert len(matches) == 1, f"Missing or duplicated sitemap URL: {canonical}"
+        actual = {node.text for node in matches[0].findall("i:image/i:loc", ns)}
+        for image in images:
+            assert "https://sxf.si" + image in actual, f"Missing sitemap image: {image}"
+            assert (ROOT / image.lstrip("/")).is_file(), f"Missing image asset: {image}"
+        page = (ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
+        metadata = GuideHeadParser()
+        metadata.feed(page.split("</head>", 1)[0])
+        assert metadata.canonical == canonical, f"Wrong canonical: {route}"
+        assert not any("noindex" in value for value in metadata.robots), f"Noindex: {route}"
     print("PASS: research hub SEO, internal links, JSON-LD, image/accessibility and generator contracts")
 
 
