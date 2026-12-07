@@ -8318,6 +8318,7 @@ def guides_index_html(items, current_items):
     published = [
         {
             "href": "/guides/best-speech-to-text-apis/",
+            "cover_html": '<img class="sxf-stt-feature-cover" src="/assets/og/speech-to-text-benchmark.webp" alt="SXF Research speech-to-text API cover: microphone, audio waveform and illustrative comparison of accuracy, latency and pricing" width="1200" height="630" loading="lazy" decoding="async">',
             "category": "Models · Audio · Research",
             "categories": ["models", "tools", "research"],
             "kicker": "SPEECH INTELLIGENCE · SXF ACCEPTANCE LAB",
@@ -8955,6 +8956,7 @@ def guides_index_html(items, current_items):
     featured = published[:3]
     featured_cards = "".join(
         f'''<a class="guide-feature-card {"guide-feature-lead" if i == 0 else ""}" href="{escape(g["href"], quote=True)}">
+          {g.get("cover_html", "")}
           <div class="guide-card-top"><span class="guide-card-kicker">{escape(g["kicker"])}</span><small>{escape(g["updated"])}</small></div>
           <h2>{escape(g["title"])}</h2>
           <p>{escape(g["description"])}</p>

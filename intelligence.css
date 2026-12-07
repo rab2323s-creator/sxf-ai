@@ -1557,3 +1557,6 @@
  .signal-research-feature .sxf-compare-responsive tr>:not(:first-child)::before{content:attr(data-label);display:block;color:#b9ccd9;font-size:11px;font-weight:750;letter-spacing:.02em;overflow-wrap:anywhere}
  .signal-research-feature .sxf-compare-responsive tr>:not(:first-child){color:#d1dfed}
 }
+
+/* Shared speech intelligence editorial cover: preserve the entire 1200×630 artwork. */
+.sxf-stt-cover{display:block;width:100%;max-width:1200px;min-width:0;margin:clamp(20px,3vw,34px) 0 0}.sxf-stt-cover .sxf-stt-cover-image{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1200/630;object-fit:contain;border:1px solid rgba(200,255,77,.18);box-sizing:border-box;border-radius:clamp(10px,1.5vw,18px);background:#0b0e11}.sxf-stt-cover figcaption{font-size:.77rem;line-height:1.55;color:#a8b8cb;margin:9px 0 0;max-width:85ch}.guide-feature-card .sxf-stt-feature-cover{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:12px;margin:0 0 18px;background:#0b0e11}.guide-feature-card:has(.sxf-stt-feature-cover) h2{margin-top:20px}.guide-feature-card:has(.sxf-stt-feature-cover) .guide-card-foot{margin-top:18px}@media(max-width:600px){.sxf-stt-cover{margin-top:20px}.sxf-stt-cover figcaption{font-size:.73rem}.guide-feature-card .sxf-stt-feature-cover{border-radius:8px;margin-bottom:12px}}
