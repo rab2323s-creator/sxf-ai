@@ -1,0 +1,50 @@
+name: SXF STT original research pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sxf-stt-pilot.yml'
+      - 'research/speech-to-text-pilot/run_pilot.py'
+      - 'research/speech-to-text-pilot/requirements.txt'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate scoring and install pinned dependencies
+        run: |
+          python research/speech-to-text-pilot/run_pilot.py --self-test
+          python -m pip install -r research/speech-to-text-pilot/requirements.txt
+      - name: Download original CC BY dataset
+        run: |
+          curl --fail --location --retry 3 --max-time 600 -o "${RUNNER_TEMP}/test-clean.tar.gz" https://www.openslr.org/resources/12/test-clean.tar.gz
+          echo "32fa31d27d2e1cad72775fee3f4849a9  ${RUNNER_TEMP}/test-clean.tar.gz" | md5sum --check
+      - name: Run 216 local CPU transcription trials
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: python research/speech-to-text-pilot/run_pilot.py --archive "${RUNNER_TEMP}/test-clean.tar.gz" --out "${RUNNER_TEMP}/sxf-stt-results"
+      - name: Record actual result tables
+        if: always()
+        run: |
+          if [ -f "${RUNNER_TEMP}/sxf-stt-results/summary.csv" ]; then
+            echo '## SXF pilot: measured results (not a cloud comparison)' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~csv' >> "$GITHUB_STEP_SUMMARY"
+            cat "${RUNNER_TEMP}/sxf-stt-results/summary.csv" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Preserve reproducible evidence for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sxf-stt-pilot-evidence
+          path: ${{ runner.temp }}/sxf-stt-results/
+          if-no-files-found: warn
+          retention-days: 7
