@@ -34,6 +34,7 @@ jobs:
           python tests/test_content_ownership.py
           python tests/test_latest_model_releases.py
           node --check models/latest/releases.js
+          node tests/test_latest_model_release_filters.cjs
       - name: Test model SEO protection and simulated price/spec updates
         run: python tests/test_model_editorial_guard.py
       - name: Verify source-backed model editorial updates
