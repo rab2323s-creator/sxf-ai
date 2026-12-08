@@ -273,6 +273,7 @@
       const model=byId.get(row.dataset.modelId);
       const period=model?periodForDate(model,today):null;
       const expired=Boolean(node.dataset.until && today>node.dataset.until && !period);
+      const beforeStoredPeriod=Boolean(node.dataset.from && today<node.dataset.from && !period);
       const stale=today>=node.dataset.due;
       let state=node.textContent.split(" · ")[0];
       const blocked=dimension=>model&&rateReview(model,dimension,today);
@@ -284,12 +285,13 @@
           : [blocked(basis.dimensions[0])?"Under review":rateMoney(period.rates?.[basis.dimensions[0]])+" "+basis.display_unit,"—","—"];
         labels.forEach((label,index)=>{row.cells[4+index].textContent=label;});
         state="Checked";
-      } else if(expired){
+      } else if(expired || beforeStoredPeriod){
         for(const cell of [...row.cells].slice(4,7))cell.textContent="—";
       }
       if(review)state="Rates under review";
       else if(row.dataset.lifecycle==="deprecated")state="Historical";
       else if(expired)state="Expired snapshot";
+      else if(beforeStoredPeriod)state="No active rate";
       else if(stale && state!=="No active rate")state="Review required";
       node.dataset.state=expired?"expired":stale||review?"review":"checked";
       node.textContent=state+" · "+node.dataset.checked;
@@ -312,7 +314,7 @@
       " tokens "+rateMoney(t.input)+" in / "+rateMoney(t.output)+" out").join("; ")).join(" · ");
     return (record.standard||[]).map(p=>{
       const rates=p.rates?Object.entries(p.rates).map(([k,v])=>k+" "+rateMoney(v)).join(", "):
-        ["input","cached_input","cache_write","cache_write_5m","cache_write_1h","output"].filter(k=>p[k]!=null).map(k=>k+" "+rateMoney(p[k])).join(", ");
+        ["input","cached_input","cache_write","cache_write_5m","cache_write_1h","cache_write_12h","output"].filter(k=>p[k]!=null).map(k=>k+" "+rateMoney(p[k])).join(", ");
       return p.start+" → "+(p.end||"open-ended")+": "+rates;
     }).join("; ")+(record.long_context?" · "+record.long_context.condition:"") || "No recorded Standard period";
   };

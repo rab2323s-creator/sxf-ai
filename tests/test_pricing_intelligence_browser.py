@@ -92,6 +92,16 @@ try:
             page.locator("#pricingDate").fill("2026-12-01")
             assert page.locator("#pricingTotal").inner_text()=="—"
             assert page.locator("#pricingMonthly").inner_text()=="—"
+            page.locator("#pricingDate").fill("2026-12-08")
+            assert page.locator("#pricingTotal").inner_text()=="$0.8"
+            assert page.locator("#pricingMonthly").inner_text()=="$800"
+            page.locator("#pricingCached").fill("10000")
+            page.locator("#pricingCacheWrite").fill("10000")
+            page.locator("#pricingCacheWriteKind").select_option("cache_write_12h")
+            assert page.locator("#pricingTotal").inner_text()=="$0.93"
+            assert page.locator("#pricingCacheWriteCost").inner_text()=="$0.125"
+            page.locator("#pricingCached").fill("0")
+            page.locator("#pricingCacheWrite").fill("0")
             page.locator("#pricingModel").select_option("qwen3.5-397b-a17b")
             page.locator("#pricingDate").fill("2026-10-09")
             page.locator("#pricingScope").select_option("International")
@@ -101,7 +111,12 @@ try:
             page.locator("#pricingDate").fill("2026-11-30")
             page.locator("#pricingNativeModel").select_option("scribe_v2")
             page.locator("#pricingNativeUnits").fill("120")
-            assert page.locator("#pricingNativeTotal").inner_text()=="—"
+            assert page.locator("#pricingNativeTotal").inner_text()=="$0.4"
+            page.locator("#pricingDate").fill("2026-11-16")
+            assert page.locator("#pricingNativeTotal").inner_text()=="$0.44"
+            page.locator("#pricingDate").fill("2026-11-17")
+            assert page.locator("#pricingNativeTotal").inner_text()=="$0.4"
+            page.locator("#pricingDate").fill("2026-11-30")
             page.locator("#pricingNativeDimension").select_option("observed_audio_minutes")
             assert page.locator("#pricingNativeTotal").inner_text()=="$0.4"
             assert "observed 2026-11-30" in page.locator("#pricingNativeNote").inner_text()

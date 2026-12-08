@@ -4,7 +4,13 @@ const {identityIndex,inventory,registryHints,buildReport}=require("../scripts/pr
 const load=p=>JSON.parse(fs.readFileSync(p,"utf8"));
 const catalog=load("data/model-pricing.json"),registry=load("data/model-identity/registry.json"),queue=load("data/model-candidates/queue.json");
 const now="2026-11-30T12:00:00.000Z",url="https://api.openai.com/v1/models";
-const historicalCatalog={...catalog,models:catalog.models.filter(model=>model.provenance.verified_at<=now.slice(0,10))};
+const solId="gpt-5.6-sol";
+const currentSol=catalog.models.find(model=>model.model_id===solId);
+const promotion=load("data/model-history.json").events.find(event=>event.model_id===solId &&
+  event.verified_at==="2026-11-10" && event.changes?.some(change=>change.field==="pricing"));
+const historicalSol={...currentSol,pricing:promotion.changes.find(change=>change.field==="pricing").after,
+ provenance:{...currentSol.provenance,verified_at:promotion.verified_at}};
+const historicalCatalog={...catalog,models:[...catalog.models.filter(model=>model.provenance.verified_at<=now.slice(0,10)),historicalSol]};
 const release=buildReport({catalog,registry,queue,now:catalog.source_verified+"T12:00:00.000Z"});
 assert.equal(release.summary.canonical_models,catalog.models.length);
 const index=identityIndex(registry);

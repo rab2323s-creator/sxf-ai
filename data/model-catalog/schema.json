@@ -49,7 +49,10 @@
           },
           "model_id": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+            "anyOf": [
+              {"pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+              {"const": "MiniMax-M3"}
+            ]
           },
           "aliases": {
             "type": "array",

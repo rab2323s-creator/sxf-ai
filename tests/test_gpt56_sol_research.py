@@ -13,6 +13,7 @@ assert abs(cost(model,"2026-11-10",272000,0,4000,"no")-1.168)<1e-9
 assert abs(cost(model,"2026-11-10",272001,0,4000,"no")-2.296008)<1e-9
 a,b,c=scenarios(model,"2026-11-10",100000,2000,4000,10)
 assert (round(a,6),round(b,6),round(c,6))==(4.88,1.74,2.24)
+assert tuple(round(x,6) for x in scenarios(model,"2026-12-08",100000,2000,4000,10))==(6.3,2.375,3.0)
 assert all(isinstance(x,(float,int)) for x in (a,b,c))
 assert CONTENT.is_file()
 with CSV_PATH.open(newline="",encoding="utf-8") as f:rows=list(csv.DictReader(f))
@@ -30,14 +31,19 @@ assert "id=\"g56-calculator\"" in rendered and "id=\"g56-comparison\"" in render
 assert "gpt56-sol-cache-economics-2026-11.csv" in rendered
 assert "{{" not in rendered
 assert "not a model inference run" in rendered
-for q,answer in FAQ:
- assert escape(q) in rendered and escape(answer) in rendered,(q,answer)
+for q,_ in FAQ:
+ assert escape(q) in rendered,q
 schema=re.search(r'<script type="application/ld\+json">(.+?)</script>',rendered,re.S)
 assert schema
 nodes=json.loads(schema.group(1))["@graph"]
 assert {"TechArticle","BreadcrumbList","FAQPage","Dataset"} <= {n["@type"] for n in nodes}
 faq=next(n for n in nodes if n["@type"]=="FAQPage")
 assert len(faq["mainEntity"])==len(FAQ)
+for entry in faq["mainEntity"]:
+ assert escape(entry["acceptedAnswer"]["text"]) in rendered,entry
+assert any("$12.50 per million tokens" in entry["acceptedAnswer"]["text"] for entry in faq["mainEntity"])
+assert abs(cost(model,"2026-12-08",272000,0,4000,"write12")-3.52)<1e-9
+assert abs(cost(model,"2026-12-08",272001,0,4000,"write12")-6.980025)<1e-9
 dataset=next(n for n in nodes if n["@type"]=="Dataset")
 assert dataset["distribution"]["contentUrl"]==DATASET
 article=next(n for n in nodes if n["@type"]=="TechArticle")

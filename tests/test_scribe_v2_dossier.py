@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,12 @@ JS = ROOT / "assets" / "scribe-v2-economics.js"
 def run() -> None:
     source = SOURCE.read_text(encoding="utf-8")
     page = PAGE.read_text(encoding="utf-8")
-    assert source == page, "The generated Scribe v2 route drifted from its authored source"
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from update_news import render_scribe_current_price
+    assert render_scribe_current_price(source, "scribe_v2", update_history=True) == page
+    assert 'data-change-count="1"' in page
+    assert 'The current base API rate is $0.20 per 60 audio minutes' in page
+    assert 'data-sv2-monthly>$110.00' in page
     assert len(source) > 30000
     assert source.count("<h1") == 1
     assert source.count('rel="canonical" href="' + URL + '"') == 1
@@ -52,6 +58,10 @@ def run() -> None:
     assert article["dateModified"] == "2026-11-09"
     assert len(article["citation"]) >= 5
     assert len(faq["mainEntity"]) == 10
+    rendered = json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', page).group(1))
+    rendered_faq = next(node for node in rendered["@graph"] if node["@type"] == "FAQPage")
+    assert rendered_faq["mainEntity"][:-1] == faq["mainEntity"]
+    assert rendered_faq["mainEntity"][-1]["acceptedAnswer"]["text"] in page
     assert len(crumbs["itemListElement"]) == 3
     assert all(x["acceptedAnswer"]["text"] for x in faq["mainEntity"])
     assert CSS.exists() and "sv2-facts" in CSS.read_text()

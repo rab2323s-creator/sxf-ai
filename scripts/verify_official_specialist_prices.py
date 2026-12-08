@@ -25,10 +25,10 @@ CONTRACTS = {
     "flux-2-klein-9b": ("Black Forest Labs", "images", 1, "image", "per first output MP (additional/reference MP extra)", "https://bfl.ai/pricing?category=flux.2"),
     "flux-2-pro": ("Black Forest Labs", "images", 1, "image", "per first output MP (additional/reference MP extra)", "https://bfl.ai/pricing?category=flux.2"),
     "flux-2-max": ("Black Forest Labs", "images", 1, "image", "per first output megapixel; additional/reference megapixels extra", "https://bfl.ai/pricing?category=flux.2"),
-    "scribe_v2": ("ElevenLabs", "minutes", 60, "minute", "per 60 audio minutes (hourly API rate; add-ons extra)", SOURCES["ElevenLabs"]),
-    "scribe_v2_realtime": ("ElevenLabs", "minutes", 60, "minute", "per 60 audio minutes (realtime WebSocket hourly API rate)", SOURCES["ElevenLabs"]),
-    "eleven_v4": ("ElevenLabs", "characters", 1, "character", "per input character; credit cost and USD vary by plan", "https://elevenlabs.io/docs/overview/intro"),
-    "eleven_v4_turbo": ("ElevenLabs", "characters", 1, "character", "per input character; credit cost and USD vary by plan", "https://elevenlabs.io/docs/overview/intro"),
+    "scribe_v2": ("ElevenLabs", "minutes", 60, "minute", "per 60 audio minutes (hourly API rate; add-ons extra)", "https://elevenlabs.io/docs/changelog/2026/11/17"),
+    "scribe_v2_realtime": ("ElevenLabs", "minutes", 60, "minute", "per 60 audio minutes (realtime WebSocket hourly API rate)", "https://elevenlabs.io/docs/changelog/2026/11/17"),
+    "eleven_v4": ("ElevenLabs", "characters", 1000, "character", "per 1,000 input characters (published API rate)", SOURCES["ElevenLabs"]),
+    "eleven_v4_turbo": ("ElevenLabs", "characters", 1000, "character", "per 1,000 input characters (published API rate)", SOURCES["ElevenLabs"]),
 }
 
 def amount(value, pattern):

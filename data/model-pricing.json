@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-04",
+  "source_verified": "2026-12-08",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -645,10 +645,15 @@
       "sxf_url": "/models/gpt-5-6-sol/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing?context-length=long",
+        "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "https://developers.openai.com/api/docs/changelog"
       ],
       "notes": [
-        "Current $4/$20 Standard rates are promotional through November 30, 2026 (provider notice checked November 10, 2026)."
+        "Standard text pricing verified December 8, 2026: $5 input, $0.50 cached input, $6.25 per 30-minute cache write, $12.50 per 12-hour cache write and $30 output per 1M tokens for requests up to 272K input tokens. The earlier $4/$20 promotional period is retained through the existing November 30, 2026 catalog boundary. December 8 is the new rate observation date; OpenAI did not establish the exact cutover in the sources reviewed.",
+        "Global API list prices apply to paid API tiers. OpenAI lists a 10% uplift on eligible regional processing and FedRAMP endpoints; see the provider pricing terms for eligibility.",
+        "Earlier Batch, Fast and Flex price observations expired November 30; no replacement service-tier quote is inferred from Standard pricing."
       ],
       "pricing": {
         "standard": [
@@ -659,6 +664,15 @@
             "cached_input": 0.4,
             "cache_write": 5,
             "output": 20
+          },
+          {
+            "start": "2026-12-08",
+            "end": null,
+            "input": 5,
+            "cached_input": 0.5,
+            "cache_write": 6.25,
+            "cache_write_12h": 12.5,
+            "output": 30
           }
         ],
         "long_context": {
@@ -669,12 +683,13 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
         }
       },
       "provenance": {
-        "verified_at": "2026-11-10",
+        "verified_at": "2026-12-08",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
@@ -683,7 +698,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           "access": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
@@ -9096,23 +9111,32 @@
       },
       "positioning": "ElevenLabs expressive, multilingual high-quality text-to-speech and dialogue synthesis model for narration, audiobooks and character performances.",
       "notes": [
+        "ElevenLabs' public API rate card lists $0.08 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and pay-as-you-go eligibility vary. Enterprise terms are custom, including for isolated data-residency environments.",
         "Provider-native ID eleven_v4 is available through the Text to Dialogue API; supports 90+ languages, including Arabic, and multiple speakers.",
-        "ElevenLabs documents one credit per character for text-to-speech as its general usage model; API pricing varies by plan, discounts and usage. We do not claim a verified flat USD-per-character price specific to Eleven v4.",
-        "Credits and plans are not convertible to one universal public USD rate. SXF therefore lists the native unit, provider billing reference and no invented flat Standard API rate.",
         "The provider distinguishes Eleven v4 quality-first delivery from v4 Turbo optimized for near-realtime voice agents. The generic text calculator is disabled."
       ],
-      "pricing": {},
-      "pricing_status": "not-published",
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-08",
+            "end": null,
+            "rates": {
+              "character": 0.08
+            }
+          }
+        ]
+      },
+      "pricing_status": "official-paid",
       "capabilities": [
         "tts"
       ],
       "pricing_basis": {
         "meter": "characters",
-        "quantity": 1,
+        "quantity": 1000,
         "dimensions": [
           "character"
         ],
-        "display_unit": "per input character; credit cost and USD vary by plan"
+        "display_unit": "per 1,000 input characters (published API rate)"
       },
       "sxf_url": "/models/eleven-v4/",
       "page_template": "catalog-reference",
@@ -9123,7 +9147,7 @@
         "https://elevenlabs.io/docs/changelog/2026/9/28"
       ],
       "provenance": {
-        "verified_at": "2026-10-12",
+        "verified_at": "2026-12-08",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://elevenlabs.io/docs/overview/models",
@@ -9132,7 +9156,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
           "reasoning": "https://elevenlabs.io/docs/overview/models",
           "modalities": "https://elevenlabs.io/docs/overview/models",
-          "pricing": "https://elevenlabs.io/docs/overview/intro",
+          "pricing": "https://elevenlabs.io/pricing/api",
           "access": "https://elevenlabs.io/docs/overview/models",
           "lifecycle": "https://elevenlabs.io/docs/overview/models",
           "capabilities": "https://elevenlabs.io/docs/overview/models"
@@ -9167,23 +9191,33 @@
       },
       "positioning": "ElevenLabs low-latency multilingual text-to-speech model for voice agents, interactive assistants and fast real-time synthesis.",
       "notes": [
+        "ElevenLabs' public API rate card lists $0.04 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and pay-as-you-go eligibility vary. Enterprise terms are custom, including for isolated data-residency environments.",
         "Provider-native ID eleven_v4_turbo is supported by ElevenLabs Text to Dialogue WebSocket and its realtime/agent ecosystem; 90+ languages including Arabic.",
         "ElevenLabs reports approximately 100ms median inference latency for the model; this is a provider-reported figure, not an independent SXF benchmark.",
-        "ElevenLabs uses credits tied to input characters and subscriptions, but a universal public USD Standard rate for this specific API model and all plans is not established in the cited source. No invented direct price is supplied.",
         "Compare with Eleven v4 for long-form expressive speech vs real-time interaction. Generic text-token calculator disabled."
       ],
-      "pricing": {},
-      "pricing_status": "not-published",
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-08",
+            "end": null,
+            "rates": {
+              "character": 0.04
+            }
+          }
+        ]
+      },
+      "pricing_status": "official-paid",
       "capabilities": [
         "tts"
       ],
       "pricing_basis": {
         "meter": "characters",
-        "quantity": 1,
+        "quantity": 1000,
         "dimensions": [
           "character"
         ],
-        "display_unit": "per input character; credit cost and USD vary by plan"
+        "display_unit": "per 1,000 input characters (published API rate)"
       },
       "sxf_url": "/models/eleven-v4-turbo/",
       "page_template": "catalog-reference",
@@ -9194,7 +9228,7 @@
         "https://elevenlabs.io/docs/changelog/2026/9/28"
       ],
       "provenance": {
-        "verified_at": "2026-10-12",
+        "verified_at": "2026-12-08",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://elevenlabs.io/docs/overview/models",
@@ -9203,7 +9237,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
           "reasoning": "https://elevenlabs.io/docs/overview/models",
           "modalities": "https://elevenlabs.io/docs/overview/models",
-          "pricing": "https://elevenlabs.io/docs/overview/intro",
+          "pricing": "https://elevenlabs.io/pricing/api",
           "access": "https://elevenlabs.io/docs/overview/models",
           "lifecycle": "https://elevenlabs.io/docs/overview/models",
           "capabilities": "https://elevenlabs.io/docs/overview/models"
@@ -9749,17 +9783,24 @@
       "positioning": "ElevenLabs multilingual speech recognition for file transcripts, subtitle creation, speaker identification and keyterm-prompted transcription.",
       "notes": [
         "ElevenLabs official Speech to Text API model ID is scribe_v2, used at POST /v1/speech-to-text.",
-        "Official API pricing lists $0.22 per input audio hour, equivalent to $0.0036667/minute; catalog rate retains the native $0.22 PER HOUR, not a synthetic generative token rate.",
-        "Optional entity detection and keyterm prompting are charged separately (published $0.07/hour and $0.05/hour respectively). Supported media, rate limits and language support depend on endpoint.",
+        "The November 17, 2026 provider changelog lowered the base rate to $0.20 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged, and isolated data-residency environments require an Enterprise agreement. The earlier $0.22/hour rate is retained through November 16. The native unit is 60 audio minutes.",
+        "Optional features and plan allowances are billed separately; check current provider terms. Earlier add-on prices are retained in dated editorial research.",
         "Output is text transcription, not generated speech. Generic text-token calculator is disabled."
       ],
       "pricing": {
         "standard": [
           {
             "start": "2026-10-12",
-            "end": null,
+            "end": "2026-11-16",
             "rates": {
               "minute": 0.22
+            }
+          },
+          {
+            "start": "2026-11-17",
+            "end": null,
+            "rates": {
+              "minute": 0.2
             }
           }
         ]
@@ -9785,10 +9826,11 @@
       "page_template": "catalog-reference",
       "official_sources": [
         "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
-        "https://elevenlabs.io/pricing/api"
+        "https://elevenlabs.io/pricing/api",
+        "https://elevenlabs.io/docs/changelog/2026/11/17"
       ],
       "provenance": {
-        "verified_at": "2026-10-12",
+        "verified_at": "2026-12-08",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
@@ -9797,7 +9839,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "reasoning": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "modalities": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
-          "pricing": "https://elevenlabs.io/pricing/api",
+          "pricing": "https://elevenlabs.io/docs/changelog/2026/11/17",
           "access": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "lifecycle": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "capabilities": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
@@ -9812,15 +9854,6 @@
       "lifecycle": {
         "status": "current"
       },
-      "rate_reviews": [
-        {
-          "dimension": "minute",
-          "status": "conflicting",
-          "observed_at": "2026-11-30",
-          "source_url": "https://elevenlabs.io/pricing/api",
-          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
-        }
-      ],
       "media_billing": {
         "observed_at": "2026-11-30",
         "source_url": "https://elevenlabs.io/pricing/api",
@@ -9852,7 +9885,7 @@
       "positioning": "ElevenLabs low-latency streaming transcription via WebSocket, with partial/final utterances and voice-activity detection.",
       "notes": [
         "Official WebSocket model_id is scribe_v2_realtime at wss://api.elevenlabs.io/v1/speech-to-text/realtime.",
-        "ElevenLabs official API rate is $0.39 per processed audio hour, expressed as per 60 minutes here (equivalent to $0.0065/minute). This is audio-time billing, not the cost of model-generated text.",
+        "The November 17, 2026 provider changelog lowered the base rate to $0.22 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged, and isolated data-residency environments require an Enterprise agreement. The earlier $0.39/hour rate is retained through November 16. The native unit is 60 audio minutes.",
         "Supports 90+ languages, manual or VAD commit, optional word-level timestamps and single-use browser tokens for client integrations.",
         "Realtime and offline Scribe rates are different; compare using audio duration and streaming needs, never as token output rates."
       ],
@@ -9860,9 +9893,16 @@
         "standard": [
           {
             "start": "2026-10-12",
-            "end": null,
+            "end": "2026-11-16",
             "rates": {
               "minute": 0.39
+            }
+          },
+          {
+            "start": "2026-11-17",
+            "end": null,
+            "rates": {
+              "minute": 0.22
             }
           }
         ]
@@ -9888,10 +9928,11 @@
       "page_template": "catalog-reference",
       "official_sources": [
         "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
-        "https://elevenlabs.io/pricing/api"
+        "https://elevenlabs.io/pricing/api",
+        "https://elevenlabs.io/docs/changelog/2026/11/17"
       ],
       "provenance": {
-        "verified_at": "2026-10-12",
+        "verified_at": "2026-12-08",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
@@ -9900,7 +9941,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "reasoning": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "modalities": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
-          "pricing": "https://elevenlabs.io/pricing/api",
+          "pricing": "https://elevenlabs.io/docs/changelog/2026/11/17",
           "access": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "lifecycle": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "capabilities": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime"
@@ -9915,15 +9956,6 @@
       "lifecycle": {
         "status": "current"
       },
-      "rate_reviews": [
-        {
-          "dimension": "minute",
-          "status": "conflicting",
-          "observed_at": "2026-11-30",
-          "source_url": "https://elevenlabs.io/pricing/api",
-          "note": "The current API rate card disagrees with the stored hourly Standard amount. No effective-from date for the revised rate was established."
-        }
-      ],
       "media_billing": {
         "observed_at": "2026-11-30",
         "source_url": "https://elevenlabs.io/pricing/api",

@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_official_specialist_prices import Page,runway,ideogram,bfl,elevenlabs,compare,RenderedPage,rendered_snapshot,wait_rendered_prices
 
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
-DAY="2026-12-01"
+DAY="2026-12-08"
 def table(header,rows):
     return "<table><tr>"+"".join("<th>"+x+"</th>" for x in header)+"</tr>"+"".join("<tr>"+"".join("<td>"+x+"</td>" for x in row)+"</tr>" for row in rows)+"</table>"
 R="<h2>Video Generation Pricing</h2><p>Credits can be purchased for $0.01 per credit in the developer portal for a project.</p>"+table(["Model","Pricing"],[["gen4.5","12 credits per second"],["gen4_turbo","5 credits per second"]])
@@ -55,9 +55,14 @@ class Test(unittest.TestCase):
             with self.assertRaises(ValueError):bfl(Page(bad))
     def test_elevenlabs(self):
         rows=compare(CATALOG,"ElevenLabs",elevenlabs(Page(E)),DAY)
-        self.assertEqual(by_id(rows,"scribe_v2")["fields"][0]["status"],"existing_rate_review")
-        self.assertEqual(by_id(rows,"scribe_v2_realtime")["status"],"review_required")
-        self.assertEqual(by_id(rows,"eleven_v4")["status"],"new_observation_review_required")
+        for model_id in ("scribe_v2","scribe_v2_realtime","eleven_v4","eleven_v4_turbo"):
+            self.assertEqual(by_id(rows,model_id)["status"],"limited_scope_observation")
+            self.assertTrue(by_id(rows,model_id)["fields"][0]["numeric_match"])
+        old_catalog=copy.deepcopy(CATALOG)
+        scribe=next(model for model in old_catalog["models"] if model["model_id"]=="scribe_v2")
+        scribe["rate_reviews"]=[{"dimension":"minute","status":"conflicting","observed_at":"2026-11-30"}]
+        self.assertEqual(by_id(compare(old_catalog,"ElevenLabs",elevenlabs(Page(E)),DAY),"scribe_v2")
+                         ["fields"][0]["status"],"existing_rate_review")
         self.assertNotIn("scribe_v2",elevenlabs(Page(E.replace("Scribe v2</h3>","Scribe v2 Plus</h3>"))))
         with self.assertRaises(ValueError):elevenlabs(Page(E+E))
     def test_rendered_nested_and_hydrated_prices(self):

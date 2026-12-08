@@ -347,7 +347,7 @@ def validate_pricing(model: dict, label: str):
             if "output" in dimensions:
                 require(isinstance(period.get("output"), (int, float)) and period["output"] >= 0,
                         f"{p}.output must be a non-negative number")
-            for key in ("cached_input", "cache_write", "cache_write_5m", "cache_write_1h"):
+            for key in ("cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"):
                 if key in period:
                     require(isinstance(period[key], (int, float)) and period[key] >= 0,
                             f"{p}.{key} must be a non-negative number")

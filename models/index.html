@@ -8,7 +8,7 @@
 <section class="model-explorer shell" data-model-explorer aria-labelledby="model-explorer-title">
       <div class="model-explorer-head">
         <div><p class="eyebrow">SXF MODEL DATABASE</p><h2 id="model-explorer-title">Compare verified model economics and limits.</h2><p>One normalized view of provider-published Standard pricing, native billing units, context windows and output limits.</p></div>
-        <div class="model-verification-badge"><span>PRIMARY-SOURCE VERIFIED</span><strong>2026-12-04</strong><small>113 models · 21 providers</small></div>
+        <div class="model-verification-badge"><span>PRIMARY-SOURCE VERIFIED</span><strong>2026-12-08</strong><small>113 models · 21 providers</small></div>
       </div>
       <div class="model-explorer-toolbar">
         <label class="model-search"><span class="sr-only">Search model database</span><input id="modelExplorerSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
@@ -81,17 +81,17 @@
               data-provider="OpenAI"
               data-search="gpt-5.6 sol gpt-5.6-sol openai gpt-5.6 flagship gpt-5.6 tier for complex professional work, coding, research, and agentic workflows. text image general reasoning vision long-context coding agents official-paid tokens"
               data-pricing-status="official-paid"
-              data-input="inf"
-              data-output="inf"
+              data-input="5"
+              data-output="30"
               data-context="1050000">
               <th scope="row"><a href="/models/gpt-5-6-sol/">GPT-5.6 Sol</a><small>gpt-5.6-sol</small></th>
               <td>OpenAI<small>GPT-5.6</small></td>
               <td>1,050,000<small>tokens</small></td>
               <td>128,000<small>tokens</small></td>
-              <td class="model-price">Not published<small>official-paid</small></td>
-              <td class="model-price">—</td>
-              <td class="model-price">—</td>
-              <td><a class="model-verified" href="https://developers.openai.com/api/docs/models/gpt-5.6-sol" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-11-10</small></a></td>
+              <td class="model-price">$5.00 per 1 million tokens<small>official-paid</small></td>
+              <td class="model-price">$0.50 per 1 million tokens</td>
+              <td class="model-price">$30.00 per 1 million tokens</td>
+              <td><a class="model-verified" href="https://developers.openai.com/api/docs/models/gpt-5.6-sol" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-12-08</small></a></td>
             </tr><tr data-model-row
               data-model-id="gpt-5.6-terra"
               data-order="4"
@@ -1439,8 +1439,8 @@
               data-model-id="eleven_v4"
               data-order="83"
               data-provider="ElevenLabs"
-              data-search="eleven v4 eleven_v4 elevenlabs eleven v4 elevenlabs expressive, multilingual high-quality text-to-speech and dialogue synthesis model for narration, audiobooks and character performances. text tts not-published characters"
-              data-pricing-status="not-published"
+              data-search="eleven v4 eleven_v4 elevenlabs eleven v4 elevenlabs expressive, multilingual high-quality text-to-speech and dialogue synthesis model for narration, audiobooks and character performances. text tts official-paid characters"
+              data-pricing-status="official-paid"
               data-input="inf"
               data-output="inf"
               data-context="">
@@ -1448,16 +1448,16 @@
               <td>ElevenLabs<small>Eleven v4</small></td>
               <td>Not published</td>
               <td>Not published</td>
-              <td class="model-price">Not published<small>not-published</small></td>
+              <td class="model-price">$0.08 per 1,000 input characters (published API rate)<small>official-paid</small></td>
               <td class="model-price">—</td>
               <td class="model-price">—</td>
-              <td><a class="model-verified" href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-10-12</small></a></td>
+              <td><a class="model-verified" href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-12-08</small></a></td>
             </tr><tr data-model-row
               data-model-id="eleven_v4_turbo"
               data-order="84"
               data-provider="ElevenLabs"
-              data-search="eleven v4 turbo eleven_v4_turbo elevenlabs eleven v4 elevenlabs low-latency multilingual text-to-speech model for voice agents, interactive assistants and fast real-time synthesis. text tts not-published characters"
-              data-pricing-status="not-published"
+              data-search="eleven v4 turbo eleven_v4_turbo elevenlabs eleven v4 elevenlabs low-latency multilingual text-to-speech model for voice agents, interactive assistants and fast real-time synthesis. text tts official-paid characters"
+              data-pricing-status="official-paid"
               data-input="inf"
               data-output="inf"
               data-context="">
@@ -1465,10 +1465,10 @@
               <td>ElevenLabs<small>Eleven v4</small></td>
               <td>Not published</td>
               <td>Not published</td>
-              <td class="model-price">Not published<small>not-published</small></td>
+              <td class="model-price">$0.04 per 1,000 input characters (published API rate)<small>official-paid</small></td>
               <td class="model-price">—</td>
               <td class="model-price">—</td>
-              <td><a class="model-verified" href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-10-12</small></a></td>
+              <td><a class="model-verified" href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-12-08</small></a></td>
             </tr><tr data-model-row
               data-model-id="gpt-image-2"
               data-order="85"
@@ -1584,10 +1584,10 @@
               <td>ElevenLabs<small>Scribe</small></td>
               <td>Not published</td>
               <td>Not published</td>
-              <td class="model-price">Not published<small>official-paid</small></td>
+              <td class="model-price">$0.20 per 60 audio minutes (hourly API rate; add-ons extra)<small>official-paid</small></td>
               <td class="model-price">—</td>
               <td class="model-price">—</td>
-              <td><a class="model-verified" href="https://elevenlabs.io/docs/api-reference/speech-to-text/convert" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-10-12</small></a></td>
+              <td><a class="model-verified" href="https://elevenlabs.io/docs/api-reference/speech-to-text/convert" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-12-08</small></a></td>
             </tr><tr data-model-row
               data-model-id="scribe_v2_realtime"
               data-order="92"
@@ -1601,10 +1601,10 @@
               <td>ElevenLabs<small>Scribe</small></td>
               <td>Not published</td>
               <td>Not published</td>
-              <td class="model-price">Not published<small>official-paid</small></td>
+              <td class="model-price">$0.22 per 60 audio minutes (realtime WebSocket hourly API rate)<small>official-paid</small></td>
               <td class="model-price">—</td>
               <td class="model-price">—</td>
-              <td><a class="model-verified" href="https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-10-12</small></a></td>
+              <td><a class="model-verified" href="https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime" target="_blank" rel="noopener noreferrer"><span>Verified</span><small>2026-12-08</small></a></td>
             </tr><tr data-model-row
               data-model-id="flux-2-klein-9b"
               data-order="93"

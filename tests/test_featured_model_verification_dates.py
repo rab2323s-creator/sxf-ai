@@ -19,7 +19,7 @@ paths={
 for model_id,path in paths.items():
   model=by_id[model_id]
   verified=model["provenance"]["verified_at"]
-  assert verified=="2026-11-10",(model_id,verified)
+  assert verified==("2026-12-08" if model_id=="gpt-5.6-sol" else "2026-11-10"),(model_id,verified)
   html=(ROOT/path).read_text(encoding="utf-8")
   assert f"<strong>{verified}</strong><span>last verified</span>" in html,model_id
   assert "HISTORICAL BASELINE" in html,model_id
@@ -35,9 +35,10 @@ for model_id,path in paths.items():
   expected_modified = "2026-11-11" if model_id == "gpt-6-astra" else verified
   assert article["dateModified"]==expected_modified,(model_id,article["dateModified"])
   assert model_id in history["state"],model_id
-  assert history["state"][model_id]["last_event_verified_at"]==("2026-11-10" if model_id=="gpt-5.6-sol" else "2026-09-27"),model_id
+  assert history["state"][model_id]["last_event_verified_at"]==("2026-12-08" if model_id=="gpt-5.6-sol" else "2026-09-27"),model_id
 g56=(ROOT/paths["gpt-5.6-sol"]).read_text(encoding="utf-8")
 assert "November 30, 2026" in g56
+assert "precise provider cutover date is unconfirmed" in g56
 assert "November 21, 2026" not in g56
 astra=(ROOT/paths["gpt-6-astra"]).read_text(encoding="utf-8")
 assert "Provider specifications rechecked against OpenAI on 2026-11-10" in astra

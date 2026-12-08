@@ -1195,7 +1195,7 @@ def summarize_collection(value):
     return str(value)
 
 
-def change_delta_items(change, verified_at):
+def change_delta_items(change, verified_at, native_basis=None):
     field = change.get("field")
     before = change.get("before")
     after = change.get("after")
@@ -1221,6 +1221,7 @@ def change_delta_items(change, verified_at):
             "cache_write": "Cache write / MTok",
             "cache_write_5m": "5m cache write / MTok",
             "cache_write_1h": "1h cache write / MTok",
+            "cache_write_12h": "12h cache write / MTok",
             "output": "Output / MTok",
         }
         for key, label in labels.items():
@@ -1236,6 +1237,17 @@ def change_delta_items(change, verified_at):
                 "after": catalog_price_label(new) if new is not None else "—",
                 "delta": percent_delta_label(old, new),
             })
+        if native_basis:
+            dimension = native_basis["dimensions"][0]
+            old = old_period.get("rates", {}).get(dimension)
+            new = new_period.get("rates", {}).get(dimension)
+            if old != new:
+                items.append({
+                    "label": "Standard rate " + native_basis["display_unit"],
+                    "before": catalog_price_label(old) if old is not None else "—",
+                    "after": catalog_price_label(new) if new is not None else "—",
+                    "delta": percent_delta_label(old, new),
+                })
         # A billing boundary can change while all Standard token rates remain
         # identical. Show the actual documented condition instead of a
         # misleading unchanged pricing schedule date.
@@ -1295,8 +1307,10 @@ def change_delta_items(change, verified_at):
 
 def change_event_items(event):
     result = []
+    model_id = event.get("model_id")
+    native_basis = MODEL_PRICING_BY_ID[model_id]["pricing_basis"] if model_id in ELEVENLABS_LIST_PRICE_IDS else None
     for change in event.get("changes", []):
-        for item in change_delta_items(change, event["verified_at"]):
+        for item in change_delta_items(change, event["verified_at"], native_basis):
             result.append({
                 **item,
                 "change_type": change.get("change_type", "model_change"),
@@ -1470,11 +1484,25 @@ def model_history_html(model_ids, heading="Verified model history"):
             </article>'''
         )
 
-    return f'''<section class="model-history shell" data-model-history data-history-models="{escape(",".join(model_ids), quote=True)}">
+    chain_head = history.get("chain_head", "")[:12]
+    section = f'''<section class="model-history shell" data-model-history data-history-models="{escape(",".join(model_ids), quote=True)}">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>{escape(heading)}</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
       <div class="model-history-grid">{"".join(rows)}</div>
-      <p class="reference-note">Append-only SXF ledger · {len(events)} verified event{"s" if len(events) != 1 else ""} · chain head {escape(history.get("chain_head", "")[:12])}…</p>
+      <p class="reference-note">Append-only SXF ledger · {len(events)} verified event{"s" if len(events) != 1 else ""} · chain head {escape(chain_head)}…</p>
     </section>'''
+
+    if len(model_ids) == 1 and (model := MODEL_PRICING_BY_ID.get(model_ids[0])):
+        path = ROOT / model["sxf_url"].strip("/") / "index.html"
+        if path.is_file():
+            published = path.read_text(encoding="utf-8")
+            checkpoint = re.search(r"chain head ([a-f0-9]{12})…", published)
+            if checkpoint and any(event["event_hash"].startswith(checkpoint[1]) for event in history["events"]):
+                # Retain a valid ledger checkpoint when the model's rendered history
+                # is identical. Events for other models need not change this page.
+                previous = section.replace(f"chain head {chain_head}…", f"chain head {checkpoint[1]}…")
+                if previous in published:
+                    return previous
+    return section
 
 
 def comparison_price_snapshot(model_id, on_date=None):
@@ -1484,8 +1512,66 @@ def comparison_price_snapshot(model_id, on_date=None):
     return catalog_period_for_date(model, on_date)
 
 
+ELEVENLABS_LIST_PRICE_IDS = {"scribe_v2", "scribe_v2_realtime", "eleven_v4", "eleven_v4_turbo"}
+
+
+def elevenlabs_list_price(model, on_date=None):
+    period = catalog_period_for_date(model, on_date)
+    if not period:
+        return "Standard rate unavailable for this date"
+    basis = model["pricing_basis"]
+    rate = period["rates"][basis["dimensions"][0]]
+    return f'{catalog_price_label(rate)} {basis["display_unit"]}'
+
+
+def render_scribe_current_price(page, model_id, *, update_history=False):
+    model = model_catalog_entry(model_id)
+    marker = "<!-- SXF_SCRIBE_CURRENT_RATE -->"
+    if page.count(marker) != 1:
+        raise RuntimeError(f"{model_id}: expected one current Scribe rate marker")
+    rate = elevenlabs_list_price(model)
+    changelog = model["provenance"]["evidence"]["pricing"]
+    answer = f"The current base API rate is {rate} on self-serve and Business plans. Enterprise pricing is unchanged."
+    fragment = (
+        f'<p data-sxf-current-scribe-rate>{escape(answer)} '
+        f'<a href="{escape(changelog, quote=True)}">Provider pricing change ↗</a></p>'
+    )
+    page = page.replace(marker, fragment)
+    faq_marker = "<!-- SXF_SCRIBE_CURRENT_RATE_FAQ -->"
+    if page.count(faq_marker) != 1:
+        raise RuntimeError(f"{model_id}: expected one current Scribe FAQ marker")
+    question = f'How much does {model["model"]} currently cost?'
+    page = page.replace(faq_marker, f'<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>')
+    schema_pattern = r'<script type="application/ld\+json">(.*?)</script>'
+    def add_faq(match):
+        schema = json.loads(match[1])
+        faq = next(node for node in schema["@graph"] if node["@type"] == "FAQPage")
+        faq["mainEntity"].append({
+            "@type": "Question", "name": question,
+            "acceptedAnswer": {"@type": "Answer", "text": answer},
+        })
+        return '<script type="application/ld+json">' + json.dumps(
+            schema, ensure_ascii=False, separators=(",", ":")
+        ).replace("<", r"\u003c") + "</script>"
+    page, count = re.subn(schema_pattern, add_faq, page, count=1, flags=re.S)
+    if count != 1:
+        raise RuntimeError(f"{model_id}: missing authored structured data")
+    if update_history:
+        for attribute, fragment in (
+            ("data-what-changed", model_change_watch_html([model_id], "What changed.")),
+            ("data-model-history", model_history_html([model_id])),
+        ):
+            pattern = rf"<section\b(?=[^>]*\s{attribute}(?:\s|>))[^>]*>.*?</section>"
+            page, count = re.subn(pattern, lambda _: fragment, page, flags=re.S)
+            if count != 1:
+                raise RuntimeError(f"{model_id}: expected one {attribute} module")
+    return page
+
+
 def comparison_price_text(model_id, on_date=None):
     model = model_catalog_entry(model_id)
+    if model_id in ELEVENLABS_LIST_PRICE_IDS and on_date is None:
+        return elevenlabs_list_price(model)
     price = comparison_price_snapshot(model_id, on_date)
     if price and not {"input", "output"} <= price.keys():
         return "Standard rates under review"
@@ -1509,6 +1595,8 @@ def compare_live_facts_html(model_ids, video_facts=None):
         cached_price = catalog_price_label(price.get("cached_input")) if price and price.get("cached_input") is not None else "—"
         output_price = catalog_price_label(price["output"]) if price else ("See native rates" if specialist else "Not published")
         pricing_facts = [("Input / MTok", input_price), ("Cached / MTok", cached_price), ("Output / MTok", output_price)]
+        if model_id in ELEVENLABS_LIST_PRICE_IDS:
+            pricing_facts = [("Standard API rate", elevenlabs_list_price(model))]
         if video_facts:
             video = video_facts[model_id]
             pricing_facts = [("Single-clip duration", video["duration"])]
@@ -1763,7 +1851,7 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     long_context = model.get("pricing", {}).get("long_context")
     if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
-        for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "output"):
+        for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h", "output"):
             if key in rates and key in multipliers:
                 rates[key] = rates[key] * multipliers[key]
         rates["long_context_applied"] = True
@@ -1906,7 +1994,7 @@ def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, c
         raise RuntimeError(f"No confirmed input and output rates for {model_id}")
     if cached_input_tokens and rates.get("cached_input") is None:
         raise RuntimeError(f"No published cached-input rate for {model_id}")
-    if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h"}
+    if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"}
                                or rates.get(cache_write_kind) is None):
         raise RuntimeError(f"No published rate for the selected cache write for {model_id}")
     cost = (
@@ -2484,6 +2572,8 @@ def homepage_change_cards(limit=3, on_date=None):
             price_text = f'{catalog_price_label(input_price)} in · {catalog_price_label(output_price)} out / MTok'
         elif catalog_tiered_global(model):
             price_text = catalog_tiered_short_label(model)
+        elif model_id in ELEVENLABS_LIST_PRICE_IDS:
+            price_text = elevenlabs_list_price(model, on_date)
         elif model.get("availability"):
             unit = model["pricing_basis"]["display_unit"]
             active = catalog_period_for_date(model, on_date) or {}
@@ -2502,6 +2592,11 @@ def homepage_change_cards(limit=3, on_date=None):
             label = "VERIFIED CHANGE"
             change_text = "Verified model facts changed"
             availability = next((change for change in event.get("changes", []) if change["field"] == "availability"), None)
+            if model_id in ELEVENLABS_LIST_PRICE_IDS or model_id == "gpt-5.6-sol":
+                pricing = next((change for change in event.get("changes", []) if change["field"] == "pricing"), None)
+                if pricing:
+                    source = pricing["source_url"]
+                    change_text = "Updated Standard API pricing"
             if availability:
                 source = availability["source_url"]
                 change_text = availability["after"]
@@ -3241,7 +3336,7 @@ MODEL_REFERENCE = {
     "GPT-5.6": {
         "provider": "OpenAI",
         "summary": "GPT-5.6 is OpenAI’s 2026 production model family, spanning Sol for flagship capability, Terra for balanced intelligence and cost, and Luna for efficient high-volume workloads.",
-        "pricing_note": "Current Standard API pricing per 1M text tokens. Prompts above 272K input tokens use higher long-context rates. GPT-5.6 Sol is currently on promotional pricing listed by OpenAI through at least November 21, 2026.",
+        "pricing_note": "Current Standard API pricing per 1M text tokens. Prompts above 272K input tokens use higher long-context rates. SXF retains the earlier GPT-5.6 Sol promotional record through November 30, 2026.",
         "modalities": "Text and image input · text output",
         "variants": [
             {
@@ -3276,7 +3371,7 @@ MODEL_REFERENCE = {
             ("What is GPT-5.6?", "GPT-5.6 is an OpenAI model family introduced in 2026. It includes Sol for flagship capability, Terra for a balance of intelligence and cost, and Luna for efficient high-volume workloads."),
             ("What does the gpt-5.6 API alias use?", "OpenAI states that the gpt-5.6 alias routes requests to GPT-5.6 Sol."),
             ("What is the GPT-5.6 context window?", "GPT-5.6 Sol, Terra and Luna each list a 1,050,000-token context window and up to 128,000 output tokens."),
-            ("How much does GPT-5.6 cost?", "Current Standard API pricing is $4 input / $20 output per 1M tokens for Sol, $2 / $12 for Terra, and $0.20 / $1.20 for Luna. Cached-input rates are lower, and long prompts above 272K input tokens use higher rates."),
+            ("How much does GPT-5.6 cost?", "See the Standard API table for Sol, Terra and Luna rates per million tokens. Cached-input rates are lower, and prompts above 272K input tokens use higher rates."),
             ("Which GPT-5.6 model should I use?", "Use Sol when quality and complex reasoning matter most, Terra when you want a stronger cost-performance balance, and Luna when throughput and cost are primary constraints."),
             ("Does GPT-5.6 support reasoning effort?", "Yes. OpenAI documents none, low, medium, high, xhigh and max reasoning effort for the GPT-5.6 family, with medium as the default."),
             ("Does GPT-5.6 support tools and agents?", "Yes. OpenAI documents tool use through the Responses API, including web search, file search, code interpreter, hosted shell, computer use, MCP and beta multi-agent orchestration."),
@@ -3446,7 +3541,7 @@ def gpt56_reference_html():
           <article><span>GPT-5.6 LUNA</span><strong>$0.20</strong><small>input / 1M</small><strong>$0.02</strong><small>cached input</small><strong>$1.20</strong><small>output / 1M</small></article>
         </div>
         <div class="model-caveat"><strong>Long-context pricing</strong><p>OpenAI’s current model pages state that prompts above 272K input tokens are priced at 2× the input rate and 1.5× the output rate for the full request. Cache writes are billed above ordinary uncached input, while cache reads receive a large discount.</p></div>
-        <div class="model-caveat"><strong>Sol promotional pricing</strong><p>OpenAI currently labels GPT-5.6 Sol’s $4 / $20 rates as promotional pricing available at least through November 21, 2026. Recheck the official model page before building a long-term cost model.</p></div>
+        <div class="model-caveat"><strong>Sol promotional pricing</strong><p>SXF’s $4 / $20 historical promotional record runs through November 30, 2026. The table shows the latest verified global Standard rate.</p></div>
       </section>
 
       <section class="model-deep-section">
@@ -3491,7 +3586,7 @@ def gpt56_reference_html():
           <div><span>02</span><strong>Long context is not free context.</strong><p>A 1.05M-token window is a capacity limit, not a reason to send unnecessary data. Very long prompts cost more and can increase latency.</p></div>
           <div><span>03</span><strong>Benchmarks are workload-specific.</strong><p>OpenAI’s launch evaluations are useful evidence, but production routing should still be based on your own task distribution and acceptance criteria.</p></div>
           <div><span>04</span><strong>Tool access changes the risk model.</strong><p>Agents that can browse, execute code, use MCP or call business systems need permission, sandboxing and approval controls around the model.</p></div>
-          <div><span>05</span><strong>Pricing can change.</strong><p>Sol is explicitly on promotional pricing at the time of verification, so production cost models should reference the current official model page.</p></div>
+          <div><span>05</span><strong>Pricing can change.</strong><p>Production cost models should reference the current official model page.</p></div>
           <div><span>06</span><strong>Fine-tuning is not listed.</strong><p>The current Sol model page lists fine-tuning as unsupported; use prompting, tools, retrieval and model routing where appropriate instead of assuming a fine-tuned GPT-5.6 endpoint exists.</p></div>
         </div>
         <div class="model-related-links">
@@ -5741,7 +5836,7 @@ def render_catalog_model_page(model_id, items):
             or 'rel="canonical" href="https://sxf.si/models/scribe-v2/"' not in page
         ):
             raise RuntimeError("Scribe v2 editorial dossier invalid; refusing catalog fallback")
-        return page
+        return render_scribe_current_price(page, model_id, update_history=True)
     if model_id == "mistral-medium-3-5":
         # Authored model dossier is the durable source, not a generated thin
         # catalog fallback. The source lives under scripts/ to keep it out of
@@ -5780,7 +5875,7 @@ def render_catalog_model_page(model_id, items):
         page = source.read_text(encoding="utf-8")
         if page.count("<title>ElevenLabs Scribe v2 Realtime") != 1 or 'id="scribe-v2-realtime-guide"' not in page:
             raise RuntimeError("Scribe Realtime editorial model page invalid: refusing thin fallback")
-        return page
+        return render_scribe_current_price(page, model_id, update_history=True)
     model = model_catalog_entry(model_id)
     template = model.get("page_template")
 
@@ -10037,7 +10132,7 @@ def generic_comparison_page_html(comparison):
         result = template.read_text(encoding="utf-8")
         if result.count("<title>Deepgram Nova-3 vs ElevenLabs Scribe v2") != 1:
             raise RuntimeError("Missing specialist comparison title; refusing generic fallback")
-        return result
+        return render_scribe_current_price(result, "scribe_v2")
     model_ids = comparison["model_ids"]
     if len(model_ids) != 2:
         raise RuntimeError(f'{comparison["slug"]}: generic comparison requires exactly two models')
@@ -10106,6 +10201,11 @@ def generic_comparison_page_html(comparison):
         (f'Which is cheaper: {left["model"]} or {right["model"]}?', next((text for label, text in decision_items if label == "Direct token cost"), "A directly comparable paid token rate is not available for both models.")),
         ("Does SXF declare an overall winner?", "No. This page compares source-backed specifications and economics. Quality, latency and task success require workload-specific evaluation evidence."),
     ]
+    if ELEVENLABS_LIST_PRICE_IDS.intersection(model_ids):
+        published = [f'{model["model"]}: {elevenlabs_list_price(model)}'
+                     for model in (left, right) if model["model_id"] in ELEVENLABS_LIST_PRICE_IDS]
+        faq = [*faq, ("What does ElevenLabs charge on its public API rate card?",
+                      ". ".join(published) + ". Included usage and Enterprise terms depend on the plan.")]
     video_facts = comparison.get("video_facts")
     pricing_summary = comparison.get("pricing_summary") or (
         f'{comparison_price_text(left["model_id"])} · {comparison_price_text(right["model_id"])}'
