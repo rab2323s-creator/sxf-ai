@@ -10522,6 +10522,286 @@
         "alt": "SXF editorial diagram of four recurrent Gated DeltaNet layers and one attention layer, distinguishing fixed state from growing context cache.",
         "caption": "Hybrid architecture • four recurrent layers per attention layer"
       }
+    },
+    "qwen4-35b-a3b-ollama-vram": {
+      "reviewed_at": "2026-12-08",
+      "sxf_published_at": "2026-12-08",
+      "seo_title": "Qwen4-35B-A3B: Ollama, VRAM and 1M Context",
+      "h1": "Qwen4-35B-A3B: Ollama, VRAM requirements and 1M context",
+      "meta_description": "Explore Qwen4-35B-A3B, Ollama downloads, native 1M context, active versus total parameters, quantization and practical hardware requirements.",
+      "source_name": "Qwen / Hugging Face",
+      "primary_source": "https://huggingface.co/blog/qwen4",
+      "sources": [
+        "https://huggingface.co/blog/qwen4",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+        "https://ollama.com/library/qwen4"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "Alibaba released Qwen4-35B-A3B on December 4, 2026 as an Apache-2.0 multimodal model with native million-token context. Its active parameter count understates storage requirements: additional embeddings and prediction weights matter for local deployment. Ollama lists 36–37 GB quantized downloads and a 114 GB BF16 option.",
+      "keywords": [
+        "Qwen4-35B-A3B",
+        "Qwen4 VRAM requirements",
+        "Qwen 4 Ollama",
+        "Qwen4 quantization",
+        "Qwen4 context window",
+        "Qwen4 vs Qwen3.6",
+        "local LLM"
+      ],
+      "longtail_keywords": [
+        "Qwen4 35B A3B VRAM requirements 24GB 32GB",
+        "how to run Qwen4 in Ollama",
+        "Qwen4 vs Qwen3.6 35B A3B context",
+        "Qwen4 Q4_K_M download size",
+        "Qwen4 1 million token context hardware"
+      ],
+      "search_intent": "Technical and deployment decision intent: compare model variants, choose a local runtime and hardware, and distinguish native context and storage from measured performance.",
+      "search_questions": [
+        "What is Qwen4-35B-A3B?",
+        "How much VRAM does Qwen4 need?",
+        "Can Qwen4 run on 24GB or 32GB GPUs?",
+        "How do I run Qwen4 with Ollama?",
+        "How does it differ from Qwen3.6?",
+        "Is it the same as Qwen4 Max?"
+      ],
+      "editorial": {
+        "what_changed": "A separately downloadable Qwen4 multimodal MoE model is available with revised sparse attention, additional embeddings and a native 1M-token context.",
+        "why_it_matters": "Local deployment depends on artifact size, memory allocation, quantization, context and runtime support rather than active parameters alone.",
+        "what_to_verify": "Pin the artifact and runtime, test prompt processing separately from generation, and compare task accuracy and peak memory rather than headline model sizes."
+      },
+      "evidence": [
+        {
+          "label": "Release date",
+          "fact": "The Hugging Face launch article is dated December 4, 2026.",
+          "source": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "label": "License",
+          "fact": "The official model repository specifies Apache 2.0.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "label": "Parameter accounting",
+          "fact": "Qwen's card lists 35B main parameters, about 3B active, 20B n-gram embedding parameters and 2B MTP parameters; counts are rounded.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "label": "Native context",
+          "fact": "The specified native limit is 1,048,576 tokens.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "label": "Layer structure",
+          "fact": "The 40 decoder layers use a repeated pattern of three Gated DeltaNet layers and one sparse-attention layer.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "label": "Modalities",
+          "fact": "The release supports text, image and video input, producing text output.",
+          "source": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "label": "Local artifacts",
+          "fact": "Ollama lists Q4_K_M at 37 GB, MLX NVFP4 at 36 GB and BF16 at 114 GB.",
+          "source": "https://ollama.com/library/qwen4"
+        },
+        {
+          "label": "Prior model",
+          "fact": "Qwen3.6-35B-A3B specifies 262,144 native tokens, extensible to 1,010,000.",
+          "source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+        },
+        {
+          "label": "Runtimes",
+          "fact": "The official card identifies Ollama, llama.cpp and serving frameworks including vLLM and SGLang.",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "limitations": "File sizes are rounded listings, not measured GPU memory or minimum system requirements. Device fit depends on the artifact, memory mapping, offload, context, vision inputs and runtime. SXF has not benchmarked this release. Native context is not a demonstrated accuracy guarantee. No universal hosted rate or performance advantage is asserted.",
+      "analysis": [
+        {
+          "heading": "What Qwen4-35B-A3B actually releases",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "paragraphs": [
+            "The December release is the downloadable checkpoint, not a renaming of a hosted Qwen4 Max service. A developer evaluating local document analysis or coding can select the weights directly; a team buying managed capacity must separately check the endpoint contract, supported tools and billing. Lock down the model identifier before comparing any reported score or price.",
+            "For procurement, separate the model, runtime and deployment identity. A community quantization changes the artifact, an inference engine changes scheduling and supported modalities, and a managed endpoint may add capabilities absent locally. The Qwen3.6 model reference provides a previous-generation baseline rather than evidence of new Qwen4 pricing."
+          ],
+          "inline_links": [
+            {
+              "text": "Qwen3.6 model reference",
+              "url": "/models/qwen3-6-35b-a3b/"
+            }
+          ]
+        },
+        {
+          "heading": "Why 3B active parameters do not imply 3B storage",
+          "source": "https://huggingface.co/blog/qwen4",
+          "paragraphs": [
+            "Sparse expert routing limits the subset of expert weights evaluated for each token, but the next token may select other experts. Active compute is therefore not a safe estimate of the weights a runtime must access. This distinction becomes particularly important when a name describes a main decoder while other substantial parameter groups sit outside that number.",
+            "SXF's illustrative accounting uses 35B + 20B + 2B = 57B rounded parameters. A hypothetical uniformly packed four-bit representation would occupy about 28.5 GB before scales, non-quantized tensors and metadata; two bytes per parameter would give about 114 GB. These calculations are explanatory estimates, not measurements of the available formats. Actual file listings are better starting inputs for the local LLM VRAM finder."
+          ],
+          "inline_links": [
+            {
+              "text": "local LLM VRAM finder",
+              "url": "/tools/local-llm-vram-finder/"
+            }
+          ]
+        },
+        {
+          "heading": "Qwen4 Ollama: which download should you choose?",
+          "source": "https://ollama.com/library/qwen4",
+          "paragraphs": [
+            "The library lists the qwen4:35b-a3b tag; an invocation is ollama run qwen4:35b-a3b. Check the installed Ollama version and the platform-specific variant before downloading. The official listing distinguishes MLX and GGUF artifacts, so record the digest rather than treating two installations with the general model tag as identical.",
+            "For hardware planning, a 37 GB file is already larger than a nominal 24 GB or 32 GB GPU's dedicated memory. A fully resident execution of that entire artifact cannot be assumed on those cards. Depending on the runtime, mapping and heterogeneous CPU/GPU offload may allow execution with additional system RAM, but speed and achievable context require direct measurement. On unified-memory devices the operating system and applications share the budget."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "Qwen4 versus Qwen3.6: what native context changes",
+          "source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+          "paragraphs": [
+            "The previous 35B-A3B model has a quarter-million-token native context and documents an extension method. Qwen4 has four times that native limit. The comparison does not imply a fourfold improvement in information retrieval, answer quality or throughput; it establishes a different published context envelope.",
+            "A practical acceptance test is to take the same document collection at 8K, 32K and longer representative lengths, place answer-bearing evidence at several positions, and score exact factual retrieval plus unsupported claims. A long-context workflow may still be better served by retrieving relevant passages than by filling the complete window. The RAG vs fine-tuning vs long context guide explains how to choose between these designs."
+          ],
+          "inline_links": [
+            {
+              "text": "RAG vs fine-tuning vs long context guide",
+              "url": "/guides/rag-vs-fine-tuning-vs-long-context/"
+            }
+          ]
+        },
+        {
+          "heading": "SXF analysis: a repeatable local inference comparison",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "paragraphs": [
+            "Start with a fixed set of source-grounded questions, code edits and image tasks, then run the old and new checkpoints under matched output limits. Measure time to first token, output tokens per second, peak GPU memory, system RAM and accepted-task rate. Capture context length, quantization, exact runtime and whether a speculative drafter is active.",
+            "Do not conflate a faster generation loop with a better model result. A workflow with fewer failed tool calls might be cheaper even if requests are slower; a model whose long prompt consumes most memory might be less practical despite a large maximum context. The AI model benchmarks explained guide provides a framework for interpreting comparable task results."
+          ],
+          "inline_links": [
+            {
+              "text": "AI model benchmarks explained guide",
+              "url": "/guides/ai-model-benchmarks-explained/"
+            }
+          ]
+        },
+        {
+          "heading": "When to choose local weights or a managed endpoint",
+          "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "paragraphs": [
+            "Local execution is a sensible candidate where reproducible checkpoints, data handling under your control, or predictable repeated workloads matter. Evaluate storage, security patching, concurrency and model upgrades in addition to the purchase price of hardware. Apache licensing does not remove operational costs or the need to inspect third-party runtime components.",
+            "For teams without suitable memory or inference operations, a managed API may be simpler, but check its exact model ID, context pricing, privacy and tool support. Use the open-weight LLM hosting guide to compare capacity and workload costs rather than extrapolating a cost per request from parameter counts alone."
+          ],
+          "inline_links": [
+            {
+              "text": "open-weight LLM hosting guide",
+              "url": "/guides/open-weight-llm-hosting/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Qwen3.6-35B-A3B reference",
+          "url": "/models/qwen3-6-35b-a3b/",
+          "description": "Compare the older model."
+        },
+        {
+          "title": "Local LLM VRAM finder",
+          "url": "/tools/local-llm-vram-finder/",
+          "description": "Plan memory with explicit assumptions."
+        },
+        {
+          "title": "Run AI models locally",
+          "url": "/guides/run-ai-models-locally/",
+          "description": "Evaluate local runtimes and machine constraints."
+        },
+        {
+          "title": "RAG vs fine-tuning vs long context",
+          "url": "/guides/rag-vs-fine-tuning-vs-long-context/",
+          "description": "Select a document reasoning architecture."
+        },
+        {
+          "title": "AI model benchmarks explained",
+          "url": "/guides/ai-model-benchmarks-explained/",
+          "description": "Interpret task-specific comparisons."
+        },
+        {
+          "title": "Open-weight LLM hosting",
+          "url": "/guides/open-weight-llm-hosting/",
+          "description": "Compare serving options and operating costs."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm the exact Qwen4 checkpoint and artifact digest.",
+        "Check the full download size before deciding whether the model fits.",
+        "Reserve memory for cache, buffers and other applications.",
+        "Use short-context tests before increasing the configured window.",
+        "Measure text, image and tool performance separately.",
+        "Compare with the previous checkpoint under identical settings."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / LOCAL DEPLOYMENT",
+        "source": "https://ollama.com/library/qwen4",
+        "heading": "Qwen4 Ollama variants: storage and hardware planning",
+        "columns": [
+          "Ollama variant",
+          "Listed size",
+          "Deployment implication"
+        ],
+        "rows": [
+          [
+            "35b-a3b-q4_K_M",
+            "37 GB",
+            "Quantized artifact; plan memory and offload"
+          ],
+          [
+            "35b-a3b-nvfp4",
+            "36 GB",
+            "MLX variant; check platform compatibility"
+          ],
+          [
+            "35b-a3b-bf16",
+            "114 GB",
+            "Full precision; large-memory setup"
+          ],
+          [
+            "35b-a3b-mlx-bf16",
+            "114 GB",
+            "MLX full precision; check usable unified memory"
+          ]
+        ],
+        "intro": "The Ollama model library lists these rounded file sizes as of December 8, 2026. SXF's deployment implications distinguish storage from live allocations.",
+        "note": "Provider-listed file sizes, not independently measured VRAM. A matching artifact may still require different memory depending on context and runtime.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Qwen4-35B-A3B FAQ",
+      "faq": [
+        {
+          "question": "Can Qwen4 run on 24GB VRAM?",
+          "answer": "A 37 GB Q4_K_M artifact is larger than 24 GB. Partial offload may work depending on runtime and system memory, but SXF has not measured it; full-GPU fit is not established."
+        },
+        {
+          "question": "How do I run Qwen4 on Ollama?",
+          "answer": "Use ollama run qwen4:35b-a3b. Verify your runtime version, artifact digest and memory budget first."
+        },
+        {
+          "question": "Is Qwen4 Max the same model?",
+          "answer": "No. The downloadable Qwen4-35B-A3B checkpoint is distinct from the hosted flagship."
+        },
+        {
+          "question": "Does 1M context mean every long prompt will work?",
+          "answer": "No. The model specifies a native 1,048,576-token limit; available memory, runtime configuration and task accuracy still matter."
+        },
+        {
+          "question": "What is the license?",
+          "answer": "The official checkpoint is licensed Apache 2.0; check the terms of any separate conversion or hosted service."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/qwen4-35b-a3b-ollama-vram.svg",
+        "alt": "SXF Qwen4-35B-A3B diagram distinguishes 35B main parameters and additional embeddings from 36–37 GB Ollama artifacts and native million-token context.",
+        "caption": "Model storage, active compute and context are separate deployment constraints."
+      }
     }
   }
 }
