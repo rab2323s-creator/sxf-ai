@@ -102,9 +102,13 @@ class NewsRelevanceTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
 
     def test_all_reviewed_records(self):
-        self.assertEqual(len(REVIEWED_NEWS), 34)
-        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 32)
+        self.assertEqual(len(REVIEWED_NEWS), 35)
+        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 33)
         self.assertEqual(sum(x["status"] == "reject" for x in REVIEWED_NEWS.values()), 2)
+        qwen = REVIEWED_NEWS["https://huggingface.co/blog/qwen4"]
+        self.assertEqual(qwen["status"], "accept")
+        self.assertEqual(qwen["source"], "Hugging Face")
+        self.assertEqual(qwen["category"], "Open Source")
         for url, item in REVIEWED_NEWS.items():
             with self.subTest(url=url):
                 actual = assess_news(item["title"], "", item["source"], url)

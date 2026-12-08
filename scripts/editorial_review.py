@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://huggingface.co/blog/qwen4": {
+        "source": "Hugging Face",
+        "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+        "status": "accept",
+        "category": "Open Source",
+        "rationale": "Owner-directed primary-source review and hardware analysis",
+    },
     "https://huggingface.co/blog/anydecisionmodel": {
         "source": "Hugging Face",
         "title": "Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms",
