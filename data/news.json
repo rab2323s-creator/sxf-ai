@@ -1,6 +1,19 @@
 {
-  "updated_at": "2026-12-08T11:26:30.913063Z",
+  "updated_at": "2026-12-08T13:01:35.695296Z",
   "items": [
+    {
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "summary": "Alibaba released Qwen4-35B-A3B on December 4, 2026 as an Apache-2.0 multimodal model with native million-token context. Its active parameter count understates storage requirements: additional embeddings and prediction weights matter for local deployment. Ollama lists 36–37 GB quantized downloads and a 114 GB BF16 option.",
+      "url": "https://huggingface.co/blog/qwen4",
+      "signal_url": "https://sxf.si/signals/qwen4-35b-a3b-ollama-vram/",
+      "source": "Hugging Face",
+      "published": "2026-12-04T00:00:00Z",
+      "category": "Open Source",
+      "tags": [
+        "Open Source AI"
+      ],
+      "signal_score": 30
+    },
     {
       "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
       "summary": "Ai2 introduced Olmicro on November 30 as a controlled suite of five small base language models for research. The release couples a hybrid recurrent-attention design with intermediate checkpoints, training states and code. Its value lies in reproducible experiments and long-context memory trade-offs, rather than a promise to replace a finished instruction-tuned assistant.",
@@ -104,7 +117,7 @@
     "archive_counts": {
       "OpenAI": 185,
       "Google AI": 30,
-      "Hugging Face": 73,
+      "Hugging Face": 74,
       "GitHub": 113,
       "Google Research": 19,
       "Anthropic": 4,
@@ -115,7 +128,7 @@
     "current_counts": {
       "OpenAI": 2,
       "Google AI": 0,
-      "Hugging Face": 2,
+      "Hugging Face": 3,
       "GitHub": 2,
       "Google Research": 1,
       "Anthropic": 0,
@@ -130,11 +143,11 @@
         "fetch_failure": false,
         "parsed_candidate_count": 1447,
         "relevance_accepted_count": 1447,
-        "quality_accepted_count": 94,
-        "accepted_candidate_count": 94,
-        "rejected_candidate_count": 1353,
+        "quality_accepted_count": 93,
+        "accepted_candidate_count": 93,
+        "rejected_candidate_count": 1354,
         "duplicate_count": 2,
-        "age_rejection_count": 1351,
+        "age_rejection_count": 1352,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
         "publish_count": 2,
@@ -144,7 +157,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "Google AI": {
@@ -167,7 +180,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "Hugging Face": {
@@ -183,14 +196,14 @@
         "age_rejection_count": 893,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 2,
+        "publish_count": 3,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "GitHub": {
@@ -213,7 +226,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "Google Research": {
@@ -236,7 +249,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "Anthropic": {
@@ -259,7 +272,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -284,7 +297,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "xAI": {
@@ -307,7 +320,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       },
       "Microsoft": {
@@ -315,13 +328,13 @@
         "fetch_success": true,
         "fetch_failure": false,
         "parsed_candidate_count": 10,
-        "relevance_accepted_count": 5,
-        "quality_accepted_count": 1,
-        "accepted_candidate_count": 1,
-        "rejected_candidate_count": 9,
+        "relevance_accepted_count": 6,
+        "quality_accepted_count": 2,
+        "accepted_candidate_count": 2,
+        "rejected_candidate_count": 8,
         "duplicate_count": 0,
         "age_rejection_count": 3,
-        "relevance_rejection_count": 5,
+        "relevance_rejection_count": 4,
         "quality_rejection_count": 1,
         "publish_count": 0,
         "adapter": "rss",
@@ -330,7 +343,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-08T11:25:46.910531Z",
+        "last_successful_fetch": "2026-12-08T13:00:48.972381Z",
         "errors": []
       }
     },
