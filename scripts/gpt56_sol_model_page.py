@@ -21,15 +21,15 @@ SOURCES=[
 FAQ=[
  ("What is GPT-5.6 Sol?","GPT-5.6 Sol is OpenAI's July 9, 2026 flagship model for complex professional work, coding, research and agentic workflows. The API model ID is gpt-5.6-sol."),
  ("Is GPT-5.6 the same model as GPT-5.6 Sol?","The gpt-5.6 API alias currently routes requests to the gpt-5.6-sol model. Use the exact ID for reproducible API calls."),
- ("How much does GPT-5.6 Sol cost?","As of November 10, 2026, promotional Standard short-context pricing is $4 uncached input, $0.40 cached read and $20 output per million text tokens. Promotional prices are published through November 30, 2026."),
- ("When does GPT-5.6 Sol promotional pricing end?","OpenAI publishes the current GPT-5.6 Sol promotional pricing through November 30, 2026. Recheck pricing before estimating requests beyond that date."),
+ ("How much does GPT-5.6 Sol cost?","As verified December 8, 2026, Standard short-context pricing is $5 uncached input, $0.50 cached read and $30 output per million text tokens. The earlier promotional pricing ended November 30, 2026."),
+ ("When does GPT-5.6 Sol promotional pricing end?","OpenAI published promotional pricing through November 30, 2026. The post-promotion rates apply from December 1, 2026; the November research remains historical."),
  ("What is the GPT-5.6 Sol context window?","GPT-5.6 Sol documents 1,050,000 context tokens and up to 128,000 output tokens. Maximum capacity does not guarantee perfect recall."),
  ("What is GPT-5.6 Sol's knowledge cutoff?","OpenAI lists February 16, 2026 as the GPT-5.6 Sol knowledge cutoff."),
  ("What reasoning effort does GPT-5.6 Sol support?","GPT-5.6 Sol supports none, low, medium, high, xhigh and max, with medium as default."),
  ("Does GPT-5.6 Sol process images?","Yes. The official model card lists text and image input with text output."),
- ("How much does GPT-5.6 Sol prompt caching cost?","For short-context Standard requests, a cached read is $0.40, a 30-minute cache write is $5 and a 12-hour cache write is $10 per million tokens. Long-context requests have higher rates."),
+ ("How much does GPT-5.6 Sol prompt caching cost?","For short-context Standard requests, a cached read is $0.50, a 30-minute cache write is $6.25 and a 12-hour cache write is $12.50 per million tokens. Long-context requests have higher rates."),
  ("When does GPT-5.6 Sol long-context pricing start?","Prompts exceeding 272,000 input tokens use 2x input and cache rates and 1.5x output rates across the entire request. Exactly 272,000 uses short-context rates."),
- ("Is GPT-5.6 Sol cheaper than GPT-6 Sol?","At current short-context Standard rates, GPT-5.6 Sol lists $4 uncached input and $20 output versus GPT-6 Sol's $2 input and $10 output. Task-level value depends on output quality."),
+ ("Is GPT-5.6 Sol cheaper than GPT-6 Sol?","At Standard rates verified December 8, 2026, GPT-5.6 Sol lists $5 uncached input and $30 output versus GPT-6 Sol's $2 input and $10 output. Task-level value depends on output quality."),
  ("Is GPT-5.6 Sol the same as GPT-6.1 Sol?","No. gpt-5.6-sol and gpt-6.1-sol are different model IDs and generations with different prices and reasoning/tool capabilities."),
  ("How do I use the GPT-5.6 Sol API?","Send a Responses API request with model gpt-5.6-sol and a documented reasoning effort like medium; keep credentials in environment variables."),
  ("Is GPT-5.6 Sol available to every ChatGPT user?","ChatGPT plan availability differs from API availability. Consult the current plan documentation; the API ID does not imply it appears on every ChatGPT plan."),
@@ -66,13 +66,14 @@ def replace_one(page,pattern,value):
 def enrich_gpt56_sol_page(page, models_by_id):
  if 'id="sxf-gpt56-sol-research"' in page:raise ValueError("Duplicate GPT-5.6 Sol research")
  model,g6,g61=(models_by_id[k] for k in ("gpt-5.6-sol","gpt-6-sol","gpt-6.1-sol"))
- date=max("2026-11-10",*(m["provenance"]["verified_at"] for m in (model,g6,g61)))
+ study_date="2026-11-10"
+ date=max(study_date,*(m["provenance"]["verified_at"] for m in (model,g6,g61)))
  for item in (model,g6,g61):
   if (item["context_window"],item["max_output"])!=(1050000,128000):raise ValueError("Model context changed; review required")
   lc=item["pricing"]["long_context"]
-  if lc["threshold_input_tokens"]!=272000 or lc["multipliers"]!={"input":2,"cached_input":2,"cache_write":2,"output":1.5}:
+  if lc["threshold_input_tokens"]!=272000 or any(lc["multipliers"].get(k)!=v for k,v in {"input":2,"cached_input":2,"cache_write":2,"output":1.5}.items()):
    raise ValueError("Long-context contract changed; review required")
- r=active(model,date)
+ r=active(model,study_date)
  if any(abs(r[k]-v)>1e-9 for k,v in (("input",4),("cached_input",.4),("cache_write",5),("output",20))):
   raise ValueError("Promotional GPT-5.6 Sol prices changed; review this study")
  if model["knowledge_cutoff"]!="2026-02-16" or model["reasoning"]["default"]!="medium":
@@ -84,18 +85,20 @@ def enrich_gpt56_sol_page(page, models_by_id):
   if (rec["case_id"],int(rec["prefix_tokens"]),int(rec["new_tokens_each"]),int(rec["output_tokens_each"]),int(rec["requests"]))!=(
    f"prefix-{prefix}-calls-{n}",prefix,2000,4000,n):
    raise ValueError("SXF research scenario metadata or inputs changed")
-  a,b,c=scenarios(model,date,prefix,2000,4000,n)
+  a,b,c=scenarios(model,study_date,prefix,2000,4000,n)
   if rec["price_tier"]!=("long" if prefix+2000>272000 else "short") or any(abs(float(rec[k])-v)>1e-8 for k,v in (
    ("uncached_total_usd",a),("cache_30m_usd",b),("cache_12h_usd",c),
    ("saving_30m_usd",a-b),("saving_12h_usd",a-c))):
    raise ValueError("Original CSV study fails price recomputation")
   rows.append("<tr><th scope='row'>"+f"{prefix:,}"+"</th><td>"+str(n)+"</td><td>$"+f"{a:.6f}"+"</td><td>$"+f"{b:.6f}"+"</td><td>$"+f"{c:.6f}"+"</td><td>$"+f"{a-b:.6f}"+"</td></tr>")
- ten=scenarios(model,date,100000,2000,4000,10)
- boundary_at=cost(model,date,272000,0,4000,"no")
- boundary_above=cost(model,date,272001,0,4000,"no")
+ ten=scenarios(model,study_date,100000,2000,4000,10)
+ current_ten=scenarios(model,date,100000,2000,4000,10)
+ boundary_at=cost(model,study_date,272000,0,4000,"no")
+ boundary_above=cost(model,study_date,272001,0,4000,"no")
  text=CONTENT.read_text(encoding="utf-8")
  tokens={"LAB_ROWS":"".join(rows),"FAQ_HTML":"".join("<details><summary>"+escape(q)+"</summary><p>"+escape(a)+"</p></details>" for q,a in FAQ),
  "TEN_NO":"$"+f"{ten[0]:.6f}","TEN_30":"$"+f"{ten[1]:.6f}","TEN_12":"$"+f"{ten[2]:.6f}",
+ "CURRENT_DATE":date,"CALC_NO":"$"+f"{current_ten[0]:.6f}","CALC_30":"$"+f"{current_ten[1]:.6f}","CALC_12":"$"+f"{current_ten[2]:.6f}","CALC_SAVING":"$"+f"{current_ten[0]-current_ten[1]:.6f}",
  "TEN_SAVING":"$"+f"{ten[0]-ten[1]:.6f}","BOUNDARY_AT":"$"+f"{boundary_at:.6f}","BOUNDARY_ABOVE":"$"+f"{boundary_above:.6f}"}
  for label,record in (("SOL",model),("G6",g6),("G61",g61)):
   p=active(record,date)

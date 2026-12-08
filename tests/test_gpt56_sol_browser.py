@@ -48,8 +48,8 @@ def main():
      assert metrics["doc"]<=width+2,f"Document has horizontal drift at {width}: {metrics}"
      assert all(b["left"]>=-2 and b["right"]<=width+2 for b in metrics["blocks"]),f"Research overflow at {width}: {metrics}"
      assert not errors,(width,errors)
-     assert "$4.880000" in page.locator('[data-result="uncached"]').inner_text()
-     assert "$1.740000" in page.locator('[data-result="thirty"]').inner_text()
+     assert "$6.300000" in page.locator('[data-result="uncached"]').inner_text()
+     assert "$2.375000" in page.locator('[data-result="thirty"]').inner_text()
      page.locator('#g56-cache-calculator [name="prefix"]').fill("272001")
      page.locator('#g56-cache-calculator [name="new"]').fill("0")
      page.locator('#g56-cache-calculator [name="calls"]').fill("1")

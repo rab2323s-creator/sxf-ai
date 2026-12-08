@@ -1763,7 +1763,7 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     long_context = model.get("pricing", {}).get("long_context")
     if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
-        for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "output"):
+        for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h", "output"):
             if key in rates and key in multipliers:
                 rates[key] = rates[key] * multipliers[key]
         rates["long_context_applied"] = True
@@ -1906,7 +1906,7 @@ def estimate_standard_cost(model_id, uncached_input_tokens=0, output_tokens=0, c
         raise RuntimeError(f"No confirmed input and output rates for {model_id}")
     if cached_input_tokens and rates.get("cached_input") is None:
         raise RuntimeError(f"No published cached-input rate for {model_id}")
-    if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h"}
+    if cache_write_tokens and (cache_write_kind not in {"cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"}
                                or rates.get(cache_write_kind) is None):
         raise RuntimeError(f"No published rate for the selected cache write for {model_id}")
     cost = (
@@ -3241,7 +3241,7 @@ MODEL_REFERENCE = {
     "GPT-5.6": {
         "provider": "OpenAI",
         "summary": "GPT-5.6 is OpenAI’s 2026 production model family, spanning Sol for flagship capability, Terra for balanced intelligence and cost, and Luna for efficient high-volume workloads.",
-        "pricing_note": "Current Standard API pricing per 1M text tokens. Prompts above 272K input tokens use higher long-context rates. GPT-5.6 Sol is currently on promotional pricing listed by OpenAI through at least November 21, 2026.",
+        "pricing_note": "Current Standard API pricing per 1M text tokens. Prompts above 272K input tokens use higher long-context rates. GPT-5.6 Sol promotional pricing ended November 30, 2026; the new rates apply from December 1, 2026.",
         "modalities": "Text and image input · text output",
         "variants": [
             {
@@ -3276,7 +3276,7 @@ MODEL_REFERENCE = {
             ("What is GPT-5.6?", "GPT-5.6 is an OpenAI model family introduced in 2026. It includes Sol for flagship capability, Terra for a balance of intelligence and cost, and Luna for efficient high-volume workloads."),
             ("What does the gpt-5.6 API alias use?", "OpenAI states that the gpt-5.6 alias routes requests to GPT-5.6 Sol."),
             ("What is the GPT-5.6 context window?", "GPT-5.6 Sol, Terra and Luna each list a 1,050,000-token context window and up to 128,000 output tokens."),
-            ("How much does GPT-5.6 cost?", "Current Standard API pricing is $4 input / $20 output per 1M tokens for Sol, $2 / $12 for Terra, and $0.20 / $1.20 for Luna. Cached-input rates are lower, and long prompts above 272K input tokens use higher rates."),
+            ("How much does GPT-5.6 cost?", "Current Standard API pricing is $5 input / $30 output per 1M tokens for Sol, $2 / $12 for Terra, and $0.20 / $1.20 for Luna. Cached-input rates are lower, and long prompts above 272K input tokens use higher rates."),
             ("Which GPT-5.6 model should I use?", "Use Sol when quality and complex reasoning matter most, Terra when you want a stronger cost-performance balance, and Luna when throughput and cost are primary constraints."),
             ("Does GPT-5.6 support reasoning effort?", "Yes. OpenAI documents none, low, medium, high, xhigh and max reasoning effort for the GPT-5.6 family, with medium as the default."),
             ("Does GPT-5.6 support tools and agents?", "Yes. OpenAI documents tool use through the Responses API, including web search, file search, code interpreter, hosted shell, computer use, MCP and beta multi-agent orchestration."),
@@ -3446,7 +3446,7 @@ def gpt56_reference_html():
           <article><span>GPT-5.6 LUNA</span><strong>$0.20</strong><small>input / 1M</small><strong>$0.02</strong><small>cached input</small><strong>$1.20</strong><small>output / 1M</small></article>
         </div>
         <div class="model-caveat"><strong>Long-context pricing</strong><p>OpenAI’s current model pages state that prompts above 272K input tokens are priced at 2× the input rate and 1.5× the output rate for the full request. Cache writes are billed above ordinary uncached input, while cache reads receive a large discount.</p></div>
-        <div class="model-caveat"><strong>Sol promotional pricing</strong><p>OpenAI currently labels GPT-5.6 Sol’s $4 / $20 rates as promotional pricing available at least through November 21, 2026. Recheck the official model page before building a long-term cost model.</p></div>
+        <div class="model-caveat"><strong>Sol promotional pricing</strong><p>GPT-5.6 Sol’s historical $4 / $20 promotional rates ended November 30, 2026. Standard pricing is $5 / $30 from December 1, 2026.</p></div>
       </section>
 
       <section class="model-deep-section">
@@ -3491,7 +3491,7 @@ def gpt56_reference_html():
           <div><span>02</span><strong>Long context is not free context.</strong><p>A 1.05M-token window is a capacity limit, not a reason to send unnecessary data. Very long prompts cost more and can increase latency.</p></div>
           <div><span>03</span><strong>Benchmarks are workload-specific.</strong><p>OpenAI’s launch evaluations are useful evidence, but production routing should still be based on your own task distribution and acceptance criteria.</p></div>
           <div><span>04</span><strong>Tool access changes the risk model.</strong><p>Agents that can browse, execute code, use MCP or call business systems need permission, sandboxing and approval controls around the model.</p></div>
-          <div><span>05</span><strong>Pricing can change.</strong><p>Sol is explicitly on promotional pricing at the time of verification, so production cost models should reference the current official model page.</p></div>
+          <div><span>05</span><strong>Pricing can change.</strong><p>The Sol promotion has ended; production cost models should reference the current official model page.</p></div>
           <div><span>06</span><strong>Fine-tuning is not listed.</strong><p>The current Sol model page lists fine-tuning as unsupported; use prompting, tools, retrieval and model routing where appropriate instead of assuming a fine-tuned GPT-5.6 endpoint exists.</p></div>
         </div>
         <div class="model-related-links">

@@ -13,6 +13,7 @@ assert abs(cost(model,"2026-11-10",272000,0,4000,"no")-1.168)<1e-9
 assert abs(cost(model,"2026-11-10",272001,0,4000,"no")-2.296008)<1e-9
 a,b,c=scenarios(model,"2026-11-10",100000,2000,4000,10)
 assert (round(a,6),round(b,6),round(c,6))==(4.88,1.74,2.24)
+assert tuple(round(x,6) for x in scenarios(model,"2026-12-08",100000,2000,4000,10))==(6.3,2.375,3.0)
 assert all(isinstance(x,(float,int)) for x in (a,b,c))
 assert CONTENT.is_file()
 with CSV_PATH.open(newline="",encoding="utf-8") as f:rows=list(csv.DictReader(f))
