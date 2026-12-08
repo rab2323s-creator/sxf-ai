@@ -35,6 +35,9 @@ def is_authored_html(relative_path: Path) -> bool:
     # This subtree is rebuilt exclusively from the research publication catalog.
     if relative_path.parts[:2] == ("research", "case-studies"):
         return False
+    # The manually curated release tracker is not a generated model dossier.
+    if relative_path.as_posix() == "models/latest/index.html":
+        return True
     # Independently authored Optimus report must survive every feed rebuild.
     if relative_path.as_posix() == "signals/tesla-optimus-robot-ai5-price-release-date/index.html":
         return True

@@ -342,6 +342,18 @@ def write_sitemap(items, context: SitemapContext):
 
     # Guide URLs are discovered from self-canonical, indexable HTML so new
     # articles cannot be forgotten when the handwritten guide list grows.
+    release_page = SITEMAP.parent / "models" / "latest" / "index.html"
+    if release_page.is_file():
+        release_html = release_page.read_text(encoding="utf-8")
+        meta = GuideHeadParser()
+        meta.feed(release_html.split("</head>", 1)[0])
+        expected = f"{BASE_URL}/models/latest/"
+        if meta.canonical != expected or any("noindex" in value for value in meta.robots):
+            raise ValueError("Manual release tracker must be indexable and self-canonical")
+        release_date = re.search(r'<time id="release-updated" datetime="(\d{4}-\d{2}-\d{2})"', release_html)
+        if not release_date:
+            raise ValueError("Manual release tracker needs a dated editorial update")
+        rows.append(sitemap_entry(expected, release_date.group(1)))
     append_missing_guide_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
     append_indexable_brief_issue_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
 
