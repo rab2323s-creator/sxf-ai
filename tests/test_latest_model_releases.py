@@ -15,6 +15,11 @@ URL = "https://sxf.si/models/latest/"
 html = PAGE.read_text(encoding="utf-8")
 assert is_authored_html(PAGE.relative_to(ROOT))
 assert html.count("<h1>") == 1
+assert '<h1>Latest AI Model Releases</h1>' in html
+assert '<title>Latest AI Model Releases – New AI Models Today | SXF</title>' in html
+assert '<option value="1">Today (UTC)</option>' in html
+assert 'Discover the latest AI model releases today and this week' in html
+assert 'No verified AI model releases recorded for today (UTC)' in (PAGE.parent / "releases.js").read_text()
 assert '<link rel="canonical" href="' + URL + '"' in html
 assert 'name="robots" content="index,follow' in html
 assert 'href="/models/latest/"' in (ROOT / "models/index.html").read_text()
@@ -28,6 +33,7 @@ assert all(c[1] in c[2] for c in cards)
 graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))["@graph"]
 collection, crumbs, listing = graph
 assert collection["@type"] == "CollectionPage" and collection["url"] == URL
+assert collection["description"] == re.search(r'<meta name="description" content="([^"]+)"',html).group(1)
 assert crumbs["@type"] == "BreadcrumbList"
 assert listing["@type"] == "ItemList"
 assert listing["numberOfItems"] == len(cards)
