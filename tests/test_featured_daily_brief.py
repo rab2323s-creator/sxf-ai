@@ -4,6 +4,9 @@ from __future__ import annotations
 import json
 import re
 import sys
+from html import unescape
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -14,10 +17,91 @@ import update_news
 
 BRIEF_URL = "https://sxf.si/brief/"
 
+def assert_homepage_itemlist(page, expected_items=None):
+    """Check the schema against actual visible cards, not an assumed full feed."""
+    scripts = re.findall(
+        r'<script type="application/ld\+json" id="latest-signals-schema">(.*?)</script>',
+        page, re.S,
+    )
+    assert len(scripts) == 1, "Expected exactly one homepage latest-signals JSON-LD"
+    structured = json.loads(scripts[0])
+    rows = structured["itemListElement"]
+
+    def block(name):
+        start, end = f"<!-- SXF:{name}_START -->", f"<!-- SXF:{name}_END -->"
+        assert page.count(start) == page.count(end) == 1, f"Invalid {name} markers"
+        return page.split(start, 1)[1].split(end, 1)[0]
+
+    featured = re.findall(
+        r'<a class="featured-story" href="([^"]+)">.*?'
+        r'<h3 class="featured-title">(.*?)</h3>.*?</a>', block("FEATURED"), re.S,
+    )
+    assert len(featured) == 1, "Expected exactly one visible Daily Brief card"
+    feed = block("FEED")
+    stories = re.findall(
+        r'<a class="story-card" href="([^"]+)">.*?'
+        r'<h3 class="story-title">(.*?)</h3>.*?</a>', feed, re.S,
+    )
+    assert len(stories) == feed.count('class="story-card"'), "Unparsed story card"
+    visible = [(unescape(url), unescape(title)) for url, title in featured + stories]
+
+    assert structured["@type"] == "ItemList"
+    assert structured["numberOfItems"] == len(rows) == len(visible), (
+        "JSON-LD count must equal the actual visible Brief and story cards"
+    )
+    assert 1 <= len(rows) <= update_news.HOMEPAGE_SIGNAL_LIMIT == 8
+    assert [row["position"] for row in rows] == list(range(1, len(rows) + 1))
+    assert all(row["@type"] == "ListItem" for row in rows)
+    first = rows[0]
+    assert first["item"]["url"] == BRIEF_URL
+    assert first["item"]["@type"] == "CollectionPage"
+    assert [(row["item"]["url"], row["item"]["name"]) for row in rows] == visible, (
+        "JSON-LD links, titles and ordering must match visible cards"
+    )
+    assert len({url for url, _ in visible}) == len(visible), "Duplicate homepage URL"
+
+    if expected_items is not None:
+        # Derive capacity independently of the ranking implementation. A Brief
+        # occupies the first selected slot; only the remaining signals appear.
+        eligible = {item.get("signal_url", item["url"]): item["title"]
+                    for item in expected_items if item.get("signal_url", item["url"])}
+        assert eligible, "No approved current signals for the post-build homepage"
+        assert len(rows) == min(update_news.HOMEPAGE_SIGNAL_LIMIT, len(eligible)), (
+            "Renderer omitted available cards or exceeded eligible feed capacity"
+        )
+        assert all(eligible.get(url) == title for url, title in visible[1:]), (
+            "Homepage contains a story outside the eligible current feed"
+        )
+    return rows
+
+
+def assert_variable_feed_rendering(page, issued):
+    """Exercise the real renderer in isolation, including the failing 7-row case."""
+    with TemporaryDirectory() as directory:
+        target = Path(directory) / "index.html"
+        items = [
+            {"url": f"https://example.org/source/{i}", "signal_url": f"https://sxf.si/signals/fixture-{i}/",
+             "title": f"Model research & evaluation {i}", "source": f"Fixture {i % 3}",
+             "published": "2026-11-17T08:00:00Z", "category": "Models"}
+            for i in range(10)
+        ]
+        for count in (1, 2, 7, 8, 10):
+            candidates = items[:count]
+            # Repeated input URLs must not inflate the list or visible cards.
+            if count == 7:
+                candidates = candidates + [candidates[0]]
+            target.write_text(page, encoding="utf-8")
+            with patch.object(update_news, "INDEX", target), \
+                 patch.object(update_news, "brief_issue_date", return_value=issued), \
+                 patch.object(update_news, "homepage_change_cards", return_value=""):
+                update_news.update_index(candidates)
+            rows = assert_homepage_itemlist(target.read_text(encoding="utf-8"), candidates)
+            assert len(rows) == min(count, 8), f"Incorrect card count for {count} signals"
+
+
 def main():
     actual_date = update_news.brief_issue_date()
     from datetime import datetime, timezone
-    from unittest.mock import patch
     from zoneinfo import ZoneInfo
     # The date seen by the Brief must follow Berlin after UTC midnight crossover.
     assert datetime(2026, 11, 3, 23, 46, tzinfo=timezone.utc).astimezone(ZoneInfo("Europe/Berlin")).date() == date(2026, 11, 4)
@@ -56,15 +140,18 @@ def main():
         assert '<a class="featured-story" href="https://sxf.si/brief/">' in section
     assert page.count('class="featured-story"') == 1
     assert "how-we-detect-frontier-model-misalignment-d28967f/" not in section
-    script = re.search(r'<script type="application/ld\+json" id="latest-signals-schema">(.*?)</script>', page)
-    assert script, "Missing homepage latest-signals JSON-LD"
-    structured = json.loads(script.group(1))
-    assert structured["numberOfItems"] == len(structured["itemListElement"]) == 8
-    first = structured["itemListElement"][0]
-    assert first["position"] == 1 and first["item"]["url"] == BRIEF_URL
+    expected_items = None
     if "--post-build" in sys.argv:
-        assert first["item"]["name"] == update_news.brief_featured_title(actual_date)
-    assert [row["position"] for row in structured["itemListElement"]] == list(range(1, 9))
+        # Match the saved current references to full archive records, as the
+        # renderer does; keep editorial approvals authoritative.
+        current = json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))["items"]
+        archive = json.loads((ROOT / "data/archive.json").read_text(encoding="utf-8"))["items"]
+        by_url = {item["url"]: item for item in archive}
+        expected_items = update_news.discoverable_news([by_url[item["url"]] for item in current])
+    rows = assert_homepage_itemlist(page, expected_items)
+    if "--post-build" in sys.argv:
+        assert rows[0]["item"]["name"] == update_news.brief_featured_title(actual_date)
+    assert_variable_feed_rendering(page, actual_date)
     # The actual above-the-fold radar Hero must use the same dated Brief.
     hero = re.search(r'<a class="hero-live-signal" id="heroSignalLink"[^>]*>.*?</a>', page, re.S)
     assert hero, "Missing the actual top Hero card"
