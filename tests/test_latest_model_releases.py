@@ -33,6 +33,16 @@ assert listing["@type"] == "ItemList"
 assert listing["numberOfItems"] == len(cards)
 assert [x["item"]["url"] for x in listing["itemListElement"]] == [URL + "#" + c[0] for c in cards]
 assert [x["position"] for x in listing["itemListElement"]] == list(range(1,len(cards)+1))
+from html import unescape
+for entry, (_, _, body) in zip(listing["itemListElement"], cards):
+    source = re.search(r'href="(https://[^"]+)"[^>]*>Official source', body)
+    assert source and entry["item"]["sameAs"] == unescape(source.group(1)), entry
+    summary = re.search(r'<p class="release-summary">(.*?)</p>', body, re.S)
+    assert summary and entry["item"]["description"] == unescape(summary.group(1)), entry
+    assert len(unescape(summary.group(1))) >= 100
+    assert 'data-release-date' not in body
+assert len(cards) >= 21
+assert len({x["item"]["name"] for x in listing["itemListElement"]}) == len(cards)
 stamp = re.search(r'id="release-updated" datetime="([^"]+)"',html).group(1)
 assert collection["dateModified"] == stamp and max(dates) <= date.fromisoformat(stamp)
 assert f"{len(cards)} selected releases" in html
