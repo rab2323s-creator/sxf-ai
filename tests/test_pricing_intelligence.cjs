@@ -6,6 +6,8 @@ const data=JSON.parse(fs.readFileSync("data/model-pricing.json","utf8"));
 const sol=data.models.find(m=>m.model_id==="gpt-5.6-sol");
 assert.equal(policy.periodForDate(sol,"2026-11-30").input,4);
 assert.equal(policy.periodForDate(sol,"2026-12-01"),null);
+assert.equal(policy.periodForDate(sol,"2026-12-07"),null);
+assert.equal(policy.periodForDate(sol,"2026-12-08").input,5);
 for(const model of data.models.filter(m=>m.pricing?.long_context)){
  const rule=model.pricing.long_context;
  const period=model.pricing.standard[0];
@@ -35,7 +37,7 @@ assert.equal(quote("qwen3.5-397b-a17b",262144).ok,false);
 assert.equal(quote("gpt-5.6-sol",100000,"Global","2026-12-01").ok,false);
 assert.equal(quote("gpt-5.6-sol",0.5).ok,false);
 assert.equal(policy.reviewDue(model("claude-haiku-5-5"),"2026-11-30"),true);
-close(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-29",dimension:"minute",units:120}).total,.44);
+close(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-16",dimension:"minute",units:120}).total,.44);
 close(policy.nativeQuote(model("mistral-ocr-4-1"),{date:"2026-11-30",dimension:"page",units:1000}).total,4);
 assert.equal(policy.nativeQuote(model("scribe_v2"),{date:"2026-11-30",dimension:"image",units:100}).ok,false);
 for(const m of data.models.filter(m=>m.pricing?.tiered)){
@@ -72,7 +74,28 @@ assert.equal(policy.tokenQuote(astra,{...workload,date:"2026-11-29",serviceTier:
 assert.equal(policy.tokenQuote(astra,{...workload,date:"2027-01-15",today:"2027-01-15",serviceTier:"Batch"}).ok,false);
 assert.equal(policy.tokenQuote(model("mistral-small-2603"),{...workload,cached:1}).ok,false);
 assert.ok(policy.tokenQuote(model("mistral-small-2603"),workload).ok);
-assert.equal(policy.nativeQuote(model("scribe_v2"),{...when,dimension:"minute",units:120}).ok,false);
+close(policy.nativeQuote(model("scribe_v2"),{...when,dimension:"minute",units:120}).total,.4);
+const disputedScribe = {...model("scribe_v2"), rate_reviews: [{
+ dimension:"minute",status:"conflicting",observed_at:"2026-11-30",source_url:"https://elevenlabs.io/pricing/api"
+}]};
+assert.equal(policy.nativeQuote(disputedScribe,{...when,dimension:"minute",units:120}).ok,false);
+for(const [id,before,after] of [["scribe_v2",.44,.40],["scribe_v2_realtime",.78,.44]]){
+ const transcription=(date)=>policy.nativeQuote(model(id),{date,dimension:"minute",units:120});
+ close(transcription("2026-11-16").total,before);
+ close(transcription("2026-11-17").total,after);
+}
+for(const [id,total] of [["eleven_v4",.20],["eleven_v4_turbo",.10]]){
+ const synthesis=(date)=>policy.nativeQuote(model(id),{date,dimension:"character",units:2500});
+ assert.equal(synthesis("2026-12-07").ok,false);
+ close(synthesis("2026-12-08").total,total);
+}
+const currentSol={date:"2026-12-08",today:"2026-12-08",output:1000,scope:"Global",cached:1000,cacheWrite:1000};
+for(const [cacheWriteKind,shortCost,longCost] of [
+ ["cache_write",1.38675,2.75851], ["cache_write_12h",1.393,2.77101]
+]){
+ close(policy.tokenQuote(sol,{...currentSol,input:270000,cacheWriteKind}).total,shortCost);
+ close(policy.tokenQuote(sol,{...currentSol,input:270001,cacheWriteKind}).total,longCost);
+}
 close(media.quote(model("scribe_v2"),{...when,dimension:"observed_audio_minutes",units:120}).total,.4);
 close(media.quote(model("gemini-embedding-2"),{...when,dimension:"audio_embedding",units:200000}).total,1.3);
 assert.equal(media.quote(model("gemini-embedding-2"),{...when,dimension:"audio_embedding",units:1.5}).ok,false);

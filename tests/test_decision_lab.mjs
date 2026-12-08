@@ -258,8 +258,18 @@ assert.equal(compute(voice, suite, today, [], allVoice.eligible).total, undefine
 const recorded = {...voice, nativeContract: "recorded-en"};
 const voiceRows = discovery(suite, recorded, today);
 assert.ok(voiceRows.comparable);
-assert.match(voiceRows.rows.find(row => row.model.model_id === "scribe_v2").uncertain.join(), /conflicting/);
-const independentlySorted = ["nova-3", "gpt-transcribe"].map(id => {
+const scribeRow = voiceRows.rows.find(row => row.model.model_id === "scribe_v2");
+assert.deepEqual(scribeRow.uncertain, []);
+near(scribeRow.monthly, 5000 / 60 * 0.20);
+const disputedCatalog = structuredClone(canon);
+disputedCatalog.models.find(model => model.model_id === "scribe_v2").rate_reviews = [{
+  dimension: "minute", status: "conflicting", observed_at: "2026-11-30",
+  source_url: "https://elevenlabs.io/pricing/api", note: "Disputed rate fixture"
+}];
+const disputed = discovery(indexCatalog(disputedCatalog, transitions), recorded, today);
+assert.match(disputed.rows.find(row => row.model.model_id === "scribe_v2").uncertain.join(), /conflicting/);
+assert.ok(!disputed.eligible.some(row => row.model.model_id === "scribe_v2"));
+const independentlySorted = ["nova-3", "gpt-transcribe", "scribe_v2"].map(id => {
   const model = suite.byId.get(id);
   const x = model.pricing.standard.find(period => period.start <= today && (!period.end || period.end >= today));
   return [id, 5000 * x.rates.minute / model.pricing_basis.quantity];

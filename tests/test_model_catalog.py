@@ -135,8 +135,12 @@ for mid, (provider,capability,meter) in creative_specialists.items():
     assert route.is_file(), f"{mid}: missing generated page"
     body = route.read_text(encoding="utf-8")
     assert f'https://sxf.si{row["sxf_url"]}' in body and "data-model-history" in body, f"{mid}: canonical/history mismatch"
-for mid in ("eleven_v4", "eleven_v4_turbo"):
-    assert next(m for m in catalog["models"] if m["model_id"] == mid)["pricing_status"] == "not-published", f"{mid}: invented USD API rate"
+for mid, rate in (("eleven_v4", 0.08), ("eleven_v4_turbo", 0.04)):
+    row = next(m for m in catalog["models"] if m["model_id"] == mid)
+    assert row["pricing_status"] == "official-paid"
+    assert row["pricing_basis"]["quantity"] == 1000
+    assert row["provenance"]["evidence"]["pricing"] == "https://elevenlabs.io/pricing/api"
+    assert row["pricing"]["standard"] == [{"start": "2026-12-08", "end": None, "rates": {"character": rate}}]
 assert 'music-generation' in (ROOT / "models/explorer.js").read_text(encoding="utf-8")
 for slug in ("gpt-image-2-5-sunburst-vs-flare", "eleven-v4-vs-eleven-v4-turbo", "gemini-omni-flash-vs-kling-3-0", "flux-2-max-vs-nano-banana-pro"):
     html = ROOT / "compare" / slug / "index.html"

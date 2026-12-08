@@ -31,14 +31,19 @@ assert "id=\"g56-calculator\"" in rendered and "id=\"g56-comparison\"" in render
 assert "gpt56-sol-cache-economics-2026-11.csv" in rendered
 assert "{{" not in rendered
 assert "not a model inference run" in rendered
-for q,answer in FAQ:
- assert escape(q) in rendered and escape(answer) in rendered,(q,answer)
+for q,_ in FAQ:
+ assert escape(q) in rendered,q
 schema=re.search(r'<script type="application/ld\+json">(.+?)</script>',rendered,re.S)
 assert schema
 nodes=json.loads(schema.group(1))["@graph"]
 assert {"TechArticle","BreadcrumbList","FAQPage","Dataset"} <= {n["@type"] for n in nodes}
 faq=next(n for n in nodes if n["@type"]=="FAQPage")
 assert len(faq["mainEntity"])==len(FAQ)
+for entry in faq["mainEntity"]:
+ assert escape(entry["acceptedAnswer"]["text"]) in rendered,entry
+assert any("$12.50 per million tokens" in entry["acceptedAnswer"]["text"] for entry in faq["mainEntity"])
+assert abs(cost(model,"2026-12-08",272000,0,4000,"write12")-3.52)<1e-9
+assert abs(cost(model,"2026-12-08",272001,0,4000,"write12")-6.980025)<1e-9
 dataset=next(n for n in nodes if n["@type"]=="Dataset")
 assert dataset["distribution"]["contentUrl"]==DATASET
 article=next(n for n in nodes if n["@type"]=="TechArticle")

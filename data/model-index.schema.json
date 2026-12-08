@@ -51,6 +51,23 @@
           "verified_at",
           "standard_rate"
         ],
+        "properties": {
+          "model_id": {"type": "string", "minLength": 1},
+          "model": {"type": "string"},
+          "provider": {"type": "string"},
+          "family": {"type": "string"},
+          "sxf_url": {"type": "string", "pattern": "^/models/"},
+          "context_window": {"type": ["integer", "null"], "minimum": 1},
+          "max_output": {"anyOf": [{"type": "integer", "minimum": 1}, {"enum": ["unlimited", null]}]},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "access": {"type": "object"},
+          "lifecycle": {"type": "object"},
+          "pricing_status": {"type": "string"},
+          "calculator_eligible": {"type": "boolean"},
+          "pricing_basis": {"type": "object", "required": ["meter", "display_unit"], "properties": {"meter": {"type": "string"}, "display_unit": {"type": "string"}}, "additionalProperties": false},
+          "verified_at": {"type": "string", "format": "date"},
+          "standard_rate": {"type": ["object", "null"], "additionalProperties": {"type": "number", "minimum": 0}}
+        },
         "additionalProperties": false
       }
     }

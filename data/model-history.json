@@ -304,9 +304,9 @@
       }
     },
     "gpt-5.6-sol": {
-      "last_event_verified_at": "2026-11-10",
-      "last_event_id": "evt_744b2a3d12d118c517c7",
-      "snapshot_hash": "cf588bc5533116a2f1e389b7bfbfb63087dd1707d9a2475700e67451e4d26c8d",
+      "last_event_verified_at": "2026-12-08",
+      "last_event_id": "evt_c78c28ffe3474d9d1265",
+      "snapshot_hash": "bfa1b5eb06aa4b1978f21647b53b0fa640c20afe4cc391faf07907777926b769",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-5.6",
@@ -347,6 +347,15 @@
               "cached_input": 0.4,
               "cache_write": 5,
               "output": 20
+            },
+            {
+              "start": "2026-12-08",
+              "end": null,
+              "input": 5,
+              "cached_input": 0.5,
+              "cache_write": 6.25,
+              "cache_write_12h": 12.5,
+              "output": 30
             }
           ],
           "long_context": {
@@ -357,7 +366,8 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
           }
         }
@@ -3340,9 +3350,9 @@
       }
     },
     "eleven_v4": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_933fe63f0b0adc8758d7",
-      "snapshot_hash": "bb41103ae12353ce2d28d18f0d757de63be96e9b2d298740cf9357239d0edd2a",
+      "last_event_verified_at": "2026-12-08",
+      "last_event_id": "evt_eff5b4cc22f024b266c2",
+      "snapshot_hash": "b55544cc316216406bda198f10c9e0f5f118c51fffb893cf33f42e90be66043b",
       "snapshot": {
         "provider": "ElevenLabs",
         "family": "Eleven v4",
@@ -3359,13 +3369,23 @@
             "audio"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-08",
+              "end": null,
+              "rates": {
+                "character": 0.08
+              }
+            }
+          ]
+        }
       }
     },
     "eleven_v4_turbo": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_5a89ba2470b6ece6ad72",
-      "snapshot_hash": "7ebedf249f4c0850770d26f5d785fc20919c92f37b68e735649cd83389a79eaf",
+      "last_event_verified_at": "2026-12-08",
+      "last_event_id": "evt_1973ec6dca81d6a11c07",
+      "snapshot_hash": "c4ac456a4f7f7a76235296d9f993e0c3173259529098dc8a7324b8cc40ee1fbe",
       "snapshot": {
         "provider": "ElevenLabs",
         "family": "Eleven v4",
@@ -3382,7 +3402,17 @@
             "audio"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-08",
+              "end": null,
+              "rates": {
+                "character": 0.04
+              }
+            }
+          ]
+        }
       }
     },
     "flux-2-max": {
@@ -3800,9 +3830,9 @@
       }
     },
     "scribe_v2": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_b3678466088783dc68c3",
-      "snapshot_hash": "e489dc228964586965650aa6a29231722ca2c048466373649d7512bc8b2cf4f7",
+      "last_event_verified_at": "2026-12-08",
+      "last_event_id": "evt_6867e8f3601370c2d160",
+      "snapshot_hash": "38eb108c7d575a8aa7040c1f6ae8a0aab14940c99baa189111b13bc9dfb7e4d2",
       "snapshot": {
         "provider": "ElevenLabs",
         "family": "Scribe",
@@ -3823,9 +3853,16 @@
           "standard": [
             {
               "start": "2026-10-12",
-              "end": null,
+              "end": "2026-11-16",
               "rates": {
                 "minute": 0.22
+              }
+            },
+            {
+              "start": "2026-11-17",
+              "end": null,
+              "rates": {
+                "minute": 0.2
               }
             }
           ]
@@ -3833,9 +3870,9 @@
       }
     },
     "scribe_v2_realtime": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_7134f8093db5a6438066",
-      "snapshot_hash": "83a4d3680aa4e76cfcc61df159eea8f594412f3c94c99bd82a9aee6ee1821288",
+      "last_event_verified_at": "2026-12-08",
+      "last_event_id": "evt_8eaa5e27d0e7688762b4",
+      "snapshot_hash": "3ffe3b7f0ecd07b1a1d1adf03ec09873fc09cf68c0860d15fec7909367683deb",
       "snapshot": {
         "provider": "ElevenLabs",
         "family": "Scribe",
@@ -3856,9 +3893,16 @@
           "standard": [
             {
               "start": "2026-10-12",
-              "end": null,
+              "end": "2026-11-16",
               "rates": {
                 "minute": 0.39
+              }
+            },
+            {
+              "start": "2026-11-17",
+              "end": null,
+              "rates": {
+                "minute": 0.22
               }
             }
           ]
@@ -12692,7 +12736,225 @@
       ],
       "event_id": "evt_ba251857e581921e0860",
       "event_hash": "ba251857e581921e0860868e1b1e21d889c7a78feb4ae77b5d974122cdb0ff4e"
+    },
+    {
+      "sequence": 135,
+      "type": "model_changed",
+      "model_id": "eleven_v4",
+      "verified_at": "2026-12-08",
+      "previous_event_hash": "ba251857e581921e0860868e1b1e21d889c7a78feb4ae77b5d974122cdb0ff4e",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-08",
+                "end": null,
+                "rates": {
+                  "character": 0.08
+                }
+              }
+            ]
+          },
+          "source_url": "https://elevenlabs.io/pricing/api"
+        }
+      ],
+      "event_id": "evt_eff5b4cc22f024b266c2",
+      "event_hash": "eff5b4cc22f024b266c2cde62763267b393721ebcfe55779d3e91d70e0e6d441"
+    },
+    {
+      "sequence": 136,
+      "type": "model_changed",
+      "model_id": "eleven_v4_turbo",
+      "verified_at": "2026-12-08",
+      "previous_event_hash": "eff5b4cc22f024b266c2cde62763267b393721ebcfe55779d3e91d70e0e6d441",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-08",
+                "end": null,
+                "rates": {
+                  "character": 0.04
+                }
+              }
+            ]
+          },
+          "source_url": "https://elevenlabs.io/pricing/api"
+        }
+      ],
+      "event_id": "evt_1973ec6dca81d6a11c07",
+      "event_hash": "1973ec6dca81d6a11c07c1efaa75f0ae236291c07bf846267e62620a8870ec2f"
+    },
+    {
+      "sequence": 137,
+      "type": "model_changed",
+      "model_id": "gpt-5.6-sol",
+      "verified_at": "2026-12-08",
+      "previous_event_hash": "1973ec6dca81d6a11c07c1efaa75f0ae236291c07bf846267e62620a8870ec2f",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-07-09",
+                "end": "2026-11-30",
+                "input": 4,
+                "cached_input": 0.4,
+                "cache_write": 5,
+                "output": 20
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-07-09",
+                "end": "2026-11-30",
+                "input": 4,
+                "cached_input": 0.4,
+                "cache_write": 5,
+                "output": 20
+              },
+              {
+                "start": "2026-12-08",
+                "end": null,
+                "input": 5,
+                "cached_input": 0.5,
+                "cache_write": 6.25,
+                "cache_write_12h": 12.5,
+                "output": 30
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            }
+          },
+          "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+        }
+      ],
+      "event_id": "evt_c78c28ffe3474d9d1265",
+      "event_hash": "c78c28ffe3474d9d1265274ba6400b537862c7635e06a346d50d25dc2c749480"
+    },
+    {
+      "sequence": 138,
+      "type": "model_changed",
+      "model_id": "scribe_v2",
+      "verified_at": "2026-12-08",
+      "previous_event_hash": "c78c28ffe3474d9d1265274ba6400b537862c7635e06a346d50d25dc2c749480",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-10-12",
+                "end": null,
+                "rates": {
+                  "minute": 0.22
+                }
+              }
+            ]
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-10-12",
+                "end": "2026-11-16",
+                "rates": {
+                  "minute": 0.22
+                }
+              },
+              {
+                "start": "2026-11-17",
+                "end": null,
+                "rates": {
+                  "minute": 0.2
+                }
+              }
+            ]
+          },
+          "source_url": "https://elevenlabs.io/docs/changelog/2026/11/17"
+        }
+      ],
+      "event_id": "evt_6867e8f3601370c2d160",
+      "event_hash": "6867e8f3601370c2d160012faea5fc695d03469eeb4f332e09ce9e92178507c6"
+    },
+    {
+      "sequence": 139,
+      "type": "model_changed",
+      "model_id": "scribe_v2_realtime",
+      "verified_at": "2026-12-08",
+      "previous_event_hash": "6867e8f3601370c2d160012faea5fc695d03469eeb4f332e09ce9e92178507c6",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-10-12",
+                "end": null,
+                "rates": {
+                  "minute": 0.39
+                }
+              }
+            ]
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-10-12",
+                "end": "2026-11-16",
+                "rates": {
+                  "minute": 0.39
+                }
+              },
+              {
+                "start": "2026-11-17",
+                "end": null,
+                "rates": {
+                  "minute": 0.22
+                }
+              }
+            ]
+          },
+          "source_url": "https://elevenlabs.io/docs/changelog/2026/11/17"
+        }
+      ],
+      "event_id": "evt_8eaa5e27d0e7688762b4",
+      "event_hash": "8eaa5e27d0e7688762b46568b33813d2e455dddb85d261bf7a6f142983679556"
     }
   ],
-  "chain_head": "ba251857e581921e0860868e1b1e21d889c7a78feb4ae77b5d974122cdb0ff4e"
+  "chain_head": "8eaa5e27d0e7688762b46568b33813d2e455dddb85d261bf7a6f142983679556"
 }

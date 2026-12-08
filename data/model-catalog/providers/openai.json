@@ -628,10 +628,13 @@
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
         "https://developers.openai.com/api/docs/pricing",
-        "https://developers.openai.com/api/docs/pricing?context-length=long"
+        "https://developers.openai.com/api/docs/pricing?context-length=long",
+        "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "https://developers.openai.com/api/docs/changelog"
       ],
       "notes": [
-        "Standard text pricing verified December 8, 2026: $5 input, $0.50 cached input, $6.25 per 30-minute cache write, $12.50 per 12-hour cache write and $30 output per 1M tokens for requests up to 272K input tokens. Promotional $4/$20 rates ended November 30, 2026 and are retained as history.",
+        "Standard text pricing verified December 8, 2026: $5 input, $0.50 cached input, $6.25 per 30-minute cache write, $12.50 per 12-hour cache write and $30 output per 1M tokens for requests up to 272K input tokens. The earlier $4/$20 promotional period is retained through the existing November 30, 2026 catalog boundary. December 8 is the new rate observation date; OpenAI did not establish the exact cutover in the sources reviewed.",
+        "Global API list prices apply to paid API tiers. OpenAI lists a 10% uplift on eligible regional processing and FedRAMP endpoints; see the provider pricing terms for eligibility.",
         "Earlier Batch, Fast and Flex price observations expired November 30; no replacement service-tier quote is inferred from Standard pricing."
       ],
       "pricing": {
@@ -645,7 +648,7 @@
             "output": 20
           },
           {
-            "start": "2026-12-01",
+            "start": "2026-12-08",
             "end": null,
             "input": 5,
             "cached_input": 0.5,
@@ -721,22 +724,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 2,
-                "output": 10,
+                "input": 2.0,
+                "output": 10.0,
                 "cached_input": 0.2,
                 "cache_write": 2.5,
-                "cache_write_12h": 5
+                "cache_write_12h": 5.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 4,
-                "output": 15,
+                "input": 4.0,
+                "output": 15.0,
                 "cached_input": 0.4,
-                "cache_write": 5,
-                "cache_write_12h": 10
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
               }
             }
           ],
@@ -750,22 +753,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 8,
-                "output": 40,
+                "input": 8.0,
+                "output": 40.0,
                 "cached_input": 0.8,
-                "cache_write": 10,
-                "cache_write_12h": 20
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 16,
-                "output": 60,
+                "input": 16.0,
+                "output": 60.0,
                 "cached_input": 1.6,
-                "cache_write": 20,
-                "cache_write_12h": 40
+                "cache_write": 20.0,
+                "cache_write_12h": 40.0
               }
             }
           ],
@@ -779,22 +782,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 2,
-                "output": 10,
+                "input": 2.0,
+                "output": 10.0,
                 "cached_input": 0.2,
                 "cache_write": 2.5,
-                "cache_write_12h": 5
+                "cache_write_12h": 5.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 4,
-                "output": 15,
+                "input": 4.0,
+                "output": 15.0,
                 "cached_input": 0.4,
-                "cache_write": 5,
-                "cache_write_12h": 10
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
               }
             }
           ],

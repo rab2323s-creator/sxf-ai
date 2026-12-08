@@ -53,6 +53,23 @@
           "review_scope",
           "source_urls"
         ],
+        "properties": {
+          "model_id": {"type": "string", "minLength": 1},
+          "provider": {"type": "string"},
+          "model": {"type": "string"},
+          "lifecycle_status": {"type": "string"},
+          "pricing_status": {"type": "string"},
+          "verified_at": {"type": "string", "format": "date"},
+          "age_days": {"type": "integer", "minimum": 0},
+          "policy": {"type": "string"},
+          "review_interval_days": {"type": "integer", "minimum": 1},
+          "due_at": {"type": "string", "format": "date"},
+          "status": {"enum": ["fresh", "due", "overdue"]},
+          "priority": {"enum": ["low", "medium", "high", "critical"]},
+          "overdue_days": {"type": "integer", "minimum": 0},
+          "review_scope": {"type": "array", "items": {"type": "string"}},
+          "source_urls": {"type": "array", "items": {"type": "string", "pattern": "^https://"}}
+        },
         "additionalProperties": false
       }
     }

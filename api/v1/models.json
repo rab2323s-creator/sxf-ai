@@ -646,10 +646,13 @@
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
         "https://developers.openai.com/api/docs/pricing",
-        "https://developers.openai.com/api/docs/pricing?context-length=long"
+        "https://developers.openai.com/api/docs/pricing?context-length=long",
+        "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "https://developers.openai.com/api/docs/changelog"
       ],
       "notes": [
-        "Standard text pricing verified December 8, 2026: $5 input, $0.50 cached input, $6.25 per 30-minute cache write, $12.50 per 12-hour cache write and $30 output per 1M tokens for requests up to 272K input tokens. Promotional $4/$20 rates ended November 30, 2026 and are retained as history.",
+        "Standard text pricing verified December 8, 2026: $5 input, $0.50 cached input, $6.25 per 30-minute cache write, $12.50 per 12-hour cache write and $30 output per 1M tokens for requests up to 272K input tokens. The earlier $4/$20 promotional period is retained through the existing November 30, 2026 catalog boundary. December 8 is the new rate observation date; OpenAI did not establish the exact cutover in the sources reviewed.",
+        "Global API list prices apply to paid API tiers. OpenAI lists a 10% uplift on eligible regional processing and FedRAMP endpoints; see the provider pricing terms for eligibility.",
         "Earlier Batch, Fast and Flex price observations expired November 30; no replacement service-tier quote is inferred from Standard pricing."
       ],
       "pricing": {
@@ -663,7 +666,7 @@
             "output": 20
           },
           {
-            "start": "2026-12-01",
+            "start": "2026-12-08",
             "end": null,
             "input": 5,
             "cached_input": 0.5,
@@ -739,22 +742,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 2,
-                "output": 10,
+                "input": 2.0,
+                "output": 10.0,
                 "cached_input": 0.2,
                 "cache_write": 2.5,
-                "cache_write_12h": 5
+                "cache_write_12h": 5.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 4,
-                "output": 15,
+                "input": 4.0,
+                "output": 15.0,
                 "cached_input": 0.4,
-                "cache_write": 5,
-                "cache_write_12h": 10
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
               }
             }
           ],
@@ -768,22 +771,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 8,
-                "output": 40,
+                "input": 8.0,
+                "output": 40.0,
                 "cached_input": 0.8,
-                "cache_write": 10,
-                "cache_write_12h": 20
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 16,
-                "output": 60,
+                "input": 16.0,
+                "output": 60.0,
                 "cached_input": 1.6,
-                "cache_write": 20,
-                "cache_write_12h": 40
+                "cache_write": 20.0,
+                "cache_write_12h": 40.0
               }
             }
           ],
@@ -797,22 +800,22 @@
               "min_input_tokens": 0,
               "max_input_tokens": 272000,
               "rates": {
-                "input": 2,
-                "output": 10,
+                "input": 2.0,
+                "output": 10.0,
                 "cached_input": 0.2,
                 "cache_write": 2.5,
-                "cache_write_12h": 5
+                "cache_write_12h": 5.0
               }
             },
             {
               "min_input_tokens": 272001,
               "max_input_tokens": null,
               "rates": {
-                "input": 4,
-                "output": 15,
+                "input": 4.0,
+                "output": 15.0,
                 "cached_input": 0.4,
-                "cache_write": 5,
-                "cache_write_12h": 10
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
               }
             }
           ],
@@ -9108,7 +9111,7 @@
       },
       "positioning": "ElevenLabs expressive, multilingual high-quality text-to-speech and dialogue synthesis model for narration, audiobooks and character performances.",
       "notes": [
-        "ElevenLabs' public API rate card lists $0.08 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and Enterprise terms may differ.",
+        "ElevenLabs' public API rate card lists $0.08 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and pay-as-you-go eligibility vary. Enterprise terms are custom, including for isolated data-residency environments.",
         "Provider-native ID eleven_v4 is available through the Text to Dialogue API; supports 90+ languages, including Arabic, and multiple speakers.",
         "The provider distinguishes Eleven v4 quality-first delivery from v4 Turbo optimized for near-realtime voice agents. The generic text calculator is disabled."
       ],
@@ -9188,7 +9191,7 @@
       },
       "positioning": "ElevenLabs low-latency multilingual text-to-speech model for voice agents, interactive assistants and fast real-time synthesis.",
       "notes": [
-        "ElevenLabs' public API rate card lists $0.04 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and Enterprise terms may differ.",
+        "ElevenLabs' public API rate card lists $0.04 per 1,000 input characters. SXF first recorded this verified rate on December 8, 2026; the provider's original effective date was not established. Earlier rates are not inferred. Plan allowances and pay-as-you-go eligibility vary. Enterprise terms are custom, including for isolated data-residency environments.",
         "Provider-native ID eleven_v4_turbo is supported by ElevenLabs Text to Dialogue WebSocket and its realtime/agent ecosystem; 90+ languages including Arabic.",
         "ElevenLabs reports approximately 100ms median inference latency for the model; this is a provider-reported figure, not an independent SXF benchmark.",
         "Compare with Eleven v4 for long-form expressive speech vs real-time interaction. Generic text-token calculator disabled."
@@ -9780,7 +9783,7 @@
       "positioning": "ElevenLabs multilingual speech recognition for file transcripts, subtitle creation, speaker identification and keyterm-prompted transcription.",
       "notes": [
         "ElevenLabs official Speech to Text API model ID is scribe_v2, used at POST /v1/speech-to-text.",
-        "The November 17, 2026 provider changelog lowered the base rate to $0.20 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged. The earlier $0.22/hour rate is retained through November 16. The native unit is 60 audio minutes.",
+        "The November 17, 2026 provider changelog lowered the base rate to $0.20 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged, and isolated data-residency environments require an Enterprise agreement. The earlier $0.22/hour rate is retained through November 16. The native unit is 60 audio minutes.",
         "Optional features and plan allowances are billed separately; check current provider terms. Earlier add-on prices are retained in dated editorial research.",
         "Output is text transcription, not generated speech. Generic text-token calculator is disabled."
       ],
@@ -9836,7 +9839,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "reasoning": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "modalities": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
-          "pricing": "https://elevenlabs.io/pricing/api",
+          "pricing": "https://elevenlabs.io/docs/changelog/2026/11/17",
           "access": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "lifecycle": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
           "capabilities": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
@@ -9882,7 +9885,7 @@
       "positioning": "ElevenLabs low-latency streaming transcription via WebSocket, with partial/final utterances and voice-activity detection.",
       "notes": [
         "Official WebSocket model_id is scribe_v2_realtime at wss://api.elevenlabs.io/v1/speech-to-text/realtime.",
-        "The November 17, 2026 provider changelog lowered the base rate to $0.22 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged. The earlier $0.39/hour rate is retained through November 16. The native unit is 60 audio minutes.",
+        "The November 17, 2026 provider changelog lowered the base rate to $0.22 per processed audio hour for self-serve and Business plans; Enterprise pricing is unchanged, and isolated data-residency environments require an Enterprise agreement. The earlier $0.39/hour rate is retained through November 16. The native unit is 60 audio minutes.",
         "Supports 90+ languages, manual or VAD commit, optional word-level timestamps and single-use browser tokens for client integrations.",
         "Realtime and offline Scribe rates are different; compare using audio duration and streaming needs, never as token output rates."
       ],
@@ -9938,7 +9941,7 @@
           "knowledge_cutoff": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "reasoning": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "modalities": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
-          "pricing": "https://elevenlabs.io/pricing/api",
+          "pricing": "https://elevenlabs.io/docs/changelog/2026/11/17",
           "access": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "lifecycle": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime",
           "capabilities": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime"
