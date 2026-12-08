@@ -30,7 +30,10 @@ jobs:
       - name: Generator definition regression
         run: python tests/test_generator_definitions.py
       - name: Verify authored page ownership and preservation
-        run: python tests/test_content_ownership.py
+        run: |
+          python tests/test_content_ownership.py
+          python tests/test_latest_model_releases.py
+          node --check models/latest/releases.js
       - name: Test model SEO protection and simulated price/spec updates
         run: python tests/test_model_editorial_guard.py
       - name: Verify source-backed model editorial updates
@@ -214,7 +217,9 @@ jobs:
       - name: Verify dated model updates survived all rebuilds
         run: python tests/test_verified_model_updates.py
       - name: Refresh sitemap after post-render changes
-        run: python scripts/sitemap_lastmod.py --refresh
+        run: |
+          python scripts/sitemap_lastmod.py --refresh
+          python tests/test_latest_model_releases.py --post-build
       - name: Verify dated Brief archive SEO and sitemap after regeneration
         run: python tests/test_brief_archive_seo.py
       - name: Verify complete Guides sitemap coverage
