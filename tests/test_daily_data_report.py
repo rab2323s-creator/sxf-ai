@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Offline synthetic fixtures for daily reporting. No network or provider calls."""
+import json
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import build_daily_data_report as daily
+
+NOW = datetime(2026, 12, 9, 12, tzinfo=timezone.utc)
+SHA = "a" * 40
+
+
+class DailyReportTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.inputs = self.root / "inputs"
+        self.addCleanup(self.temp.cleanup)
+        self.history = {name: [self.run_record(1), self.run_record(2, 6)] for name in daily.WORKFLOWS}
+        self.put("data/model-pricing.json", {"source_verified": "2026-12-09", "models": [{
+            "model_id": "test-model", "provider": "Test", "model": "Test",
+            "provenance": {"verified_at": "2026-12-09", "evidence": {"pricing": "https://example.test/prices"}},
+            "lifecycle": {"status": "current"}, "pricing_status": "official-paid"}]})
+        self.put("data/model-candidates/queue.json", {"candidates": []})
+        self.put("data/local-llm-catalog.json", {"generatedAt": "2026-12-09", "verification": {"failedRepositories": []}})
+        self.put("data/model-lifecycle.json", {"transitions": []})
+        for name, hours in (("monitor", 1), ("previous", 7)):
+            self.put("inputs/" + name + "/report.json", {"checked_at": (NOW-timedelta(hours=hours)).isoformat(),
+                "observations": {"https://example.test/prices": {"state": "unchanged", "pending_change": False}}})
+        for name in daily.OFFICIAL:
+            self.put("inputs/monitor/" + name, {"observed_at": NOW.isoformat(), "state": "available",
+                "models": [{"model_id": "test-model", "status": "stored_values_match", "fields": [{"status": "match"}]}]})
+        self.put("inputs/monitor/pending-candidates.json", {"candidates": []})
+        self.put("inputs/audit/pricing-source-audit.json", {"checked_at_utc": NOW.isoformat(),
+            "sources": [{"available": True}], "models": [{"audit_status": "cross_checked_third_party"}]})
+
+    def put(self, path, value):
+        file = self.root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(value))
+
+    def edit(self, path, mutate):
+        obj = json.loads((self.root / path).read_text())
+        mutate(obj)
+        self.put(path, obj)
+
+    def run_record(self, number, hours=1, conclusion="success"):
+        return {"databaseId": number, "event": "schedule", "status": "completed",
+                "conclusion": conclusion, "createdAt": (NOW-timedelta(hours=hours)).isoformat()}
+
+    def report(self):
+        return daily.build(self.root, self.inputs, NOW, SHA, self.history)
+
+    def expect(self, code, level):
+        matches = [r for r in self.report()["findings"] if r["code"] == code]
+        self.assertEqual(len(matches), 1, matches)
+        self.assertEqual(matches[0]["severity"], level)
+
+    def test_baseline_deterministic(self):
+        r = self.report()
+        self.assertEqual(r["findings"], [])
+        self.assertEqual(json.dumps(r, sort_keys=True), json.dumps(self.report(), sort_keys=True))
+        self.assertEqual(r["sections"]["production_parity"]["state"], "not_checked")
+
+    def test_missing(self):
+        (self.inputs / "monitor/report.json").unlink()
+        self.expect("missing_source_fingerprints", "P2")
+        self.assertEqual(self.report()["sections"]["source_fingerprints"]["state"], "unavailable")
+
+    def test_stale(self):
+        self.edit("inputs/audit/pricing-source-audit.json", lambda x: x.update(checked_at_utc="2026-12-01T00:00:00Z"))
+        self.expect("missing_aggregator_audit", "P2")
+
+    def test_numeric(self):
+        self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x["models"][0]["fields"][0].update(status="difference"))
+        self.expect("official_numeric_difference", "P1")
+
+    def test_partial_not_mismatch(self):
+        self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x.update(state="unavailable"))
+        self.expect("official_evidence_unavailable", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_repeated_source_failure(self):
+        for name in ("monitor", "previous"):
+            self.edit("inputs/" + name + "/report.json", lambda x: x["observations"]["https://example.test/prices"].update(state="unavailable"))
+        self.expect("source_repeated_unavailable", "P1")
+
+    def test_fingerprint(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["observations"]["https://example.test/prices"].update(pending_change=True))
+        self.expect("fingerprint_review", "P3")
+
+    def test_failed_workflow_and_recovery(self):
+        self.history[daily.LOCAL] = [self.run_record(1, 1, "failure"), self.run_record(2, 6, "failure")]
+        self.expect("workflow_repeated_failure", "P1")
+        self.history[daily.LOCAL].append({**self.run_record(3, 0), "event": "workflow_dispatch"})
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_critical_preview(self):
+        self.edit("data/model-pricing.json", lambda x: x["models"][0].update(lifecycle={"status": "preview"},
+                  provenance={"verified_at": "2026-11-25", "evidence": {"pricing": "https://example.test/prices"}}))
+        self.expect("reverification_critical", "P1")
+
+    def test_high(self):
+        self.edit("data/model-pricing.json", lambda x: x["models"][0]["provenance"].update(verified_at="2026-10-01"))
+        self.expect("reverification_high", "P2")
+
+    def test_medium(self):
+        self.edit("data/model-pricing.json", lambda x: x["models"][0].update(pricing_status="unknown",
+                  provenance={"verified_at": "2026-09-01", "evidence": {"pricing": "https://example.test/prices"}}))
+        self.expect("reverification_medium", "P3")
+
+    def test_local_age(self):
+        self.edit("data/local-llm-catalog.json", lambda x: x.update(generatedAt="2026-11-01"))
+        self.expect("local_stale", "P2")
+
+    def test_aggregator_only(self):
+        self.edit("inputs/audit/pricing-source-audit.json", lambda x: x["models"][0].update(audit_status="review_difference"))
+        self.expect("aggregator_leads", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_new_candidate(self):
+        self.put("inputs/monitor/pending-candidates.json", {"candidates": [{"candidate_id": "example"}]})
+        self.expect("monitor_candidates_new", "P2")
+
+    def test_no_raw_provider_payload(self):
+        secret = "PRIVATE_PAYLOAD_SENTINEL"
+        self.edit("inputs/monitor/report.json", lambda x: x["observations"].update({secret: {"state": "changed", "error": secret}}))
+        self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x.update(error=secret, source=secret))
+        r = self.report()
+        self.assertNotIn(secret, json.dumps(r))
+        self.assertNotIn(secret, daily.markdown(r))
+
+    def test_single_issue(self):
+        report = self.report()
+        report["severity_counts"]["P1"] = 1
+        existing = {"number": 123, "title": daily.TITLE, "body": daily.MARKER, "state": "closed"}
+        def mock(*args, **kwargs):
+            if "--paginate" in args:
+                return json.dumps([[existing]])
+            return "{}"
+        with patch.dict("os.environ", {"GITHUB_REPOSITORY": "owner/repo"}), patch.object(daily, "gh", side_effect=mock) as gh:
+            daily.sync_issue(report, daily.markdown(report))
+            daily.sync_issue(report, daily.markdown(report))
+            report["severity_counts"]["P1"] = 0
+            daily.sync_issue(report, daily.markdown(report))
+            writes = [c for c in gh.call_args_list if "--method" in c.args]
+            self.assertEqual(len(writes), 3)
+            self.assertTrue(all("PATCH" in c.args and "repos/owner/repo/issues/123" in c.args for c in writes))
+            self.assertEqual([json.loads(c.kwargs["payload"])["state"] for c in writes], ["open", "open", "closed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
