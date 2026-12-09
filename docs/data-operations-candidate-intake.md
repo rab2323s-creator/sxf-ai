@@ -1,0 +1,9 @@
+# S2: pending candidate intake
+
+Daily 07:49 UTC or manual dispatch on main. PR runs offline tests only. Reads the latest completed scheduled/manual official monitor artifact, checks its age (12 hours), catalog hash, candidate contract, and agreement between the engine report and pending queue. A failed latest completed run is not silently replaced by older evidence.
+
+Only identity-only, pending new-model candidates from the existing engine qualify, with an exact public documentation slug corroborating an available official API observation. The current allowlist covers OpenAI, Anthropic and Google public indexes and inventory endpoints. No account-specific display names or free-form payloads are copied. Deduplication checks IDs, provider/native identity and normalized display names in the active queue and approved archives. Canonical registry resolution is revalidated. Conflicting, unsupported or uncorroborated rows are withheld; the summary records counts. No pricing, capabilities, lifecycle or other facts are inferred.
+
+An existing open automation review PR is preserved rather than rewritten or closed. A new review PR is created only for an actual queue change, and only the candidate queue is staged. No automatic merge or approval, no catalog publication. Normal CI must be approved and pass as for the local refresh workflow.
+
+Current public-repository API discovery is intentionally disabled (S5 deferred); therefore a zero-candidate result is expected and does not prove broad discovery coverage. Public document-only hints, external registry signals and price differences stay in existing review reports. S3/S4 will add new evidence contracts separately. No new keys or paid model calls. First manual dispatch verifies collection/no-op on real data; synthetic tests cover the append path. A live PR creation with a real eligible candidate remains to be demonstrated when one exists.

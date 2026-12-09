@@ -1,0 +1,104 @@
+name: Intake source-verified model candidates
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/candidate-intake.yml"
+      - "scripts/merge_pending_candidates.py"
+      - "scripts/validate_model_candidates.py"
+      - "scripts/validate_model_identity.py"
+      - "scripts/pricing_data_engine.cjs"
+      - "scripts/pricing_discovery_sources.cjs"
+      - "tests/test_merge_pending_candidates.py"
+  schedule:
+    - cron: "49 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python tests/test_merge_pending_candidates.py
+          python scripts/validate_model_candidates.py
+  intake:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate latest monitor evidence and append pending candidates
+        id: intake
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/merge_pending_candidates.py --collect --apply --inputs "$RUNNER_TEMP/candidate-inputs" --summary "$RUNNER_TEMP/candidate-intake.json"
+          python scripts/validate_model_candidates.py
+          python scripts/validate_pricing_candidate_evidence.py
+          python - <<'PY'
+          import subprocess
+          files = subprocess.check_output(["git", "diff", "--name-only"], text=True).splitlines()
+          assert not set(files) - {"data/model-candidates/queue.json"}, "Unexpected tracked changes"
+          PY
+          if git diff --quiet -- data/model-candidates/queue.json; then
+            echo "create=false" >> "$GITHUB_OUTPUT"
+          else
+            existing=$(gh pr list --state open --base main --head automation/model-candidate-intake --json number --jq 'length')
+            if [[ "$existing" != 0 ]]; then
+              echo "::notice::Existing candidate review PR preserved. Review new observations after it is resolved."
+              echo "create=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "create=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Open pending-only candidate review PR
+        if: steps.intake.outputs.create == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/model-candidate-intake
+          delete-branch: true
+          add-paths: data/model-candidates/queue.json
+          commit-message: "data: append publicly corroborated pending model candidates"
+          title: "Review new publicly corroborated model candidates"
+          body: |
+            Pending identity observations only. No canonical catalog changes.
+            Human review and field-level verification are required before publication.
+            Run normal candidate validation and approve the PR workflows if prompted.
+      - name: Candidate intake summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/candidate-intake.json" ]]; then
+            printf '## Candidate intake (review only)\n\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/candidate-intake.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Intake unavailable; inspect the run. No candidates approved.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-intake-summary
+          path: ${{ runner.temp }}/candidate-intake.json
+          retention-days: 30
+          if-no-files-found: warn
