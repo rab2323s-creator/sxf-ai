@@ -28,4 +28,15 @@ item["diff"]["pricing"]["after"]["periods"][1]["effective_from"]="2026-11-30"
 try: validate_observations(bad,registry)
 except ValueError: pass
 else: raise AssertionError("Overlapping schedule accepted")
-print("PASS: verified candidate membership, effective dates, nonfinite/negative amounts and overlap rejection")
+for media in ("gemini-4-live", "gemini-nano-banana-3"):
+    assert byid[media]["diff"]["pricing"]["after"]["contract_type"] == "multimodal"
+bad = copy.deepcopy(queue)
+item = next(c for c in bad["candidates"] if c["observed_identity"]["provider_native_id"] == "gemini-4-live")
+item["diff"]["pricing"]["after"]["rates"]["audio_input"] = "-3.00"
+try:
+    validate_observations(bad, registry)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Invalid media rate accepted")
+print("PASS: verified candidate membership, effective dates, multimodal prices, nonfinite/negative amounts and overlap rejection")
