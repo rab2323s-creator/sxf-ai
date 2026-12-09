@@ -1,7 +1,7 @@
 import "../../assets/project-economics.js";
-import {localEstimate} from "./local.mjs";
+import {localCapacityEvidence, localEstimate} from "./local.mjs";
 export {localEstimate, vramFinder} from "./local.mjs";
-import {makeNode, modelTypes, types} from "./scenario.mjs";
+import {makeNode, modelTypes, types, validate} from "./scenario.mjs";
 import {dimensions, endpointOptions, lifecycle, quote} from "./catalog.mjs";
 import {simulate} from "./graph.mjs";
 import {evaluationFingerprint, sampleApplicability} from "./measurements.mjs";
@@ -23,7 +23,7 @@ function nodeQuote(s, node, catalog, today, local) {
     return {ok: false, message: "The catalog does not verify this model for the component task, modalities and billing. Choose a compatible model, or use a custom workload with independently verified settings."};
   const w = workloadForNode(s, node, model);
   const cost = quote(model, w, today, s.priceFactor);
-  if (cost.ok && cost.reviewRequired && s.verifiedOnly) return {ok: false, message: "Pricing requires model-specific reverification."};
+  if (cost.ok && cost.reviewRequired && s.verifiedOnly) return {...cost, ok: false, message: "Pricing requires model-specific reverification."};
   return cost;
 }
 
@@ -128,7 +128,7 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
     (row.node.label || types[row.node.type]) + " [" + row.id + "]" +
     (row.node.modelId ? " · " + row.node.modelId : "") + ": " + row.api.message);
   if (hasLocal && !local.compatible && !failures.length) failures.push("The active local stages do not fit the configured deployment.");
-  if (hasLocal && local.capacityFits === false) failures.push("The local pool cannot serve the modeled invocation volume. Increase measured capacity or device count.");
+  if (hasLocal && local.capacityFits === false) failures.push("Insufficient estimated capacity for the modeled invocations. Review the device count and throughput input.");
   if (reviewConflict) failures.push("Graph and project-wide review are both active. Choose which review layers to charge in Scenarios.");
   const total = graph.complete && !failures.length ? summarize({
     requests: s.requests, variable: graph.variable + review, fixed, implementation: e.build,
@@ -188,7 +188,7 @@ export function optimize(s, shortlist, catalog, today, localCatalog, settings) {
     ["economy", "Economy + premium", "Applies the minimum reference-model share. Validate the tasks sent to the lower-cost model."],
     ["classified", "Task-specific routing", "Assumes a classifier and known traffic mix. Measure classification errors and their downstream cost."],
     ["fallback", "Primary + fallback", "Uses the reference model only after the primary exhausts its retries."],
-    ["hybrid", "Local + cloud escalation", "Uses local inference first and escalates after terminal failure. Verify local quality, throughput and privacy."],
+    ["hybrid", "Local + cloud escalation", "Uses local inference first and escalates after terminal failure. Test local quality, throughput and privacy."],
     ["sequential", "Multi-stage workflow", "The reference model runs after each primary success. Validate whether a second stage improves acceptance."]
   ]) {
     if (["economy", "classified"].includes(kind) && !(settings.share > 0 && settings.share < 1)) continue;
@@ -202,6 +202,7 @@ export function optimize(s, shortlist, catalog, today, localCatalog, settings) {
 }
 
 export function sensitivity(s, result, measure, end, computeVariant) {
+  const unavailable = (value, error) => ({value, monthly: null, annual: null, accepted: null, error});
   const sample = measure === "acceptance" && s.measurements.useForEstimate ?
     sampleApplicability(s, result.evaluationFingerprint?.()) : null;
   return Array.from({length: 5}, (_, i) => {
@@ -214,7 +215,7 @@ export function sensitivity(s, result, measure, end, computeVariant) {
       value = variant.requests;
     } else if (measure === "date") {
       const first = Date.parse(s.workload.date), last = Date.parse(end);
-      if (!Number.isFinite(last)) return {value: "—", error: "Select a valid comparison date."};
+      if (!Number.isFinite(last)) return unavailable(null, "Select a valid comparison date.");
       value = new Date(first + (last - first) * weight).toISOString().slice(0, 10);
       variant.workload.date = value;
     } else if (measure === "acceptance") {
@@ -232,7 +233,8 @@ export function sensitivity(s, result, measure, end, computeVariant) {
       variant.economics.reviewRate = weight;
     } else if (measure === "routing") {
       const split = variant.edges.filter(edge => edge.kind === "route");
-      if (split.length !== 2 || split[0].from !== split[1].from) return {value: weight, error: "Use one router with two exclusive branches."};
+      if (split.length !== 2 || split[0].from !== split[1].from || split[0].to === split[1].to)
+        return unavailable(null, "Use one router with two distinct exclusive branches.");
       value = (i + 1) / 6;
       split[0].share = 1 - value;
       split[1].share = value;
@@ -252,7 +254,10 @@ export function sensitivity(s, result, measure, end, computeVariant) {
       }
       workload[key] = value;
     }
+    try { validate(variant); } catch (error) { return unavailable(value, error.message); }
     const estimate = computeVariant(variant);
+    if (!estimate.ok || estimate.noCapacity) return unavailable(value, estimate.error ||
+      (estimate.noCapacity ? localCapacityEvidence(estimate.local).detail : "Cost estimate unavailable."));
     return {value, monthly: estimate.total?.monthly ?? null, annual: estimate.total?.annual ?? null,
       accepted: estimate.total?.costPerAccepted ?? null, error: estimate.error};
   });

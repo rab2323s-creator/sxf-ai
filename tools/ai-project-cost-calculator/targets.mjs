@@ -1,3 +1,4 @@
+import {localCapacityEvidence} from "./local.mjs";
 import {maxRequests, modelTypes, types, validate} from "./scenario.mjs";
 
 export const targetStates = {
@@ -83,7 +84,7 @@ export function budgetTargets(result, evaluate, locks = new Set()) {
   if (budget === null) return answer("skipped", "Enter a monthly budget.");
   if (!result.ok || !total || !Number.isFinite(total.monthly))
     return answer("invalid", result.error || "A complete workflow quote is required.");
-  if (result.noCapacity) return answer("unknown", "Confirm the local configuration, costs and measured capacity.");
+  if (result.noCapacity) return answer("unknown", localCapacityEvidence(result.local).detail);
   if (total.monthly <= budget) return answer("within", null);
   const rows = targetLevers(result).map(lever => {
     const {id, label, kind, current, min, max, scale, direction, unsupported, limits} = lever;
@@ -111,7 +112,7 @@ export function budgetTargets(result, evaluate, locks = new Set()) {
     // One invalid endpoint means the cost relationship is unverified over the
     // interval (for example a dormant stage becomes active without a quote).
     if (endpoints.some(([, entry]) => !entry))
-      return output("unknown", "A boundary configuration has an incomplete quote or unverified capacity.");
+      return output("unknown", "A boundary configuration has an incomplete quote or fails the local cost and capacity checks.");
     const feasible = endpoints.filter(([, entry]) => entry.monthly <= budget)
       .sort(([a], [b]) => Math.abs(a / scale - current) - Math.abs(b / scale - current));
     if (!feasible.length) return output("unreachable", limits || "Even the lowest supported cost exceeds the budget.");

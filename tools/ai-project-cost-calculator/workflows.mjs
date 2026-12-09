@@ -1,3 +1,4 @@
+import {localCapacityEvidence} from "./local.mjs";
 import {targetPanel, comparisonPanel} from "./intelligence.mjs";
 import {overlappingPaths} from "./graph.mjs";
 import {screenMeasured} from "./evidence.mjs";
@@ -184,7 +185,7 @@ export function architecture(ctx) {
     result.auto && result.graph ? box(p("The summary uses a single catalog model. Edit this starting workflow to add routing, review or fallback stages."),
       btn("Edit this starting workflow", () => replace(result.scenario), {id: "edit-baseline"})) : null,
     result.error ? notice(result.error) : null,
-    result.noCapacity ? notice("Local spending is illustrative until costs and measured capacity are confirmed.") : null,
+    result.noCapacity ? notice("Local costs are illustrative. " + localCapacityEvidence(result.local).detail + ".") : null,
     result.overBudget ? notice("This workflow exceeds the monthly budget by " + usd(result.total.monthly - s.budget) + ".") : null,
     section("Components", s.nodes.length + " of " + maxNodes + " components"),
     p("Add components, then connect them. Always paths can run in parallel. Each active incoming connection invokes its target."),
@@ -204,12 +205,60 @@ export function architecture(ctx) {
     result.graph?.complete ? p("Fallback path spend: " + usd(result.graph.fallback) + ". Includes any retries on those paths and is part of the total.") : null];
 }
 
+const multiplier = new Intl.NumberFormat("en-US", {maximumFractionDigits: 6});
 const sensitivityOptions = {
-  requests: "Request volume", input: "Uncached input tokens", output: "Output tokens",
-  cache: "Cached input tokens", routing: "Traffic share on second branch", failure: "Failure per attempt",
-  price: "Price change multiplier", review: "Human review share", acceptance: "Acceptance after completion",
-  infrastructure: "Infrastructure expense", date: "Billing dates and promotion expiry"
+  requests: ["Monthly request volume", num, "Varies requests around the current volume using the request growth assumption."],
+  price: ["Price multiplier (× catalog rates)", value => multiplier.format(value) + "×", "Scales catalog charges. Other expenses stay fixed."],
+  date: ["Pricing date (UTC)", String, "Uses the contracts available on each date for the selected models."],
+  input: ["Shared uncached input tokens per call", num, "Applies to stages that use the shared token workload."],
+  output: ["Shared output tokens per call", num, "Applies to stages that use the shared token workload."],
+  cache: ["Shared cached input tokens per call", num, "Trades shared uncached tokens for cached tokens at fixed total input. Values stop at the available input count."],
+  acceptance: ["Conditional acceptance (% of completed tasks)", percent, "Varies the share accepted after completion. End-to-end acceptance also depends on completion."],
+  review: ["Project-wide human review (% of requests)", percent, "Varies project-wide review only. Review stages in the workflow remain unchanged."],
+  routing: ["Traffic to second exclusive branch (%)", percent, "The first branch receives the remaining traffic."],
+  failure: ["Model failure probability per attempt (%)", percent, "Applies the same failure probability to all model stages. Retry counts stay fixed."],
+  infrastructure: ["Monthly infrastructure expense (USD)", usd, "Varies the recurring infrastructure allowance only."]
 };
+
+function sensitivityPanel(ctx) {
+  const {s, result, lab, evaluateFrozen} = ctx;
+  const metric = lab.sensitivity.measure;
+  const end = lab.sensitivity.end[metric];
+  const setEnd = value => ctx.preference("sensitivity", "end", {...lab.sensitivity.end, [metric]: value});
+  const [label, format, note] = sensitivityOptions[metric];
+  const chartsAccepted = metric === "acceptance";
+  const chartLabel = chartsAccepted ? "Cost per accepted outcome (USD)" : "Monthly cost (USD)";
+  const cases = sensitivity(s, result, metric, end, evaluateFrozen);
+  const points = cases.map(point => ({
+    ...point,
+    label: point.value == null ? "Unavailable" : format(point.value),
+    monthlyText: point.monthly == null ? "Unavailable" : usd(point.monthly),
+    annualText: point.annual == null ? "Unavailable" : usd(point.annual),
+    acceptedText: point.accepted == null ? "Unavailable" : usd(point.accepted)
+  }));
+  const edges = result.scenario?.edges.filter(edge => edge.kind === "route") || [];
+  const destination = edges.length === 2 && edges[0].from === edges[1].from && edges[0].to !== edges[1].to ?
+    result.scenario.nodes.find(node => node.id === edges[1].to) : null;
+  const routeLabel = metric === "routing" && destination ?
+    "Traffic to " + componentLabel(destination) +
+      (ctx.catalog.byId.get(destination.modelId)?.model ? " · " + ctx.catalog.byId.get(destination.modelId).model : "") + " (%)" : label;
+  const endControl = metric === "date" ? input("sens-end", "End date (UTC)", end, setEnd, {type: "date", required: true}) :
+    metric === "failure" ? fraction("sens-end", "End failure probability per attempt (%)", end, setEnd) :
+      end === undefined ? null : numeric("sens-end", "End value · " + label, end, setEnd,
+        {price: 100, input: 10_000_000, output: 10_000_000, cache: 10_000_000, infrastructure: 1e9}[metric],
+        ["input", "output", "cache"].includes(metric) ? 1 : "any", null, false, metric === "price" ? 0.000001 : 0);
+  return [section("Sensitivity analysis", "Hypothetical scenarios for the active workflow. Each point varies the selected assumption."),
+    fields(select("sensitivity", "Assumption to vary", Object.entries(sensitivityOptions).map(([id, [name]]) => [id, name]),
+      metric, value => ctx.preference("sensitivity", "measure", value)), endControl),
+    p(metric === "routing" ? routeLabel + ". " + note : note),
+    h("h4", {}, chartLabel),
+    bars(chartLabel + " by " + routeLabel, points.map(point => [point.label,
+      chartsAccepted ? point.accepted : point.monthly, chartsAccepted ? point.acceptedText : point.monthlyText])),
+    table("Sensitivity estimates", [routeLabel, "Monthly cost (USD)", "Annual cost (USD)", "Cost per accepted outcome (USD)", "Status"],
+      points.map(point => [point.label, point.monthlyText, point.annualText, point.acceptedText,
+        point.error || (chartsAccepted && point.accepted == null ? "Cost per accepted outcome unavailable" : "Hypothetical estimate")]))];
+}
+
 function economicsFields(ctx) {
   const e = ctx.s.economics;
   const set = key => value => ctx.update({
@@ -247,10 +296,10 @@ function alternativeTable(ctx, list) {
   const feasible = list.filter(item => item.result.ok && !item.result.overBudget && !item.result.noCapacity).sort((a, b) => a.result.total.monthly - b.result.total.monthly);
   const best = feasible[0];
   return [
-    best ? p("Lowest modeled monthly cost inside the budget: " + best.name + " · " + usd(best.result.total.monthly) + ".") : notice("No tested configuration satisfies the modeled costs and budget."),
+    best ? p("Lowest modeled monthly cost inside the budget: " + best.name + " · " + usd(best.result.total.monthly) + ".") : notice("No modeled configuration meets the cost and budget criteria."),
     table("Alternative workflow estimates", ["Configuration", "Monthly", "Annual", "Budget status", "Trade-off", "Action"], list.map(item => [
       item.name, usd(item.result.total?.monthly), usd(item.result.total?.annual),
-      item.result.ok ? item.result.noCapacity ? "Local capacity or costs unverified" : item.result.overBudget ? "Over budget" : "Within modeled constraints" : item.result.error,
+      item.result.ok ? item.result.noCapacity ? localCapacityEvidence(item.result.local).detail : item.result.overBudget ? "Over budget" : "Within modeled constraints" : item.result.error,
       item.reason, btn("Apply", () => { if (ctx.replaceWorkflow(item.scenario)) ctx.navigate("architecture"); }, {"aria-label": "Apply " + item.name})
     ]))
   ];
@@ -297,12 +346,6 @@ function measuredAlternatives(ctx, results) {
 
 export function scenarios(ctx) {
   const {s, result, lab, evaluate} = ctx;
-  const metric = lab.sensitivity.measure;
-  const end = lab.sensitivity.end[metric];
-  const setEnd = value => ctx.preference("sensitivity", "end", {...lab.sensitivity.end, [metric]: value});
-  const cases = sensitivity(s, result, metric, end, evaluate);
-  const [{value: first}] = cases;
-  const units = ["routing", "review", "acceptance", "failure"].includes(metric) ? percent : metric === "date" ? String : num;
   const rows = [...lab.scenarios.map((scenario, i) => [i === lab.active ? s : scenario, i === lab.active ? result : evaluate(scenario)])];
   const alt = routingAlternatives(ctx);
   return [title("Scenario economics", "Compare independent scenarios and vary the assumptions that drive cost."),
@@ -312,7 +355,8 @@ export function scenarios(ctx) {
       input("active-scenario-name", "Active scenario name", s.name, value => ctx.update({name: value.trim() || "Untitled scenario"}), {maxlength: 80}),
       btn("Remove active scenario", ctx.removeScenario, {disabled: lab.scenarios.length < 2})) ,
     table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost], i) => [
-      [ctx.scenarioLabels[i], ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null], num(scenario.requests),
+      [ctx.scenarioLabels[i], ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null,
+        cost.hasLocal ? h("small", {}, localCapacityEvidence(cost.local).detail) : null], num(scenario.requests),
       usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
     comparisonPanel(ctx),
     result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 7)),
@@ -320,17 +364,7 @@ export function scenarios(ctx) {
         " · projected first-year ROI " + (result.total.roi === null ? "unavailable" : num(result.total.roi) + "%") +
         " · first-year break-even workload " + num(result.total.breakEvenRequests === null ? null : Math.ceil(result.total.breakEvenRequests)) + " requests/month.")) : null,
     targetPanel(ctx),
-    section("Sensitivity analysis", "Hypothetical changes applied to the active workflow."),
-    fields(select("sensitivity", "Change one assumption", Object.entries(sensitivityOptions), metric,
-      value => ctx.preference("sensitivity", "measure", value)),
-      metric === "date" ? input("sens-end", "Compare through date (UTC)", end, setEnd, {type: "date", required: true}) :
-        end === undefined ? null : numeric("sens-end", "High case (" + sensitivityOptions[metric].toLowerCase() + ")", end, setEnd,
-          {price: 100, failure: 1, input: 10_000_000, output: 10_000_000, cache: 10_000_000, infrastructure: 1e9}[metric], "any", null, false, metric === "price" ? 0.000001 : 0)),
-    bars(metric === "acceptance" ? "Cost per accepted outcome" : "Monthly cost across assumptions", cases.map(item => [
-      units(item.value), metric === "acceptance" ? item.accepted : item.monthly])),
-    table("Sensitivity estimates", [sensitivityOptions[metric], "Monthly", "Annual", "Per accepted", "Status"], cases.map(item => [
-      units(item.value), usd(item.monthly), usd(item.annual), usd(item.accepted), item.error || (item.value === first ? "Low case" : "Modeled")
-    ])),
+    sensitivityPanel(ctx),
     section("Routing cost alternatives"),
     p("These templates compare estimated cost. Quality and operational feasibility require workload-specific evidence."),
     alt.controls, alt.reasons.length ? h("ul", {class: "stat-list"}, alt.reasons.map(reason => h("li", {}, reason))) : null,

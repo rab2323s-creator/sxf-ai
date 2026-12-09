@@ -198,7 +198,7 @@ console.log("PASS: canonical catalog, dated and regional pricing, hard gates, ro
 
 const {restoreRecords, saveRecords, storageKey, backupKey, importScenario, worksheetFromQuery} =
   await import("../tools/ai-project-cost-calculator/storage.mjs");
-const {capacityKey, equivalentComparison} = await import("../tools/ai-project-cost-calculator/local.mjs");
+const {capacityKey, equivalentComparison, localCapacityEvidence} = await import("../tools/ai-project-cost-calculator/local.mjs");
 const {workloadForNode, isSuitableNode} = await import("../tools/ai-project-cost-calculator/economics.mjs");
 const {screenMeasured} = await import("../tools/ai-project-cost-calculator/evidence.mjs");
 const pending = json("data/model-candidates/queue.json").candidates;
@@ -538,7 +538,10 @@ assert.equal(localOutcome.requests, 62868);
 near(localOutcome.monthly, 31992.35);
 near(localOutcome.perAccepted, .7483590643274854);
 near(localOutcome.reviewHours.total, 1047.8);
-assert.equal(localOutcome.capacity.state, "verified");
+assert.equal(localOutcome.capacity.state, "sufficient");
+assert.equal(localOutcome.capacity.throughputSource, "User-entered");
+assert.equal(localOutcome.capacity.applicability, "valid");
+assert.equal(localOutcome.capacity.costsConfirmed, true);
 assert.equal(sameTarget.state, "higher");
 assert.equal(sameTarget.parity.state, "unavailable");
 const equalReview = {...localFixture, economics: {...localFixture.economics, reviewRate: .10}};
@@ -575,6 +578,11 @@ const localDiff = scenarioDiff(hypothetical(twoLocalStages), hypothetical(poolCh
 near(localDiff.monthly, 41.65);
 assert.equal(localDiff.bridge.rows.length, 1);
 assert.equal(localDiff.bridge.rows[0].label, "Local hardware pool");
+for (const side of localDiff.sides) {
+  assert.equal(side.localCapacity.throughputSource, "User-entered");
+  assert.equal(side.localCapacity.applicability, "valid");
+  assert.match(side.localFeasibility, /Costs confirmed by user/);
+}
 assert.equal(scenarioDiff(hypothetical(dual), hypothetical(dual)).components.length, 0);
 
 const {sampleApplicability} = await import("../tools/ai-project-cost-calculator/measurements.mjs");
@@ -642,3 +650,60 @@ assert.deepEqual(scenarioDisplayNames([{name: "Imported"}, {name: "Imported"}, {
 assert.equal(num(-0.001), "0");
 assert.equal(usd(-0.00000001), "$0.00");
 console.log("PASS: sample applicability, archived alternatives, legacy and persistence, reasoning role and zero-cost presentation.");
+
+// A $500/month, $5-per-million token fixture. Keep each axis independently
+// checkable against its known workload and rates.
+const sweepCase = single({...task, economics: {...task.economics, completion: .8,
+  reviewMinutes: 2, reviewHourly: 60, infrastructure: 100}}, "economy");
+const sweepResult = run(sweepCase);
+const sweep = (measure, end) => sensitivity(sweepCase, sweepResult, measure, end, run);
+for (const [measure, end, value, monthly] of [
+  ["requests", undefined, 150000, 850],
+  ["price", 2, 2, 1100],
+  ["date", "2026-01-01", "2026-01-01", 600],
+  ["input", 2000, 2000, 1100],
+  ["output", 500, 500, 850],
+  ["cache", 2000, 1000, 150],
+  ["acceptance", undefined, 1, 600],
+  ["review", undefined, 1, 200600],
+  ["failure", .25, .25, 600],
+  ["infrastructure", 300, 300, 800]
+]) {
+  const point = sweep(measure, end).at(-1);
+  assert.equal(point.value, value, measure);
+  near(point.monthly, monthly);
+  near(point.annual, monthly * 12);
+}
+near(sweep("acceptance")[2].accepted, 600 / 40000);
+assert.equal(sweep("acceptance")[0].accepted, null);
+assert.equal(sweep("date", "2025-12-31").at(-1).monthly, null);
+assert.equal(sweep("input", 20_000_000).at(-1).monthly, null);
+assert.equal(sweep("routing")[0].value, null);
+near(sensitivity(routing, split, "routing", undefined, run)[2].monthly, 2750);
+
+const withLocal = item => compute(item, models, today, artifacts, []);
+const uncertainPool = withLocal(unknownPool);
+assert.ok(uncertainPool.total && uncertainPool.noCapacity);
+const uncertainSeries = sensitivity(unknownPool, uncertainPool, "price", 2, withLocal);
+assert.ok(uncertainSeries.every(point => point.monthly === null && point.error.includes("Throughput missing")));
+const limitedPool = {...localBaseline, local: {...localBaseline.local, devices: 1, throughput: .1}};
+const limitedSeries = sensitivity(limitedPool, withLocal(limitedPool), "requests", undefined, withLocal);
+assert.ok(limitedSeries[0].monthly > 0);
+assert.equal(limitedSeries.at(-1).monthly, null);
+assert.match(limitedSeries.at(-1).error, /insufficient estimated capacity/i);
+const missingCapacity = localCapacityEvidence(localEstimate(unknownPool, artifacts));
+assert.equal(missingCapacity.throughputSource, null);
+assert.equal(missingCapacity.applicability, "unavailable");
+const historicalCapacity = localCapacityEvidence(localEstimate({...huge, concurrency: 8}, artifacts));
+assert.equal(historicalCapacity.throughputSource, "User-entered");
+assert.equal(historicalCapacity.applicability, "changed");
+assert.equal(historicalCapacity.maxInvocations, null);
+const matchedCapacity = localCapacityEvidence(hugeEstimate);
+assert.equal(matchedCapacity.applicability, "valid");
+assert.equal(matchedCapacity.label, "Capacity sufficient under entered assumptions");
+const unconfirmedCapacity = localCapacityEvidence(localEstimate({...huge, local: {...huge.local, costsConfirmed: false}}, artifacts));
+assert.equal(unconfirmedCapacity.state, "unverified");
+assert.equal(unconfirmedCapacity.applicability, "valid");
+assert.equal(unconfirmedCapacity.costsStatus, "Costs awaiting user confirmation");
+assert.equal(localCapacityEvidence(localEstimate({...huge, local: {...huge.local, devices: 1}}, artifacts)).state, "insufficient");
+console.log("PASS: ten independent sensitivity axes, missing/illustrative point suppression and local throughput provenance.");

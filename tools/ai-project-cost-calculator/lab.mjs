@@ -1,13 +1,14 @@
+import {localCapacityEvidence} from "./local.mjs";
 import {costDrivers} from "./targets.mjs";
 import {outcomeComparison} from "./outcomes.mjs";
 import {scenarioDiff} from "./diff.mjs";
-import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests, scenarioLimit, emptyMeasurements, validateMeasurements} from "./scenario.mjs";
+import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests, scenarioLimit, emptyMeasurements, validateMeasurements, usePreset} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
-import {compute, nodeTypeFor, vramFinder, single} from "./economics.mjs";
-import {requirements} from "./requirements.mjs";
+import {compute, nodeTypeFor, vramFinder, single, routed, isSuitableNode} from "./economics.mjs";
+import {requirements, workflowPricing} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs?v=20261209-release";
+import {deployment, evidence, report} from "./review.mjs?v=20261209-launch";
 import {h, num, usd} from "./dom.mjs";
 
 import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery, scenarioDisplayNames} from "./storage.mjs";
@@ -24,6 +25,7 @@ const lab = {
   measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
 };
+let starter = lab.scenarios[0];
 const data = {catalog: null, localCatalog: null, evidenceData: null, evidenceRequested: false, localRequested: false};
 const activeScenario = () => lab.scenarios[lab.active];
 const editState = new WeakMap();
@@ -248,6 +250,29 @@ function render() {
   }
 }
 
+function startPreset(project) {
+  if (activeScenario() !== starter || lab.scenarios.length !== 1 || activeState().invalid.size) return;
+  let next = usePreset(starter, project);
+  if (project === "agent") {
+    const models = getFound({...next, budget: null}).eligible.filter(row =>
+      row.autoEligible && row.quote?.ok && isSuitableNode("model", row.model, next));
+    if (models.length >= 2) {
+      next = routed(next, models[0].model.model_id, models[1].model.model_id, .2);
+      if (!replace(next, false, false)) {
+        navigate("architecture", "start");
+        status("Starter workflow sends 80% of traffic to the first model and 20% to the second. Add tool fees, retries and review where relevant.");
+      }
+      return;
+    }
+  }
+  if (project === "local") next = {...next, deployment: "api"};
+  if (!replace(next, false)) {
+    navigate(project === "local" ? "deployment" : "requirements", "start");
+    if (project === "agent") status("Estimates one agent model where pricing is available. Add more stages in Architecture.");
+    if (project === "local") status("The API estimate uses the starter workload. Enter your own local hardware, costs and throughput to compare.");
+  }
+}
+
 function draw() {
   const s = activeScenario();
   lazy(s);
@@ -271,6 +296,7 @@ function draw() {
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
     stale: activeState().invalid.size > 0,
+    startPreset: s === starter && lab.scenarios.length === 1 && !recoveryOriginal ? startPreset : null,
     measurementDraft: activeState().measurementDraft,
     editMeasurementDraft: (key, value) => {
       const state = activeState();
@@ -376,7 +402,7 @@ function draw() {
   selection.value = lab.active;
   const estimatedModel = result.auto && result.scenario?.nodes.length === 2 ?
     data.catalog.byId.get(result.scenario.nodes[1].modelId) : null;
-  const quoteHint = result.noCapacity ? "Illustrative local pool · costs or capacity unverified" :
+  const quoteHint = result.noCapacity ? "Illustrative local costs · " + localCapacityEvidence(result.local).label :
     result.overBudget ? "Over budget" : result.ok ?
       estimatedModel ? "Single invocation · " + estimatedModel.model : "Recurring project cost" : "Quote unavailable";
   const summary = [
@@ -387,11 +413,15 @@ function draw() {
   ];
   byId("summary").replaceChildren(...summary.map(([label, amount, hint]) =>
     h("article", {class: "kpi"}, h("span", {}, label), h("strong", {}, amount), h("small", {}, hint))));
+  byId("catalog-snapshot-date").textContent = data.catalog.verified || "Unavailable";
+  byId("scenario-pricing-date").textContent = s.workload.date || "Unavailable";
+  const priceInfo = byId("workflow-pricing");
+  priceInfo.replaceChildren(workflowPricing(ctx, Boolean(priceInfo.querySelector("details[open]"))));
   const measurement = result.local?.measurement;
   const changed = measurement?.state === "changed" && lab.view !== "deployment" ?
-    h("div", {class: "notice"}, "Stored throughput is invalid for this configuration. ",
+    h("div", {class: "notice"}, "Historical throughput from a different configuration. ",
       measurement.fields.filter(field => field.changed).map(field => field.label).join(", "),
-      " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View measurement")) : null;
+      " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View throughput")) : null;
   target.replaceChildren(...views[lab.view](ctx).flat(Infinity).filter(Boolean));
   if (changed) target.firstElementChild.after(changed);
   if (lab.view === "requirements" && result.overBudget && !ctx.stale) {
@@ -471,6 +501,10 @@ function save() {
   try {
     saveRecords(localStorage, lab.scenarios, lab.active, recoveryOriginal);
     recoveryOriginal = null;
+    if (starter === activeScenario()) {
+      starter = null;
+      render();
+    }
     status("Saved on this browser.");
   } catch (error) {
     status(error.name === "QuotaExceededError" ? "Browser storage is full. Existing saved data is intact. Export the current scenario or open Recovery." :
@@ -709,7 +743,6 @@ async function init() {
     data.catalog = indexCatalog(catalog, lifecycle);
     restore();
     wire();
-    byId("catalog-note").textContent = "Catalog snapshot date " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
     render();
     byId("workspace").setAttribute("aria-busy", "false");
     document.querySelector(".rail").inert = false;

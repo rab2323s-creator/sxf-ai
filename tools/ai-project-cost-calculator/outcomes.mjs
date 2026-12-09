@@ -1,3 +1,4 @@
+import {localCapacityEvidence} from "./local.mjs";
 import {sampleApplicability} from "./measurements.mjs";
 import {maxRequests, validate} from "./scenario.mjs";
 
@@ -6,8 +7,8 @@ export const outcomeStates = {
   higher: "Higher estimated cost under stated assumptions",
   inconclusive: "Inconclusive",
   noncomparable: "Not comparable",
-  unverified: "Capacity unverified",
-  insufficient: "Capacity insufficient",
+  unverified: "Capacity estimate unavailable for comparison",
+  insufficient: "Insufficient estimated capacity",
   missing: "Missing outcome assumptions",
   zero: "No accepted outcomes",
   evaluated: "Estimate available"
@@ -68,8 +69,7 @@ function alternative(result, config, evaluate, useMeasured) {
   const estimate = evaluate(scenario);
   const {local} = estimate;
   const capacity = estimate.hasLocal ? {
-    state: local.capacityFits === false ? "insufficient" : estimate.noCapacity ? "unverified" : "verified",
-    invocations: local.invocations, maxInvocations: local.maxInvocations,
+    ...localCapacityEvidence(local), invocations: local.invocations,
     measurement: local.measurement?.state, compatible: local.compatible
   } : null;
   const expected = estimate.total?.accepted ?? requests * assumed.rate;

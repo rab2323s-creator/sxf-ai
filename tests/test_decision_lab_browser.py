@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AI Project Cost Calculator browser journey. Set SXF_DECISION_LAB_ORIGIN to smoke test a deployment."""
+import base64
 import csv
 import json
 import os
@@ -10,7 +11,7 @@ from pathlib import Path
 from statistics import median
 from threading import Thread
 from time import perf_counter_ns, sleep
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -442,20 +443,157 @@ def check_document_and_deployment(browser):
     expect(page.locator("#local-artifact option").nth(1)).to_be_attached()
     page.locator("#local-artifact").select_option(index=1)
     change(page, "#local-throughput", 1)
-    expect(page.get_by_text("Measurement valid for the current configuration.")).to_be_visible()
+    expect(page.get_by_text("Entered throughput applies to this configuration.")).to_be_visible()
     change(page, "#local-vram", 32)
-    expect(page.get_by_text("Configuration changed. Retained throughput", exact=False)).to_be_visible()
+    expect(page.get_by_text("Historical throughput from a different configuration. Previously entered", exact=False)).to_be_visible()
     page.locator("#local-measurement-original summary").click()
-    expect(page.get_by_role("region", name="Measurement configuration")).to_contain_text("GPU memory per device · changed")
+    expect(page.get_by_role("region", name="Throughput configuration")).to_contain_text("GPU memory per device · changed")
     route(page, "requirements", "Project requirements")
-    expect(page.get_by_text("Stored throughput is invalid for this configuration.", exact=False)).to_be_visible()
+    expect(page.get_by_text("Historical throughput from a different configuration.", exact=False)).to_be_visible()
     route(page, "deployment", "Cloud and local deployment")
     change(page, "#local-vram", 24)
-    expect(page.get_by_text("Measurement valid for the current configuration.")).to_be_visible()
+    expect(page.get_by_text("Entered throughput applies to this configuration.")).to_be_visible()
     capture(page, "desktop-deployment-reference")
     assert not errors, errors
     page.close()
 
+
+
+def check_starters(browser):
+    for label, preset, heading in [
+        ("Documents or RAG", "document-rag", "Project requirements"),
+        ("Multi-model AI agent", "agent", "Workflow architecture"),
+        ("Cloud versus local", "local", "Cloud and local deployment"),
+    ]:
+        page = browser.new_page(viewport={"width": 390, "height": 844}, accept_downloads=True)
+        load(page)
+        page.get_by_role("button", name=label, exact=True).focus()
+        page.keyboard.press("Enter")
+        expect(page.locator("#view-heading")).to_have_text(heading)
+        expect(page.locator("#view-heading")).to_be_focused()
+        expect(page.locator("#summary .kpi strong").first).not_to_have_text("—")
+        expect(page.locator("#scenario-select option")).to_have_count(1)
+        if preset == "document-rag":
+            expect(page.locator("#project")).to_have_value(preset)
+        elif preset == "agent":
+            expect(page.get_by_role("region", name="Workflow diagram")).to_contain_text("80%")
+            expect(page.get_by_role("region", name="Workflow diagram")).to_contain_text("20%")
+        else:
+            expect(page.locator("#local-throughput")).to_have_value("")
+            expect(page.get_by_text("Throughput missing.", exact=True)).to_be_visible()
+            expect(page.get_by_text("Costs awaiting user confirmation.", exact=True)).to_be_visible()
+            page.locator("#local-artifact").select_option("ollama:qwen3:4b")
+            change(page, "#local-utilization", 25)
+            change(page, "#local-throughput", 0.000001)
+            expect(page.get_by_role("heading", name="Insufficient estimated capacity")).to_be_visible()
+            change(page, "#local-throughput", 10)
+            expect(page.get_by_text("Entered throughput applies to this configuration.")).to_be_visible()
+            page.locator("#local-costsConfirmed").check()
+            expect(page.get_by_role("heading", name="Capacity sufficient under entered assumptions")).to_be_visible()
+            capture(page, "mobile-entered-capacity")
+            page.get_by_role("button", name="Use local deployment in workflow").click()
+            route(page, "report", "Decision report")
+            with page.expect_download() as downloaded:
+                page.locator("#export-report-json").click()
+            report = json.loads(downloaded.value.path().read_bytes())
+            assert report["localCapacity"]["state"] == "sufficient"
+            assert report["localCapacity"]["throughputSource"] == "User-entered"
+            assert report["localCapacity"]["costsConfirmed"] is True
+            with page.expect_download() as downloaded:
+                page.locator("#export-csv").click()
+            assert ["Local throughput source", "User-entered"] in list(csv.reader(downloaded.value.path().read_text().splitlines()))
+            page.emulate_media(media="print")
+            expect(page.get_by_text("Capacity sufficient under entered assumptions", exact=False).last).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), label
+        page.close()
+
+
+def check_project_privacy(browser):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True)
+    records, sockets = [], []
+    phase = "initial load"
+    context.on("request", lambda request: records.append((phase, request)))
+    page = context.new_page()
+    page.on("websocket", lambda socket: sockets.append(socket.url))
+    load(page)
+    expect(page.get_by_text("Calculations and saved scenarios stay in this browser.", exact=False)).to_be_visible()
+    assert {urlparse(request.url).path for _, request in records} >= {"/api/v1/models.json", "/data/model-lifecycle.json"}
+
+    phase = "onboarding and project creation"
+    starter = page.get_by_role("button", name="Chatbot or customer support")
+    expect(starter).to_be_visible()
+    starter.click()
+    expect(page.locator("#project")).to_have_value("support")
+    expect(page.locator("#summary .kpi strong").first).not_to_have_text("—")
+    page.locator("#new-scenario").click()
+    project_name = "PrivacyProbeProjectZx42"
+    page.locator("#scenario-name").fill(project_name)
+    page.get_by_role("button", name="Create scenario").click()
+    expect(page.locator("#scenario-select option:checked")).to_have_text(project_name)
+
+    phase = "editing"
+    change(page, "#requests", 9281743)
+    page.locator("#mode-advanced").click()
+    change(page, "#workload-input", 1837264)
+    phase = "saving"
+    page.locator("#save-scenario").click()
+    expect(page.locator("#message")).to_have_text("Saved on this browser.")
+
+    phase = "scenario JSON"
+    route(page, "report", "Decision report")
+    with page.expect_download() as downloaded:
+        page.locator("#export-json").click()
+    payload = json.loads(downloaded.value.path().read_bytes())
+    assert payload["name"] == project_name
+    assert payload["requests"] == 9281743, payload["requests"]
+    assert payload["workload"]["input"] == 1837264, payload["workload"]["input"]
+    payload["name"] = "PrivacyProbeImportQv93"
+    payload["measurements"]["notes"] = "PrivacyProbeNotesKm17"
+    phase = "JSON import"
+    page.locator("#import-file").set_input_files({
+        "name": "privacy-fixture.json", "mimeType": "application/json", "buffer": json.dumps(payload).encode()
+    })
+    expect(page.locator("#scenario-select option:checked")).to_have_text(payload["name"])
+    expect(page.locator("#active-view")).to_contain_text(payload["measurements"]["notes"])
+
+    phase = "share link generation"
+    page.locator("#share-report").click()
+    share_url = page.locator("#share-link").input_value()
+    fragment = urlparse(share_url).fragment.removeprefix("scenario=")
+    assert json.loads(base64.urlsafe_b64decode(fragment + "=" * (-len(fragment) % 4))) == payload
+    page.keyboard.press("Escape")
+    assert urlparse(page.url).fragment == ""
+
+    phase = "report JSON and CSV"
+    for selector in ("#export-report-json", "#export-csv"):
+        with page.expect_download() as downloaded:
+            page.locator(selector).click()
+        assert payload["name"].encode() in downloaded.value.path().read_bytes()
+    phase = "print and PDF"
+    assert page.pdf(format="A4").startswith(b"%PDF")
+    phase = "opening the share link"
+    shared = context.new_page()
+    shared.on("websocket", lambda socket: sockets.append(socket.url))
+    shared.goto(share_url)
+    expect(shared.locator("#scenario-select option:checked")).to_have_text(payload["name"])
+    expect(shared.locator("#quick-start")).to_have_count(0)
+
+    markers = (project_name, payload["name"], payload["measurements"]["notes"], "9281743", "1837264", fragment)
+    reference_data = {"/api/v1/models.json", "/data/model-lifecycle.json", "/data/model-evaluations.json", "/data/local-llm-catalog.json"}
+    for stage, request in records:
+        url = urlparse(request.url)
+        assert url.netloc == urlparse(origin).netloc, (stage, request.url)
+        assert request.method in {"GET", "HEAD"} and request.post_data is None, (stage, request.url)
+        assert not url.fragment, (stage, request.url)
+        if request.resource_type in {"fetch", "xhr"}:
+            assert url.path in reference_data and not url.query, (stage, request.url)
+        headers = request.all_headers()
+        transmitted = unquote(request.url + " " + json.dumps(headers))
+        assert not any(marker in transmitted for marker in markers), stage
+    assert not sockets, sockets
+    print(f"PASS: privacy audit inspected {len(records)} requests including URLs, headers, methods and bodies. "
+          "The project name, notes, workload, and share payload never appeared in a network request.")
+    context.close()
 
 def measure_layout(browser, target=origin, before=False):
     scores = {}
@@ -535,6 +673,16 @@ with sync_playwright() as pw:
     desktop.keyboard.press("Enter")
     expect(desktop.locator("#advanced-details")).to_have_attribute("open", "")
     desktop.locator("#reference-model").select_option("gpt-6-astra")
+    freshness = desktop.get_by_role("region", name="Pricing freshness")
+    catalog = json.loads((ROOT / "api/v1/models.json").read_text())
+    astra = next(model for model in catalog["models"] if model["model_id"] == "gpt-6-astra")
+    expect(freshness.locator("#catalog-snapshot-date")).to_have_text(catalog["source_verified"])
+    expect(freshness.locator("#scenario-pricing-date")).to_have_text("2026-12-04")
+    expect(freshness).to_contain_text("GPT-6 Astra")
+    expect(freshness.locator("#workflow-pricing time")).to_have_text(astra["provenance"]["verified_at"])
+    change(desktop, "#billing-date", "2026-12-03")
+    expect(freshness.locator("#scenario-pricing-date")).to_have_text("2026-12-03")
+    change(desktop, "#billing-date", "2026-12-04")
     change(desktop, "#workload-input", 2000)
     change(desktop, "#workload-cached", 1000)
     change(desktop, "#workload-output", 800)
@@ -584,7 +732,21 @@ with sync_playwright() as pw:
     # $3,061 divided by 400 accepted outcomes, displayed to two decimals.
     expect(desktop.locator("#summary .kpi").nth(2)).to_contain_text("$7.65")
     desktop.locator("#sensitivity").select_option("price")
-    expect(desktop.get_by_role("region", name="Sensitivity estimates")).to_contain_text("$3,122.00")
+    sensitivity_table = desktop.get_by_role("region", name="Sensitivity estimates")
+    expect(sensitivity_table).to_contain_text("$3,122.00")
+    expect(sensitivity_table).to_contain_text("2×")
+    price_chart = desktop.get_by_role("list", name="Monthly cost (USD) by Price multiplier", exact=False)
+    assert price_chart.locator(".chart-row strong").all_text_contents() == sensitivity_table.locator("tbody tr td:nth-child(2)").all_text_contents()
+    desktop.locator("#sensitivity").select_option("acceptance")
+    expect(sensitivity_table.get_by_role("columnheader").first).to_have_text("Conditional acceptance (% of completed tasks)")
+    acceptance_chart = desktop.get_by_role("list", name="Cost per accepted outcome (USD) by Conditional acceptance", exact=False)
+    assert acceptance_chart.locator(".chart-row strong").all_text_contents() == sensitivity_table.locator("tbody tr td:nth-child(4)").all_text_contents()
+    expect(acceptance_chart.get_by_role("listitem").first).to_contain_text("Unavailable")
+    expect(acceptance_chart.get_by_role("listitem").first.locator(".chart-track i")).to_have_count(0)
+    capture(desktop, "desktop-sensitivity-acceptance")
+    desktop.locator("#sensitivity").select_option("failure")
+    expect(desktop.locator("#sens-end")).to_have_value("25")
+    expect(sensitivity_table.locator("tbody tr").last).to_contain_text("25%")
     desktop.locator("#new-scenario").click()
     desktop.locator("#scenario-kind").select_option("growth")
     desktop.locator("#scenario-name").fill("Growth case")
@@ -599,7 +761,7 @@ with sync_playwright() as pw:
     change(desktop, "#local-acquisition", 3600)
     expect(desktop.locator("#active-view")).to_contain_text("Fits the configured memory screen")
     expect(desktop.get_by_role("region", name="Deployment costs")).to_contain_text("$100.00")
-    expect(desktop.locator("#active-view")).to_contain_text("Capacity unverified")
+    expect(desktop.locator("#active-view")).to_contain_text("Capacity estimate unavailable for comparison")
     change(desktop, "#local-utilization", 25)
     change(desktop, "#local-utilization", "")
     expect(desktop.locator("#local-utilization")).to_have_attribute("aria-invalid", "true")
@@ -608,7 +770,7 @@ with sync_playwright() as pw:
     expect(desktop.locator("#invalid-edits")).to_be_hidden()
     change(desktop, "#local-throughput", 10)
     desktop.locator("#local-costsConfirmed").check()
-    expect(desktop.locator("#active-view")).to_contain_text("Measured pool capacity meets this volume")
+    expect(desktop.locator("#active-view")).to_contain_text("Capacity sufficient under entered assumptions")
 
     route(desktop, "evidence", "Evidence and validation")
     expect(desktop.locator("#active-view")).to_contain_text("Project evaluation plan")
@@ -719,6 +881,8 @@ with sync_playwright() as pw:
     check_intelligence(browser)
     check_measurement_applicability(browser)
     check_document_and_deployment(browser)
+    check_starters(browser)
+    check_project_privacy(browser)
     if BASELINE:
         baseline_server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=BASELINE))
         Thread(target=baseline_server.serve_forever, daemon=True).start()
