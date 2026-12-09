@@ -687,14 +687,23 @@ with sync_playwright() as pw:
 
     nojs = browser.new_page(java_script_enabled=False)
     nojs.goto(origin + ROUTE)
-    for label in ("How the AI Project Cost Calculator Works", "AI Project Cost Examples", "Pricing Sources and Calculation Methodology"):
+    for label in ("How the AI Project Cost Calculator Works", "AI Project Cost Calculation Examples", "Pricing Sources and Calculation Methodology"):
         expect(nojs.get_by_role("heading", name=label)).to_be_visible()
     expect(nojs.locator("#roi-example")).to_contain_text("60% first-year ROI")
     nojs.get_by_text("Is AI Project Cost Calculator free?").click()
     expect(nojs.get_by_text("Yes. The tool is free", exact=False)).to_be_visible()
     expect(nojs.locator("#lab-loading")).to_be_hidden()
     assert nojs.locator("link[rel=canonical]").get_attribute("href") == CANONICAL
-    assert len(json.loads(nojs.locator('script[type="application/ld+json"]').text_content())["@graph"]) == 2
+    structured = json.loads(nojs.locator('script[type="application/ld+json"]').text_content())["@graph"]
+    assert {node["@type"] for node in structured} == {"WebApplication", "BreadcrumbList", "WebPage", "FAQPage"}
+    faq_schema = next(node for node in structured if node["@type"] == "FAQPage")
+    assert len(faq_schema["mainEntity"]) == nojs.locator("#faq details").count() == 18
+    question = "How do I calculate the total cost of an AI system including API calls?"
+    nojs.get_by_text(question, exact=True).click()
+    expect(nojs.locator("#faq details").filter(has_text=question).locator("p")).to_be_visible()
+    for width in (320, 390, 1440):
+        nojs.set_viewport_size({"width": width, "height": 900})
+        assert nojs.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), width
     hrefs = {link.get_attribute("href") for link in nojs.locator("a[href^='/']").all()}
     for href in hrefs | {"/sitemap.xml", "/api/v1/models.json", "/tools/ai-project-cost-calculator/lab.mjs"}:
         assert nojs.request.get(origin + href).ok, href
