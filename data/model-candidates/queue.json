@@ -2516,19 +2516,22 @@
           "after": {
             "observed_at": "2026-12-09",
             "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
             "effective_from": null,
-            "per_million_input": {
-              "text": "0.75",
-              "audio": "3.00",
-              "image_video": "1.00"
+            "service_tier": "Paid",
+            "rates": {
+              "text_input": "0.75",
+              "audio_input": "3.00",
+              "image_video_input": "1.00",
+              "text_output": "4.50",
+              "audio_output": "12.00"
             },
-            "per_million_output": {
-              "text": "4.50",
-              "audio": "12.00"
-            },
-            "audio_per_minute": {
-              "input": "0.005",
-              "output": "0.018"
+            "reported_equivalents": {
+              "audio_input_per_minute": "0.005",
+              "audio_output_per_minute": "0.018"
             }
           }
         }
@@ -2599,17 +2602,22 @@
           "after": {
             "observed_at": "2026-12-09",
             "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
             "effective_from": null,
-            "standard_per_million_input": "1.50",
-            "standard_per_million_output": {
-              "text_thinking": "7.50",
-              "image": "30.00"
+            "service_tier": "Standard",
+            "rates": {
+              "text_image_video_input": "1.50",
+              "text_thinking_output": "7.50",
+              "image_output": "30.00"
             },
-            "standard_per_image_approx": {
-              "1K": "0.0336",
-              "2K": "0.0504",
-              "4K": "0.113",
-              "8K": "0.3402"
+            "reported_equivalents": {
+              "image_1k": "0.0336",
+              "image_2k": "0.0504",
+              "image_4k": "0.113",
+              "image_8k": "0.3402"
             }
           }
         }

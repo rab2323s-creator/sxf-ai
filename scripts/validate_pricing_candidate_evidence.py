@@ -51,6 +51,37 @@ def validate_regional_observation(candidate, observation):
     check(bool(seen), label + ": empty AWS price list")
 
 
+MULTIMODAL_CONTRACTS = {
+    "gemini-4-live": ("Paid", {"text_input", "audio_input", "image_video_input", "text_output", "audio_output"},
+                      {"audio_input_per_minute", "audio_output_per_minute"}),
+    "gemini-nano-banana-3": ("Standard", {"text_image_video_input", "text_thinking_output", "image_output"},
+                            {"image_1k", "image_2k", "image_4k", "image_8k"}),
+}
+
+
+def validate_multimodal_observation(candidate, observation):
+    label = candidate["candidate_id"]
+    model_id = candidate["observed_identity"]["provider_native_id"]
+    check(candidate["provider"] == "Google" and model_id in MULTIMODAL_CONTRACTS, label + ": unsupported media contract")
+    tier, rate_keys, equivalent_keys = MULTIMODAL_CONTRACTS[model_id]
+    check(observation["currency"] == "USD" and observation["service_tier"] == tier
+          and observation["meter"] == "tokens" and observation["quantity"] == 1_000_000, label + ": billing scope")
+    check(set(observation["rates"]) == rate_keys and set(observation["reported_equivalents"]) == equivalent_keys,
+          label + ": incomplete or unexpected media dimensions")
+    observed = as_date(observation["observed_at"])
+    check(observed.isoformat() == candidate["detected_at"][:10] and observation["effective_from"] is None,
+          label + ": observation date mismatch or unsupported effective date")
+    source = "https://aistudio.google.com/docs/pricing#" + model_id
+    check(observation["source_url"] == source and any(
+        item["url"] == source and item["source_type"] == "official_pricing" and item["retrieved_at"][:10] == observed.isoformat()
+        for item in candidate["evidence"]
+    ), label + ": missing primary media price evidence")
+    for value in [*observation["rates"].values(), *observation["reported_equivalents"].values()]:
+        amount(value)
+    check(candidate["review"]["status"] != "approved" or candidate["validation"]["status"] == "passed",
+          label + ": premature approval")
+
+
 def validate_observations(queue,registry):
     validate_queue(queue,registry)
     verified=[]
@@ -62,6 +93,10 @@ def validate_observations(queue,registry):
             continue
         o=c.get("diff",{}).get("pricing",{}).get("after")
         if not isinstance(o,dict) or "observed_at" not in o:
+            continue
+        if o.get("contract_type") == "multimodal":
+            validate_multimodal_observation(c, o)
+            verified.append(c)
             continue
         label=c["candidate_id"]
         check(o["currency"]=="USD" and o["service_tier"]=="Standard",label+": billing scope")
