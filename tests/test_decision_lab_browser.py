@@ -529,6 +529,7 @@ def check_project_privacy(browser):
     project_name = "PrivacyProbeProjectZx42"
     page.locator("#scenario-name").fill(project_name)
     page.get_by_role("button", name="Create scenario").click()
+    expect(page.locator("#scenario-select option:checked")).to_have_text(project_name)
 
     phase = "editing"
     change(page, "#requests", 9281743)
@@ -543,7 +544,9 @@ def check_project_privacy(browser):
     with page.expect_download() as downloaded:
         page.locator("#export-json").click()
     payload = json.loads(downloaded.value.path().read_bytes())
-    assert payload["name"] == project_name and payload["requests"] == 9281743 and payload["workload"]["input"] == 1837264
+    assert payload["name"] == project_name
+    assert payload["requests"] == 9281743, payload["requests"]
+    assert payload["workload"]["input"] == 1837264, payload["workload"]["input"]
     payload["name"] = "PrivacyProbeImportQv93"
     payload["measurements"]["notes"] = "PrivacyProbeNotesKm17"
     phase = "JSON import"
