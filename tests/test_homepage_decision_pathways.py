@@ -51,7 +51,7 @@ def main():
     parser = HomepageParser()
     parser.feed(html)
     assert len(parser.headings) == 1, "Homepage needs exactly one H1"
-    assert parser.ctas.get("primary-cta") == ["/tools/ai-decision-lab/"], parser.ctas
+    assert parser.ctas.get("primary-cta") == ["/tools/ai-project-cost-calculator/"], parser.ctas
     assert parser.ctas.get("secondary-cta") == ["/compare/", "/models/pricing/"], parser.ctas
     assert parser.paths == list(EXPECTED), parser.paths
     assert parser.section_ids.index("decision-pathways") < parser.section_ids.index("what-changed shell")

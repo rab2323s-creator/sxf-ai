@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decision Lab browser journey. Set SXF_DECISION_LAB_ORIGIN to smoke test a deployment."""
+"""AI Project Cost Calculator browser journey. Set SXF_DECISION_LAB_ORIGIN to smoke test a deployment."""
 import csv
 import json
 import os
@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTE = "/tools/ai-decision-lab/"
+ROUTE = "/tools/ai-project-cost-calculator/"
 SCREENSHOTS = os.getenv("SXF_DECISION_LAB_SCREENSHOTS")
 AXE = os.getenv("SXF_AXE_SCRIPT")
 BASELINE = os.getenv("SXF_LAB_BASELINE_DIR")
@@ -470,7 +470,7 @@ def measure_layout(browser, target=origin, before=False):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.add_init_script(monitor)
             if before:
-                page.goto(target + ROUTE)
+                page.goto(target + (ROUTE if (Path(BASELINE) / ROUTE.lstrip("/") / "index.html").is_file() else "/tools/ai-decision-lab/"))
                 expect(page.locator("#project")).to_be_visible()
             else:
                 load(page)
@@ -519,7 +519,7 @@ with sync_playwright() as pw:
     assert not any(item.url.endswith(("/data/model-evaluations.json", "/data/local-llm-catalog.json")) for item in requests)
 
     desktop.keyboard.press("Tab")
-    expect(desktop.get_by_role("link", name="Skip to Decision Lab")).to_be_focused()
+    expect(desktop.get_by_role("link", name="Skip to AI Project Cost Calculator")).to_be_focused()
     desktop.keyboard.press("Enter")
     assert desktop.evaluate("location.hash") == "#lab-main"
     desktop.evaluate("scrollTo(0, 0)")
@@ -687,16 +687,16 @@ with sync_playwright() as pw:
 
     nojs = browser.new_page(java_script_enabled=False)
     nojs.goto(origin + ROUTE)
-    for label in ("How the AI Decision Lab Works", "AI Project Cost Examples", "Pricing Sources and Calculation Methodology"):
+    for label in ("How the AI Project Cost Calculator Works", "AI Project Cost Examples", "Pricing Sources and Calculation Methodology"):
         expect(nojs.get_by_role("heading", name=label)).to_be_visible()
     expect(nojs.locator("#roi-example")).to_contain_text("60% first-year ROI")
-    nojs.get_by_text("Is AI Decision Lab free?").click()
+    nojs.get_by_text("Is AI Project Cost Calculator free?").click()
     expect(nojs.get_by_text("Yes. The tool is free", exact=False)).to_be_visible()
     expect(nojs.locator("#lab-loading")).to_be_hidden()
     assert nojs.locator("link[rel=canonical]").get_attribute("href") == CANONICAL
     assert len(json.loads(nojs.locator('script[type="application/ld+json"]').text_content())["@graph"]) == 2
     hrefs = {link.get_attribute("href") for link in nojs.locator("a[href^='/']").all()}
-    for href in hrefs | {"/sitemap.xml", "/api/v1/models.json", "/tools/ai-decision-lab/lab.mjs"}:
+    for href in hrefs | {"/sitemap.xml", "/api/v1/models.json", "/tools/ai-project-cost-calculator/lab.mjs"}:
         assert nojs.request.get(origin + href).ok, href
     sitemap = nojs.request.get(origin + "/sitemap.xml").text()
     assert f"<loc>{CANONICAL}</loc>" in sitemap

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
-import {baseline, makeNode, validate, decode, share, fromShare, csv, usePreset} from "../tools/ai-decision-lab/scenario.mjs";
-import {discovery, indexCatalog, quote, lifecycle, endpointOptions, pricing} from "../tools/ai-decision-lab/catalog.mjs";
-import {evidenceIndex, evaluationPlan, measured} from "../tools/ai-decision-lab/evidence.mjs";
-import {layout, simulate, retries} from "../tools/ai-decision-lab/graph.mjs";
-import {compute, localEstimate, optimize, routed, single, sensitivity, vramFinder, reviewCost, summarize} from "../tools/ai-decision-lab/economics.mjs";
+import {baseline, makeNode, validate, decode, share, fromShare, csv, usePreset} from "../tools/ai-project-cost-calculator/scenario.mjs";
+import {discovery, indexCatalog, quote, lifecycle, endpointOptions, pricing} from "../tools/ai-project-cost-calculator/catalog.mjs";
+import {evidenceIndex, evaluationPlan, measured} from "../tools/ai-project-cost-calculator/evidence.mjs";
+import {layout, simulate, retries} from "../tools/ai-project-cost-calculator/graph.mjs";
+import {compute, localEstimate, optimize, routed, single, sensitivity, vramFinder, reviewCost, summarize} from "../tools/ai-project-cost-calculator/economics.mjs";
 
 const require = createRequire(import.meta.url);
 const compare = require("../compare/decision-engine.js");
@@ -197,10 +197,10 @@ assert.equal(pricing.reviewDue(economy, today), false);
 console.log("PASS: canonical catalog, dated and regional pricing, hard gates, routing and enterprise economics, evidence, local VRAM, and scenario contracts.");
 
 const {restoreRecords, saveRecords, storageKey, backupKey, importScenario, worksheetFromQuery} =
-  await import("../tools/ai-decision-lab/storage.mjs");
-const {capacityKey, equivalentComparison} = await import("../tools/ai-decision-lab/local.mjs");
-const {workloadForNode, isSuitableNode} = await import("../tools/ai-decision-lab/economics.mjs");
-const {screenMeasured} = await import("../tools/ai-decision-lab/evidence.mjs");
+  await import("../tools/ai-project-cost-calculator/storage.mjs");
+const {capacityKey, equivalentComparison} = await import("../tools/ai-project-cost-calculator/local.mjs");
+const {workloadForNode, isSuitableNode} = await import("../tools/ai-project-cost-calculator/economics.mjs");
+const {screenMeasured} = await import("../tools/ai-project-cost-calculator/evidence.mjs");
 const pending = json("data/model-candidates/queue.json").candidates;
 const targets = ["gpt-6.2-astra", "gpt-6.2-sol", "claude-fable-5-2", "gemini-4-argon",
   "gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"];
@@ -405,9 +405,9 @@ near(invoice.monthlyValue, 2400);
 near(invoice.firstYear, 18000);
 near(invoice.payback, 3);
 near(invoice.roi, 60);
-console.log("PASS: four public Decision Lab worked examples.");
+console.log("PASS: four public AI Project Cost Calculator worked examples.");
 
-const {overlappingPaths} = await import("../tools/ai-decision-lab/graph.mjs");
+const {overlappingPaths} = await import("../tools/ai-project-cost-calculator/graph.mjs");
 const pdf = usePreset(base, "pdf");
 assert.ok(!pdf.required.includes("ocr"));
 assert.deepEqual(pdf.inputMedia, ["PDF"]);
@@ -428,7 +428,7 @@ const exclusive = [e("source", "hard"), e("hard", "review", "success"), e("hard"
 assert.deepEqual(overlappingPaths(run({...additive, edges: exclusive}).graph, exclusive), []);
 console.log("PASS: documented document workflows, canonical bounds, report precision and additive path diagnostics.");
 
-const {budgetTargets, costDrivers} = await import("../tools/ai-decision-lab/targets.mjs");
+const {budgetTargets, costDrivers} = await import("../tools/ai-project-cost-calculator/targets.mjs");
 const fixtureModel = (id, inputRate, outputRate) => synthetic(id, inputRate, {
   pricing: {standard: [{start: "2026-01-01", end: null, input: inputRate, output: outputRate}]}
 });
@@ -488,7 +488,7 @@ const fixedSelection = budgetTargets(autoResult, scenario => {
 assert.equal(fixedSelection.rows[0].target, 500);
 console.log("PASS: agreed budget boundaries, next-step failure, route normalization, locks, nonmonotonic and frozen selection safeguards.");
 
-const {scenarioDiff, roundedBridge} = await import("../tools/ai-decision-lab/diff.mjs");
+const {scenarioDiff, roundedBridge} = await import("../tools/ai-project-cost-calculator/diff.mjs");
 const scenarioB = {...fixture, name: "Scenario B",
   economics: {...fixture.economics, operations: 300, build: 8000, completion: .95, acceptance: .90, value: 1.50},
   nodes: [source, fixture.nodes[3], fixture.nodes[4]],
@@ -521,7 +521,7 @@ assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual)
 assert.ok(scenarioDiff(estimateA, hypothetical({...scenarioB, edges: [e("missing", "sonnet")]})).error);
 console.log("PASS: reconciled scenario bridge, midpoint decomposition, reversal, safe matching and malformed scenario rejection.");
 
-const {outcomeComparison, wilson95} = await import("../tools/ai-decision-lab/outcomes.mjs");
+const {outcomeComparison, wilson95} = await import("../tools/ai-project-cost-calculator/outcomes.mjs");
 const localFixture = single({...scenarioB, name: "Local comparison", deployment: "local", local: {
   ...scenarioB.local, artifact: artifacts[0].id, vram: 256, context: 16384, costsConfirmed: true,
   utilization: .25, throughput: .10, hosting: 258.35
@@ -577,9 +577,9 @@ assert.equal(localDiff.bridge.rows.length, 1);
 assert.equal(localDiff.bridge.rows[0].label, "Local hardware pool");
 assert.equal(scenarioDiff(hypothetical(dual), hypothetical(dual)).components.length, 0);
 
-const {sampleApplicability} = await import("../tools/ai-decision-lab/measurements.mjs");
-const {scenarioDisplayNames} = await import("../tools/ai-decision-lab/storage.mjs");
-const {num, usd} = await import("../tools/ai-decision-lab/dom.mjs");
+const {sampleApplicability} = await import("../tools/ai-project-cost-calculator/measurements.mjs");
+const {scenarioDisplayNames} = await import("../tools/ai-project-cost-calculator/storage.mjs");
+const {num, usd} = await import("../tools/ai-project-cost-calculator/dom.mjs");
 const opus = "claude-opus-5-5";
 const originalSampleScenario = single({...base, requests: 1000, budget: 500, economics: {
   ...base.economics, reviewRate: 1, reviewMinutes: 3, reviewHourly: 60

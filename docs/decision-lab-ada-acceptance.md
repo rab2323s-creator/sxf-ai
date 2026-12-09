@@ -2,7 +2,7 @@
 
 Use a clean browser profile or private window. The test only needs a read-only web preview. Use fake project data. Report the browser version, viewport, scenario name, billing date, steps, visible result and relevant export. Mark an expected result that you cannot verify as untested.
 
-The repository route is `/tools/ai-decision-lab/`. The owner can open the private Codex preview. For independent acceptance, use the review preview shared by the Product Owner. The local scenario workspace belongs to the preview origin and browser profile.
+The repository route is `/tools/ai-project-cost-calculator/`. The owner can open the private Codex preview. For independent acceptance, use the review preview shared by the Product Owner. The local scenario workspace belongs to the preview origin and browser profile.
 
 ## A1 · Document workflows and catalog visibility
 

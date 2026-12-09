@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the Decision Lab's mobile entry, workspace and report across engines."""
+"""Exercise the AI Project Cost Calculator's mobile entry, workspace and report across engines."""
 from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -26,7 +26,7 @@ def main(engine):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.clock.set_fixed_time(datetime(2026, 12, 4, tzinfo=timezone.utc))
-            assert page.goto(origin + "/tools/ai-decision-lab/").ok
+            assert page.goto(origin + "/tools/ai-project-cost-calculator/").ok
             page.get_by_role("button", name="Plan my project").click()
             expect(page.get_by_role("heading", name="Project requirements")).to_be_focused()
             expect(page.locator("#project")).to_be_in_viewport()

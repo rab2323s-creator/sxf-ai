@@ -445,7 +445,7 @@ function openRecovery() {
   button.disabled = raw === null;
   byId("restore-readable").disabled = raw === null;
   byId("restore-readable").onclick = () => restoreReadable(raw);
-  button.onclick = () => download("sxf-decision-lab-recovery.json", "application/json", raw);
+  button.onclick = () => download("sxf-ai-project-cost-calculator-recovery.json", "application/json", raw);
   byId("recovery-status").textContent = raw === null ? "No original recovery payload is available." :
     "The original payload is available as JSON. Valid scenarios are shown in your workspace.";
   byId("recovery-dialog").showModal();
@@ -547,7 +547,7 @@ function exportJson(s) {
 }
 function exportCsv(s, rows) {
   download("sxf-decision-report.csv", "text/csv;charset=utf-8", csv([
-    ["SXF AI Decision Lab", s.name], ["Format version", s.version], [],
+    ["SXF AI Project Cost Calculator", s.name], ["Format version", s.version], [],
     ["Decision factor", "Estimate or status"], ...rows.overview, [],
     ["Requirement", "Value"], ...rows.requirements, [],
     ["Cost", "USD"], ...rows.costs, [],
@@ -717,7 +717,7 @@ async function init() {
   } catch (error) {
     byId("workspace").setAttribute("aria-busy", "false");
     const errorPanel = loading.isConnected ? loading : byId("active-view");
-    errorPanel.replaceChildren(h("p", {}, "Decision Lab could not load the model catalog. Your saved scenarios remain in this browser."),
+    errorPanel.replaceChildren(h("p", {}, "AI Project Cost Calculator could not load the model catalog. Your saved scenarios remain in this browser."),
       h("button", {type: "button", class: "quiet", onclick: () => location.reload()}, "Retry loading"));
     console.error(error);
   }

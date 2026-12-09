@@ -163,7 +163,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/tools/", category_lastmod["Tools"]),
         sitemap_entry(f"{BASE_URL}/tools/ai-model-cost-calculator/", MODEL_PRICING_CATALOG["source_verified"]),
         sitemap_entry(f"{BASE_URL}/tools/local-llm-vram-finder/", generated_today),
-        sitemap_entry(f"{BASE_URL}/tools/ai-decision-lab/", "2026-12-04"),
+        sitemap_entry(f"{BASE_URL}/tools/ai-project-cost-calculator/", "2026-12-09"),
         sitemap_entry(f"{BASE_URL}/research/", category_lastmod["Research"]),
         sitemap_image_entry(f"{BASE_URL}/research/speech-to-text-benchmark/", "2026-12-07", f"{BASE_URL}/assets/og/speech-to-text-benchmark.webp", f"{BASE_URL}/research/speech-to-text-benchmark/images/accuracy.svg", f"{BASE_URL}/research/speech-to-text-benchmark/images/robustness.svg", f"{BASE_URL}/research/speech-to-text-benchmark/images/efficiency.svg"),
         sitemap_image_entry(f"{BASE_URL}/guides/best-speech-to-text-apis/", "2026-12-07", f"{BASE_URL}/assets/og/speech-to-text-benchmark.webp", f"{BASE_URL}/guides/best-speech-to-text-apis/images/decision.svg", f"{BASE_URL}/guides/best-speech-to-text-apis/images/latency.svg"),
