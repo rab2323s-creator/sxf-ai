@@ -53,6 +53,10 @@ jobs:
           python scripts/run_hallucination_model_eval.py --dry-run > /dev/null
           python -m py_compile scripts/run_hallucination_gemini_free.py
           python scripts/run_hallucination_gemini_free.py --dry-run > /dev/null
+      - name: Static tools directory, sitemap and deep-link integrity
+        run: |
+          node --check tools/directory.js
+          node scripts/build_tools_directory.mjs --check
       - name: Single generator entrypoint regression
         run: python tests/test_single_entrypoint.py
       - name: Generator definition regression
