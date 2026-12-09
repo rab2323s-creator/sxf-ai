@@ -24,7 +24,7 @@ const activeScenario = () => lab.scenarios[lab.active];
 const editState = new WeakMap();
 function activeState() {
   const scenario = activeScenario();
-  if (!editState.has(scenario)) editState.set(scenario, {invalid: new Map(), apiReference: "", removed: null});
+  if (!editState.has(scenario)) editState.set(scenario, {invalid: new Map(), apiReference: "", removed: null, locks: new Set(), targets: null});
   return editState.get(scenario);
 }
 const staleMessage = "Results are based on the last valid inputs. Correct the highlighted fields to recalculate.";
@@ -132,6 +132,7 @@ function replace(s, renderNow = true) {
   try {
     const state = activeState();
     lab.scenarios[lab.active] = validate(s);
+    state.targets = null;
     editState.set(s, state);
     status();
     if (renderNow) render();
@@ -224,6 +225,18 @@ function draw() {
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
     stale: activeState().invalid.size > 0,
+    decisions: activeState(),
+    setDecision: (key, value) => { activeState()[key] = value; render(); },
+    evaluateFrozen: item => compute(item, data.catalog, today, data.localCatalog, []),
+    tryTarget: (variant, label) => {
+      if (activeState().invalid.size) return;
+      try {
+        addScenario({...variant, worksheet: "", name: (s.name + " · " + label).slice(0, 80)});
+        render();
+        focusHeading();
+        status("Created a separate scenario. Save to retain it in this browser.");
+      } catch (error) { status(error.message); }
+    },
     removeComponent, undoComponent, canUndoComponent: Boolean(activeState().removed),
     apiReference: () => deploymentReference(s, result, activeState()),
     apiReferenceId: activeState().apiReference,
@@ -273,6 +286,14 @@ function draw() {
       " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View measurement")) : null;
   target.replaceChildren(...views[lab.view](ctx).flat(Infinity).filter(Boolean));
   if (changed) target.firstElementChild.after(changed);
+  if (lab.view === "requirements" && result.overBudget && !ctx.stale) target.firstElementChild.after(
+    h("div", {class: "notice"}, "Over budget by " + usd(result.total.monthly - s.budget) + ". ",
+      h("button", {type: "button", class: "quiet", onclick: () => {
+        navigate("scenarios");
+        const block = byId("decision-targets");
+        block.open = true;
+        block.querySelector("summary").focus();
+      }}, "Explore budget targets")));
   for (const id of kept) byId(id)?.setAttribute("open", "");
   showInvalidEdits(true);
   if (focus) byId(focus)?.focus({preventScroll: true});
@@ -425,7 +446,7 @@ function exportCsv(s, rows) {
       row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
-    ["Evaluation plan"], ...rows.evaluations
+    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows
   ]));
 }
 function openShare(s) {

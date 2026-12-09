@@ -1,3 +1,4 @@
+import {targetReportRows, targetSummary} from "./intelligence.mjs";
 import {evaluationPlan, measured} from "./evidence.mjs";
 import {cleanDisplayText, presets, priorities, edgeKinds} from "./scenario.mjs";
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
@@ -226,6 +227,7 @@ export function reportRows(ctx) {
       version: item.benchmark.version, configuration: item.row.model_configuration, measuredOn: item.row.observed_at,
       type: item.row.evidence_type, current: item.current, source: item.row.source_url
     }))),
+    budgetTargetRows: targetReportRows(ctx.decisions.targets),
     evaluations: evaluationPlan(s).map(item => [item])
   };
 }
@@ -289,6 +291,7 @@ export function report(ctx) {
         p("No current relevant independent evidence is registered."))),
     details("report-reasons", "Complete inclusion and exclusion log",
       table("Shortlist audit", ["Model", "Provider", "Decision", "Reasons"], r.candidates.map(item => item.slice(0, 4)))),
+    targetSummary(ctx.decisions.targets),
     section("Scenario comparison"),
     table("Scenario totals", ["Scenario", "Monthly", "Annual"], lab.scenarios.map((scenario, i) => {
       const current = i === lab.active;

@@ -425,3 +425,63 @@ assert.equal(overlappingPaths(additiveResult.graph, additive.edges)[0].extraCall
 const exclusive = [e("source", "hard"), e("hard", "review", "success"), e("hard", "review", "failure")];
 assert.deepEqual(overlappingPaths(run({...additive, edges: exclusive}).graph, exclusive), []);
 console.log("PASS: documented document workflows, canonical bounds, report precision and additive path diagnostics.");
+
+const {budgetTargets, costDrivers} = await import("../tools/ai-decision-lab/targets.mjs");
+const fixtureModel = (id, inputRate, outputRate) => synthetic(id, inputRate, {
+  pricing: {standard: [{start: "2026-01-01", end: null, input: inputRate, output: outputRate}]}
+});
+const hypothesis = indexCatalog({currency: "USD", models: [fixtureModel("haiku", .10, .50), fixtureModel("sonnet", 2, 10)]});
+const fixture = {...usePreset(base, "support"), requests: 50000, budget: 500,
+  nodes: [source, {...makeNode("router", "router"), fee: .0002},
+    {...makeNode("haiku", "model", "haiku"), failure: .08, retries: 1, label: "Haiku"},
+    {...makeNode("sonnet", "model", "sonnet"), failure: .1, label: "Sonnet"},
+    {...makeNode("review", "review"), minutes: 4, hourly: 30}],
+  edges: [e("source", "router"), e("router", "haiku", "route", .8), e("router", "sonnet", "route", .2),
+    e("haiku", "sonnet", "failure"), e("sonnet", "review", "failure")]};
+const hypothetical = (scenario, shortlist = []) => compute(scenario, hypothesis, today, artifacts, shortlist);
+const estimateA = hypothetical(fixture);
+near(estimateA.total.monthly, 2125.7632);
+for (const [id, calls, cost] of [["router", 50000, 10], ["haiku", 43200, 11.232],
+  ["sonnet", 10256, 53.3312], ["review", 1025.6, 2051.20]]) {
+  const actual = estimateA.graph.rows.find(row => row.id === id);
+  near(actual.calls, calls);
+  near(actual.monthly, cost);
+}
+const analysis = budgetTargets(estimateA, hypothetical);
+const target = id => analysis.rows.find(item => item.id === id);
+near(analysis.excess, 1625.7632);
+near(target("requests").target, 11760);
+near(target("minutes-review").target, .82);
+near(target("failure-sonnet").target, .0207);
+near(target("route-router").target, .0403);
+assert.equal(target("failure-haiku").state, "unreachable");
+near(hypothetical({...fixture, nodes: fixture.nodes.map(node => node.id === "haiku" ? {...node, failure: 0} : node)}).total.monthly, 2072.4);
+near(costDrivers(estimateA)[0][1], 2051.2);
+for (const [id, step] of [["requests", 1], ["minutes-review", .01], ["failure-sonnet", .0001], ["route-router", .0001]]) {
+  const row = target(id);
+  assert.ok(hypothetical(row.scenario).total.monthly <= 500);
+  const next = structuredClone(row.scenario);
+  if (id === "requests") next.requests += step;
+  if (id === "minutes-review") next.nodes.find(n => n.id === "review").minutes += step;
+  if (id === "failure-sonnet") next.nodes.find(n => n.id === "sonnet").failure += step;
+  if (id === "route-router") {
+    next.edges.find(edge => edge.kind === "route" && edge.to === "sonnet").share += step;
+    next.edges.find(edge => edge.kind === "route" && edge.to === "haiku").share -= step;
+  }
+  assert.ok(hypothetical(next).total.monthly > 500, id);
+}
+assert.equal(budgetTargets(estimateA, hypothetical, new Set(["requests"])).rows[0].state, "skipped");
+assert.ok(budgetTargets(hypothetical({...fixture, economics: {...fixture.economics, operations: 600}}),
+  hypothetical).rows.every(row => row.state === "unreachable"));
+assert.equal(budgetTargets(hypothetical({...fixture, nodes: fixture.nodes.map(node =>
+  node.id === "haiku" ? {...node, modelId: "unknown"} : node)}), hypothetical).state, "invalid");
+const nonmonotone = {...fixture, edges: [...fixture.edges, e("haiku", "review", "success")]};
+assert.equal(budgetTargets(hypothetical(nonmonotone), hypothetical).rows.find(row => row.id === "failure-haiku").state, "unknown");
+const autoTask = {...task, requests: 50000, budget: 1};
+const autoResult = hypothetical(autoTask, [{model: hypothesis.byId.get("sonnet"), quote: {ok: true}}]);
+const fixedSelection = budgetTargets(autoResult, scenario => {
+  assert.equal(scenario.nodes[1].modelId, "sonnet");
+  return hypothetical(scenario);
+});
+assert.equal(fixedSelection.rows[0].target, 500);
+console.log("PASS: agreed budget boundaries, next-step failure, route normalization, locks, nonmonotonic and frozen selection safeguards.");

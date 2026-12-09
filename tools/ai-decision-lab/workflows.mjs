@@ -1,3 +1,4 @@
+import {targetPanel} from "./intelligence.mjs";
 import {overlappingPaths} from "./graph.mjs";
 import {screenMeasured} from "./evidence.mjs";
 import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges, maxRetries} from "./scenario.mjs";
@@ -308,6 +309,7 @@ export function scenarios(ctx) {
       p("Per request " + usd(result.total.perRequest) + " · per completed task " + usd(result.total.costPerCompleted) +
         " · projected first-year ROI " + (result.total.roi === null ? "unavailable" : num(result.total.roi) + "%") +
         " · first-year break-even workload " + num(result.total.breakEvenRequests === null ? null : Math.ceil(result.total.breakEvenRequests)) + " requests/month.")) : null,
+    targetPanel(ctx),
     section("Sensitivity analysis", "Hypothetical changes applied to the active workflow."),
     fields(select("sensitivity", "Change one assumption", Object.entries(sensitivityOptions), metric,
       value => ctx.preference("sensitivity", "measure", value)),
