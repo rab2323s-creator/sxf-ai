@@ -8,6 +8,7 @@
   color-scheme: dark;
 }
 .lab-page [hidden] { display: none !important; }
+.lab-page .skip-link:not(:focus) { clip-path: inset(50%); }
 .lab-page a:focus-visible, .lab-page button:focus-visible, .lab-page input:focus-visible,
 .lab-page select:focus-visible, .lab-page textarea:focus-visible, .lab-page summary:focus-visible {
   outline: 2px solid var(--lab-accent);
