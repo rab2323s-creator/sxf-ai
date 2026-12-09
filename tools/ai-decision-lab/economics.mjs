@@ -2,8 +2,9 @@ import "../../assets/project-economics.js";
 import {localEstimate} from "./local.mjs";
 export {localEstimate, vramFinder} from "./local.mjs";
 import {makeNode, modelTypes, types} from "./scenario.mjs";
-import {lifecycle, quote} from "./catalog.mjs";
+import {dimensions, endpointOptions, lifecycle, quote} from "./catalog.mjs";
 import {simulate} from "./graph.mjs";
+import {evaluationFingerprint, sampleApplicability} from "./measurements.mjs";
 
 export const {reviewCost, summarize} = globalThis.SXFProjectEconomics;
 function nodeQuote(s, node, catalog, today, local) {
@@ -19,7 +20,7 @@ function nodeQuote(s, node, catalog, today, local) {
   if (contract.redirected) return {ok: false, message: "This identifier redirects to " + contract.redirected.target_id + ". Choose a documented billing contract for the target."};
   if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) return {ok: false, message: "Enable historical records to model this catalog entry."};
   if (!node.custom && !isSuitableNode(node.type, model, s))
-    return {ok: false, message: "The model has no documented fit for this node type. Choose a matching model or configure an explicit workload override."};
+    return {ok: false, message: "The catalog does not verify this model for the component task, modalities and billing. Choose a compatible model, or use a custom workload with independently verified settings."};
   const w = workloadForNode(s, node, model);
   const cost = quote(model, w, today, s.priceFactor);
   if (cost.ok && cost.reviewRequired && s.verifiedOnly) return {ok: false, message: "Pricing requires model-specific reverification."};
@@ -63,8 +64,28 @@ export function isSuitableNode(type, model, scenario) {
   if (!Object.hasOwn(modelTypes, type) || type === "local") return true;
   if (!generation || modelTypes[type] && !capabilities.includes(modelTypes[type])) return false;
   if (type === "vision") return input.includes("image");
+  if (type === "reasoning") {
+    const requiredInput = scenario?.inputMedia || [];
+    const requiredOutput = scenario?.outputMedia || [];
+    return input.length > 0 && requiredInput.every(value => input.includes(value.toLowerCase())) &&
+      requiredOutput.every(value => output.includes(value.toLowerCase()));
+  }
   const requiresPdf = scenario?.project === "pdf" && scenario.inputMedia.includes("PDF");
   return requiresPdf ? input.includes("pdf") : input.some(value => ["text", "code", "pdf"].includes(value));
+}
+
+function measuredWorkload(s, node, catalog) {
+  const model = catalog.byId.get(node.modelId);
+  if (!model?.access?.official_api || lifecycle(model, s.workload.date).redirected) return null;
+  const w = workloadForNode(s, node, model);
+  const endpoints = endpointOptions(model, w.date, w.tier).filter(endpoint =>
+    (!w.scope || endpoint.scope === w.scope) && (!w.region || endpoint.region === w.region));
+  const scope = endpoints.length === 1 ? endpoints[0] : w;
+  const available = dimensions(model);
+  const dimension = w.dimension || (available.length === 1 ? available[0].id : "");
+  const tokens = model.pricing_basis?.meter === "tokens" && !w.dimension;
+  return [w.tier, scope.scope, scope.region, ...(tokens ? [w.input, w.cached, w.cacheWrite,
+    w.cacheWrite ? w.cacheKind : "", w.output] : [model.pricing_basis?.meter, dimension, w.units])];
 }
 
 export function compute(s, catalog, today, localCatalog, shortlist) {
@@ -86,7 +107,7 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
     if (localRows.length) local = localEstimate(using, localCatalog,
       localRows.reduce((total, row) => total + row.calls, 0), localRows.map(row => row.node), catalog);
   } catch (error) {
-    return {ok: false, error: error.message, auto, local, scenario: using};
+    return {ok: false, error: error.message, auto, local, scenario: using, evaluationFingerprint: () => null};
   }
   const graphReview = graph.rows.reduce((total, row) => total + row.review, 0);
   const reviewConflict = projectReview > 0 && graphReview > 0 && e.reviewLayers === "unconfirmed";
@@ -97,8 +118,11 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
   const only = graph.rows.length === 2 ? graph.rows.find(row => row.id !== "source" && row.reach === 1) : null;
   const modeledCompletion = only && Object.hasOwn(modelTypes, only.node.type) ?
     1 - only.terminalFailure : null;
-  const completion = e.completion ?? modeledCompletion;
-  const completionMismatch = e.completion !== null && modeledCompletion !== null &&
+  const fingerprint = () => evaluationFingerprint(using, graph, node => measuredWorkload(using, node, catalog));
+  const sample = s.measurements.useForEstimate ? sampleApplicability(s, fingerprint()) : null;
+  const completion = sample?.usedForEstimate ? sample.rates.completion : e.completion ?? modeledCompletion;
+  const acceptance = sample?.usedForEstimate ? sample.rates.acceptance : e.acceptance;
+  const completionMismatch = !sample?.usedForEstimate && e.completion !== null && modeledCompletion !== null &&
     Math.abs(e.completion - modeledCompletion) > 0.0001;
   const failures = graph.rows.filter(row => !row.api.ok).map(row =>
     (row.node.label || types[row.node.type]) + " [" + row.id + "]" +
@@ -108,10 +132,10 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
   if (reviewConflict) failures.push("Graph and project-wide review are both active. Choose which review layers to charge in Scenarios.");
   const total = graph.complete && !failures.length ? summarize({
     requests: s.requests, variable: graph.variable + review, fixed, implementation: e.build,
-    completion, acceptance: e.acceptance, valuePerAccepted: hasLocal && !local.feasible ? null : e.value
+    completion, acceptance, valuePerAccepted: hasLocal && !local.feasible ? null : e.value
   }) : null;
   return {ok: total !== null, error: failures.length ? failures.join(" ") : null,
-    auto, scenario: using, local, hasLocal, noCapacity: hasLocal && !local.feasible,
+    auto, scenario: using, evaluationFingerprint: fingerprint, local, hasLocal, noCapacity: hasLocal && !local.feasible,
     reviewConflict, graph, review, graphReview, projectReview, modeledCompletion, completionMismatch, fixed, localFixed, total,
     knownMonthly: graph.knownSubtotal + review + fixed,
     overBudget: s.budget !== null && total !== null && total.monthly > s.budget};
@@ -178,6 +202,8 @@ export function optimize(s, shortlist, catalog, today, localCatalog, settings) {
 }
 
 export function sensitivity(s, result, measure, end, computeVariant) {
+  const sample = measure === "acceptance" && s.measurements.useForEstimate ?
+    sampleApplicability(s, result.evaluationFingerprint?.()) : null;
   return Array.from({length: 5}, (_, i) => {
     const weight = i / 4;
     const variant = structuredClone(result.scenario || s);
@@ -193,6 +219,10 @@ export function sensitivity(s, result, measure, end, computeVariant) {
       variant.workload.date = value;
     } else if (measure === "acceptance") {
       value = weight;
+      if (sample?.usedForEstimate) {
+        variant.measurements.useForEstimate = false;
+        variant.economics.completion = sample.rates.completion;
+      }
       variant.economics.acceptance = weight;
     } else if (measure === "price") {
       value = 1 + (end - 1) * weight;

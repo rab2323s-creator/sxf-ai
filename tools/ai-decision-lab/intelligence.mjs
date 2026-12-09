@@ -48,6 +48,7 @@ export function targetPanel(ctx) {
       })))) : null,
     btn("Calculate budget targets", () => ctx.setDecision("targets", budgetTargets(result, ctx.evaluateFrozen, decisions.locks)),
       {id: "calculate-targets", "data-requires-valid": true, disabled: ctx.stale}),
+    ctx.lab.scenarios.length >= scenarioLimit ? p("The workspace has " + scenarioLimit + " scenarios. Remove one to try a new alternative.") : null,
     targetSummary(analysis, row => row.state === "reachable" ? btn("Try as new scenario", () =>
       ctx.tryTarget(row.scenario, row.label), {id: "try-" + row.id, "aria-label": "Try as new scenario for " + row.label,
         "data-requires-valid": true, disabled: ctx.stale || ctx.lab.scenarios.length >= scenarioLimit}) : null));
@@ -57,10 +58,16 @@ const displayValue = (value, key) => {
   if (value == null || value === "") return "Unspecified";
   if (Array.isArray(value)) return value.join(", ") || "None";
   if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (typeof value !== "number") return value;
+  if (typeof value !== "number") return ({
+    reviewLayers: {unconfirmed: "Awaiting scope selection", both: "Graph and project-wide", graph: "Graph review only", project: "Project-wide review only"},
+    deployment: {api: "Managed API", local: "Self-hosted or local", either: "Either deployment"},
+    workload: {chat: "Text", vision: "Vision", coding: "Coding"},
+    cacheKind: {cache_write: "Cache write", cache_write_5m: "5-minute cache write", cache_write_1h: "1-hour cache write",
+      cache_write_12h: "12-hour cache write", explicit_cache_creation: "Explicit cache creation"}
+  }[key]?.[value]) || value;
   return ["reviewRate", "completion", "acceptance", "utilization", "failure"].includes(key) ? percent(value) : num(value);
 };
-const signedUSD = value => value > 0 ? "+" + usd(value) : usd(value);
+const signedUSD = value => value >= .0000005 ? "+" + usd(value) : usd(value);
 
 function diffRows(diff) {
   return [
@@ -76,6 +83,7 @@ export function diffReportRows(diff) {
     ["Status", diff.error || "Evaluated"], ["Pricing date (UTC)", ...diff.sides.map(side => side.pricingDate)],
     ["Catalog snapshot", ...diff.sides.map(side => side.catalogDate)],
     ["Local measurement and feasibility", ...diff.sides.map(side => side.localState + " · " + side.localFeasibility)],
+    ["Recorded sample applicability", ...diff.sides.map(side => side.sampleState)],
     ["Completion rate", ...diff.sides.map(side => side.completion)],
     ["Conditional acceptance", ...diff.sides.map(side => side.conditionalAcceptance)],
     ...diff.warnings.map(value => ["Comparison note", value]), [],
@@ -92,12 +100,14 @@ export function diffReportRows(diff) {
 
 export function diffSummary(diff) {
   if (!diff) return null;
-  const largest = diff.bridge?.rows.reduce((best, row) => !best || Math.abs(row.delta) > Math.abs(best.delta) ? row : best, null);
+  const bridge = diff.bridge?.rows;
+  const largest = bridge?.some(row => row.state === "Ambiguous") ? null :
+    bridge?.reduce((best, row) => !best || Math.abs(row.delta) > Math.abs(best.delta) ? row : best, null);
   const assumptions = rows => rows.map(row =>
     [row.group, row.label, displayValue(row.before, row.key), displayValue(row.after, row.key)]);
   return box(h("h3", {}, "Scenario difference"), p(diff.sides[0].name + " → " + diff.sides[1].name),
-    table("Pricing and measurement basis", ["Scenario", "Pricing date (UTC)", "Catalog snapshot", "Local measurement", "Local feasibility"],
-      diff.sides.map(side => [side.name, side.pricingDate, side.catalogDate, side.localState, side.localFeasibility])),
+    table("Pricing and measurement basis", ["Scenario", "Pricing date (UTC)", "Catalog snapshot", "Local measurement", "Local feasibility", "Recorded sample"],
+      diff.sides.map(side => [side.name, side.pricingDate, side.catalogDate, side.localState, side.localFeasibility, side.sampleState])),
     h("ul", {class: "stat-list"}, diff.warnings.map(warning => h("li", {}, warning))),
     diff.error ? p(diff.error) : [
       table("Ownership differences", ["Cost", "Change from A to B"], diffRows(diff).map(([label, amount]) => [label, signedUSD(roundBridgeAmount(amount))])),
@@ -119,8 +129,8 @@ export function diffSummary(diff) {
 
 export function comparisonPanel(ctx) {
   if (ctx.lab.scenarios.length < 2) return p("Create or import a second scenario to explain a difference.");
-  const {pair, scenarios} = ctx.lab;
-  const options = scenarios.map((scenario, i) => [String(i), scenario.name + " (" + (i + 1) + ")"]);
+  const {pair} = ctx.lab;
+  const options = ctx.scenarioLabels.map((label, i) => [String(i), label]);
   return details("comparison-options", "Explain scenario differences",
     fields(
       select("comparison-a", "Scenario A", options, String(pair.a), value => ctx.setPair("a", Number(value))),

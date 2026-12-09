@@ -1,3 +1,4 @@
+import {sampleApplicability, sampleLabels} from "./measurements.mjs";
 import {edgeKinds, presets, types} from "./scenario.mjs";
 
 const componentName = node => node?.label || types[node?.type] || "Missing component";
@@ -110,7 +111,7 @@ function costBridge(a, b, pairs, monthly) {
 }
 
 // Symmetric cent rounding plus a visible residual keeps displayed rows additive.
-const cents = value => Math.sign(value) * Math.round(Math.abs(value) * 100);
+const cents = value => Math.sign(value) * Math.round(Math.abs(value) * 100) || 0;
 export const roundBridgeAmount = value => cents(value) / 100;
 
 export function roundedBridge(rows, total) {
@@ -129,7 +130,7 @@ export function scenarioDiff(a, b, {lineageA, lineageB, catalogDate} = {}) {
     ...changedFields("Billing workload", before.workload, after.workload),
     ...changedFields("Economics and outcomes", before.economics, after.economics),
     ...changedFields("Local deployment", before.local, after.local, ["capacityKey"]),
-    ...changedFields("Measured outcomes", before.measurements, after.measurements)
+    ...changedFields("Measured outcomes", before.measurements, after.measurements, ["fingerprint", "useForEstimate"])
   ].map(row => row.key === "project" ? {...row, before: presets[row.before]?.label, after: presets[row.after]?.label} : row);
   const components = pairs.flatMap(({a: x, b: y, state}) => {
     const label = componentName(y || x);
@@ -137,14 +138,18 @@ export function scenarioDiff(a, b, {lineageA, lineageB, catalogDate} = {}) {
     return !x || !y || changes.length ? [{label, from: x?.id, to: y?.id,
       state: state === "Matched" ? "Modified" : state, changes}] : [];
   });
-  const sides = [a, b].map(result => ({
-    name: result.scenario.name, pricingDate: result.scenario.workload.date, catalogDate,
-    localState: result.local?.measurement?.state ?? "unavailable",
-    localFeasibility: result.hasLocal ? result.local?.feasible ? "Verified" :
-      result.local?.capacityFits === false ? "Insufficient" : "Unverified" : "No active local stage",
-    completion: result.scenario.economics.completion ?? result.modeledCompletion,
-    conditionalAcceptance: result.scenario.economics.acceptance
-  }));
+  const sides = [a, b].map(result => {
+    const sample = sampleApplicability(result.scenario, result.evaluationFingerprint?.());
+    return {
+      name: result.scenario.name, pricingDate: result.scenario.workload.date, catalogDate,
+      localState: {unavailable: "Unavailable", changed: "Configuration changed", valid: "Applicable"}[result.local?.measurement?.state] || "Unavailable",
+      sampleState: sampleLabels[sample.state],
+      localFeasibility: result.hasLocal ? result.local?.feasible ? "Verified" :
+        result.local?.capacityFits === false ? "Insufficient" : "Unverified" : "No active local stage",
+      completion: sample.usedForEstimate ? sample.rates.completion : result.scenario.economics.completion ?? result.modeledCompletion,
+      conditionalAcceptance: sample.usedForEstimate ? sample.rates.acceptance : result.scenario.economics.acceptance
+    };
+  });
   const warnings = ["Both scenarios are recalculated using available catalog records and their configured pricing dates."];
   if (sides[0].pricingDate !== sides[1].pricingDate) warnings.push("The pricing dates differ.");
   if (a.noCapacity || b.noCapacity) warnings.push("Local pool costs are illustrative until costs and measured capacity are confirmed.");

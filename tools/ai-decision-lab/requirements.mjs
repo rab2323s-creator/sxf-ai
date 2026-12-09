@@ -157,6 +157,7 @@ export function requirements(ctx) {
     p("Coverage includes published catalog records. Models and rates awaiting verification or editorial approval are outside these estimates."),
     comparison,
     !found.eligible.length ? box(p("No model meets all current requirements. A model can have several blocking reasons."),
+      p("Presets set the initial input, output and billing requirements. Use Advanced lab to change incompatible combinations."),
       table("Most frequent screening blockers", ["Constraint", "Models"], screeningBlockers(found.rows)),
       btn("Inspect or change filters", () => {
         tuning.open = true;

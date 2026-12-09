@@ -110,11 +110,11 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
     for (const [direction, required] of [["input", s.inputMedia], ["output", s.outputMedia]]) {
       const known = model.modalities?.[direction];
       for (const item of required) {
-        if (!Array.isArray(known) || known.length === 0) uncertain.push("Missing " + direction + " modality evidence: " + item);
-        else if (!known.some(value => normal(value) === normal(item))) {
-          if (item === "PDF") uncertain.push("PDF " + direction + " capability is undocumented");
-          else excluded.push("Published " + direction + " modalities exclude " + item);
-        }
+        const supported = Array.isArray(known) && known.some(value => normal(value) === normal(item));
+        if (supported) continue;
+        if (item === "PDF") uncertain.push("PDF " + direction + " support has not been verified in this catalog");
+        else if (!Array.isArray(known) || known.length === 0) uncertain.push("Missing " + direction + " modality evidence: " + item);
+        else excluded.push("Published " + direction + " modalities exclude " + item);
       }
     }
     const tokenModel = model.pricing_basis?.meter === "tokens";

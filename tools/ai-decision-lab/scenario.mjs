@@ -101,6 +101,26 @@ const measurementChecks = {
   input: optional(wholeTokens), output: optional(wholeTokens), cost: optional(money), notes: string(1000)
 };
 
+export const emptyMeasurements = () => ({
+  tested: null, completed: null, accepted: null, latency: null, input: null, output: null, cost: null, notes: ""
+});
+
+export function validateMeasurements(measurements) {
+  const {fingerprint = null, useForEstimate = false, ...values} = measurements || {};
+  checked(values, measurementChecks, "measurement");
+  if (!(fingerprint === null || string(20000)(fingerprint) && fingerprint.startsWith("sxf-evaluation-v1:")) ||
+      !boolean(useForEstimate) || useForEstimate && fingerprint === null)
+    throw Error("Invalid measurement provenance.");
+  const {tested, completed, accepted} = values;
+  if ((completed !== null && tested !== null && completed > tested) ||
+      (accepted !== null && completed !== null && accepted > completed) ||
+      (accepted !== null && tested !== null && accepted > tested))
+    throw Error("Measured counts must satisfy accepted ≤ completed ≤ tested.");
+  if (fingerprint !== null && (!(tested > 0) || completed === null || accepted === null))
+    throw Error("Recorded measurements require tested, completed and accepted counts.");
+  return measurements;
+}
+
 export function validate(s) {
   checked(s, {
     version: value => value === version, name: string(80), worksheet: string(100), nativeContract: string(360), project: enumeration(Object.keys(presets)), priority: enumeration(Object.keys(priorities)),
@@ -113,7 +133,7 @@ export function validate(s) {
     workload: value => Boolean(checked(value, workloadChecks, "workload")),
     economics: value => Boolean(checked(value, economicsChecks, "economics")),
     local: value => Boolean(checked(value, localChecks, "local deployment")),
-    measurements: value => Boolean(checked(value, measurementChecks, "measurement")),
+    measurements: value => Boolean(validateMeasurements(value)),
     nodes: value => Array.isArray(value) && value.length >= 1 && value.length <= maxNodes &&
       value.every(node => checked(node, nodeChecks, "component")),
     edges: value => Array.isArray(value) && value.length <= maxEdges && value.every(edge => checked(edge, {
@@ -122,12 +142,6 @@ export function validate(s) {
   }, "scenario");
   if (s.local.devices < 1 || s.local.throughput === 0) throw Error("Enter a positive device count and measured capacity, or leave capacity blank.");
   if (s.local.months < 1) throw Error("Hardware amortization needs a positive number of months.");
-  const {tested, completed, accepted} = s.measurements;
-  if ((completed !== null && tested !== null && completed > tested) ||
-      (accepted !== null && completed !== null && accepted > completed) ||
-      (accepted !== null && tested !== null && accepted > tested)) {
-    throw Error("Measured counts must satisfy accepted ≤ completed ≤ tested.");
-  }
   for (const item of [s.workload, ...s.nodes.filter(node => node.custom)]) {
     if (item.input + item.cached + item.cacheWrite > 10_000_000) throw Error("Total input cannot exceed 10 million tokens.");
   }
@@ -163,7 +177,7 @@ export function baseline(today, name = "Baseline") {
     local: {artifact: "", vram: 24, context: 4096, workload: "chat", acquisition: 0, months: 36,
       idleWatts: 0, activeWatts: 0, powerPrice: 0, utilization: 0, hosting: 0, maintenance: 0, operations: 0,
       deviceHosting: 0, devices: 1, throughput: null, capacityKey: "", runtime: "", costsConfirmed: false},
-    measurements: {tested: null, completed: null, accepted: null, latency: null, input: null, output: null, cost: null, notes: ""},
+    measurements: emptyMeasurements(),
     nodes: [makeNode("source", "source")], edges: []
   }, "general");
 }
@@ -173,13 +187,14 @@ export function migrate(item) {
   if (item?.version !== 1) return validate(item);
   const oldKeys = item.local && item.economics && Array.isArray(item.nodes);
   if (!oldKeys) throw Error("The version 1 scenario is incomplete.");
+  const {fingerprint: omittedFingerprint, useForEstimate: omittedUse, ...measurements} = item.measurements || {};
   return validate({
     ...item, version, name: typeof item.name === "string" ? cleanDisplayText(item.name) : item.name,
     worksheet: "", nativeContract: "",
     local: {...item.local, deviceHosting: 0, devices: 1, throughput: null, capacityKey: "", runtime: "", costsConfirmed: false},
     economics: {...item.economics, reviewLayers: "unconfirmed"},
     nodes: item.nodes.map(node => ({...node, label: typeof node?.label === "string" ? cleanDisplayText(node.label) : node?.label})),
-    measurements: {...item.measurements, notes: typeof item.measurements?.notes === "string" ? cleanDisplayText(item.measurements.notes) : item.measurements?.notes}
+    measurements: {...measurements, notes: typeof item.measurements?.notes === "string" ? cleanDisplayText(item.measurements.notes) : item.measurements?.notes}
   });
 }
 

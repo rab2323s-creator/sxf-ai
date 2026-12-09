@@ -1,6 +1,7 @@
 import {targetReportRows, targetSummary, diffReportRows, diffSummary, outcomeReportRows, outcomeSummary} from "./intelligence.mjs";
-import {evaluationPlan, measured} from "./evidence.mjs";
-import {cleanDisplayText, presets, priorities, edgeKinds} from "./scenario.mjs";
+import {evaluationPlan} from "./evidence.mjs";
+import {sampleApplicability} from "./measurements.mjs";
+import {cleanDisplayText, presets, priorities, edgeKinds, emptyMeasurements} from "./scenario.mjs";
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
 import {equivalentComparison, localEstimate} from "./local.mjs";
 import {contractNotes, deploymentLabels, modelLabel, modelOptions} from "./requirements.mjs";
@@ -20,7 +21,12 @@ export function deployment(ctx) {
   const localDirect = localEstimate(single(s, "", "local"), localCatalog);
   const comparison = equivalentComparison(s, cloud, localDirect);
   const measurement = local.measurement;
-  const showSetting = value => Array.isArray(value) ? value.join(", ") || "None" : String(value ?? "Unspecified") || "Unspecified";
+  const showSetting = (label, value) => {
+    if (label === "Artifact") return localCatalog?.find(item => item.id === value)?.name || (value ? "Previously selected artifact" : "Unspecified");
+    if (label === "Project workflow") return presets[value]?.label || "Unspecified";
+    if (label === "Runtime workload") return {chat: "Text", coding: "Coding", vision: "Vision"}[value] || "Unspecified";
+    return Array.isArray(value) ? value.join(", ") || "None" : String(value ?? "Unspecified") || "Unspecified";
+  };
   const capacityLabel = local.capacityFits === null ? "Capacity unverified" : local.capacityFits ? "Measured pool capacity meets this volume" : "Measured pool capacity is insufficient";
   return [title("Cloud and local deployment", "Set an artifact and its measured capacity. Compare equivalent single-invocation deployments separately from your active graph."),
     localCatalog === null ? p(ctx.localError || "Loading the Local LLM VRAM Finder catalog…") : null,
@@ -54,12 +60,12 @@ export function deployment(ctx) {
     measurement.state === "changed" && measurement.fields.length ?
       details("local-measurement-original", "Original measured configuration",
         table("Measurement configuration", ["Setting", "Measured", "Current"], measurement.fields.map(field =>
-          [field.label + (field.changed ? " · changed" : ""), showSetting(field.recorded), showSetting(field.current)]))) : null,
+          [field.label + (field.changed ? " · changed" : ""), showSetting(field.label, field.recorded), showSetting(field.label, field.current)]))) : null,
     measurement.state === "changed" && !measurement.fields.length ? p("The original configuration could not be decoded.") : null,
     !local.compatible ? p("Deployment compatibility unverified. Confirm the artifact, runtime workload, memory and context.") : null,
     box(h("h3", {}, capacityLabel), p(num(local.invocations) + " expected local invocations/month · " +
       num(local.requiredRate) + " required invocations/active second · " + num(local.requiredDevices) +
-      " minimum devices if measured throughput scales linearly."),
+      (local.requiredDevices === 1 ? " minimum device" : " minimum devices") + " if measured throughput scales linearly."),
       local.requiredDevices > 0 && local.requiredDevices <= 100000 && local.requiredDevices !== setting.devices ?
         btn("Set pool to " + num(local.requiredDevices) + " devices", () => set("devices")(local.requiredDevices)) : null),
     section("Local cost assumptions", "A month uses 730 hours. Acquisition, energy and device hosting scale per device. Shared expenses are charged once."),
@@ -72,7 +78,7 @@ export function deployment(ctx) {
       check("local-costsConfirmed", "Confirm these costs, including any explicit zeros", setting.costsConfirmed, set("costsConfirmed"))),
     section("Equivalent deployment costs", "One invocation per request in each alternative. Common infrastructure and review are charged to both."),
     select("deployment-api-reference", "API comparison reference",
-      modelOptions(catalog.models.filter(model => model.access?.official_api), "Use workflow or shortlist reference"),
+      modelOptions(ctx.apiReferenceOptions(), "Use workflow or shortlist reference"),
       ctx.apiReferenceId, ctx.setApiReference, "This selection applies only to the deployment comparison during this session."),
     p(api.model ? api.basis + " · " + modelLabel(api.model) + " · " + (cloud?.graph?.rows.find(row => row.id === "primary")?.api.label || "quote unavailable") :
       api.basis),
@@ -94,8 +100,12 @@ export function deployment(ctx) {
     ]),
     s.budget !== null ? p("Monthly budget " + usd(s.budget) + (comparison.localTotal !== null ?
       " · local total " + (comparison.localTotal <= s.budget ? "within budget" : "over budget") : " · local financial feasibility unverified") + ".") : null,
-    p(comparison.breakEven === null ? "Break-even unavailable without comparable quotes, confirmed costs and sufficient measured capacity." :
-      "Break-even within the configured pool capacity at " + num(comparison.breakEven) + " requests/month, at unchanged utilization and rates."),
+    p(comparison.crossover === "tie" ? "Both inference costs are zero. The modeled deployments tie at every positive volume within the pool capacity." :
+      comparison.crossover === "api-zero" ? "API inference is free and the pool has a positive fixed cost. There is no crossover." :
+      comparison.crossover === "local-zero" ? "The measured zero-cost pool is less expensive from the first request, within its capacity." :
+      comparison.breakEven === null ? "Break-even unavailable without comparable quotes, confirmed costs and sufficient measured capacity." :
+      "Break-even within the configured pool capacity at " + num(comparison.breakEven) +
+        (comparison.breakEven === 1 ? " request/month" : " requests/month") + ", at unchanged utilization and rates."),
     p("Active workflow recurring estimate " + usd(result.total?.monthly) + (result.noCapacity ? " · illustrative local capacity." : ".")),
     btn("Use local deployment in workflow", () => {
       if (ctx.replaceWorkflow(single(s, "", "local"))) ctx.navigate("architecture");
@@ -110,8 +120,10 @@ function modelEvidence(item) {
     [item.benchmark.name, item.benchmark.version].filter(Boolean).join(" · "),
     row.evidence_type === "independent" ? "Independent" : "Provider-reported",
     row.observed_at,
-    [settings || "Configuration unavailable", h("small", {}, item.current ? "Current registered observation" : item.sourceAvailable ? "Archived observation" : "Observation source unavailable"),
-      item.relevant ? h("small", {}, item.relevant) : null],
+    [settings || "Configuration unavailable", h("small", {}, !item.sourceAvailable ? "Observation source unavailable" : item.latestRegistered ? "Latest observation in the SXF registry" : "Earlier observation in the SXF registry"),
+      h("small", {}, item.methodologyArchived ? "Benchmark methodology archived in the registry" :
+        item.benchmark.status === "under-review" ? "Benchmark methodology under review" :
+          "Methodology version as recorded by SXF"), item.relevant ? h("small", {}, item.relevant) : null],
     [item.sourceAvailable ? link("Observation", row.source_url) : "Source unavailable", " ", link("Methodology", item.benchmark.methodology_url)]
   ];
 }
@@ -121,14 +133,22 @@ function analysisModelIds(ctx) {
     ...(ctx.result.scenario?.nodes || ctx.s.nodes).map(node => node.modelId).filter(Boolean)]);
 }
 
+const measurementNotes = text => cleanDisplayText(text.replace(/[\u0000-\u001f\u007f]/g, " "));
+
 export function evidence(ctx) {
   const {s, update, evidenceData, found, result} = ctx;
   const selected = analysisModelIds(ctx);
   const listed = found.rows.filter(row => selected.has(row.model.model_id));
   const tests = evaluationPlan(s);
-  const values = s.measurements;
-  const stats = measured(s);
-  const set = key => value => update({measurements: {...values, [key]: value}});
+  const fingerprint = result.evaluationFingerprint();
+  const sample = sampleApplicability(s, fingerprint);
+  const draft = ctx.measurementDraft;
+  const values = draft?.values || emptyMeasurements();
+  const set = key => value => ctx.editMeasurementDraft(key, value);
+  const needsRestart = draft && draft.fingerprint !== fingerprint;
+  const showDraft = draft || sample.state === "none";
+  const canRecord = fingerprint && draft && !needsRestart && values.tested > 0 &&
+    values.completed !== null && values.accepted !== null;
   return [title("Evidence and validation", "Inspect what the catalog can support and record what your project tests actually measure."),
     !evidenceData ? p(ctx.evidenceError || "Loading SXF’s evaluation registry…") : null,
     ctx.evidenceError ? btn("Retry evaluation registry", () => ctx.retryData("evidence")) : null,
@@ -136,7 +156,7 @@ export function evidence(ctx) {
     listed.map(row => {
       const relevant = row.evidence.filter(item => item.current && item.relevant && item.row.evidence_type === "independent").length;
       return details("evidence-" + row.model.model_id, modelLabel(row.model),
-        p(relevant ? relevant + " current relevant independent observations." : "No current relevant independent measurements in the registry."),
+        p(relevant ? relevant + " latest relevant independent observations in the registry." : "No relevant independent observations from active registry methodologies."),
         row.evidence.length ? table("Observations for " + row.model.model, ["Benchmark", "Evidence type", "Observed", "Configuration", "Sources"],
           row.evidence.map(modelEvidence)) : p("No registered observations."),
         p("Catalog lifecycle: " + row.contract.status + "."),
@@ -144,8 +164,28 @@ export function evidence(ctx) {
     }),
     section("Project evaluation plan"),
     h("ol", {class: "stat-list"}, tests.map(item => h("li", {}, item))),
-    section("Your measured results", "Saved locally only when you save the scenario."),
-    fields(
+    section("Your measured results", "Recorded samples stay in this browser when you save the scenario."),
+    sample.state !== "none" ? box(
+      p(sample.label + "."),
+      p("Sample counts: " + num(sample.tested) + " tested, " + num(sample.completed) + " completed, " + num(sample.accepted) + " accepted."),
+      sample.rates ? p("Measured completion " + percent(sample.rates.completion) + " · acceptance after completion " +
+        percent(sample.rates.acceptance) + " · end-to-end acceptance " + percent(sample.rates.endToEnd) +
+        " · sample cost per accepted outcome " + usd(sample.rates.outcomeCost) + ".") :
+        p("The counts are retained for reference. Record a fresh sample for the current workflow."),
+      field("Recorded sample notes", h("textarea", {id: "recorded-sample-notes", maxlength: 1000, onchange: e => update({
+        measurements: {...s.measurements, notes: measurementNotes(e.currentTarget.value)}
+      })}, sample.notes)),
+      btn(sample.usedForEstimate ? "Use scenario assumptions in estimates" : "Use measured outcome rates in scenario", () =>
+        update({measurements: {...s.measurements, useForEstimate: !sample.usedForEstimate}}),
+        {id: "use-measured-estimate", disabled: sample.state !== "applicable" || ctx.stale, "data-requires-valid": true})
+    ) : null,
+    !fingerprint ? p("Configure an evaluated workflow with resolved model identities before recording a sample.") : null,
+    !showDraft || needsRestart ? h("div", {class: "lab-actions"},
+      btn("Start a fresh sample", ctx.restartMeasurement, {id: "restart-measurement", disabled: !fingerprint})) : null,
+    needsRestart ? p("The workflow changed while this sample was being entered. Start a fresh sample for the current configuration.") : null,
+    showDraft && !needsRestart ? box(
+      p("Enter results from a new test of this workflow. Recording replaces the stored sample after you confirm the new counts."),
+      fields(
       numeric("measured-tested", "Tasks tested", values.tested, set("tested"), 1e6, 1, null, true),
       numeric("measured-completed", "Tasks completed", values.completed, set("completed"), 1e6, 1, null, true),
       numeric("measured-accepted", "Tasks accepted", values.accepted, set("accepted"), 1e6, 1, null, true),
@@ -153,13 +193,10 @@ export function evidence(ctx) {
       numeric("measured-input", "Mean input tokens per call", values.input, set("input"), 1e7, 1, null, true),
       numeric("measured-output", "Mean output tokens per call", values.output, set("output"), 1e7, 1, null, true),
       numeric("measured-cost", "Measured sample cost (USD)", values.cost, set("cost"), 1e9, "any", null, true),
-      field("Evaluation notes", h("textarea", {id: "measured-notes", maxlength: 1000, onchange: e => set("notes")(cleanDisplayText(e.currentTarget.value.replace(/[\u0000-\u001f\u007f]/g, " ")))}, values.notes))),
-    p("Measured completion " + percent(stats.completion) + " · acceptance after completion " + percent(stats.acceptance) +
-      " · end-to-end acceptance " + percent(values.tested > 0 && values.accepted !== null ? values.accepted / values.tested : null) +
-      " · sample cost per accepted outcome " + usd(stats.outcomeCost) + "."),
-    btn("Use measured outcome rates in scenario", () => update({
-      economics: {...s.economics, completion: stats.completion, acceptance: stats.acceptance}
-    }), {disabled: stats.completion === null || stats.acceptance === null}), " ",
+      field("Evaluation notes", h("textarea", {id: "measured-notes", maxlength: 1000, onchange: e => set("notes")(measurementNotes(e.currentTarget.value))}, values.notes))),
+      btn("Record sample for this configuration", ctx.recordMeasurement,
+        {id: "record-measurement", disabled: !canRecord || ctx.stale, "data-requires-valid": true})
+    ) : null,
     link("Open SXF evaluation explorer", "/evaluations/explorer/"),
     result.overBudget ? notice("The current estimated workflow is over budget.") : null];
 }
@@ -168,6 +205,7 @@ export function reportRows(ctx) {
   const {s, result, catalog, found} = ctx;
   const {workload: w, economics: e} = s;
   const {total} = result;
+  const sample = sampleApplicability(s, result.evaluationFingerprint());
   const activeStages = result.graph?.rows.filter(row => row.id !== "source" && row.calls > 0) || [];
   const workflow = activeStages.map(row => catalog.byId.get(row.node.modelId)?.model || componentLabel(row.node));
   const budgetStatus = s.budget === null ? "No cap set" : !total ? "Quote unavailable" :
@@ -196,7 +234,7 @@ export function reportRows(ctx) {
       ["Modeled single-stage completion", result.modeledCompletion], ["Explicit completed fraction", e.completion],
       ["Local invocations", result.hasLocal ? result.local.invocations : null],
       ["Local capacity and costs confirmed", result.hasLocal ? String(result.local.feasible) : null], ["Accepted of completed fraction", e.acceptance],
-      ["Outcome estimate basis", e.acceptance === null || e.completion === null && result.modeledCompletion === null ? "Unknown" :
+      ["Outcome estimate basis", sample.usedForEstimate ? "Applicable measured sample" : e.acceptance === null || e.completion === null && result.modeledCompletion === null ? "Unknown" :
         e.completion === null ? "Modelled completion and user-assumed conditional acceptance" : "User-assumed"],
       ["End-to-end acceptance probability", total?.accepted == null ? null : total.accepted / s.requests],
       ["Projected value per accepted outcome (USD)", e.value]
@@ -235,8 +273,10 @@ export function reportRows(ctx) {
     evidence: found.rows.filter(row => analysisModelIds(ctx).has(row.model.model_id)).flatMap(row => row.evidence.map(item => ({
       model: row.model.model_id, observation: item.row.observation_id, benchmark: item.benchmark.benchmark_id,
       version: item.benchmark.version, configuration: item.row.model_configuration, measuredOn: item.row.observed_at,
-      type: item.row.evidence_type, current: item.current, source: item.row.source_url
+      type: item.row.evidence_type, current: item.current, latestRegistered: item.latestRegistered,
+      methodologyStatus: item.benchmark.status, source: item.row.source_url
     }))),
+    measuredSample: sample,
     outcomeComparison: ctx.outcomes,
     outcomeComparisonRows: outcomeReportRows(ctx.outcomes),
     scenarioDiff: ctx.diff,
@@ -305,7 +345,7 @@ export function report(ctx) {
         row.evidence.filter(item => item.current && item.relevant).slice(0, 5).map(item =>
           h("li", {}, link(item.benchmark.name, item.row.source_url), " · " + item.row.evidence_type + " · " + item.row.observed_at))),
       row.evidence.some(item => item.current && item.relevant && item.row.evidence_type === "independent") ? null :
-        p("No current relevant independent evidence is registered."))),
+        p("No relevant independent observations from active registry methodologies are recorded."))),
     details("report-reasons", "Complete inclusion and exclusion log",
       table("Shortlist audit", ["Model", "Provider", "Decision", "Reasons"], r.candidates.map(item => item.slice(0, 4)))),
     targetSummary(ctx.decisions.targets),
@@ -313,7 +353,7 @@ export function report(ctx) {
     table("Scenario totals", ["Scenario", "Monthly", "Annual"], lab.scenarios.map((scenario, i) => {
       const current = i === lab.active;
       const monthly = current ? result.total : ctx.evaluate(scenario).total;
-      return [[scenario.name, ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null],
+      return [[ctx.scenarioLabels[i], ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null],
         usd(monthly?.monthly), usd(monthly?.annual)];
     })),
     diffSummary(ctx.diff),
@@ -324,6 +364,9 @@ export function report(ctx) {
     section("Evaluation plan and gaps"),
     h("ol", {class: "stat-list"}, r.evaluations.map(([item]) => h("li", {}, item))),
     p("Treat workload sizes, failure rates, review, local runtime assumptions and projected business value as scenario inputs. Record measured results independently before production selection."),
-    p("Measured sample: " + num(s.measurements.tested) + " tested, " + num(s.measurements.completed) + " completed, " + num(s.measurements.accepted) + " accepted."),
+    p(r.measuredSample.label + "."),
+    r.measuredSample.state !== "none" ? p("Sample counts: " + num(s.measurements.tested) + " tested, " +
+      num(s.measurements.completed) + " completed, " + num(s.measurements.accepted) + " accepted.") : null,
+    r.measuredSample.rates ? p("Applicable end-to-end acceptance " + percent(r.measuredSample.rates.endToEnd) + ".") : null,
     s.measurements.notes ? p(s.measurements.notes) : null];
 }

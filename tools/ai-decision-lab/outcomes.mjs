@@ -1,4 +1,4 @@
-import {measured} from "./evidence.mjs";
+import {sampleApplicability} from "./measurements.mjs";
 import {maxRequests, validate} from "./scenario.mjs";
 
 export const outcomeStates = {
@@ -26,14 +26,14 @@ export function wilson95(accepted, tested) {
 
 function assumptions(result, useMeasured) {
   const {scenario, modeledCompletion} = result;
-  const {tested, accepted, completed, notes} = scenario.measurements;
-  if (useMeasured) {
-    const sample = measured(scenario);
-    const interval = wilson95(accepted, tested);
-    const rate = interval && completed !== null ? accepted / tested : null;
-    return {basis: rate === null ? "Unknown" : "Measured sample", rate,
-      completion: sample.completion, conditionalAcceptance: sample.acceptance,
-      tested, completed, accepted, interval, protocol: notes || null};
+  const sample = useMeasured || scenario.measurements.useForEstimate ?
+    sampleApplicability(scenario, result.evaluationFingerprint?.()) : null;
+  if (useMeasured || sample?.usedForEstimate) {
+    const {tested, accepted, completed, notes, rates, state, label} = sample;
+    return {basis: rates ? "Measured sample" : label, applicability: state,
+      rate: rates?.endToEnd ?? null, completion: rates?.completion ?? null,
+      conditionalAcceptance: rates?.acceptance ?? null, tested, completed, accepted,
+      interval: rates ? wilson95(accepted, tested) : null, protocol: notes || null};
   }
   const completion = scenario.economics.completion ?? modeledCompletion ?? null;
   const conditionalAcceptance = scenario.economics.acceptance;
@@ -54,7 +54,8 @@ function reviewerHours(result) {
 function alternative(result, config, evaluate, useMeasured) {
   const assumed = assumptions(result, useMeasured);
   const summary = {name: result.scenario.name, pricingDate: result.scenario.workload.date, assumed};
-  if (assumed.rate === null) return {...summary, state: "missing"};
+  if (assumed.rate === null) return {...summary, state: "missing",
+    reason: assumed.applicability ? assumed.basis + ". Record a fresh sample for this workflow." : null};
   const fixedOutcomes = config.mode === "accepted";
   if (fixedOutcomes && assumed.rate === 0) return {...summary, state: "zero"};
   const requests = fixedOutcomes ? Math.ceil(config.goal / assumed.rate) : config.goal;
@@ -91,8 +92,8 @@ export function outcomeComparison(a, b, evaluate, {mode = "volume", goal, measur
   const [reference, candidate] = sides;
   const result = {...config, sides};
   const failed = sides.find(side => side.state !== "evaluated");
-  if (failed) return {...result, state: "noncomparable", reason: outcomeStates[failed.state]};
-  if (measuredA || measuredB) return {...result, state: "noncomparable",
+  if (failed) return {...result, state: "noncomparable", reason: failed.reason || outcomeStates[failed.state]};
+  if (sides.some(side => side.assumed.applicability === "applicable")) return {...result, state: "noncomparable",
     reason: "Evaluation protocol compatibility is unverified. Sample intervals describe end-to-end acceptance only."};
   const delta = candidate.perAccepted - reference.perAccepted;
   const parity = mode === "volume" && reference.perAccepted > 0 ?

@@ -1,16 +1,16 @@
 import {costDrivers} from "./targets.mjs";
 import {outcomeComparison} from "./outcomes.mjs";
 import {scenarioDiff} from "./diff.mjs";
-import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests} from "./scenario.mjs";
+import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests, scenarioLimit, emptyMeasurements, validateMeasurements} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
 import {compute, nodeTypeFor, vramFinder, single} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs?v=20261209-intelligence";
+import {deployment, evidence, report} from "./review.mjs?v=20261209-release";
 import {h, num, usd} from "./dom.mjs";
 
-import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery} from "./storage.mjs";
+import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery, scenarioDisplayNames} from "./storage.mjs";
 
 let recoveryOriginal = null;
 const today = pricing.utcToday();
@@ -124,15 +124,16 @@ function undoComponent() {
   }
 }
 
-function deploymentReference(s, result, state) {
+function deploymentReference(s, result, state, eligible) {
   const id = state.apiReference || s.workload.modelId;
-  const explicit = data.catalog.byId.get(id);
+  const explicit = eligible.find(row => row.model.model_id === id)?.model;
   const base = {...s, deployment: "api"};
   if (id) return explicit ? {model: explicit, basis: state.apiReference ? "Comparison selection" : "Explicit workload reference",
-    scenario: single(base, id, nodeTypeFor(explicit))} : {basis: "The selected reference is unavailable in this catalog."};
+    scenario: single(base, id, nodeTypeFor(explicit))} : {basis: "The selected reference does not have a compatible catalog contract for these requirements and workload. Choose another API reference."};
   const stages = (result.scenario?.nodes || s.nodes).filter(node => node.modelId &&
     node.type !== "local" && data.catalog.byId.get(node.modelId)?.access?.official_api);
-  if (stages.length === 1 && !result.auto) {
+  if (stages.length === 1 && !result.auto &&
+      result.graph?.rows.some(row => row.id === stages[0].id && row.calls > 0 && row.api?.ok)) {
     const [stage] = stages;
     const scenario = single(base, stage.modelId, stage.type);
     scenario.nodes[1] = {...stage, id: "primary", fee: 0, failure: 0, retries: 0};
@@ -140,7 +141,7 @@ function deploymentReference(s, result, state) {
   }
   if (stages.length > 1 || !result.auto && (result.scenario?.nodes || s.nodes).some(node => node.type !== "source" && node.type !== "local"))
     return {basis: "Choose an API reference for this workflow."};
-  const row = getFound({...base, budget: null}).eligible.find(item => item.autoEligible);
+  const row = eligible.find(item => item.autoEligible);
   return row ? {model: row.model, scenario: single(base, row.model.model_id, nodeTypeFor(row.model)), basis: "Automatic shortlist reference"} :
     {basis: "Choose an API reference with a documented workload quote."};
 }
@@ -257,12 +258,45 @@ function draw() {
   const found = getFound(s);
   const result = getResult(s, found);
   const paired = [lab.scenarios[lab.pair.a], lab.scenarios[lab.pair.b]];
+  const labels = scenarioDisplayNames(lab.scenarios);
+  const apiCandidates = lab.view === "deployment" ?
+    getFound({...s, deployment: "api", budget: null}).eligible.filter(row => row.quote?.ok && row.model.access?.official_api) : [];
+  const pairedResults = () => paired.map((item, index) => {
+    const evaluated = item === s ? result : getResult(item, getFound(item));
+    return {...evaluated, scenario: {...evaluated.scenario, name: labels[index ? lab.pair.b : lab.pair.a]}};
+  });
   const pairStale = paired.some(item => editState.get(item)?.invalid.size > 0);
   const ctx = {
-    ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(),
+    ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(), scenarioLabels: labels,
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
     stale: activeState().invalid.size > 0,
+    measurementDraft: activeState().measurementDraft,
+    editMeasurementDraft: (key, value) => {
+      const state = activeState();
+      const draft = state.measurementDraft || {fingerprint: result.evaluationFingerprint(), values: emptyMeasurements()};
+      const values = {...draft.values, [key]: value};
+      try { validateMeasurements(values); } catch (error) { return error.message; }
+      state.measurementDraft = {...draft, values};
+      render();
+    },
+    restartMeasurement: () => {
+      activeState().measurementDraft = {fingerprint: result.evaluationFingerprint(), values: emptyMeasurements()};
+      render();
+      byId("measured-tested")?.focus();
+    },
+    recordMeasurement: () => {
+      const state = activeState();
+      const draft = state.measurementDraft;
+      if (state.invalid.size || !draft?.fingerprint || draft.fingerprint !== result.evaluationFingerprint()) return;
+      const error = replace({...s, measurements: {...draft.values, fingerprint: draft.fingerprint}}, false);
+      if (error === undefined) {
+        state.measurementDraft = null;
+        render();
+        status("Sample recorded for this configuration. Save to retain it in this browser.");
+        byId("use-measured-estimate")?.focus();
+      }
+    },
     decisions: activeState(),
     pairStale,
     hasInvalid: item => editState.get(item)?.invalid.size > 0,
@@ -277,7 +311,7 @@ function draw() {
     },
     calculateOutcomes: () => {
       if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
-      const [a, b] = paired.map(item => item === s ? result : getResult(item, getFound(item)));
+      const [a, b] = pairedResults();
       lab.outcomes = outcomeComparison(a, b, ctx.evaluateFrozen, {...lab.outcomeConfig, goal: ctx.outcomeGoal});
       render();
     },
@@ -289,7 +323,7 @@ function draw() {
     },
     calculateDiff: () => {
       if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
-      const [a, b] = paired.map(item => item === s ? result : getResult(item, getFound(item)));
+      const [a, b] = pairedResults();
       lab.diff = scenarioDiff(a, b, {
         lineageA: componentIdentity(paired[0]), lineageB: componentIdentity(paired[1]),
         catalogDate: data.catalog.verified
@@ -310,7 +344,8 @@ function draw() {
       } catch (error) { status(error.message); }
     },
     removeComponent, undoComponent, canUndoComponent: Boolean(activeState().removed),
-    apiReference: () => deploymentReference(s, result, activeState()),
+    apiReference: () => deploymentReference(s, result, activeState(), apiCandidates),
+    apiReferenceOptions: () => apiCandidates.map(row => row.model),
     apiReferenceId: activeState().apiReference,
     setApiReference: id => { activeState().apiReference = id; render(); },
     retryData: kind => { data[kind + "Requested"] = false; data[kind + "Error"] = null; render(); },
@@ -335,7 +370,9 @@ function draw() {
     openShare: () => openShare(s),
     addModel: (id, type) => addModel(s, id, type)
   };
-  selection.replaceChildren(...lab.scenarios.map((scenario, i) => h("option", {value: i}, scenario.name)));
+  selection.replaceChildren(...labels.map((label, i) => h("option", {value: i}, label)));
+  byId("new-scenario").disabled = lab.scenarios.length >= scenarioLimit;
+  byId("scenario-limit").hidden = !byId("new-scenario").disabled;
   selection.value = lab.active;
   const estimatedModel = result.auto && result.scenario?.nodes.length === 2 ?
     data.catalog.byId.get(result.scenario.nodes[1].modelId) : null;
@@ -523,6 +560,11 @@ function exportCsv(s, rows) {
       row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
+    ["Sample applicability", rows.measuredSample.label],
+    ["Sample tested", rows.measuredSample.tested], ["Sample completed", rows.measuredSample.completed],
+    ["Sample accepted", rows.measuredSample.accepted],
+    ["Applicable end-to-end acceptance", rows.measuredSample.rates?.endToEnd],
+    ["Sample used for estimate", rows.measuredSample.usedForEstimate ? "Yes" : "No"], [],
     ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows, [], ...rows.scenarioDiffRows, [], ...rows.outcomeComparisonRows
   ]));
 }

@@ -2,8 +2,8 @@ import {cleanDisplayText} from "./scenario.mjs";
 const dollars = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2});
 const cents = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 6});
 const count = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
-export const num = value => Number.isFinite(value) ? count.format(value) : "—";
-export const usd = value => Number.isFinite(value) ? (Math.abs(value) < 1 ? cents : dollars).format(value) : "—";
+export const num = value => Number.isFinite(value) ? count.format(Math.abs(value) < .005 ? 0 : value) : "—";
+export const usd = value => Number.isFinite(value) ? (Math.abs(value) < 1 ? cents : dollars).format(Math.abs(value) < .0000005 ? 0 : value) : "—";
 export const percent = value => Number.isFinite(value) ? num(value * 100) + "%" : "—";
 
 export function h(tag, props = {}, ...children) {

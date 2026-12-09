@@ -95,6 +95,9 @@ export function budgetTargets(result, evaluate, locks = new Set()) {
     function probe(tick) {
       if (candidates.has(tick)) return candidates.get(tick);
       const variant = structuredClone(scenario);
+      // Keep inherited observations visible without accrediting the alternative.
+      delete variant.measurements.fingerprint;
+      delete variant.measurements.useForEstimate;
       lever.set(variant, tick / scale);
       validate(variant);
       const estimate = evaluate(variant);

@@ -88,7 +88,9 @@ export function equivalentComparison(s, cloud, local) {
   const cloudRate = cloudInference === null ? null : cloudInference / s.requests;
   const threshold = available && cloudRate > 0 ? Math.max(1, Math.ceil(local.monthly / cloudRate)) : null;
   const breakEven = threshold !== null && threshold <= local.maxInvocations ? threshold : null;
-  return {cloudInference, sharedFixed, review, build, breakEven,
+  const crossover = !available ? null : cloudRate === 0 ? (local.monthly === 0 ? "tie" : "api-zero") :
+    local.monthly === 0 && breakEven === 1 ? "local-zero" : null;
+  return {cloudInference, sharedFixed, review, build, breakEven, crossover,
     cloudTotal: cloudInference === null ? null : cloudInference + sharedFixed + review,
     localTotal: available ? local.monthly + sharedFixed + review : null};
 }

@@ -9,7 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from statistics import median
 from threading import Thread
-from time import perf_counter_ns
+from time import perf_counter_ns, sleep
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright, expect
@@ -78,12 +78,14 @@ WORKSPACE_KEY = "sxf-decision-lab-v1"
 
 def edit_duration(page, requests, delay=0):
     start = perf_counter_ns()
-    page.evaluate("""async ([requests, delay]) => {
+    if delay:
+        # Keep the deliberately slow control on the same host clock as the gate.
+        sleep(delay / 1000)
+    page.evaluate("""requests => {
       const field = document.getElementById('requests');
-      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
       field.value = requests;
       field.dispatchEvent(new Event('change'));
-    }""", [requests, delay])
+    }""", requests)
     return (perf_counter_ns() - start) / 1e6
 
 def assert_edit_budget(duration):
@@ -331,6 +333,86 @@ def check_intelligence(browser):
     page.close()
 
 
+
+def check_measurement_applicability(browser):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, accept_downloads=True)
+    load(page)
+    page.locator("#mode-advanced").click()
+    page.locator("#reference-model").select_option("claude-opus-5-5")
+    change(page, "#requests", 1000)
+    change(page, "#budget", 500)
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#economics-fields summary").click()
+    change(page, "#econ-reviewRate", 100)
+    change(page, "#econ-reviewMinutes", 3)
+    change(page, "#econ-reviewHourly", 60)
+    route(page, "evidence", "Evidence and validation")
+    for field, counts in [("tested", 200), ("completed", 190), ("accepted", 171)]:
+        change(page, f"#measured-{field}", counts)
+    page.locator("#record-measurement").click()
+    expect(page.get_by_text("Recorded sample applies to this configuration.", exact=True)).to_be_visible()
+    expect(page.get_by_text("end-to-end acceptance 85.5%", exact=False)).to_be_visible()
+    page.locator("#use-measured-estimate").click()
+
+    def review_duration(minutes):
+        route(page, "scenarios", "Scenario economics")
+        page.locator("#economics-fields summary").click()
+        change(page, "#econ-reviewMinutes", minutes)
+
+    review_duration(1.98)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("Historical sample · configuration changed.")).to_be_visible()
+    expect(page.get_by_text("Sample counts: 200 tested, 190 completed, 171 accepted.")).to_be_visible()
+    expect(page.locator("#use-measured-estimate")).to_be_disabled()
+    change(page, "#recorded-sample-notes", "Historical test notes")
+    expect(page.locator("#use-measured-estimate")).to_be_disabled()
+    capture(page, "release-historical-sample-mobile")
+    audit(page, "historical measurement")
+
+    review_duration(3)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("Recorded sample applies to this configuration.", exact=True)).to_be_visible()
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#decision-targets summary").click()
+    page.locator("#calculate-targets").click()
+    page.locator("#try-project-review").click()
+    page.locator("#comparison-options summary").click()
+    page.locator("#outcome-measured-a").check()
+    page.locator("#outcome-measured-b").check()
+    page.locator("#calculate-outcomes").click()
+    comparison = page.get_by_role("region", name="Outcome cost and feasibility")
+    expect(comparison).to_contain_text("85.5%")
+    expect(comparison).to_contain_text("79.95% to 89.71%")
+    expect(comparison).to_contain_text("Unverified historical sample")
+    expect(comparison).to_contain_text("Missing outcome assumptions")
+    assert comparison.evaluate("element => element.scrollWidth <= element.clientWidth + 1")
+
+    route(page, "report", "Decision report")
+    with page.expect_download() as downloaded:
+        page.locator("#export-report-json").click()
+    report = json.loads(downloaded.value.path().read_text())
+    assert report["measuredSample"]["state"] == "unverified"
+    assert report["measuredSample"]["rates"] is None
+    assert report["outcomeComparison"]["sides"][1]["assumed"]["interval"] is None
+    capture(page, "release-historical-report-mobile")
+    with page.expect_download() as downloaded:
+        page.locator("#export-csv").click()
+    with downloaded.value.path().open() as exported:
+        assert ["Sample applicability", "Unverified historical sample"] in list(csv.reader(exported))
+
+    route(page, "evidence", "Evidence and validation")
+    page.locator("#restart-measurement").click()
+    expect(page.locator("#measured-tested")).to_have_value("")
+    for field, counts in [("tested", 100), ("completed", 96), ("accepted", 90)]:
+        change(page, f"#measured-{field}", counts)
+    page.locator("#record-measurement").click()
+    expect(page.get_by_text("end-to-end acceptance 90%", exact=False)).to_be_visible()
+    page.locator("#save-scenario").click()
+    load(page)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("end-to-end acceptance 90%", exact=False)).to_be_visible()
+    page.close()
+
 def check_document_and_deployment(browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors = []
@@ -533,6 +615,7 @@ with sync_playwright() as pw:
     change(desktop, "#measured-accepted", 6)
     change(desktop, "#measured-completed", 10)
     change(desktop, "#measured-tested", 10)
+    desktop.locator("#record-measurement").click()
     expect(desktop.locator("#active-view")).to_contain_text("acceptance after completion 60%")
 
     desktop.locator("#report-button").click()
@@ -625,6 +708,7 @@ with sync_playwright() as pw:
     check_workflow_protections(browser)
     check_blur_during_render(browser)
     check_intelligence(browser)
+    check_measurement_applicability(browser)
     check_document_and_deployment(browser)
     if BASELINE:
         baseline_server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=BASELINE))

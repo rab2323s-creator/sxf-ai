@@ -363,8 +363,10 @@ const finance = summarize({requests:100,variable:50,fixed:100,implementation:120
 near(finance.firstYear, 3000);
 near(finance.roi, 100);
 near(finance.payback, 24/7);
-assert.equal(screenMeasured([{...base, measurements:{tested:50,completed:40,accepted:30,cost:90}}],
-  {acceptance:.75,failure:.25,maxCost:3})[0].rejects.join(), "acceptance");
+const screenedEstimate = run(single(task, "economy"));
+const screenedSample = {...screenedEstimate.scenario, measurements: {...base.measurements,
+  tested: 50, completed: 40, accepted: 30, cost: 90, fingerprint: screenedEstimate.evaluationFingerprint()}};
+assert.equal(screenMeasured([run(screenedSample)], {acceptance:.75,failure:.25,maxCost:3})[0].rejects.join(), "acceptance");
 
 const round = {nodes:[source,fixed,{...fixed,id:"another"},{...fixed,id:"third"}],
   edges:[e("source","hard","route",.333333),e("source","another","route",.333333),e("source","third","route",.333333)],requests:100};
@@ -410,7 +412,7 @@ const pdf = usePreset(base, "pdf");
 assert.ok(!pdf.required.includes("ocr"));
 assert.deepEqual(pdf.inputMedia, ["PDF"]);
 const pdfRows = discovery(suite, {...pdf, budget: null}, today).rows;
-assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input capability is undocumented"));
+assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input support has not been verified in this catalog"));
 assert.ok(pdfRows.find(row => row.model.model_id === "mistral-ocr-4-1").excluded.some(reason => reason.includes("billing meter")));
 assert.deepEqual(fromShare(share(usePreset(base, "documents"))).required, ["ocr"]);
 assert.deepEqual(decode(JSON.stringify(usePreset(base, "document-rag"))).inputMedia, ["text"]);
@@ -550,7 +552,8 @@ assert.equal(outcomeComparison(estimateB, hypothetical(lowThroughput), hypotheti
 const zeroOutcome = hypothetical({...scenarioB, economics: {...scenarioB.economics, completion: 0}});
 assert.equal(outcomeComparison(estimateB, zeroOutcome, hypothetical, {goal: 50000}).sides[1].state, "zero");
 assert.equal(outcomeComparison(estimateB, estimateA, hypothetical, {goal: 50000}).sides[1].state, "missing");
-const sample = hypothetical({...scenarioB, measurements: {...scenarioB.measurements, tested: 100, completed: 85, accepted: 80}});
+const sample = hypothetical({...scenarioB, measurements: {...scenarioB.measurements, tested: 100, completed: 85, accepted: 80,
+  fingerprint: estimateB.evaluationFingerprint()}});
 const sampleResult = outcomeComparison(estimateB, sample, hypothetical, {goal: 50000, measuredB: true});
 assert.equal(sampleResult.state, "noncomparable");
 near(sampleResult.sides[1].assumed.rate, .8);
@@ -573,3 +576,69 @@ near(localDiff.monthly, 41.65);
 assert.equal(localDiff.bridge.rows.length, 1);
 assert.equal(localDiff.bridge.rows[0].label, "Local hardware pool");
 assert.equal(scenarioDiff(hypothetical(dual), hypothetical(dual)).components.length, 0);
+
+const {sampleApplicability} = await import("../tools/ai-decision-lab/measurements.mjs");
+const {scenarioDisplayNames} = await import("../tools/ai-decision-lab/storage.mjs");
+const {num, usd} = await import("../tools/ai-decision-lab/dom.mjs");
+const opus = "claude-opus-5-5";
+const originalSampleScenario = single({...base, requests: 1000, budget: 500, economics: {
+  ...base.economics, reviewRate: 1, reviewMinutes: 3, reviewHourly: 60
+}}, opus);
+const assess = s => compute(s, suite, today, artifacts, []);
+const originalUnbound = assess(originalSampleScenario);
+assert.equal(originalUnbound.ok, true, originalUnbound.error);
+const opusSample = {...originalSampleScenario, measurements: {...base.measurements,
+  tested: 200, completed: 190, accepted: 171, fingerprint: originalUnbound.evaluationFingerprint(), useForEstimate: true}};
+const applicability = s => sampleApplicability(s, assess(s).evaluationFingerprint());
+near(applicability(opusSample).rates.endToEnd, .855);
+near(assess(opusSample).total.accepted, 855);
+const oldInterval = wilson95(171, 200);
+assert.ok(Math.abs(oldInterval[0] - .7995) < .00015 && Math.abs(oldInterval[1] - .8971) < .00015);
+assert.equal(applicability({...opusSample, name: "Cosmetic", budget: 1, requests: 2000, priceFactor: 2,
+  economics: {...opusSample.economics, reviewHourly: 90},
+  measurements: {...opusSample.measurements, notes: "Updated note"},
+  nodes: [...opusSample.nodes].reverse().map(node => ({...node, label: "Renamed"}))}).state, "applicable");
+
+const changedDuration = {...opusSample, economics: {...opusSample.economics, reviewMinutes: 1.98}};
+for (const altered of [changedDuration, {...opusSample, workload: {...opusSample.workload, input: 1900}},
+  single(opusSample, "claude-sonnet-5-5"), {...opusSample, concurrency: 2},
+  {...opusSample, nodes: opusSample.nodes.map(node => node.type === "model" ? {...node, failure: .1, retries: 1} : node)}]) {
+  const state = applicability(altered);
+  assert.equal(state.state, "changed");
+  assert.equal(state.tested, 200);
+  assert.equal(state.rates, null);
+  assert.equal(assess(altered).total.accepted, null);
+  const comparison = outcomeComparison(assess(opusSample), assess(altered), assess, {goal: 1000, measuredB: true});
+  assert.equal(comparison.sides[1].assumed.applicability, "changed");
+  assert.equal(comparison.sides[1].assumed.interval, null);
+}
+const byTarget = budgetTargets(assess(opusSample), assess).rows.find(item => item.id === "requests").scenario;
+assert.ok(byTarget);
+assert.equal(applicability(byTarget).state, "unverified");
+assert.equal(byTarget.measurements.accepted, 171);
+assert.equal(applicability(fromShare(share(opusSample))).state, "applicable");
+assert.equal(applicability(decode(JSON.stringify(changedDuration))).state, "changed");
+const rebuilt = restoreRecords(JSON.stringify({active: 1, scenarios: [opusSample, changedDuration]}));
+assert.deepEqual(rebuilt.scenarios.map(s => applicability(s).state), ["applicable", "changed"]);
+const importedLegacy = decode(JSON.stringify({...originalSampleScenario, measurements: {...base.measurements, tested: 200, completed: 190, accepted: 171}}));
+assert.equal(applicability(importedLegacy).state, "unverified");
+assert.equal(screenMeasured([assess(importedLegacy)], {acceptance: .8, failure: null, maxCost: null})[0].acceptance, null);
+const retested = {...changedDuration, measurements: {...base.measurements, tested: 100, completed: 96, accepted: 90,
+  fingerprint: assess(changedDuration).evaluationFingerprint()}};
+near(applicability(retested).rates.endToEnd, .9);
+const automatic = {...base, budget: null};
+const withAuto = modelId => compute(automatic, suite, today, artifacts, [{model: suite.byId.get(modelId), quote: {ok: true}}]);
+assert.notEqual(withAuto(opus).evaluationFingerprint(), withAuto("claude-sonnet-5-5").evaluationFingerprint());
+const measuredLocalBefore = assess(localFixture).evaluationFingerprint();
+assert.notEqual(measuredLocalBefore, assess(changedLocal).evaluationFingerprint());
+assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "vision")), true);
+assert.equal(isSuitableNode("reasoning", suite.byId.get("grok-voice-think-fast-2.0"), base), false);
+assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "pdf")), false);
+assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, {...hugeEstimate, monthly: 0}).crossover, "tie");
+assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, hugeEstimate).crossover, "api-zero");
+assert.equal(equivalentComparison(base, cloud, {...hugeEstimate, monthly: 0}).crossover, "local-zero");
+assert.deepEqual(scenarioDisplayNames([{name: "Imported"}, {name: "Imported"}, {name: "Imported (2)"}]),
+  ["Imported (1)", "Imported (3)", "Imported (2)"]);
+assert.equal(num(-0.001), "0");
+assert.equal(usd(-0.00000001), "$0.00");
+console.log("PASS: sample applicability, archived alternatives, legacy and persistence, reasoning role and zero-cost presentation.");

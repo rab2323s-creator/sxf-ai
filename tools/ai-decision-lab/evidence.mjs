@@ -1,3 +1,6 @@
+import {sampleApplicability} from "./measurements.mjs";
+export {measured} from "./measurements.mjs";
+
 // The registry's measurements stay on SXF's evidence surfaces. This view references observations and protocols.
 export const benchmarkFamilies = Object.freeze({
   general: {"professional-knowledge-work": "Tests knowledge-work deliverables."},
@@ -32,10 +35,12 @@ export function evidenceIndex(data, project) {
   for (const item of items) {
     const {row, benchmark, sourceAvailable, key} = item;
     const relevant = benchmarkFamilies[project]?.[benchmark.category] || null;
-    const current = sourceAvailable && benchmark.status === "active" && latest.get(key) === row.observed_at;
+    const latestRegistered = sourceAvailable && latest.get(key) === row.observed_at;
+    const methodologyArchived = ["archived", "retired", "superseded"].includes(benchmark.status);
+    const current = latestRegistered && benchmark.status === "active";
     if (!out.has(row.model_id)) out.set(row.model_id, []);
     const {score, ...reference} = row;
-    out.get(row.model_id).push({row: reference, benchmark, sourceAvailable, relevant, current});
+    out.get(row.model_id).push({row: reference, benchmark, sourceAvailable, relevant, current, latestRegistered, methodologyArchived});
   }
   for (const items of out.values()) items.sort((a, b) => Number(b.current && !!b.relevant) - Number(a.current && !!a.relevant) ||
     b.row.observed_at.localeCompare(a.row.observed_at));
@@ -74,19 +79,15 @@ export function evaluationPlan(s) {
   ];
 }
 
-export function measured(s) {
-  const {tested, completed, accepted, cost} = s.measurements;
-  return {completion: tested > 0 && completed !== null ? completed / tested : null,
-    acceptance: completed > 0 && accepted !== null ? accepted / completed : null,
-    outcomeCost: accepted > 0 && cost !== null ? cost / accepted : null};
-}
-
-export function screenMeasured(scenarios, constraints) {
-  return scenarios.map(scenario => {
-    const {tested, completed, accepted, cost} = scenario.measurements;
-    const completionFailure = tested > 0 && completed !== null ? 1 - completed / tested : null;
-    const acceptance = tested > 0 && accepted !== null ? accepted / tested : null;
-    const outcomeCost = accepted > 0 && cost !== null ? cost / accepted : null;
+export function screenMeasured(results, constraints) {
+  return results.map(result => {
+    const {scenario} = result;
+    const sample = sampleApplicability(scenario, result.evaluationFingerprint?.());
+    const rates = sample.rates;
+    const tested = sample.tested;
+    const completionFailure = rates?.completion == null ? null : 1 - rates.completion;
+    const acceptance = rates?.endToEnd ?? null;
+    const outcomeCost = rates?.outcomeCost ?? null;
     const checks = [
       [constraints.acceptance, acceptance, (value, threshold) => value >= threshold, "acceptance"],
       [constraints.failure, completionFailure, (value, threshold) => value <= threshold, "failure"],
@@ -95,6 +96,6 @@ export function screenMeasured(scenarios, constraints) {
     const gaps = checks.filter(([threshold, value]) => threshold !== null && value === null).map(row => row[3]);
     const rejects = checks.filter(([threshold, value, pass]) => threshold !== null && value !== null &&
       !pass(value, threshold)).map(row => row[3]);
-    return {scenario, tested, completionFailure, acceptance, outcomeCost, gaps, rejects};
+    return {scenario, tested, sample, completionFailure, acceptance, outcomeCost, gaps, rejects};
   });
 }

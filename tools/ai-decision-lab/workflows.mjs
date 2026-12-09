@@ -98,7 +98,7 @@ function nodeEditor(ctx, node) {
       node.type === "review" ? numeric(prefix + "-hourly", "Reviewer USD per hour", node.hourly, hourly => set({hourly}), 1e9, "any") : null,
       modelStage && !local ? check(prefix + "-custom", "Advanced override · show other models and edit billing", node.custom,
         custom => set(custom ? {...sharedWorkload, custom} : {custom})) : null),
-    node.custom && modelStage && !local ? p("This override bypasses component suitability screening. Confirm task fit and billing independently.") : null,
+    node.custom && modelStage && !local ? p("Custom workload shows models outside the component filters. Verify task fit, modalities and billing before using this estimate.") : null,
     node.custom && modelStage && !local ? rateFields(ctx, node, set, model, prefix, billingDate) : null,
     local ? p("Uses the hardware pool and quantized artifact from Deployment. Verify that the artifact matches your intended model.") : null,
     btn("Remove component", () => ctx.removeComponent(node.id), {id: prefix + "-remove"}));
@@ -106,7 +106,10 @@ function nodeEditor(ctx, node) {
 
 function connectionEditor(ctx) {
   const {s, update} = ctx;
-  const graphNodes = s.nodes.map(n => [n.id, componentLabel(n) + " · " + n.id]);
+  const names = s.nodes.map(componentLabel);
+  const graphNodes = s.nodes.map((node, i) => [node.id, names.filter(name => name === names[i]).length > 1 ?
+    names[i] + " (" + (i + 1) + ")" : names[i]]);
+  const label = id => graphNodes.find(([value]) => value === id)?.[1] || "Missing component";
   if (graphNodes.length < 2) return p("Add a component to create a connection.");
   const onsubmit = event => {
     event.preventDefault();
@@ -125,8 +128,8 @@ function connectionEditor(ctx) {
       h("label", {class: "field"}, "Exclusive route share (%)", h("input", {type: "number", name: "share", value: 100, min: 0.000001, max: 100, step: "any", required: true, disabled: true})),
       h("div", {class: "lab-actions"}, h("button", {type: "submit", disabled: s.edges.length >= maxEdges}, "Add connection"))),
     s.edges.map((edge, i) => h("div", {class: "edge-row"},
-      h("span", {}, edge.from + " → " + edge.to + " · " + edgeKinds[edge.kind] + (edge.kind === "route" ? " " + percent(edge.share) : "")),
-      btn("Remove", () => update({edges: s.edges.filter((_, n) => n !== i)}), {"aria-label": "Remove connection " + edge.from + " to " + edge.to}))));
+      h("span", {}, label(edge.from) + " → " + label(edge.to) + " · " + edgeKinds[edge.kind] + (edge.kind === "route" ? " " + percent(edge.share) : "")),
+      btn("Remove", () => update({edges: s.edges.filter((_, n) => n !== i)}), {"aria-label": "Remove " + edgeKinds[edge.kind].toLowerCase() + " connection from " + label(edge.from) + " to " + label(edge.to)}))));
 }
 
 function addComponent(ctx) {
@@ -209,10 +212,15 @@ const sensitivityOptions = {
 };
 function economicsFields(ctx) {
   const e = ctx.s.economics;
-  const set = key => value => ctx.update({economics: {...e, [key]: value}});
+  const set = key => value => ctx.update({
+    economics: {...e, [key]: value},
+    ...(["completion", "acceptance"].includes(key) && ctx.s.measurements.useForEstimate ?
+      {measurements: {...ctx.s.measurements, useForEstimate: false}} : {})
+  });
   const expense = (key, label) => numeric("econ-" + key, label, e[key], set(key), 1e9, "any");
   const {result} = ctx;
   const block = details("economics-fields", "Enterprise costs and outcome assumptions",
+    ctx.s.measurements.useForEstimate ? p("Estimates use the recorded rates while the sample applies. Editing completion or acceptance switches to scenario assumptions.") : null,
     fields(
       fraction("econ-completion", "Completed requests (%)", e.completion, set("completion"), result.modeledCompletion === null ? "Leave blank when unknown." : "Modeled single-stage completion " + percent(result.modeledCompletion) + ".", true),
       fraction("econ-acceptance", "Accepted after completion (%)", e.acceptance, set("acceptance"), "Leave blank when unknown.", true),
@@ -270,10 +278,10 @@ export function routingAlternatives(ctx) {
     numeric("opt-overhead", "Additional routing or primary fee (USD)", settings.overhead, set("overhead"), 1e9, "any"))};
 }
 
-function measuredAlternatives(ctx) {
+function measuredAlternatives(ctx, results) {
   const filters = ctx.lab.measuredFilter;
   const set = key => value => ctx.preference("measuredFilter", key, value);
-  const items = screenMeasured(ctx.lab.scenarios.filter(item => item.measurements.tested > 0), filters);
+  const items = screenMeasured(results.filter(item => item.scenario.measurements.tested > 0), filters);
   return details("measured-alternatives", "Screen measured scenario outcomes",
     p("Use equivalent tests before comparing these scenarios. Acceptance is accepted per tested request. Failure is incomplete per tested request."),
     fields(
@@ -282,7 +290,7 @@ function measuredAlternatives(ctx) {
       numeric("quality-max-cost", "Maximum measured USD per accepted outcome", filters.maxCost, set("maxCost"), 1e9, "any", "Optional", true)),
     items.length ? table("Measured scenario constraints", ["Scenario", "Sample", "Acceptance", "Failure", "Per accepted", "Result"], items.map(item => [
       item.scenario.name, num(item.tested), percent(item.acceptance), percent(item.completionFailure), usd(item.outcomeCost),
-      item.gaps.length ? "Missing measures for " + item.gaps.join(", ") :
+      !item.sample.rates ? item.sample.label : item.gaps.length ? "Missing measures for " + item.gaps.join(", ") :
         item.rejects.length ? "Outside " + item.rejects.join(", ") + " constraints" : "Meets entered constraints"
     ])) : p("Record a measured sample in Evidence and evaluation for each scenario you want to screen."));
 }
@@ -303,8 +311,8 @@ export function scenarios(ctx) {
     h("div", {class: "lab-actions"},
       input("active-scenario-name", "Active scenario name", s.name, value => ctx.update({name: value.trim() || "Untitled scenario"}), {maxlength: 80}),
       btn("Remove active scenario", ctx.removeScenario, {disabled: lab.scenarios.length < 2})) ,
-    table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost]) => [
-      [scenario.name, ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null], num(scenario.requests),
+    table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost], i) => [
+      [ctx.scenarioLabels[i], ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null], num(scenario.requests),
       usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
     comparisonPanel(ctx),
     result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 7)),
@@ -326,5 +334,6 @@ export function scenarios(ctx) {
     section("Routing cost alternatives"),
     p("These templates compare estimated cost. Quality and operational feasibility require workload-specific evidence."),
     alt.controls, alt.reasons.length ? h("ul", {class: "stat-list"}, alt.reasons.map(reason => h("li", {}, reason))) : null,
-    alternativeTable(ctx, alt.list), measuredAlternatives(ctx)];
+    alternativeTable(ctx, alt.list), measuredAlternatives(ctx, rows.map(([, evaluated], i) =>
+      ({...evaluated, scenario: {...evaluated.scenario, name: ctx.scenarioLabels[i]}})))];
 }
