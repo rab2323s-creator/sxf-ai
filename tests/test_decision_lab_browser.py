@@ -687,7 +687,7 @@ with sync_playwright() as pw:
 
     nojs = browser.new_page(java_script_enabled=False)
     nojs.goto(origin + ROUTE)
-    for label in ("How the AI Project Cost Calculator Works", "AI Project Cost Examples", "Pricing Sources and Calculation Methodology"):
+    for label in ("How the AI Project Cost Calculator Works", "AI Project Cost Calculation Examples", "Pricing Sources and Calculation Methodology"):
         expect(nojs.get_by_role("heading", name=label)).to_be_visible()
     expect(nojs.locator("#roi-example")).to_contain_text("60% first-year ROI")
     nojs.get_by_text("Is AI Project Cost Calculator free?").click()

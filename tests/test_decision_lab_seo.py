@@ -16,10 +16,18 @@ H1 = "AI Project Cost & ROI Calculator"
 DESCRIPTION = "Calculate AI project costs, compare models and workflows, optimize budgets, evaluate cloud vs local deployment, and estimate ROI. Free, no signup."
 SUBTITLE = "Plan AI projects, choose models, simulate workflows, optimize budgets and compare deployment costs before you build."
 HEADINGS = (
-    "Find the Right AI Model for Your Project", "AI Workflow and Architecture Cost Calculator",
-    "Compare Single-Model and Multi-Model Workflows", "Cloud vs Local AI Deployment Costs",
-    "Calculate AI Project ROI and Break-Even", "AI Project Cost Examples", "How the AI Project Cost Calculator Works",
-    "Pricing Sources and Calculation Methodology", "Frequently Asked Questions",
+    "How Much Does an AI Project Cost?",
+    "How to Calculate the Total Cost of an AI System",
+    "Find the Right AI Model for Your Project",
+    "AI Agent and Multi-Model Workflow Cost Calculator",
+    "AI Project Budget Planning and Cost Optimization",
+    "Compare AI Project Scenarios and Cost per Outcome",
+    "AI Total Cost of Ownership: Cloud vs Local",
+    "Calculate AI Project ROI and Break-Even",
+    "AI Project Cost Calculation Examples",
+    "How the AI Project Cost Calculator Works",
+    "Pricing Sources and Calculation Methodology",
+    "Frequently Asked Questions About AI Project Costs",
 )
 INBOUND = (
     "/", "/tools/", "/guides/how-to-choose-ai-model/", "/compare/", "/models/pricing/",
@@ -56,11 +64,27 @@ def main():
     signature = (ROOT / urlsplit(image).path.lstrip("/")).read_bytes()
     assert signature.startswith(b"RIFF") and signature[8:12] == b"WEBP"
     schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])["@graph"]
-    app, breadcrumbs = schema
+    app, breadcrumbs, webpage, faq = schema
     assert app["@type"] == "WebApplication" and app["url"] == CANONICAL and app["image"] == image
     assert app["description"] == DESCRIPTION and app["isAccessibleForFree"] is True
     assert app["offers"] == {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": CANONICAL}
     assert "aggregateRating" not in app and "review" not in app
+    assert app["@id"] == CANONICAL + "#app"
+    assert app["inLanguage"] == "en" and len(app["featureList"]) >= 8
+    assert webpage["@type"] == "WebPage" and webpage["url"] == CANONICAL
+    assert webpage["mainEntity"] == {"@id": app["@id"]}
+    assert webpage["breadcrumb"] == {"@id": breadcrumbs["@id"]}
+    assert faq["@type"] == "FAQPage" and webpage["hasPart"] == {"@id": faq["@id"]}
+    visible_faq = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", reference, re.S)
+    assert len(visible_faq) == 18
+    assert [ (unescape(q), unescape(a)) for q, a in visible_faq ] == [
+        (question["name"], question["acceptedAnswer"]["text"]) for question in faq["mainEntity"]
+    ]
+    assert all(q["@type"] == "Question" and q["acceptedAnswer"]["@type"] == "Answer" for q in faq["mainEntity"])
+    assert "How do I calculate the total cost of an AI system including API calls?" in [q["name"] for q in faq["mainEntity"]]
+    for anchor in ("project-cost", "total-system-cost", "budget-planning", "compare-workflows", "local-vs-cloud", "roi", "faq"):
+        assert f'id="{anchor}"' in reference
+    assert "$1,300 per month" in reference and "2.8 minutes" in reference and "8,550" in reference
     assert breadcrumbs["@type"] == "BreadcrumbList"
     assert [x["item"] for x in breadcrumbs["itemListElement"]] == ["https://sxf.si/", "https://sxf.si/tools/", CANONICAL]
     assert [x["position"] for x in breadcrumbs["itemListElement"]] == [1, 2, 3]
