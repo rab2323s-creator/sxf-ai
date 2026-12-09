@@ -9,6 +9,9 @@ on:
       - "data/model-catalog/**"
       - "data/model-candidates/**"
       - "scripts/pricing_integrity_monitor.py"
+      - "scripts/lifecycle_monitor.py"
+      - "data/lifecycle-sources.json"
+      - "data/model-lifecycle.json"
       - "scripts/verify_official_openai_prices.cjs"
       - "tests/test_official_openai_prices.cjs"
       - "scripts/verify_official_anthropic_google_prices.cjs"
@@ -74,7 +77,7 @@ jobs:
           fi
       - name: Verify monitoring recovery offline
         run: python tests/test_pricing_integrity_monitor.py
-      - name: Observe official pricing documentation
+      - name: Observe official pricing and lifecycle documentation
         run: |
           python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
           mv .pricing-monitor/next.json .pricing-monitor/report.json

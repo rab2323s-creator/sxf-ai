@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from build_reverification_queue import review_interval
+from lifecycle_monitor import validate_sources, lifecycle_report
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8 * 1024 * 1024
@@ -196,8 +197,20 @@ def main():
     for url,result in zip(sorted(urls),results):
         prior=old.get("observations",{}).get(url,{})
         observations[url]=observation_record(result, prior, urls[url])
+    lifecycle_sources = []
+    lifecycle_results = {}
+    if not args.model and not args.queue_only:
+        config = json.loads((ROOT / "data/lifecycle-sources.json").read_text())
+        lifecycle_sources = validate_sources(config, {model["provider"] for model in models})
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            fetched = pool.map(observe, [source["url"] for source in lifecycle_sources])
+            lifecycle_results = {source["id"]: result for source, result in zip(lifecycle_sources, fetched)}
     now=datetime.now(timezone.utc)
     report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
+    if not args.model and not args.queue_only:
+        report["lifecycle"] = lifecycle_report(lifecycle_sources, lifecycle_results, old.get("lifecycle", {}),
+                                               models, lifecycle, now.date(), observation_record)
+        print("SXF lifecycle source observations:", report["lifecycle"]["summary"])
     if args.model or args.queue_only:
         candidates = json.loads((ROOT / "data/model-candidates/queue.json").read_text())["candidates"]
         report["editorial_pending_new_model_count"] = pending_model_count(candidates, published_ids)

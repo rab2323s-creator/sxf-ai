@@ -7,6 +7,8 @@ on:
       - "scripts/build_daily_data_report.py"
       - "scripts/build_reverification_queue.py"
       - "scripts/pricing_integrity_monitor.py"
+      - "scripts/lifecycle_monitor.py"
+      - "data/lifecycle-sources.json"
       - "tests/test_daily_data_report.py"
   schedule:
     - cron: "17 7 * * *"
