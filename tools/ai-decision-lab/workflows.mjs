@@ -1,5 +1,6 @@
+import {overlappingPaths} from "./graph.mjs";
 import {screenMeasured} from "./evidence.mjs";
-import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges} from "./scenario.mjs";
+import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges, maxRetries} from "./scenario.mjs";
 import {isSuitableNode, optimize, sensitivity, workloadForNode} from "./economics.mjs";
 import {lifecycle} from "./catalog.mjs";
 import {rateFields, modelOptions, modelLabel} from "./requirements.mjs";
@@ -76,36 +77,30 @@ function nodeEditor(ctx, node) {
   const defaultWorkload = model ? workloadForNode(s, {...node, custom: false}, model) : s.workload;
   const {date: unusedDate, modelId: unusedModel, ...sharedWorkload} = defaultWorkload;
   const prefix = "node-" + node.id;
-  const remove = () => update({
-    nodes: s.nodes.filter(item => item.id !== node.id),
-    edges: s.edges.filter(edge => edge.from !== node.id && edge.to !== node.id)
-  });
   const apiModels = catalog.models.filter(model => {
     const status = lifecycle(model, ctx.today).status;
     return (s.historical || !["deprecated", "redirected"].includes(status)) &&
       (local ? model.access?.self_hostable : model.access?.official_api) &&
-      (node.custom || isSuitableNode(node.type, model));
+      (node.custom || isSuitableNode(node.type, model, s));
   });
   return details(prefix, componentLabel(node) + " · " + node.id + (model ? " · " + model.model : ""),
     fields(
       input(prefix + "-label", "Component name", node.label, label => set({label}), {maxlength: 80}),
       modelStage ? select(prefix + "-model", "Catalog model", modelOptions(apiModels, local ? "Use selected local artifact" : "Choose catalog model"),
         node.modelId, modelId => {
-          const selected = catalog.byId.get(modelId);
-          const {date: omittedDate, modelId: omittedId, ...billing} = node.custom && selected ?
-            workloadForNode(s, {...node, custom: false}, selected) : {date: "", modelId: ""};
-          set({...billing, modelId, scope: "", region: "", dimension: ""});
+          set({modelId, scope: "", region: "", dimension: ""});
         }) : null,
       numeric(prefix + "-fee", "Additional USD per invocation", node.fee, fee => set({fee}), 1e9, "any"),
       fraction(prefix + "-failure", "Failure per attempt (%)", node.failure, failure => set({failure})),
-      numeric(prefix + "-retries", "Maximum additional retries", node.retries, retries => set({retries}), 8),
+      numeric(prefix + "-retries", "Maximum additional retries", node.retries, retries => set({retries}), maxRetries),
       node.type === "review" ? numeric(prefix + "-minutes", "Review minutes per invocation", node.minutes, minutes => set({minutes}), 1440, "any") : null,
       node.type === "review" ? numeric(prefix + "-hourly", "Reviewer USD per hour", node.hourly, hourly => set({hourly}), 1e9, "any") : null,
       modelStage && !local ? check(prefix + "-custom", "Advanced override · show other models and edit billing", node.custom,
         custom => set(custom ? {...sharedWorkload, custom} : {custom})) : null),
+    node.custom && modelStage && !local ? p("This override bypasses component suitability screening. Confirm task fit and billing independently.") : null,
     node.custom && modelStage && !local ? rateFields(ctx, node, set, model, prefix, billingDate) : null,
     local ? p("Uses the hardware pool and quantized artifact from Deployment. Verify that the artifact matches your intended model.") : null,
-    btn("Remove component", remove, {id: prefix + "-remove"}));
+    btn("Remove component", () => ctx.removeComponent(node.id), {id: prefix + "-remove"}));
 }
 
 function connectionEditor(ctx) {
@@ -151,10 +146,37 @@ function addComponent(ctx) {
   h("button", {type: "submit", disabled: s.nodes.length >= maxNodes}, "Add component"));
 }
 
+function documentRagStarter(ctx) {
+  const {s, found} = ctx;
+  const start = () => {
+    const generation = found.eligible.find(row => row.autoEligible)?.model.model_id || "";
+    const stage = (id, type, label, values = {}) => ({...makeNode(id, type), label, ...values});
+    const edge = (from, to, kind = "next", share = 1) => ({from, to, kind, share});
+    const next = {...s, nodes: [
+      makeNode("source", "source"),
+      stage("query-embedding", "embedding", "Query embedding", {custom: true, input: 100}),
+      stage("retrieve", "retrieval", "Vector retrieval"),
+      stage("answer", "model", "Grounded generation", {modelId: generation}),
+      stage("ingestion-rate", "router", "Document ingestion frequency"),
+      stage("extract", "specialist", "Document extraction", {custom: true, units: 1}),
+      stage("index-embedding", "embedding", "Document indexing embeddings", {custom: true, input: 1000}),
+      stage("existing-index", "cache", "Use existing index")
+    ], edges: [
+      edge("source", "query-embedding"), edge("query-embedding", "retrieve"), edge("retrieve", "answer"),
+      edge("source", "ingestion-rate"), edge("ingestion-rate", "extract", "route", .01),
+      edge("ingestion-rate", "existing-index", "route", .99), edge("extract", "index-embedding")
+    ]};
+    ctx.replaceWorkflow(next);
+  };
+  return box(p("The starter assumes one page of new ingestion per 100 requests. Set the actual ingestion shares, model contracts, token use and retrieval fees before using the estimate."),
+    btn("Configure Document RAG workflow", start, {id: "document-rag-starter"}));
+}
+
 export function architecture(ctx) {
   const {s, result, replace, catalog} = ctx;
   return [title("Workflow architecture", "Connect components, define conditional routing, and estimate each cost before deployment."),
     graphPreview(s, result, catalog),
+    s.project === "document-rag" ? documentRagStarter(ctx) : null,
     result.auto && result.graph ? box(p("The summary uses a single catalog model. Edit this starting workflow to add routing, review or fallback stages."),
       btn("Edit this starting workflow", () => replace(result.scenario), {id: "edit-baseline"})) : null,
     result.error ? notice(result.error) : null,
@@ -162,10 +184,17 @@ export function architecture(ctx) {
     result.overBudget ? notice("This workflow exceeds the monthly budget by " + usd(result.total.monthly - s.budget) + ".") : null,
     section("Components", s.nodes.length + " of " + maxNodes + " components"),
     p("Add components, then connect them. Always paths can run in parallel. Each active incoming connection invokes its target."),
+    p("Specialist models handle dedicated tasks, such as transcription, OCR or media generation, with task-specific workloads and billing."),
+    ctx.canUndoComponent ? btn("Undo component removal", ctx.undoComponent, {id: "undo-component"}) : null,
     addComponent(ctx), s.nodes.filter(node => node.id !== "source").map(node => nodeEditor(ctx, node)),
     section("Connections"),
     p("Exclusive routes total 100% per source, with up to 0.001 percentage points allowed for rounding. Success and failure paths use the probability after the final retry."),
     connectionEditor(ctx),
+    overlappingPaths(result.graph, s.edges).map(item => notice(
+      componentLabel(s.nodes.find(node => node.id === item.from)) + " → " +
+      componentLabel(s.nodes.find(node => node.id === item.to)) + " receives additive " + item.kinds.join(" + ") +
+      " paths." + (item.extraCalls === null ? "" : " Together they add " + num(item.extraCalls) +
+        " expected calls per month above the largest path alone."))),
     section("Component estimates"),
     costTable(result, catalog),
     result.graph?.complete ? p("Fallback path spend: " + usd(result.graph.fallback) + ". Includes any retries on those paths and is part of the total.") : null];

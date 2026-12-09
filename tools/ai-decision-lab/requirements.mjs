@@ -1,6 +1,6 @@
 import {nativeProfiles} from "./native.mjs";
 import "../../assets/workload-prefill.js";
-import {cacheKinds, capabilities, modalities, presets, priorities, usePreset} from "./scenario.mjs";
+import {cacheKinds, capabilities, modalities, presets, priorities, usePreset, maxRequests} from "./scenario.mjs";
 import {dimensions, endpointOptions, pricing} from "./catalog.mjs";
 import {h, p, title, section, box, fields, numeric, input, select, many, check, btn, details, lazyDetails, table, link, usd, num, notice} from "./dom.mjs";
 
@@ -54,6 +54,16 @@ export function modelCostsLink(ctx, row) {
   return link("Open cost calculator", "/tools/ai-model-cost-calculator/?" + query);
 }
 
+function screeningBlockers(rows) {
+  const counts = new Map();
+  for (const row of rows) {
+    for (const reason of new Set([...row.excluded, ...row.uncertain])) {
+      counts.set(reason, (counts.get(reason) || 0) + 1);
+    }
+  }
+  return [...counts].sort(([a, ac], [b, bc]) => bc - ac || a.localeCompare(b)).slice(0, 6);
+}
+
 export function requirements(ctx) {
   const {s, update, replace, lab, catalog, found} = ctx;
   const set = key => value => update({[key]: value});
@@ -65,7 +75,7 @@ export function requirements(ctx) {
   const shortlist = found.eligible.slice(0, lab.allModels ? undefined : 5);
   const filters = fields(
     project,
-    numeric("requests", "Requests per month", s.requests, set("requests"), 100_000_000),
+    numeric("requests", "Requests per month", s.requests, set("requests"), maxRequests, 1, null, false, 1),
     numeric("budget", "Monthly budget (USD)", s.budget, set("budget"), 1_000_000_000, "any", "Leave blank for no limit.", true),
     select("deployment", "Where should it run?", Object.entries(deploymentLabels), s.deployment, set("deployment")),
     select("input-mode", "Required input", [["", "Any"], ...(s.inputMedia.length > 1 ? [["multiple", "Multiple selected in Advanced"]] : []), ...modalities.map(m => [m, m])],
@@ -85,7 +95,7 @@ export function requirements(ctx) {
         s.nativeContract, set("nativeContract"), "Compare charges only within a workload class.") : null,
       numeric("context", "Minimum context tokens", s.context, set("context"), 10_000_000),
       numeric("max-output", "Minimum maximum output", s.maxOutput, set("maxOutput"), 10_000_000),
-      numeric("concurrency", "Evaluation concurrency", s.concurrency, set("concurrency"), 10000, 1, "Used in the measurement plan."),
+      numeric("concurrency", "Evaluation concurrency", s.concurrency, set("concurrency"), 10000, 1, "Used in the measurement plan.", false, 1),
       many("input-media", "Required input modalities", modalities, s.inputMedia, set("inputMedia")),
       many("output-media", "Required output modalities", modalities, s.outputMedia, set("outputMedia")),
       many("capabilities", "Required capabilities", capabilities, s.required, set("required")),
@@ -132,6 +142,7 @@ export function requirements(ctx) {
   return [title("Project requirements", "Screen the source-linked catalog against your workload and hard constraints.", options),
     filters, h("p", {class: "section-copy", style: "margin-top:10px"}, presetText +
       (s.budget !== null ? " · Budget " + usd(s.budget) + " per month" : " · No budget cap")),
+    current.note ? p(current.note) : null,
     autoModel?.quote?.ok ? p((s.workload.modelId ? "Selected reference " : "Initial estimate uses ") + autoModel.model.model +
       (s.workload.modelId ? "" : " based on the shortlist order") + " · " + autoModel.quote.label +
       (autoModel.quote.reviewRequired ? " · price reverification due." : ".")) : null,
@@ -143,7 +154,14 @@ export function requirements(ctx) {
     s.deployment !== "local" && s.meter !== "tokens" && lab.mode === "quick" ?
       select("quick-native-profile", "Billing workload", [["", "Compare within documented classes"], ...Object.entries(nativeProfiles)],
         s.nativeContract, set("nativeContract")) : null,
+    p("Coverage includes published catalog records. Models and rates awaiting verification or editorial approval are outside these estimates."),
     comparison,
+    !found.eligible.length ? box(p("No model meets all current requirements. A model can have several blocking reasons."),
+      table("Most frequent screening blockers", ["Constraint", "Models"], screeningBlockers(found.rows)),
+      btn("Inspect or change filters", () => {
+        tuning.open = true;
+        tuning.querySelector("summary").focus();
+      })) : null,
     found.eligible.length > 5 ? btn(lab.allModels ? "Show five candidates" : "Show all " + found.eligible.length + " eligible models", () => ctx.toggleModels(), {id: "show-models"}) : null,
     notes,
     lazyDetails("uncertain-candidates", "Insufficient evidence (" + missing.length + ")", () => allReasons(missing)),

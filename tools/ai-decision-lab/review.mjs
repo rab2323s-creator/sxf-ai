@@ -1,8 +1,8 @@
 import {evaluationPlan, measured} from "./evidence.mjs";
-import {cleanDisplayText, presets, priorities} from "./scenario.mjs";
-import {single, compute, nodeTypeFor, vramFinder} from "./economics.mjs";
+import {cleanDisplayText, presets, priorities, edgeKinds} from "./scenario.mjs";
+import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
 import {equivalentComparison, localEstimate} from "./local.mjs";
-import {contractNotes, deploymentLabels, modelLabel} from "./requirements.mjs";
+import {contractNotes, deploymentLabels, modelLabel, modelOptions} from "./requirements.mjs";
 import {componentLabel, costTable, routingAlternatives, summaryRows} from "./workflows.mjs";
 import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, usd, num, percent, link, notice, check} from "./dom.mjs";
 
@@ -11,11 +11,15 @@ export function deployment(ctx) {
   const setting = s.local;
   const local = result.local;
   const set = key => value => update({local: {...setting, [key]: value}});
-  const quantity = (key, label, max = 1e9, step = "any") => numeric("local-" + key, label, setting[key], set(key), max, step);
+  const quantity = (key, label, max = 1e9, step = "any", min = 0) =>
+    numeric("local-" + key, label, setting[key], set(key), max, step, null, false, min);
   const api = ctx.apiReference();
-  const cloud = api ? compute(single({...s, deployment: "api"}, api.model.model_id, nodeTypeFor(api.model)), catalog, ctx.today, localCatalog, [api]) : null;
+  const cloud = api.scenario ? compute(api.scenario, catalog, ctx.today, localCatalog, []) : null;
+  const apiWorkload = api.model ? workloadForNode(api.scenario, api.scenario.nodes[1], api.model) : null;
   const localDirect = localEstimate(single(s, "", "local"), localCatalog);
   const comparison = equivalentComparison(s, cloud, localDirect);
+  const measurement = local.measurement;
+  const showSetting = value => Array.isArray(value) ? value.join(", ") || "None" : String(value ?? "Unspecified") || "Unspecified";
   const capacityLabel = local.capacityFits === null ? "Capacity unverified" : local.capacityFits ? "Measured pool capacity meets this volume" : "Measured pool capacity is insufficient";
   return [title("Cloud and local deployment", "Set an artifact and its measured capacity. Compare equivalent single-invocation deployments separately from your active graph."),
     localCatalog === null ? p(ctx.localError || "Loading the Local LLM VRAM Finder catalog…") : null,
@@ -41,8 +45,17 @@ export function deployment(ctx) {
         update({local: {...setting, throughput: value, capacityKey: local.key}}), 1e6, "any", "Leave blank if unmeasured.", true, 0.000001),
       numeric("local-utilization", "Active time per device (%)", setting.utilization * 100, value => set("utilization")(value / 100), 100, "any"),
       numeric("local-devices", "Identical devices in the pool", setting.devices, set("devices"), 100000, 1, null, false, 1),
-      input("local-runtime", "Device and runtime label", setting.runtime, set("runtime"), {maxlength: 160},
-        "Optional. Use the same hardware and runtime as the measurement.")),
+      input("local-runtime", "Hardware and runtime identity", setting.runtime, set("runtime"), {maxlength: 160},
+        "Record the actual device and runtime version. Changes here invalidate the retained measurement.")),
+    p(measurement.state === "valid" ? "Measurement valid for the current configuration." :
+      measurement.state === "changed" ? "Configuration changed. Retained throughput is " + num(measurement.throughput) +
+        " invocations/second per device for the original configuration." : "Measurement unavailable."),
+    measurement.state === "changed" && measurement.fields.length ?
+      details("local-measurement-original", "Original measured configuration",
+        table("Measurement configuration", ["Setting", "Measured", "Current"], measurement.fields.map(field =>
+          [field.label + (field.changed ? " · changed" : ""), showSetting(field.recorded), showSetting(field.current)]))) : null,
+    measurement.state === "changed" && !measurement.fields.length ? p("The original configuration could not be decoded.") : null,
+    !local.compatible ? p("Deployment compatibility unverified. Confirm the artifact, runtime workload, memory and context.") : null,
     box(h("h3", {}, capacityLabel), p(num(local.invocations) + " expected local invocations/month · " +
       num(local.requiredRate) + " required invocations/active second · " + num(local.requiredDevices) +
       " minimum devices if measured throughput scales linearly."),
@@ -50,13 +63,23 @@ export function deployment(ctx) {
         btn("Set pool to " + num(local.requiredDevices) + " devices", () => set("devices")(local.requiredDevices)) : null),
     section("Local cost assumptions", "A month uses 730 hours. Acquisition, energy and device hosting scale per device. Shared expenses are charged once."),
     fields(
-      quantity("acquisition", "Acquisition per device (USD)"), quantity("months", "Hardware amortization months", 120, 1),
+      quantity("acquisition", "Acquisition per device (USD)"), quantity("months", "Hardware amortization months", 120, 1, 1),
       quantity("idleWatts", "Idle power per device (W)", 100000), quantity("activeWatts", "Active power per device (W)", 100000),
       quantity("powerPrice", "Electricity (USD/kWh)"), quantity("deviceHosting", "Device hosting per month (USD)"),
       quantity("hosting", "Shared hosting per month (USD)"), quantity("maintenance", "Shared maintenance per month (USD)"),
       quantity("operations", "Shared operations per month (USD)"),
       check("local-costsConfirmed", "Confirm these costs, including any explicit zeros", setting.costsConfirmed, set("costsConfirmed"))),
     section("Equivalent deployment costs", "One invocation per request in each alternative. Common infrastructure and review are charged to both."),
+    select("deployment-api-reference", "API comparison reference",
+      modelOptions(catalog.models.filter(model => model.access?.official_api), "Use workflow or shortlist reference"),
+      ctx.apiReferenceId, ctx.setApiReference, "This selection applies only to the deployment comparison during this session."),
+    p(api.model ? api.basis + " · " + modelLabel(api.model) + " · " + (cloud?.graph?.rows.find(row => row.id === "primary")?.api.label || "quote unavailable") :
+      api.basis),
+    apiWorkload ? p("API workload at " + s.workload.date + " · " + num(apiWorkload.input) +
+      " uncached, " + num(apiWorkload.cached) + " cached, " + num(apiWorkload.cacheWrite) + " cache-write and " +
+      num(apiWorkload.output) + " output tokens per invocation. Billed native units when applicable: " + num(apiWorkload.units) + ".") : null,
+    cloud?.error ? notice(cloud.error) : null,
+    p("Includes the comparison inference or device pool, common expenses and project-wide review. Excludes active graph retries, routes, component fees and graph review. Functional suitability needs separate evidence."),
     table("Deployment costs", ["Monthly cost (USD)", "Managed API", "Local hardware pool"], [
       ["Inference", usd(comparison.cloudInference), "Included in device costs"],
       ["Device amortization", "—", usd(localDirect.costsDefined ? localDirect.hardware : null)],
@@ -64,11 +87,10 @@ export function deployment(ctx) {
       ["Device hosting and shared pool expenses", "—", usd(localDirect.costsDefined ? localDirect.monthly - localDirect.hardware - localDirect.energy : null)],
       ["Common infrastructure and operations", usd(comparison.sharedFixed), usd(comparison.sharedFixed)],
       ["Project-wide review", usd(comparison.review), usd(comparison.review)],
-      ["All-in recurring", usd(comparison.cloudTotal), usd(comparison.localTotal)],
+      ["Equivalent single-invocation recurring", usd(comparison.cloudTotal), usd(comparison.localTotal)],
       ["Illustrative pool only", "—", usd(localDirect.costsDefined ? localDirect.monthly : null)],
       ["One-time implementation", usd(comparison.build), usd(comparison.build)]
     ]),
-    p(api ? "API reference " + modelLabel(api.model) + "." : "Select or confirm an eligible API reference under Requirements."),
     s.budget !== null ? p("Monthly budget " + usd(s.budget) + (comparison.localTotal !== null ?
       " · local total " + (comparison.localTotal <= s.budget ? "within budget" : "over budget") : " · local financial feasibility unverified") + ".") : null,
     p(comparison.breakEven === null ? "Break-even unavailable without comparable quotes, confirmed costs and sufficient measured capacity." :
@@ -84,10 +106,10 @@ function modelEvidence(item) {
   const row = item.row;
   const settings = Object.entries(row.model_configuration || {}).map(([key, value]) => key.replaceAll("_", " ") + ": " + (value ?? "undocumented")).join(" · ");
   return [
-    item.benchmark.name + " · " + item.benchmark.version,
+    [item.benchmark.name, item.benchmark.version].filter(Boolean).join(" · "),
     row.evidence_type === "independent" ? "Independent" : "Provider-reported",
     row.observed_at,
-    [settings || "Configuration unavailable", h("small", {}, item.current ? "Current registered observation" : "Historical or unavailable source"),
+    [settings || "Configuration unavailable", h("small", {}, item.current ? "Current registered observation" : item.sourceAvailable ? "Archived observation" : "Observation source unavailable"),
       item.relevant ? h("small", {}, item.relevant) : null],
     [item.sourceAvailable ? link("Observation", row.source_url) : "Source unavailable", " ", link("Methodology", item.benchmark.methodology_url)]
   ];
@@ -165,9 +187,9 @@ export function reportRows(ctx) {
       ["Billing date (UTC)", w.date], ["Service tier", w.tier], ["Billing scope", w.scope || "Catalog default"],
       ["Billing region", w.region || "Catalog default"], ["Uncached tokens per invocation", w.input],
       ["Cached tokens per invocation", w.cached], ["Cache-write tokens per invocation", w.cacheWrite],
-      ["Cache-write charge", w.cacheKind], ["Output tokens per invocation", w.output],
+      ["Cache-write charge", w.cacheKind.replaceAll("_", " ")], ["Output tokens per invocation", w.output],
       ["Native billed units", w.units], ["Native billing dimension", w.dimension || "Catalog default"],
-      ["Price multiplier", s.priceFactor], ["Review cost scope", e.reviewLayers],
+      ["Price multiplier", s.priceFactor], ["Review cost scope", ({unconfirmed: "Awaiting scope selection", both: "Graph and project-wide", graph: "Graph review only", project: "Project-wide review only"})[e.reviewLayers]],
       ["Workflow review labor (USD/month)", result.graphReview], ["Project-wide review labor (USD/month)", result.review],
       ["Modeled single-stage completion", result.modeledCompletion], ["Explicit completed fraction", e.completion],
       ["Local invocations", result.hasLocal ? result.local.invocations : null],
@@ -178,7 +200,22 @@ export function reportRows(ctx) {
     components: (result.graph?.rows || []).filter(row => row.id !== "source").map(row => [
       componentLabel(row.node), catalog.byId.get(row.node.modelId)?.model_id, row.calls, row.monthly,
       row.api.label || row.api.message, row.api.sourceUrl, row.api.checked]),
+    workflowModels: activeStages.flatMap(row => {
+      const model = catalog.byId.get(row.node.modelId);
+      if (!model || row.node.type === "local") return [];
+      const screened = found.rows.find(item => item.model.model_id === model.model_id);
+      return [{componentId: row.id, component: componentLabel(row.node), modelId: model.model_id, model: model.model,
+        lifecycle: screened.contract.status, verifiedAt: model.provenance?.verified_at, pricingObservedAt: row.api.priceObserved,
+        pricingBasis: row.api.label, effectivePeriod: row.api.effectivePeriod, billingDate: w.date, pricingSource: row.api.sourceUrl,
+        modelSource: model.provenance?.evidence?.model_identity, lifecycleSource: screened.contract.source,
+        reverificationDue: row.api.reviewRequired, screeningGaps: [...screened.excluded, ...screened.uncertain]}];
+    }),
     connections: (result.scenario?.edges || s.edges).map(edge => [edge.from, edge.to, edge.kind, edge.share]),
+    connectionLabels: (result.scenario?.edges || s.edges).map(edge => {
+      const nodes = result.scenario?.nodes || s.nodes;
+      return [componentLabel(nodes.find(node => node.id === edge.from)), componentLabel(nodes.find(node => node.id === edge.to)),
+        edgeKinds[edge.kind], edge.kind === "route" ? edge.share : null];
+    }),
     candidates: found.rows.map(row => [row.model.model_id, row.model.provider,
       row.excluded.length ? "Excluded" : row.uncertain.length ? "Insufficient evidence" : "Eligible",
       [...row.excluded, ...row.uncertain, ...row.warnings].join("; "), row.monthly, row.quote?.sourceUrl,
@@ -203,12 +240,13 @@ export function report(ctx) {
     return typeof value === "number" ? num(value) : value;
   };
   const screen = value => value === null || value === undefined || value === "" ? "Unavailable or unspecified" : String(value);
+  const guarded = {"data-requires-valid": true, disabled: ctx.stale};
   return [title("Decision report", s.name + " · Assumptions, economics, evidence and next validation steps.",
     h("div", {class: "lab-actions"},
-      btn("Print / PDF", () => window.print(), {id: "print-report"}),
+      btn("Print / PDF", () => window.print(), {id: "print-report", ...guarded}),
       btn("Export JSON", ctx.exportJson, {id: "export-json"}),
-      btn("Report JSON", () => ctx.exportReport(r), {id: "export-report-json"}),
-      btn("Export CSV", () => ctx.exportCsv(r), {id: "export-csv"}),
+      btn("Report JSON", () => ctx.exportReport(r), {id: "export-report-json", ...guarded}),
+      btn("Export CSV", () => ctx.exportCsv(r), {id: "export-csv", ...guarded}),
       btn("Share link", ctx.openShare, {id: "share-report"}))),
     result.noCapacity ? notice("Local spending is illustrative. Confirm measured capacity and expenses before comparing savings.") : null,
     result.ok ? null : notice(result.error || "Configure an architecture with a complete quote to estimate project costs."),
@@ -219,10 +257,27 @@ export function report(ctx) {
     table("Project requirements", ["Assumption", "Value"], r.requirements.map(([key, value]) => [key, screen(value)])),
     section("Workflow and economics"),
     costTable(result, catalog),
-    r.connections.length ? table("Workflow connections", ["From", "To", "Condition", "Share"], r.connections.map(([a, b, c, d]) => [a, b, c, percent(d)])) : null,
+    r.connectionLabels.length ? table("Workflow connections", ["From", "To", "Condition", "Share"],
+      r.connectionLabels.map(([a, b, c, d]) => [a, b, c, d === null ? "—" : percent(d)])) : null,
     r.costs.length ? table("Project costs", ["Cost", "USD"], r.costs.map(([name, value]) => [name, usd(value)])) : null,
     result.ok ? p("Cost per request " + usd(result.total.perRequest) + " · projected monthly value " + usd(result.total.monthlyValue) + ".") : null,
-    section("Shortlist and source references"),
+    section("Models used in your workflow"),
+    r.workflowModels.map(row => box(h("h3", {}, row.model), p(row.component + " · " + row.lifecycle +
+      " · model verified " + (row.verifiedAt || "unavailable")),
+      p("Pricing basis " + (row.pricingBasis || "unavailable") + " · pricing observed " + (row.pricingObservedAt || "date unavailable") +
+        (row.reverificationDue ? " · reverification due" : "")),
+      h("p", {}, link("Official model source", row.modelSource), " ", link("Official pricing", row.pricingSource), " ",
+        link("Lifecycle source", row.lifecycleSource)),
+      row.screeningGaps.length ? p("Selected workflow stage has shortlist gaps: " + row.screeningGaps.join(" · ")) : null,
+      details("workflow-evidence-" + row.componentId, "Registered evaluation evidence",
+        ...(found.rows.find(item => item.model.model_id === row.modelId).evidence.length ?
+          [table("Observations for " + row.model, ["Benchmark", "Evidence type", "Observed", "Configuration", "Sources"],
+            found.rows.find(item => item.model.model_id === row.modelId).evidence.map(modelEvidence))] : [p("No registered observations.")])))),
+    !r.workflowModels.length ? p("No active API model is priced in this workflow.") : null,
+    p(result.hasLocal ? "The active workflow includes local inference using " + (result.local.artifact?.name || "an unspecified artifact") + ". " +
+      (result.local.feasible ? "Measured capacity and pool costs are confirmed." : "Local feasibility requires verification.") :
+      "Deployment comparison settings are separate from active workflow cost."),
+    section("Shortlist and alternative models"),
     found.eligible.slice(0, 5).map(row => box(h("h3", {}, modelLabel(row.model)),
       p("Catalog requirements met: " + [...s.required, ...s.inputMedia, ...s.outputMedia].join(", ")),
       p("Model lifecycle: " + row.contract.status + " · verified " + (row.model.provenance?.verified_at || "unavailable")),

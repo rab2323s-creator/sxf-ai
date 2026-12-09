@@ -404,3 +404,24 @@ near(invoice.firstYear, 18000);
 near(invoice.payback, 3);
 near(invoice.roi, 60);
 console.log("PASS: four public Decision Lab worked examples.");
+
+const {overlappingPaths} = await import("../tools/ai-decision-lab/graph.mjs");
+const pdf = usePreset(base, "pdf");
+assert.deepEqual(pdf.required, []);
+assert.deepEqual(pdf.inputMedia, ["PDF"]);
+const pdfRows = discovery(suite, {...pdf, budget: null}, today).rows;
+assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input capability is undocumented"));
+assert.ok(pdfRows.find(row => row.model.model_id === "mistral-ocr-4-1").excluded.some(reason => reason.includes("billing meter")));
+assert.deepEqual(fromShare(share(usePreset(base, "documents"))).required, ["ocr"]);
+assert.deepEqual(decode(JSON.stringify(usePreset(base, "document-rag"))).inputMedia, ["text"]);
+assert.throws(() => validate({...base, requests: 0}), /requests/);
+assert.throws(() => validate({...base, requests: 100_000_001}), /requests/);
+assert.equal(csv([[0.1 + 0.2, 1.234567890123456e-10, "=2+2"]]), '"0.3","1.23456789012346e-10","\'=2+2"\r\n');
+const additive = {...task, requests: 100, nodes: [source, {...fixed, failure: .25}, makeNode("review", "review")],
+  edges: [e("source", "hard"), e("hard", "review"), e("hard", "review", "failure")]};
+const additiveResult = run(additive);
+assert.equal(additiveResult.graph.rows.find(row => row.id === "review").calls, 125);
+assert.equal(overlappingPaths(additiveResult.graph, additive.edges)[0].extraCalls, 25);
+const exclusive = [e("source", "hard"), e("hard", "review", "success"), e("hard", "review", "failure")];
+assert.deepEqual(overlappingPaths(run({...additive, edges: exclusive}).graph, exclusive), []);
+console.log("PASS: documented document workflows, canonical bounds, report precision and additive path diagnostics.");

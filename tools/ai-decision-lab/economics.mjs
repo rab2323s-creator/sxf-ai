@@ -18,7 +18,7 @@ function nodeQuote(s, node, catalog, today, local) {
   const contract = lifecycle(model, s.workload.date);
   if (contract.redirected) return {ok: false, message: "This identifier redirects to " + contract.redirected.target_id + ". Choose a documented billing contract for the target."};
   if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) return {ok: false, message: "Enable historical records to model this catalog entry."};
-  if (!isSuitableNode(node.type, model) && !(node.custom && ["model", "fallback"].includes(node.type)))
+  if (!node.custom && !isSuitableNode(node.type, model, s))
     return {ok: false, message: "The model has no documented fit for this node type. Choose a matching model or configure an explicit workload override."};
   const w = workloadForNode(s, node, model);
   const cost = quote(model, w, today, s.priceFactor);
@@ -48,16 +48,23 @@ export function nodeTypeFor(model) {
   return isSuitableNode("model", model) ? "model" : "specialist";
 }
 
-export function isSuitableNode(type, model) {
+export function isSuitableNode(type, model, scenario) {
   if (!model) return false;
-  const capability = modelTypes[type];
-  if (capability) return model.capabilities?.includes(capability);
-  if (type === "specialist") return model.pricing_basis?.meter !== "tokens" ||
-    model.modalities?.output?.some(value => value !== "text") ||
-    !model.pricing_basis?.dimensions?.includes("output");
-  if (type !== "model" && type !== "fallback") return true;
-  return model.modalities?.output?.includes("text") &&
-    model.pricing_basis?.meter === "tokens" && model.pricing_basis.dimensions?.includes("output");
+  const input = (model.modalities?.input || []).map(value => value.toLowerCase());
+  const output = (model.modalities?.output || []).map(value => value.toLowerCase());
+  const capabilities = model.capabilities || [];
+  const basis = model.pricing_basis;
+  const generation = basis?.meter === "tokens" && basis.dimensions?.includes("output") && output.includes("text");
+  if (type === "embedding") return capabilities.includes("embeddings") &&
+    output.some(value => value === "embedding" || value === "embeddings");
+  if (type === "specialist") return Boolean(basis) &&
+    (!generation || output.some(value => value !== "text") ||
+      capabilities.some(value => ["ocr", "transcription", "rerank", "moderation", "speech-to-speech"].includes(value)));
+  if (!Object.hasOwn(modelTypes, type) || type === "local") return true;
+  if (!generation || modelTypes[type] && !capabilities.includes(modelTypes[type])) return false;
+  if (type === "vision") return input.includes("image");
+  const requiresPdf = scenario?.project === "pdf" && scenario.inputMedia.includes("PDF");
+  return requiresPdf ? input.includes("pdf") : input.some(value => ["text", "code", "pdf"].includes(value));
 }
 
 export function compute(s, catalog, today, localCatalog, shortlist) {
@@ -74,20 +81,16 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
   let graph;
   try {
     graph = simulate(using, node => nodeQuote(using, node, catalog, today, node.type === "local" ?
-      localEstimate(using, localCatalog, 0, [node], catalog) : local), reviewCost);
+      localEstimate(using, localCatalog, 0, [node], catalog) : local), e.reviewLayers === "project" ? () => 0 : reviewCost);
     const localRows = graph.rows.filter(row => row.node.type === "local" && row.calls > 0);
     if (localRows.length) local = localEstimate(using, localCatalog,
       localRows.reduce((total, row) => total + row.calls, 0), localRows.map(row => row.node), catalog);
-    const graphReview = graph.rows.reduce((total, row) => total + row.review, 0);
-    if (projectReview > 0 && graphReview > 0 && e.reviewLayers === "project")
-      graph = simulate(using, node => nodeQuote(using, node, catalog, today, node.type === "local" ?
-      localEstimate(using, localCatalog, 0, [node], catalog) : local), () => 0);
   } catch (error) {
     return {ok: false, error: error.message, auto, local, scenario: using};
   }
   const graphReview = graph.rows.reduce((total, row) => total + row.review, 0);
   const reviewConflict = projectReview > 0 && graphReview > 0 && e.reviewLayers === "unconfirmed";
-  const review = graphReview > 0 && e.reviewLayers === "graph" ? 0 : projectReview;
+  const review = e.reviewLayers === "graph" ? 0 : projectReview;
   const hasLocal = graph.rows.some(row => row.node.type === "local" && row.calls > 0);
   const localFixed = hasLocal ? local.monthly : 0;
   const fixed = e.infrastructure + e.storage + e.operations + e.maintenance + localFixed;

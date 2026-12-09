@@ -100,3 +100,32 @@ export function simulate(s, quoteNode, reviewCost) {
     fallback: complete ? rows.reduce((sum, row) => sum + row.fallback, 0) : null,
     retries: complete ? rows.reduce((sum, row) => sum + row.retry, 0) : null};
 }
+
+// Success and failure are complementary. An Always or route edge can run
+// alongside either conditional edge, so those combinations can add invocations.
+export function overlappingPaths(graph, edges) {
+  const groups = new Map();
+  const byId = new Map((graph?.rows || []).map(row => [row.id, row]));
+  for (const edge of edges) {
+    const key = edge.from + "/" + edge.to;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(edge);
+  }
+  return [...groups.values()].flatMap(links => {
+    if (new Set(links.map(edge => edge.kind)).size !== links.length) return [];
+    const {from, to} = links[0];
+    if (links.length < 2 || !links.some(edge => ["next", "route"].includes(edge.kind))) return [];
+    const row = byId.get(from);
+    const target = byId.get(to);
+    const routes = edges.filter(edge => edge.from === from && edge.kind === "route");
+    const routeTotal = routes.reduce((sum, edge) => sum + edge.share, 0);
+    const weights = row ? links.map(edge => ({
+      next: 1, route: edge.share / routeTotal, success: 1 - row.terminalFailure, failure: row.terminalFailure
+    })[edge.kind]) : null;
+    const extraArrivals = weights && row.reach > 0
+      ? (weights.reduce((sum, weight) => sum + weight, 0) - Math.max(...weights)) * row.calls / retries(row.node.failure, row.node.retries).count
+      : null;
+    return [{from, to, kinds: links.map(edge => edgeKinds[edge.kind]),
+      extraCalls: extraArrivals === null ? null : extraArrivals * retries(target.node.failure, target.node.retries).count}];
+  });
+}

@@ -117,7 +117,7 @@
       return error("Input plus output exceeds the published context window.");
     if(Number.isFinite(model.max_output) && output>model.max_output)
       return error("Output exceeds the published maximum output.");
-    let rates, label, long=false, longRule=null, snapshot=false, sourceUrl, observed;
+    let rates, label, long=false, longRule=null, snapshot=false, sourceUrl, observed, effectivePeriod;
     let readDimension="cached_input", writeDimension=cacheWriteKind;
     const tiered=model.pricing?.tiered;
     const regional=regionalFor(model);
@@ -151,7 +151,8 @@
       snapshot=true;
     } else if (!standard) {
       if (scope && scope !== "Global") return error("This service-tier rate covers Global routing only.");
-      const {observed_at: observed, valid_through: expires, scheduled} = service;
+      const {valid_through: expires, scheduled} = service;
+      observed = service.observed_at;
       if (!isoDate(observed) || observed > today) return error("Service-tier observation date is unavailable.");
       if (date !== observed && reviewDue(model, today, observed)) {
         return error("Service-tier verification is due. Only its original observation date can be quoted.");
@@ -168,6 +169,7 @@
       label = serviceTier + " · Global · " + (scheduledRate ? "provider schedule from " + scheduled.start : "observed " + observed);
       if (!scheduledRate && expires) label += " · through " + expires;
       snapshot = !scheduledRate;
+      if (scheduledRate) effectivePeriod = {start: scheduled.start, end: null};
       sourceUrl = service.source_url;
     } else if(tiered) {
       // The verified date documents an observation, not an effective start.
@@ -200,6 +202,7 @@
       const effective=effectiveRates(model,date,totalInput);
       if(!effective) return error("No Standard pricing period is stored for this date.");
       ({rates,long,longRule}=effective);
+      effectivePeriod = {start: rates.start, end: rates.end};
       label=(long?"Long-context Standard":"Standard")+" · "+rates.start+(rates.end?" → "+rates.end:" onward");
       sourceUrl=model.provenance?.evidence?.pricing;
     }
@@ -218,7 +221,7 @@
     const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");
     const checked = observed || (standard ? model.provenance?.verified_at : service.observed_at);
-    return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,readDimension,writeDimension,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
+    return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,observed,effectivePeriod,readDimension,writeDimension,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
   };
   // Input-only embedding endpoints have a published meter but no generative output charge.
   const inputOnlyQuote = (model, options) => {

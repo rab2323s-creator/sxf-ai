@@ -76,6 +76,8 @@ export function quote(model, w, today, priceFactor = 1) {
     (result.period.end ? " through " + result.period.end : " onward") : w.tier);
   return {...result, label,
     checked: result.checked || result.observed || model.provenance?.verified_at,
+    effectivePeriod: result.effectivePeriod || (result.period ? {start: result.period.start, end: result.period.end} : null),
+    priceObserved: result.observed || (result.snapshot || media ? result.checked : null) || null,
     priceFactor, baseTotal: result.total, total: result.total * priceFactor,
     meter: media ? media.unit : model.pricing_basis.meter, media: Boolean(media), dimension,
     endpoint: matches[0] || null,
@@ -93,7 +95,7 @@ export function lifecycle(model, date) {
 export function discovery(catalog, s, today, evidenceIndex = new Map()) {
   const rows = catalog.models.map(model => {
     const excluded = [], uncertain = [], warnings = [];
-    const contract = lifecycle(model, today);
+    const contract = lifecycle(model, s.workload.date);
     if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) excluded.push("Historical or rerouted identifier");
     if (s.providers.length && !s.providers.includes(model.provider)) excluded.push("Outside selected providers");
     const selfHost = model.access?.self_hostable;
@@ -109,7 +111,10 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
       const known = model.modalities?.[direction];
       for (const item of required) {
         if (!Array.isArray(known) || known.length === 0) uncertain.push("Missing " + direction + " modality evidence: " + item);
-        else if (!known.some(value => normal(value) === normal(item))) excluded.push("Published " + direction + " modalities exclude " + item);
+        else if (!known.some(value => normal(value) === normal(item))) {
+          if (item === "PDF") uncertain.push("PDF " + direction + " capability is undocumented");
+          else excluded.push("Published " + direction + " modalities exclude " + item);
+        }
       }
     }
     const tokenModel = model.pricing_basis?.meter === "tokens";

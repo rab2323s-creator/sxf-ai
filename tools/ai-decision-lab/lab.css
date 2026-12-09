@@ -225,3 +225,8 @@
   .fields > .field:has(#project, #deployment, #input-mode, #priority, #native-profile) { grid-column: 1 / -1; }
   .header-layout nav a, .lab-footer nav a { min-height: 28px; display: inline-flex; align-items: center; }
 }
+
+@media print {
+  .lab-page.invalid-report-print #active-view > :not(.heading) { display: none !important; }
+  .lab-page.invalid-report-print #invalid-edits { display: block !important; color: #000; background: #fff; }
+}

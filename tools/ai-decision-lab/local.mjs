@@ -12,6 +12,10 @@ function tokenShape(w) {
   return [w.input, w.cached, w.cacheWrite, w.output];
 }
 
+const capacityFields = ["Artifact", "Screening context", "GPU memory per device", "Runtime workload",
+  "Hardware and runtime identity", "Project workflow", "Evaluation concurrency", "Required capabilities",
+  "Input modalities", "Output modalities", "Tokens per invocation (input/cached/cache write/output)"];
+
 export function capacityKey(s) {
   const local = s.local;
   const shapes = relevantNodes(s).map(node => tokenShape(node.custom ? node : s.workload));
@@ -19,6 +23,19 @@ export function capacityKey(s) {
   const distinct = [...new Set(shapes.map(values => values.join("/")))].sort();
   return JSON.stringify([local.artifact, local.context, local.vram, local.workload, local.runtime, s.project, s.concurrency, [...s.required].sort(),
     [...s.inputMedia].sort(), [...s.outputMedia].sort(), distinct]);
+}
+
+export function measurementContext(s, key = capacityKey(s)) {
+  const {throughput, capacityKey: saved} = s.local;
+  if (throughput === null) return {state: "unavailable", throughput, fields: []};
+  if (saved === key) return {state: "valid", throughput, fields: []};
+  let recorded;
+  try { recorded = JSON.parse(saved); } catch { recorded = null; }
+  const current = JSON.parse(key);
+  const fields = Array.isArray(recorded) && recorded.length === capacityFields.length ?
+    capacityFields.map((label, index) => ({label, recorded: recorded[index], current: current[index],
+      changed: JSON.stringify(recorded[index]) !== JSON.stringify(current[index])})) : [];
+  return {state: "changed", throughput, fields};
 }
 
 export function localEstimate(s, localCatalog, invocations = s.requests, nodes = relevantNodes(s), catalog) {
@@ -42,7 +59,8 @@ export function localEstimate(s, localCatalog, invocations = s.requests, nodes =
   const compatible = Boolean(memoryFits && contextFits && runtimeFits && modelFits);
   const activeSeconds = monthlyHours * local.utilization * 3600;
   const key = capacityKey(s);
-  const measured = local.capacityKey === key ? local.throughput : null;
+  const measurement = measurementContext(s, key);
+  const measured = measurement.state === "valid" ? local.throughput : null;
   const maxInvocations = measured > 0 ? measured * local.devices * activeSeconds : null;
   const requiredRate = activeSeconds > 0 ? invocations / activeSeconds : null;
   const requiredDevices = measured > 0 && requiredRate !== null ? Math.ceil(requiredRate / measured) : null;
@@ -54,7 +72,7 @@ export function localEstimate(s, localCatalog, invocations = s.requests, nodes =
   const shared = local.hosting + local.maintenance + local.operations;
   const monthly = perDeviceTotal + shared;
   const costsDefined = local.costsConfirmed || monthly > 0;
-  return {artifact, memory, memoryFits, contextFits, requiredContext, runtimeFits, modelFits, compatible, key,
+  return {artifact, memory, memoryFits, contextFits, requiredContext, runtimeFits, modelFits, compatible, key, measurement,
     invocations, measured, requiredRate, requiredDevices, capacityFits, maxInvocations, hardware, energy,
     perDeviceTotal, shared, monthly, costsDefined,
     feasible: compatible && capacityFits === true && local.costsConfirmed,

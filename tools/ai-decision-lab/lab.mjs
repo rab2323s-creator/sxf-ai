@@ -1,7 +1,7 @@
-import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes} from "./scenario.mjs";
+import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
-import {compute, nodeTypeFor, vramFinder} from "./economics.mjs";
+import {compute, nodeTypeFor, vramFinder, single} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
 import {deployment, evidence, report} from "./review.mjs?v=20261204-product";
@@ -14,13 +14,113 @@ const today = pricing.utcToday();
 const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
-  view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today)], active: 0,
+  view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today, "My project")], active: 0,
   routing: {premium: "", share: 0.2, failure: 0.1, retries: 0, overhead: 0},
   measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
 };
 const data = {catalog: null, localCatalog: null, evidenceData: null, evidenceRequested: false, localRequested: false};
 const activeScenario = () => lab.scenarios[lab.active];
+const editState = new WeakMap();
+function activeState() {
+  const scenario = activeScenario();
+  if (!editState.has(scenario)) editState.set(scenario, {invalid: new Map(), apiReference: "", removed: null});
+  return editState.get(scenario);
+}
+const staleMessage = "Results are based on the last valid inputs. Correct the highlighted fields to recalculate.";
+
+function showInvalidEdits(restoreFields = false) {
+  const {invalid} = activeState();
+  const notice = byId("invalid-edits");
+  notice.hidden = !invalid.size;
+  if (invalid.size) {
+    notice.replaceChildren(h("strong", {}, staleMessage), h("ul", {class: "stat-list"}, [...invalid].map(([id, field]) =>
+      h("li", {}, field.label + " · " + field.message + " ", h("button", {type: "button", class: "quiet", onclick: () => {
+        if (lab.view !== field.view) navigate(field.view);
+        const control = byId(id);
+        if (!control) return;
+        for (let parent = control.parentElement; parent; parent = parent.parentElement) {
+          if (parent.tagName === "DETAILS") parent.open = true;
+        }
+        control.focus();
+      }}, "Go to " + field.label)))));
+  }
+  if (restoreFields) {
+    for (const [id, field] of invalid) {
+      const control = byId(id);
+      if (!control) continue;
+      control.value = field.value;
+      control.setCustomValidity(field.message);
+      control.setAttribute("aria-invalid", "true");
+      control.setAttribute("aria-describedby", "invalid-edits");
+    }
+  }
+  for (const action of document.querySelectorAll("[data-requires-valid]")) {
+    if (!action.disabled || action.dataset.staleDisabled === "true") {
+      action.disabled = invalid.size > 0;
+      action.dataset.staleDisabled = String(action.disabled);
+    }
+  }
+}
+
+function removeComponent(id) {
+  const s = activeScenario();
+  const record = {
+    node: s.nodes.find(node => node.id === id),
+    index: s.nodes.findIndex(node => node.id === id),
+    edges: s.edges.filter(edge => edge.from === id || edge.to === id)
+  };
+  activeState().removed = record;
+  return update({nodes: s.nodes.filter(node => node.id !== id),
+    edges: s.edges.filter(edge => edge.from !== id && edge.to !== id)});
+}
+
+function undoComponent() {
+  const s = activeScenario();
+  const state = activeState();
+  const record = state.removed;
+  if (!record) return;
+  if (s.nodes.some(node => node.id === record.node.id)) {
+    status("Undo is unavailable because another component now uses that identifier.");
+    return;
+  }
+  if (record.edges.some(edge => [edge.from, edge.to].some(id =>
+    id !== record.node.id && !s.nodes.some(node => node.id === id)))) {
+    status("Undo requires the original connected components.");
+    return;
+  }
+  const nodes = [...s.nodes];
+  nodes.splice(record.index, 0, record.node);
+  const error = replace({...s, nodes, edges: [...s.edges, ...record.edges]}, false);
+  if (!error) {
+    state.removed = null;
+    render();
+    byId("node-" + record.node.id).open = true;
+    byId("node-" + record.node.id).querySelector("summary").focus();
+  }
+}
+
+function deploymentReference(s, result, state) {
+  const id = state.apiReference || s.workload.modelId;
+  const explicit = data.catalog.byId.get(id);
+  const base = {...s, deployment: "api"};
+  if (id) return explicit ? {model: explicit, basis: state.apiReference ? "Comparison selection" : "Explicit workload reference",
+    scenario: single(base, id, nodeTypeFor(explicit))} : {basis: "The selected reference is unavailable in this catalog."};
+  const stages = (result.scenario?.nodes || s.nodes).filter(node => node.modelId &&
+    node.type !== "local" && data.catalog.byId.get(node.modelId)?.access?.official_api);
+  if (stages.length === 1 && !result.auto) {
+    const [stage] = stages;
+    const scenario = single(base, stage.modelId, stage.type);
+    scenario.nodes[1] = {...stage, id: "primary", fee: 0, failure: 0, retries: 0};
+    return {model: data.catalog.byId.get(stage.modelId), scenario, basis: "Active workflow API component"};
+  }
+  if (stages.length > 1 || !result.auto && (result.scenario?.nodes || s.nodes).some(node => node.type !== "source" && node.type !== "local"))
+    return {basis: "Choose an API reference for this workflow."};
+  const row = getFound({...base, budget: null}).eligible.find(item => item.autoEligible);
+  return row ? {model: row.model, scenario: single(base, row.model.model_id, nodeTypeFor(row.model)), basis: "Automatic shortlist reference"} :
+    {basis: "Choose an API reference with a documented workload quote."};
+}
+
 const endpoints = () => data.catalog.models.flatMap(model => endpointOptions(model, activeScenario().workload.date));
 
 function status(message = "") {
@@ -30,15 +130,18 @@ function status(message = "") {
 }
 function replace(s, renderNow = true) {
   try {
+    const state = activeState();
     lab.scenarios[lab.active] = validate(s);
+    editState.set(s, state);
     status();
     if (renderNow) render();
   } catch (error) {
     status(error.message);
+    return error.message;
   }
 }
 function update(fields) {
-  replace({...activeScenario(), ...fields});
+  return replace({...activeScenario(), ...fields});
 }
 function focusHeading(block = "nearest") {
   byId("view-heading")?.focus({preventScroll: true});
@@ -120,11 +223,11 @@ function draw() {
     ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(),
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
-    apiReference: () => {
-      const rows = getFound({...s, deployment: "api", budget: null}).eligible;
-      return rows.find(row => s.workload.modelId && row.model.model_id === s.workload.modelId) ||
-        (!s.workload.modelId ? rows.find(row => row.autoEligible) : undefined);
-    },
+    stale: activeState().invalid.size > 0,
+    removeComponent, undoComponent, canUndoComponent: Boolean(activeState().removed),
+    apiReference: () => deploymentReference(s, result, activeState()),
+    apiReferenceId: activeState().apiReference,
+    setApiReference: id => { activeState().apiReference = id; render(); },
     retryData: kind => { data[kind + "Requested"] = false; data[kind + "Error"] = null; render(); },
     replaceWorkflow: next => {
       if (s.nodes.length > 1 && !window.confirm("Replace the current workflow? Export a scenario copy first if you want to keep it.")) return false;
@@ -163,8 +266,15 @@ function draw() {
   ];
   byId("summary").replaceChildren(...summary.map(([label, amount, hint]) =>
     h("article", {class: "kpi"}, h("span", {}, label), h("strong", {}, amount), h("small", {}, hint))));
+  const measurement = result.local?.measurement;
+  const changed = measurement?.state === "changed" && lab.view !== "deployment" ?
+    h("div", {class: "notice"}, "Stored throughput is invalid for this configuration. ",
+      measurement.fields.filter(field => field.changed).map(field => field.label).join(", "),
+      " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View measurement")) : null;
   target.replaceChildren(...views[lab.view](ctx).flat(Infinity).filter(Boolean));
+  if (changed) target.firstElementChild.after(changed);
   for (const id of kept) byId(id)?.setAttribute("open", "");
+  showInvalidEdits(true);
   if (focus) byId(focus)?.focus({preventScroll: true});
 }
 
@@ -268,7 +378,7 @@ function namedScenario(kind, name) {
   next.worksheet = "";
   next.name = name || ({baseline: "Baseline", custom: current.name + " copy", budget: "Budget-optimized",
     growth: "Growth", reliable: "High-reliability"}[kind]).slice(0, 80);
-  if (kind === "growth") next.requests = Math.min(100_000_000, Math.round(next.requests * (1 + next.economics.growth)));
+  if (kind === "growth") next.requests = Math.min(maxRequests, Math.round(next.requests * (1 + next.economics.growth)));
   if (kind === "reliable") {
     const result = getResult(next, getFound(next));
     next.nodes = (result.scenario?.nodes || next.nodes).map(node => !Object.hasOwn(modelTypes, node.type) ? node :
@@ -309,7 +419,10 @@ function exportCsv(s, rows) {
     ["Requirement", "Value"], ...rows.requirements, [],
     ["Cost", "USD"], ...rows.costs, [],
     ["Component", "Model", "Calls per month", "Monthly USD", "Rate basis", "Source", "Verification date"], ...rows.components, [],
-    ["From", "To", "Condition", "Share"], ...rows.connections, [],
+    ["From", "To", "Condition", "Share"], ...rows.connectionLabels, [],
+    ["Workflow component", "Model", "Lifecycle", "Model verified", "Pricing observed", "Price contract", "Pricing source", "Model source", "Screening gaps"],
+    ...rows.workflowModels.map(row => [row.component, row.model, row.lifecycle, row.verifiedAt, row.pricingObservedAt,
+      row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
     ["Evaluation plan"], ...rows.evaluations
@@ -327,6 +440,19 @@ function openShare(s) {
 }
 
 function wire() {
+  byId("active-view").addEventListener("sxf-field-validity", event => {
+    const {id, value, invalid, message} = event.detail;
+    const target = event.target;
+    const edits = activeState().invalid;
+    if (invalid) {
+      target.setAttribute("aria-describedby", "invalid-edits");
+      edits.set(id, {value, message, view: lab.view, label: target.labels[0]?.firstChild.textContent || id});
+    } else {
+      target.removeAttribute("aria-describedby");
+      edits.delete(id);
+    }
+    showInvalidEdits();
+  });
   for (const control of document.querySelectorAll(".workspace-nav [data-view]")) {
     control.addEventListener("click", () => navigate(control.dataset.view));
   }
@@ -406,12 +532,16 @@ function wire() {
   const expandedForPrint = [];
   window.addEventListener("beforeprint", () => {
     if (lab.view !== "report") return;
+    if (activeState().invalid.size) { document.body.classList.add("invalid-report-print"); return; }
     for (const block of document.querySelectorAll("#active-view details:not([open])")) {
       expandedForPrint.push(block);
       block.open = true;
     }
   });
-  window.addEventListener("afterprint", () => expandedForPrint.splice(0).forEach(block => { block.open = false; }));
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("invalid-report-print");
+    expandedForPrint.splice(0).forEach(block => { block.open = false; });
+  });
   byId("copy-share").addEventListener("click", async () => {
     const input = byId("share-link");
     try {
@@ -433,7 +563,7 @@ async function init() {
     data.catalog = indexCatalog(catalog, lifecycle);
     restore();
     wire();
-    byId("catalog-note").textContent = "Catalog snapshot " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
+    byId("catalog-note").textContent = "Catalog snapshot date " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
     render();
     byId("workspace").setAttribute("aria-busy", "false");
     document.querySelector(".rail").inert = false;
