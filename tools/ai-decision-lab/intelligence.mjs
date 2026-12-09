@@ -22,14 +22,14 @@ export function targetReportRows(analysis) {
   ];
 }
 
-export function targetSummary(analysis) {
+export function targetSummary(analysis, action) {
   if (!analysis) return null;
   return box(h("h3", {}, "Monthly budget targets"),
     p(targetStates[analysis.state] + (analysis.reason ? " · " + analysis.reason : "")),
-    analysis.rows?.length ? table("Monthly budget levers", ["Change", "Current", "Boundary", "Change from current", "Monthly", "Savings", "Status"],
+    analysis.rows?.length ? table("Monthly budget levers", ["Change", "Current", "Boundary", "Change from current", "Monthly", "Savings", "Status", ...(action ? ["Create alternative"] : [])],
       analysis.rows.map(row => [row.label, targetValue(row.kind, row.current), targetValue(row.kind, row.target),
         targetValue(row.kind, row.change, true) + (row.relative == null ? "" : " (" + percent(row.relative) + ")"),
-        usd(row.monthly), usd(row.savings), [targetStates[row.state], h("small", {}, row.reason)]])) : null);
+        usd(row.monthly), usd(row.savings), [targetStates[row.state], h("small", {}, row.reason)], ...(action ? [action(row)] : [])])) : null);
 }
 
 export function targetPanel(ctx) {
@@ -39,8 +39,7 @@ export function targetPanel(ctx) {
   const analysis = decisions.targets;
   return details("decision-targets", "Decision Targets",
     p("Find the nearest supported change to one assumption at a time. The active workflow, model prices and measured throughput stay fixed."),
-    dominant && result.total.monthly > 0 ? p(dominant[0] + " accounts for " + percent(dominant[1] / result.total.monthly) +
-      " of estimated recurring cost.") : null,
+    dominant && result.total.monthly > 0 ? p("Share of estimated recurring cost from " + dominant[0].toLowerCase() + " is " + percent(dominant[1] / result.total.monthly) + ".") : null,
     levers.length ? h("fieldset", {}, h("legend", {}, "Lock assumptions that must stay fixed"),
       fields(levers.map(lever => check("target-lock-" + lever.id, lever.label, decisions.locks.has(lever.id), enabled => {
         if (enabled) decisions.locks.add(lever.id);
@@ -49,10 +48,9 @@ export function targetPanel(ctx) {
       })))) : null,
     btn("Calculate budget targets", () => ctx.setDecision("targets", budgetTargets(result, ctx.evaluateFrozen, decisions.locks)),
       {id: "calculate-targets", "data-requires-valid": true, disabled: ctx.stale}),
-    targetSummary(analysis),
-    analysis?.rows?.filter(row => row.state === "reachable").map(row => btn("Try as new scenario", () =>
+    targetSummary(analysis, row => row.state === "reachable" ? btn("Try as new scenario", () =>
       ctx.tryTarget(row.scenario, row.label), {id: "try-" + row.id, "aria-label": "Try as new scenario for " + row.label,
-        "data-requires-valid": true, disabled: ctx.stale || ctx.lab.scenarios.length >= scenarioLimit})));
+        "data-requires-valid": true, disabled: ctx.stale || ctx.lab.scenarios.length >= scenarioLimit}) : null));
 }
 
 const displayValue = (value, key) => {
@@ -201,7 +199,7 @@ export function outcomeSummary(result) {
     ["Wilson 95% interval for end-to-end acceptance", side => side.assumed.interval?.map(percent).join(" to ") || "Unavailable"],
     ["Evaluation notes", side => side.assumed.protocol || "Unspecified"]);
   const {parity} = result;
-  return box(h("h3", {}, "Outcome comparison results"),
+  return h("div", {class: "box outcome-summary"}, h("h3", {}, "Outcome comparison results"),
     p((targetMode ? "Fixed accepted-outcome target · " : "Fixed request volume · ") + num(result.goal) + " per month"),
     p([outcomeStates[result.state], result.reason].filter(Boolean).join(" · ")),
     result.sides.length ? table("Outcome cost and feasibility", ["Metric", ...result.sides.map(side => side.name)],

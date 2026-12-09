@@ -558,3 +558,18 @@ near(wilson95(80, 100)[0], .7111708344068411);
 near(wilson95(80, 100)[1], .8666330666689676);
 assert.equal(wilson95(11, 10), null);
 console.log("PASS: fixed-volume and fixed-outcome costs, upward request rounding, capacity states, parity and Wilson sample intervals.");
+
+const atPricingThreshold = single({...task, requests: 1000, budget: 500,
+  workload: {...task.workload, input: 272000, output: 2000}}, "gpt-6-astra");
+const abovePricingThreshold = {...atPricingThreshold, workload: {...atPricingThreshold.workload, cached: 1}};
+const evalCatalog = item => compute(item, suite, today, [], []);
+assert.equal(budgetTargets(evalCatalog(atPricingThreshold), evalCatalog).rows[0].target, 177);
+assert.equal(budgetTargets(evalCatalog(abovePricingThreshold), evalCatalog).rows[0].target, 89);
+const twoLocalStages = {...localFixture, nodes: [...localFixture.nodes, makeNode("second-local", "local")],
+  edges: [...localFixture.edges, e("source", "second-local")], local: {...localFixture.local, devices: 2}};
+const poolChange = {...twoLocalStages, local: {...twoLocalStages.local, hosting: 300}};
+const localDiff = scenarioDiff(hypothetical(twoLocalStages), hypothetical(poolChange));
+near(localDiff.monthly, 41.65);
+assert.equal(localDiff.bridge.rows.length, 1);
+assert.equal(localDiff.bridge.rows[0].label, "Local hardware pool");
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(dual)).components.length, 0);

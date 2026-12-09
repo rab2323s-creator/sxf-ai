@@ -1,3 +1,4 @@
+import {costDrivers} from "./targets.mjs";
 import {outcomeComparison} from "./outcomes.mjs";
 import {scenarioDiff} from "./diff.mjs";
 import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests} from "./scenario.mjs";
@@ -350,14 +351,17 @@ function draw() {
       " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View measurement")) : null;
   target.replaceChildren(...views[lab.view](ctx).flat(Infinity).filter(Boolean));
   if (changed) target.firstElementChild.after(changed);
-  if (lab.view === "requirements" && result.overBudget && !ctx.stale) target.firstElementChild.after(
-    h("div", {class: "notice"}, "Over budget by " + usd(result.total.monthly - s.budget) + ". ",
+  if (lab.view === "requirements" && result.overBudget && !ctx.stale) {
+    const [dominant] = costDrivers(result);
+    target.firstElementChild.after(h("div", {class: "notice"},
+      "Over budget by " + usd(result.total.monthly - s.budget) + ". Largest recurring expense is " + dominant[0].toLowerCase() + ". ",
       h("button", {type: "button", class: "quiet", onclick: () => {
         navigate("scenarios");
         const block = byId("decision-targets");
         block.open = true;
         block.querySelector("summary").focus();
       }}, "Explore budget targets")));
+  }
   for (const id of kept) byId(id)?.setAttribute("open", "");
   showInvalidEdits(true);
   if (focus) byId(focus)?.focus({preventScroll: true});

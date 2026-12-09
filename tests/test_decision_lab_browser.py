@@ -306,6 +306,8 @@ def check_intelligence(browser):
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
     outcome.scroll_into_view_if_needed()
+    assert outcome.evaluate("element => element.scrollWidth <= element.clientWidth + 1")
+    audit(page, "mobile outcome comparison")
     capture(page, "mobile-outcome-comparison")
     if SCREENSHOTS:
         outcome.screenshot(path=Path(SCREENSHOTS) / "mobile-outcome-table.png")
