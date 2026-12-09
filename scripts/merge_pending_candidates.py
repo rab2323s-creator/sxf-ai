@@ -33,6 +33,46 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_archives(directory):
+    """Read identity-only deduplication keys from all supported historical formats.
+
+    Old archives record canonical models rather than v1 candidate objects.
+    Do not validate historical identity resolution against today's registry or
+    silently skip unrecognized archives.
+    """
+    archives = []
+    for path in sorted(directory.glob("approved-*.json")):
+        document = read(path)
+        keys = [key for key in ("approved_candidates", "candidates", "models") if key in document]
+        if len(keys) != 1 or not isinstance(document[keys[0]], list):
+            raise ValueError(f"{path.name}: unsupported approval archive format")
+        key = keys[0]
+        for row in document[key]:
+            if not isinstance(row, dict):
+                raise ValueError(f"{path.name}: invalid approval archive record")
+            review = row.get("review")
+            if not isinstance(review, dict) or review.get("status") != "approved":
+                raise ValueError(f"{path.name}: missing archived approval")
+            if key == "approved_candidates":
+                observed = row.get("observed_identity")
+                if not isinstance(observed, dict):
+                    raise ValueError(f"{path.name}: missing archived identity")
+                native_id = observed.get("provider_native_id")
+                name = observed.get("display_name")
+            else:
+                native_id = row.get("model_id")
+                name = row.get("model")
+            cid, provider = row.get("candidate_id"), row.get("provider")
+            if (not all(isinstance(v, str) and v.strip() for v in (cid, provider, name))
+                or (native_id is not None and (not isinstance(native_id, str) or not native_id.strip()))
+                or (key != "approved_candidates" and native_id is None)):
+                raise ValueError(f"{path.name}: malformed archived identity")
+            archives.append({"candidate_id": cid, "provider": provider,
+                             "observed_identity": {"provider_native_id": native_id,
+                                                   "display_name": name}})
+    return archives
+
+
 def time(value):
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
@@ -180,9 +220,7 @@ def main():
     run = collect(args.inputs) if args.collect else None
     directory = args.root / "data/model-candidates"
     path = directory / "queue.json"
-    archives = []
-    for archive in sorted(directory.glob("approved-*.json")):
-        archives.extend(read(archive)["approved_candidates"])
+    archives = load_archives(directory)
     result, summary = merge(read(path), read(args.root / "data/model-identity/registry.json"), archives,
                             read(args.inputs / "pending-candidates.json"), read(args.inputs / "data-engine.json"),
                             (args.root / "data/model-pricing.json").read_bytes(), datetime.now(timezone.utc))

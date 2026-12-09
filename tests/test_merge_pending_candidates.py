@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -113,6 +114,43 @@ class IntakeTests(unittest.TestCase):
     def test_multiple_document_only_hints(self):
         self.report["discovery"].extend([{"provider": "OpenAI", "provider_native_id": None, "document_id_hint": slug} for slug in ("one", "two")])
         self.assertEqual(self.merge()[1]["added"], 1)
+
+    def test_real_archives_all_formats(self):
+        directory = Path(__file__).resolve().parents[1] / "data/model-candidates"
+        archives = intake.load_archives(directory)
+        expected = 0
+        for path in directory.glob("approved-*.json"):
+            doc = intake.read(path)
+            expected += len(next(doc[k] for k in ("approved_candidates", "candidates", "models") if k in doc))
+        self.assertGreater(expected, 0)
+        self.assertEqual(len(archives), expected)
+        ids = {intake.identity(row) for row in archives}
+        self.assertIn(("OpenAI", "gpt-image-2.5-flare"), ids)
+        self.assertIn(("Google", "gemini-nano-banana-2.1"), ids)
+        self.assertIn(("Google", "gemini-3.8-live-extended-thinking"), ids)
+
+    def test_legacy_archive_dedup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            for key in ("candidates", "models"):
+                row = {"candidate_id": "legacy_" + key, "provider": "OpenAI",
+                       "model_id": "example-2", "model": "Example 2", "review": {"status": "approved"}}
+                (directory / ("approved-" + key + ".json")).write_text(json.dumps({key: [row]}))
+            self.assertEqual(self.merge(intake.load_archives(directory))[1]["added"], 0)
+
+    def test_unknown_archive_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "approved-unknown.json").write_text(json.dumps({"unexpected": []}))
+            with self.assertRaises(ValueError):
+                intake.load_archives(directory)
+
+    def test_malformed_legacy_archive_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "approved-broken.json").write_text(json.dumps({"models": [{"candidate_id": "legacy"}]}))
+            with self.assertRaises(ValueError):
+                intake.load_archives(directory)
 
     def test_empty_batch(self):
         self.incoming["candidates"].clear()

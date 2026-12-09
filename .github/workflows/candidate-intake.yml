@@ -10,6 +10,7 @@ on:
       - "scripts/pricing_data_engine.cjs"
       - "scripts/pricing_discovery_sources.cjs"
       - "tests/test_merge_pending_candidates.py"
+      - "data/model-candidates/approved-*.json"
   schedule:
     - cron: "49 7 * * *"
   workflow_dispatch:
