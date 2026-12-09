@@ -227,6 +227,7 @@
 }
 
 @media print {
+  .lab-page.invalid-report-print #summary,
   .lab-page.invalid-report-print #active-view > :not(.heading) { display: none !important; }
   .lab-page.invalid-report-print #invalid-edits { display: block !important; color: #000; background: #fff; }
 }

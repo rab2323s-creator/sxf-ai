@@ -407,7 +407,7 @@ console.log("PASS: four public Decision Lab worked examples.");
 
 const {overlappingPaths} = await import("../tools/ai-decision-lab/graph.mjs");
 const pdf = usePreset(base, "pdf");
-assert.deepEqual(pdf.required, []);
+assert.ok(!pdf.required.includes("ocr"));
 assert.deepEqual(pdf.inputMedia, ["PDF"]);
 const pdfRows = discovery(suite, {...pdf, budget: null}, today).rows;
 assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input capability is undocumented"));
@@ -518,3 +518,43 @@ const tokenMap = new Map(dual.nodes.map(node => [node.id, Symbol()]));
 assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual)), {lineageA: tokenMap, lineageB: tokenMap}).components.length, 0);
 assert.ok(scenarioDiff(estimateA, hypothetical({...scenarioB, edges: [e("missing", "sonnet")]})).error);
 console.log("PASS: reconciled scenario bridge, midpoint decomposition, reversal, safe matching and malformed scenario rejection.");
+
+const {outcomeComparison, wilson95} = await import("../tools/ai-decision-lab/outcomes.mjs");
+const localFixture = single({...scenarioB, name: "Local comparison", deployment: "local", local: {
+  ...scenarioB.local, artifact: artifacts[0].id, vram: 256, context: 16384, costsConfirmed: true,
+  utilization: .25, throughput: .10, hosting: 258.35
+}, economics: {...scenarioB.economics, completion: .85, acceptance: .80, reviewRate: .25, reviewMinutes: 4, reviewHourly: 30}}, "", "local");
+localFixture.local.capacityKey = capacityKey(localFixture);
+assert.ok(hypothetical(localFixture).local.feasible);
+near(estimateB.total.accepted, 42750);
+near(estimateB.total.costPerAccepted, .2470175438596491);
+const sameTarget = outcomeComparison(estimateB, hypothetical(localFixture), hypothetical, {mode: "accepted", goal: 42750});
+const [cloudOutcome, localOutcome] = sameTarget.sides;
+near(cloudOutcome.assumed.rate, .855);
+near(localOutcome.assumed.rate, .68);
+assert.equal(localOutcome.requests, 62868);
+near(localOutcome.monthly, 31992.35);
+near(localOutcome.perAccepted, .7483590643274854);
+near(localOutcome.reviewHours.total, 1047.8);
+assert.equal(localOutcome.capacity.state, "verified");
+assert.equal(sameTarget.state, "higher");
+assert.equal(sameTarget.parity.state, "unavailable");
+const equalReview = {...localFixture, economics: {...localFixture.economics, reviewRate: .10}};
+const equalVolume = outcomeComparison(estimateB, hypothetical(equalReview), hypothetical, {goal: 50000});
+near(equalVolume.sides[1].monthly, 10558.35);
+near(equalVolume.parity.required, .85486640625);
+const changedLocal = {...localFixture, local: {...localFixture.local, runtime: "Different runtime"}};
+assert.equal(outcomeComparison(estimateB, hypothetical(changedLocal), hypothetical, {goal: 50000}).sides[1].state, "unverified");
+const lowThroughput = {...localFixture, local: {...localFixture.local, throughput: .08}};
+assert.equal(outcomeComparison(estimateB, hypothetical(lowThroughput), hypothetical, {mode: "accepted", goal: 42750}).sides[1].state, "insufficient");
+const zeroOutcome = hypothetical({...scenarioB, economics: {...scenarioB.economics, completion: 0}});
+assert.equal(outcomeComparison(estimateB, zeroOutcome, hypothetical, {goal: 50000}).sides[1].state, "zero");
+assert.equal(outcomeComparison(estimateB, estimateA, hypothetical, {goal: 50000}).sides[1].state, "missing");
+const sample = hypothetical({...scenarioB, measurements: {...scenarioB.measurements, tested: 100, completed: 85, accepted: 80}});
+const sampleResult = outcomeComparison(estimateB, sample, hypothetical, {goal: 50000, measuredB: true});
+assert.equal(sampleResult.state, "noncomparable");
+near(sampleResult.sides[1].assumed.rate, .8);
+near(wilson95(80, 100)[0], .7111708344068411);
+near(wilson95(80, 100)[1], .8666330666689676);
+assert.equal(wilson95(11, 10), null);
+console.log("PASS: fixed-volume and fixed-outcome costs, upward request rounding, capacity states, parity and Wilson sample intervals.");

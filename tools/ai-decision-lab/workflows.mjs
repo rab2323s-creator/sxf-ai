@@ -304,7 +304,8 @@ export function scenarios(ctx) {
       input("active-scenario-name", "Active scenario name", s.name, value => ctx.update({name: value.trim() || "Untitled scenario"}), {maxlength: 80}),
       btn("Remove active scenario", ctx.removeScenario, {disabled: lab.scenarios.length < 2})) ,
     table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost]) => [
-      scenario.name, num(scenario.requests), usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
+      [scenario.name, ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null], num(scenario.requests),
+      usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
     comparisonPanel(ctx),
     result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 7)),
       p("Per request " + usd(result.total.perRequest) + " · per completed task " + usd(result.total.costPerCompleted) +

@@ -1,3 +1,4 @@
+import {outcomeComparison} from "./outcomes.mjs";
 import {scenarioDiff} from "./diff.mjs";
 import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
@@ -5,7 +6,7 @@ import {evidenceIndex} from "./evidence.mjs";
 import {compute, nodeTypeFor, vramFinder, single} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs?v=20261204-product";
+import {deployment, evidence, report} from "./review.mjs?v=20261209-intelligence";
 import {h, num, usd} from "./dom.mjs";
 
 import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery} from "./storage.mjs";
@@ -16,7 +17,8 @@ const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
   view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today, "My project")], active: 0,
-  pair: {a: 0, b: 1}, diff: null,
+  pair: {a: 0, b: 1}, diff: null, outcomes: null,
+  outcomeConfig: {mode: "volume", volume: null, accepted: null, measuredA: false, measuredB: false},
   routing: {premium: "", share: 0.2, failure: 0.1, retries: 0, overhead: 0},
   measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
@@ -150,7 +152,9 @@ function replace(s, renderNow = true, preserveIdentity = true) {
     lab.scenarios[lab.active] = validate(s);
     state.targets = null;
     lab.diff = null;
+    lab.outcomes = null;
     if (preserveIdentity) inheritComponents(previous, s);
+    else state.removed = null;
     editState.set(s, state);
     status();
     if (renderNow) render();
@@ -190,6 +194,7 @@ function lazy(s) {
       if (!Array.isArray(value.observations) || !Array.isArray(value.benchmarks)) throw Error("Invalid evidence registry.");
       data.evidenceData = value;
       lab.diff = null;
+      lab.outcomes = null;
       data.evidenceError = null;
     }).catch(() => { data.evidenceError = "The evaluation registry could not load. Catalog screening remains available."; }).finally(render);
   }
@@ -201,6 +206,7 @@ function lazy(s) {
     read("/data/local-llm-catalog.json").then(value => {
       data.localCatalog = vramFinder.validate(value);
       lab.diff = null;
+      lab.outcomes = null;
       activeState().targets = null;
       data.localError = null;
     }).catch(() => { data.localError = "The Local LLM VRAM Finder catalog could not load."; }).finally(render);
@@ -252,10 +258,26 @@ function draw() {
     stale: activeState().invalid.size > 0,
     decisions: activeState(),
     pairStale,
+    hasInvalid: item => editState.get(item)?.invalid.size > 0,
     diff: pairStale ? null : lab.diff,
+    outcomes: pairStale ? null : lab.outcomes,
+    outcomeConfig: lab.outcomeConfig,
+    outcomeGoal: lab.outcomeConfig[lab.outcomeConfig.mode] ?? (lab.outcomeConfig.mode === "volume" ? paired[0]?.requests : null),
+    setOutcome: (key, value) => {
+      lab.outcomeConfig[key] = value;
+      lab.outcomes = null;
+      render();
+    },
+    calculateOutcomes: () => {
+      if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
+      const [a, b] = paired.map(item => item === s ? result : getResult(item, getFound(item)));
+      lab.outcomes = outcomeComparison(a, b, ctx.evaluateFrozen, {...lab.outcomeConfig, goal: ctx.outcomeGoal});
+      render();
+    },
     setPair: (key, value) => {
       lab.pair[key] = value;
       lab.diff = null;
+      lab.outcomes = null;
       render();
     },
     calculateDiff: () => {
@@ -484,12 +506,14 @@ function exportCsv(s, rows) {
     ["Cost", "USD"], ...rows.costs, [],
     ["Component", "Model", "Calls per month", "Monthly USD", "Rate basis", "Source", "Verification date"], ...rows.components, [],
     ["From", "To", "Condition", "Share"], ...rows.connectionLabels, [],
+    ["Local stage", "Artifact", "Source", "Source checked", "Capacity"],
+    ...rows.localStages.map(row => [row.component, row.artifact, row.source, row.checked, row.capacity]), [],
     ["Workflow component", "Model", "Lifecycle", "Model verified", "Pricing observed", "Price contract", "Pricing source", "Model source", "Screening gaps"],
     ...rows.workflowModels.map(row => [row.component, row.model, row.lifecycle, row.verifiedAt, row.pricingObservedAt,
       row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
-    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows, [], ...rows.scenarioDiffRows
+    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows, [], ...rows.scenarioDiffRows, [], ...rows.outcomeComparisonRows
   ]));
 }
 function openShare(s) {
@@ -577,6 +601,7 @@ function wire() {
     lab.scenarios.splice(lab.active, 1);
     lab.pair = {a: 0, b: Math.min(1, lab.scenarios.length - 1)};
     lab.diff = null;
+    lab.outcomes = null;
     lab.active = Math.min(lab.active, lab.scenarios.length - 1);
     render();
     status("Scenario removed from the workspace. Save to persist this change.");

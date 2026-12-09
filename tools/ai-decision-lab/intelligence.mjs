@@ -1,6 +1,8 @@
+import {roundBridgeAmount} from "./diff.mjs";
+import {outcomeStates} from "./outcomes.mjs";
 import {budgetTargets, costDrivers, targetLevers, targetStates} from "./targets.mjs";
-import {scenarioLimit} from "./scenario.mjs";
-import {box, btn, check, details, fields, h, num, p, percent, select, table, usd} from "./dom.mjs";
+import {maxRequests, scenarioLimit} from "./scenario.mjs";
+import {box, btn, check, details, fields, h, num, numeric, p, percent, select, table, usd} from "./dom.mjs";
 
 const targetUnits = {requests: "", minutes: " min", rate: "%"};
 function targetValue(kind, value, delta = false) {
@@ -79,7 +81,7 @@ export function diffReportRows(diff) {
     ["Completion rate", ...diff.sides.map(side => side.completion)],
     ["Conditional acceptance", ...diff.sides.map(side => side.conditionalAcceptance)],
     ...diff.warnings.map(value => ["Comparison note", value]), [],
-    ...diffRows(diff), [],
+    ...diffRows(diff).map(([label, amount]) => [label, amount == null ? null : roundBridgeAmount(amount)]), [],
     ["Bridge component", "Change USD", "Quantity effect USD", "Unit-cost effect USD", "Status"],
     ...(diff.bridge?.display || []).map(row => [row.label, row.displayDelta, row.quantity, row.unitCost, row.state]), [],
     ["Assumptions group", "Changed setting", "Scenario A", "Scenario B"],
@@ -100,7 +102,7 @@ export function diffSummary(diff) {
       diff.sides.map(side => [side.name, side.pricingDate, side.catalogDate, side.localState, side.localFeasibility])),
     h("ul", {class: "stat-list"}, diff.warnings.map(warning => h("li", {}, warning))),
     diff.error ? p(diff.error) : [
-      table("Ownership differences", ["Cost", "Change from A to B"], diffRows(diff).map(([label, amount]) => [label, signedUSD(amount)])),
+      table("Ownership differences", ["Cost", "Change from A to B"], diffRows(diff).map(([label, amount]) => [label, signedUSD(roundBridgeAmount(amount))])),
       largest ? p(largest.label + " has the largest absolute recurring change (" + signedUSD(largest.delta) + "). " +
         "Quantity effects can reflect volume, routing and retries. Unit-cost effects describe arithmetic changes.") : null,
       diff.bridge.display.length ? table("Recurring cost bridge", ["Component", "Monthly change", "Quantity effect", "Unit-cost effect", "Component matching"],
@@ -129,5 +131,85 @@ export function comparisonPanel(ctx) {
     ctx.pairStale ? p("Correct invalid inputs in both selected scenarios.") : null,
     btn("Explain difference", ctx.calculateDiff, {id: "explain-difference", "data-requires-valid": true,
       disabled: ctx.stale || ctx.pairStale || pair.a === pair.b}),
-    diffSummary(ctx.diff));
+    diffSummary(ctx.diff),
+    h("h3", {}, "Compare accepted outcomes"),
+    p("Completion means completed out of attempted tasks. Conditional acceptance means accepted out of completed tasks. Their product is end-to-end acceptance."),
+    fields(
+      select("outcome-mode", "Comparison mode", [["volume", "Fixed request volume"], ["accepted", "Fixed accepted-outcome target"]],
+        ctx.outcomeConfig.mode, value => ctx.setOutcome("mode", value)),
+      numeric("outcome-goal", ctx.outcomeConfig.mode === "accepted" ? "Target accepted outcomes per month" : "Requests per month in each scenario",
+        ctx.outcomeGoal, value => ctx.setOutcome(ctx.outcomeConfig.mode, value), maxRequests, 1, null, false, 1),
+      check("outcome-measured-a", "Use recorded sample rates for Scenario A", ctx.outcomeConfig.measuredA, value => ctx.setOutcome("measuredA", value)),
+      check("outcome-measured-b", "Use recorded sample rates for Scenario B", ctx.outcomeConfig.measuredB, value => ctx.setOutcome("measuredB", value))),
+    p("Each case uses its own outcome assumptions. Enter rates in Enterprise costs or select a recorded sample. Protocol compatibility needs independent review."),
+    btn("Compare outcomes", ctx.calculateOutcomes, {id: "calculate-outcomes", "data-requires-valid": true,
+      disabled: ctx.stale || ctx.pairStale || pair.a === pair.b}),
+    outcomeSummary(ctx.outcomes));
+}
+
+export function outcomeReportRows(result) {
+  if (!result) return [];
+  return [
+    ["Outcome comparison", result.mode === "accepted" ? "Fixed accepted-outcome target" : "Fixed request volume", result.goal],
+    ["Status", outcomeStates[result.state], result.reason],
+    ["Scenario", ...result.sides.map(side => side.name)],
+    ["Pricing date (UTC)", ...result.sides.map(side => side.pricingDate)],
+    ["Outcome rate basis", ...result.sides.map(side => side.assumed.basis)],
+    ["Status by scenario", ...result.sides.map(side => outcomeStates[side.state])],
+    ["Projected monthly requests", ...result.sides.map(side => side.requests)],
+    ["Completion rate", ...result.sides.map(side => side.assumed.completion)],
+    ["Acceptance conditional on completion", ...result.sides.map(side => side.assumed.conditionalAcceptance)],
+    ["End-to-end acceptance probability", ...result.sides.map(side => side.assumed.rate)],
+    ["Expected accepted outcomes", ...result.sides.map(side => side.expected)],
+    ["Recurring monthly cost (USD)", ...result.sides.map(side => side.monthly)],
+    ["Cost per accepted outcome at comparison volume or target (USD)", ...result.sides.map(side => side.perAccepted)],
+    ["Reviewer workload (hours/month)", ...result.sides.map(side => side.reviewHours?.total)],
+    ["Local capacity", ...result.sides.map(side => side.capacity?.state)],
+    ["Local invocations needed", ...result.sides.map(side => side.capacity?.invocations)],
+    ["Measured local capacity (invocations/month)", ...result.sides.map(side => side.capacity?.maxInvocations)],
+    ["Measured sample size", ...result.sides.map(side => side.assumed.tested)],
+    ["Sample accepted", ...result.sides.map(side => side.assumed.accepted)],
+    ["Sample acceptance Wilson 95% lower", ...result.sides.map(side => side.assumed.interval?.[0])],
+    ["Sample acceptance Wilson 95% upper", ...result.sides.map(side => side.assumed.interval?.[1])],
+    ["Evaluation notes", ...result.sides.map(side => side.assumed.protocol)],
+    ["Cost parity status", result.parity?.state, result.parity?.required, result.parity?.reason]
+  ];
+}
+
+export function outcomeSummary(result) {
+  if (!result) return null;
+  const targetMode = result.mode === "accepted";
+  const methods = [
+    ["Evidence basis", side => side.assumed.basis],
+    ["Pricing date (UTC)", side => side.pricingDate],
+    ["Estimate status", side => outcomeStates[side.state]],
+    ["Requested volume per month", side => num(side.requests)],
+    ["Completion rate", side => percent(side.assumed.completion)],
+    ["Acceptance conditional on completion", side => percent(side.assumed.conditionalAcceptance)],
+    ["End-to-end acceptance", side => percent(side.assumed.rate)],
+    ["Expected accepted outcomes", side => num(side.expected)],
+    ["Recurring monthly cost", side => usd(side.monthly)],
+    [targetMode ? "Recurring cost per target outcome" : "Recurring cost per expected accepted outcome", side => usd(side.perAccepted)],
+    ["Reviewer hours per month", side => num(side.reviewHours?.total)],
+    ["Local capacity", side => side.capacity ? [
+      outcomeStates[side.capacity.state] || "Verified",
+      h("small", {}, num(side.capacity.invocations) + " needed · " + num(side.capacity.maxInvocations) + " measured monthly capacity")
+    ] : "No active local stage"]
+  ];
+  if (result.sides.some(side => side.assumed.tested !== undefined)) methods.push(
+    ["Measured sample", side => side.assumed.tested > 0 ? num(side.assumed.accepted) + " accepted of " + num(side.assumed.tested) + " tested" : "Unavailable"],
+    ["Wilson 95% interval for end-to-end acceptance", side => side.assumed.interval?.map(percent).join(" to ") || "Unavailable"],
+    ["Evaluation notes", side => side.assumed.protocol || "Unspecified"]);
+  const {parity} = result;
+  return box(h("h3", {}, "Outcome comparison results"),
+    p((targetMode ? "Fixed accepted-outcome target · " : "Fixed request volume · ") + num(result.goal) + " per month"),
+    p([outcomeStates[result.state], result.reason].filter(Boolean).join(" · ")),
+    result.sides.length ? table("Outcome cost and feasibility", ["Metric", ...result.sides.map(side => side.name)],
+      methods.map(([label, format]) => [label, ...result.sides.map(format)])) : null,
+    result.sides.map(side => side.reason ? p(side.name + " · " + side.reason) : null),
+    parity ? p(parity.state === "unavailable" ? "Cost parity unavailable. " + parity.reason :
+      "At this fixed request volume, Scenario B " + (parity.state === "impossible" ?
+        "would need an impossible " : "would need ") + percent(parity.required) +
+      " end-to-end acceptance to match A’s cost per accepted outcome at unchanged recurring cost.") : null,
+    p("Outcome cost estimates depend on each project’s rates, review and workload. Financial parity does not establish equivalent quality."));
 }

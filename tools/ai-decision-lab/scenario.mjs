@@ -28,7 +28,7 @@ export const presets = {
   coding: {label: "Software development", cap: "coding", input: "text", output: "text", tokens: [5000, 1200]},
   agent: {label: "Coding agents", cap: "coding", extra: "tool-use", input: "text", output: "text", tokens: [6000, 1500]},
   support: {label: "Customer support", cap: "general", input: "text", output: "text", tokens: [1300, 260]},
-  pdf: {label: "PDF Understanding", input: "PDF", output: "text", tokens: [4000, 500],
+  pdf: {label: "PDF Understanding", cap: "general", input: "PDF", output: "text", tokens: [4000, 500],
     note: "Estimate provider-metered PDF tokens, including any visual processing. Check file and page limits and validate accuracy on scanned pages, tables and figures."},
   documents: {label: "OCR & Document Extraction", cap: "ocr", input: "document", output: "text", tokens: [0, 0], unit: "pages",
     note: "Use the provider’s billed pages per invocation. Generic document support alone does not establish support for any specific file format."},

@@ -1,4 +1,4 @@
-import "../../assets/pricing-policy.js?v=20261204-hardening";
+import "../../assets/pricing-policy.js?v=20261209-intelligence";
 import "../../assets/pricing-media.js";
 import {priorities} from "./scenario.mjs";
 import {comparisonKey, nativeProfile, nativeProfiles} from "./native.mjs";
