@@ -1,4 +1,4 @@
-import {targetReportRows, targetSummary} from "./intelligence.mjs";
+import {targetReportRows, targetSummary, diffReportRows, diffSummary} from "./intelligence.mjs";
 import {evaluationPlan, measured} from "./evidence.mjs";
 import {cleanDisplayText, presets, priorities, edgeKinds} from "./scenario.mjs";
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
@@ -227,6 +227,8 @@ export function reportRows(ctx) {
       version: item.benchmark.version, configuration: item.row.model_configuration, measuredOn: item.row.observed_at,
       type: item.row.evidence_type, current: item.current, source: item.row.source_url
     }))),
+    scenarioDiff: ctx.diff,
+    scenarioDiffRows: diffReportRows(ctx.diff),
     budgetTargetRows: targetReportRows(ctx.decisions.targets),
     evaluations: evaluationPlan(s).map(item => [item])
   };
@@ -298,6 +300,7 @@ export function report(ctx) {
       const monthly = current ? result.total : ctx.evaluate(scenario).total;
       return [current ? s.name : scenario.name, usd(monthly?.monthly), usd(monthly?.annual)];
     })),
+    diffSummary(ctx.diff),
     section("Alternative architectures"),
     r.alternatives.length ? table("Alternative estimates", ["Configuration", "Monthly", "Annual", "Trade-off"], r.alternatives.map(([name, monthly, annual, why]) =>
       [name, usd(monthly), usd(annual), why])) : p("Select a comparable token workload to estimate other routing scenarios."),
