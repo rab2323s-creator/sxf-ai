@@ -59,7 +59,13 @@ function showInvalidEdits(restoreFields = false) {
           if (parent.tagName === "DETAILS") parent.open = true;
         }
         control.focus();
-      }}, "Go to " + field.label)))));
+      }}, "Go to " + field.label)))),
+    h("button", {id: "discard-invalid-edits", class: "quiet", type: "button", onclick: () => {
+      invalid.clear();
+      render();
+      status("Invalid drafts discarded. The last valid inputs are active.");
+      focusHeading();
+    }}, "Discard invalid edits"));
   }
   if (restoreFields) {
     for (const [id, field] of invalid) {

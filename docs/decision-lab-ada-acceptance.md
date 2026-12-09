@@ -16,7 +16,7 @@ The repository route is `/tools/ai-decision-lab/`. The owner can open the privat
 
 1. In a valid case, enter 0 for Requests per month and −1 for Monthly budget. Verify both fields remain identified, the last valid estimate remains visible and the status explains its basis.
 2. Move to Decision report. Report JSON, CSV and Print/PDF should be disabled. Scenario JSON can still save the last committed scenario. Use the status links to return to the invalid fields. Check that focus moves to the field and the draft numeric value is preserved.
-3. Correct requests and then budget. Verify the stale notice remains until both are corrected. Repeat with fractional requests, 100,000,001 requests, nine retries and a 101% failure probability. Save, share, reload and import a committed scenario. Check that numeric costs agree across report views and the CSV displays normal precision.
+3. Correct requests and then budget. Verify the stale notice remains until both are corrected. Use Discard invalid edits to return explicitly to the last committed settings. Repeat with fractional requests, 100,000,001 requests, nine retries and a 101% failure probability. Save, share, reload and import a committed scenario. Check that numeric costs agree across report views and the CSV displays normal precision.
 
 ## A3 · Local measurement and reference
 
