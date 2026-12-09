@@ -109,9 +109,11 @@ function costBridge(a, b, pairs, monthly) {
   return {rows: bridge, display: roundedBridge(bridge, monthly)};
 }
 
+// Symmetric cent rounding plus a visible residual keeps displayed rows additive.
+const cents = value => Math.sign(value) * Math.round(Math.abs(value) * 100);
+export const roundBridgeAmount = value => cents(value) / 100;
+
 export function roundedBridge(rows, total) {
-  // Symmetric cent rounding plus a visible residual keeps displayed rows additive.
-  const cents = value => Math.sign(value) * Math.round(Math.abs(value) * 100);
   const rounded = rows.map(row => ({...row, displayDelta: cents(row.delta) / 100}));
   const adjustment = cents(total) - rows.reduce((sum, row) => sum + cents(row.delta), 0);
   if (adjustment) rounded.push({label: "Display rounding", state: "Rounding", displayDelta: adjustment / 100});
@@ -120,6 +122,7 @@ export function roundedBridge(rows, total) {
 
 export function scenarioDiff(a, b, {lineageA, lineageB, catalogDate} = {}) {
   const before = a.scenario, after = b.scenario;
+  if (before === after) lineageA = lineageB = new Map(before.nodes.map(node => [node.id, node]));
   const pairs = matchComponents(before, after, lineageA, lineageB);
   const assumptions = [
     ...changedFields("Project", before, after, ["version", "name", "worksheet", "workload", "economics", "nodes", "edges", "local", "measurements"]),

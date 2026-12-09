@@ -64,7 +64,7 @@ export function localEstimate(s, localCatalog, invocations = s.requests, nodes =
   const maxInvocations = measured > 0 ? measured * local.devices * activeSeconds : null;
   const requiredRate = activeSeconds > 0 ? invocations / activeSeconds : null;
   const requiredDevices = measured > 0 && requiredRate !== null ? Math.ceil(requiredRate / measured) : null;
-  const capacityFits = maxInvocations === null || activeSeconds === 0 ? null : invocations <= maxInvocations;
+  const capacityFits = maxInvocations === null ? null : invocations <= maxInvocations;
   const hardware = local.devices * local.acquisition / local.months;
   const watts = local.idleWatts * (1 - local.utilization) + local.activeWatts * local.utilization;
   const energy = local.devices * monthlyHours * watts / 1000 * local.powerPrice;

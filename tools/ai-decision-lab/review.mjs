@@ -1,4 +1,4 @@
-import {targetReportRows, targetSummary, diffReportRows, diffSummary} from "./intelligence.mjs";
+import {targetReportRows, targetSummary, diffReportRows, diffSummary, outcomeReportRows, outcomeSummary} from "./intelligence.mjs";
 import {evaluationPlan, measured} from "./evidence.mjs";
 import {cleanDisplayText, presets, priorities, edgeKinds} from "./scenario.mjs";
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
@@ -155,6 +155,7 @@ export function evidence(ctx) {
       numeric("measured-cost", "Measured sample cost (USD)", values.cost, set("cost"), 1e9, "any", null, true),
       field("Evaluation notes", h("textarea", {id: "measured-notes", maxlength: 1000, onchange: e => set("notes")(cleanDisplayText(e.currentTarget.value.replace(/[\u0000-\u001f\u007f]/g, " ")))}, values.notes))),
     p("Measured completion " + percent(stats.completion) + " · acceptance after completion " + percent(stats.acceptance) +
+      " · end-to-end acceptance " + percent(values.tested > 0 && values.accepted !== null ? values.accepted / values.tested : null) +
       " · sample cost per accepted outcome " + usd(stats.outcomeCost) + "."),
     btn("Use measured outcome rates in scenario", () => update({
       economics: {...s.economics, completion: stats.completion, acceptance: stats.acceptance}
@@ -195,12 +196,21 @@ export function reportRows(ctx) {
       ["Modeled single-stage completion", result.modeledCompletion], ["Explicit completed fraction", e.completion],
       ["Local invocations", result.hasLocal ? result.local.invocations : null],
       ["Local capacity and costs confirmed", result.hasLocal ? String(result.local.feasible) : null], ["Accepted of completed fraction", e.acceptance],
+      ["Outcome estimate basis", e.acceptance === null || e.completion === null && result.modeledCompletion === null ? "Unknown" :
+        e.completion === null ? "Modelled completion and user-assumed conditional acceptance" : "User-assumed"],
+      ["End-to-end acceptance probability", total?.accepted == null ? null : total.accepted / s.requests],
       ["Projected value per accepted outcome (USD)", e.value]
     ],
     costs: summaryRows(s, result),
     components: (result.graph?.rows || []).filter(row => row.id !== "source").map(row => [
       componentLabel(row.node), catalog.byId.get(row.node.modelId)?.model_id, row.calls, row.monthly,
       row.api.label || row.api.message, row.api.sourceUrl, row.api.checked]),
+    localStages: activeStages.filter(row => row.node.type === "local").map(row => ({
+      component: componentLabel(row.node), componentId: row.id, modelId: row.node.modelId || null,
+      artifact: result.local.artifact?.name, source: result.local.artifact?.sourceUrl,
+      checked: result.local.artifact?.checkedAt, capacity: result.local.feasible ? "Verified" :
+        result.local.capacityFits === false ? "Insufficient" : "Unverified"
+    })),
     workflowModels: activeStages.flatMap(row => {
       const model = catalog.byId.get(row.node.modelId);
       if (!model || row.node.type === "local") return [];
@@ -227,6 +237,8 @@ export function reportRows(ctx) {
       version: item.benchmark.version, configuration: item.row.model_configuration, measuredOn: item.row.observed_at,
       type: item.row.evidence_type, current: item.current, source: item.row.source_url
     }))),
+    outcomeComparison: ctx.outcomes,
+    outcomeComparisonRows: outcomeReportRows(ctx.outcomes),
     scenarioDiff: ctx.diff,
     scenarioDiffRows: diffReportRows(ctx.diff),
     budgetTargetRows: targetReportRows(ctx.decisions.targets),
@@ -277,7 +289,10 @@ export function report(ctx) {
         ...(found.rows.find(item => item.model.model_id === row.modelId).evidence.length ?
           [table("Observations for " + row.model, ["Benchmark", "Evidence type", "Observed", "Configuration", "Sources"],
             found.rows.find(item => item.model.model_id === row.modelId).evidence.map(modelEvidence))] : [p("No registered observations.")])))),
-    !r.workflowModels.length ? p("No active API model is priced in this workflow.") : null,
+    r.localStages.map(row => box(h("h3", {}, row.component),
+      p((row.artifact || "Artifact unspecified") + " · capacity " + row.capacity.toLowerCase() +
+        " · artifact source checked " + (row.checked || "date unavailable")), link("Local artifact source", row.source))),
+    !r.workflowModels.length && !r.localStages.length ? p("There is no active cost-bearing model stage.") : null,
     p(result.hasLocal ? "The active workflow includes local inference using " + (result.local.artifact?.name || "an unspecified artifact") + ". " +
       (result.local.feasible ? "Measured capacity and pool costs are confirmed." : "Local feasibility requires verification.") :
       "Deployment comparison settings are separate from active workflow cost."),
@@ -298,9 +313,11 @@ export function report(ctx) {
     table("Scenario totals", ["Scenario", "Monthly", "Annual"], lab.scenarios.map((scenario, i) => {
       const current = i === lab.active;
       const monthly = current ? result.total : ctx.evaluate(scenario).total;
-      return [current ? s.name : scenario.name, usd(monthly?.monthly), usd(monthly?.annual)];
+      return [[scenario.name, ctx.hasInvalid(scenario) ? h("small", {}, "Last valid inputs") : null],
+        usd(monthly?.monthly), usd(monthly?.annual)];
     })),
     diffSummary(ctx.diff),
+    outcomeSummary(ctx.outcomes),
     section("Alternative architectures"),
     r.alternatives.length ? table("Alternative estimates", ["Configuration", "Monthly", "Annual", "Trade-off"], r.alternatives.map(([name, monthly, annual, why]) =>
       [name, usd(monthly), usd(annual), why])) : p("Select a comparable token workload to estimate other routing scenarios."),
