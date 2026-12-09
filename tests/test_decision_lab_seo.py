@@ -85,6 +85,15 @@ def main():
     for anchor in ("project-cost", "total-system-cost", "budget-planning", "compare-workflows", "local-vs-cloud", "roi", "faq"):
         assert f'id="{anchor}"' in reference
     assert "$1,300 per month" in reference and "2.8 minutes" in reference and "8,550" in reference
+    assert "730-hour month" in reference
+    # Worked system-cost example: independently verify the displayed assumptions.
+    inference = 10_000 * .02
+    review = 10_000 * .05 * 4 / 60 * 30
+    monthly = inference + review + 100
+    assert monthly == 1300 and 12 * monthly + 6000 == 21600
+    assert abs((1000 - inference - 100) / (500 * 30 / 60) - 2.8) < 1e-10
+    assert abs(10_000 * .95 * .90 - 8550) < 1e-10
+    assert round(monthly / 8550, 3) == .152
     assert breadcrumbs["@type"] == "BreadcrumbList"
     assert [x["item"] for x in breadcrumbs["itemListElement"]] == ["https://sxf.si/", "https://sxf.si/tools/", CANONICAL]
     assert [x["position"] for x in breadcrumbs["itemListElement"]] == [1, 2, 3]
