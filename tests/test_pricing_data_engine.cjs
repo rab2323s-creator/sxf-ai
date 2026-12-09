@@ -72,5 +72,10 @@ const publicDiscovery=buildReport({catalog,registry,queue,observations:publicHin
 assert.equal(publicDiscovery.candidate_queue.candidates.length,0);
 assert.ok(publicDiscovery.discovery.every(r=>r.provider_native_id===null));
 assert.ok(publicDiscovery.discovery.every(r=>r.observations.every(o=>o.kind==="official_document")));
-assert.ok(!publicDiscovery.discovery.some(r=>r.document_id_hint==="shieldstral-1-0"));
+// Documentation slugs can differ from canonical IDs. Exact IDs are suppressed;
+// normalized display-name matches stay identity-review leads, never candidates.
+assert.ok(!publicDiscovery.discovery.some(r=>r.document_id_hint==="glm-5.3"));
+const shield=publicDiscovery.discovery.find(r=>r.document_id_hint==="shieldstral-1-0");
+assert.equal(shield?.disposition,"identity_review");
+assert.deepEqual(shield.identity.possible_duplicates,["shieldstral-1.0"]);
 console.log("PASS: verified public model index shapes, third-party exclusion, identity deduplication and review-only document hints");
