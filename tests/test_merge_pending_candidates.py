@@ -110,6 +110,10 @@ class IntakeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.merge()
 
+    def test_multiple_document_only_hints(self):
+        self.report["discovery"].extend([{"provider": "OpenAI", "provider_native_id": None, "document_id_hint": slug} for slug in ("one", "two")])
+        self.assertEqual(self.merge()[1]["added"], 1)
+
     def test_empty_batch(self):
         self.incoming["candidates"].clear()
         result, summary = self.merge()

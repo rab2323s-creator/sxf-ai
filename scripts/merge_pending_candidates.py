@@ -77,6 +77,9 @@ def merge(queue, registry, archives, incoming, report, catalog_bytes, now):
     available = {(s.get("provider"), s.get("kind"), s.get("source")) for s in report["sources"] if s.get("state") == "available"}
     discovery = {}
     for row in report["discovery"]:
+        # Document-only hints have no native identity and are not candidates.
+        if not isinstance(row.get("provider_native_id"), str):
+            continue
         key = (row.get("provider"), row.get("provider_native_id"))
         if key in discovery:
             raise ValueError("Duplicate discovery identity")
