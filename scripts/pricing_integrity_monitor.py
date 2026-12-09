@@ -148,15 +148,48 @@ def monitored_urls(models, transitions):
     return {url: sorted(ids) for url, ids in urls.items()}
 
 
+def pending_model_count(candidates, published_ids):
+    """Count source-linked current additions once in the private editorial report."""
+    pending = set()
+    for item in candidates:
+        model_id = item["observed_identity"].get("provider_native_id")
+        if (not model_id or model_id in published_ids or item["change_type"] != "new_model" or
+                item["review"]["status"] != "pending" or item["identity_resolution"]["status"] != "new"):
+            continue
+        proposed = item.get("proposed_record") or {}
+        lifecycle = proposed.get("lifecycle") or {}
+        if isinstance(lifecycle, str):
+            lifecycle = {"status": lifecycle}
+        change = item.get("diff", {}).get("lifecycle", {}).get("after") or {}
+        if isinstance(change, str):
+            change = {"status": change}
+        if (lifecycle.get("status") or change.get("status")) in {"deprecated", "redirected", "legacy", "historical"}:
+            continue
+        if any(source["source_type"] == "official_model_doc" for source in item["evidence"]):
+            pending.add((item["provider"], model_id))
+    return len(pending)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--previous",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--model", action="append", default=[], help="Limit review to this published model ID. Repeat as needed.")
+    parser.add_argument("--queue-only", action="store_true", help="Report review windows and pending coverage without fetching sources.")
     args=parser.parse_args()
+    if (args.model or args.queue_only) and args.previous.resolve() == args.output.resolve():
+        parser.error("Use a separate output for a targeted or queue-only report.")
     models=json.loads((ROOT/"data/model-pricing.json").read_text())["models"]
     old=json.loads(args.previous.read_text()) if args.previous.exists() else {}
     lifecycle=json.loads((ROOT/"data/model-lifecycle.json").read_text())["transitions"]
-    urls=monitored_urls(models, lifecycle)
+    published_ids = {model["model_id"] for model in models}
+    selected = set(args.model)
+    if selected - published_ids:
+        parser.error("Unknown catalog model IDs: " + ", ".join(sorted(selected - published_ids)))
+    if selected:
+        models = [model for model in models if model["model_id"] in selected]
+        lifecycle = [transition for transition in lifecycle if transition["model_id"] in selected]
+    urls = {} if args.queue_only else monitored_urls(models, lifecycle)
     with ThreadPoolExecutor(max_workers=5) as pool:
         results=list(pool.map(observe_pricing_document,sorted(urls)))
     observations={}
@@ -165,6 +198,11 @@ def main():
         observations[url]=observation_record(result, prior, urls[url])
     now=datetime.now(timezone.utc)
     report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
+    if args.model or args.queue_only:
+        candidates = json.loads((ROOT / "data/model-candidates/queue.json").read_text())["candidates"]
+        report["editorial_pending_new_model_count"] = pending_model_count(candidates, published_ids)
+        report["selected_model_ids"] = sorted(selected)
+        report["source_fetch_skipped"] = args.queue_only
     args.output.parent.mkdir(parents=True,exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")
     temporary.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n", encoding="utf-8")

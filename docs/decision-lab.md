@@ -51,3 +51,5 @@ Local storage is scoped to the current browser and origin. Save or export before
 See the [hardening verification and F1–F30 audit disposition](decision-lab-hardening.md) for before-and-after checks, pricing evidence, and editorial review dependencies.
 
 See the [product and discovery release](decision-lab-product-release.md) for the acceptance scorecard, editorial package and indexing checks.
+
+See the [Decision Lab intelligence upgrade](decision-lab-intelligence-upgrade.md) for workflow trust, budget targets, scenario differences, outcome comparisons and the independent browser acceptance package.

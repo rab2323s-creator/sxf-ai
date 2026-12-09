@@ -3,6 +3,8 @@ export const maxBytes = 48000;
 export const scenarioLimit = 12;
 export const maxNodes = 24;
 export const maxEdges = 72;
+export const maxRequests = 100_000_000;
+export const maxRetries = 8;
 export const capabilities = [
   "agents", "audio", "coding", "embeddings", "general", "image-generation", "long-context",
   "moderation", "music-generation", "ocr", "reasoning", "rerank", "speech-to-speech",
@@ -26,7 +28,12 @@ export const presets = {
   coding: {label: "Software development", cap: "coding", input: "text", output: "text", tokens: [5000, 1200]},
   agent: {label: "Coding agents", cap: "coding", extra: "tool-use", input: "text", output: "text", tokens: [6000, 1500]},
   support: {label: "Customer support", cap: "general", input: "text", output: "text", tokens: [1300, 260]},
-  documents: {label: "Document analysis", cap: "ocr", input: "document", output: "text", tokens: [0, 0], unit: "pages"},
+  pdf: {label: "PDF Understanding", cap: "general", input: "PDF", output: "text", tokens: [4000, 500],
+    note: "Estimate provider-metered PDF tokens, including any visual processing. Check file and page limits and validate accuracy on scanned pages, tables and figures."},
+  documents: {label: "OCR & Document Extraction", cap: "ocr", input: "document", output: "text", tokens: [0, 0], unit: "pages",
+    note: "Use the provider’s billed pages per invocation. Generic document support alone does not establish support for any specific file format."},
+  "document-rag": {label: "Document RAG", cap: "general", input: "text", output: "text", tokens: [4000, 450],
+    note: "The shortlist prices generation on retrieved text. Use separate components for document extraction, embeddings, retrieval and generation, with ingestion frequency and fees entered explicitly."},
   rag: {label: "Retrieval-augmented generation", cap: "general", input: "text", output: "text", tokens: [4000, 450]},
   research: {label: "Research and reasoning", cap: "reasoning", input: "text", output: "text", tokens: [12000, 1400]},
   automation: {label: "Enterprise automation", cap: "tool-use", input: "text", output: "text", tokens: [3400, 600]},
@@ -74,7 +81,7 @@ const nodeChecks = {
   id, type: enumeration(Object.keys(types)), label: string(80), modelId: text, custom: boolean,
   input: wholeTokens, cached: wholeTokens, cacheWrite: wholeTokens, output: wholeTokens,
   cacheKind: enumeration(cacheKinds), tier: text, scope: text, region: text, dimension: text, units: number(1_000_000),
-  fee: money, failure: fraction, retries: number(8, true), minutes: number(1440), hourly: money
+  fee: money, failure: fraction, retries: number(maxRetries, true), minutes: number(1440), hourly: money
 };
 const economicsChecks = {
   reviewRate: fraction, reviewMinutes: number(1440), reviewHourly: money, infrastructure: money, storage: money,
@@ -94,10 +101,30 @@ const measurementChecks = {
   input: optional(wholeTokens), output: optional(wholeTokens), cost: optional(money), notes: string(1000)
 };
 
+export const emptyMeasurements = () => ({
+  tested: null, completed: null, accepted: null, latency: null, input: null, output: null, cost: null, notes: ""
+});
+
+export function validateMeasurements(measurements) {
+  const {fingerprint = null, useForEstimate = false, ...values} = measurements || {};
+  checked(values, measurementChecks, "measurement");
+  if (!(fingerprint === null || string(20000)(fingerprint) && fingerprint.startsWith("sxf-evaluation-v1:")) ||
+      !boolean(useForEstimate) || useForEstimate && fingerprint === null)
+    throw Error("Invalid measurement provenance.");
+  const {tested, completed, accepted} = values;
+  if ((completed !== null && tested !== null && completed > tested) ||
+      (accepted !== null && completed !== null && accepted > completed) ||
+      (accepted !== null && tested !== null && accepted > tested))
+    throw Error("Measured counts must satisfy accepted ≤ completed ≤ tested.");
+  if (fingerprint !== null && (!(tested > 0) || completed === null || accepted === null))
+    throw Error("Recorded measurements require tested, completed and accepted counts.");
+  return measurements;
+}
+
 export function validate(s) {
   checked(s, {
     version: value => value === version, name: string(80), worksheet: string(100), nativeContract: string(360), project: enumeration(Object.keys(presets)), priority: enumeration(Object.keys(priorities)),
-    requests: value => number(100_000_000, true)(value) && value > 0, budget: optional(money),
+    requests: value => number(maxRequests, true)(value) && value > 0, budget: optional(money),
     deployment: enumeration(["api", "local", "either"]), providers: list(text, 80),
     required: list(enumeration(capabilities), capabilities.length), inputMedia: list(enumeration(modalities), modalities.length),
     outputMedia: list(enumeration(modalities), modalities.length), context: wholeTokens, maxOutput: wholeTokens,
@@ -106,7 +133,7 @@ export function validate(s) {
     workload: value => Boolean(checked(value, workloadChecks, "workload")),
     economics: value => Boolean(checked(value, economicsChecks, "economics")),
     local: value => Boolean(checked(value, localChecks, "local deployment")),
-    measurements: value => Boolean(checked(value, measurementChecks, "measurement")),
+    measurements: value => Boolean(validateMeasurements(value)),
     nodes: value => Array.isArray(value) && value.length >= 1 && value.length <= maxNodes &&
       value.every(node => checked(node, nodeChecks, "component")),
     edges: value => Array.isArray(value) && value.length <= maxEdges && value.every(edge => checked(edge, {
@@ -115,12 +142,6 @@ export function validate(s) {
   }, "scenario");
   if (s.local.devices < 1 || s.local.throughput === 0) throw Error("Enter a positive device count and measured capacity, or leave capacity blank.");
   if (s.local.months < 1) throw Error("Hardware amortization needs a positive number of months.");
-  const {tested, completed, accepted} = s.measurements;
-  if ((completed !== null && tested !== null && completed > tested) ||
-      (accepted !== null && completed !== null && accepted > completed) ||
-      (accepted !== null && tested !== null && accepted > tested)) {
-    throw Error("Measured counts must satisfy accepted ≤ completed ≤ tested.");
-  }
   for (const item of [s.workload, ...s.nodes.filter(node => node.custom)]) {
     if (item.input + item.cached + item.cacheWrite > 10_000_000) throw Error("Total input cannot exceed 10 million tokens.");
   }
@@ -145,9 +166,9 @@ export function usePreset(s, project) {
   };
 }
 
-export function baseline(today) {
+export function baseline(today, name = "Baseline") {
   return usePreset({
-    version, name: "Baseline", worksheet: "", nativeContract: "", priority: "cost", requests: 10000, budget: 250, providers: [],
+    version, name, worksheet: "", nativeContract: "", priority: "cost", requests: 10000, budget: 250, providers: [],
     historical: false, verifiedOnly: false, concurrency: 1, priceFactor: 1,
     workload: {modelId: "", input: 0, cached: 0, cacheWrite: 0, output: 0, cacheKind: "cache_write",
       tier: "Standard", scope: "", region: "", date: today, dimension: "", units: 1},
@@ -156,7 +177,7 @@ export function baseline(today) {
     local: {artifact: "", vram: 24, context: 4096, workload: "chat", acquisition: 0, months: 36,
       idleWatts: 0, activeWatts: 0, powerPrice: 0, utilization: 0, hosting: 0, maintenance: 0, operations: 0,
       deviceHosting: 0, devices: 1, throughput: null, capacityKey: "", runtime: "", costsConfirmed: false},
-    measurements: {tested: null, completed: null, accepted: null, latency: null, input: null, output: null, cost: null, notes: ""},
+    measurements: emptyMeasurements(),
     nodes: [makeNode("source", "source")], edges: []
   }, "general");
 }
@@ -166,13 +187,14 @@ export function migrate(item) {
   if (item?.version !== 1) return validate(item);
   const oldKeys = item.local && item.economics && Array.isArray(item.nodes);
   if (!oldKeys) throw Error("The version 1 scenario is incomplete.");
+  const {fingerprint: omittedFingerprint, useForEstimate: omittedUse, ...measurements} = item.measurements || {};
   return validate({
     ...item, version, name: typeof item.name === "string" ? cleanDisplayText(item.name) : item.name,
     worksheet: "", nativeContract: "",
     local: {...item.local, deviceHosting: 0, devices: 1, throughput: null, capacityKey: "", runtime: "", costsConfirmed: false},
     economics: {...item.economics, reviewLayers: "unconfirmed"},
     nodes: item.nodes.map(node => ({...node, label: typeof node?.label === "string" ? cleanDisplayText(node.label) : node?.label})),
-    measurements: {...item.measurements, notes: typeof item.measurements?.notes === "string" ? cleanDisplayText(item.measurements.notes) : item.measurements?.notes}
+    measurements: {...measurements, notes: typeof item.measurements?.notes === "string" ? cleanDisplayText(item.measurements.notes) : item.measurements?.notes}
   });
 }
 
@@ -200,7 +222,10 @@ export function fromShare(encoded) {
 
 export function csv(rows) {
   return rows.map(row => row.map(value => {
-    const cell = String(value ?? "");
+    // Keep 15 significant digits in presentation CSV, including fractional counts
+    // and very small charges. Scenario JSON retains the original number.
+    const cell = typeof value === "number" && Number.isFinite(value)
+      ? String(Number(value.toPrecision(15))) : String(value ?? "");
     const clean = cleanDisplayText(cell);
     const safe = typeof value === "string" && /^(?:[\t\r\n]|[\s]*[=+@-])/.test(clean) ? "'" + clean : clean;
     return '"' + safe.replaceAll('"', '""') + '"';

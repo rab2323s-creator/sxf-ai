@@ -9,7 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from statistics import median
 from threading import Thread
-from time import perf_counter_ns
+from time import perf_counter_ns, sleep
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright, expect
@@ -78,12 +78,14 @@ WORKSPACE_KEY = "sxf-decision-lab-v1"
 
 def edit_duration(page, requests, delay=0):
     start = perf_counter_ns()
-    page.evaluate("""async ([requests, delay]) => {
+    if delay:
+        # Keep the deliberately slow control on the same host clock as the gate.
+        sleep(delay / 1000)
+    page.evaluate("""requests => {
       const field = document.getElementById('requests');
-      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
       field.value = requests;
       field.dispatchEvent(new Event('change'));
-    }""", [requests, delay])
+    }""", requests)
     return (perf_counter_ns() - start) / 1e6
 
 def assert_edit_budget(duration):
@@ -233,6 +235,228 @@ def check_workflow_protections(browser):
     expect(page.locator("#local-artifact option").nth(1)).to_be_attached()
     page.close()
 
+def check_intelligence(browser):
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    load(page)
+    expect(page.locator("#scenario-select option").first).to_have_text("My project")
+    page.locator("#mode-advanced").click()
+    page.locator("#reference-model").select_option("gpt-6-astra")
+    change(page, "#workload-input", 2000)
+    change(page, "#workload-output", 800)
+    change(page, "#requests", 1000)
+    expect(page.locator("#summary .kpi strong").first).to_have_text("$60.00")
+    change(page, "#requests", 0)
+    change(page, "#budget", -1)
+    expect(page.locator("#requests")).to_have_attribute("aria-invalid", "true")
+    expect(page.locator("#budget")).to_have_attribute("aria-invalid", "true")
+    expect(page.locator("#summary .kpi strong").first).to_have_text("$60.00")
+    route(page, "report", "Decision report")
+    expect(page.locator("#invalid-edits")).to_contain_text("Results are based on the last valid inputs.")
+    expect(page.locator("#export-report-json")).to_be_disabled()
+    expect(page.locator("#export-csv")).to_be_disabled()
+    expect(page.locator("#print-report")).to_be_disabled()
+    page.get_by_role("button", name="Go to Requests per month").click()
+    expect(page.locator("#requests")).to_have_value("0")
+    expect(page.locator("#requests")).to_be_focused()
+    change(page, "#requests", 1000)
+    expect(page.locator("#invalid-edits")).to_be_visible()
+    change(page, "#budget", 50)
+    expect(page.locator("#invalid-edits")).to_be_hidden()
+    change(page, "#requests", -1)
+    page.locator("#discard-invalid-edits").click()
+    expect(page.locator("#requests")).to_have_value("1000")
+    expect(page.locator("#invalid-edits")).to_be_hidden()
+    page.get_by_role("button", name="Explore budget targets").click()
+    expect(page.locator("#decision-targets")).to_have_attribute("open", "")
+    started = perf_counter_ns()
+    page.locator("#calculate-targets").click()
+    budget_row = page.get_by_role("row", name="Monthly requests", exact=False)
+    expect(budget_row).to_contain_text("833")
+    expect(budget_row).to_contain_text("$49.98")
+    target_ms = (perf_counter_ns() - started) / 1e6
+    capture(page, "desktop-budget-targets")
+    if SCREENSHOTS:
+        page.locator("#decision-targets").screenshot(path=Path(SCREENSHOTS) / "desktop-target-panel.png")
+    audit(page, "budget targets")
+    page.locator("#try-requests").click()
+    expect(page.locator("#scenario-select option").nth(1)).to_contain_text("Monthly requests")
+    page.locator("#comparison-options summary").click()
+    started = perf_counter_ns()
+    page.locator("#explain-difference").click()
+    expect(page.get_by_role("region", name="Recurring cost bridge")).to_contain_text("-$10.02")
+    diff_ms = (perf_counter_ns() - started) / 1e6
+
+    # Each scenario supplies its own completion and acceptance.
+    page.locator("#economics-fields summary").click()
+    change(page, "#econ-completion", 85)
+    change(page, "#econ-acceptance", 80)
+    page.locator("#scenario-select").select_option("0")
+    change(page, "#econ-completion", 95)
+    change(page, "#econ-acceptance", 90)
+    page.locator("#outcome-mode").select_option("accepted")
+    change(page, "#outcome-goal", 855)
+    started = perf_counter_ns()
+    page.locator("#calculate-outcomes").click()
+    outcome = page.get_by_role("region", name="Outcome cost and feasibility")
+    expect(outcome).to_contain_text("1,258")
+    expect(outcome).to_contain_text("$75.48")
+    expect(outcome).to_contain_text("85.5%")
+    expect(outcome).to_contain_text("68%")
+    outcome_ms = (perf_counter_ns() - started) / 1e6
+    expect(page.get_by_text("Higher estimated cost under stated assumptions", exact=False)).to_be_visible()
+    page.locator("#explain-difference").click()
+    capture(page, "desktop-scenario-outcomes")
+    audit(page, "scenario difference and outcomes")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+    outcome.scroll_into_view_if_needed()
+    assert outcome.evaluate("element => element.scrollWidth <= element.clientWidth + 1")
+    audit(page, "mobile outcome comparison")
+    capture(page, "mobile-outcome-comparison")
+    if SCREENSHOTS:
+        outcome.screenshot(path=Path(SCREENSHOTS) / "mobile-outcome-table.png")
+    route(page, "report", "Decision report")
+    with page.expect_download() as downloaded:
+        page.locator("#export-report-json").click()
+    report = json.loads(downloaded.value.path().read_text())
+    assert report["workflowModels"][0]["modelId"] == "gpt-6-astra"
+    print(f"Decision actions to visible result: targets {target_ms:.1f} ms, diff {diff_ms:.1f} ms, outcomes {outcome_ms:.1f} ms.")
+    assert report["outcomeComparison"]["sides"][1]["requests"] == 1258
+    assert abs(report["scenarioDiff"]["monthly"] + 10.02) < 1e-8
+    with page.expect_download() as downloaded:
+        page.locator("#export-csv").click()
+    assert ["Projected monthly requests", "1000", "1258"] in list(csv.reader(downloaded.value.path().open()))
+    assert page.pdf(format="A4").startswith(b"%PDF")
+    assert not errors, errors
+    page.close()
+
+
+
+def check_measurement_applicability(browser):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, accept_downloads=True)
+    load(page)
+    page.locator("#mode-advanced").click()
+    page.locator("#reference-model").select_option("claude-opus-5-5")
+    change(page, "#requests", 1000)
+    change(page, "#budget", 500)
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#economics-fields summary").click()
+    change(page, "#econ-reviewRate", 100)
+    change(page, "#econ-reviewMinutes", 3)
+    change(page, "#econ-reviewHourly", 60)
+    route(page, "evidence", "Evidence and validation")
+    for field, counts in [("tested", 200), ("completed", 190), ("accepted", 171)]:
+        change(page, f"#measured-{field}", counts)
+    page.locator("#record-measurement").click()
+    expect(page.get_by_text("Recorded sample applies to this configuration.", exact=True)).to_be_visible()
+    expect(page.get_by_text("end-to-end acceptance 85.5%", exact=False)).to_be_visible()
+    page.locator("#use-measured-estimate").click()
+
+    def review_duration(minutes):
+        route(page, "scenarios", "Scenario economics")
+        page.locator("#economics-fields summary").click()
+        change(page, "#econ-reviewMinutes", minutes)
+
+    review_duration(1.98)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("Historical sample · configuration changed.")).to_be_visible()
+    expect(page.get_by_text("Sample counts: 200 tested, 190 completed, 171 accepted.")).to_be_visible()
+    expect(page.locator("#use-measured-estimate")).to_be_disabled()
+    change(page, "#recorded-sample-notes", "Historical test notes")
+    expect(page.locator("#use-measured-estimate")).to_be_disabled()
+    capture(page, "release-historical-sample-mobile")
+    audit(page, "historical measurement")
+
+    review_duration(3)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("Recorded sample applies to this configuration.", exact=True)).to_be_visible()
+    route(page, "scenarios", "Scenario economics")
+    page.locator("#decision-targets summary").click()
+    page.locator("#calculate-targets").click()
+    page.locator("#try-project-review").click()
+    page.locator("#comparison-options summary").click()
+    page.locator("#outcome-measured-a").check()
+    page.locator("#outcome-measured-b").check()
+    page.locator("#calculate-outcomes").click()
+    comparison = page.get_by_role("region", name="Outcome cost and feasibility")
+    expect(comparison).to_contain_text("85.5%")
+    expect(comparison).to_contain_text("79.95% to 89.71%")
+    expect(comparison).to_contain_text("Unverified historical sample")
+    expect(comparison).to_contain_text("Missing outcome assumptions")
+    assert comparison.evaluate("element => element.scrollWidth <= element.clientWidth + 1")
+
+    route(page, "report", "Decision report")
+    with page.expect_download() as downloaded:
+        page.locator("#export-report-json").click()
+    report = json.loads(downloaded.value.path().read_text())
+    assert report["measuredSample"]["state"] == "unverified"
+    assert report["measuredSample"]["rates"] is None
+    assert report["outcomeComparison"]["sides"][1]["assumed"]["interval"] is None
+    capture(page, "release-historical-report-mobile")
+    with page.expect_download() as downloaded:
+        page.locator("#export-csv").click()
+    with downloaded.value.path().open() as exported:
+        assert ["Sample applicability", "Unverified historical sample"] in list(csv.reader(exported))
+
+    route(page, "evidence", "Evidence and validation")
+    page.locator("#restart-measurement").click()
+    expect(page.locator("#measured-tested")).to_have_value("")
+    for field, counts in [("tested", 100), ("completed", 96), ("accepted", 90)]:
+        change(page, f"#measured-{field}", counts)
+    page.locator("#record-measurement").click()
+    expect(page.get_by_text("end-to-end acceptance 90%", exact=False)).to_be_visible()
+    page.locator("#save-scenario").click()
+    load(page)
+    route(page, "evidence", "Evidence and validation")
+    expect(page.get_by_text("end-to-end acceptance 90%", exact=False)).to_be_visible()
+    page.close()
+
+def check_document_and_deployment(browser):
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    load(page)
+    page.locator("#project").select_option("pdf")
+    expect(page.locator("#input-mode")).to_have_value("PDF")
+    expect(page.get_by_text("Estimate provider-metered PDF tokens", exact=False)).to_be_visible()
+    page.locator("#project").select_option("documents")
+    expect(page.locator("#input-mode")).to_have_value("document")
+    expect(page.get_by_text("Use the provider’s billed pages", exact=False)).to_be_visible()
+    page.locator("#project").select_option("document-rag")
+    route(page, "architecture", "Workflow architecture")
+    page.locator("#document-rag-starter").click()
+    expect(page.locator("#node-extract summary")).to_be_visible()
+    expect(page.locator("#node-index-embedding summary")).to_be_visible()
+    page.locator("#node-extract summary").click()
+    change(page, "#node-extract-units", 2)
+    page.locator("#node-extract-remove").click()
+    expect(page.locator("#node-extract")).to_have_count(0)
+    page.locator("#undo-component").click()
+    expect(page.locator("#node-extract-units")).to_have_value("2")
+    expect(page.get_by_text("Document extraction", exact=False).first).to_be_visible()
+    route(page, "deployment", "Cloud and local deployment")
+    page.locator("#deployment-api-reference").select_option("gpt-6-astra")
+    expect(page.get_by_text("Comparison selection · GPT-6 Astra", exact=False)).to_be_visible()
+    expect(page.locator("#local-artifact option").nth(1)).to_be_attached()
+    page.locator("#local-artifact").select_option(index=1)
+    change(page, "#local-throughput", 1)
+    expect(page.get_by_text("Measurement valid for the current configuration.")).to_be_visible()
+    change(page, "#local-vram", 32)
+    expect(page.get_by_text("Configuration changed. Retained throughput", exact=False)).to_be_visible()
+    page.locator("#local-measurement-original summary").click()
+    expect(page.get_by_role("region", name="Measurement configuration")).to_contain_text("GPU memory per device · changed")
+    route(page, "requirements", "Project requirements")
+    expect(page.get_by_text("Stored throughput is invalid for this configuration.", exact=False)).to_be_visible()
+    route(page, "deployment", "Cloud and local deployment")
+    change(page, "#local-vram", 24)
+    expect(page.get_by_text("Measurement valid for the current configuration.")).to_be_visible()
+    capture(page, "desktop-deployment-reference")
+    assert not errors, errors
+    page.close()
+
+
 def measure_layout(browser, target=origin, before=False):
     scores = {}
     monitor = """window.sxfShifts = [];
@@ -379,6 +603,9 @@ with sync_playwright() as pw:
     change(desktop, "#local-utilization", 25)
     change(desktop, "#local-utilization", "")
     expect(desktop.locator("#local-utilization")).to_have_attribute("aria-invalid", "true")
+    expect(desktop.locator("#invalid-edits")).to_be_visible()
+    change(desktop, "#local-utilization", 25)
+    expect(desktop.locator("#invalid-edits")).to_be_hidden()
     change(desktop, "#local-throughput", 10)
     desktop.locator("#local-costsConfirmed").check()
     expect(desktop.locator("#active-view")).to_contain_text("Measured pool capacity meets this volume")
@@ -388,6 +615,7 @@ with sync_playwright() as pw:
     change(desktop, "#measured-accepted", 6)
     change(desktop, "#measured-completed", 10)
     change(desktop, "#measured-tested", 10)
+    desktop.locator("#record-measurement").click()
     expect(desktop.locator("#active-view")).to_contain_text("acceptance after completion 60%")
 
     desktop.locator("#report-button").click()
@@ -479,6 +707,9 @@ with sync_playwright() as pw:
     check_recovery(browser, scenario)
     check_workflow_protections(browser)
     check_blur_during_render(browser)
+    check_intelligence(browser)
+    check_measurement_applicability(browser)
+    check_document_and_deployment(browser)
     if BASELINE:
         baseline_server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=BASELINE))
         Thread(target=baseline_server.serve_forever, daemon=True).start()

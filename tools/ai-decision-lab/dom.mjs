@@ -2,8 +2,8 @@ import {cleanDisplayText} from "./scenario.mjs";
 const dollars = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2});
 const cents = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 6});
 const count = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
-export const num = value => Number.isFinite(value) ? count.format(value) : "—";
-export const usd = value => Number.isFinite(value) ? (Math.abs(value) < 1 ? cents : dollars).format(value) : "—";
+export const num = value => Number.isFinite(value) ? count.format(Math.abs(value) < .005 ? 0 : value) : "—";
+export const usd = value => Number.isFinite(value) ? (Math.abs(value) < 1 ? cents : dollars).format(Math.abs(value) < .0000005 ? 0 : value) : "—";
 export const percent = value => Number.isFinite(value) ? num(value * 100) + "%" : "—";
 
 export function h(tag, props = {}, ...children) {
@@ -43,17 +43,40 @@ export function lazyDetails(id, label, content) {
 export const field = (label, control, hint) => h("label", {class: "field"}, label, control, hint ? h("small", {}, hint) : null);
 
 export function input(id, label, value, set, attrs = {}, hint) {
-  const control = h("input", {id, value: value ?? "", ...attrs, onchange: e => {
-    const target = e.currentTarget;
-    if (!target.checkValidity()) {
-      target.setAttribute("aria-invalid", "true");
-      target.reportValidity();
+  const validity = (target, invalid, message) => target.dispatchEvent(new CustomEvent("sxf-field-validity", {
+    bubbles: true, detail: {id, value: target.value, invalid, message}
+  }));
+  function markInvalid(target, message) {
+    target.setAttribute("aria-invalid", "true");
+    validity(target, true, message);
+  }
+  function commit(target) {
+    target.setCustomValidity("");
+    if (!target.validity.valid) {
+      markInvalid(target, target.validationMessage);
       return;
     }
     target.removeAttribute("aria-invalid");
-    if (attrs.type === "number") set(target.value === "" ? null : target.valueAsNumber);
-    else set(cleanDisplayText(target.value));
-  }});
+    validity(target, false);
+    const next = attrs.type === "number" ? (target.value === "" ? null : target.valueAsNumber) : cleanDisplayText(target.value);
+    const result = set(next);
+    if (typeof result === "string") {
+      target.setCustomValidity(result);
+      markInvalid(target, result);
+    }
+  }
+  const control = h("input", {id, value: value ?? "", ...attrs,
+    oninput: e => {
+      const target = e.currentTarget;
+      target.setCustomValidity("");
+      if (!target.validity.valid) markInvalid(target, target.validationMessage);
+      else if (target.hasAttribute("aria-invalid")) validity(target, true, "Leave the field to commit the correction.");
+    },
+    onchange: e => commit(e.currentTarget),
+    onblur: e => {
+      const target = e.currentTarget;
+      if (target.isConnected && target.hasAttribute("aria-invalid") && target.validity.valid) commit(target);
+    }});
   return field(label, control, hint);
 }
 

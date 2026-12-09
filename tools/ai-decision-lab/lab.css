@@ -8,6 +8,7 @@
   color-scheme: dark;
 }
 .lab-page [hidden] { display: none !important; }
+.lab-page .skip-link:not(:focus) { clip-path: inset(50%); }
 .lab-page a:focus-visible, .lab-page button:focus-visible, .lab-page input:focus-visible,
 .lab-page select:focus-visible, .lab-page textarea:focus-visible, .lab-page summary:focus-visible {
   outline: 2px solid var(--lab-accent);
@@ -224,4 +225,20 @@
 @media (max-width: 480px) {
   .fields > .field:has(#project, #deployment, #input-mode, #priority, #native-profile) { grid-column: 1 / -1; }
   .header-layout nav a, .lab-footer nav a { min-height: 28px; display: inline-flex; align-items: center; }
+}
+
+@media print {
+  .lab-page.invalid-report-print #summary,
+  .lab-page.invalid-report-print #active-view > :not(.heading) { display: none !important; }
+  .lab-page.invalid-report-print #invalid-edits { display: block !important; color: #000; background: #fff; }
+}
+
+@media (max-width: 580px) {
+  .outcome-summary .result-table { display: block; min-width: 0; overflow-wrap: anywhere; }
+  .outcome-summary thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outcome-summary tbody { display: block; }
+  .outcome-summary tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 8px 0; border-top: 1px solid var(--lab-border); }
+  .outcome-summary th,.outcome-summary td { padding: 0; border: 0; }
+  .outcome-summary tbody th { grid-column: 1 / -1; }
+  .outcome-summary td::before { content: attr(data-label); display: block; font-size: .73rem; font-weight: 650; color: var(--lab-muted); }
 }

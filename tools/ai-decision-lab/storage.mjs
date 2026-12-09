@@ -54,6 +54,21 @@ function sorted(value) {
   return Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])]));
 }
 
+export function scenarioDisplayNames(scenarios) {
+  const reserved = new Set(scenarios.map(scenario => scenario.name));
+  const occurrences = new Map();
+  return scenarios.map(({name}) => {
+    const seen = occurrences.get(name) || 0;
+    occurrences.set(name, seen + 1);
+    if (!seen && scenarios.filter(item => item.name === name).length === 1) return name;
+    let suffix = seen + 1;
+    while (reserved.has(name + " (" + suffix + ")")) suffix++;
+    const label = name + " (" + suffix + ")";
+    reserved.add(label);
+    return label;
+  });
+}
+
 export function importScenario(scenarios, scenario, deduplicate = false) {
   validate(scenario);
   if (deduplicate) {

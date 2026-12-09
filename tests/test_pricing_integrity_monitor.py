@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from pricing_integrity_monitor import (GOOGLE_PRICING, GOOGLE_PRICING_FALLBACK,
-    fingerprint, monitored_urls, observation_record, observe_pricing_document, review_queue)
+    fingerprint, monitored_urls, observation_record, observe_pricing_document, pending_model_count, review_queue)
 
 
 class MonitorTests(unittest.TestCase):
@@ -77,6 +77,16 @@ class MonitorTests(unittest.TestCase):
         recovered = observation_record({**result, "sha256": "new fallback"}, outage, ["model"])
         self.assertEqual(recovered["state"], "changed")
         self.assertTrue(recovered["pending_change"])
+
+    def test_pending_coverage_excludes_non_current_and_duplicate_identities(self):
+        def candidate(model, status="pending", lifecycle=None):
+            return {"provider": "Example", "observed_identity": {"provider_native_id": model},
+                    "change_type": "new_model", "review": {"status": status},
+                    "identity_resolution": {"status": "new"}, "evidence": [{"source_type": "official_model_doc"}],
+                    "diff": {"lifecycle": {"after": {"status": lifecycle}}}}
+        rows = [candidate("new"), candidate("new"), candidate("existing"), candidate("old", lifecycle="deprecated"),
+                candidate("rejected", status="rejected"), candidate("retired", lifecycle="redirected")]
+        self.assertEqual(pending_model_count(rows, {"existing"}), 1)
 
     def test_empty_document_is_not_evidence(self):
         with self.assertRaises(ValueError):

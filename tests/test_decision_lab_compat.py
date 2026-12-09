@@ -36,6 +36,18 @@ def main(engine):
             expect(page.locator("#requests")).to_have_value("12345")
             page.get_by_role("button", name="Use in workflow").first.click()
             expect(page.get_by_role("heading", name="Workflow architecture")).to_be_visible()
+            page.locator('[data-view="scenarios"]').click()
+            page.locator("#decision-targets summary").click()
+            page.locator("#calculate-targets").click()
+            expect(page.get_by_role("heading", name="Monthly budget targets")).to_be_visible()
+            page.locator("#new-scenario").click()
+            page.locator("#scenario-kind").select_option("custom")
+            page.get_by_role("button", name="Create scenario").click()
+            page.locator("#comparison-options summary").click()
+            page.locator("#explain-difference").click()
+            expect(page.get_by_role("heading", name="Scenario difference", exact=True)).to_be_visible()
+            page.locator("#calculate-outcomes").click()
+            expect(page.get_by_role("region", name="Outcome cost and feasibility")).to_contain_text("Missing outcome assumptions")
             page.locator("#report-button").click()
             expect(page.get_by_role("heading", name="Executive summary")).to_be_visible()
             region = page.get_by_role("region", name="Project economics at a glance")
@@ -46,7 +58,7 @@ def main(engine):
             assert not errors, errors
             browser.close()
         server.shutdown()
-    print(f"PASS: {engine} mobile, keyboard, model selection, architecture, report and export")
+    print(f"PASS: {engine} mobile, keyboard, model selection, architecture, targets, differences, outcomes, report and export")
 
 
 if __name__ == "__main__":

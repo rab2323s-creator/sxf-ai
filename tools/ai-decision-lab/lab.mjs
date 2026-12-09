@@ -1,26 +1,151 @@
-import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes} from "./scenario.mjs";
+import {costDrivers} from "./targets.mjs";
+import {outcomeComparison} from "./outcomes.mjs";
+import {scenarioDiff} from "./diff.mjs";
+import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests, scenarioLimit, emptyMeasurements, validateMeasurements} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
-import {compute, nodeTypeFor, vramFinder} from "./economics.mjs";
+import {compute, nodeTypeFor, vramFinder, single} from "./economics.mjs";
 import {requirements} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs?v=20261204-product";
+import {deployment, evidence, report} from "./review.mjs?v=20261209-release";
 import {h, num, usd} from "./dom.mjs";
 
-import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery} from "./storage.mjs";
+import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery, scenarioDisplayNames} from "./storage.mjs";
 
 let recoveryOriginal = null;
 const today = pricing.utcToday();
 const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
-  view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today)], active: 0,
+  view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today, "My project")], active: 0,
+  pair: {a: 0, b: 1}, diff: null, outcomes: null,
+  outcomeConfig: {mode: "volume", volume: null, accepted: null, measuredA: false, measuredB: false},
   routing: {premium: "", share: 0.2, failure: 0.1, retries: 0, overhead: 0},
   measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
 };
 const data = {catalog: null, localCatalog: null, evidenceData: null, evidenceRequested: false, localRequested: false};
 const activeScenario = () => lab.scenarios[lab.active];
+const editState = new WeakMap();
+const identity = new WeakMap();
+
+function componentIdentity(scenario) {
+  if (!identity.has(scenario)) identity.set(scenario, new Map(scenario.nodes.map(node => [node.id, Symbol()])));
+  return identity.get(scenario);
+}
+
+function inheritComponents(previous, next) {
+  const identities = componentIdentity(previous);
+  identity.set(next, new Map(next.nodes.map(node => [node.id, identities.get(node.id) || Symbol()])));
+}
+function activeState() {
+  const scenario = activeScenario();
+  if (!editState.has(scenario)) editState.set(scenario, {invalid: new Map(), apiReference: "", removed: null, locks: new Set(), targets: null});
+  return editState.get(scenario);
+}
+const staleMessage = "Results are based on the last valid inputs. Correct the highlighted fields to recalculate.";
+
+function showInvalidEdits(restoreFields = false) {
+  const {invalid} = activeState();
+  const notice = byId("invalid-edits");
+  notice.hidden = !invalid.size;
+  if (invalid.size) {
+    notice.replaceChildren(h("strong", {}, staleMessage), h("ul", {class: "stat-list"}, [...invalid].map(([id, field]) =>
+      h("li", {}, field.label + " · " + field.message + " ", h("button", {type: "button", class: "quiet", onclick: () => {
+        if (lab.view !== field.view) navigate(field.view);
+        const control = byId(id);
+        if (!control) return;
+        for (let parent = control.parentElement; parent; parent = parent.parentElement) {
+          if (parent.tagName === "DETAILS") parent.open = true;
+        }
+        control.focus();
+      }}, "Go to " + field.label)))),
+    h("button", {id: "discard-invalid-edits", class: "quiet", type: "button", onclick: () => {
+      invalid.clear();
+      render();
+      status("Invalid drafts discarded. The last valid inputs are active.");
+      focusHeading();
+    }}, "Discard invalid edits"));
+  }
+  if (restoreFields) {
+    for (const [id, field] of invalid) {
+      const control = byId(id);
+      if (!control) continue;
+      control.value = field.value;
+      control.setCustomValidity(field.message);
+      control.setAttribute("aria-invalid", "true");
+      control.setAttribute("aria-describedby", "invalid-edits");
+    }
+  }
+  for (const action of document.querySelectorAll("[data-requires-valid]")) {
+    if (!action.disabled || action.dataset.staleDisabled === "true") {
+      action.disabled = invalid.size > 0;
+      action.dataset.staleDisabled = String(action.disabled);
+    }
+  }
+}
+
+function removeComponent(id) {
+  const s = activeScenario();
+  const record = {
+    node: s.nodes.find(node => node.id === id),
+    identity: componentIdentity(s).get(id),
+    index: s.nodes.findIndex(node => node.id === id),
+    edges: s.edges.filter(edge => edge.from === id || edge.to === id)
+  };
+  activeState().removed = record;
+  return update({nodes: s.nodes.filter(node => node.id !== id),
+    edges: s.edges.filter(edge => edge.from !== id && edge.to !== id)});
+}
+
+function undoComponent() {
+  const s = activeScenario();
+  const state = activeState();
+  const record = state.removed;
+  if (!record) return;
+  if (s.nodes.some(node => node.id === record.node.id)) {
+    status("Undo is unavailable because another component now uses that identifier.");
+    return;
+  }
+  if (record.edges.some(edge => [edge.from, edge.to].some(id =>
+    id !== record.node.id && !s.nodes.some(node => node.id === id)))) {
+    status("Undo requires the original connected components.");
+    return;
+  }
+  const nodes = [...s.nodes];
+  nodes.splice(record.index, 0, record.node);
+  const error = replace({...s, nodes, edges: [...s.edges, ...record.edges]}, false);
+  if (!error) {
+    state.removed = null;
+    componentIdentity(activeScenario()).set(record.node.id, record.identity);
+    render();
+    byId("node-" + record.node.id).open = true;
+    byId("node-" + record.node.id).querySelector("summary").focus();
+  }
+}
+
+function deploymentReference(s, result, state, eligible) {
+  const id = state.apiReference || s.workload.modelId;
+  const explicit = eligible.find(row => row.model.model_id === id)?.model;
+  const base = {...s, deployment: "api"};
+  if (id) return explicit ? {model: explicit, basis: state.apiReference ? "Comparison selection" : "Explicit workload reference",
+    scenario: single(base, id, nodeTypeFor(explicit))} : {basis: "The selected reference does not have a compatible catalog contract for these requirements and workload. Choose another API reference."};
+  const stages = (result.scenario?.nodes || s.nodes).filter(node => node.modelId &&
+    node.type !== "local" && data.catalog.byId.get(node.modelId)?.access?.official_api);
+  if (stages.length === 1 && !result.auto &&
+      result.graph?.rows.some(row => row.id === stages[0].id && row.calls > 0 && row.api?.ok)) {
+    const [stage] = stages;
+    const scenario = single(base, stage.modelId, stage.type);
+    scenario.nodes[1] = {...stage, id: "primary", fee: 0, failure: 0, retries: 0};
+    return {model: data.catalog.byId.get(stage.modelId), scenario, basis: "Active workflow API component"};
+  }
+  if (stages.length > 1 || !result.auto && (result.scenario?.nodes || s.nodes).some(node => node.type !== "source" && node.type !== "local"))
+    return {basis: "Choose an API reference for this workflow."};
+  const row = eligible.find(item => item.autoEligible);
+  return row ? {model: row.model, scenario: single(base, row.model.model_id, nodeTypeFor(row.model)), basis: "Automatic shortlist reference"} :
+    {basis: "Choose an API reference with a documented workload quote."};
+}
+
 const endpoints = () => data.catalog.models.flatMap(model => endpointOptions(model, activeScenario().workload.date));
 
 function status(message = "") {
@@ -28,17 +153,26 @@ function status(message = "") {
   box.hidden = !message;
   box.textContent = message;
 }
-function replace(s, renderNow = true) {
+function replace(s, renderNow = true, preserveIdentity = true) {
   try {
+    const previous = activeScenario();
+    const state = activeState();
     lab.scenarios[lab.active] = validate(s);
+    state.targets = null;
+    lab.diff = null;
+    lab.outcomes = null;
+    if (preserveIdentity) inheritComponents(previous, s);
+    else state.removed = null;
+    editState.set(s, state);
     status();
     if (renderNow) render();
   } catch (error) {
     status(error.message);
+    return error.message;
   }
 }
 function update(fields) {
-  replace({...activeScenario(), ...fields});
+  return replace({...activeScenario(), ...fields});
 }
 function focusHeading(block = "nearest") {
   byId("view-heading")?.focus({preventScroll: true});
@@ -67,14 +201,21 @@ function lazy(s) {
     read("/data/model-evaluations.json").then(value => {
       if (!Array.isArray(value.observations) || !Array.isArray(value.benchmarks)) throw Error("Invalid evidence registry.");
       data.evidenceData = value;
+      lab.diff = null;
+      lab.outcomes = null;
       data.evidenceError = null;
     }).catch(() => { data.evidenceError = "The evaluation registry could not load. Catalog screening remains available."; }).finally(render);
   }
-  const wantsLocal = lab.view === "deployment" || s.local.artifact || s.nodes.some(node => node.type === "local");
+  const wantsLocal = lab.view === "deployment" ||
+    (["scenarios", "report"].includes(lab.view) ? lab.scenarios : [s]).some(item =>
+      item.local.artifact || item.nodes.some(node => node.type === "local"));
   if (wantsLocal && !data.localRequested) {
     data.localRequested = true;
     read("/data/local-llm-catalog.json").then(value => {
       data.localCatalog = vramFinder.validate(value);
+      lab.diff = null;
+      lab.outcomes = null;
+      activeState().targets = null;
       data.localError = null;
     }).catch(() => { data.localError = "The Local LLM VRAM Finder catalog could not load."; }).finally(render);
   }
@@ -116,20 +257,101 @@ function draw() {
   const selection = byId("scenario-select");
   const found = getFound(s);
   const result = getResult(s, found);
+  const paired = [lab.scenarios[lab.pair.a], lab.scenarios[lab.pair.b]];
+  const labels = scenarioDisplayNames(lab.scenarios);
+  const apiCandidates = lab.view === "deployment" ?
+    getFound({...s, deployment: "api", budget: null}).eligible.filter(row => row.quote?.ok && row.model.access?.official_api) : [];
+  const pairedResults = () => paired.map((item, index) => {
+    const evaluated = item === s ? result : getResult(item, getFound(item));
+    return {...evaluated, scenario: {...evaluated.scenario, name: labels[index ? lab.pair.b : lab.pair.a]}};
+  });
+  const pairStale = paired.some(item => editState.get(item)?.invalid.size > 0);
   const ctx = {
-    ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(),
+    ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(), scenarioLabels: labels,
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
-    apiReference: () => {
-      const rows = getFound({...s, deployment: "api", budget: null}).eligible;
-      return rows.find(row => s.workload.modelId && row.model.model_id === s.workload.modelId) ||
-        (!s.workload.modelId ? rows.find(row => row.autoEligible) : undefined);
+    stale: activeState().invalid.size > 0,
+    measurementDraft: activeState().measurementDraft,
+    editMeasurementDraft: (key, value) => {
+      const state = activeState();
+      const draft = state.measurementDraft || {fingerprint: result.evaluationFingerprint(), values: emptyMeasurements()};
+      const values = {...draft.values, [key]: value};
+      try { validateMeasurements(values); } catch (error) { return error.message; }
+      state.measurementDraft = {...draft, values};
+      render();
     },
+    restartMeasurement: () => {
+      activeState().measurementDraft = {fingerprint: result.evaluationFingerprint(), values: emptyMeasurements()};
+      render();
+      byId("measured-tested")?.focus();
+    },
+    recordMeasurement: () => {
+      const state = activeState();
+      const draft = state.measurementDraft;
+      if (state.invalid.size || !draft?.fingerprint || draft.fingerprint !== result.evaluationFingerprint()) return;
+      const error = replace({...s, measurements: {...draft.values, fingerprint: draft.fingerprint}}, false);
+      if (error === undefined) {
+        state.measurementDraft = null;
+        render();
+        status("Sample recorded for this configuration. Save to retain it in this browser.");
+        byId("use-measured-estimate")?.focus();
+      }
+    },
+    decisions: activeState(),
+    pairStale,
+    hasInvalid: item => editState.get(item)?.invalid.size > 0,
+    diff: pairStale ? null : lab.diff,
+    outcomes: pairStale ? null : lab.outcomes,
+    outcomeConfig: lab.outcomeConfig,
+    outcomeGoal: lab.outcomeConfig[lab.outcomeConfig.mode] ?? (lab.outcomeConfig.mode === "volume" ? paired[0]?.requests : null),
+    setOutcome: (key, value) => {
+      lab.outcomeConfig[key] = value;
+      lab.outcomes = null;
+      render();
+    },
+    calculateOutcomes: () => {
+      if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
+      const [a, b] = pairedResults();
+      lab.outcomes = outcomeComparison(a, b, ctx.evaluateFrozen, {...lab.outcomeConfig, goal: ctx.outcomeGoal});
+      render();
+    },
+    setPair: (key, value) => {
+      lab.pair[key] = value;
+      lab.diff = null;
+      lab.outcomes = null;
+      render();
+    },
+    calculateDiff: () => {
+      if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
+      const [a, b] = pairedResults();
+      lab.diff = scenarioDiff(a, b, {
+        lineageA: componentIdentity(paired[0]), lineageB: componentIdentity(paired[1]),
+        catalogDate: data.catalog.verified
+      });
+      render();
+    },
+    setDecision: (key, value) => { activeState()[key] = value; render(); },
+    evaluateFrozen: item => compute(item, data.catalog, today, data.localCatalog, []),
+    tryTarget: (variant, label) => {
+      if (activeState().invalid.size) return;
+      try {
+        const next = {...variant, worksheet: "", name: (s.name + " · " + label).slice(0, 80)};
+        addScenario(next);
+        inheritComponents(s, next);
+        render();
+        focusHeading();
+        status("Created a separate scenario. Save to retain it in this browser.");
+      } catch (error) { status(error.message); }
+    },
+    removeComponent, undoComponent, canUndoComponent: Boolean(activeState().removed),
+    apiReference: () => deploymentReference(s, result, activeState(), apiCandidates),
+    apiReferenceOptions: () => apiCandidates.map(row => row.model),
+    apiReferenceId: activeState().apiReference,
+    setApiReference: id => { activeState().apiReference = id; render(); },
     retryData: kind => { data[kind + "Requested"] = false; data[kind + "Error"] = null; render(); },
     replaceWorkflow: next => {
       if (s.nodes.length > 1 && !window.confirm("Replace the current workflow? Export a scenario copy first if you want to keep it.")) return false;
-      replace(next);
-      return true;
+      return !replace(next, true, false);
     },
     removeScenario,
     mode: value => {
@@ -148,7 +370,9 @@ function draw() {
     openShare: () => openShare(s),
     addModel: (id, type) => addModel(s, id, type)
   };
-  selection.replaceChildren(...lab.scenarios.map((scenario, i) => h("option", {value: i}, scenario.name)));
+  selection.replaceChildren(...labels.map((label, i) => h("option", {value: i}, label)));
+  byId("new-scenario").disabled = lab.scenarios.length >= scenarioLimit;
+  byId("scenario-limit").hidden = !byId("new-scenario").disabled;
   selection.value = lab.active;
   const estimatedModel = result.auto && result.scenario?.nodes.length === 2 ?
     data.catalog.byId.get(result.scenario.nodes[1].modelId) : null;
@@ -163,8 +387,26 @@ function draw() {
   ];
   byId("summary").replaceChildren(...summary.map(([label, amount, hint]) =>
     h("article", {class: "kpi"}, h("span", {}, label), h("strong", {}, amount), h("small", {}, hint))));
+  const measurement = result.local?.measurement;
+  const changed = measurement?.state === "changed" && lab.view !== "deployment" ?
+    h("div", {class: "notice"}, "Stored throughput is invalid for this configuration. ",
+      measurement.fields.filter(field => field.changed).map(field => field.label).join(", "),
+      " ", h("button", {type: "button", class: "quiet", onclick: () => navigate("deployment")}, "View measurement")) : null;
   target.replaceChildren(...views[lab.view](ctx).flat(Infinity).filter(Boolean));
+  if (changed) target.firstElementChild.after(changed);
+  if (lab.view === "requirements" && result.overBudget && !ctx.stale) {
+    const [dominant] = costDrivers(result);
+    target.firstElementChild.after(h("div", {class: "notice"},
+      "Over budget by " + usd(result.total.monthly - s.budget) + ". Largest recurring expense is " + dominant[0].toLowerCase() + ". ",
+      h("button", {type: "button", class: "quiet", onclick: () => {
+        navigate("scenarios");
+        const block = byId("decision-targets");
+        block.open = true;
+        block.querySelector("summary").focus();
+      }}, "Explore budget targets")));
+  }
   for (const id of kept) byId(id)?.setAttribute("open", "");
+  showInvalidEdits(true);
   if (focus) byId(focus)?.focus({preventScroll: true});
 }
 
@@ -261,6 +503,7 @@ function restore() {
 
 function addScenario(s, deduplicate = false) {
   lab.active = importScenario(lab.scenarios, s, deduplicate);
+  if (lab.scenarios.length === 2 && lab.pair.a === lab.pair.b) lab.pair.b = 1;
 }
 function namedScenario(kind, name) {
   const current = activeScenario();
@@ -268,7 +511,7 @@ function namedScenario(kind, name) {
   next.worksheet = "";
   next.name = name || ({baseline: "Baseline", custom: current.name + " copy", budget: "Budget-optimized",
     growth: "Growth", reliable: "High-reliability"}[kind]).slice(0, 80);
-  if (kind === "growth") next.requests = Math.min(100_000_000, Math.round(next.requests * (1 + next.economics.growth)));
+  if (kind === "growth") next.requests = Math.min(maxRequests, Math.round(next.requests * (1 + next.economics.growth)));
   if (kind === "reliable") {
     const result = getResult(next, getFound(next));
     next.nodes = (result.scenario?.nodes || next.nodes).map(node => !Object.hasOwn(modelTypes, node.type) ? node :
@@ -309,10 +552,20 @@ function exportCsv(s, rows) {
     ["Requirement", "Value"], ...rows.requirements, [],
     ["Cost", "USD"], ...rows.costs, [],
     ["Component", "Model", "Calls per month", "Monthly USD", "Rate basis", "Source", "Verification date"], ...rows.components, [],
-    ["From", "To", "Condition", "Share"], ...rows.connections, [],
+    ["From", "To", "Condition", "Share"], ...rows.connectionLabels, [],
+    ["Local stage", "Artifact", "Source", "Source checked", "Capacity"],
+    ...rows.localStages.map(row => [row.component, row.artifact, row.source, row.checked, row.capacity]), [],
+    ["Workflow component", "Model", "Lifecycle", "Model verified", "Pricing observed", "Price contract", "Pricing source", "Model source", "Screening gaps"],
+    ...rows.workflowModels.map(row => [row.component, row.model, row.lifecycle, row.verifiedAt, row.pricingObservedAt,
+      row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
-    ["Evaluation plan"], ...rows.evaluations
+    ["Sample applicability", rows.measuredSample.label],
+    ["Sample tested", rows.measuredSample.tested], ["Sample completed", rows.measuredSample.completed],
+    ["Sample accepted", rows.measuredSample.accepted],
+    ["Applicable end-to-end acceptance", rows.measuredSample.rates?.endToEnd],
+    ["Sample used for estimate", rows.measuredSample.usedForEstimate ? "Yes" : "No"], [],
+    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows, [], ...rows.scenarioDiffRows, [], ...rows.outcomeComparisonRows
   ]));
 }
 function openShare(s) {
@@ -327,6 +580,19 @@ function openShare(s) {
 }
 
 function wire() {
+  byId("active-view").addEventListener("sxf-field-validity", event => {
+    const {id, value, invalid, message} = event.detail;
+    const target = event.target;
+    const edits = activeState().invalid;
+    if (invalid) {
+      target.setAttribute("aria-describedby", "invalid-edits");
+      edits.set(id, {value, message, view: lab.view, label: target.labels[0]?.firstChild.textContent || id});
+    } else {
+      target.removeAttribute("aria-describedby");
+      edits.delete(id);
+    }
+    showInvalidEdits();
+  });
   for (const control of document.querySelectorAll(".workspace-nav [data-view]")) {
     control.addEventListener("click", () => navigate(control.dataset.view));
   }
@@ -346,7 +612,10 @@ function wire() {
     try {
       const kind = byId("scenario-kind").value;
       const name = cleanDisplayText(byId("scenario-name").value.trim());
-      addScenario(namedScenario(kind, name));
+      const previous = activeScenario();
+      const next = namedScenario(kind, name);
+      addScenario(next);
+      if (kind === "custom" || kind === "growth" || kind === "reliable") inheritComponents(previous, next);
       render();
     } catch (error) { status(error.message); }
   });
@@ -382,6 +651,9 @@ function wire() {
   byId("delete-dialog").addEventListener("close", event => {
     if (event.currentTarget.returnValue !== "delete" || lab.scenarios.length < 2) return;
     lab.scenarios.splice(lab.active, 1);
+    lab.pair = {a: 0, b: Math.min(1, lab.scenarios.length - 1)};
+    lab.diff = null;
+    lab.outcomes = null;
     lab.active = Math.min(lab.active, lab.scenarios.length - 1);
     render();
     status("Scenario removed from the workspace. Save to persist this change.");
@@ -406,12 +678,16 @@ function wire() {
   const expandedForPrint = [];
   window.addEventListener("beforeprint", () => {
     if (lab.view !== "report") return;
+    if (activeState().invalid.size) { document.body.classList.add("invalid-report-print"); return; }
     for (const block of document.querySelectorAll("#active-view details:not([open])")) {
       expandedForPrint.push(block);
       block.open = true;
     }
   });
-  window.addEventListener("afterprint", () => expandedForPrint.splice(0).forEach(block => { block.open = false; }));
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("invalid-report-print");
+    expandedForPrint.splice(0).forEach(block => { block.open = false; });
+  });
   byId("copy-share").addEventListener("click", async () => {
     const input = byId("share-link");
     try {
@@ -433,7 +709,7 @@ async function init() {
     data.catalog = indexCatalog(catalog, lifecycle);
     restore();
     wire();
-    byId("catalog-note").textContent = "Catalog snapshot " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
+    byId("catalog-note").textContent = "Catalog snapshot date " + (data.catalog.verified || "date unavailable") + " · verification varies by model";
     render();
     byId("workspace").setAttribute("aria-busy", "false");
     document.querySelector(".rail").inert = false;

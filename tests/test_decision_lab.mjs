@@ -363,8 +363,10 @@ const finance = summarize({requests:100,variable:50,fixed:100,implementation:120
 near(finance.firstYear, 3000);
 near(finance.roi, 100);
 near(finance.payback, 24/7);
-assert.equal(screenMeasured([{...base, measurements:{tested:50,completed:40,accepted:30,cost:90}}],
-  {acceptance:.75,failure:.25,maxCost:3})[0].rejects.join(), "acceptance");
+const screenedEstimate = run(single(task, "economy"));
+const screenedSample = {...screenedEstimate.scenario, measurements: {...base.measurements,
+  tested: 50, completed: 40, accepted: 30, cost: 90, fingerprint: screenedEstimate.evaluationFingerprint()}};
+assert.equal(screenMeasured([run(screenedSample)], {acceptance:.75,failure:.25,maxCost:3})[0].rejects.join(), "acceptance");
 
 const round = {nodes:[source,fixed,{...fixed,id:"another"},{...fixed,id:"third"}],
   edges:[e("source","hard","route",.333333),e("source","another","route",.333333),e("source","third","route",.333333)],requests:100};
@@ -404,3 +406,239 @@ near(invoice.firstYear, 18000);
 near(invoice.payback, 3);
 near(invoice.roi, 60);
 console.log("PASS: four public Decision Lab worked examples.");
+
+const {overlappingPaths} = await import("../tools/ai-decision-lab/graph.mjs");
+const pdf = usePreset(base, "pdf");
+assert.ok(!pdf.required.includes("ocr"));
+assert.deepEqual(pdf.inputMedia, ["PDF"]);
+const pdfRows = discovery(suite, {...pdf, budget: null}, today).rows;
+assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input support has not been verified in this catalog"));
+assert.ok(pdfRows.find(row => row.model.model_id === "mistral-ocr-4-1").excluded.some(reason => reason.includes("billing meter")));
+assert.deepEqual(fromShare(share(usePreset(base, "documents"))).required, ["ocr"]);
+assert.deepEqual(decode(JSON.stringify(usePreset(base, "document-rag"))).inputMedia, ["text"]);
+assert.throws(() => validate({...base, requests: 0}), /requests/);
+assert.throws(() => validate({...base, requests: 100_000_001}), /requests/);
+assert.equal(csv([[0.1 + 0.2, 1.234567890123456e-10, "=2+2"]]), '"0.3","1.23456789012346e-10","\'=2+2"\r\n');
+const additive = {...task, requests: 100, nodes: [source, {...fixed, failure: .25}, makeNode("review", "review")],
+  edges: [e("source", "hard"), e("hard", "review"), e("hard", "review", "failure")]};
+const additiveResult = run(additive);
+assert.equal(additiveResult.graph.rows.find(row => row.id === "review").calls, 125);
+assert.equal(overlappingPaths(additiveResult.graph, additive.edges)[0].extraCalls, 25);
+const exclusive = [e("source", "hard"), e("hard", "review", "success"), e("hard", "review", "failure")];
+assert.deepEqual(overlappingPaths(run({...additive, edges: exclusive}).graph, exclusive), []);
+console.log("PASS: documented document workflows, canonical bounds, report precision and additive path diagnostics.");
+
+const {budgetTargets, costDrivers} = await import("../tools/ai-decision-lab/targets.mjs");
+const fixtureModel = (id, inputRate, outputRate) => synthetic(id, inputRate, {
+  pricing: {standard: [{start: "2026-01-01", end: null, input: inputRate, output: outputRate}]}
+});
+const hypothesis = indexCatalog({currency: "USD", models: [fixtureModel("haiku", .10, .50), fixtureModel("sonnet", 2, 10)]});
+const fixture = {...usePreset(base, "support"), requests: 50000, budget: 500,
+  nodes: [source, {...makeNode("router", "router"), fee: .0002},
+    {...makeNode("haiku", "model", "haiku"), failure: .08, retries: 1, label: "Haiku"},
+    {...makeNode("sonnet", "model", "sonnet"), failure: .1, label: "Sonnet"},
+    {...makeNode("review", "review"), minutes: 4, hourly: 30}],
+  edges: [e("source", "router"), e("router", "haiku", "route", .8), e("router", "sonnet", "route", .2),
+    e("haiku", "sonnet", "failure"), e("sonnet", "review", "failure")]};
+const hypothetical = (scenario, shortlist = []) => compute(scenario, hypothesis, today, artifacts, shortlist);
+const estimateA = hypothetical(fixture);
+near(estimateA.total.monthly, 2125.7632);
+for (const [id, calls, cost] of [["router", 50000, 10], ["haiku", 43200, 11.232],
+  ["sonnet", 10256, 53.3312], ["review", 1025.6, 2051.20]]) {
+  const actual = estimateA.graph.rows.find(row => row.id === id);
+  near(actual.calls, calls);
+  near(actual.monthly, cost);
+}
+const analysis = budgetTargets(estimateA, hypothetical);
+const target = id => analysis.rows.find(item => item.id === id);
+near(analysis.excess, 1625.7632);
+near(target("requests").target, 11760);
+near(target("minutes-review").target, .82);
+near(target("failure-sonnet").target, .0207);
+near(target("route-router").target, .0403);
+assert.equal(target("failure-haiku").state, "unreachable");
+near(hypothetical({...fixture, nodes: fixture.nodes.map(node => node.id === "haiku" ? {...node, failure: 0} : node)}).total.monthly, 2072.4);
+near(costDrivers(estimateA)[0][1], 2051.2);
+for (const [id, step] of [["requests", 1], ["minutes-review", .01], ["failure-sonnet", .0001], ["route-router", .0001]]) {
+  const row = target(id);
+  assert.ok(hypothetical(row.scenario).total.monthly <= 500);
+  const next = structuredClone(row.scenario);
+  if (id === "requests") next.requests += step;
+  if (id === "minutes-review") next.nodes.find(n => n.id === "review").minutes += step;
+  if (id === "failure-sonnet") next.nodes.find(n => n.id === "sonnet").failure += step;
+  if (id === "route-router") {
+    next.edges.find(edge => edge.kind === "route" && edge.to === "sonnet").share += step;
+    next.edges.find(edge => edge.kind === "route" && edge.to === "haiku").share -= step;
+  }
+  assert.ok(hypothetical(next).total.monthly > 500, id);
+}
+assert.equal(budgetTargets(estimateA, hypothetical, new Set(["requests"])).rows[0].state, "skipped");
+assert.ok(budgetTargets(hypothetical({...fixture, economics: {...fixture.economics, operations: 600}}),
+  hypothetical).rows.every(row => row.state === "unreachable"));
+assert.equal(budgetTargets(hypothetical({...fixture, nodes: fixture.nodes.map(node =>
+  node.id === "haiku" ? {...node, modelId: "unknown"} : node)}), hypothetical).state, "invalid");
+const nonmonotone = {...fixture, edges: [...fixture.edges, e("haiku", "review", "success")]};
+assert.equal(budgetTargets(hypothetical(nonmonotone), hypothetical).rows.find(row => row.id === "failure-haiku").state, "unknown");
+const autoTask = {...task, requests: 50000, budget: 1};
+const autoResult = hypothetical(autoTask, [{model: hypothesis.byId.get("sonnet"), quote: {ok: true}}]);
+const fixedSelection = budgetTargets(autoResult, scenario => {
+  assert.equal(scenario.nodes[1].modelId, "sonnet");
+  return hypothetical(scenario);
+});
+assert.equal(fixedSelection.rows[0].target, 500);
+console.log("PASS: agreed budget boundaries, next-step failure, route normalization, locks, nonmonotonic and frozen selection safeguards.");
+
+const {scenarioDiff, roundedBridge} = await import("../tools/ai-decision-lab/diff.mjs");
+const scenarioB = {...fixture, name: "Scenario B",
+  economics: {...fixture.economics, operations: 300, build: 8000, completion: .95, acceptance: .90, value: 1.50},
+  nodes: [source, fixture.nodes[3], fixture.nodes[4]],
+  edges: [e("source", "sonnet"), e("sonnet", "review", "failure")]};
+const estimateB = hypothetical(scenarioB);
+const diff = scenarioDiff(estimateA, estimateB);
+near(estimateB.total.monthly, 10560);
+near(diff.monthly, 8434.2368);
+near(diff.annual, 12 * 8434.2368);
+near(diff.implementation, 8000);
+near(diff.firstYear, 12 * 8434.2368 + 8000);
+for (const [label, amount] of [["Router", -10], ["Haiku", -11.232], ["Sonnet", 206.6688],
+  ["Human review", 7948.8], ["Operations", 300]]) {
+  const row = diff.bridge.rows.find(item => item.label === label);
+  near(row.delta, amount);
+  if (row.quantity != null) near(row.quantity + row.unitCost, amount);
+}
+near(diff.bridge.display.reduce((sum, row) => sum + row.displayDelta, 0), 8434.24);
+near(scenarioDiff(estimateB, estimateA).monthly, -diff.monthly);
+assert.ok(!diff.assumptions.some(row => row.key === "requests"));
+assert.deepEqual(scenarioDiff(estimateA, estimateA).bridge.rows, []);
+assert.ok(roundedBridge([{delta: .001}, {delta: .004}], .005).some(row => row.state === "Rounding"));
+const onlyGrowth = scenarioDiff(estimateB, hypothetical({...scenarioB, requests: 55000}));
+assert.ok(onlyGrowth.bridge.rows.every(row => row.unitCost === 0 || Math.abs(row.unitCost) < 1e-12));
+const dual = {...scenarioB, nodes: [...scenarioB.nodes, {...scenarioB.nodes[1], id: "another"}],
+  edges: [...scenarioB.edges, e("source", "another")]};
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual))).components.filter(row => row.state === "Ambiguous").length, 4);
+const tokenMap = new Map(dual.nodes.map(node => [node.id, Symbol()]));
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual)), {lineageA: tokenMap, lineageB: tokenMap}).components.length, 0);
+assert.ok(scenarioDiff(estimateA, hypothetical({...scenarioB, edges: [e("missing", "sonnet")]})).error);
+console.log("PASS: reconciled scenario bridge, midpoint decomposition, reversal, safe matching and malformed scenario rejection.");
+
+const {outcomeComparison, wilson95} = await import("../tools/ai-decision-lab/outcomes.mjs");
+const localFixture = single({...scenarioB, name: "Local comparison", deployment: "local", local: {
+  ...scenarioB.local, artifact: artifacts[0].id, vram: 256, context: 16384, costsConfirmed: true,
+  utilization: .25, throughput: .10, hosting: 258.35
+}, economics: {...scenarioB.economics, completion: .85, acceptance: .80, reviewRate: .25, reviewMinutes: 4, reviewHourly: 30}}, "", "local");
+localFixture.local.capacityKey = capacityKey(localFixture);
+assert.ok(hypothetical(localFixture).local.feasible);
+near(estimateB.total.accepted, 42750);
+near(estimateB.total.costPerAccepted, .2470175438596491);
+const sameTarget = outcomeComparison(estimateB, hypothetical(localFixture), hypothetical, {mode: "accepted", goal: 42750});
+const [cloudOutcome, localOutcome] = sameTarget.sides;
+near(cloudOutcome.assumed.rate, .855);
+near(localOutcome.assumed.rate, .68);
+assert.equal(localOutcome.requests, 62868);
+near(localOutcome.monthly, 31992.35);
+near(localOutcome.perAccepted, .7483590643274854);
+near(localOutcome.reviewHours.total, 1047.8);
+assert.equal(localOutcome.capacity.state, "verified");
+assert.equal(sameTarget.state, "higher");
+assert.equal(sameTarget.parity.state, "unavailable");
+const equalReview = {...localFixture, economics: {...localFixture.economics, reviewRate: .10}};
+const equalVolume = outcomeComparison(estimateB, hypothetical(equalReview), hypothetical, {goal: 50000});
+near(equalVolume.sides[1].monthly, 10558.35);
+near(equalVolume.parity.required, .85486640625);
+const changedLocal = {...localFixture, local: {...localFixture.local, runtime: "Different runtime"}};
+assert.equal(outcomeComparison(estimateB, hypothetical(changedLocal), hypothetical, {goal: 50000}).sides[1].state, "unverified");
+const lowThroughput = {...localFixture, local: {...localFixture.local, throughput: .08}};
+assert.equal(outcomeComparison(estimateB, hypothetical(lowThroughput), hypothetical, {mode: "accepted", goal: 42750}).sides[1].state, "insufficient");
+const zeroOutcome = hypothetical({...scenarioB, economics: {...scenarioB.economics, completion: 0}});
+assert.equal(outcomeComparison(estimateB, zeroOutcome, hypothetical, {goal: 50000}).sides[1].state, "zero");
+assert.equal(outcomeComparison(estimateB, estimateA, hypothetical, {goal: 50000}).sides[1].state, "missing");
+const sample = hypothetical({...scenarioB, measurements: {...scenarioB.measurements, tested: 100, completed: 85, accepted: 80,
+  fingerprint: estimateB.evaluationFingerprint()}});
+const sampleResult = outcomeComparison(estimateB, sample, hypothetical, {goal: 50000, measuredB: true});
+assert.equal(sampleResult.state, "noncomparable");
+near(sampleResult.sides[1].assumed.rate, .8);
+near(wilson95(80, 100)[0], .7111708344068411);
+near(wilson95(80, 100)[1], .8666330666689676);
+assert.equal(wilson95(11, 10), null);
+console.log("PASS: fixed-volume and fixed-outcome costs, upward request rounding, capacity states, parity and Wilson sample intervals.");
+
+const atPricingThreshold = single({...task, requests: 1000, budget: 500,
+  workload: {...task.workload, input: 272000, output: 2000}}, "gpt-6-astra");
+const abovePricingThreshold = {...atPricingThreshold, workload: {...atPricingThreshold.workload, cached: 1}};
+const evalCatalog = item => compute(item, suite, today, [], []);
+assert.equal(budgetTargets(evalCatalog(atPricingThreshold), evalCatalog).rows[0].target, 177);
+assert.equal(budgetTargets(evalCatalog(abovePricingThreshold), evalCatalog).rows[0].target, 89);
+const twoLocalStages = {...localFixture, nodes: [...localFixture.nodes, makeNode("second-local", "local")],
+  edges: [...localFixture.edges, e("source", "second-local")], local: {...localFixture.local, devices: 2}};
+const poolChange = {...twoLocalStages, local: {...twoLocalStages.local, hosting: 300}};
+const localDiff = scenarioDiff(hypothetical(twoLocalStages), hypothetical(poolChange));
+near(localDiff.monthly, 41.65);
+assert.equal(localDiff.bridge.rows.length, 1);
+assert.equal(localDiff.bridge.rows[0].label, "Local hardware pool");
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(dual)).components.length, 0);
+
+const {sampleApplicability} = await import("../tools/ai-decision-lab/measurements.mjs");
+const {scenarioDisplayNames} = await import("../tools/ai-decision-lab/storage.mjs");
+const {num, usd} = await import("../tools/ai-decision-lab/dom.mjs");
+const opus = "claude-opus-5-5";
+const originalSampleScenario = single({...base, requests: 1000, budget: 500, economics: {
+  ...base.economics, reviewRate: 1, reviewMinutes: 3, reviewHourly: 60
+}}, opus);
+const assess = s => compute(s, suite, today, artifacts, []);
+const originalUnbound = assess(originalSampleScenario);
+assert.equal(originalUnbound.ok, true, originalUnbound.error);
+const opusSample = {...originalSampleScenario, measurements: {...base.measurements,
+  tested: 200, completed: 190, accepted: 171, fingerprint: originalUnbound.evaluationFingerprint(), useForEstimate: true}};
+const applicability = s => sampleApplicability(s, assess(s).evaluationFingerprint());
+near(applicability(opusSample).rates.endToEnd, .855);
+near(assess(opusSample).total.accepted, 855);
+const oldInterval = wilson95(171, 200);
+assert.ok(Math.abs(oldInterval[0] - .7995) < .00015 && Math.abs(oldInterval[1] - .8971) < .00015);
+assert.equal(applicability({...opusSample, name: "Cosmetic", budget: 1, requests: 2000, priceFactor: 2,
+  economics: {...opusSample.economics, reviewHourly: 90},
+  measurements: {...opusSample.measurements, notes: "Updated note"},
+  nodes: [...opusSample.nodes].reverse().map(node => ({...node, label: "Renamed"}))}).state, "applicable");
+
+const changedDuration = {...opusSample, economics: {...opusSample.economics, reviewMinutes: 1.98}};
+for (const altered of [changedDuration, {...opusSample, workload: {...opusSample.workload, input: 1900}},
+  single(opusSample, "claude-sonnet-5-5"), {...opusSample, concurrency: 2},
+  {...opusSample, nodes: opusSample.nodes.map(node => node.type === "model" ? {...node, failure: .1, retries: 1} : node)}]) {
+  const state = applicability(altered);
+  assert.equal(state.state, "changed");
+  assert.equal(state.tested, 200);
+  assert.equal(state.rates, null);
+  assert.equal(assess(altered).total.accepted, null);
+  const comparison = outcomeComparison(assess(opusSample), assess(altered), assess, {goal: 1000, measuredB: true});
+  assert.equal(comparison.sides[1].assumed.applicability, "changed");
+  assert.equal(comparison.sides[1].assumed.interval, null);
+}
+const byTarget = budgetTargets(assess(opusSample), assess).rows.find(item => item.id === "requests").scenario;
+assert.ok(byTarget);
+assert.equal(applicability(byTarget).state, "unverified");
+assert.equal(byTarget.measurements.accepted, 171);
+assert.equal(applicability(fromShare(share(opusSample))).state, "applicable");
+assert.equal(applicability(decode(JSON.stringify(changedDuration))).state, "changed");
+const rebuilt = restoreRecords(JSON.stringify({active: 1, scenarios: [opusSample, changedDuration]}));
+assert.deepEqual(rebuilt.scenarios.map(s => applicability(s).state), ["applicable", "changed"]);
+const importedLegacy = decode(JSON.stringify({...originalSampleScenario, measurements: {...base.measurements, tested: 200, completed: 190, accepted: 171}}));
+assert.equal(applicability(importedLegacy).state, "unverified");
+assert.equal(screenMeasured([assess(importedLegacy)], {acceptance: .8, failure: null, maxCost: null})[0].acceptance, null);
+const retested = {...changedDuration, measurements: {...base.measurements, tested: 100, completed: 96, accepted: 90,
+  fingerprint: assess(changedDuration).evaluationFingerprint()}};
+near(applicability(retested).rates.endToEnd, .9);
+const automatic = {...base, budget: null};
+const withAuto = modelId => compute(automatic, suite, today, artifacts, [{model: suite.byId.get(modelId), quote: {ok: true}}]);
+assert.notEqual(withAuto(opus).evaluationFingerprint(), withAuto("claude-sonnet-5-5").evaluationFingerprint());
+const measuredLocalBefore = assess(localFixture).evaluationFingerprint();
+assert.notEqual(measuredLocalBefore, assess(changedLocal).evaluationFingerprint());
+assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "vision")), true);
+assert.equal(isSuitableNode("reasoning", suite.byId.get("grok-voice-think-fast-2.0"), base), false);
+assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "pdf")), false);
+assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, {...hugeEstimate, monthly: 0}).crossover, "tie");
+assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, hugeEstimate).crossover, "api-zero");
+assert.equal(equivalentComparison(base, cloud, {...hugeEstimate, monthly: 0}).crossover, "local-zero");
+assert.deepEqual(scenarioDisplayNames([{name: "Imported"}, {name: "Imported"}, {name: "Imported (2)"}]),
+  ["Imported (1)", "Imported (3)", "Imported (2)"]);
+assert.equal(num(-0.001), "0");
+assert.equal(usd(-0.00000001), "$0.00");
+console.log("PASS: sample applicability, archived alternatives, legacy and persistence, reasoning role and zero-cost presentation.");

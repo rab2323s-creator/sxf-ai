@@ -552,7 +552,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "PDF"
           ],
           "output": [
             "text"
@@ -613,6 +614,11 @@
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-09T15:41:49Z"
         }
       ],
       "validation": {
@@ -880,7 +886,10 @@
         "notes": [
           "Model ID and rates confirmed on pricing page; separate model specifications require verification. Implicit caching only.",
           "Official deprecation notice sets automatic routing to gemini-4-carbon from 2026-12-15 at Carbon rates. Keep historical Argon pricing separate."
-        ]
+        ],
+        "lifecycle": {
+          "status": "deprecated"
+        }
       },
       "diff": {
         "model_id": {
@@ -908,7 +917,7 @@
               },
               {
                 "effective_from": "2026-12-01",
-                "effective_through": null,
+                "effective_through": "2026-12-14",
                 "rates": {
                   "input": "4",
                   "cached_input": "0.2",
@@ -925,6 +934,14 @@
         "max_output": {
           "before": null,
           "after": 65536
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "deprecated",
+            "redirects_on": "2026-12-15",
+            "successor": "gemini-4-carbon"
+          }
         }
       },
       "evidence": [
@@ -947,6 +964,11 @@
           "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
           "source_type": "official_pricing",
           "retrieved_at": "2026-12-04T18:06:14Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:53:52Z"
         }
       ],
       "validation": {
@@ -2184,6 +2206,439 @@
         "warnings": [
           "Observation date only. The provider does not date the transition in the observed pricing rows. Preserve the previous dated rates and leave the intervening billing interval unresolved.",
           "The two context bands and cache-write durations are verbatim from the source. Review the endpoint, context threshold and effective coverage before forming a publishable record."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_sonnet_5_5_pdf",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-sonnet-5-5",
+      "change_type": "capability_change",
+      "observed_identity": {
+        "provider_native_id": "claude-sonnet-5-5",
+        "display_name": "Claude Sonnet 5.5"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-sonnet-5-5",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "modalities": {
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Claude documentation explicitly covers all active Claude models. Verify lifecycle and platform limits at review. PDF understanding does not establish a page-metered OCR contract."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_haiku_5_5_pdf",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-haiku-5-5",
+      "change_type": "capability_change",
+      "observed_identity": {
+        "provider_native_id": "claude-haiku-5-5",
+        "display_name": "Claude Haiku 5.5"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-haiku-5-5",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "modalities": {
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Claude documentation explicitly covers all active Claude models. Verify lifecycle and platform limits at review. PDF understanding does not establish a page-metered OCR contract."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_opus_5_5_pdf",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-opus-5-5",
+      "change_type": "capability_change",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-5-5",
+        "display_name": "Claude Opus 5.5"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-opus-5-5",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "modalities": {
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Claude documentation explicitly covers all active Claude models. Verify lifecycle and platform limits at review. PDF understanding does not establish a page-metered OCR contract."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_claude_fable_5_1_pdf",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Anthropic",
+      "canonical_model_id": "claude-fable-5-1",
+      "change_type": "capability_change",
+      "observed_identity": {
+        "provider_native_id": "claude-fable-5-1",
+        "display_name": "Claude Fable 5.1"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "claude-fable-5-1",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "modalities": {
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Claude documentation explicitly covers all active Claude models. Verify lifecycle and platform limits at review. PDF understanding does not establish a page-metered OCR contract."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_gemini_4_live",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-live",
+        "display_name": "Gemini 4 Live"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-live"
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-09",
+            "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+            "effective_from": null,
+            "service_tier": "Paid",
+            "rates": {
+              "text_input": "0.75",
+              "audio_input": "3.00",
+              "image_video_input": "1.00",
+              "text_output": "4.50",
+              "audio_output": "12.00"
+            },
+            "reported_equivalents": {
+              "audio_input_per_minute": "0.005",
+              "audio_output_per_minute": "0.018"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Stable Live API endpoint for real-time audio. Model documentation lists a December 2026 update. Effective dates and separate media, service and grounding meters require review. Keep out of simple base-rate comparisons until all required contract fields are represented."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_decision_lab_gemini_nano_banana_3",
+      "detected_at": "2026-12-09T15:41:49Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-nano-banana-3",
+        "display_name": "Gemini Nano Banana 3"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-nano-banana-3"
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "image",
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-09",
+            "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+            "effective_from": null,
+            "service_tier": "Standard",
+            "rates": {
+              "text_image_video_input": "1.50",
+              "text_thinking_output": "7.50",
+              "image_output": "30.00"
+            },
+            "reported_equivalents": {
+              "image_1k": "0.0336",
+              "image_2k": "0.0504",
+              "image_4k": "0.113",
+              "image_8k": "0.3402"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-09T15:41:49Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "API image generation and editing. Verify supported sizes and service-tier terms on the official model page. Effective dates and separate media, service and grounding meters require review. Keep out of simple base-rate comparisons until all required contract fields are represented."
         ]
       },
       "review": {

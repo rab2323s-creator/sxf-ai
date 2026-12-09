@@ -1,10 +1,14 @@
+import {sampleApplicability} from "./measurements.mjs";
+export {measured} from "./measurements.mjs";
+
 // The registry's measurements stay on SXF's evidence surfaces. This view references observations and protocols.
 export const benchmarkFamilies = Object.freeze({
   general: {"professional-knowledge-work": "Tests knowledge-work deliverables."},
   coding: {"agentic-coding": "Exercises work on real codebases.", "scientific-coding": "Tests implementation against technical specifications."},
   agent: {"agentic-coding": "Exercises tool-mediated repository changes.", "business-automation": "Tests multi-step completion with tools."},
   support: {"professional-knowledge-work": "Covers work-like outputs. Validate support policies on your own ticket set."},
-  documents: {"long-context-reasoning": "Tests reasoning over long evidence. Measure OCR and extraction separately."},
+  pdf: {"long-context-reasoning": "Tests reasoning over long evidence. Measure OCR and extraction separately."},
+  "document-rag": {"long-context-reasoning": "Tests use of retrieved context. Evaluate retrieval separately."},
   rag: {"long-context-reasoning": "Tests long evidence handling. Retrieval quality needs a separate labeled corpus."},
   research: {"multidisciplinary-reasoning": "Exercises reasoning across disciplines.", "frontier-science-reasoning": "Exercises expert science problems."},
   automation: {"business-automation": "Measures completion of business workflows.", "agentic-knowledge-work": "Exercises tool-mediated knowledge work."},
@@ -31,10 +35,12 @@ export function evidenceIndex(data, project) {
   for (const item of items) {
     const {row, benchmark, sourceAvailable, key} = item;
     const relevant = benchmarkFamilies[project]?.[benchmark.category] || null;
-    const current = sourceAvailable && benchmark.status === "active" && latest.get(key) === row.observed_at;
+    const latestRegistered = sourceAvailable && latest.get(key) === row.observed_at;
+    const methodologyArchived = ["archived", "retired", "superseded"].includes(benchmark.status);
+    const current = latestRegistered && benchmark.status === "active";
     if (!out.has(row.model_id)) out.set(row.model_id, []);
     const {score, ...reference} = row;
-    out.get(row.model_id).push({row: reference, benchmark, sourceAvailable, relevant, current});
+    out.get(row.model_id).push({row: reference, benchmark, sourceAvailable, relevant, current, latestRegistered, methodologyArchived});
   }
   for (const items of out.values()) items.sort((a, b) => Number(b.current && !!b.relevant) - Number(a.current && !!a.relevant) ||
     b.row.observed_at.localeCompare(a.row.observed_at));
@@ -46,6 +52,8 @@ const taskTests = {
   coding: ["Freeze repository snapshots and score compiler, unit test and review outcomes."],
   agent: ["Repeat authorized tasks in isolated repositories. Score test outcomes, permission handling and safe recovery."],
   support: ["Sample ticket urgency, escalation and policy exceptions. Have reviewers grade resolution and tone."],
+  pdf: ["Use representative PDFs, including scans and figures. Grade page citations, reasoning, and unsupported answers."],
+  "document-rag": ["Measure ingestion costs, retrieval recall and citation support separately. Freeze the corpus and index."],
   documents: ["Stratify by format, page count, scan quality and table density. Compare extraction against reference values."],
   rag: ["Freeze the document corpus and retrieval index. Grade citation support, recall and abstention."],
   research: ["Verify each material claim and source. Test questions with insufficient evidence and conflicting references."],
@@ -71,19 +79,15 @@ export function evaluationPlan(s) {
   ];
 }
 
-export function measured(s) {
-  const {tested, completed, accepted, cost} = s.measurements;
-  return {completion: tested > 0 && completed !== null ? completed / tested : null,
-    acceptance: completed > 0 && accepted !== null ? accepted / completed : null,
-    outcomeCost: accepted > 0 && cost !== null ? cost / accepted : null};
-}
-
-export function screenMeasured(scenarios, constraints) {
-  return scenarios.map(scenario => {
-    const {tested, completed, accepted, cost} = scenario.measurements;
-    const completionFailure = tested > 0 && completed !== null ? 1 - completed / tested : null;
-    const acceptance = tested > 0 && accepted !== null ? accepted / tested : null;
-    const outcomeCost = accepted > 0 && cost !== null ? cost / accepted : null;
+export function screenMeasured(results, constraints) {
+  return results.map(result => {
+    const {scenario} = result;
+    const sample = sampleApplicability(scenario, result.evaluationFingerprint?.());
+    const rates = sample.rates;
+    const tested = sample.tested;
+    const completionFailure = rates?.completion == null ? null : 1 - rates.completion;
+    const acceptance = rates?.endToEnd ?? null;
+    const outcomeCost = rates?.outcomeCost ?? null;
     const checks = [
       [constraints.acceptance, acceptance, (value, threshold) => value >= threshold, "acceptance"],
       [constraints.failure, completionFailure, (value, threshold) => value <= threshold, "failure"],
@@ -92,6 +96,6 @@ export function screenMeasured(scenarios, constraints) {
     const gaps = checks.filter(([threshold, value]) => threshold !== null && value === null).map(row => row[3]);
     const rejects = checks.filter(([threshold, value, pass]) => threshold !== null && value !== null &&
       !pass(value, threshold)).map(row => row[3]);
-    return {scenario, tested, completionFailure, acceptance, outcomeCost, gaps, rejects};
+    return {scenario, tested, sample, completionFailure, acceptance, outcomeCost, gaps, rejects};
   });
 }
