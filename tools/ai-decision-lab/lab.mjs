@@ -1,3 +1,4 @@
+import {scenarioDiff} from "./diff.mjs";
 import {baseline, decode, fromShare, share, validate, maxBytes, csv, makeNode, maxNodes, cleanDisplayText, modelTypes, maxRequests} from "./scenario.mjs";
 import {indexCatalog, discovery, endpointOptions, pricing} from "./catalog.mjs";
 import {evidenceIndex} from "./evidence.mjs";
@@ -15,6 +16,7 @@ const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
   view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today, "My project")], active: 0,
+  pair: {a: 0, b: 1}, diff: null,
   routing: {premium: "", share: 0.2, failure: 0.1, retries: 0, overhead: 0},
   measuredFilter: {acceptance: null, failure: null, maxCost: null},
   sensitivity: {measure: "requests", end: {price: 2, infrastructure: 1000, failure: 0.25, cache: 1200, input: 8000, output: 2500, date: today}}
@@ -22,6 +24,17 @@ const lab = {
 const data = {catalog: null, localCatalog: null, evidenceData: null, evidenceRequested: false, localRequested: false};
 const activeScenario = () => lab.scenarios[lab.active];
 const editState = new WeakMap();
+const identity = new WeakMap();
+
+function componentIdentity(scenario) {
+  if (!identity.has(scenario)) identity.set(scenario, new Map(scenario.nodes.map(node => [node.id, Symbol()])));
+  return identity.get(scenario);
+}
+
+function inheritComponents(previous, next) {
+  const identities = componentIdentity(previous);
+  identity.set(next, new Map(next.nodes.map(node => [node.id, identities.get(node.id) || Symbol()])));
+}
 function activeState() {
   const scenario = activeScenario();
   if (!editState.has(scenario)) editState.set(scenario, {invalid: new Map(), apiReference: "", removed: null, locks: new Set(), targets: null});
@@ -67,6 +80,7 @@ function removeComponent(id) {
   const s = activeScenario();
   const record = {
     node: s.nodes.find(node => node.id === id),
+    identity: componentIdentity(s).get(id),
     index: s.nodes.findIndex(node => node.id === id),
     edges: s.edges.filter(edge => edge.from === id || edge.to === id)
   };
@@ -94,6 +108,7 @@ function undoComponent() {
   const error = replace({...s, nodes, edges: [...s.edges, ...record.edges]}, false);
   if (!error) {
     state.removed = null;
+    componentIdentity(activeScenario()).set(record.node.id, record.identity);
     render();
     byId("node-" + record.node.id).open = true;
     byId("node-" + record.node.id).querySelector("summary").focus();
@@ -128,11 +143,14 @@ function status(message = "") {
   box.hidden = !message;
   box.textContent = message;
 }
-function replace(s, renderNow = true) {
+function replace(s, renderNow = true, preserveIdentity = true) {
   try {
+    const previous = activeScenario();
     const state = activeState();
     lab.scenarios[lab.active] = validate(s);
     state.targets = null;
+    lab.diff = null;
+    if (preserveIdentity) inheritComponents(previous, s);
     editState.set(s, state);
     status();
     if (renderNow) render();
@@ -171,14 +189,19 @@ function lazy(s) {
     read("/data/model-evaluations.json").then(value => {
       if (!Array.isArray(value.observations) || !Array.isArray(value.benchmarks)) throw Error("Invalid evidence registry.");
       data.evidenceData = value;
+      lab.diff = null;
       data.evidenceError = null;
     }).catch(() => { data.evidenceError = "The evaluation registry could not load. Catalog screening remains available."; }).finally(render);
   }
-  const wantsLocal = lab.view === "deployment" || s.local.artifact || s.nodes.some(node => node.type === "local");
+  const wantsLocal = lab.view === "deployment" ||
+    (["scenarios", "report"].includes(lab.view) ? lab.scenarios : [s]).some(item =>
+      item.local.artifact || item.nodes.some(node => node.type === "local"));
   if (wantsLocal && !data.localRequested) {
     data.localRequested = true;
     read("/data/local-llm-catalog.json").then(value => {
       data.localCatalog = vramFinder.validate(value);
+      lab.diff = null;
+      activeState().targets = null;
       data.localError = null;
     }).catch(() => { data.localError = "The Local LLM VRAM Finder catalog could not load."; }).finally(render);
   }
@@ -220,18 +243,38 @@ function draw() {
   const selection = byId("scenario-select");
   const found = getFound(s);
   const result = getResult(s, found);
+  const paired = [lab.scenarios[lab.pair.a], lab.scenarios[lab.pair.b]];
+  const pairStale = paired.some(item => editState.get(item)?.invalid.size > 0);
   const ctx = {
     ...data, s, found, result, lab, today, update, replace, navigate, endpoints: endpoints(),
     evaluate: item => getResult(item, getFound(item)),
     routingCandidates: () => getFound({...s, budget: null}).eligible,
     stale: activeState().invalid.size > 0,
     decisions: activeState(),
+    pairStale,
+    diff: pairStale ? null : lab.diff,
+    setPair: (key, value) => {
+      lab.pair[key] = value;
+      lab.diff = null;
+      render();
+    },
+    calculateDiff: () => {
+      if (pairStale || paired.some(item => !item) || paired[0] === paired[1]) return;
+      const [a, b] = paired.map(item => item === s ? result : getResult(item, getFound(item)));
+      lab.diff = scenarioDiff(a, b, {
+        lineageA: componentIdentity(paired[0]), lineageB: componentIdentity(paired[1]),
+        catalogDate: data.catalog.verified
+      });
+      render();
+    },
     setDecision: (key, value) => { activeState()[key] = value; render(); },
     evaluateFrozen: item => compute(item, data.catalog, today, data.localCatalog, []),
     tryTarget: (variant, label) => {
       if (activeState().invalid.size) return;
       try {
-        addScenario({...variant, worksheet: "", name: (s.name + " · " + label).slice(0, 80)});
+        const next = {...variant, worksheet: "", name: (s.name + " · " + label).slice(0, 80)};
+        addScenario(next);
+        inheritComponents(s, next);
         render();
         focusHeading();
         status("Created a separate scenario. Save to retain it in this browser.");
@@ -244,8 +287,7 @@ function draw() {
     retryData: kind => { data[kind + "Requested"] = false; data[kind + "Error"] = null; render(); },
     replaceWorkflow: next => {
       if (s.nodes.length > 1 && !window.confirm("Replace the current workflow? Export a scenario copy first if you want to keep it.")) return false;
-      replace(next);
-      return true;
+      return !replace(next, true, false);
     },
     removeScenario,
     mode: value => {
@@ -392,6 +434,7 @@ function restore() {
 
 function addScenario(s, deduplicate = false) {
   lab.active = importScenario(lab.scenarios, s, deduplicate);
+  if (lab.scenarios.length === 2 && lab.pair.a === lab.pair.b) lab.pair.b = 1;
 }
 function namedScenario(kind, name) {
   const current = activeScenario();
@@ -446,7 +489,7 @@ function exportCsv(s, rows) {
       row.pricingBasis, row.pricingSource, row.modelSource, row.screeningGaps.join(" · ")]), [],
     ["Catalog model", "Provider", "Decision", "Reasons", "Monthly USD", "Price evidence", "Model evidence"], ...rows.candidates, [],
     ["Alternative", "Monthly USD", "Annual USD", "Trade-off"], ...rows.alternatives, [],
-    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows
+    ["Evaluation plan"], ...rows.evaluations, [], ...rows.budgetTargetRows, [], ...rows.scenarioDiffRows
   ]));
 }
 function openShare(s) {
@@ -493,7 +536,10 @@ function wire() {
     try {
       const kind = byId("scenario-kind").value;
       const name = cleanDisplayText(byId("scenario-name").value.trim());
-      addScenario(namedScenario(kind, name));
+      const previous = activeScenario();
+      const next = namedScenario(kind, name);
+      addScenario(next);
+      if (kind === "custom" || kind === "growth" || kind === "reliable") inheritComponents(previous, next);
       render();
     } catch (error) { status(error.message); }
   });
@@ -529,6 +575,8 @@ function wire() {
   byId("delete-dialog").addEventListener("close", event => {
     if (event.currentTarget.returnValue !== "delete" || lab.scenarios.length < 2) return;
     lab.scenarios.splice(lab.active, 1);
+    lab.pair = {a: 0, b: Math.min(1, lab.scenarios.length - 1)};
+    lab.diff = null;
     lab.active = Math.min(lab.active, lab.scenarios.length - 1);
     render();
     status("Scenario removed from the workspace. Save to persist this change.");

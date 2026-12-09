@@ -485,3 +485,36 @@ const fixedSelection = budgetTargets(autoResult, scenario => {
 });
 assert.equal(fixedSelection.rows[0].target, 500);
 console.log("PASS: agreed budget boundaries, next-step failure, route normalization, locks, nonmonotonic and frozen selection safeguards.");
+
+const {scenarioDiff, roundedBridge} = await import("../tools/ai-decision-lab/diff.mjs");
+const scenarioB = {...fixture, name: "Scenario B",
+  economics: {...fixture.economics, operations: 300, build: 8000, completion: .95, acceptance: .90, value: 1.50},
+  nodes: [source, fixture.nodes[3], fixture.nodes[4]],
+  edges: [e("source", "sonnet"), e("sonnet", "review", "failure")]};
+const estimateB = hypothetical(scenarioB);
+const diff = scenarioDiff(estimateA, estimateB);
+near(estimateB.total.monthly, 10560);
+near(diff.monthly, 8434.2368);
+near(diff.annual, 12 * 8434.2368);
+near(diff.implementation, 8000);
+near(diff.firstYear, 12 * 8434.2368 + 8000);
+for (const [label, amount] of [["Router", -10], ["Haiku", -11.232], ["Sonnet", 206.6688],
+  ["Human review", 7948.8], ["Operations", 300]]) {
+  const row = diff.bridge.rows.find(item => item.label === label);
+  near(row.delta, amount);
+  if (row.quantity != null) near(row.quantity + row.unitCost, amount);
+}
+near(diff.bridge.display.reduce((sum, row) => sum + row.displayDelta, 0), 8434.24);
+near(scenarioDiff(estimateB, estimateA).monthly, -diff.monthly);
+assert.ok(!diff.assumptions.some(row => row.key === "requests"));
+assert.deepEqual(scenarioDiff(estimateA, estimateA).bridge.rows, []);
+assert.ok(roundedBridge([{delta: .001}, {delta: .004}], .005).some(row => row.state === "Rounding"));
+const onlyGrowth = scenarioDiff(estimateB, hypothetical({...scenarioB, requests: 55000}));
+assert.ok(onlyGrowth.bridge.rows.every(row => row.unitCost === 0 || Math.abs(row.unitCost) < 1e-12));
+const dual = {...scenarioB, nodes: [...scenarioB.nodes, {...scenarioB.nodes[1], id: "another"}],
+  edges: [...scenarioB.edges, e("source", "another")]};
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual))).components.filter(row => row.state === "Ambiguous").length, 4);
+const tokenMap = new Map(dual.nodes.map(node => [node.id, Symbol()]));
+assert.equal(scenarioDiff(hypothetical(dual), hypothetical(structuredClone(dual)), {lineageA: tokenMap, lineageB: tokenMap}).components.length, 0);
+assert.ok(scenarioDiff(estimateA, hypothetical({...scenarioB, edges: [e("missing", "sonnet")]})).error);
+console.log("PASS: reconciled scenario bridge, midpoint decomposition, reversal, safe matching and malformed scenario rejection.");

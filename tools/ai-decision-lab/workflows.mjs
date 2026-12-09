@@ -1,4 +1,4 @@
-import {targetPanel} from "./intelligence.mjs";
+import {targetPanel, comparisonPanel} from "./intelligence.mjs";
 import {overlappingPaths} from "./graph.mjs";
 import {screenMeasured} from "./evidence.mjs";
 import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges, maxRetries} from "./scenario.mjs";
@@ -305,6 +305,7 @@ export function scenarios(ctx) {
       btn("Remove active scenario", ctx.removeScenario, {disabled: lab.scenarios.length < 2})) ,
     table("Saved scenario comparison", ["Scenario", "Requests", "Monthly", "Annual", "First year", "Per accepted"], rows.map(([scenario, cost]) => [
       scenario.name, num(scenario.requests), usd(cost.total?.monthly), usd(cost.total?.annual), usd(cost.total?.firstYear), usd(cost.total?.costPerAccepted)])),
+    comparisonPanel(ctx),
     result.total ? box(h("h3", {}, "Recurring cost breakdown"), bars("Monthly cost by category", summaryRows(s, result).slice(0, 7)),
       p("Per request " + usd(result.total.perRequest) + " · per completed task " + usd(result.total.costPerCompleted) +
         " · projected first-year ROI " + (result.total.roi === null ? "unavailable" : num(result.total.roi) + "%") +
