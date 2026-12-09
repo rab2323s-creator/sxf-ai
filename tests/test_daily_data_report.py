@@ -31,7 +31,8 @@ class DailyReportTest(unittest.TestCase):
         self.put("data/model-lifecycle.json", {"transitions": []})
         for name, hours in (("monitor", 1), ("previous", 7)):
             self.put("inputs/" + name + "/report.json", {"checked_at": (NOW-timedelta(hours=hours)).isoformat(),
-                "observations": {"https://example.test/prices": {"state": "unchanged", "pending_change": False}}})
+                "observations": {"https://example.test/prices": {"state": "unchanged", "pending_change": False}},
+                "lifecycle": {"publication": "review_only", "observations": {"test": {"provider": "Test", "state": "unchanged", "pending_change": False}}, "recorded_transition_reminders": []}})
         for name in daily.OFFICIAL:
             self.put("inputs/monitor/" + name, {"observed_at": NOW.isoformat(), "state": "available",
                 "models": [{"model_id": "test-model", "status": "stored_values_match", "fields": [{"status": "match"}]}]})
@@ -75,6 +76,15 @@ class DailyReportTest(unittest.TestCase):
     def test_stale(self):
         self.edit("inputs/audit/pricing-source-audit.json", lambda x: x.update(checked_at_utc="2026-12-01T00:00:00Z"))
         self.expect("missing_aggregator_audit", "P2")
+
+    def test_lifecycle_change_is_review_only(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["lifecycle"]["observations"]["test"].update(pending_change=True))
+        self.expect("lifecycle_source_change", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_lifecycle_missing(self):
+        self.edit("inputs/monitor/report.json", lambda x: x.pop("lifecycle"))
+        self.expect("missing_lifecycle_monitor", "P2")
 
     def test_numeric(self):
         self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x["models"][0]["fields"][0].update(status="difference"))

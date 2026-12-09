@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression for official-source monitoring across successive fetches."""
 import sys
+import json
 import unittest
 from pathlib import Path
 from datetime import date
@@ -9,6 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from pricing_integrity_monitor import (GOOGLE_PRICING, GOOGLE_PRICING_FALLBACK,
     fingerprint, monitored_urls, observation_record, observe_pricing_document, pending_model_count, review_queue)
+
+from lifecycle_monitor import validate_sources, lifecycle_observation, lifecycle_report
 
 
 class MonitorTests(unittest.TestCase):
@@ -87,6 +90,50 @@ class MonitorTests(unittest.TestCase):
         rows = [candidate("new"), candidate("new"), candidate("existing"), candidate("old", lifecycle="deprecated"),
                 candidate("rejected", status="rejected"), candidate("retired", lifecycle="redirected")]
         self.assertEqual(pending_model_count(rows, {"existing"}), 1)
+
+    def test_lifecycle_registry_current_catalog(self):
+        root = Path(__file__).resolve().parents[1]
+        models = json.loads((root / "data/model-pricing.json").read_text())["models"]
+        config = json.loads((root / "data/lifecycle-sources.json").read_text())
+        sources = validate_sources(config, {m["provider"] for m in models})
+        self.assertGreaterEqual(len(sources), 10)
+
+    def test_lifecycle_source_signal_persists_without_model_inference(self):
+        source = {"id": "test", "provider": "Example", "url": "https://example.com/retirements", "kind": "deprecation_list"}
+        def build(digest, old):
+            return lifecycle_report([source], {"test": digest}, old, [{"provider": "Example", "model_id": "test-model"}],
+                                    [], date(2026, 12, 9), observation_record)
+        first = build({"sha256": "a"}, {})
+        self.assertEqual(first["signals"], [])
+        second = build({"sha256": "b"}, first)
+        self.assertEqual(second["signals"][0]["change_type"], "lifecycle_change")
+        self.assertIsNone(second["signals"][0]["model_id"])
+        self.assertEqual(second["signals"][0]["scope"], "source")
+        third = build({"error": "timeout"}, second)
+        self.assertEqual(third["summary"]["unavailable"], 1)
+        self.assertEqual(len(third["signals"]), 1)
+        self.assertEqual(third["publication"], "review_only")
+
+    def test_lifecycle_redirect_and_source_replacement(self):
+        source = {"id": "test", "provider": "Example", "url": "https://example.com/retirements", "kind": "deprecation_list"}
+        first = lifecycle_observation(source, {"sha256": "a"}, {}, observation_record)
+        redirect = lifecycle_observation(source, {"sha256": "b", "resolved_url": "https://other.example/"},
+                                         first, observation_record)
+        self.assertEqual(redirect["state"], "unavailable")
+        self.assertFalse(redirect["pending_change"])
+        replacement = lifecycle_observation({**source, "url": "https://example.com/new"}, {"sha256": "b"},
+                                            first, observation_record)
+        self.assertEqual(replacement["state"], "baseline")
+
+    def test_lifecycle_known_transition_reminders(self):
+        model = {"provider": "Example", "model_id": "test-model"}
+        transition = {"model_id": "test-model", "kind": "earliest-retirement", "effective_at": "2026-12-20",
+                      "source_url": "https://example.com/retirements"}
+        report = lifecycle_report([], {}, {}, [model], [transition], date(2026, 12, 9), observation_record)
+        self.assertEqual(report["recorded_transition_reminders"][0]["days_until"], 11)
+        self.assertEqual(report["recorded_transition_reminders"][0]["kind"], "earliest-retirement")
+        self.assertEqual(report["coverage"]["not_configured"], ["Example"])
+        self.assertEqual(report["signals"], [])
 
     def test_empty_document_is_not_evidence(self):
         with self.assertRaises(ValueError):

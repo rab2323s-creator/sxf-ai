@@ -191,6 +191,30 @@ def build(root, inputs, now, commit, history):
             if changed:
                 finding("P3", "fingerprint_review", "Unresolved document fingerprint changes; not numeric price verification.", changed)
 
+    lifecycle_evidence = observations.get("lifecycle") if valid_obs else None
+    if isinstance(lifecycle_evidence, dict) and lifecycle_evidence.get("publication") == "review_only":
+        lifecycle_rows = lifecycle_evidence.get("observations")
+        if isinstance(lifecycle_rows, dict) and lifecycle_rows and all(isinstance(v, dict) for v in lifecycle_rows.values()):
+            counts = Counter(v.get("state") for v in lifecycle_rows.values())
+            pending_lifecycle = sum(v.get("pending_change") is True for v in lifecycle_rows.values())
+            reminders = rows(lifecycle_evidence, "recorded_transition_reminders") or []
+            sections["lifecycle_monitor"] = {"state": "partial" if counts["unavailable"] else "available",
+                "sources": len(lifecycle_rows), "providers": len({v.get("provider") for v in lifecycle_rows.values() if isinstance(v.get("provider"), str)}),
+                "pending_source_changes": pending_lifecycle, "unavailable_sources": counts["unavailable"],
+                "baseline_sources": counts["baseline"], "recorded_transition_reminders": len(reminders)}
+            if pending_lifecycle:
+                finding("P2", "lifecycle_source_change", "Lifecycle source changes need editorial review; no model retirement inferred.", pending_lifecycle)
+            if counts["unavailable"]:
+                finding("P2", "lifecycle_source_unavailable", "Lifecycle sources unavailable.", counts["unavailable"])
+            if reminders:
+                finding("P2", "recorded_transition_due", "Previously recorded transition dates within 30 days; reconfirm evidence.", len(reminders))
+            if "lifecycle" in sections and sections["lifecycle"]["state"] == "available":
+                sections["lifecycle"]["dedicated_monitor"] = "source_fingerprints_partial_coverage"
+        else:
+            unavailable("lifecycle_monitor")
+    else:
+        unavailable("lifecycle_monitor")
+
     summaries = Counter()
     mismatches = set()
     for filename in OFFICIAL:
@@ -276,7 +300,7 @@ def markdown(report):
         else:
             # Values are constructed above from counts, dates and fixed strings.
             lines.append("- " + key.replace("_", " ") + ": " + json.dumps(value, sort_keys=True))
-    lines.extend(["", "Production parity, independent lifecycle discovery and benchmark methodology monitoring are not implemented in S1.",
+    lines.extend(["", "Production parity and benchmark methodology monitoring remain pending. Lifecycle monitoring detects source-level changes with partial coverage; model-level facts require review.",
                   "Detailed source evidence remains in the original workflow artifacts.", ""])
     return "\n".join(lines)
 
