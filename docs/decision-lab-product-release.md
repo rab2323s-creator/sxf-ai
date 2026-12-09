@@ -1,6 +1,6 @@
 # Decision Lab product and discovery release
 
-The starting point is the hardened workspace from PR #341. Google Search Console reported “URL is unknown to Google” on 4 December 2026 in the owner’s inspection. The Model Cost Calculator and Model Selection Guide were already indexed. The canonical Decision Lab URL remains `https://sxf.si/tools/ai-decision-lab/`.
+The starting point is the hardened workspace from PR #341. Google Search Console reported “URL is unknown to Google” on 4 December 2026 in the owner’s inspection. The Model Cost Calculator and Model Selection Guide were already indexed. The canonical Decision Lab URL remains `https://sxf.si/tools/ai-project-cost-calculator/`.
 
 ## Search and product decisions
 

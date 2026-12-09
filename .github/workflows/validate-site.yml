@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Decision Lab data contracts and independent numerical fixtures
+      - name: AI Project Cost Calculator data contracts and independent numerical fixtures
         run: node tests/test_decision_lab.mjs
       - name: Agent Opportunity Atlas regression tests
         run: |
@@ -296,7 +296,7 @@ jobs:
         run: node scripts/agent_economics_stress_test.cjs --check
       - name: Refresh sitemap after post-render changes
         run: python scripts/sitemap_lastmod.py --refresh
-      - name: Verify Decision Lab discovery contracts after regeneration
+      - name: Verify AI Project Cost Calculator discovery contracts after regeneration
         run: python tests/test_decision_lab_seo.py
       - name: Verify complete Guides sitemap coverage
         run: python tests/test_guides_sitemap.py
@@ -385,23 +385,23 @@ jobs:
           name: alibaba-browser-screenshots
           path: alibaba-browser-screenshots/*.png
           if-no-files-found: ignore
-      - name: Prepare the Decision Lab pre-release snapshot
+      - name: Prepare the AI Project Cost Calculator pre-release snapshot
         if: github.event_name == 'pull_request'
         env:
           SXF_LAB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$SXF_LAB_BASE_SHA"
-          if git cat-file -e "$SXF_LAB_BASE_SHA:tools/ai-decision-lab/index.html"; then
+          if git cat-file -e "$SXF_LAB_BASE_SHA:tools/ai-project-cost-calculator/index.html" || git cat-file -e "$SXF_LAB_BASE_SHA:tools/ai-decision-lab/index.html"; then
             mkdir -p "$RUNNER_TEMP/decision-lab-baseline"
             git archive "$SXF_LAB_BASE_SHA" | tar -x -C "$RUNNER_TEMP/decision-lab-baseline"
             echo "SXF_LAB_BASELINE_DIR=$RUNNER_TEMP/decision-lab-baseline" >> "$GITHUB_ENV"
           fi
-      - name: Decision Lab desktop, mobile, accessibility and export verification
+      - name: AI Project Cost Calculator desktop, mobile, accessibility and export verification
         env:
           SXF_AXE_SCRIPT: ${{ runner.temp }}/pricing-a11y/node_modules/axe-core/axe.min.js
           SXF_DECISION_LAB_SCREENSHOTS: decision-lab-screenshots
         run: python tests/test_decision_lab_browser.py
-      - name: Keep Decision Lab browser screenshots
+      - name: Keep AI Project Cost Calculator browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -434,7 +434,7 @@ jobs:
           if-no-files-found: ignore
 
   decision-lab-compat:
-    name: Decision Lab ${{ matrix.engine }} verification
+    name: AI Project Cost Calculator ${{ matrix.engine }} verification
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false

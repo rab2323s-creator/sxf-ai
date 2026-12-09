@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decision Lab discovery contracts, checked after site regeneration."""
+"""AI Project Cost Calculator discovery contracts, checked after site regeneration."""
 import json
 from datetime import date
 from html import unescape
@@ -9,16 +9,16 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTE = "/tools/ai-decision-lab/"
+ROUTE = "/tools/ai-project-cost-calculator/"
 CANONICAL = "https://sxf.si" + ROUTE
-TITLE = "AI Model Selector & Workflow Cost Calculator | SXF AI"
-H1 = "AI Decision Lab: Model Selector & Workflow Cost Calculator"
-DESCRIPTION = "Choose AI models, simulate multi-model workflows, compare cloud and local costs, and calculate project ROI. Free AI decision tool with no signup required."
-SUBTITLE = "Find the right AI models for your project, design your architecture, and estimate the real cost of running it before you deploy."
+TITLE = "AI Project Cost Calculator – Workflows & ROI | SXF AI"
+H1 = "AI Project Cost & ROI Calculator"
+DESCRIPTION = "Calculate AI project costs, compare models and workflows, optimize budgets, evaluate cloud vs local deployment, and estimate ROI. Free, no signup."
+SUBTITLE = "Plan AI projects, choose models, simulate workflows, optimize budgets and compare deployment costs before you build."
 HEADINGS = (
     "Find the Right AI Model for Your Project", "AI Workflow and Architecture Cost Calculator",
     "Compare Single-Model and Multi-Model Workflows", "Cloud vs Local AI Deployment Costs",
-    "Calculate AI Project ROI and Break-Even", "AI Project Cost Examples", "How the AI Decision Lab Works",
+    "Calculate AI Project ROI and Break-Even", "AI Project Cost Examples", "How the AI Project Cost Calculator Works",
     "Pricing Sources and Calculation Methodology", "Frequently Asked Questions",
 )
 INBOUND = (
@@ -52,7 +52,7 @@ def main():
     assert page.index('id="workspace"') < page.index('id="model-selection"')
     image = meta(page, "property", "og:image")
     assert image == meta(page, "name", "twitter:image")
-    assert image == "https://sxf.si/assets/og/ai-decision-lab.webp"
+    assert image == "https://sxf.si/assets/og/sxf-ai-social.webp"
     signature = (ROOT / urlsplit(image).path.lstrip("/")).read_bytes()
     assert signature.startswith(b"RIFF") and signature[8:12] == b"WEBP"
     schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])["@graph"]
@@ -72,8 +72,19 @@ def main():
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     entries = [row for row in sitemap.findall("{*}url") if row.findtext("{*}loc") == CANONICAL]
     assert len(entries) == 1
+    old_route = "/tools/ai-decision-lab/"
+    assert not (ROOT / old_route.lstrip("/") / "index.html").exists()
+    assert all(row.findtext("{*}loc") != "https://sxf.si" + old_route for row in sitemap.findall("{*}url"))
+    redirects = (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()
+    for legacy in (old_route, old_route.rstrip("/"), old_route + "index.html"):
+        assert f"{legacy} {ROUTE} 301" in redirects
+    for route in INBOUND:
+        assert old_route not in html(route), route
+    assert meta(page, "property", "og:title") == TITLE
+    assert meta(page, "name", "twitter:title") == TITLE
+    assert app["name"] == "SXF AI Project Cost Calculator"
     assert date(2026, 12, 4) <= date.fromisoformat(entries[0].findtext("{*}lastmod")) <= date.today()
-    print("PASS: Decision Lab metadata, static sections, social asset, free app schema, inbound links and sitemap")
+    print("PASS: AI Project Cost Calculator metadata, static sections, social asset, free app schema, inbound links and sitemap")
 
 
 if __name__ == "__main__":

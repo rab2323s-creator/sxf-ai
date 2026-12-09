@@ -1,6 +1,6 @@
 # SXF AI Decision Lab
 
-The static workspace at `/tools/ai-decision-lab/` screens the public model catalog, estimates workflow costs, and helps teams plan a workload-specific model evaluation. It runs in the browser with no accounts, model APIs, or server-side project storage.
+The static workspace at `/tools/ai-project-cost-calculator/` screens the public model catalog, estimates workflow costs, and helps teams plan a workload-specific model evaluation. It runs in the browser with no accounts, model APIs, or server-side project storage.
 
 ## Data and module boundaries
 
