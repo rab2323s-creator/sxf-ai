@@ -3,7 +3,7 @@ import {evaluationPlan} from "./evidence.mjs";
 import {sampleApplicability} from "./measurements.mjs";
 import {cleanDisplayText, presets, priorities, edgeKinds, emptyMeasurements} from "./scenario.mjs";
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
-import {equivalentComparison, localEstimate} from "./local.mjs";
+import {equivalentComparison, localCapacityEvidence, localEstimate} from "./local.mjs";
 import {contractNotes, deploymentLabels, modelLabel, modelOptions} from "./requirements.mjs";
 import {componentLabel, costTable, routingAlternatives, summaryRows} from "./workflows.mjs";
 import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, usd, num, percent, link, notice, check} from "./dom.mjs";
@@ -27,8 +27,8 @@ export function deployment(ctx) {
     if (label === "Runtime workload") return {chat: "Text", coding: "Coding", vision: "Vision"}[value] || "Unspecified";
     return Array.isArray(value) ? value.join(", ") || "None" : String(value ?? "Unspecified") || "Unspecified";
   };
-  const capacityLabel = local.capacityFits === null ? "Capacity unverified" : local.capacityFits ? "Measured pool capacity meets this volume" : "Measured pool capacity is insufficient";
-  return [title("Cloud and local deployment", "Set an artifact and its measured capacity. Compare equivalent single-invocation deployments separately from your active graph."),
+  const capacity = localCapacityEvidence(local);
+  return [title("Cloud and local deployment", "Set an artifact and enter your throughput. Compare equivalent single-invocation deployments separately from your active graph."),
     localCatalog === null ? p(ctx.localError || "Loading the Local LLM VRAM Finder catalog…") : null,
     ctx.localError ? btn("Retry artifact catalog", () => ctx.retryData("local")) : null,
     fields(
@@ -44,28 +44,27 @@ export function deployment(ctx) {
       p("Context requirement " + num(local.requiredContext) + " tokens · " + (local.contextFits ? "fits" : "exceeds configured context") +
         ". Runtime workload " + (local.runtimeFits ? "listed for the artifact" : "unsupported or undocumented") +
         ". " + (local.modelFits ? "Check runtime compatibility on the intended device." : "The artifact does not document the model selected in the graph.")),
-      link("Artifact source", local.artifact.sourceUrl), p("Source checked " + local.artifact.checkedAt + ". Quantization " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
+      link("Artifact metadata source", local.artifact.sourceUrl), p("Artifact source checked " + local.artifact.checkedAt + ". Quantization " + (local.artifact.quantization || "publisher tag or undisclosed") + "."))
       : notice("Select a sourced artifact and a workload it lists for a memory estimate."),
-    section("Measured capacity", "Use an end-to-end capacity measurement per identical device at the configured workload, context and concurrency."),
+    section("Local throughput", "Enter a per-device assumption or use an end-to-end measurement for the configured workload, context and concurrency. The calculator records both as user-entered throughput."),
     fields(
-      numeric("local-throughput", "Measured invocations per second per device", local.measured, value =>
-        update({local: {...setting, throughput: value, capacityKey: local.key}}), 1e6, "any", "Leave blank if unmeasured.", true, 0.000001),
+      numeric("local-throughput", "Entered invocations per second per device", local.measured, value =>
+        update({local: {...setting, throughput: value, capacityKey: local.key}}), 1e6, "any", "Leave blank when throughput is unknown.", true, 0.000001),
       numeric("local-utilization", "Active time per device (%)", setting.utilization * 100, value => set("utilization")(value / 100), 100, "any"),
       numeric("local-devices", "Identical devices in the pool", setting.devices, set("devices"), 100000, 1, null, false, 1),
       input("local-runtime", "Hardware and runtime identity", setting.runtime, set("runtime"), {maxlength: 160},
-        "Record the actual device and runtime version. Changes here invalidate the retained measurement.")),
-    p(measurement.state === "valid" ? "Measurement valid for the current configuration." :
-      measurement.state === "changed" ? "Configuration changed. Retained throughput is " + num(measurement.throughput) +
-        " invocations/second per device for the original configuration." : "Measurement unavailable."),
+        "Record the actual device and runtime version. Changes here make the retained throughput historical.")),
+    p(capacity.throughputStatus + (measurement.state === "changed" ? ". Previously entered " + num(measurement.throughput) +
+      " invocations/second per device." : ".")),
     measurement.state === "changed" && measurement.fields.length ?
-      details("local-measurement-original", "Original measured configuration",
-        table("Measurement configuration", ["Setting", "Measured", "Current"], measurement.fields.map(field =>
+      details("local-measurement-original", "Original throughput configuration",
+        table("Throughput configuration", ["Setting", "Original", "Current"], measurement.fields.map(field =>
           [field.label + (field.changed ? " · changed" : ""), showSetting(field.label, field.recorded), showSetting(field.label, field.current)]))) : null,
     measurement.state === "changed" && !measurement.fields.length ? p("The original configuration could not be decoded.") : null,
-    !local.compatible ? p("Deployment compatibility unverified. Confirm the artifact, runtime workload, memory and context.") : null,
-    box(h("h3", {}, capacityLabel), p(num(local.invocations) + " expected local invocations/month · " +
+    !local.compatible ? p("Deployment compatibility unsupported or unknown. Check the artifact, workload, memory and context.") : null,
+    box(h("h3", {}, capacity.label), p(capacity.costsStatus + "."), p(num(local.invocations) + " expected local invocations/month · " +
       num(local.requiredRate) + " required invocations/active second · " + num(local.requiredDevices) +
-      (local.requiredDevices === 1 ? " minimum device" : " minimum devices") + " if measured throughput scales linearly."),
+      (local.requiredDevices === 1 ? " minimum device" : " minimum devices") + " if entered throughput scales linearly."),
       local.requiredDevices > 0 && local.requiredDevices <= 100000 && local.requiredDevices !== setting.devices ?
         btn("Set pool to " + num(local.requiredDevices) + " devices", () => set("devices")(local.requiredDevices)) : null),
     section("Local cost assumptions", "A month uses 730 hours. Acquisition, energy and device hosting scale per device. Shared expenses are charged once."),
@@ -99,14 +98,14 @@ export function deployment(ctx) {
       ["One-time implementation", usd(comparison.build), usd(comparison.build)]
     ]),
     s.budget !== null ? p("Monthly budget " + usd(s.budget) + (comparison.localTotal !== null ?
-      " · local total " + (comparison.localTotal <= s.budget ? "within budget" : "over budget") : " · local financial feasibility unverified") + ".") : null,
+      " · local total " + (comparison.localTotal <= s.budget ? "within budget" : "over budget") : " · local cost comparison unavailable") + ".") : null,
     p(comparison.crossover === "tie" ? "Both inference costs are zero. The modeled deployments tie at every positive volume within the pool capacity." :
       comparison.crossover === "api-zero" ? "API inference is free and the pool has a positive fixed cost. There is no crossover." :
-      comparison.crossover === "local-zero" ? "The measured zero-cost pool is less expensive from the first request, within its capacity." :
-      comparison.breakEven === null ? "Break-even unavailable without comparable quotes, confirmed costs and sufficient measured capacity." :
+      comparison.crossover === "local-zero" ? "The zero-cost pool is less expensive from the first request within the entered capacity estimate." :
+      comparison.breakEven === null ? "Break-even requires comparable quotes, costs confirmed by the user and sufficient estimated capacity." :
       "Break-even within the configured pool capacity at " + num(comparison.breakEven) +
         (comparison.breakEven === 1 ? " request/month" : " requests/month") + ", at unchanged utilization and rates."),
-    p("Active workflow recurring estimate " + usd(result.total?.monthly) + (result.noCapacity ? " · illustrative local capacity." : ".")),
+    p("Active workflow recurring estimate " + usd(result.total?.monthly) + (result.noCapacity ? " · illustrative local costs." : ".")),
     btn("Use local deployment in workflow", () => {
       if (ctx.replaceWorkflow(single(s, "", "local"))) ctx.navigate("architecture");
     }, {disabled: !localDirect.compatible || !localDirect.costsDefined}), " ",
@@ -164,6 +163,7 @@ export function evidence(ctx) {
     }),
     section("Project evaluation plan"),
     h("ol", {class: "stat-list"}, tests.map(item => h("li", {}, item))),
+    result.hasLocal ? p("Local throughput comes from the deployment input. " + localCapacityEvidence(result.local).detail + ".") : null,
     section("Your measured results", "Recorded samples stay in this browser when you save the scenario."),
     sample.state !== "none" ? box(
       p(sample.label + "."),
@@ -206,10 +206,11 @@ export function reportRows(ctx) {
   const {workload: w, economics: e} = s;
   const {total} = result;
   const sample = sampleApplicability(s, result.evaluationFingerprint());
+  const localCapacity = result.hasLocal ? localCapacityEvidence(result.local) : null;
   const activeStages = result.graph?.rows.filter(row => row.id !== "source" && row.calls > 0) || [];
   const workflow = activeStages.map(row => catalog.byId.get(row.node.modelId)?.model || componentLabel(row.node));
   const budgetStatus = s.budget === null ? "No cap set" : !total ? "Quote unavailable" :
-    result.noCapacity ? "Illustrative until local capacity is verified" : result.overBudget ? "Over budget" : "Within budget";
+    result.noCapacity ? "Illustrative local costs · " + localCapacity.label : result.overBudget ? "Over budget" : "Within budget";
   return {
     overview: [
       ["Active workflow", workflow.join(" · ") || null], ["Budget status", budgetStatus],
@@ -233,7 +234,8 @@ export function reportRows(ctx) {
       ["Workflow review labor (USD/month)", result.graphReview], ["Project-wide review labor (USD/month)", result.review],
       ["Modeled single-stage completion", result.modeledCompletion], ["Explicit completed fraction", e.completion],
       ["Local invocations", result.hasLocal ? result.local.invocations : null],
-      ["Local capacity and costs confirmed", result.hasLocal ? String(result.local.feasible) : null], ["Accepted of completed fraction", e.acceptance],
+      ["Local capacity", localCapacity?.label], ["Local throughput source", localCapacity?.throughputSource],
+      ["Local throughput applicability", localCapacity?.throughputStatus], ["Local costs", localCapacity?.costsStatus], ["Accepted of completed fraction", e.acceptance],
       ["Outcome estimate basis", sample.usedForEstimate ? "Applicable measured sample" : e.acceptance === null || e.completion === null && result.modeledCompletion === null ? "Unknown" :
         e.completion === null ? "Modelled completion and user-assumed conditional acceptance" : "User-assumed"],
       ["End-to-end acceptance probability", total?.accepted == null ? null : total.accepted / s.requests],
@@ -246,9 +248,9 @@ export function reportRows(ctx) {
     localStages: activeStages.filter(row => row.node.type === "local").map(row => ({
       component: componentLabel(row.node), componentId: row.id, modelId: row.node.modelId || null,
       artifact: result.local.artifact?.name, source: result.local.artifact?.sourceUrl,
-      checked: result.local.artifact?.checkedAt, capacity: result.local.feasible ? "Verified" :
-        result.local.capacityFits === false ? "Insufficient" : "Unverified"
+      checked: result.local.artifact?.checkedAt, capacity: localCapacity.label
     })),
+    localCapacity,
     workflowModels: activeStages.flatMap(row => {
       const model = catalog.byId.get(row.node.modelId);
       if (!model || row.node.type === "local") return [];
@@ -304,7 +306,7 @@ export function report(ctx) {
       btn("Report JSON", () => ctx.exportReport(r), {id: "export-report-json", ...guarded}),
       btn("Export CSV", () => ctx.exportCsv(r), {id: "export-csv", ...guarded}),
       btn("Share link", ctx.openShare, {id: "share-report"}))),
-    result.noCapacity ? notice("Local spending is illustrative. Confirm measured capacity and expenses before comparing savings.") : null,
+    result.noCapacity ? notice("Local costs are illustrative. " + r.localCapacity.detail + ".") : null,
     result.ok ? null : notice(result.error || "Configure an architecture with a complete quote to estimate project costs."),
     section("Executive summary"),
     h("div", {class: "report-overview"}, table("Project economics at a glance", ["Decision factor", "Estimate or status"],
@@ -330,11 +332,10 @@ export function report(ctx) {
           [table("Observations for " + row.model, ["Benchmark", "Evidence type", "Observed", "Configuration", "Sources"],
             found.rows.find(item => item.model.model_id === row.modelId).evidence.map(modelEvidence))] : [p("No registered observations.")])))),
     r.localStages.map(row => box(h("h3", {}, row.component),
-      p((row.artifact || "Artifact unspecified") + " · capacity " + row.capacity.toLowerCase() +
-        " · artifact source checked " + (row.checked || "date unavailable")), link("Local artifact source", row.source))),
+      p((row.artifact || "Artifact unspecified") + " · artifact source checked " + (row.checked || "date unavailable")), link("Local artifact source", row.source))),
     !r.workflowModels.length && !r.localStages.length ? p("There is no active cost-bearing model stage.") : null,
     p(result.hasLocal ? "The active workflow includes local inference using " + (result.local.artifact?.name || "an unspecified artifact") + ". " +
-      (result.local.feasible ? "Measured capacity and pool costs are confirmed." : "Local feasibility requires verification.") :
+      r.localCapacity.detail + "." :
       "Deployment comparison settings are separate from active workflow cost."),
     section("Shortlist and alternative models"),
     found.eligible.slice(0, 5).map(row => box(h("h3", {}, modelLabel(row.model)),

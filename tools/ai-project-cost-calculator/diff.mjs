@@ -1,3 +1,4 @@
+import {localCapacityEvidence} from "./local.mjs";
 import {sampleApplicability, sampleLabels} from "./measurements.mjs";
 import {edgeKinds, presets, types} from "./scenario.mjs";
 
@@ -140,19 +141,20 @@ export function scenarioDiff(a, b, {lineageA, lineageB, catalogDate} = {}) {
   });
   const sides = [a, b].map(result => {
     const sample = sampleApplicability(result.scenario, result.evaluationFingerprint?.());
+    const capacity = result.hasLocal ? localCapacityEvidence(result.local) : null;
     return {
       name: result.scenario.name, pricingDate: result.scenario.workload.date, catalogDate,
-      localState: {unavailable: "Unavailable", changed: "Configuration changed", valid: "Applicable"}[result.local?.measurement?.state] || "Unavailable",
+      localState: capacity?.throughputStatus || "No active local stage",
       sampleState: sampleLabels[sample.state],
-      localFeasibility: result.hasLocal ? result.local?.feasible ? "Verified" :
-        result.local?.capacityFits === false ? "Insufficient" : "Unverified" : "No active local stage",
+      localFeasibility: capacity ? capacity.label + " · " + capacity.costsStatus : "No active local stage",
+      localCapacity: capacity,
       completion: sample.usedForEstimate ? sample.rates.completion : result.scenario.economics.completion ?? result.modeledCompletion,
       conditionalAcceptance: sample.usedForEstimate ? sample.rates.acceptance : result.scenario.economics.acceptance
     };
   });
   const warnings = ["Both scenarios are recalculated using available catalog records and their configured pricing dates."];
   if (sides[0].pricingDate !== sides[1].pricingDate) warnings.push("The pricing dates differ.");
-  if (a.noCapacity || b.noCapacity) warnings.push("Local pool costs are illustrative until costs and measured capacity are confirmed.");
+  if (a.noCapacity || b.noCapacity) warnings.push("Local pool costs are illustrative where the cost comparison is unavailable.");
   if (components.some(row => row.state === "Ambiguous")) warnings.push("Repeated components could not be matched reliably.");
   if (sides.some(side => side.completion == null || side.conditionalAcceptance == null))
     warnings.push("At least one scenario lacks complete outcome assumptions.");

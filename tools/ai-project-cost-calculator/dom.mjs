@@ -124,6 +124,6 @@ export function bars(label, rows) {
     const bar = h("i");
     bar.style.width = (max > 0 && Number.isFinite(value) ? value / max * 100 : 0) + "%";
     return h("div", {class: "chart-row", role: "listitem"}, h("span", {}, name),
-      h("span", {class: "chart-track", "aria-hidden": "true"}, bar), h("strong", {}, formatted || usd(value)));
+      h("span", {class: Number.isFinite(value) ? "chart-track" : null, "aria-hidden": "true"}, Number.isFinite(value) ? bar : null), h("strong", {}, formatted || usd(value)));
   }));
 }

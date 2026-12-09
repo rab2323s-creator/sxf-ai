@@ -64,6 +64,30 @@ function screeningBlockers(rows) {
   return [...counts].sort(([a, ac], [b, bc]) => bc - ac || a.localeCompare(b)).slice(0, 6);
 }
 
+export function workflowPricing({result, catalog}, open) {
+  const quotes = new Map();
+  for (const {node, calls, api} of result.graph?.rows || []) {
+    if (!node.modelId || node.type === "local" || !(calls > 0)) continue;
+    const name = catalog.byId.get(node.modelId)?.model || node.modelId;
+    const date = api.priceObserved || api.checked;
+    const dateLabel = api.priceObserved ? "Pricing observed " : "Pricing checked ";
+    quotes.set(JSON.stringify([name, date, dateLabel, api.reviewRequired]), {
+      name, date, dateLabel, review: Boolean(api.reviewRequired)
+    });
+  }
+  const sources = [...quotes.values()];
+  const describe = ({name, date, dateLabel, review}) => [
+    h("strong", {}, name), " · ", date ? [dateLabel, h("time", {datetime: date}, date)] : "Pricing date unavailable",
+    review ? " · Pricing reverification due" : null
+  ];
+  if (!sources.length) return h("span", {}, "Workflow pricing date unavailable");
+  if (sources.length === 1) return h("span", {}, describe(sources[0]));
+  const due = sources.some(source => source.review);
+  return h("details", {open}, h("summary", {}, describe(sources[0]), " · +" + (sources.length - 1) + " workflow pricing records",
+    due && !sources[0].review ? " · Other pricing needs reverification" : null),
+    h("ul", {}, sources.slice(1).map(source => h("li", {}, describe(source)))));
+}
+
 export function requirements(ctx) {
   const {s, update, replace, lab, catalog, found} = ctx;
   const set = key => value => update({[key]: value});
@@ -140,6 +164,11 @@ export function requirements(ctx) {
     [link(row.model.model, row.model.sxf_url), h("small", {}, row.model.model_id)], [...row.excluded, ...row.uncertain].join(" · ")
   ])) : p("None.");
   return [title("Project requirements", "Screen the source-linked catalog against your workload and hard constraints.", options),
+    ctx.startPreset ? h("fieldset", {id: "quick-start"}, h("legend", {}, "What are you trying to estimate?"),
+      h("div", {class: "lab-actions"}, [
+        ["support", "Chatbot or customer support"], ["document-rag", "Documents or RAG"],
+        ["agent", "Multi-model AI agent"], ["local", "Cloud versus local"]
+      ].map(([id, label]) => btn(label, () => ctx.startPreset(id), {disabled: ctx.stale, "data-requires-valid": true})))) : null,
     filters, h("p", {class: "section-copy", style: "margin-top:10px"}, presetText +
       (s.budget !== null ? " · Budget " + usd(s.budget) + " per month" : " · No budget cap")),
     current.note ? p(current.note) : null,

@@ -140,7 +140,7 @@ export function validate(s) {
       from: id, to: id, kind: enumeration(Object.keys(edgeKinds)), share: fraction
     }, "connection"))
   }, "scenario");
-  if (s.local.devices < 1 || s.local.throughput === 0) throw Error("Enter a positive device count and measured capacity, or leave capacity blank.");
+  if (s.local.devices < 1 || s.local.throughput === 0) throw Error("Enter a positive device count and throughput, or leave throughput blank.");
   if (s.local.months < 1) throw Error("Hardware amortization needs a positive number of months.");
   for (const item of [s.workload, ...s.nodes.filter(node => node.custom)]) {
     if (item.input + item.cached + item.cacheWrite > 10_000_000) throw Error("Total input cannot exceed 10 million tokens.");

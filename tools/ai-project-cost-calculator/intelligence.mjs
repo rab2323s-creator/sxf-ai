@@ -38,7 +38,7 @@ export function targetPanel(ctx) {
   const levers = result.overBudget && !result.noCapacity ? targetLevers(result) : [];
   const analysis = decisions.targets;
   return details("decision-targets", "Decision Targets",
-    p("Find the nearest supported change to one assumption at a time. The active workflow, model prices and measured throughput stay fixed."),
+    p("Find the nearest supported change to one assumption at a time. The active workflow, model prices and entered throughput stay fixed."),
     dominant && result.total.monthly > 0 ? p("Share of estimated recurring cost from " + dominant[0].toLowerCase() + " is " + percent(dominant[1] / result.total.monthly) + ".") : null,
     levers.length ? h("fieldset", {}, h("legend", {}, "Lock assumptions that must stay fixed"),
       fields(levers.map(lever => check("target-lock-" + lever.id, lever.label, decisions.locks.has(lever.id), enabled => {
@@ -82,7 +82,7 @@ export function diffReportRows(diff) {
     ["Scenario difference", diff.sides[0].name, diff.sides[1].name],
     ["Status", diff.error || "Evaluated"], ["Pricing date (UTC)", ...diff.sides.map(side => side.pricingDate)],
     ["Catalog snapshot", ...diff.sides.map(side => side.catalogDate)],
-    ["Local measurement and feasibility", ...diff.sides.map(side => side.localState + " · " + side.localFeasibility)],
+    ["Local throughput and capacity", ...diff.sides.map(side => side.localState + " · " + side.localFeasibility)],
     ["Recorded sample applicability", ...diff.sides.map(side => side.sampleState)],
     ["Completion rate", ...diff.sides.map(side => side.completion)],
     ["Conditional acceptance", ...diff.sides.map(side => side.conditionalAcceptance)],
@@ -106,7 +106,7 @@ export function diffSummary(diff) {
   const assumptions = rows => rows.map(row =>
     [row.group, row.label, displayValue(row.before, row.key), displayValue(row.after, row.key)]);
   return box(h("h3", {}, "Scenario difference"), p(diff.sides[0].name + " → " + diff.sides[1].name),
-    table("Pricing and measurement basis", ["Scenario", "Pricing date (UTC)", "Catalog snapshot", "Local measurement", "Local feasibility", "Recorded sample"],
+    table("Pricing and measurement basis", ["Scenario", "Pricing date (UTC)", "Catalog snapshot", "Local throughput", "Local capacity", "Recorded sample"],
       diff.sides.map(side => [side.name, side.pricingDate, side.catalogDate, side.localState, side.localFeasibility, side.sampleState])),
     h("ul", {class: "stat-list"}, diff.warnings.map(warning => h("li", {}, warning))),
     diff.error ? p(diff.error) : [
@@ -172,9 +172,12 @@ export function outcomeReportRows(result) {
     ["Recurring monthly cost (USD)", ...result.sides.map(side => side.monthly)],
     ["Cost per accepted outcome at comparison volume or target (USD)", ...result.sides.map(side => side.perAccepted)],
     ["Reviewer workload (hours/month)", ...result.sides.map(side => side.reviewHours?.total)],
-    ["Local capacity", ...result.sides.map(side => side.capacity?.state)],
+    ["Local capacity", ...result.sides.map(side => side.capacity?.label)],
+    ["Local throughput source", ...result.sides.map(side => side.capacity?.throughputSource)],
+    ["Local throughput applicability", ...result.sides.map(side => side.capacity?.throughputStatus)],
+    ["Local costs", ...result.sides.map(side => side.capacity?.costsStatus)],
     ["Local invocations needed", ...result.sides.map(side => side.capacity?.invocations)],
-    ["Measured local capacity (invocations/month)", ...result.sides.map(side => side.capacity?.maxInvocations)],
+    ["Estimated local capacity (invocations/month)", ...result.sides.map(side => side.capacity?.maxInvocations)],
     ["Measured sample size", ...result.sides.map(side => side.assumed.tested)],
     ["Sample accepted", ...result.sides.map(side => side.assumed.accepted)],
     ["Sample acceptance Wilson 95% lower", ...result.sides.map(side => side.assumed.interval?.[0])],
@@ -200,8 +203,9 @@ export function outcomeSummary(result) {
     [targetMode ? "Recurring cost per target outcome" : "Recurring cost per expected accepted outcome", side => usd(side.perAccepted)],
     ["Reviewer hours per month", side => num(side.reviewHours?.total)],
     ["Local capacity", side => side.capacity ? [
-      outcomeStates[side.capacity.state] || "Verified",
-      h("small", {}, num(side.capacity.invocations) + " needed · " + num(side.capacity.maxInvocations) + " measured monthly capacity")
+      side.capacity.label,
+      h("small", {}, side.capacity.throughputStatus + " · " + side.capacity.costsStatus),
+      h("small", {}, num(side.capacity.invocations) + " needed · " + num(side.capacity.maxInvocations) + " estimated monthly capacity")
     ] : "No active local stage"]
   ];
   if (result.sides.some(side => side.assumed.tested !== undefined)) methods.push(

@@ -74,9 +74,30 @@ export function localEstimate(s, localCatalog, invocations = s.requests, nodes =
   const costsDefined = local.costsConfirmed || monthly > 0;
   return {artifact, memory, memoryFits, contextFits, requiredContext, runtimeFits, modelFits, compatible, key, measurement,
     invocations, measured, requiredRate, requiredDevices, capacityFits, maxInvocations, hardware, energy,
-    perDeviceTotal, shared, monthly, costsDefined,
+    perDeviceTotal, shared, monthly, costsDefined, costsConfirmed: local.costsConfirmed,
     feasible: compatible && capacityFits === true && local.costsConfirmed,
     availableHours: monthlyHours * local.utilization, requiredRequestsPerSecond: requiredRate};
+}
+
+export function localCapacityEvidence(local) {
+  const {measurement, capacityFits, maxInvocations, costsConfirmed} = local;
+  const throughputStatus = {
+    unavailable: "Throughput missing",
+    changed: "Historical throughput from a different configuration",
+    valid: "Entered throughput applies to this configuration"
+  }[measurement.state];
+  const state = capacityFits === false ? "insufficient" : !local.feasible ? "unverified" : "sufficient";
+  const label = {
+    insufficient: "Insufficient estimated capacity",
+    unverified: "Capacity estimate unavailable for comparison",
+    sufficient: "Capacity sufficient under entered assumptions"
+  }[state];
+  const costsStatus = costsConfirmed ? "Costs confirmed by user" : "Costs awaiting user confirmation";
+  return {state, label, throughputStatus, costsStatus, costsConfirmed, maxInvocations,
+    throughput: measurement.throughput, throughputSource: measurement.throughput === null ? null : "User-entered",
+    applicability: measurement.state,
+    detail: [label, throughputStatus, local.compatible ? null : "Artifact or workload compatibility unsupported or unknown", costsStatus]
+      .filter(Boolean).join(" · ")};
 }
 
 export function equivalentComparison(s, cloud, local) {
