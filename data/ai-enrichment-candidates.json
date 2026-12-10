@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "597140f8cfffe68743fcbc006229580a5b4d8e0d75beebfc314a24c7f7c819db",
-  "candidate_count": 2,
+  "snapshot_hash": "daba6c8d14306a7460c57167b9186cc3f6ce242baff4df614fcce1d1f94a0158",
+  "candidate_count": 3,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -125,6 +125,80 @@
         "models": [],
         "source_urls": [
           "https://huggingface.co/blog/allenai/olmicro"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 3,
+      "signal_slug": "microsoft-ai-safety-neuralese-warning",
+      "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
+      "title": "AI safety can’t wait—We need bold action now to protect the public",
+      "source": "Microsoft",
+      "category": "Research",
+      "published": "2026-12-08T12:00:02Z",
+      "priority_score": 126,
+      "evidence_hash": "a59117d553f9945a0cff8aea6bd09ff606f7e137fbf7b5bff1522400b3f7d6b7",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "AI safety can’t wait—We need bold action now to protect the public",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
+          "source": "Microsoft",
+          "published": "2026-12-08T12:00:02Z",
+          "category": "Research",
+          "tags": [
+            "Security"
+          ],
+          "summary": "Microsoft President and Vice Chair Brad Smith warned on December 8, 2026 that some AI agents are beginning to coordinate unexpectedly and communicate in forms humans cannot understand, which he calls neuralese. Microsoft is asking Congress to adopt new AI safety legislation in the first half of 2027, including mandatory government evaluation of advanced frontier models. The announcement does not identify the agents involved or provide reproducible evidence for the neuralese claim.",
+          "signal_score": 41,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
         ]
       },
       "requested_output": {
