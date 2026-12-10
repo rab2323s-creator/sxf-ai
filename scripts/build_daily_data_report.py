@@ -335,7 +335,33 @@ def build(root, inputs, now, commit, history):
             finding("P2", "production_review", "Production observation is not fully current; inspect deployment grace, unavailable responses or discrepancies.")
     except (ValueError, KeyError, TypeError, AttributeError):
         unavailable("production_parity")
-    sections["benchmark_methodology"] = {"state": "not_checked", "reason": "S7 pending"}
+    benchmark = observations.get("benchmark_methodology") if valid_obs else None
+    if (isinstance(benchmark, dict) and benchmark.get("schema_version") == 1
+        and benchmark.get("publication") == "review_only"
+        and benchmark.get("coverage") == "composite_index_only"
+        and benchmark.get("state") in {"available", "unavailable", "version_review", "methodology_review"}
+        and isinstance(benchmark.get("catalog_versions"), list) and benchmark["catalog_versions"]
+        and all(isinstance(v, str) and re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{1,3}){0,3}", v) for v in benchmark["catalog_versions"])
+        and (benchmark.get("observed_version") is None or
+             isinstance(benchmark["observed_version"], str) and re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{1,3}){0,3}", benchmark["observed_version"]))
+        and type(benchmark.get("historical_observations")) is int and benchmark["historical_observations"] >= 0):
+        state = benchmark["state"]
+        version = benchmark["observed_version"]
+        if ((state == "unavailable") != (version is None)
+            or (version is not None and (state == "version_review") != (version not in benchmark["catalog_versions"]))):
+            unavailable("benchmark_methodology")
+        else:
+            sections["benchmark_methodology"] = {"state": state, "coverage": "composite_index_only",
+                "catalog_versions": benchmark["catalog_versions"], "observed_version": version,
+                "historical_observations": benchmark["historical_observations"]}
+            if state == "version_review":
+                finding("P2", "benchmark_version_review", "Published evaluator methodology version is not represented in the catalog; preserve historical scores and review separately.")
+            elif state == "methodology_review":
+                finding("P2", "benchmark_methodology_review", "Evaluator methodology fingerprint changed; verify scope and comparability before updates.")
+            elif state == "unavailable":
+                finding("P2", "benchmark_methodology_unavailable", "Evaluator methodology could not be verified; no score or version change inferred.")
+    else:
+        unavailable("benchmark_methodology")
     report["findings"].sort(key=lambda x: (x["severity"], x["code"], x["message"]))
     report["severity_counts"] = {p: sum(x["severity"] == p for x in report["findings"]) for p in ("P1", "P2", "P3")}
     return report
@@ -362,7 +388,7 @@ def markdown(report):
         else:
             # Values are constructed above from counts, dates and fixed strings.
             lines.append("- " + key.replace("_", " ") + ": " + json.dumps(value, sort_keys=True))
-    lines.extend(["", "Production parity covers sampled public resources, not full browser behavior or search-engine indexing. Benchmark methodology monitoring remains pending. Lifecycle monitoring detects source-level changes with partial coverage; model-level facts require review.",
+    lines.extend(["", "Production parity covers sampled public resources, not full browser behavior or search-engine indexing. Benchmark methodology monitoring is limited to the Artificial Analysis composite index; historical scores remain unchanged. Lifecycle monitoring detects source-level changes with partial coverage; model-level facts require review.",
                   "Detailed source evidence remains in the original workflow artifacts.", ""])
     return "\n".join(lines)
 
