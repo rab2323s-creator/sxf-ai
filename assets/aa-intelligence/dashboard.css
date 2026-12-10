@@ -361,3 +361,8 @@
   color: var(--aa-muted);
 }
 .aa-dashboard .footer-bottom a { color: var(--aa-light); text-decoration: underline; text-underline-offset: .15em; }
+
+.aa-scroll-hint { display: none; }
+@media (max-width: 850px) {
+  .aa-scroll-hint { display: block; margin-block: 0 .45rem; color: var(--aa-muted); font-size: .79rem; }
+}

@@ -313,19 +313,19 @@ def table_row(row, dataset):
     pick_label = escape(f'Compare {name}, {row["effort"]}, {row["score"]:g} points', quote=True)
     return f'''<tr id="{escape(obs["observation_id"], quote=True)}" {attributes}>
       <td data-field="rank">{row["rank"] if row["rank"] is not None else "—"}</td>
+      <td data-aa-pick hidden><input type="checkbox" aria-label="{pick_label}"></td>
       <th scope="row" data-field="model">{anchor(model["sxf_url"], name)}<small>{escape(model["provider"])} · {escape(row["access"])}</small></th>
       <td data-field="score"><strong>{row["score"]:g}</strong><small>v{escape(dataset["version"])}</small></td>
       <td data-field="configuration"><strong>{escape(row["effort"])}</strong><small>Tools: {escape(row["tools"])}<br>Fallback: {escape(row["fallback"])}</small></td>
       <td data-field="observed">{date_label(obs["observed_at"])}</td>
       <td data-field="evidence">{source_html}{details}</td>
-      <td data-aa-pick hidden><input type="checkbox" aria-label="{pick_label}"></td>
     </tr>'''
 
 
 def leaderboard(rows, dataset):
     options = lambda key: [("", "All")] + [(value, value) for value in sorted({row[key] for row in rows})]
     headings = "".join(f'<th scope="col">{label}</th>' for label in (
-        "Rank", "Model / provider", "Score", "Configuration", "Observed", "Evidence"
+        "Model / provider", "Score", "Configuration", "Observed", "Evidence"
     ))
     return f'''<section class="aa-panel aa-leaderboard" id="leaderboard" aria-labelledby="intelligence-compare-title" data-aa-leaderboard>
       {section_head("Historical evidence", "Artificial Analysis Intelligence Index leaderboard", "intelligence-compare-title",
@@ -347,10 +347,11 @@ def leaderboard(rows, dataset):
         <div class="aa-compare-grid" data-aa-cards></div>
       </section>
       <p class="aa-empty" data-aa-empty hidden>No observations match these filters. Clear the model search or reset the filters.</p>
+      <p class="aa-scroll-hint">Scroll the table for configurations, dates and sources.</p>
       <div class="aa-table-wrap" tabindex="0" role="region" aria-label="Scrollable historical rankings table">
         <table class="aa-table">
           <caption class="aa-sr-only">SXF’s archived v{escape(dataset["version"])} observations. Scores are in index points.</caption>
-          <thead><tr>{headings}<th scope="col" data-aa-pick hidden>Compare</th></tr></thead>
+          <thead><tr><th scope="col">Rank</th><th scope="col" data-aa-pick hidden>Compare</th>{headings}</tr></thead>
           <tbody>{"".join(table_row(row, dataset) for row in rows)}</tbody>
         </table>
       </div>
