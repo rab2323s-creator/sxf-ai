@@ -162,6 +162,20 @@ class DailyReportTest(unittest.TestCase):
             self.assertEqual(payload["state"], "open")
             self.assertIn("evidence is incomplete", payload["body"])
 
+    def test_reviewed_benchmark_version_is_distinct_from_catalog_versions(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
+            state="available", observed_version="5.0.2", reviewed_version="5.0.2"))
+        report = self.report()
+        benchmark = report["sections"]["benchmark_methodology"]
+        self.assertEqual(benchmark["catalog_versions"], ["4.3.2"])
+        self.assertEqual(benchmark["reviewed_version"], "5.0.2")
+        self.assertEqual(benchmark["state"], "available")
+
+    def test_old_editorial_review_flags_fresh_monitor_observation(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
+            state="available", observed_version="5.0.2", reviewed_version="5.0.2", reviewed_at="2026-10-25"))
+        self.expect("benchmark_editorial_review_due", "P2")
+
     def test_benchmark_version_review(self):
         self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
             state="version_review", observed_version="5.0.2"))

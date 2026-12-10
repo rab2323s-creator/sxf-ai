@@ -91,13 +91,16 @@ def observe_methodology(fingerprint):
         return {"error": "Methodology retrieval or parsing unavailable"}
 
 
-def build_report(dataset, result, previous, observation_record):
+def build_report(dataset, result, previous, observation_record, *, reviewed_version=None, reviewed_at=None):
     """Preserve historical benchmark observations; version drift is a review lead."""
     benchmarks = dataset["benchmarks"]
     relevant = [b for b in benchmarks if b.get("name") == FAMILY and b.get("evaluator") == EVALUATOR]
     versions = sorted({b["version"] for b in relevant if isinstance(b.get("version"), str) and VERSION.fullmatch(b["version"])})
     if not relevant or not versions or any(b.get("version") not in versions for b in relevant):
         raise ValueError("Missing versioned composite benchmark family")
+    if reviewed_version is not None and not VERSION.fullmatch(reviewed_version):
+        raise ValueError("Invalid reviewed Intelligence Index methodology version")
+    known_versions = {reviewed_version} if reviewed_version else set(versions)
     ids = {b["benchmark_id"] for b in relevant}
     prior = previous.get("observation", {}) if isinstance(previous, dict) and previous.get("source_url") == SOURCE else {}
     row = observation_record(result, prior, [])
@@ -106,7 +109,7 @@ def build_report(dataset, result, previous, observation_record):
     if not valid:
         version = None
         state = "unavailable"
-    elif version not in versions:
+    elif version not in known_versions:
         state = "version_review"
     elif row["pending_change"]:
         state = "methodology_review"
@@ -114,7 +117,8 @@ def build_report(dataset, result, previous, observation_record):
         state = "available"
     return {"schema_version": 1, "publication": "review_only", "source_url": SOURCE,
             "evaluator": EVALUATOR, "benchmark_family": FAMILY, "state": state,
-            "catalog_versions": versions, "observed_version": version,
+            "catalog_versions": versions, "reviewed_version": reviewed_version, "reviewed_at": reviewed_at,
+            "observed_version": version,
             "historical_observations": sum(o.get("benchmark_id") in ids for o in dataset["observations"]),
             "observation": row, "coverage": "composite_index_only",
             "policy": "No score import or automatic version replacement. Compare only equivalent methodology and configuration."}

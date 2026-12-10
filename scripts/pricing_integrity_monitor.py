@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 from build_reverification_queue import review_interval
 from lifecycle_monitor import validate_sources, lifecycle_report
 from benchmark_monitor import observe_methodology, build_report as benchmark_report
+from aa_intelligence_dashboard import load_review
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8 * 1024 * 1024
@@ -213,10 +214,13 @@ def main():
                                                models, lifecycle, now.date(), observation_record)
         print("SXF lifecycle source observations:", report["lifecycle"]["summary"])
         evaluations = json.loads((ROOT / "data/model-evaluations.json").read_text())
-        report["benchmark_methodology"] = benchmark_report(evaluations, observe_methodology(fingerprint),
-                                                           old.get("benchmark_methodology", {}), observation_record)
+        review = load_review()
+        report["benchmark_methodology"] = benchmark_report(
+            evaluations, observe_methodology(fingerprint), old.get("benchmark_methodology", {}), observation_record,
+            reviewed_version=review["current"]["version"], reviewed_at=review["reviewed_at"],
+        )
         print("SXF benchmark methodology:", json.dumps({k: report["benchmark_methodology"][k] for k in
-            ("state", "catalog_versions", "observed_version", "historical_observations", "coverage")}))
+            ("state", "catalog_versions", "reviewed_version", "observed_version", "historical_observations", "coverage")}))
     if args.model or args.queue_only:
         candidates = json.loads((ROOT / "data/model-candidates/queue.json").read_text())["candidates"]
         report["editorial_pending_new_model_count"] = pending_model_count(candidates, published_ids)
