@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/": {
+        "source": "Microsoft",
+        "title": "AI safety can’t wait—We need bold action now to protect the public",
+        "status": "accept",
+        "category": "Research",
+        "rationale": "Owner-approved source-checked AI safety policy news with evidence limitations",
+    },
     "https://huggingface.co/blog/recall-eval": {
         "source": "Hugging Face",
         "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
