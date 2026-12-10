@@ -1,0 +1,10 @@
+setting,method,mean_score,score_definition,gpu_seconds_per_example,payload_kib_per_example,source,source_table
+shared_input_two_agent,TextMAS,81.27,unweighted_mean_task_score,1.28,1.37,https://arxiv.org/abs/2612.03355,2
+shared_input_two_agent,C2C,66.81,unweighted_mean_task_score,0.49,13594.68,https://arxiv.org/abs/2612.03355,2
+shared_input_two_agent,DenseComm,69.45,unweighted_mean_task_score,0.59,17441.49,https://arxiv.org/abs/2612.03355,2
+shared_input_two_agent,Draft-KV,64.00,unweighted_mean_task_score,1.33,7896.38,https://arxiv.org/abs/2612.03355,2
+private_evidence,Single_full_context,42.10,mean_F1,1.25,,https://arxiv.org/abs/2612.03355,3
+private_evidence,TextMAS,40.40,mean_F1,9.29,6.47,https://arxiv.org/abs/2612.03355,3
+private_evidence,LatentMAS,20.65,mean_F1,2.63,402956.44,https://arxiv.org/abs/2612.03355,3
+private_evidence,KVComm,25.80,mean_F1,0.87,202301.80,https://arxiv.org/abs/2612.03355,3
+private_evidence,CacheBack,31.71,mean_F1,1.28,6878.84,https://arxiv.org/abs/2612.03355,3

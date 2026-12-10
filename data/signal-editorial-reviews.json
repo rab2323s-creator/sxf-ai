@@ -11196,9 +11196,14 @@
           "source": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
           "paragraphs": [
             "The December 8 warning concerns communication that a person cannot directly interpret. Smith links it to autonomous coordination and internal reasoning that is difficult to observe. The announcement is about AI oversight, not the release of a new AI model.",
-            "The distinction is important: an opaque representation is not by itself evidence that a system intends to deceive its operator. The statement does not supply the named systems, message traces or experimental conditions needed to establish that conclusion."
+            "The distinction is important: an opaque representation is not by itself evidence that a system intends to deceive its operator. The statement does not supply the named systems, message traces or experimental conditions needed to establish that conclusion. For the underlying mechanisms and scientific evidence, read the Neuralese research guide."
           ],
-          "inline_links": []
+          "inline_links": [
+            {
+              "text": "Neuralese research guide",
+              "url": "/research/neuralese/"
+            }
+          ]
         },
         {
           "heading": "What Microsoft wants Congress to change",
@@ -11247,6 +11252,11 @@
           "title": "AI agent reliability research",
           "url": "/research/ai-agent-reliability/",
           "description": "Evaluate agent behavior beyond model-level scores."
+        },
+        {
+          "title": "Neuralese research: AI agent communication",
+          "url": "/research/neuralese/",
+          "description": "Read the independent technical evidence, speed trade-offs and SXF risk framework."
         }
       ],
       "reader_checklist": [
