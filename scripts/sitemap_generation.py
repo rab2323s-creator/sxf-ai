@@ -119,6 +119,9 @@ def write_sitemap(items, context: SitemapContext):
     SITEMAP = context.sitemap_path
     MODEL_PRICING_CATALOG = context.model_pricing_catalog
     MODEL_EVALUATION_CATALOG = context.model_evaluation_catalog
+
+    from aa_intelligence_dashboard import HISTORICAL_ID, REFERENCE_PATH, load_review
+    intelligence_changed = load_review()["content_modified"]
     MODEL_COMPARISON_CATALOG = context.model_comparison_catalog
     extract_models = context.extract_models
     comparison_registry_rows = context.comparison_registry_rows
@@ -220,10 +223,11 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/compare/", generated_today),
         sitemap_entry(f"{BASE_URL}/evaluations/", MODEL_EVALUATION_CATALOG["source_verified"]),
         sitemap_entry(f"{BASE_URL}/evaluations/explorer/", MODEL_EVALUATION_CATALOG["source_verified"]),
+        sitemap_entry(f"{BASE_URL}{REFERENCE_PATH}", intelligence_changed),
     ] + [
         sitemap_entry(
             f'{BASE_URL}/evaluations/{benchmark["benchmark_id"]}/',
-            MODEL_EVALUATION_CATALOG["source_verified"],
+            intelligence_changed if benchmark["benchmark_id"] == HISTORICAL_ID else MODEL_EVALUATION_CATALOG["source_verified"],
         )
         for benchmark in MODEL_EVALUATION_CATALOG["benchmarks"]
     ] + [

@@ -54,6 +54,19 @@ class Tests(unittest.TestCase):
         self.assertIsNone(new["observed_version"])
         self.assertEqual(new["observation"]["last_successful_sha256"], "a"*64)
 
+    def test_reviewed_methodology_and_score_catalog_are_independent(self):
+        def report(version):
+            return b.build_report(
+                self.data, {"sha256": "a" * 64, "observed_version": version},
+                {}, observation_record, reviewed_version="5.0.2",
+            )
+        checked = report("5.0.2")
+        self.assertEqual(checked["state"], "available")
+        self.assertEqual(checked["catalog_versions"], ["4.3.2"])
+        self.assertEqual(checked["reviewed_version"], "5.0.2")
+        self.assertEqual(report("4.3.2")["state"], "version_review")
+        self.assertEqual(report("5.1")["state"], "version_review")
+
     def test_cross_origin_redirect_rejected(self):
         self.assertIsNone(b.SameOriginRedirect().redirect_request(None,None,301,"",{},"https://other.invalid/"))
 
