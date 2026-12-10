@@ -12,6 +12,8 @@ on:
       - "scripts/pricing_discovery_sources.cjs"
       - "scripts/pricing_data_engine.cjs"
       - "tests/test_daily_data_report.py"
+      - "scripts/production_integrity.py"
+      - ".github/workflows/production-integrity.yml"
   schedule:
     - cron: "17 7 * * *"
   workflow_dispatch:

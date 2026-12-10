@@ -19,7 +19,8 @@ MONITOR = "pricing-integrity-monitor.yml"
 AUDIT = "pricing-source-audit.yml"
 LOCAL = "refresh-local-llms.yml"
 NEWS = "update-news.yml"
-WORKFLOWS = (MONITOR, AUDIT, LOCAL, NEWS)
+PRODUCTION = "production-integrity.yml"
+WORKFLOWS = (MONITOR, AUDIT, LOCAL, NEWS, PRODUCTION)
 OFFICIAL = ("official-openai-prices.json", "official-anthropic-google-prices.json",
             "official-deepseek-xai-mistral-prices.json", "official-specialist-prices.json",
             "official-remaining-prices.json")
@@ -158,7 +159,7 @@ def build(root, inputs, now, commit, history):
             finding("P1", "workflow_repeated_failure", workflow + " failed on its latest two completed operational runs.")
         elif status != "success":
             finding("P2", "workflow_not_successful", workflow + " latest operational run was not successful.")
-        limit = {MONITOR: 12, AUDIT: 48, LOCAL: 336, NEWS: 12}[workflow]
+        limit = {MONITOR: 12, AUDIT: 48, LOCAL: 336, NEWS: 12, PRODUCTION: 12}[workflow]
         if now - timestamp(latest["createdAt"]) > timedelta(hours=limit):
             finding("P2", "workflow_stale", workflow + " has no recent completed operational run.")
 
@@ -295,7 +296,45 @@ def build(root, inputs, now, commit, history):
         if down:
             finding("P2", "aggregator_partial", "One or more third-party sources unavailable.", down)
 
-    sections["production_parity"] = {"state": "not_checked", "reason": "S6 deployment-aware parity pending"}
+    production = load(inputs / "production" / "production-integrity.json")
+    production_run = sections["workflow_history"].get(PRODUCTION, {})
+    summary = production.get("summary") if isinstance(production, dict) else None
+    checked_rows = rows(production, "rows")
+    try:
+        if (not fresh(production, now, 12, "checked_at") or production.get("schema_version") != 1
+            or production_run.get("conclusion") != "success"
+            or not isinstance(summary, dict) or not checked_rows
+            or not re.fullmatch(r"[0-9a-f]{40}", production.get("reference_commit", ""))
+            or summary.get("state") not in {"current", "recent_deployment", "mixed_snapshot", "attention", "inconclusive"}
+            or production.get("reference_status") not in {"stable", "advanced", "unknown"}
+            or type(production.get("history_complete")) is not bool):
+            raise ValueError()
+        allowed = {"current", "recent", "mismatch", "unavailable", "indexing_header", "invalid_response", "deployment_pending"}
+        counts = Counter(row.get("state") for row in checked_rows)
+        reported_counts = summary.get("counts")
+        if (not isinstance(reported_counts, dict) or set(reported_counts) != allowed
+            or set(counts) - allowed or any(type(v) is not int or v < 0 for v in reported_counts.values())
+            or any(reported_counts[k] != counts[k] for k in allowed)
+            or summary.get("checked") != len(checked_rows)):
+            raise ValueError()
+        paths = {row["path"] for row in checked_rows}
+        confirmed = summary.get("confirmed_paths")
+        if (len(paths) != len(checked_rows) or not isinstance(confirmed, list)
+            or len(set(confirmed)) != len(confirmed) or not set(confirmed) <= paths
+            or (confirmed and (production["reference_status"] != "stable" or not production["history_complete"]
+                               or summary["state"] != "attention"))
+            or (summary["state"] == "current" and (counts["current"] != len(checked_rows)
+                or production["reference_status"] != "stable" or not production["history_complete"]))):
+            raise ValueError()
+        sections["production_parity"] = {"state": summary["state"], "checked": len(checked_rows),
+            "reference_commit": production["reference_commit"][:12], "checked_at": timestamp(production["checked_at"]).isoformat(),
+            "counts": reported_counts, "confirmed_discrepancies": len(confirmed)}
+        if confirmed:
+            finding("P1", "production_repeated_discrepancy", "Repeated production discrepancy against the same approved reference; investigate cache, deployment and content.", len(confirmed))
+        elif summary["state"] != "current":
+            finding("P2", "production_review", "Production observation is not fully current; inspect deployment grace, unavailable responses or discrepancies.")
+    except (ValueError, KeyError, TypeError, AttributeError):
+        unavailable("production_parity")
     sections["benchmark_methodology"] = {"state": "not_checked", "reason": "S7 pending"}
     report["findings"].sort(key=lambda x: (x["severity"], x["code"], x["message"]))
     report["severity_counts"] = {p: sum(x["severity"] == p for x in report["findings"]) for p in ("P1", "P2", "P3")}
@@ -323,7 +362,7 @@ def markdown(report):
         else:
             # Values are constructed above from counts, dates and fixed strings.
             lines.append("- " + key.replace("_", " ") + ": " + json.dumps(value, sort_keys=True))
-    lines.extend(["", "Production parity and benchmark methodology monitoring remain pending. Lifecycle monitoring detects source-level changes with partial coverage; model-level facts require review.",
+    lines.extend(["", "Production parity covers sampled public resources, not full browser behavior or search-engine indexing. Benchmark methodology monitoring remains pending. Lifecycle monitoring detects source-level changes with partial coverage; model-level facts require review.",
                   "Detailed source evidence remains in the original workflow artifacts.", ""])
     return "\n".join(lines)
 
@@ -351,12 +390,25 @@ def collect(inputs):
     for workflow, artifact, directories in (
         (MONITOR, "official-pricing-review", ("monitor", "previous")),
         (AUDIT, "pricing-source-audit", ("audit",)),
+        (PRODUCTION, "production-integrity", ("production",)),
     ):
         for run, directory in zip(operational_runs(history, workflow), directories):
             target = inputs / directory
             target.mkdir(parents=True, exist_ok=True)
             gh("run", "download", str(run_id(run)), "--name", artifact, "--dir", str(target))
     return history
+
+
+def complete_critical_evidence(report):
+    """Missing/partial evidence must not close an existing P1 incident."""
+    sections = report["sections"]
+    return (sections.get("reverification", {}).get("state") == "available"
+            and sections.get("official_prices", {}).get("state") == "available"
+            and sections.get("source_fingerprints", {}).get("state") == "available"
+            and sections.get("source_fingerprints", {}).get("unavailable") == 0
+            and sections.get("production_parity", {}).get("state") == "current"
+            and all(sections.get("workflow_history", {}).get(w, {}).get("conclusion") == "success" for w in WORKFLOWS)
+            and not any(r["code"] == "previous_monitor_missing" for r in report["findings"]))
 
 
 def sync_issue(report, body):
@@ -381,7 +433,10 @@ def sync_issue(report, body):
            payload=json.dumps({"name": LABEL, "color": "B60205", "description": "SXF data maintenance"}))
     fields = {"title": TITLE, "body": body, "labels": [LABEL]}
     if matches:
-        fields["state"] = "open" if has_p1 else "closed"
+        retain_open = matches[0].get("state") == "open" and not has_p1 and not complete_critical_evidence(report)
+        fields["state"] = "open" if has_p1 or retain_open else "closed"
+        if retain_open:
+            fields["body"] = body + "\nPrevious critical incident remains open: evidence is incomplete; absence of a new P1 is not confirmed recovery. Review prior issue history.\n"
         number = matches[0]["number"]
         gh("api", "--method", "PATCH", endpoint + "/issues/" + str(number), "--input", "-",
            required=True, payload=json.dumps(fields))
@@ -409,6 +464,8 @@ def main():
                                or os.environ.get("GITHUB_EVENT_NAME") not in {"schedule", "workflow_dispatch"}):
         parser.error("Issue publishing requires a trusted main scheduled/manual run")
     history = collect(args.inputs) if args.collect else load(args.inputs / "history.json") or {}
+    if not args.now:
+        now = datetime.now(timezone.utc)
     report = build(args.root, args.inputs, now, args.commit, history)
     body = markdown(report)
     args.output.mkdir(parents=True, exist_ok=True)

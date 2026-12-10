@@ -1,0 +1,68 @@
+name: Monitor SXF production integrity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/production-integrity.yml"
+      - "scripts/production_integrity.py"
+      - "scripts/test_production_integrity.py"
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-integrity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate catalog and public API locally
+        run: |
+          python scripts/build_model_catalog.py --check
+          python scripts/build_pricing_api.py --check
+          python scripts/test_production_integrity.py
+  observe:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare live public assets with recent main commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/production_integrity.py --output "$RUNNER_TEMP/production-integrity" --previous-dir "$RUNNER_TEMP/production-previous"
+      - name: Report and verify no tracked changes
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/production-integrity/production-integrity.md" ]]; then
+            cat "$RUNNER_TEMP/production-integrity/production-integrity.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s\n' 'Production observation unavailable. This is not an all-clear.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-integrity
+          path: ${{ runner.temp }}/production-integrity/
+          retention-days: 30
+          if-no-files-found: warn

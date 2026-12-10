@@ -39,6 +39,12 @@ class DailyReportTest(unittest.TestCase):
         self.put("inputs/monitor/pending-candidates.json", {"candidates": []})
         self.put("inputs/monitor/data-engine.json", {"observed_at": NOW.isoformat(), "publication": "review_only",
             "sources": [{"kind": "official_document", "provider": "Test", "state": "available"}], "discovery": []})
+        self.put("inputs/production/production-integrity.json", {"schema_version": 1, "checked_at": NOW.isoformat(),
+            "reference_commit": SHA, "reference_status": "stable", "history_complete": True,
+            "summary": {"state": "current", "checked": 1, "confirmed_paths": [], "counts": {
+                "current": 1, "recent": 0, "mismatch": 0, "unavailable": 0, "indexing_header": 0,
+                "invalid_response": 0, "deployment_pending": 0}},
+            "rows": [{"path": "models/index.html", "state": "current"}]})
         self.put("inputs/audit/pricing-source-audit.json", {"checked_at_utc": NOW.isoformat(),
             "sources": [{"available": True}], "models": [{"audit_status": "cross_checked_third_party"}]})
 
@@ -68,7 +74,7 @@ class DailyReportTest(unittest.TestCase):
         r = self.report()
         self.assertEqual(r["findings"], [])
         self.assertEqual(json.dumps(r, sort_keys=True), json.dumps(self.report(), sort_keys=True))
-        self.assertEqual(r["sections"]["production_parity"]["state"], "not_checked")
+        self.assertEqual(r["sections"]["production_parity"]["state"], "current")
 
     def test_missing(self):
         (self.inputs / "monitor/report.json").unlink()
@@ -106,6 +112,51 @@ class DailyReportTest(unittest.TestCase):
     def test_public_discovery_missing(self):
         (self.inputs / "monitor/data-engine.json").unlink()
         self.expect("missing_public_discovery", "P2")
+
+    def test_production_missing(self):
+        (self.inputs / "production/production-integrity.json").unlink()
+        self.expect("missing_production_parity", "P2")
+        self.assertFalse(daily.complete_critical_evidence(self.report()))
+
+    def test_production_discrepancy(self):
+        def drift(x):
+            x["summary"].update(state="attention", confirmed_paths=["models/index.html"])
+            x["summary"]["counts"].update(current=0, mismatch=1)
+            x["rows"][0]["state"] = "mismatch"
+        self.edit("inputs/production/production-integrity.json", drift)
+        self.expect("production_repeated_discrepancy", "P1")
+
+    def test_production_first_difference_not_p1(self):
+        def drift(x):
+            x["summary"].update(state="attention")
+            x["summary"]["counts"].update(current=0, mismatch=1)
+            x["rows"][0]["state"] = "mismatch"
+        self.edit("inputs/production/production-integrity.json", drift)
+        self.expect("production_review", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_production_inconsistent_artifact(self):
+        self.edit("inputs/production/production-integrity.json", lambda x: x["summary"]["counts"].update(current=2))
+        self.expect("missing_production_parity", "P2")
+
+    def test_production_reference_moved(self):
+        self.edit("inputs/production/production-integrity.json", lambda x: (x.update(reference_status="advanced"),
+                  x["summary"].update(state="inconclusive")))
+        self.expect("production_review", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_no_close_on_unknown_evidence(self):
+        (self.inputs / "production/production-integrity.json").unlink()
+        report = self.report()
+        existing = {"number": 123, "title": daily.TITLE, "body": daily.MARKER, "state": "open"}
+        def mock(*args, **kwargs):
+            return json.dumps([[existing]]) if "--paginate" in args else "{}"
+        with patch.dict("os.environ", {"GITHUB_REPOSITORY": "owner/repo"}), patch.object(daily, "gh", side_effect=mock) as gh:
+            daily.sync_issue(report, daily.markdown(report))
+            writes = [c for c in gh.call_args_list if "--method" in c.args]
+            payload = json.loads(writes[0].kwargs["payload"])
+            self.assertEqual(payload["state"], "open")
+            self.assertIn("evidence is incomplete", payload["body"])
 
     def test_numeric(self):
         self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x["models"][0]["fields"][0].update(status="difference"))
