@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://huggingface.co/blog/recall-eval": {
+        "source": "Hugging Face",
+        "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+        "status": "accept",
+        "category": "Research",
+        "rationale": "Owner-directed primary-source review of coding-session retrieval and benchmark limitations",
+    },
     "https://huggingface.co/blog/qwen4": {
         "source": "Hugging Face",
         "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
