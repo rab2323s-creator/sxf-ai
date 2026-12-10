@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "3b7c8ad4567514c4189218b7c319cc427914b6a8d9b5bc06dc7211e137cb2dda",
-  "candidate_count": 1,
+  "snapshot_hash": "597140f8cfffe68743fcbc006229580a5b4d8e0d75beebfc314a24c7f7c819db",
+  "candidate_count": 2,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -15,6 +15,81 @@
   "candidates": [
     {
       "rank": 1,
+      "signal_slug": "recall-eval-coding-agent-memory-benchmark",
+      "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
+      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+      "source": "Hugging Face",
+      "category": "Research",
+      "published": "2026-12-09T00:00:00Z",
+      "priority_score": 175,
+      "evidence_hash": "f803f006373256d6200c87d6cd525eb2a6ad1c7816f915620057151f1c44c7e0",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+          "url": "https://huggingface.co/blog/recall-eval",
+          "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
+          "source": "Hugging Face",
+          "published": "2026-12-09T00:00:00Z",
+          "category": "Research",
+          "tags": [
+            "AI Agents"
+          ],
+          "summary": "Hugging Face introduced recall-eval on December 9, 2026, a benchmark of 676 questions testing whether agent memory retrieves the original supporting messages. SXF examines its coding-session baselines, candidate-recall ceiling and practical evaluation implications.",
+          "signal_score": 59,
+          "seo_quality_score": 81,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://huggingface.co/blog/recall-eval"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 2,
       "signal_slug": "ai2-olmicro-hybrid-models",
       "signal_url": "https://sxf.si/signals/ai2-olmicro-hybrid-models/",
       "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",

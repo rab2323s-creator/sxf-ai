@@ -1,6 +1,45 @@
 {
-  "updated_at": "2026-12-10T14:21:43.091068Z",
+  "updated_at": "2026-12-10T21:17:51.479866Z",
   "items": [
+    {
+      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+      "url": "https://huggingface.co/blog/recall-eval",
+      "source": "Hugging Face",
+      "published": "2026-12-09T00:00:00Z",
+      "category": "Research",
+      "tags": [
+        "AI Agents"
+      ],
+      "summary": "Hugging Face introduced recall-eval on December 9, 2026, a benchmark of 676 questions testing whether agent memory retrieves the original supporting messages. SXF examines its coding-session baselines, candidate-recall ceiling and practical evaluation implications.",
+      "summary_origin": "reviewed-primary-source",
+      "relevance_status": "accept",
+      "relevance_reason": "human_approved",
+      "signal_slug": "recall-eval-coding-agent-memory-benchmark",
+      "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
+      "modified_at": "2026-12-10T21:17:50.609750Z",
+      "editorial_reviewed_at": "2026-12-10",
+      "signal_score": 59,
+      "score_factors": [
+        "release",
+        "developer"
+      ],
+      "seo_quality_score": 81,
+      "seo_quality_factors": [
+        "substantive-source-summary",
+        "search-worthy-event",
+        "durable-intelligence-layer",
+        "high-value-topic",
+        "verified-editorial-evidence"
+      ],
+      "seo_eligible": true,
+      "editorial": {
+        "what_changed": "A public evaluation dataset and scoring method target retrieval of evidence from previous sessions, with four coding sets and two text-chat controls.",
+        "why_it_matters": "An agent may produce a plausible answer despite failing to retrieve the message that records a prior decision. Separating retrieval from generation makes this failure observable.",
+        "what_to_verify": "Pin the benchmark version, match the hit format and retrieval budget, inspect candidate recall before reranking, and validate on previously unseen sessions."
+      },
+      "first_seen": "2026-12-10T21:17:50.609750Z",
+      "last_seen": "2026-12-10T21:17:50.609750Z"
+    },
     {
       "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
       "url": "https://huggingface.co/blog/qwen4",
@@ -34,7 +73,7 @@
         "what_to_verify": "Pin the artifact and runtime, test prompt processing separately from generation, and compare task accuracy and peak memory rather than headline model sizes."
       },
       "first_seen": "2026-12-08T13:01:34.326278Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
@@ -102,7 +141,7 @@
         "what_to_verify": "Compare the same page set and output validation criteria; measure layout, field correctness, tail latency, failed pages and total review cost before selecting a deployment."
       },
       "first_seen": "2026-12-02T11:48:51.628348Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Copilot code review billing will default to the organization",
@@ -171,7 +210,7 @@
         "what_to_verify": "Check simulation faithfulness, evaluator reliability, the information provided to the assistant and external validity before generalizing to real people."
       },
       "first_seen": "2026-11-26T22:01:32.394977Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
@@ -208,7 +247,7 @@
         "what_to_verify": "Check model identity, scope of the laboratory evidence, specialized-system contributions and independent replication before drawing broader claims."
       },
       "first_seen": "2026-11-26T22:01:32.394977Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Inside the Codex sandbox",
@@ -244,7 +283,7 @@
         "what_to_verify": "The default profile allows broad reads under existing OS permissions, disables network by default and still admits some downstream execution risks. Sandbox limits are defense in depth, not evidence that agent output is trustworthy or safe to execute outside the boundary."
       },
       "first_seen": "2026-11-20T11:58:49.660659Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "GitHub Copilot Evals is now in public preview",
@@ -316,7 +355,7 @@
         "what_to_verify": "Over 30 refers to new and expanded partner plugins across the announcement, not 30 CRMs or guaranteed integrations for every account. Product access varies by plan, region and workspace settings; vendor case studies are not independent effectiveness trials."
       },
       "first_seen": "2026-11-20T11:58:49.660659Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Strengthening NATO and allied cyber defenses with AI",
@@ -353,7 +392,7 @@
         "what_to_verify": "Usage, the reported percentage of confirmed findings and agency examples are attributed to OpenAI or partner reporting; none is an independent benchmark of autonomous cybersecurity performance."
       },
       "first_seen": "2026-11-17T13:28:54.988901Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "GitHub Copilot models deprecated on November 16, 2026",
@@ -456,7 +495,7 @@
         "what_to_verify": "Fifty thousand grants can support up to 150,000 seats, not 150,000 guaranteed separate grants. Pilot participants self-reported time savings; this is not a randomized causal study or confirmed research-quality improvement."
       },
       "first_seen": "2026-11-17T13:28:54.988901Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
@@ -491,7 +530,7 @@
         "what_to_verify": "The published error and latency improvements are OpenRouter-reported measurements, not SXF tests or guaranteed outcomes. Model/provider prices and availability change over time."
       },
       "first_seen": "2026-11-17T13:28:54.988901Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Gemini 4 Hydrogen in GitHub Copilot",
@@ -565,7 +604,7 @@
         "what_to_verify": "At launch, eligible users are US-based ChatGPT Pro subscribers aged 18 or older with supported US-issued cards, subject to gradual rollout. OpenAI announced no general availability date for Plus or countries outside the US; pre-authorized spending rules remain future plans."
       },
       "first_seen": "2026-11-15T19:41:34.967698Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
@@ -703,7 +742,7 @@
         "what_to_verify": "This is Microsoft-sponsored research based on leaders' reported results; reported ROI definitions, selection effects and differences in company size can all affect comparisons. Association is not evidence that copying any one practice causes a 4x return."
       },
       "first_seen": "2026-11-13T11:51:06.746837Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Supporting research on AI and children’s safety",
@@ -743,7 +782,7 @@
         "what_to_verify": "This is a funding commitment, not proof that a specific chatbot is already safer. The release outlines research independence and publishing negative results, but does not provide complete outcome data or an audited impact evaluation."
       },
       "first_seen": "2026-11-15T19:41:34.967698Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
@@ -935,7 +974,7 @@
         "what_to_verify": "Business Hub and Business Agents have different availability rules. The agent is currently described for eligible U.S. ecommerce or online-service businesses. Aggregated discovery metrics are thresholded and do not expose private conversations. A paid sponsored agent is clearly distinct from ChatGPT's independent answers."
       },
       "first_seen": "2026-11-11T10:32:02.606155Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Work at the Frontier: AI’s effect on freelance work",
@@ -968,7 +1007,7 @@
         "what_to_verify": "Upwork listings represent a particular platform and time period; market shares are not absolute job counts, and broader budgets do not mean higher hourly pay. Neither platform comparison establishes causality."
       },
       "first_seen": "2026-11-13T11:51:06.746837Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Anthropic launches roadshow for proposed initial public offering",
@@ -1040,7 +1079,7 @@
         "what_to_verify": "The 50% figure is the fraction of experts pruned, not a proven 50% reduction in overall server cost, latency or power use. The coding benchmark numbers were produced under the authors' evaluation settings, and HOPE's advantage is smaller at light pruning levels."
       },
       "first_seen": "2026-11-09T15:27:06.713908Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Claude Fable 5.2 and Mythos 5.2",
@@ -1082,7 +1121,7 @@
         "what_to_verify": "Fable and Mythos are not two unrelated base models. Some benchmark scores refer to restricted Mythos or differing safeguard conditions and workloads. The fast mode is optional and more expensive. Claims about scientific discoveries or physical devices are provider examples requiring independent validation."
       },
       "first_seen": "2026-11-11T10:32:02.606155Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Copilot code review: API management and review overview updates",
@@ -1222,7 +1261,7 @@
         "what_to_verify": "The companies did not announce a number of newly confirmed vulnerabilities, a completed audit or a measurable reduction in incidents. Daybreak Red is restricted to approved security research, not public offensive testing."
       },
       "first_seen": "2026-11-09T15:27:06.713908Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Measuring how AI agents handle everyday wet-lab science",
@@ -1262,7 +1301,7 @@
         "what_to_verify": "The reported 66.7% for GPT-6 Astra is mean rubric reward at the xhigh reasoning setting, not a 66.7% rate of fully correct or autonomously executed experiments. The benchmark and results are developer-reported and cannot establish biosafety, reliability in every lab or discovery of treatments."
       },
       "first_seen": "2026-11-07T13:16:51.873665Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "Egyptian and Nigerian English join the Open ASR Leaderboard",
@@ -1293,7 +1332,7 @@
         "what_to_verify": "Egyptian and Nigerian English are English accent test sets, not benchmarks for transcription in the Arabic or Nigerian languages generally. Their 1.34-hour and 1.55-hour sizes are limited; the release does not establish that any model has solved accent bias or that all regional speech communities are represented."
       },
       "first_seen": "2026-11-07T13:16:51.873665Z",
-      "last_seen": "2026-12-10T14:21:41.714317Z"
+      "last_seen": "2026-12-10T21:17:50.609750Z"
     },
     {
       "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation",
@@ -13814,7 +13853,7 @@
     "archive_counts": {
       "OpenAI": 185,
       "Google AI": 30,
-      "Hugging Face": 74,
+      "Hugging Face": 75,
       "GitHub": 113,
       "Google Research": 19,
       "Anthropic": 4,
@@ -13825,7 +13864,7 @@
     "current_counts": {
       "OpenAI": 1,
       "Google AI": 0,
-      "Hugging Face": 3,
+      "Hugging Face": 4,
       "GitHub": 1,
       "Google Research": 1,
       "Anthropic": 0,
@@ -13838,13 +13877,13 @@
         "status": "live",
         "fetch_success": true,
         "fetch_failure": false,
-        "parsed_candidate_count": 1454,
-        "relevance_accepted_count": 1454,
-        "quality_accepted_count": 90,
-        "accepted_candidate_count": 90,
-        "rejected_candidate_count": 1364,
+        "parsed_candidate_count": 1457,
+        "relevance_accepted_count": 1457,
+        "quality_accepted_count": 91,
+        "accepted_candidate_count": 91,
+        "rejected_candidate_count": 1366,
         "duplicate_count": 2,
-        "age_rejection_count": 1362,
+        "age_rejection_count": 1364,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
         "publish_count": 1,
@@ -13854,7 +13893,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "Google AI": {
@@ -13877,30 +13916,30 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "Hugging Face": {
         "status": "live",
         "fetch_success": true,
         "fetch_failure": false,
-        "parsed_candidate_count": 933,
-        "relevance_accepted_count": 933,
-        "quality_accepted_count": 37,
-        "accepted_candidate_count": 37,
+        "parsed_candidate_count": 935,
+        "relevance_accepted_count": 935,
+        "quality_accepted_count": 39,
+        "accepted_candidate_count": 39,
         "rejected_candidate_count": 896,
         "duplicate_count": 0,
         "age_rejection_count": 896,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 3,
+        "publish_count": 4,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "GitHub": {
@@ -13923,7 +13962,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "Google Research": {
@@ -13946,7 +13985,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "Anthropic": {
@@ -13969,7 +14008,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -13994,7 +14033,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "xAI": {
@@ -14017,7 +14056,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       },
       "Microsoft": {
@@ -14040,7 +14079,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-10T14:20:53.607598Z",
+        "last_successful_fetch": "2026-12-10T21:16:51.189102Z",
         "errors": []
       }
     },
