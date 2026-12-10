@@ -33,6 +33,10 @@ class DailyReportTest(unittest.TestCase):
             self.put("inputs/" + name + "/report.json", {"checked_at": (NOW-timedelta(hours=hours)).isoformat(),
                 "observations": {"https://example.test/prices": {"state": "unchanged", "pending_change": False}},
                 "lifecycle": {"publication": "review_only", "observations": {"test": {"provider": "Test", "state": "unchanged", "pending_change": False}}, "recorded_transition_reminders": []}})
+        self.edit("inputs/monitor/report.json", lambda x: x.update(benchmark_methodology={
+            "schema_version": 1, "publication": "review_only", "coverage": "composite_index_only",
+            "state": "available", "catalog_versions": ["4.3.2"], "observed_version": "4.3.2",
+            "historical_observations": 1}))
         for name in daily.OFFICIAL:
             self.put("inputs/monitor/" + name, {"observed_at": NOW.isoformat(), "state": "available",
                 "models": [{"model_id": "test-model", "status": "stored_values_match", "fields": [{"status": "match"}]}]})
@@ -157,6 +161,26 @@ class DailyReportTest(unittest.TestCase):
             payload = json.loads(writes[0].kwargs["payload"])
             self.assertEqual(payload["state"], "open")
             self.assertIn("evidence is incomplete", payload["body"])
+
+    def test_benchmark_version_review(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
+            state="version_review", observed_version="5.0.2"))
+        self.expect("benchmark_version_review", "P2")
+        self.assertEqual(self.report()["severity_counts"]["P1"], 0)
+
+    def test_benchmark_unavailable(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
+            state="unavailable", observed_version=None))
+        self.expect("benchmark_methodology_unavailable", "P2")
+
+    def test_benchmark_missing(self):
+        self.edit("inputs/monitor/report.json", lambda x: x.pop("benchmark_methodology"))
+        self.expect("missing_benchmark_methodology", "P2")
+
+    def test_benchmark_inconsistent(self):
+        self.edit("inputs/monitor/report.json", lambda x: x["benchmark_methodology"].update(
+            state="available", observed_version="5.0.2"))
+        self.expect("missing_benchmark_methodology", "P2")
 
     def test_numeric(self):
         self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x["models"][0]["fields"][0].update(status="difference"))

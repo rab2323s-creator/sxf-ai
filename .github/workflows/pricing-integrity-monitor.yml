@@ -10,6 +10,9 @@ on:
       - "data/model-candidates/**"
       - "scripts/pricing_integrity_monitor.py"
       - "scripts/lifecycle_monitor.py"
+      - "scripts/benchmark_monitor.py"
+      - "scripts/test_benchmark_monitor.py"
+      - "data/model-evaluations.json"
       - "data/lifecycle-sources.json"
       - "data/model-lifecycle.json"
       - "scripts/verify_official_openai_prices.cjs"
@@ -76,7 +79,9 @@ jobs:
             printf '%s\n' "::notice::No prior observation report is available. A new baseline will be recorded."
           fi
       - name: Verify monitoring recovery offline
-        run: python tests/test_pricing_integrity_monitor.py
+        run: |
+          python tests/test_pricing_integrity_monitor.py
+          python scripts/test_benchmark_monitor.py
       - name: Observe official pricing and lifecycle documentation
         run: |
           python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
