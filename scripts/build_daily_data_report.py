@@ -256,6 +256,29 @@ def build(root, inputs, now, commit, history):
         if new_ids:
             finding("P2", "monitor_candidates_new", "Monitor candidate IDs not in the queue; deduplication and review required.", len(new_ids))
 
+    engine = load(latest / "data-engine.json")
+    discovery = rows(engine, "discovery")
+    source_rows = rows(engine, "sources")
+    if (valid_obs and fresh(engine, now, 12, "observed_at") and engine.get("publication") == "review_only"
+        and discovery is not None and source_rows is not None):
+        official_docs = [s for s in source_rows if s.get("kind") == "official_document"]
+        if not official_docs:
+            unavailable("public_discovery")
+        else:
+            available_docs = [s for s in official_docs if s.get("state") == "available"]
+            leads = [r for r in discovery if r.get("disposition") in ("official_document_only", "identity_review")
+                     and any(o.get("kind") == "official_document" for o in (rows(r, "observations") or []))]
+            sections["public_discovery"] = {"state": "available" if len(available_docs) == len(official_docs) else "partial",
+                "configured_sources": len(official_docs), "available_sources": len(available_docs),
+                "available_providers": len({s["provider"] for s in available_docs if isinstance(s.get("provider"), str)}),
+                "document_review_leads": len(leads)}
+            if leads:
+                finding("P2", "public_document_review", "Official document model references require identity and field-level review.", len(leads))
+            if len(available_docs) != len(official_docs):
+                finding("P2", "public_discovery_partial", "One or more public discovery sources unavailable.", len(official_docs) - len(available_docs))
+    else:
+        unavailable("public_discovery")
+
     audit = load(inputs / "audit" / "pricing-source-audit.json")
     sources = rows(audit, "sources")
     models = rows(audit, "models")

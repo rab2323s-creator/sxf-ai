@@ -37,6 +37,8 @@ class DailyReportTest(unittest.TestCase):
             self.put("inputs/monitor/" + name, {"observed_at": NOW.isoformat(), "state": "available",
                 "models": [{"model_id": "test-model", "status": "stored_values_match", "fields": [{"status": "match"}]}]})
         self.put("inputs/monitor/pending-candidates.json", {"candidates": []})
+        self.put("inputs/monitor/data-engine.json", {"observed_at": NOW.isoformat(), "publication": "review_only",
+            "sources": [{"kind": "official_document", "provider": "Test", "state": "available"}], "discovery": []})
         self.put("inputs/audit/pricing-source-audit.json", {"checked_at_utc": NOW.isoformat(),
             "sources": [{"available": True}], "models": [{"audit_status": "cross_checked_third_party"}]})
 
@@ -85,6 +87,25 @@ class DailyReportTest(unittest.TestCase):
     def test_lifecycle_missing(self):
         self.edit("inputs/monitor/report.json", lambda x: x.pop("lifecycle"))
         self.expect("missing_lifecycle_monitor", "P2")
+
+    def test_public_discovery_lead_is_not_candidate(self):
+        self.edit("inputs/monitor/data-engine.json", lambda x: x["discovery"].append({
+            "disposition": "official_document_only", "observations": [{"kind": "official_document"}],
+            "display_name": "PRIVATE_UNTRUSTED_SENTINEL"}))
+        self.expect("public_document_review", "P2")
+        report = self.report()
+        self.assertEqual(report["sections"]["public_discovery"]["document_review_leads"], 1)
+        self.assertEqual(report["sections"]["monitor_candidates"]["ids_not_in_queue"], 0)
+        self.assertNotIn("PRIVATE_UNTRUSTED_SENTINEL", json.dumps(report))
+
+    def test_public_discovery_partial(self):
+        self.edit("inputs/monitor/data-engine.json", lambda x: x["sources"][0].update(state="unavailable"))
+        self.expect("public_discovery_partial", "P2")
+        self.assertEqual(self.report()["sections"]["public_discovery"]["state"], "partial")
+
+    def test_public_discovery_missing(self):
+        (self.inputs / "monitor/data-engine.json").unlink()
+        self.expect("missing_public_discovery", "P2")
 
     def test_numeric(self):
         self.edit("inputs/monitor/" + daily.OFFICIAL[0], lambda x: x["models"][0]["fields"][0].update(status="difference"))

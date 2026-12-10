@@ -26,6 +26,20 @@ const documentSources = [
     url: "https://docs.grok.com/developers/models.md",
     cutoff: /^## Which model should I choose\?/m,
     pattern: /^\| ((grok-[a-z0-9._-]+))(?: \([^)]+\))? \|/gm
+  },
+  {
+    provider: "Z.ai",
+    url: "https://docs.z.ai/llms.txt",
+    // The verified public index links directly to individual model documents.
+    // Slugs are review hints, not confirmed native API IDs.
+    pattern: /^- \[([^\]\r\n]+)\]\(https:\/\/docs\.z\.ai\/guides\/(?:llm|vlm)\/(glm-[a-z0-9.-]+)\.md\)/gm
+  },
+  {
+    provider: "Mistral AI",
+    url: "https://docs.mistral.ai/llms.txt",
+    // The index also lists third-party models and historical pages. Keep
+    // only first-party model families; a hit never proves current status.
+    pattern: /^- \[([^\]\r\n]+)\]\(https:\/\/docs\.mistral\.ai\/models\/((?:mistral-|codestral(?:-|(?=\.md))|voxtral-|ministral-|magistral-|devstral-|shieldstral-|timestral-|leanstral-|ocr-)[a-z0-9.-]*)\.md\)/gm
   }
 ];
 

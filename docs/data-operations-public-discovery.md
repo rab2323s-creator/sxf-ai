@@ -1,0 +1,8 @@
+# S4A — Public discovery pilot
+Scope: extend the existing four document indexes with two official text indexes whose link structures were independently inspected: https://docs.z.ai/llms.txt and https://docs.mistral.ai/llms.txt. The source inspection returned cached documents, not a fresh runner retrieval. No claim is made about today's latest model availability. The audit identifies further possible sources; those require a verified response fixture before enabling a parser.
+
+Z.ai extraction uses individual GLM text/vision documentation links. Mistral extraction uses first-party model-family page links and excludes known third-party entries. Both include potential historical models; a page slug is neither proof of an API identifier nor current status. Existing engine resolution removes known canonical identities and classifies remaining references as review leads. No new automatic intake eligibility or canonical writes.
+
+The daily report surfaces counts of available public indexes and unresolved official document leads, with missing/stale evidence explicit. Synthetic offline tests use reduced observed link patterns and exercise empty results, exclusion and deduplication. No credentials, paid inference, separate scheduled job or changes to the publishing pipeline.
+
+Acceptance: all PR checks pass; one main operational pricing monitor retrieves and parses the new indexes; daily report shows the public discovery section; no canonical changes. If a source fails, record the gap rather than widening the parser. Other providers and context/capability extraction remain deferred pending verified field-level evidence; S4 is partial. After this pilot, prioritize S6 production parity and S7 benchmark freshness before further breadth.

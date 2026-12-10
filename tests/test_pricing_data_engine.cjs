@@ -43,3 +43,39 @@ for(let i=0;i<10000;i++){const id="sxf-stress-"+i,name="SXF Stress "+i;big.model
 const result=buildReport({catalog:big,registry:ident,queue:{candidates:[]},observations:input,now});
 assert.equal(result.summary.canonical_models,10000);assert.equal(result.summary.discovery_items,0);
 console.log("PASS: exact identity, pending-only candidates, source uncertainty, expiry, immutable catalog and 10,000-model discovery");
+
+// Public model-index excerpts, reduced to the link structure for offline tests.
+// Known provider indexes can list historical versions. Never infer availability.
+const {documentSources,documentHints}=require("../scripts/pricing_discovery_sources.cjs");
+const za=documentSources.find(s=>s.provider==="Z.ai"),mi=documentSources.find(s=>s.provider==="Mistral AI");
+const zaFixture=[
+ "- [GLM-5.3-Flash/FlashX](https://docs.z.ai/guides/vlm/glm-5.3-flash.md)",
+ "- [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3.md)",
+ "- [GLM-5.2](https://docs.z.ai/guides/llm/glm-5.2.md)",
+ "- [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3.md)",
+ "- [Thinking Mode](https://docs.z.ai/guides/capabilities/thinking-mode.md)",
+ "- [Other](https://example.com/guides/llm/glm-fake.md)"
+].join("\n");
+const miFixture=[
+ "- [Models Overview](https://docs.mistral.ai/models.md)",
+ "- [Z.ai GLM 5.3](https://docs.mistral.ai/models/zai-glm-5-3.md)",
+ "- [DeepSeek V4.1 Flash 1017](https://docs.mistral.ai/models/deepseek-v4-flash-1017.md)",
+ "- [Shieldstral 1.0](https://docs.mistral.ai/models/shieldstral-1-0.md)",
+ "- [Mistral Medium 3.5](https://docs.mistral.ai/models/mistral-medium-3-5-26-04.md)",
+ "- [Voxtral TTS](https://docs.mistral.ai/models/voxtral-tts-26-03.md)"
+].join("\n");
+const publicHints=[...documentHints(zaFixture,za),...documentHints(miFixture,mi)];
+assert.deepEqual(publicHints.map(r=>r.id),["glm-5.3-flash","glm-5.3","glm-5.2","shieldstral-1-0","mistral-medium-3-5-26-04","voxtral-tts-26-03"]);
+assert.throws(()=>documentHints("No model links",za),/no recognizable/);
+assert.throws(()=>documentHints("No model links",mi),/no recognizable/);
+const publicDiscovery=buildReport({catalog,registry,queue,observations:publicHints,now:catalog.source_verified+"T12:00:00.000Z"});
+assert.equal(publicDiscovery.candidate_queue.candidates.length,0);
+assert.ok(publicDiscovery.discovery.every(r=>r.provider_native_id===null));
+assert.ok(publicDiscovery.discovery.every(r=>r.observations.every(o=>o.kind==="official_document")));
+// Documentation slugs can differ from canonical IDs. Exact IDs are suppressed;
+// normalized display-name matches stay identity-review leads, never candidates.
+assert.ok(!publicDiscovery.discovery.some(r=>r.document_id_hint==="glm-5.3"));
+const shield=publicDiscovery.discovery.find(r=>r.document_id_hint==="shieldstral-1-0");
+assert.equal(shield?.disposition,"identity_review");
+assert.deepEqual(shield.identity.possible_duplicates,["shieldstral-1.0"]);
+console.log("PASS: verified public model index shapes, third-party exclusion, identity deduplication and review-only document hints");
