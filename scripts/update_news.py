@@ -9641,6 +9641,7 @@ def benchmark_page_html(benchmark):
     if is_aa_lcr:
         schema["@graph"].append({"@type": "FAQPage", "@id": canonical + "#faq", "mainEntity": lcr_faq})
 
+    # Keep the existing spacing in generic benchmark artifacts.
     return f'''<!doctype html><html lang="en">{page_head(
         page_title,
         page_description,
@@ -9656,6 +9657,7 @@ def benchmark_page_html(benchmark):
         <div class="collection-stats"><div><strong>{len(observations)}</strong><span>observations</span></div><div><strong>{escape(benchmark["evaluator"])}</strong><span>evaluator</span></div><div><strong>{escape(status_label)}</strong><span>status</span></div><div><strong>{escape(MODEL_EVALUATION_CATALOG["source_verified"])}</strong><span>verified</span></div></div>
       </section>
       {briefcase_deep_dive}
+      {""}
       {lcr_deep_dive}
       <section class="evaluation-benchmark-method shell">
         <div class="compare-method-head"><p class="eyebrow">SXF DATA METHOD</p><h2>Read every score with its configuration.</h2><p>SXF does not merge scores from incompatible benchmark versions or comparable groups. Reasoning effort, tools, fallback behavior, evaluator and benchmark version stay attached to every observation.</p></div>
