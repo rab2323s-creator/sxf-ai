@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "daba6c8d14306a7460c57167b9186cc3f6ce242baff4df614fcce1d1f94a0158",
-  "candidate_count": 3,
+  "snapshot_hash": "ada6fe3ec758741282fddcd06952efc84af45db241b868514ec966bbf5360bb1",
+  "candidate_count": 4,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -199,6 +199,79 @@
         "models": [],
         "source_urls": [
           "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 4,
+      "signal_slug": "github-copilot-programmatic-tool-calling",
+      "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
+      "title": "Programmatic tool calling in GitHub Copilot",
+      "source": "GitHub",
+      "category": "Tools",
+      "published": "2026-12-10T19:34:24Z",
+      "priority_score": 108,
+      "evidence_hash": "dd4ca8590002ac7c3a35f270a1640364d644b8bf189779967247bc48a4de7eff",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Programmatic tool calling in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
+          "source": "GitHub",
+          "published": "2026-12-10T19:34:24Z",
+          "category": "Tools",
+          "tags": [
+            "GitHub Copilot"
+          ],
+          "summary": "GitHub introduced opt-in programmatic tool calling across Copilot CLI, the Copilot app, VS Code and the Copilot SDK on December 10, 2026. A restricted local JavaScript runtime lets the model orchestrate multiple approved tools through run_program and return a compact result instead of requesting a separate model decision after every call. The public preview is off by default and existing organizational policies and tool permissions still apply.",
+          "signal_score": 38,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
         ]
       },
       "requested_output": {
