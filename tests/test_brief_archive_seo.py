@@ -47,50 +47,80 @@ def issue_date(html: str) -> date:
     return issued
 
 
-LANDING_TITLE = "AI News Today: Generative AI, Models & Agents | SXF"
-LANDING_H1 = "AI News Today – Generative AI, Models & Research"
-LANDING_DESCRIPTION = ("Daily AI news covering generative AI, new model releases, AI agents, "
-                       "research breakthroughs and industry developments. Five essential stories "
-                       "with independent analysis.")
 LANDING_INTRO = ("SXF Brief delivers daily AI news and independent technical analysis, covering "
                  "generative AI, frontier models, AI agents, open-source releases and the latest "
                  "artificial intelligence research.")
 
 
 def check_landing_seo() -> None:
-    """Keep /brief/ evergreen; only the dated issue and its editorial content rotate."""
+    """Lead with real edition topics; keep AI News Today as the search suffix."""
     html = (ARCHIVE / "index.html").read_text(encoding="utf-8")
     label = "Brief landing"
     issued = issue_date(html)
     displayed = f"{MONTH[issued.month]} {issued.day}, {issued.year}"
     short_date = f"{MONTH[issued.month][:3]} {issued.day}, {issued.year}"
-    assert require_one(r"<title>(.*?)</title>", html, label, "title") == LANDING_TITLE
+    issue_title = require_one(r'data-issue-title="([^"]+)"', html, label, "archive title")
+    issue_description = require_one(r'data-issue-description="([^"]+)"', html, label, "archive description")
+    prefix = f"AI News {short_date}: "
+    assert issue_title.startswith(prefix) and issue_title.endswith(" | SXF Brief")
+    assert 45 <= len(issue_title) <= 90 and "AI News Today" not in issue_title
+    assert 90 <= len(issue_description) <= 185 and "ai news today" not in issue_description.lower()
+    topic = issue_title[len(prefix):-len(" | SXF Brief")]
+    topics = topic.split(" & ")
+    assert len(topics) == 2 and all(part.strip() for part in topics), "Choose two actual edition topics"
+    assert topics[0].casefold() != topics[1].casefold(), "Duplicate edition topic"
+    title = require_one(r"<title>(.*?)</title>", html, label, "title")
     h1 = require_one(r"<h1\b[^>]*>(.*?)</h1>", html, label, "H1")
-    assert h1 == LANDING_H1
+    description = require_one(r'<meta name="description" content="([^"]+)"', html, label, "description")
+    assert title == f"{topic} | AI News Today"
+    assert 35 <= len(title) <= 90
+    assert h1 == f"{topic} — AI News Today"
+    assert 90 <= len(description) <= 185 and description != issue_description
+    assert description.casefold().startswith(topics[0].casefold())
+    assert "ai news today" in description.casefold()
     assert require_one(r'<p class="sxbf-evergreen-intro">(.*?)</p>', html, label, "intro") == LANDING_INTRO
+    assert 'class="sxbf-cover-brand">SXF <span>Brief</span></div><h1' in html
+    assert '<section class="sxbf-cover sxbf-cover-evergreen"' in html
     for attr, key, expected in (
-        ("name", "description", LANDING_DESCRIPTION),
-        ("property", "og:title", LANDING_TITLE),
-        ("property", "og:description", LANDING_DESCRIPTION),
-        ("name", "twitter:title", LANDING_TITLE),
-        ("name", "twitter:description", LANDING_DESCRIPTION),
+        ("property", "og:title", title),
+        ("property", "og:description", description),
+        ("name", "twitter:title", title),
+        ("name", "twitter:description", description),
     ):
         assert require_one(r'<meta ' + attr + r'="' + key + r'" content="([^"]+)"', html, label, key) == expected
     assert require_one(r'<link rel="canonical" href="([^"]+)"', html, label, "canonical") == BASE
+    assert require_one(r'<meta property="og:url" content="([^"]+)"', html, label, "OG URL") == BASE
+    for name in ("robots", "googlebot"):
+        directives = require_one(r'<meta name="' + name + r'" content="([^"]+)"', html, label, name).lower().split(",")
+        assert "index" in directives and "follow" in directives and "noindex" not in directives and "nofollow" not in directives
     nodes = schema_nodes(html, label)
     collection = next(node for node in nodes if node.get("@type") == "CollectionPage")
-    assert collection["name"] == LANDING_TITLE and collection["description"] == LANDING_DESCRIPTION
+    assert collection["name"] == title and collection["description"] == description
+    assert collection["@id"] == BASE + "#webpage"
+    assert collection["dateModified"] == issued.isoformat()
+    articles = [node for node in nodes if node.get("@type") == "NewsArticle"]
+    itemlists = [node for node in nodes if node.get("@type") == "ItemList"]
+    assert len(articles) == 5 and len(itemlists) == 1
+    assert itemlists[0]["@id"] == BASE + "#top-five"
+    assert len(itemlists[0]["itemListElement"]) == 5
+    for pos, (article, entry) in enumerate(zip(articles, itemlists[0]["itemListElement"]), 1):
+        url = BASE + f"#story-{pos}"
+        assert article["@id"] == article["url"] == entry["item"]["@id"] == url
+        assert article["headline"] == entry["name"] and entry["position"] == pos
+        assert article["datePublished"] == issued.isoformat()
+        assert article["isPartOf"]["@id"] == BASE + "#webpage"
+        assert article["citation"].startswith("https://")
+        report = require_one(r'<article class="sxbf-full-article" id="story-' + str(pos) + r'">(.*?)</article>', html, label, f"report {pos}")
+        assert require_one(r'<h2>(.*?)</h2>', report, label, f"report {pos} headline") == article["headline"]
+        assert f'href="#story-{pos}"' in html
+    assert topics[0].casefold() in articles[0]["headline"].casefold()
+    assert any(topics[1].casefold() in article["headline"].casefold() for article in articles[1:])
+    for part in topics:
+        assert part.casefold() in description.casefold()
+        assert part.casefold() in issue_description.casefold()
     assert require_one(r'<h2 class="sxbf-top-five-title">(.*?)</h2>', html, label, "dated H2") == f"Top 5 AI News Stories – {displayed}"
-    # A previous edition's introduction must not survive the daily rollover.
     assert require_one(r'<div class="sxbf-full-intro"><p class="sxbf-eyebrow">(.*?)</p>', html, label, "report date") == f"IN-DEPTH AI NEWS / {displayed.upper()}"
-    # Preserve issue-specific metadata for tomorrow's immutable dated archive.
-    issue_title = require_one(r'data-issue-title="([^"]+)"', html, label, "archive title")
-    issue_description = require_one(r'data-issue-description="([^"]+)"', html, label, "archive description")
-    assert issue_title.startswith(f"AI News {short_date}: ") and issue_title.endswith(" | SXF Brief")
-    assert 45 <= len(issue_title) <= 90 and "AI News Today" not in issue_title
-    assert 90 <= len(issue_description) <= 185 and issue_description != LANDING_DESCRIPTION
-    assert "AI news today" not in issue_description.lower()
-    print("PASS: evergreen Brief metadata and intro, dated H2 and archive source metadata")
+    print("PASS: lead-first Brief title, H1, descriptions, schema, canonical and dated archive inputs")
 
 
 def check_landing_social_image() -> None:
