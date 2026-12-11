@@ -102,9 +102,13 @@ class NewsRelevanceTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
 
     def test_all_reviewed_records(self):
-        self.assertEqual(len(REVIEWED_NEWS), 38)
-        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 36)
+        self.assertEqual(len(REVIEWED_NEWS), 39)
+        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 37)
         self.assertEqual(sum(x["status"] == "reject" for x in REVIEWED_NEWS.values()), 2)
+        anthropic = REVIEWED_NEWS["https://www.anthropic.com/news/risk-report-updates"]
+        self.assertEqual(anthropic["status"], "accept")
+        self.assertEqual(anthropic["source"], "Anthropic")
+        self.assertEqual(anthropic["category"], "Research")
         qwen = REVIEWED_NEWS["https://huggingface.co/blog/qwen4"]
         self.assertEqual(qwen["status"], "accept")
         self.assertEqual(qwen["source"], "Hugging Face")
