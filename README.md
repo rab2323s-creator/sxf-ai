@@ -72,13 +72,26 @@ and publishing rules.
 ## SXF Brief daily editorial publishing
 
 The live `brief/index.html` is manually edited independently of the automated Signals feed.
-Keep its approved evergreen title, H1, meta description, intro, Open Graph/Twitter
-metadata and CollectionPage name/description unchanged (see
-`check_landing_seo` in `tests/test_brief_archive_seo.py`). Update the issue date,
-visible Top 5 H2, cover date, five reports, article schema, archive links, and full-report
-introduction/date/navigation for each edition. Set the cover's `data-issue-title`
-and `data-issue-description` to the new issue-specific dated title and description.
-These are editorial archive inputs, not alternative landing SEO tags.
+Keep the stable /brief/ canonical URL, indexability, editorial masthead, design, social
+image and evergreen introduction. Rotate the SEO title, H1 and description with every
+new issue. Choose two concise topics from the five actual report headlines, the
+lead topic first, and a distinct second story. Put the specific news first and
+the recurring search phrase last. Use the same topic pair in:
+- SEO title: [Lead topic] & [Second topic] | AI News Today
+- H1: [Lead topic] & [Second topic] — AI News Today
+- Archive input: AI News [Mon D, YYYY]: [Lead topic] & [Second topic] | SXF Brief
+
+Write an accurate, unique landing description (aim for 120–160 characters) that
+starts with the lead topic, includes the second topic, and uses the phrase
+"AI news today" naturally near the end. Include other relevant news if space
+allows. Synchronize Open Graph/Twitter titles and descriptions and CollectionPage
+name/description. Keep the dated archive description separate, mentioning the issue
+date and both topics. Update the issue date, visible Top 5 H2, cover date, five
+reports, article schema, archive links, and full-report introduction/date/navigation.
+Set data-issue-title and data-issue-description for the next immutable archive.
+The check_landing_seo test verifies topic relevance and consistent metadata instead
+of locking the landing page to generic keywords. Do not promise rankings or stuff
+keywords; monitor Search Console impressions and clicks over comparable periods.
 
 When archiving the previous edition, use those issue-specific values for the dated
 page's title, description, social metadata and CollectionPage name/description.
