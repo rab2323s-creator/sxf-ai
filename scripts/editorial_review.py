@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://www.anthropic.com/news/risk-report-updates": {
+        "source": "Anthropic",
+        "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+        "status": "accept",
+        "category": "Research",
+        "rationale": "Owner-directed primary-source review of Model 7 alignment, automated R&D and pacing evidence",
+    },
     "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/": {
         "source": "GitHub",
         "title": "Programmatic tool calling in GitHub Copilot",

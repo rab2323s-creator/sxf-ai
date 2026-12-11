@@ -11569,6 +11569,270 @@
         "alt": "SXF diagram compares separate model decisions for each tool result with a restricted Copilot run_program loop that filters intermediate tool outputs before returning a final result.",
         "caption": "SXF conceptual comparison of tool orchestration paths. This diagram is not a performance benchmark."
       }
+    },
+    "anthropic-risk-report-model-7": {
+      "reviewed_at": "2026-12-11",
+      "sxf_published_at": "2026-12-11",
+      "seo_title": "Anthropic Risk Report: Model 7 and AI R&D Risk Explained",
+      "h1": "Anthropic Risk Report December 2026: Model 7, Alignment and AI R&D",
+      "meta_description": "Anthropic keeps alignment risk low but raises automated AI R&D risk to uncertain. Compare Model 7, security measures and the January training delay.",
+      "source_name": "Anthropic",
+      "primary_source": "https://www.anthropic.com/news/risk-report-updates",
+      "sources": [
+        "https://www.anthropic.com/news/risk-report-updates",
+        "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+        "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf",
+        "https://www.anthropic.com/aug-2026-risk-report",
+        "https://www.anthropic.com/responsible-scaling-policy",
+        "https://evals.alignment.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "Anthropic released two updates to its August risk report on December 10, 2026, following assessments of an internally deployed system called Model 7. Catastrophic alignment risk remains rated low, with weaker confidence than in August; automated AI research and development risk is now classified as uncertain rather than low. The company has postponed its next major frontier pretraining run until January 2027, subject to security and alignment progress.",
+      "keywords": [
+        "Anthropic risk report",
+        "Anthropic Model 7",
+        "December 2026 risk update",
+        "automated AI R&D risk",
+        "AI alignment risk",
+        "Responsible Scaling Policy"
+      ],
+      "longtail_keywords": [
+        "Anthropic risk report December 2026",
+        "what is Anthropic Model 7",
+        "Anthropic automated AI R&D threshold explained",
+        "why Anthropic delayed frontier model training",
+        "Anthropic alignment risk August vs December 2026"
+      ],
+      "search_intent": "Informational: interpret the December risk updates, capability thresholds versus catastrophic risk, security evidence and the implications of the training delay.",
+      "search_questions": [
+        "What is Anthropic Model 7?",
+        "What changed in December's risk report?",
+        "What does uncertain AI R&D risk mean?",
+        "Does Model 7 fully automate AI research?",
+        "Why is Anthropic delaying pretraining?"
+      ],
+      "editorial": {
+        "what_changed": "The December update changes the company's assessment of automated research risk and weakens its confidence in the evidence supporting a low alignment risk rating. It concerns a nonpublic model, not a consumer Claude release.",
+        "why_it_matters": "A frontier lab can reach an early-warning capability threshold before AI replaces all researchers or causes harm. Safety evaluation, secure infrastructure and decisions about when to train the next system must therefore be considered together.",
+        "what_to_verify": "Distinguish observed internal evidence from judgment calls, check which safeguards were in force for Model 7, and track whether January pretraining is authorized. No public model specification, price or independent risk probability is established."
+      },
+      "evidence": [
+        {
+          "label": "Alignment classification",
+          "fact": "The August published rating was low as a precaution; Anthropic now says August evidence supported very low risk, whereas December evidence supports low risk.",
+          "source": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf"
+        },
+        {
+          "label": "Model 7 scope",
+          "fact": "The alignment report examines an internally deployed model; its authors report no clear evidence of an attempted unauthorized persistent deployment by Model 7.",
+          "source": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf"
+        },
+        {
+          "label": "Automated R&D threshold",
+          "fact": "Anthropic judges the acceleration branch of its policy threshold met, not the branch requiring complete substitution for its research staff.",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+        },
+        {
+          "label": "Risk category",
+          "fact": "The December R&D assessment no longer supports a confident low rating; the company considers medium and high ratings overstated.",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+        },
+        {
+          "label": "Development pacing",
+          "fact": "The next major pretraining run was moved from November 2026 to January 2027, a delay of at least six weeks; smaller research and post-training continue.",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+        },
+        {
+          "label": "Experimental review window",
+          "fact": "A 14-day waiting period for capabilities research with new frontier models was introduced after the systems assessed in these updates.",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+        },
+        {
+          "label": "External review of August baseline",
+          "fact": "METR agreed that catastrophic automated-R&D risk was low for the July 15 models, while questioning the evidence that the early-warning threshold had not been reached.",
+          "source": "https://evals.alignment.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/"
+        }
+      ],
+      "limitations": "These are assessments by the developer, with redactions and methodological uncertainty. METR's November review applies to the earlier August report, not an independent replication of the Model 7 assessment. No public Model 7 weights, pricing, consumer access, comprehensive comparable benchmark suite or quantified catastrophic-risk probability is established. The next training run is conditional. SXF has not tested Model 7.",
+      "analysis": [
+        {
+          "heading": "What is Model 7, and what changed since August?",
+          "source": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+          "paragraphs": [
+            "The label Model 7 identifies an internal frontier system rather than a publicly released Claude product. The relevant question is not whether this is a faster chatbot. It is whether the evidence supporting safe use remains persuasive as an internal agent becomes more capable and can contribute to the development of successor systems.",
+            "The two assessments should not be collapsed into a single rating. Alignment concerns behavior relative to intended objectives and oversight; automated R&D concerns the consequences of rapid technological progress and access to powerful models. A stronger capability can change the consequences of a failure without proving the model is more inclined to fail. For the background terminology, see the SXF alignment faking and deception guide."
+          ],
+          "inline_links": [
+            {
+              "text": "SXF alignment faking and deception guide",
+              "url": "/guides/ai-deception-alignment-faking/"
+            }
+          ]
+        },
+        {
+          "heading": "What does the automated AI R&D threshold measure?",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf",
+          "paragraphs": [
+            "The Responsible Scaling Policy describes two routes to a capability trigger. One concerns replacement of the research workforce at competitive cost. The other concerns a roughly twofold increase in the rate of capability progress with substantial AI attribution. The December report identifies the second route as the relevant one. Neither the trigger nor the risk label should be interpreted as a measured probability of catastrophe.",
+            "The measurement challenge is causal attribution. If compute budgets, research headcount, software infrastructure and AI assistance all improve during the same period, faster aggregate progress cannot be assigned to AI alone. A robust evaluation would compare plausible counterfactual trajectories and report sensitivity to the baseline, the selected benchmark set and the treatment of internal model snapshots. Task-level productivity and organization-wide capability progress are different quantities."
+          ]
+        },
+        {
+          "heading": "Why the security question matters even without full autonomy",
+          "source": "https://www.anthropic.com/news/risk-report-updates",
+          "paragraphs": [
+            "A model that substantially assists researchers can be a valuable strategic asset without being capable of replacing an entire laboratory. The security case therefore has to address access to the model itself as well as behavior during authorized use. Improved safeguards during legitimate use do not by themselves establish that model weights or other sensitive assets are adequately protected.",
+            "For an enterprise reader, the useful lesson is to separate model behavior evaluation from access governance, infrastructure security and independent validation. The SXF report on frontier-model training security discusses the corresponding control categories in a different lab. That is a comparison of public control descriptions, not a claim that one company is more secure than another."
+          ],
+          "inline_links": [
+            {
+              "text": "SXF report on frontier-model training security",
+              "url": "/signals/securing-our-frontier-model-training-environment-48e2274/"
+            }
+          ]
+        },
+        {
+          "heading": "Independent context: what METR's August review can tell us",
+          "source": "https://evals.alignment.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/",
+          "paragraphs": [
+            "METR examined an earlier assessment with access to material that was not fully public. Its November review broadly agreed with the July risk classification, but found that the public account could understate acceleration and that the early-warning conclusion was sensitive to methodological choices. This provides a useful check on how much weight to place on a threshold judgment.",
+            "The METR review is not validation of December's Model 7 results. Readers should preserve the date and scope of each assessment, including the redaction arrangements. A future independent review would be more informative if it could examine the same model generation and compare the latest security and alignment evidence with the earlier baseline."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: distinguish the warning threshold, risk estimate and decision gate",
+          "source": "https://www.anthropic.com/responsible-scaling-policy",
+          "paragraphs": [
+            "SXF treats these as three separate decision variables. The capability threshold asks whether an early warning condition is met. The risk assessment asks how convincingly the evidence supports a safety classification. The operational gate asks whether a particular training or deployment step should proceed. A change in one variable need not imply an identical change in the others.",
+            "Consider a hypothetical internal research tool that doubles throughput on a bounded task. That alone would not demonstrate a doubling of overall AI capability progress, let alone independent development of a successor model. Conversely, an improving aggregate capability trend can justify precaution even if every research workflow still requires human participation. The distinction avoids confusing a productivity demonstration with a safety case.",
+            "In practice, track scope of monitoring, independent evidence, approval decisions and whether the stated mitigations are in operation. A stronger safety case would demonstrate that controls remain effective on the newly assessed system rather than relying solely on older model results. The SXF overview of frontier model misalignment monitoring offers additional context on evaluating the coverage of such controls."
+          ],
+          "inline_links": [
+            {
+              "text": "SXF overview of frontier model misalignment monitoring",
+              "url": "/signals/how-we-detect-frontier-model-misalignment-d28967f/"
+            }
+          ]
+        },
+        {
+          "heading": "What the January delay means for developers and the next risk report",
+          "source": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf",
+          "paragraphs": [
+            "The announced pacing decision concerns a major pretraining run, not all engineering or public product development. It is not a dated commitment to a public Claude release. Enterprises should avoid treating the January target as a product migration deadline, a model retirement notice or a price announcement.",
+            "The useful next checkpoints are a dated update on the training decision, a clearer account of safeguards in effect, and any newly published external evaluations. If the delay is extended or the risk rating changes, assess the stated reasons and scope rather than inferring an incident from the calendar alone. A public reporting framework can help distinguish a confirmed finding from a proposed mitigation."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "AI deception and alignment faking",
+          "url": "/guides/ai-deception-alignment-faking/",
+          "description": "Definitions, evidence standards and the distinction between errors and strategic misalignment."
+        },
+        {
+          "title": "Security controls for frontier-model training",
+          "url": "/signals/securing-our-frontier-model-training-environment-48e2274/",
+          "description": "Compare published approaches to protecting training infrastructure."
+        },
+        {
+          "title": "How OpenAI detects frontier model misalignment",
+          "url": "/signals/how-we-detect-frontier-model-misalignment-d28967f/",
+          "description": "Background on layered monitoring and intervention."
+        },
+        {
+          "title": "OpenAI's model misalignment reporting framework",
+          "url": "/signals/our-framework-for-reporting-model-misalignment-4175ffa/",
+          "description": "Compare reporting scope and disclosure of concerning behaviors."
+        }
+      ],
+      "reader_checklist": [
+        "Compare the dates and model scope of the August and December reports before comparing ratings.",
+        "Separate threshold crossing from a catastrophic-risk estimate and from a release decision.",
+        "Check whether the safeguards are already operating, experimental or only planned.",
+        "Look for independent assessments of Model 7 itself, not just of earlier systems.",
+        "Track the actual decision on January pretraining; do not infer a public release date."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF / AI · RISK COMPARISON",
+        "source": "https://www.anthropic.com/news/risk-report-updates",
+        "heading": "August vs December 2026: what changed in Anthropic's risk assessment?",
+        "columns": [
+          "Dimension",
+          "August report",
+          "December update",
+          "How to interpret it"
+        ],
+        "rows": [
+          [
+            "Catastrophic misalignment",
+            "Low (precautionary rating)",
+            "Low, stronger concern than August",
+            "Same published label; weaker safety case"
+          ],
+          [
+            "Automated AI R&D",
+            "Low",
+            "Uncertain",
+            "Not a medium or high classification"
+          ],
+          [
+            "R&D capability threshold",
+            "Not judged crossed for July models",
+            "Acceleration branch judged met",
+            "Warning condition, not full autonomy"
+          ],
+          [
+            "Internal deployment",
+            "Earlier model generation",
+            "Model 7 assessed",
+            "No public product announcement"
+          ],
+          [
+            "Development pacing",
+            "Earlier baseline",
+            "Next major pretraining deferred at least six weeks",
+            "Conditional January target, not a full research pause"
+          ],
+          [
+            "Safety review window",
+            "Not in effect for assessed models",
+            "Experimental 14 days for future capabilities research",
+            "Prospective measure, not retrospective evidence"
+          ]
+        ],
+        "intro": "The table separates changes in official classifications from changes in the underlying evidence and operating decisions.",
+        "note": "The August report covered models as of July 15. December judgments and mitigations come from the developer; the comparison is not a quantified risk score.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Anthropic Model 7 and December risk report: quick answers",
+      "faq": [
+        {
+          "question": "Is Model 7 available through Claude or the API?",
+          "answer": "No public access was announced in the cited updates. Model 7 is an internal designation used in the risk assessment."
+        },
+        {
+          "question": "Did Anthropic raise alignment risk to high?",
+          "answer": "No. Its December catastrophic alignment classification remains low, although its assessment is less reassuring than the evidence in August."
+        },
+        {
+          "question": "What does uncertain automated AI R&D risk mean?",
+          "answer": "Anthropic no longer considers low a confident description but does not judge medium or high justified. This is not a numeric probability."
+        },
+        {
+          "question": "Has Anthropic fully automated AI research?",
+          "answer": "No. The company identifies acceleration of capabilities progress as the relevant threshold branch, not replacement of its entire research workforce."
+        },
+        {
+          "question": "When will Anthropic train its next frontier model?",
+          "answer": "The announced major pretraining target is January 2027, conditional on safety and security progress. Smaller research and post-training continue."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/anthropic-risk-report-model-7.svg",
+        "alt": "SXF diagram compares Anthropic's August and December 2026 classifications: alignment stays low while automated AI research risk changes from low to uncertain.",
+        "caption": "SXF editorial diagram based on Anthropic's December 10 updates. Categories are qualitative, not numerical risk scores."
+      }
     }
   }
 }
