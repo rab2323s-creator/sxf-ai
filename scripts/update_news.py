@@ -8412,6 +8412,21 @@ def guides_index_html(items, current_items):
     description = "In-depth AI guides covering models, coding tools, agents, open-source AI, research and superintelligence, built from primary sources and SXF intelligence."
     published = [
         {
+            "href": "/guides/gpt-6-3-astra/",
+            "category": "Models · Agents · Research",
+            "categories": [
+                "models",
+                "agents",
+                "research"
+            ],
+            "kicker": "GPT-6.3 ASTRA · SXF MODEL INTELLIGENCE",
+            "title": "GPT-6.3 Astra: Benchmarks, Pricing and the Real Cost of Autonomous AI",
+            "description": "Nine launch benchmarks, the real cost per success-equivalent, persistent reasoning break-even, and practical autonomy boundaries.",
+            "meta": "GPT-6.3 Astra · API pricing · Benchmarks · Persistent Mode",
+            "updated": "Dec 11, 2026",
+            "read_time": "16 min"
+        },
+        {
             "href": "/guides/best-speech-to-text-apis/",
             "cover_html": '<img class="sxf-stt-feature-cover" src="/assets/og/speech-to-text-benchmark.webp" alt="SXF Research speech-to-text API cover: microphone, audio waveform and illustrative comparison of accuracy, latency and pricing" width="1200" height="630" loading="lazy" decoding="async">',
             "category": "Models · Audio · Research",
