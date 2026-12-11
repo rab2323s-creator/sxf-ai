@@ -102,8 +102,8 @@ class NewsRelevanceTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
 
     def test_all_reviewed_records(self):
-        self.assertEqual(len(REVIEWED_NEWS), 37)
-        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 35)
+        self.assertEqual(len(REVIEWED_NEWS), 38)
+        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 36)
         self.assertEqual(sum(x["status"] == "reject" for x in REVIEWED_NEWS.values()), 2)
         qwen = REVIEWED_NEWS["https://huggingface.co/blog/qwen4"]
         self.assertEqual(qwen["status"], "accept")
