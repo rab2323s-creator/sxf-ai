@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "ada6fe3ec758741282fddcd06952efc84af45db241b868514ec966bbf5360bb1",
-  "candidate_count": 4,
+  "snapshot_hash": "f1c3ac1a77494872d4b15e43d88eb3b2412b088a217e2f09a44556c7646c1716",
+  "candidate_count": 5,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -161,6 +161,77 @@
     },
     {
       "rank": 3,
+      "signal_slug": "anthropic-risk-report-model-7",
+      "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "source": "Anthropic",
+      "category": "Research",
+      "published": "2026-12-10T00:00:00Z",
+      "priority_score": 126,
+      "evidence_hash": "02a04c3354ec9ed8a60869e937744061088915a9766b3e2b7487f493db516ada",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
+          "source": "Anthropic",
+          "published": "2026-12-10T00:00:00Z",
+          "category": "Research",
+          "tags": [],
+          "summary": "Anthropic released two updates to its August risk report on December 10, 2026, following assessments of an internally deployed system called Model 7. Catastrophic alignment risk remains rated low, with weaker confidence than in August; automated AI research and development risk is now classified as uncertain rather than low. The company has postponed its next major frontier pretraining run until January 2027, subject to security and alignment progress.",
+          "signal_score": 41,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "durable-intelligence-layer",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://www.anthropic.com/news/risk-report-updates"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 4,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -234,7 +305,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",
