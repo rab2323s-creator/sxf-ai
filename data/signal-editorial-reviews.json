@@ -11326,6 +11326,249 @@
         "alt": "SXF editorial graphic distinguishes Microsoft's reported neuralese warning, proposed frontier model testing and the need for independently verifiable evidence.",
         "caption": "Microsoft's December 8 safety warning and policy proposals, summarized by SXF."
       }
+    },
+    "github-copilot-programmatic-tool-calling": {
+      "reviewed_at": "2026-12-11",
+      "sxf_published_at": "2026-12-11",
+      "seo_title": "GitHub Copilot Programmatic Tool Calling: Setup & Limits",
+      "h1": "GitHub Copilot Programmatic Tool Calling: Setup, run_program and Limits",
+      "meta_description": "Enable GitHub Copilot programmatic tool calling in CLI, VS Code, the app or SDK. Compare run_program, standard tool calls, permissions and token trade-offs.",
+      "source_name": "GitHub",
+      "primary_source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "https://github.com/microsoft/copilot-sdk",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "GitHub introduced opt-in programmatic tool calling across Copilot CLI, the Copilot app, VS Code and the Copilot SDK on December 10, 2026. A restricted local JavaScript runtime lets the model orchestrate multiple approved tools through run_program and return a compact result instead of requesting a separate model decision after every call. The public preview is off by default and existing organizational policies and tool permissions still apply.",
+      "keywords": [
+        "GitHub Copilot programmatic tool calling",
+        "Copilot run_program",
+        "Copilot CLI programmatic tool calling",
+        "VS Code programmatic tool calling",
+        "Copilot SDK tools",
+        "AI agent tool orchestration"
+      ],
+      "longtail_keywords": [
+        "how to enable programmatic tool calling in GitHub Copilot CLI",
+        "VS Code chat.copilot.programmaticToolCalling.enabled",
+        "GitHub Copilot run_program permissions and sandbox",
+        "Copilot SDK programmaticToolCalling enabled",
+        "GitHub Copilot programmatic vs standard tool calling"
+      ],
+      "search_intent": "Technical informational and setup intent: understand the December 10 public preview, enable the setting for the correct client, evaluate workflow fit and permissions, and measure the cost and latency trade-off.",
+      "search_questions": [
+        "What is programmatic tool calling in GitHub Copilot?",
+        "How do I enable run_program in Copilot CLI or VS Code?",
+        "Which Copilot versions and plans support the preview?",
+        "Does run_program bypass tool permissions?",
+        "Does programmatic tool calling reduce token cost?",
+        "How is Copilot CLI automation different from run_program?"
+      ],
+      "editorial": {
+        "what_changed": "Copilot can delegate a sequence of tool invocations to a short model-generated JavaScript program rather than returning every intermediate result to the model. GitHub lists four opt-in clients in its December 10 announcement.",
+        "why_it_matters": "For repeated lookups, dependent calls and structured filtering, orchestration can reduce the amount of intermediate data the model must process. It changes where the execution loop runs, not which underlying actions are authorized.",
+        "what_to_verify": "Confirm client version, preview setting, organization policy, permitted tools, observed usage and actual task completion. Compare the same workflow with the setting enabled and disabled; GitHub has not provided a universal savings percentage."
+      },
+      "evidence": [
+        {
+          "label": "Release status",
+          "fact": "GitHub announced the multi-client public preview on December 10, 2026; it is disabled by default.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "CLI availability",
+          "fact": "Copilot CLI 1.0.123 or newer supports the programmaticToolCalling setting. Restart the CLI after enabling it.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "Desktop app and VS Code",
+          "fact": "The Copilot app requires version 1.7.0 or newer; VS Code requires version 1.150.0 or newer, according to the announcement.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "SDK",
+          "fact": "Copilot SDK 2.0.11 or newer supports tools.programmaticToolCalling.enabled in session options.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "Execution boundary",
+          "fact": "run_program uses a restricted local JavaScript runtime; direct filesystem, network and shell access is unavailable outside existing Copilot tools.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "Permissions and plans",
+          "fact": "The preview is available on all Copilot plans, subject to existing organization policies for Business and Enterprise. Tool permission prompts, hooks and sandbox rules still apply.",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "label": "Separate automation interface",
+          "fact": "GitHub also documents launching Copilot CLI noninteractively from external scripts; that is a different control surface from a model-generated run_program invocation.",
+          "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically"
+        }
+      ],
+      "limitations": "GitHub describes expected efficiency benefits, not measured savings for every task. Its announcement gives no independent before-and-after latency, token usage, success rate or price benchmark, and does not establish that the same tool sequence costs less in every Copilot plan. SXF has not executed a controlled Copilot benchmark. Public preview availability, versions and settings may change.",
+      "analysis": [
+        {
+          "heading": "What run_program changes in the Copilot execution loop",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "paragraphs": [
+            "In a conventional model-mediated sequence, the agent requests a tool, receives its result and decides what to do next. If a repository search returns hundreds of lines and the task requires extracting a small structured subset, the model may need to process more data than the final answer needs. Programmatic calling moves predictable iteration and filtering into the client runtime.",
+            "The model still determines what program to propose and interprets the returned result. A program can handle a sequence whose next step follows a deterministic rule; a task whose next step requires new semantic judgment may still need a separate model decision. The AI coding agent architecture reference explains why a tool interface, an agent decision loop and execution authority are distinct components."
+          ],
+          "inline_links": [
+            {
+              "text": "AI coding agent architecture reference",
+              "url": "/research/ai-coding-agent-architecture/"
+            }
+          ]
+        },
+        {
+          "heading": "How to enable programmatic tool calling in CLI, VS Code, app and SDK",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "paragraphs": [
+            "For Copilot CLI 1.0.123+, run /settings programmaticToolCalling on, or use the Behavior option in /settings, and restart. In the Copilot app 1.7.0+, enable Programmatic tool calling under Settings > Experimental; it applies to new sessions. In VS Code 1.150.0+, turn on chat.copilot.programmaticToolCalling.enabled, which applies to new and resumed sessions.",
+            "For SDK 2.0.11+, set tools.programmaticToolCalling.enabled to true in session options. The preview is available across plans, but a Business or Enterprise administrator's existing policy can constrain access. Check the installed version, restart or session lifecycle, and policy before diagnosing a missing control. The announcement does not guarantee availability for unlisted client surfaces."
+          ]
+        },
+        {
+          "heading": "Programmatic tool calling vs scripting Copilot CLI and Claude",
+          "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+          "paragraphs": [
+            "Copilot CLI's documented noninteractive mode is driven by an external script or CI workflow that starts Copilot with a prompt. In contrast, run_program is code proposed by the model inside its own ongoing session. The former lets an application control when Copilot runs; the latter changes how Copilot groups calls during a run. Both remain governed by their relevant permission settings.",
+            "Anthropic's API also supports model-generated code that invokes tools, but its documented implementation uses a managed code-execution container. Copilot describes a local restricted JavaScript runtime integrated into its clients. These are similar orchestration patterns exposed through different interfaces; the sources do not support a head-to-head speed, quality or price ranking."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: when grouping tool calls is likely to help",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "paragraphs": [
+            "Consider an illustrative read-only repository audit with 20 known, independent lookups, each returning 2,000 tokens of raw material. If a conventional agent routes all results into model context, that is 40,000 tool-result tokens. If a local program filters them into one 2,000-token summary, the difference in this simplified result payload is 38,000 tokens, or 95%. This is arithmetic under explicit assumptions, not a measured reduction in model input, billable tokens or latency.",
+            "The number of underlying lookups remains 20. Program generation, initial context, final interpretation, approvals, retries and tool execution also cost time or resources. If each lookup requires a fresh judgment or if all full results must be inspected, the theoretical advantage shrinks. For a single small call, overhead may outweigh savings. A compressed result can also conceal evidence unless the program keeps file paths, line ranges and explicit failure counts.",
+            "For enterprise evaluation, use a fixed commit and the same model, tool permissions and task set. Record total model calls, wall-clock time, tool calls, usage from the client, verified outcomes, approval events and failures. Compare medians and tail latency over repeated runs rather than relying on one successful demonstration. The AI agent observability guide describes how to link model and tool events to actual outcomes."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent observability guide",
+              "url": "/guides/ai-agent-observability/"
+            }
+          ]
+        },
+        {
+          "heading": "Permissions, auditability and the risks of grouped execution",
+          "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "paragraphs": [
+            "GitHub says the JavaScript environment cannot directly reach the filesystem, network or shell outside Copilot tools, and that programs and individual calls still pass through existing permission, hook and sandbox controls. A smaller final response is not a new authorization grant. If a tool can change repository state, a call through the program remains consequential.",
+            "Start with read-only operations on a nonproduction repository. Exercise denied calls and partial failures; verify actual final state separately from the program's returned summary. Preserve the audit trail without putting secrets or entire private files in logs. The AI agent security guide covers least privilege, approvals and isolation. Do not remove protections merely to improve apparent speed."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent security guide",
+              "url": "/guides/ai-agent-security/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "AI coding agent architecture reference",
+          "url": "/research/ai-coding-agent-architecture/",
+          "description": "Understand the separation between tool calls, harnesses and execution authority."
+        },
+        {
+          "title": "AI agent observability guide",
+          "url": "/guides/ai-agent-observability/",
+          "description": "Measure model and tool activity, costs, retries and verified outcomes."
+        },
+        {
+          "title": "AI agent security guide",
+          "url": "/guides/ai-agent-security/",
+          "description": "Evaluate least privilege, permission prompts and sandbox boundaries."
+        },
+        {
+          "title": "GitHub Copilot alternatives",
+          "url": "/guides/github-copilot-alternatives/",
+          "description": "Compare coding workflows across alternative products."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm the client meets GitHub's published minimum version and that the preview is enabled for the correct session.",
+        "Check organizational policy and keep existing permissions, hooks and sandbox controls enabled.",
+        "Begin with read-only repeatable lookups; record actual outcomes, partial failures and approval events.",
+        "Compare the same commit, model and task with the setting on and off; measure total observed usage and latency rather than assuming savings.",
+        "Retain source identifiers and error counts when filtering results so summaries remain auditable."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF / AI · CLIENT AVAILABILITY",
+        "source": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "heading": "How to enable programmatic tool calling in each Copilot client",
+        "columns": [
+          "Client",
+          "Minimum version",
+          "Enable",
+          "Applies after"
+        ],
+        "rows": [
+          [
+            "Copilot CLI",
+            "1.0.123",
+            "/settings programmaticToolCalling on",
+            "Restart CLI"
+          ],
+          [
+            "Copilot app",
+            "1.7.0",
+            "Settings > Experimental > Programmatic tool calling",
+            "New sessions"
+          ],
+          [
+            "Visual Studio Code",
+            "1.150.0",
+            "chat.copilot.programmaticToolCalling.enabled",
+            "New and resumed sessions"
+          ],
+          [
+            "Copilot SDK",
+            "2.0.11",
+            "tools.programmaticToolCalling.enabled = true",
+            "Session options"
+          ]
+        ],
+        "intro": "GitHub's December 10 public preview requires explicit opt-in. The table uses the minimum versions and setup controls listed in the official announcement.",
+        "note": "Available across Copilot plans, subject to existing Business and Enterprise policy. Client version alone does not override organization controls.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "GitHub Copilot programmatic tool calling: quick answers",
+      "faq": [
+        {
+          "question": "What is run_program in GitHub Copilot?",
+          "answer": "It is the tool through which Copilot runs model-generated JavaScript for loops, dependent tool calls and filtering in a restricted local runtime."
+        },
+        {
+          "question": "Is programmatic tool calling enabled by default?",
+          "answer": "No. GitHub's December 10 public preview is opt-in. Enable the setting for your client and observe the listed session or restart requirements."
+        },
+        {
+          "question": "Can run_program bypass tool permissions?",
+          "answer": "GitHub says no: the program and its tool calls remain subject to normal permission prompts, hooks and sandbox settings."
+        },
+        {
+          "question": "Does it reduce Copilot token usage or price?",
+          "answer": "It can reduce intermediate model context for predictable multi-call workflows. No universal savings percentage or separate price was established by the launch announcement. Measure actual observed usage under your plan."
+        },
+        {
+          "question": "Is this the same as running Copilot CLI from a script?",
+          "answer": "No. External CLI automation launches Copilot from another program; run_program groups calls inside a Copilot session."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/github-copilot-programmatic-tool-calling.svg",
+        "alt": "SXF diagram compares separate model decisions for each tool result with a restricted Copilot run_program loop that filters intermediate tool outputs before returning a final result.",
+        "caption": "SXF conceptual comparison of tool orchestration paths. This diagram is not a performance benchmark."
+      }
     }
   }
 }
