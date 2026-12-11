@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/": {
+        "source": "GitHub",
+        "title": "Programmatic tool calling in GitHub Copilot",
+        "status": "accept",
+        "category": "Tools",
+        "rationale": "Owner-directed primary-source review of programmatic agent tool orchestration and permission boundaries",
+    },
     "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/": {
         "source": "Microsoft",
         "title": "AI safety can’t wait—We need bold action now to protect the public",
