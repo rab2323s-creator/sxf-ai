@@ -1,6 +1,6 @@
 # SXF Gemini Transcribe benchmark v1.0
 
-Published 2026-12-12. [Research article](https://sxf.si/research/gemini-transcribe-benchmark/).
+Research by [Rabeh Abou Ghazy](https://www.linkedin.com/in/rabeh-abou-ghazy/) and the [SXF / AI Research Team](https://sxf.si/research/). Published 2026-12-12. [Research article](https://sxf.si/research/gemini-transcribe-benchmark/).
 
 - `results.json`: 120 paired condition records, reference texts, final hypotheses, source IDs, PCM fingerprints, primary WER, baseline secondary WER and latency. This is a selected evidence export, not the full API event log.
 - `results.csv`: one record per condition; reference word count and edit totals, model timings in seconds.
@@ -13,4 +13,4 @@ Baseline: 100 LibriSpeech utterances (50 test-clean / 50 test-other), 10 fixed p
 
 ## Attribution and reuse
 
-Source references and IDs: LibriSpeech (Panayotov, Chen, Povey, Khudanpur), https://www.openslr.org/12/; CSTR VCTK Corpus v0.92 (Yamagishi, Veaux, MacDonald, University of Edinburgh), https://doi.org/10.7488/ds/2645; accessed through https://huggingface.co/datasets/kth-tmh/vctk. Source corpus license: https://creativecommons.org/licenses/by/4.0/. SXF added transcripts and measurements; source audio is not distributed. Preserve corpus attribution and indicate modifications. Cite SXF / AI Research, December 12, 2026, v1.0, https://sxf.si/research/gemini-transcribe-benchmark/. No claim of peer review or official Google endorsement.
+Source references and IDs: LibriSpeech (Panayotov, Chen, Povey, Khudanpur), https://www.openslr.org/12/; CSTR VCTK Corpus v0.92 (Yamagishi, Veaux, MacDonald, University of Edinburgh), https://doi.org/10.7488/ds/2645; accessed through https://huggingface.co/datasets/kth-tmh/vctk. Source corpus license: https://creativecommons.org/licenses/by/4.0/. SXF added transcripts and measurements; source audio is not distributed. Preserve corpus attribution and indicate modifications. Cite Abou Ghazy, R., & SXF / AI Research Team, December 12, 2026, v1.0, https://sxf.si/research/gemini-transcribe-benchmark/. No claim of peer review or official Google endorsement.
