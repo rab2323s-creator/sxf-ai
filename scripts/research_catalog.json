@@ -37,7 +37,12 @@
     ],
     "published": "2026-12-01",
     "revised": "2026-12-02",
-    "revisions": [{"date": "2026-12-02", "note": "Clarified the campaign test's researcher-defined credit budget and aligned model pricing terminology with the original technical interview. Research findings and conclusions remain unchanged."}],
+    "revisions": [
+      {
+        "date": "2026-12-02",
+        "note": "Clarified the campaign test's researcher-defined credit budget and aligned model pricing terminology with the original technical interview. Research findings and conclusions remain unchanged."
+      }
+    ],
     "social": {
       "src": "/assets/research/hermoso/study-social.webp",
       "width": 1200,
@@ -197,7 +202,12 @@
     ],
     "published": "2026-12-01",
     "revised": "2026-12-02",
-    "revisions": [{"date": "2026-12-02", "note": "Clarified the campaign test's researcher-defined credit budget and aligned model pricing terminology with the original technical interview. Research findings and conclusions remain unchanged."}],
+    "revisions": [
+      {
+        "date": "2026-12-02",
+        "note": "Clarified the campaign test's researcher-defined credit budget and aligned model pricing terminology with the original technical interview. Research findings and conclusions remain unchanged."
+      }
+    ],
     "social": {
       "src": "/assets/research/hermoso/analysis-social.webp",
       "width": 1200,
@@ -330,166 +340,474 @@
     "abstract": "A paired audit of 28 user-submitted AI search answers traces factual errors, pricing claims and citation gaps back to primary sources. The study publishes its prompts, scoring rules and limitations.",
     "type": "Comparative Study",
     "category": "applications",
-    "secondary_categories": ["benchmarks"],
-    "tags": ["AI search", "Source verification", "Factual accuracy"],
-    "authors": [{"name": "SXF Research", "type": "Organization", "url": "/research/"}],
+    "secondary_categories": [
+      "benchmarks"
+    ],
+    "tags": [
+      "AI search",
+      "Source verification",
+      "Factual accuracy"
+    ],
+    "authors": [
+      {
+        "name": "SXF Research",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
     "published": "2026-11-05",
     "revised": "2026-11-05",
-    "cover": {"src": "/assets/research/search-audit-cover.webp", "width": 960, "height": 640, "alt": "Overlapping glass plates etched with points of blue light, an illustration of two AI search pathways"},
+    "cover": {
+      "src": "/assets/research/search-audit-cover.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "Overlapping glass plates etched with points of blue light, an illustration of two AI search pathways"
+    },
     "seo_title": "Google AI Mode vs ChatGPT Search (2026): 14 Tests, Real Errors & Sources | SXF / AI",
     "description": "SXF Research tested Google AI Mode vs ChatGPT Search on 14 real questions, with verified errors, official sources, methodology and research datasets.",
     "canonical": "/research/google-ai-mode-vs-chatgpt-search/",
     "methodology": "Paired comparison of submitted responses, manual source checks and editorial scoring.",
-    "primary_sources": [{"label": "Google Search AI features documentation", "href": "https://developers.google.com/search/docs/appearance/ai-features"}, {"label": "OpenAI API pricing documentation", "href": "https://developers.openai.com/api/docs/pricing"}],
-    "disclosures": ["The study uses submitted responses and editorial scoring. See the protocol for sampling and review limitations."],
-    "related": ["sxf-agent-lab-2026", "sxf-voice-benchmarks-2026"],
+    "primary_sources": [
+      {
+        "label": "Google Search AI features documentation",
+        "href": "https://developers.google.com/search/docs/appearance/ai-features"
+      },
+      {
+        "label": "OpenAI API pricing documentation",
+        "href": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "disclosures": [
+      "The study uses submitted responses and editorial scoring. See the protocol for sampling and review limitations."
+    ],
+    "related": [
+      "sxf-agent-lab-2026",
+      "sxf-voice-benchmarks-2026"
+    ],
     "reading_minutes": 12,
     "full_paper": "/research/google-ai-mode-vs-chatgpt-search/full-study/",
     "method_url": "/research/google-ai-mode-vs-chatgpt-search/full-study/#protocol",
-    "evidence": [{"label": "Prompts, scoring and supporting evidence", "href": "/research/google-ai-mode-vs-chatgpt-search/full-study/#downloads"}],
+    "evidence": [
+      {
+        "label": "Prompts, scoring and supporting evidence",
+        "href": "/research/google-ai-mode-vs-chatgpt-search/full-study/#downloads"
+      }
+    ],
     "featured": 2,
     "status": "published"
   },
   {
     "id": "sxf-voice-benchmarks-2026",
     "slug": "voice-agent-benchmark-analysis",
-    "card_cover": {"src": "/assets/research/voice-waveform-cover.webp", "width": 720, "height": 360, "alt": "Green glass waveform illustrating voice-agent latency"},
+    "card_cover": {
+      "src": "/assets/research/voice-waveform-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Green glass waveform illustrating voice-agent latency"
+    },
     "title": "AI Voice Agent Benchmarks: Latency, Reliability and Cost",
     "abstract": "Secondary analysis of public voice-agent benchmarks separates typical latency from tail behavior, task completion and gaps in measurement coverage. The analysis includes reproducible calculations and source affiliations.",
     "type": "Benchmark Report",
     "category": "benchmarks",
-    "secondary_categories": ["agents"],
-    "tags": ["Voice agents", "Latency", "Benchmark methodology"],
-    "authors": [{"name": "SXF / AI Research", "type": "Organization", "url": "/about/"}],
+    "secondary_categories": [
+      "agents"
+    ],
+    "tags": [
+      "Voice agents",
+      "Latency",
+      "Benchmark methodology"
+    ],
+    "authors": [
+      {
+        "name": "SXF / AI Research",
+        "type": "Organization",
+        "url": "/about/"
+      }
+    ],
     "published": "2026-11-28",
     "revised": "2026-11-28",
-    "cover": {"src": "/guides/best-ai-voice-agent-platforms/images/voice-agent-latency.svg", "width": 960, "height": 540, "alt": "Voice agent latency diagram from speech end to audible reply"},
+    "cover": {
+      "src": "/guides/best-ai-voice-agent-platforms/images/voice-agent-latency.svg",
+      "width": 960,
+      "height": 540,
+      "alt": "Voice agent latency diagram from speech end to audible reply"
+    },
     "seo_title": "AI Voice Agent Benchmarks: Latency & Reliability | SXF Research",
     "description": "SXF secondary analysis of public voice-agent latency and task benchmarks.",
     "canonical": "/research/voice-agent-benchmark-analysis/",
     "methodology": "Reproducible calculations on publicly available aggregate latency and task completion data.",
-    "primary_sources": [{"label": "Voice Agent Latency benchmark source repository", "href": "https://github.com/openbenchmarks-labs/voice-agent-latency"}],
-    "disclosures": ["Secondary analysis of public benchmark data. Source affiliations are disclosed in the report."],
-    "evidence": [{"label": "Download the latency summary", "href": "/research/voice-agent-benchmark-analysis/latency-summary.csv"}],
-    "related": ["sxf-agent-lab-2026"],
+    "primary_sources": [
+      {
+        "label": "Voice Agent Latency benchmark source repository",
+        "href": "https://github.com/openbenchmarks-labs/voice-agent-latency"
+      }
+    ],
+    "disclosures": [
+      "Secondary analysis of public benchmark data. Source affiliations are disclosed in the report."
+    ],
+    "evidence": [
+      {
+        "label": "Download the latency summary",
+        "href": "/research/voice-agent-benchmark-analysis/latency-summary.csv"
+      }
+    ],
+    "related": [
+      "sxf-agent-lab-2026"
+    ],
     "status": "published"
   },
   {
     "id": "sxf-marketing-instructions-2026",
     "slug": "marketing-agent-instruction-reliability-2026-11",
-    "card_cover": {"src": "/assets/research/agent-instructions-cover.webp", "width": 720, "height": 360, "alt": "Translucent checklist illustrating a structured test brief"},
+    "card_cover": {
+      "src": "/assets/research/agent-instructions-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Translucent checklist illustrating a structured test brief"
+    },
     "title": "Can Marketing AI Agents Follow a Strict Brief?",
     "abstract": "A six-run Make and Zapier study tests how agents handle the same structured marketing brief, tracking draft completion and CSV fidelity against a synthetic source packet.",
     "type": "Technical Evaluation",
     "category": "agents",
-    "secondary_categories": ["applications"],
-    "tags": ["Instruction reliability", "Marketing automation", "Tool use"],
-    "authors": [{"name": "SXF / AI Research Desk", "type": "Organization"}],
+    "secondary_categories": [
+      "applications"
+    ],
+    "tags": [
+      "Instruction reliability",
+      "Marketing automation",
+      "Tool use"
+    ],
+    "authors": [
+      {
+        "name": "SXF / AI Research Desk",
+        "type": "Organization"
+      }
+    ],
     "published": "2026-11-06",
     "revised": "2026-11-06",
     "seo_title": "Make vs Zapier: AI Agent Instruction Reliability Test | SXF",
     "description": "Original SXF research: six Make and Zapier AI agent runs, 60 synthetic company drafts, CSV reliability and exact downloadable evidence files.",
     "canonical": "/research/marketing-agent-instruction-reliability-2026-11/",
     "methodology": "Compare agent outputs against a synthetic source packet and a fixed instruction set.",
-    "primary_sources": [{"label": "Original synthetic source packet", "href": "/research/marketing-agent-instruction-reliability-2026-11/evidence/source-packet.csv"}],
-    "disclosures": ["Synthetic inputs and a small set of exploratory runs."],
+    "primary_sources": [
+      {
+        "label": "Original synthetic source packet",
+        "href": "/research/marketing-agent-instruction-reliability-2026-11/evidence/source-packet.csv"
+      }
+    ],
+    "disclosures": [
+      "Synthetic inputs and a small set of exploratory runs."
+    ],
     "method_url": "/research/marketing-agent-instruction-reliability-2026-11/#methods",
-    "evidence": [{"label": "Run transcripts and scorecards", "href": "/research/marketing-agent-instruction-reliability-2026-11/#evidence"}],
-    "related": ["sxf-marketing-agent-benchmark-2026"],
+    "evidence": [
+      {
+        "label": "Run transcripts and scorecards",
+        "href": "/research/marketing-agent-instruction-reliability-2026-11/#evidence"
+      }
+    ],
+    "related": [
+      "sxf-marketing-agent-benchmark-2026"
+    ],
     "status": "published"
   },
   {
     "id": "sxf-marketing-agent-benchmark-2026",
     "slug": "ai-marketing-agent-lab-2026-11",
-    "card_cover": {"src": "/assets/research/marketing-benchmark-cover.webp", "width": 720, "height": 360, "alt": "Four color-coded circuits illustrating parallel workflow tests"},
+    "card_cover": {
+      "src": "/assets/research/marketing-benchmark-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Four color-coded circuits illustrating parallel workflow tests"
+    },
     "title": "AI Marketing Agent Benchmark: Make, Zapier, n8n & Dify",
     "abstract": "Sixteen runs across four automation platforms test synthetic campaign workflows. Open fixtures and scorecards document precision, recall and workflow failures under the published test conditions.",
     "type": "Benchmark Report",
     "category": "agents",
-    "secondary_categories": ["benchmarks"],
-    "tags": ["Agent evaluation", "Marketing automation", "Workflow benchmarks"],
-    "authors": [{"name": "VMC Labs", "type": "Organization", "url": "https://vivamediacreative.com/labs/"}],
+    "secondary_categories": [
+      "benchmarks"
+    ],
+    "tags": [
+      "Agent evaluation",
+      "Marketing automation",
+      "Workflow benchmarks"
+    ],
+    "authors": [
+      {
+        "name": "VMC Labs",
+        "type": "Organization",
+        "url": "https://vivamediacreative.com/labs/"
+      }
+    ],
     "published": "2026-11-04",
     "revised": "2026-11-04",
     "seo_title": "AI Marketing Agent Benchmark 2026: 4 Tools, 16 Runs | SXF",
     "description": "SXF's 2026 AI marketing agent benchmark: 16 synthetic runs across Make, Zapier, n8n and Dify. Compare precision, recall, failures and open CSV data.",
     "canonical": "/research/ai-marketing-agent-lab-2026-11/",
     "methodology": "Four synthetic fixtures across four platforms, with distinct metrics for each test.",
-    "primary_sources": [{"label": "Campaign fixture CSV", "href": "/research/ai-marketing-agent-lab-2026-11/evidence/campaign-fixture.csv"}],
-    "disclosures": ["Synthetic workflows. Interpret results in the context of the documented connectors and run configurations."],
+    "primary_sources": [
+      {
+        "label": "Campaign fixture CSV",
+        "href": "/research/ai-marketing-agent-lab-2026-11/evidence/campaign-fixture.csv"
+      }
+    ],
+    "disclosures": [
+      "Synthetic workflows. Interpret results in the context of the documented connectors and run configurations."
+    ],
     "method_url": "/research/ai-marketing-agent-lab-2026-11/#method",
-    "evidence": [{"label": "Open fixtures and scorecards", "href": "/research/ai-marketing-agent-lab-2026-11/#files"}],
-    "related": ["sxf-marketing-instructions-2026", "sxf-agent-lab-2026"],
+    "evidence": [
+      {
+        "label": "Open fixtures and scorecards",
+        "href": "/research/ai-marketing-agent-lab-2026-11/#files"
+      }
+    ],
+    "related": [
+      "sxf-marketing-instructions-2026",
+      "sxf-agent-lab-2026"
+    ],
     "status": "published"
   },
   {
     "id": "sxf-agent-lab-2026",
     "slug": "ai-agent-hands-on-2026-11",
-    "card_cover": {"src": "/assets/research/agent-workflows-cover.webp", "width": 720, "height": 360, "alt": "Three blue glass grids illustrating parallel agent workflows"},
+    "card_cover": {
+      "src": "/assets/research/agent-workflows-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Three blue glass grids illustrating parallel agent workflows"
+    },
     "title": "ChatGPT Work vs Claude Cowork vs Manus Lite: 9 Hands-On Tests",
     "abstract": "Three agent products ran the same CSV triage, spreadsheet reconciliation and web research tasks. The study documents each exploratory run and shares the available outputs.",
     "type": "Technical Evaluation",
     "category": "applications",
-    "secondary_categories": ["agents"],
-    "tags": ["Hands-on testing", "AI agents", "Task completion"],
-    "authors": [{"name": "VMC Labs", "type": "Organization", "url": "https://vivamediacreative.com/labs/"}],
+    "secondary_categories": [
+      "agents"
+    ],
+    "tags": [
+      "Hands-on testing",
+      "AI agents",
+      "Task completion"
+    ],
+    "authors": [
+      {
+        "name": "VMC Labs",
+        "type": "Organization",
+        "url": "https://vivamediacreative.com/labs/"
+      }
+    ],
     "published": "2026-11-03",
     "revised": "2026-11-03",
     "seo_title": "ChatGPT Work vs Claude Cowork vs Manus Lite: 9 Tests | SXF",
     "description": "SXF tested ChatGPT Work, Claude Cowork and Manus Lite across CSV, Excel and web research tasks. Read all 9 results, our methodology and source evidence.",
     "canonical": "/research/ai-agent-hands-on-2026-11/",
     "methodology": "Matched workflows with one exploratory run per product and task.",
-    "primary_sources": [{"label": "Test 1 task fixture", "href": "/research/ai-agent-hands-on-2026-11/evidence/fixtures/test-01-tasks.csv"}],
-    "disclosures": ["The exploratory runs cannot establish repeatability or production reliability."],
-    "evidence": [{"label": "Run evidence and limitations", "href": "/research/ai-agent-hands-on-2026-11/#evidence"}],
-    "related": ["sxf-marketing-agent-benchmark-2026", "sxf-search-audit-2026"],
+    "primary_sources": [
+      {
+        "label": "Test 1 task fixture",
+        "href": "/research/ai-agent-hands-on-2026-11/evidence/fixtures/test-01-tasks.csv"
+      }
+    ],
+    "disclosures": [
+      "The exploratory runs cannot establish repeatability or production reliability."
+    ],
+    "evidence": [
+      {
+        "label": "Run evidence and limitations",
+        "href": "/research/ai-agent-hands-on-2026-11/#evidence"
+      }
+    ],
+    "related": [
+      "sxf-marketing-agent-benchmark-2026",
+      "sxf-search-audit-2026"
+    ],
     "status": "published"
   },
   {
     "id": "sxf-mai-dxo-analysis-2026",
     "slug": "microsoft-mai-dxo-ai-diagnosis-science",
-    "card_cover": {"src": "/assets/research/diagnosis-orchestration-cover.webp", "width": 720, "height": 360, "alt": "Illuminated glass decision tree illustrating diagnostic orchestration"},
+    "card_cover": {
+      "src": "/assets/research/diagnosis-orchestration-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Illuminated glass decision tree illustrating diagnostic orchestration"
+    },
     "title": "Microsoft MAI-DxO: How the AI Diagnosis Study Worked",
     "abstract": "An analysis of Microsoft’s diagnostic orchestration system examines the benchmark design, reported case accuracy and test costs, and where the study’s comparison with physicians applies.",
     "type": "Technical Case Study",
     "category": "applications",
-    "secondary_categories": ["architecture", "benchmarks"],
-    "tags": ["Clinical reasoning", "Model evaluation", "Orchestration"],
-    "authors": [{"name": "VMC Labs", "type": "Organization", "url": "https://vivamediacreative.com/labs/"}],
+    "secondary_categories": [
+      "architecture",
+      "benchmarks"
+    ],
+    "tags": [
+      "Clinical reasoning",
+      "Model evaluation",
+      "Orchestration"
+    ],
+    "authors": [
+      {
+        "name": "VMC Labs",
+        "type": "Organization",
+        "url": "https://vivamediacreative.com/labs/"
+      }
+    ],
     "published": "2026-11-02",
     "revised": "2026-11-02",
-    "cover": {"src": "/research/microsoft-mai-dxo-ai-diagnosis-science/images/mai-dxo-diagnostic-benchmark.svg", "width": 1600, "height": 900, "alt": "Reported diagnostic scores and test costs in the MAI-DxO benchmark"},
+    "cover": {
+      "src": "/research/microsoft-mai-dxo-ai-diagnosis-science/images/mai-dxo-diagnostic-benchmark.svg",
+      "width": 1600,
+      "height": 900,
+      "alt": "Reported diagnostic scores and test costs in the MAI-DxO benchmark"
+    },
     "seo_title": "Microsoft AI Diagnosis vs Doctors: MAI-DxO Study | SXF",
     "description": "Explore how MAI-DxO works, testing costs and the limits of the diagnostic benchmark comparison.",
     "canonical": "/research/microsoft-mai-dxo-ai-diagnosis-science/",
     "methodology": "Technical interpretation of published study design, experimental setup and reported findings.",
-    "primary_sources": [{"label": "Sequential diagnosis with language models (Science)", "href": "https://doi.org/10.1126/science.aeh7930"}, {"label": "Microsoft sequential diagnosis benchmark", "href": "https://microsoft.github.io/sdbench/"}],
-    "disclosures": ["Analysis of third-party research. The published results are tied to the study’s specific case set and protocol."],
-    "related": ["sxf-coding-agent-architecture-2026"],
+    "primary_sources": [
+      {
+        "label": "Sequential diagnosis with language models (Science)",
+        "href": "https://doi.org/10.1126/science.aeh7930"
+      },
+      {
+        "label": "Microsoft sequential diagnosis benchmark",
+        "href": "https://microsoft.github.io/sdbench/"
+      }
+    ],
+    "disclosures": [
+      "Analysis of third-party research. The published results are tied to the study’s specific case set and protocol."
+    ],
+    "related": [
+      "sxf-coding-agent-architecture-2026"
+    ],
     "status": "published"
   },
   {
     "id": "sxf-coding-agent-architecture-2026",
     "slug": "ai-coding-agent-architecture",
-    "card_cover": {"src": "/assets/research/coding-agent-modules-cover.webp", "width": 720, "height": 360, "alt": "Modular circuit board illustrating connected coding agent tools"},
+    "card_cover": {
+      "src": "/assets/research/coding-agent-modules-cover.webp",
+      "width": 720,
+      "height": 360,
+      "alt": "Modular circuit board illustrating connected coding agent tools"
+    },
     "title": "AI Coding Agent Architecture: Tools, Subagents & MCP",
     "abstract": "An architecture analysis maps how coding agents use tools, subagents and the Model Context Protocol, with reference patterns for orchestration, evaluation and failure handling.",
     "type": "Architecture Analysis",
     "category": "architecture",
-    "secondary_categories": ["agents"],
-    "tags": ["MCP", "System architecture", "Orchestration"],
-    "authors": [{"name": "VMC Labs", "type": "Organization", "url": "https://vivamediacreative.com/labs/"}],
+    "secondary_categories": [
+      "agents"
+    ],
+    "tags": [
+      "MCP",
+      "System architecture",
+      "Orchestration"
+    ],
+    "authors": [
+      {
+        "name": "VMC Labs",
+        "type": "Organization",
+        "url": "https://vivamediacreative.com/labs/"
+      }
+    ],
     "published": "2026-10-10",
     "revised": "2026-10-10",
-    "cover": {"src": "/research/ai-coding-agent-architecture/images/ai-coding-agent-architecture.svg", "width": 1200, "height": 630, "alt": "System architecture map for coding agents and tool calls"},
+    "cover": {
+      "src": "/research/ai-coding-agent-architecture/images/ai-coding-agent-architecture.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "System architecture map for coding agents and tool calls"
+    },
     "seo_title": "AI Coding Agent Architecture: Tools vs Subagents | SXF / AI",
     "description": "A technical analysis of coding agent tools, functions, subagents, plugins and the Model Context Protocol.",
     "canonical": "/research/ai-coding-agent-architecture/",
     "methodology": "Source-backed comparison of component roles, architecture patterns and failure modes.",
-    "primary_sources": [{"label": "Model Context Protocol tool specification", "href": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"}, {"label": "GitHub Copilot custom agent configuration", "href": "https://docs.github.com/en/copilot/reference/custom-agents-configuration"}],
-    "disclosures": ["Architecture analysis and reference patterns, with scope documented in the article."],
+    "primary_sources": [
+      {
+        "label": "Model Context Protocol tool specification",
+        "href": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+      },
+      {
+        "label": "GitHub Copilot custom agent configuration",
+        "href": "https://docs.github.com/en/copilot/reference/custom-agents-configuration"
+      }
+    ],
+    "disclosures": [
+      "Architecture analysis and reference patterns, with scope documented in the article."
+    ],
     "method_url": "/research/ai-coding-agent-architecture/#method",
-    "related": ["sxf-agent-lab-2026"],
+    "related": [
+      "sxf-agent-lab-2026"
+    ],
     "status": "published"
+  },
+  {
+    "id": "sxf-gemini-transcribe-2026",
+    "slug": "gemini-transcribe-benchmark",
+    "status": "published",
+    "title": "Gemini Transcribe 1 vs. Gemini Transcribe Live 1: Independent Speech-to-Text Benchmark",
+    "abstract": "SXF original paired API experiment: 240 final transcripts across 120 English speech conditions, word error rates, reader-cluster uncertainty, latency, matched noise and an exploratory accent diagnostic. Includes reproducible data and code.",
+    "type": "Original Research",
+    "category": "benchmarks",
+    "secondary_categories": [],
+    "tags": [
+      "Speech-to-text",
+      "Gemini Transcribe",
+      "Word error rate",
+      "Streaming latency"
+    ],
+    "authors": [
+      {
+        "name": "SXF / AI Research",
+        "type": "Organization",
+        "url": "/about/"
+      }
+    ],
+    "published": "2026-12-12",
+    "revised": "2026-12-12",
+    "cover": {
+      "src": "/research/gemini-transcribe-benchmark/images/accuracy.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "SXF measured Gemini Transcribe 1 and Live 1 word error rates on 100 paired LibriSpeech clips"
+    },
+    "seo_title": "Gemini Transcribe 1 vs. Live 1: Accuracy & Latency Benchmark",
+    "description": "SXF independent Gemini Transcribe benchmark: 240 transcripts, word error rates, streaming latency, paired noise tests, English accents and reproducible data.",
+    "canonical": "/research/gemini-transcribe-benchmark/",
+    "methodology": "Paired English read-speech API evaluation; primary word-level Levenshtein scores; reader-cluster bootstrap; matched synthetic noise and separate VCTK diagnostic.",
+    "primary_sources": [
+      {
+        "label": "Google DeepMind model card",
+        "href": "https://deepmind.google/models/model-cards/gemini-transcribe-1/"
+      },
+      {
+        "label": "LibriSpeech",
+        "href": "https://www.openslr.org/12/"
+      },
+      {
+        "label": "CSTR VCTK Corpus",
+        "href": "https://doi.org/10.7488/ds/2645"
+      }
+    ],
+    "disclosures": [
+      "Original independent experiment; not peer reviewed. Three completed accuracy and latency groups analyzed."
+    ],
+    "related": [
+      "sxf-voice-benchmarks-2026"
+    ],
+    "reading_minutes": 12,
+    "method_url": "/research/gemini-transcribe-benchmark/#method",
+    "evidence": [
+      {
+        "label": "Paired results JSON",
+        "href": "/research/gemini-transcribe-benchmark/data/results.json"
+      },
+      {
+        "label": "Results CSV",
+        "href": "/research/gemini-transcribe-benchmark/data/results.csv"
+      },
+      {
+        "label": "Reproducible analysis",
+        "href": "/research/gemini-transcribe-benchmark/data/analyze.py"
+      }
+    ]
   }
 ]

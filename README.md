@@ -101,3 +101,7 @@ intro and Top 5 heading when preparing the dated archive, preserving all five
 reports and the existing archive layout. Never overwrite prior archived issues.
 Run `python tests/test_brief_archive_seo.py` before publishing; for a daily rollover
 also run `python tests/test_brief_archive_seo.py --base-ref <previous-commit>`.
+
+### Original Gemini speech-to-text benchmark
+
+[Gemini Transcribe 1 vs. Gemini Transcribe Live 1](https://sxf.si/research/gemini-transcribe-benchmark/) — 240 evaluated transcripts, 120 paired audio conditions, WER, latency and noise robustness. [Results JSON](research/gemini-transcribe-benchmark/data/results.json) · [CSV](research/gemini-transcribe-benchmark/data/results.csv) · [Reproduce the analysis](research/gemini-transcribe-benchmark/data/analyze.py).
