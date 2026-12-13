@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/": {
+        "source": "Google AI",
+        "title": "New updates to SynthID Detector",
+        "status": "accept",
+        "category": "Tools",
+        "rationale": "Owner-directed primary-source review of SynthID, C2PA and image verification API limitations",
+    },
     "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/": {
         "source": "Google AI",
         "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",

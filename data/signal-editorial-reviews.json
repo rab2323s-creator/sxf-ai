@@ -12115,6 +12115,280 @@
         "alt": "SXF workflow diagram showing Google Search, AI Mode and Lens as entry points for Nano Banana 3 image creation and editing, followed by human verification.",
         "caption": "Original SXF conceptual diagram, not a screenshot or measured performance result."
       }
+    },
+    "google-synthid-detector-c2pa-verify-ai-api": {
+      "reviewed_at": "2026-12-13",
+      "sxf_published_at": "2026-12-13",
+      "seo_title": "Google SynthID Detector: C2PA & Verify AI API",
+      "h1": "Google SynthID Detector: C2PA Checks and Verify AI API Explained",
+      "meta_description": "Learn what Google SynthID Detector checks, how C2PA differs from watermarks, and how the Verify AI API works for images, including access and limits.",
+      "source_name": "Google AI",
+      "primary_source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+        "https://deepmind.google/models/synthid/",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/",
+        "https://c2pa.org/",
+        "https://support.google.com/gemini/answer/16722517?hl=en"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "On December 10, 2026, Google added C2PA provenance checks to SynthID Detector for images, video and audio and announced general availability of its Verify AI image API. SXF explains the three distinct evidence signals, documented access restrictions, and how to interpret uncertain results.",
+      "keywords": [
+        "SynthID Detector",
+        "Google SynthID",
+        "C2PA Content Credentials",
+        "Verify AI API",
+        "AI image detection",
+        "AI media provenance"
+      ],
+      "longtail_keywords": [
+        "Google SynthID Detector C2PA checks",
+        "how to check AI generated images with SynthID",
+        "Google Verify AI API access and limits",
+        "SynthID vs C2PA Content Credentials",
+        "does no SynthID watermark mean a photo is real"
+      ],
+      "search_intent": "Informational and technical: understand the updated detector, distinguish watermark evidence from signed provenance, and evaluate the separate image API.",
+      "search_questions": [
+        "What does Google SynthID Detector check?",
+        "How is SynthID different from C2PA?",
+        "Can Verify AI detect images from other generators?",
+        "Is Verify AI API available without approval?",
+        "Does a negative result prove that a photo is real?"
+      ],
+      "editorial": {
+        "what_changed": "The public detector now checks signed content provenance as well as compatible watermarks; Google Cloud announced a separate image verification API as generally available.",
+        "why_it_matters": "Different evidence channels answer different questions. Combining them can make verification more useful, but a missing or contradictory signal still requires careful interpretation.",
+        "what_to_verify": "Keep the original file, inspect the signer and recorded edits, confirm API access and limits, and route inconclusive or high-stakes cases to human review."
+      },
+      "evidence": [
+        {
+          "label": "December update",
+          "fact": "Google announced the additional C2PA checks on December 10, 2026, for images, video and audio submitted to SynthID Detector.",
+          "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+        },
+        {
+          "label": "Prior detector",
+          "fact": "Google had announced broader public access to the watermark detector on October 7, 2026. December adds provenance checks rather than creating the first public detector.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/"
+        },
+        {
+          "label": "Watermark scope",
+          "fact": "SynthID detects compatible embedded signals from Google and participating providers; it is not evidence that every AI generator embeds a detectable watermark.",
+          "source": "https://deepmind.google/models/synthid/"
+        },
+        {
+          "label": "Signed provenance",
+          "fact": "C2PA is an open standard for communicating digital asset origin and edits. The signer and asserted history matter independently of whether AI was used.",
+          "source": "https://c2pa.org/"
+        },
+        {
+          "label": "API availability",
+          "fact": "The December announcement describes Verify AI as generally available for images; the Cloud documentation updated December 11 still requires an approved allowlist application.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        },
+        {
+          "label": "Input limits",
+          "fact": "The API accepts JPEG, PNG and WebP image inputs, with a maximum decoded inline payload of 20 MiB.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        },
+        {
+          "label": "Default quota",
+          "fact": "The documented default project rate is 600 requests per minute, subject to quota and backend availability.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        },
+        {
+          "label": "Data location",
+          "fact": "The documented API uses a global endpoint without a data residency guarantee. Google says submitted media is processed in memory and not retained or used for training.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        },
+        {
+          "label": "Response",
+          "fact": "The image API returns a categorical likelihood assessment, C2PA results, a detection model version and a response identifier.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        },
+        {
+          "label": "Negative result",
+          "fact": "Google cautions that missing provenance or a low detection level cannot establish human creation.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai"
+        }
+      ],
+      "limitations": "This is a secondary analysis of the December announcement and documentation, not an SXF detection experiment. No independent false-positive or false-negative rate is asserted; categorical outputs are not calibrated probabilities. API access was not tested, pricing was not verified, and the public detector interface was not exercised. A valid signature does not establish that the scene itself is factual.",
+      "analysis": [
+        {
+          "heading": "What changed on December 10, and what did not?",
+          "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+          "paragraphs": [
+            "The October launch expanded access to the public watermark checker. December adds the ability to inspect signed provenance for the three supported media categories. These are complementary checks: a watermark is a mark carried by the media, while a credential records assertions about its origin and processing.",
+            "The December announcement also introduces broader image analysis for developers through Google Cloud. Do not equate the public detector with the API: the announcement covers images, video and audio on the public service but describes the Cloud API as an image product. The separate Nano Banana 3 in Google Search article concerns creation rather than provenance."
+          ],
+          "inline_links": [
+            {
+              "text": "Nano Banana 3 in Google Search",
+              "url": "/signals/nano-banana-3-google-search/"
+            }
+          ]
+        },
+        {
+          "heading": "SynthID vs C2PA vs statistical image detection",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+          "paragraphs": [
+            "A compatible watermark can provide evidence of participation by a generator that embedded the signal. C2PA provides a cryptographically verifiable record of assertions and edits where available. Statistical detection instead evaluates characteristics of the visual data, so it can return a signal even when a file contains no usable credential.",
+            "The signals are not interchangeable. An authenticated credential can describe a camera photo, a synthetic image or a mixed workflow. An image detector can produce ambiguous results on human-made digital art. A negative watermark check cannot clear content from a generator that does not use a compatible watermark. The AI image generator comparison helps explain why generator capabilities vary."
+          ],
+          "inline_links": [
+            {
+              "text": "AI image generator comparison",
+              "url": "/guides/best-ai-image-generators/"
+            }
+          ]
+        },
+        {
+          "heading": "How to use SynthID Detector without overinterpreting it",
+          "source": "https://support.google.com/gemini/answer/16722517?hl=en",
+          "paragraphs": [
+            "Open the official SynthID Detector linked in Google's announcement and submit the original image, video or audio file that you are authorized to upload. Read the watermark finding and any available Content Credentials as separate observations. If the file came from a social platform, obtain the source file before drawing a conclusion.",
+            "When credentials are present, examine the recorded creation method and edits. If no credential is found, the file may simply lack metadata or have passed through a service that removed it. A negative detector result should remain an unknown, not a claim that the uploader is truthful. Independent confirmation is still necessary when the underlying event matters."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "Verify AI API access, formats, privacy and throughput",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+          "paragraphs": [
+            "The Cloud documentation specifies JPEG, PNG and WebP, up to 20 MiB of decoded inline image data and a default quota of 600 requests per minute per project. That ceiling corresponds to ten requests per second on average or 36,000 per hour if sustained, not a throughput or latency commitment. Retry transient failures with bounded exponential backoff and queue work rather than treating an API error as a negative verdict.",
+            "Although the announcement calls the image API generally available, the current technical instructions explicitly require access approval. Confirm eligibility and billing before committing to a deployment; SXF did not establish a per-image price. The global endpoint also lacks a data residency guarantee even though Google describes memory-only processing without training use. An organization with residency constraints should review that distinction before uploading content."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "SXF Analysis: separate classification from editorial verification",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+          "paragraphs": [
+            "For a newsroom or moderation team, retain a three-part evidence record: watermark observation when available, signed provenance outcome and the image API's categorical likelihood. Store the file hash, provider model version and response identifier alongside the editorial decision. An error, unsupported format, missing credential or conflicting signal should be represented explicitly rather than converted to a binary real/fake field.",
+            "A valid credential with an AI creation assertion supports a disclosure label; a low statistical signal plus a missing credential is inconclusive. An invalid signature warrants provenance review, not an automatic accusation against the creator. Even a verified camera record does not establish that the subject, caption or depicted event is truthful. The matrix below is SXF's conservative decision framework, not a measured accuracy table."
+          ],
+          "inline_links": []
+        },
+        {
+          "heading": "A practical evaluation plan for publishers and marketplaces",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+          "paragraphs": [
+            "Build an authorized, labeled validation collection with original camera images, known synthetic exports, edited photographs and human-created digital illustrations. Include normal distribution formats and known provenance states. Predefine ground truth and report false positives, false negatives, inconclusive outcomes, latency and the percentage escalated to human review separately. Do not optimize against detection boundaries or use the service to develop evasion techniques.",
+            "Use a separate test collection after policy changes and check the documented acceptable-use restrictions. Keep a manual review path for high-impact decisions and evaluate performance by content class rather than a single aggregate accuracy. The AI image upscaling and fidelity guide explains why a visually convincing transformation may still alter original detail. SXF has not executed this proposed validation plan."
+          ],
+          "inline_links": [
+            {
+              "text": "AI image upscaling and fidelity",
+              "url": "/guides/best-ai-image-upscalers/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Nano Banana 3 in Google Search",
+          "url": "/signals/nano-banana-3-google-search/",
+          "description": "Understand the image creation and editing workflow that precedes verification."
+        },
+        {
+          "title": "AI image generator comparison",
+          "url": "/guides/best-ai-image-generators/",
+          "description": "Compare image generation platforms and their documented capabilities."
+        },
+        {
+          "title": "AI image upscaling and fidelity",
+          "url": "/guides/best-ai-image-upscalers/",
+          "description": "Understand how image processing can change the underlying visual evidence."
+        }
+      ],
+      "reader_checklist": [
+        "Use the original file and check that you have permission to submit it.",
+        "Distinguish watermark status, credential validity, claimed creation history and statistical likelihood.",
+        "For Cloud API use, confirm allowlist approval, price, supported format and global endpoint requirements.",
+        "Retain verification results, detector version and an explicit inconclusive state.",
+        "Escalate conflicting results or consequential decisions for human review.",
+        "Verify the claimed event, caption or identity through independent evidence."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / MEDIA EVIDENCE DECISION MATRIX",
+        "source": "https://docs.cloud.google.com/gemini/platform/models/safety/verify-ai",
+        "heading": "How to interpret combined image verification evidence",
+        "intro": "Illustrative SXF policy examples, based on the documented image API and the separate public detector. These are decision rules, not test results or guaranteed classifications.",
+        "columns": [
+          "Evidence pattern",
+          "What it supports",
+          "SXF recommended action"
+        ],
+        "rows": [
+          [
+            "Compatible watermark found",
+            "Evidence of a compatible marking system",
+            "Check provider and recorded edits; disclose AI involvement where supported"
+          ],
+          [
+            "Valid credential asserting generative creation",
+            "Signed assertion of AI creation or editing",
+            "Inspect signer and asserted history; label appropriately"
+          ],
+          [
+            "High statistical likelihood; no credentials",
+            "Suspicion of synthetic media without signed history",
+            "Review original and context before consequential action"
+          ],
+          [
+            "Low likelihood; no watermark or credentials",
+            "No positive result from these checks",
+            "Keep provenance unknown; do not certify human creation"
+          ],
+          [
+            "Valid credential asserting physical capture",
+            "Recorded capture history, not scene truth",
+            "Review trust chain, edits and independent context"
+          ],
+          [
+            "Invalid credential or conflicting signals",
+            "Untrusted or inconsistent provenance",
+            "Escalate to human review; avoid definitive accusation"
+          ]
+        ],
+        "note": "The API likelihood and public watermark result are separate observations. These proposed responses are deliberately conservative and should be validated for the particular workflow.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "SynthID Detector and Verify AI FAQ",
+      "faq": [
+        {
+          "question": "Can SynthID Detector identify every AI image?",
+          "answer": "No. Its watermark check depends on compatible embedded signals. Additional C2PA checks provide provenance when usable credentials are present."
+        },
+        {
+          "question": "Does C2PA prove a picture is real?",
+          "answer": "No. Valid credentials authenticate signed assertions about origin and edits; they do not prove that the scene or accompanying caption is factual."
+        },
+        {
+          "question": "Is Google Verify AI API open to everyone?",
+          "answer": "Google announced general availability for images on December 10, but its December 11 documentation still requires approved allowlist access."
+        },
+        {
+          "question": "Can Verify AI API check videos or audio?",
+          "answer": "The announced API and current documentation specify images. The separate public SynthID Detector accepts images, video and audio."
+        },
+        {
+          "question": "How much does Verify AI API cost?",
+          "answer": "SXF did not verify a published per-image rate. Check current Cloud pricing and account terms before deployment."
+        },
+        {
+          "question": "Does a negative result prove that no AI was used?",
+          "answer": "No. It means the relevant evidence was not detected or was weak, not that human origin has been established."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/google-synthid-detector-c2pa-verify-ai-api.svg",
+        "alt": "SXF conceptual diagram separating compatible SynthID watermarks, signed C2PA provenance and Verify AI statistical image signals before human review.",
+        "caption": "Original SXF evidence-flow illustration; not a screenshot or measured detector result."
+      }
     }
   }
 }

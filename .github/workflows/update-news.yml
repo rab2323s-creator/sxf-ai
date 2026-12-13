@@ -66,6 +66,7 @@ jobs:
           python tests/test_microsoft_neuralese_signal.py
           python tests/test_copilot_programmatic_tool_calling.py
           python tests/test_nano_banana_3_google_search.py
+          python tests/test_synthid_detector.py
           python tests/test_anthropic_risk_report_model_7.py
           python tests/test_neuralese_research.py
       - name: Editorial news relevance and importance tests
@@ -255,6 +256,7 @@ jobs:
           python tests/test_dec10_editorial_launches.py --post-build
           python tests/test_microsoft_neuralese_signal.py --post-build
           python tests/test_copilot_programmatic_tool_calling.py --post-build
+          python tests/test_synthid_detector.py --post-build
           python tests/test_anthropic_risk_report_model_7.py --post-build
           python tests/test_neuralese_research.py --post-build
           python tests/test_featured_daily_brief.py --post-build
