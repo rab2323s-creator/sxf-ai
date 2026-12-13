@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:46:57.863538Z",
+  "updated_at": "2026-12-13T23:29:12.724742Z",
   "items": [
     {
       "title": "Programmatic tool calling in GitHub Copilot",
@@ -13,6 +13,19 @@
         "GitHub Copilot"
       ],
       "signal_score": 38
+    },
+    {
+      "title": "New updates to SynthID Detector",
+      "summary": "On December 10, 2026, Google added C2PA provenance checks to SynthID Detector for images, video and audio and announced general availability of its Verify AI image API. SXF explains the three distinct evidence signals, documented access restrictions, and how to interpret uncertain results.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "signal_url": "https://sxf.si/signals/google-synthid-detector-c2pa-verify-ai-api/",
+      "source": "Google AI",
+      "published": "2026-12-10T17:00:00Z",
+      "category": "Tools",
+      "tags": [
+        "Google AI"
+      ],
+      "signal_score": 28
     },
     {
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -152,7 +165,7 @@
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
       "OpenAI": 185,
-      "Google AI": 31,
+      "Google AI": 32,
       "Hugging Face": 75,
       "GitHub": 114,
       "Google Research": 19,
@@ -163,7 +176,7 @@
     },
     "current_counts": {
       "OpenAI": 1,
-      "Google AI": 1,
+      "Google AI": 2,
       "Hugging Face": 4,
       "GitHub": 2,
       "Google Research": 1,
@@ -193,7 +206,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "Google AI": {
@@ -209,14 +222,14 @@
         "age_rejection_count": 0,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 1,
+        "publish_count": 2,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "Hugging Face": {
@@ -239,7 +252,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "GitHub": {
@@ -262,7 +275,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "Google Research": {
@@ -285,7 +298,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "Anthropic": {
@@ -308,7 +321,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -333,7 +346,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "xAI": {
@@ -356,7 +369,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       },
       "Microsoft": {
@@ -379,7 +392,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T21:46:29.316108Z",
+        "last_successful_fetch": "2026-12-13T23:28:32.361072Z",
         "errors": []
       }
     },
