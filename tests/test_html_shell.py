@@ -32,6 +32,24 @@ def main():
     assert footer.count('https://www.facebook.com/sxf.si') == 1
     assert page_footer(home=True).count('https://www.facebook.com/sxf.si') == 1
     assert 'aria-label="SXF / AI on Facebook"' in footer
+    linkedin = "https://www.linkedin.com/showcase/sxf-ai/"
+    facebook = "https://www.facebook.com/sxf.si"
+    assert footer.count('href="' + linkedin + '"') == 1
+    assert page_footer(home=True).count('href="' + linkedin + '"') == 1
+    assert 'aria-label="SXF / AI on LinkedIn"' in footer
+    root = Path(__file__).resolve().parents[1]
+    for route in ("index.html", "about/index.html"):
+        html = (root / route).read_text(encoding="utf-8")
+        footer_html = html.split('<footer class="footer shell">', 1)[1].split("</footer>", 1)[0]
+        assert footer_html.count('href="' + linkedin + '"') == 1
+        assert footer_html.count('href="' + facebook + '"') == 1
+        schema_block = re.search(r'<script type="application/ld\+json">(.+?)</script>', html, re.S)
+        graph = json.loads(schema_block.group(1))["@graph"]
+        for identity in ("https://sxf.si/#publisher", "https://sxf.si/#website"):
+            node = next(n for n in graph if n.get("@id") == identity)
+            assert node["sameAs"] == [facebook, linkedin]
+        if route == "about/index.html":
+            assert html.count('href="' + linkedin + '"') == 2
     assert '<footer class="footer shell">' in footer
     assert update_news.page_footer() == footer
 
