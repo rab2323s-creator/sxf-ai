@@ -90,7 +90,11 @@ def test_viewports(server):
             print(f"PASS: {name} viewport={width} no horizontal overflow, clear cards/navigation, compact hero, working details and anchors")
             page.close()
         test_case_studies(browser, server.server_port)
-        test_hermoso(browser, server.server_port)
+        test_monographs(browser, server.server_port, "hermoso", "hermoso-agentic-marketing",
+                         (("study", "", 19), ("analysis", "analysis/", 7), ("interview", "interview/", 5)))
+        test_monographs(browser, server.server_port, "emagi", "emagi-digital-employees",
+                         (("study", "", 25), ("analysis", "analysis/", 9), ("interview", "interview/", 9),
+                          ("evidence", "evidence/", 5)))
         browser.close()
 
 
@@ -130,19 +134,21 @@ def test_case_studies(browser, port):
     no_js.close()
 
 
-def test_hermoso(browser, port):
-    series = "/research/case-studies/hermoso-agentic-marketing/"
-    for name, suffix, chapters in (("study", "", 19), ("analysis", "analysis/", 7),
-                                   ("interview", "interview/", 5)):
-        url = f"http://127.0.0.1:{port}{series}{suffix}"
-        for device, width, height in (("desktop", 1440, 1000), ("tablet", 768, 1024), ("mobile", 390, 844)):
+def test_monographs(browser, port, key, slug, publications):
+    for name, suffix, chapters in publications:
+        url = f"http://127.0.0.1:{port}/research/case-studies/{slug}/{suffix}"
+        for device, width, height in (("desktop", 1440, 1000), ("tablet", 768, 1024),
+                                      ("mobile", 390, 844), ("narrow", 320, 780)):
             page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
             page.goto(url)
             assert page.locator("h1").count() == 1
             assert page.locator(".paper-chapter").count() == chapters
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if device in {"desktop", "mobile"}:
-                page.screenshot(path=str(ROOT / f"research-hermoso-{name}-{device}-test.png"))
+                page.screenshot(path=str(ROOT / f"research-{key}-{name}-{device}-test.png"))
+            if key == "emagi":
+                assert page.locator(".paper-series a").count() == 4
+                assert page.locator(".paper-download").is_visible()
             drawer = page.locator(".paper-mobile-toc")
             if drawer.is_visible():
                 drawer.locator("summary").click()

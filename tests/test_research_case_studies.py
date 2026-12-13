@@ -1,6 +1,7 @@
 """Regression checks for the static research catalog and its publishing boundary."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -42,7 +43,12 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + HUB])
         self.assertEqual(sum(name == "h1" for name, _ in doc.tags), 1)
         self.assertIn("AI Industry Research &amp; Expert Interviews", html)
-        self.assertNotIn("publication-index.json", html)
+        publications = load_catalog(ROOT)
+        if len(publications) > PAGE_SIZE:
+            self.assertIn("publication-index.json", html)
+            self.assertEqual(len(json.loads((page.parent / "publication-index.json").read_text())), len(publications))
+        else:
+            self.assertNotIn("publication-index.json", html)
         schema = json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
         graph = schema["@graph"]
         self.assertEqual({node["@type"] for node in graph}, {"BreadcrumbList", "CollectionPage", "ItemList"})
@@ -117,11 +123,40 @@ class ResearchCaseStudiesTest(unittest.TestCase):
                         self.assertTrue(any(attrs.get("id") == parsed.fragment for _, attrs in Document(target).tags), link)
 
         primary = catalog[key]
-        self.assertEqual(primary["featured"], 1)
+        self.assertEqual(primary["featured"], 2)
         pdf_url = primary["pdf"]
         self.assertTrue((ROOT / pdf_url.lstrip("/")).read_bytes().startswith(b"%PDF-"))
         self.assertIn(f'{pdf_url}\n  Link: <{BASE}{pdf_url}>; rel="canonical"\n  X-Robots-Tag: index, follow',
                       (ROOT / "_headers").read_text(encoding="utf-8"))
+
+    def test_emagi_publications(self):
+        key = "emagi-digital-employees"
+        catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
+        self.assertEqual(catalog[key]["featured"], 1)
+        headers = (ROOT / "_headers").read_text()
+        for suffix, tables, figures in (("", 14, 9), ("-analysis", 0, 2), ("-interview", 0, 0), ("-evidence", 2, 0)):
+            pub = catalog[key + suffix]
+            page = ROOT / pub["canonical"].strip("/") / "index.html"
+            html = page.read_text()
+            doc = Document(page)
+            self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + pub["canonical"]])
+            self.assertEqual(doc.values("a", "href", **{"class": "paper-download"}), [pub["pdf"]])
+            self.assertEqual(sum(name == "table" for name, _ in doc.tags), tables)
+            self.assertEqual(len(doc.values("a", "href", **{"class": "paper-figure-link"})), figures)
+            self.assertIn(f'{pub["pdf"]}\n  Link: <{BASE}{pub["pdf"]}>; rel="canonical"\n  X-Robots-Tag: index, follow', headers)
+            self.assertTrue((ROOT / pub["pdf"].lstrip("/")).read_bytes().startswith(b"%PDF-"))
+            self.assertNotIn("noindex", html)
+            self.assertIn("complimentary trial access and model resources", html)
+            for companion in ("", "-analysis", "-interview", "-evidence"):
+                self.assertIn(catalog[key + companion]["canonical"], doc.values("a", "href"))
+        # Fingerprint only the seven original Q&As. Editorial notes are outside the quoted record.
+        interview = (ROOT / "scripts/research_manuscripts" / f"{key}-interview.html").read_text()
+        quoted = interview.split('<h2 id="1-', 1)[1].split('<h2 id="closing-note', 1)[0]
+        self.assertEqual(quoted.count('class="paper-question"'), 7)
+        self.assertEqual(quoted.count("Mykola Kolomyts, Founder, EmAGI:"), 7)
+        self.assertEqual(hashlib.sha256(quoted.encode()).hexdigest(),
+                         "8479a86515e028c215324f0bb523a69ca65670effd68974c90b58226b624e9bf")
+        self.assertIn("www.mckinsey.com/", interview.split('<h2 id="closing-note', 1)[1])
 
     def test_scale_and_lifecycle(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -226,3 +226,31 @@
 .paper-prose :is(p, li) > a, .paper .case-meta a { text-decoration: underline; }
 .paper-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .paper-masthead:not(.has-cover) h1 { font-size: clamp(2.55rem, 6vw, 5.25rem); }
+
+/* Long source URLs, archive checksums and responsive research tables. */
+.paper-prose :is(p, li, code, figcaption, a), .paper-masthead h1 { overflow-wrap: anywhere; }
+.paper-prose code { font-size: .9em; }
+.paper-table { scrollbar-color: var(--paper-green) #182b36; }
+.paper-viewer figure { overflow-x: auto; }
+.paper-viewer figcaption { position: sticky; left: 0; }
+@media (max-width: 760px) {
+  .paper-viewer img { max-width: none; width: auto; min-width: min(45rem, 190vw); max-height: none; }
+  .paper-viewer figure { scrollbar-color: #84e6bb #182b36; }
+  .paper-figure-link span { font-size: .8rem; }
+  .paper-masthead h1, .paper-masthead:not(.has-cover) h1 { font-size: clamp(2.2rem, 9.8vw, 3.35rem); }
+  .paper .case-meta > span:first-child { text-wrap: balance; }
+  .paper-series ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem .5rem; }
+  .paper-series li:only-child { grid-column: 1 / -1; }
+  .paper-prose h2 { overflow-wrap: anywhere; }
+}
+@media (max-width: 550px) {
+  .paper-table::before {
+    content: "Scroll sideways to read all columns  →";
+    display: block;
+    position: sticky;
+    left: 0;
+    padding-bottom: .6rem;
+    color: var(--paper-muted);
+    font-size: .8rem;
+  }
+}

@@ -50,7 +50,8 @@
 
   const viewer = document.querySelector(".paper-viewer");
   if (typeof viewer.showModal === "function") {
-    const image = viewer.querySelector("img");
+    const image = new Image();
+    viewer.querySelector("figure").prepend(image);
     const caption = viewer.querySelector("figcaption");
     let opener;
     paper.addEventListener("click", event => {
@@ -62,6 +63,8 @@
       image.alt = link.querySelector("img").alt;
       caption.textContent = link.closest("figure").querySelector("figcaption")?.textContent || "";
       viewer.showModal();
+      viewer.scrollTop = 0;
+      image.parentElement.scrollLeft = 0;
     });
     viewer.addEventListener("close", () => opener?.focus());
   }
