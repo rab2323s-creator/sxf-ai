@@ -11833,6 +11833,288 @@
         "alt": "SXF diagram compares Anthropic's August and December 2026 classifications: alignment stays low while automated AI research risk changes from low to uncertain.",
         "caption": "SXF editorial diagram based on Anthropic's December 10 updates. Categories are qualitative, not numerical risk scores."
       }
+    },
+    "nano-banana-3-google-search": {
+      "reviewed_at": "2026-12-13",
+      "sxf_published_at": "2026-12-13",
+      "seo_title": "Nano Banana 3 in Google Search: How to Use It & Limits",
+      "h1": "Nano Banana 3 in Google Search: How to Create and Edit Images",
+      "meta_description": "Use Nano Banana 3 in Google Search, AI Mode and Lens. Check eligibility, editing steps, daily image limits and benchmarks versus Nano Banana 2.1.",
+      "source_name": "Google AI",
+      "primary_source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "sources": [
+        "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+        "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "https://support.google.com/websearch/answer/16649374",
+        "https://blog.google/products-and-platforms/products/search/nano-banana-search-lens/",
+        "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "On December 8, 2026, Google began rolling Nano Banana 3 out in Search for eligible signed-in adults. It lets people generate images from a request or revise a photo through Search, AI Mode or Lens. This guide focuses on the Search workflow, eligibility, quota checks and published model comparisons, rather than repeating the general model launch.",
+      "keywords": [
+        "Nano Banana 3 Google Search",
+        "Nano Banana 3 AI Mode",
+        "Nano Banana 3 Google Lens",
+        "how to use Nano Banana 3",
+        "Nano Banana 3 free",
+        "Nano Banana 3 vs Nano Banana 2.1"
+      ],
+      "longtail_keywords": [
+        "how to use Nano Banana 3 in Google Search",
+        "Nano Banana 3 Google Search image limits",
+        "Nano Banana 3 Google Lens image editing",
+        "Nano Banana 3 transparent background in Search",
+        "why is Nano Banana 3 not showing in Google Search",
+        "Nano Banana 3 vs Nano Banana 2.1 benchmarks"
+      ],
+      "search_intent": "Practical informational: create and edit images in Search, verify eligibility and limits, and understand the differences between Search, Gemini and model-level evaluations.",
+      "search_questions": [
+        "How do I use Nano Banana 3 in Google Search?",
+        "Is image generation free in Search?",
+        "How do I edit a photo in Lens?",
+        "Why is the Create option missing?",
+        "What changed compared with Nano Banana 2.1?"
+      ],
+      "editorial": {
+        "what_changed": "Google is replacing the image model behind the existing Search creation and editing workflow with Nano Banana 3.",
+        "why_it_matters": "Readers can iterate on a picture without leaving the search workflow, but controls and entitlements vary by product.",
+        "what_to_verify": "Check account eligibility, quota and export format; compare edited images with their originals and independently verify factual content."
+      },
+      "evidence": [
+        {
+          "label": "Search rollout",
+          "fact": "The December 8 announcement covers Search, AI Mode and Lens rather than only the Gemini app.",
+          "source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        },
+        {
+          "label": "Eligibility",
+          "fact": "Google limits this Search feature to signed-in adults in markets and languages where AI Mode is supported.",
+          "source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        },
+        {
+          "label": "Editing interface",
+          "fact": "Search accepts a description for creation, an uploaded image for editing, or a request through Lens.",
+          "source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        },
+        {
+          "label": "Earlier availability",
+          "fact": "Image editing with an earlier Nano Banana model was already introduced in Search and Lens; December 8 is a model upgrade, not the first image workflow.",
+          "source": "https://blog.google/products-and-platforms/products/search/nano-banana-search-lens/"
+        },
+        {
+          "label": "Model evaluations",
+          "fact": "DeepMind reports separate human preference and automated evaluations, including text, transparency and precision.",
+          "source": "https://deepmind.google/models/model-cards/nano-banana-3/"
+        },
+        {
+          "label": "Known limitations",
+          "fact": "DeepMind identifies issues including small text, inconsistent subjects, incomplete instruction following and spatial errors.",
+          "source": "https://deepmind.google/models/model-cards/nano-banana-3/"
+        },
+        {
+          "label": "Provenance",
+          "fact": "Google describes SynthID and C2PA provenance information for generated and edited outputs.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ],
+      "limitations": "SXF has not performed independent image-generation or account tests. The rollout may reach accounts at different times. Model-card comparisons are vendor-reported tests, not Search-specific success rates. Daily entitlements and export options may change; verify the current Search Help page and your own account. Do not infer Gemini or API controls from the model name.",
+      "analysis": [
+        {
+          "heading": "How to use Nano Banana 3 in Google Search",
+          "source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "paragraphs": [
+            "Start with a visual request in Google Search, such as a concept image for a small home office. For a revision, use the plus menu in Search or AI Mode to attach the source photo and describe the desired modification. In Lens, select Create when the option is available. If an AI Mode result offers follow-up editing, refine one element at a time instead of generating an unrelated scene.",
+            "A practical editing brief identifies the target, the intended change and what must remain intact. For instance: change the wall to muted blue, preserve the window and furniture positions, keep the same viewpoint and do not add objects. Compare the output with the original after every revision; a convincing image can still contain an unintended layout change."
+          ]
+        },
+        {
+          "heading": "Is it free, and why is Nano Banana 3 missing?",
+          "source": "https://support.google.com/websearch/answer/16649374",
+          "paragraphs": [
+            "Search Help describes daily usage ceilings that vary with Google AI subscriptions. These are product-level limits rather than a separate allocation reserved for Nano Banana 3. Check the current limits and eligibility for your country and account; the December rollout announcement does not set a new standalone per-image price for Search.",
+            "If the creation control is missing, verify sign-in, age, supported AI Mode location and language, account restrictions and remaining quota. Try AI Mode or Lens directly. A missing control can reflect rollout or account eligibility rather than a service outage. The product surface matters: a feature available in Gemini is not necessarily exposed in Search."
+          ]
+        },
+        {
+          "heading": "Nano Banana 3 vs Nano Banana 2.1 and GPT-Image-2.5",
+          "source": "https://deepmind.google/models/model-cards/nano-banana-3/",
+          "paragraphs": [
+            "DeepMind's model card compares thinking-mode Nano Banana 3 and 2.1 with GPT-Image-2.5 Sunburst. On its reported transparency metric, Nano Banana 3 rises from the earlier model's 0.429 to 0.930, a difference of 0.501. The precise editing metric rises from 0.701 to 0.824, a difference of 0.123. These are changes on the reported evaluation scales, not guaranteed percentages of successful Search edits.",
+            "The results also show trade-offs: stylization Elo falls from 1098 to 1040, and GPT-Image-2.5 Sunburst has a higher reported color-control Elo than Nano Banana 3. The tests combine automated scores with human preference Elo, so averaging the rows would be meaningless. Use the Nano Banana 2.1 comparison for context on the earlier release, and choose evaluation tasks that match your actual workflow."
+          ],
+          "inline_links": [
+            {
+              "text": "Nano Banana 2.1 comparison",
+              "url": "/compare/nano-banana-2-1-vs-nano-banana-pro/"
+            }
+          ]
+        },
+        {
+          "heading": "SXF Analysis: Search vs Gemini vs developer workflows",
+          "source": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+          "paragraphs": [
+            "The most useful decision is which product fits the task. Search is convenient for a quick visual explanation or a rough photo edit. Gemini offers a dedicated creation experience with controls described in its separate announcement. A developer integration is appropriate when repeatable processing and a documented API are essential. Do not infer support for a particular export type or exact editor control from a shared model name.",
+            "For a simple visual question, minimize the number of steps before you can inspect the result. For a production asset, measure review effort, the number of rejected edits and whether the downloaded file meets requirements. The AI image generator guide compares the wider landscape. The December 9 SXF Brief covers the broader model launch; this guide addresses the separate Search-specific workflow and evaluation."
+          ],
+          "inline_links": [
+            {
+              "text": "AI image generator guide",
+              "url": "/guides/best-ai-image-generators/"
+            },
+            {
+              "text": "December 9 SXF Brief",
+              "url": "/brief/2026-12-09/"
+            }
+          ]
+        },
+        {
+          "heading": "SXF Analysis: a five-point image-editing verification checklist",
+          "source": "https://deepmind.google/models/model-cards/nano-banana-3/",
+          "paragraphs": [
+            "Preserve the source photo, then rate each proposed output on target accuracy, unrelated-detail preservation, text legibility, factual plausibility and export suitability. Record each as pass, fail or not applicable. A visually attractive edit that changes the product silhouette or replaces a meaningful detail fails the brief. This proposed checklist is a reproducible evaluation method, not an independent benchmark result.",
+            "For a transparent asset, open the downloaded file over two contrasting background colors and inspect the edges. A rendered checkerboard is not an alpha channel. For scientific or explanatory diagrams, check labels and relationships using trusted sources. If precise text is essential, verify spelling at the final display size. Keep the unedited original and document the intended change."
+          ]
+        },
+        {
+          "heading": "What provenance can and cannot tell you",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "paragraphs": [
+            "Google's model launch describes provenance signals for AI-created and AI-edited images. Such signals can help identify an image's production history, but they do not prove that the represented event, object or assertion is real. Use the source image and separate corroborating evidence when accuracy matters.",
+            "Avoid uploading sensitive personal or commercial photos unless the applicable account terms and permissions are suitable. When moving a workflow between Search and Gemini, recheck the controls and output format instead of assuming they are identical. Treat visual plausibility as a starting point for human review, not a substitute for verification."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Best AI Image Generators",
+          "url": "/guides/best-ai-image-generators/",
+          "description": "Compare image generation workflows."
+        },
+        {
+          "title": "Nano Banana 2.1 vs Nano Banana Pro",
+          "url": "/compare/nano-banana-2-1-vs-nano-banana-pro/",
+          "description": "Review earlier model differences."
+        },
+        {
+          "title": "Nano Banana 2 vs Nano Banana 2.1",
+          "url": "/compare/nano-banana-2-vs-nano-banana-2-1/",
+          "description": "Understand the previous generation."
+        },
+        {
+          "title": "Nano Banana 2.1 model reference",
+          "url": "/models/gemini-nano-banana-2-1/",
+          "description": "Separate developer specifications from Search access."
+        },
+        {
+          "title": "December 9 SXF Brief",
+          "url": "/brief/2026-12-09/",
+          "description": "Read the broader December launch coverage."
+        },
+        {
+          "title": "Gemini 4 Hydrogen in Google Search",
+          "url": "/signals/google-search-gemini-4-hydrogen-upgrade/",
+          "description": "Explore the separate reasoning upgrade."
+        }
+      ],
+      "reader_checklist": [
+        "Check the account and market eligibility.",
+        "Keep the original file and state what must remain unchanged.",
+        "Try one targeted revision before requesting multiple changes.",
+        "Check small text, facts, edges and preserved details.",
+        "Inspect the downloaded format and current quota."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF / AI · MODEL EVALUATION",
+        "source": "https://deepmind.google/models/model-cards/nano-banana-3/",
+        "heading": "Nano Banana 3 vs 2.1 vs GPT-Image-2.5: selected model-card results",
+        "columns": [
+          "Metric",
+          "Nano Banana 3",
+          "Nano Banana 2.1",
+          "GPT-Image-2.5 Sunburst"
+        ],
+        "rows": [
+          [
+            "Transparency",
+            "0.930",
+            "0.429",
+            "0.922"
+          ],
+          [
+            "Text rendering",
+            "0.716",
+            "0.592",
+            "0.652"
+          ],
+          [
+            "World knowledge",
+            "0.776",
+            "0.600",
+            "0.738"
+          ],
+          [
+            "Precise edit",
+            "0.824",
+            "0.701",
+            "0.794"
+          ],
+          [
+            "Character consistency (Elo)",
+            "1053 ±14",
+            "960 ±20",
+            "1016 ±9"
+          ],
+          [
+            "Color control (Elo)",
+            "1033 ±20.5",
+            "879 ±14.5",
+            "1146 ±17"
+          ],
+          [
+            "Stylization (Elo)",
+            "1040 ±17.5",
+            "1098 ±13",
+            "970 ±11.5"
+          ]
+        ],
+        "intro": "Selected December 2026 results from DeepMind for the two Nano Banana thinking configurations and GPT-Image-2.5 Sunburst. Compare across each row, not between different metric types.",
+        "note": "Vendor-reported model results, not independent SXF tests or measurements of Search. Elo uncertainty is shown as published.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Nano Banana 3 in Google Search: questions and answers",
+      "faq": [
+        {
+          "question": "How do I create an image in Google Search?",
+          "answer": "Ask Search to create a visual, or use the Create option in Lens on an eligible account."
+        },
+        {
+          "question": "Can I edit an existing image?",
+          "answer": "Use the plus menu in Search or AI Mode to upload the image, then describe the desired edit."
+        },
+        {
+          "question": "Is Nano Banana 3 free in Search?",
+          "answer": "Eligible users may have access without a paid plan, subject to current Search image quotas. Check Google's Search Help for current limits."
+        },
+        {
+          "question": "Why can't I see the Create button?",
+          "answer": "Check sign-in, age, location, language, account restrictions, remaining quota and rollout status."
+        },
+        {
+          "question": "Does Search support transparent backgrounds?",
+          "answer": "Google's rollout announcement confirms transparency support. Verify the actual downloaded file and its edges."
+        },
+        {
+          "question": "Is Nano Banana 3 always better than 2.1?",
+          "answer": "No. DeepMind reports gains in several tasks but a lower stylization Elo for Nano Banana 3 than for 2.1."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/nano-banana-3-google-search.svg",
+        "alt": "SXF workflow diagram showing Google Search, AI Mode and Lens as entry points for Nano Banana 3 image creation and editing, followed by human verification.",
+        "caption": "Original SXF conceptual diagram, not a screenshot or measured performance result."
+      }
     }
   }
 }

@@ -6,6 +6,13 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/": {
+        "source": "Google AI",
+        "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+        "status": "accept",
+        "category": "Tools",
+        "rationale": "Owner-directed primary-source review of Nano Banana 3 Search availability, usage and published model comparisons",
+    },
     "https://www.anthropic.com/news/risk-report-updates": {
         "source": "Anthropic",
         "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
