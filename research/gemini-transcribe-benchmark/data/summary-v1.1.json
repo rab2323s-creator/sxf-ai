@@ -1,0 +1,33 @@
+{
+  "version": "1.1",
+  "paired_conditions": 130,
+  "final_transcripts": 260,
+  "distinct_utterances": 120,
+  "condition_audio_seconds": 1325.492875,
+  "workplace": {
+    "samples": 10,
+    "audio_seconds": 547.8335000000001,
+    "acoustic_words": 1272,
+    "canonical_words": 1101,
+    "entities": 46,
+    "normalized_agreement": 5,
+    "models": {
+      "offline": {
+        "acoustic_errors": 208,
+        "acoustic_wer": 0.16352201257861634,
+        "canonical_errors": 48,
+        "canonical_wer": 0.043596730245231606,
+        "exact": 31,
+        "exact_or_acoustic": 37
+      },
+      "live": {
+        "acoustic_errors": 208,
+        "acoustic_wer": 0.16352201257861634,
+        "canonical_errors": 45,
+        "canonical_wer": 0.04087193460490463,
+        "exact": 31,
+        "exact_or_acoustic": 36
+      }
+    }
+  }
+}
