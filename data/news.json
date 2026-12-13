@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T12:28:01.027897Z",
+  "updated_at": "2026-12-13T12:58:14.860312Z",
   "items": [
     {
       "title": "Programmatic tool calling in GitHub Copilot",
@@ -37,6 +37,20 @@
         "AI Agents"
       ],
       "signal_score": 59
+    },
+    {
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "summary": "On December 8, 2026, Google began rolling Nano Banana 3 out in Search for eligible signed-in adults. It lets people generate images from a request or revise a photo through Search, AI Mode or Lens. This guide focuses on the Search workflow, eligibility, quota checks and published model comparisons, rather than repeating the general model launch.",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
+      "source": "Google AI",
+      "published": "2026-12-08T17:00:00Z",
+      "category": "Tools",
+      "tags": [
+        "Multimodal AI",
+        "Google AI"
+      ],
+      "signal_score": 42
     },
     {
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -138,7 +152,7 @@
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
       "OpenAI": 185,
-      "Google AI": 30,
+      "Google AI": 31,
       "Hugging Face": 75,
       "GitHub": 114,
       "Google Research": 19,
@@ -149,7 +163,7 @@
     },
     "current_counts": {
       "OpenAI": 1,
-      "Google AI": 0,
+      "Google AI": 1,
       "Hugging Face": 4,
       "GitHub": 2,
       "Google Research": 1,
@@ -179,7 +193,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "Google AI": {
@@ -195,14 +209,14 @@
         "age_rejection_count": 0,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 0,
+        "publish_count": 1,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "Hugging Face": {
@@ -225,7 +239,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "GitHub": {
@@ -248,7 +262,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "Google Research": {
@@ -271,7 +285,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "Anthropic": {
@@ -294,7 +308,7 @@
         "adapter_invalid_count": 9,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -319,7 +333,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "xAI": {
@@ -342,7 +356,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       },
       "Microsoft": {
@@ -365,7 +379,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-13T12:27:17.669745Z",
+        "last_successful_fetch": "2026-12-13T12:57:33.570023Z",
         "errors": []
       }
     },

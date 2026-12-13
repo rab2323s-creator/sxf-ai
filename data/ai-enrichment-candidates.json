@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "f1c3ac1a77494872d4b15e43d88eb3b2412b088a217e2f09a44556c7646c1716",
-  "candidate_count": 5,
+  "snapshot_hash": "322bf484522d6b0fb2853a2be8184801b404571fe1e33917b5358d729f76ddd0",
+  "candidate_count": 6,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -306,6 +306,80 @@
     },
     {
       "rank": 5,
+      "signal_slug": "nano-banana-3-google-search",
+      "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "source": "Google AI",
+      "category": "Tools",
+      "published": "2026-12-08T17:00:00Z",
+      "priority_score": 112,
+      "evidence_hash": "ffa3968b0c4341d772e56f2ebb36d98337a24b54861ae0a39150915116a46ebb",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
+          "source": "Google AI",
+          "published": "2026-12-08T17:00:00Z",
+          "category": "Tools",
+          "tags": [
+            "Multimodal AI",
+            "Google AI"
+          ],
+          "summary": "On December 8, 2026, Google began rolling Nano Banana 3 out in Search for eligible signed-in adults. It lets people generate images from a request or revise a photo through Search, AI Mode or Lens. This guide focuses on the Search workflow, eligibility, quota checks and published model comparisons, rather than repeating the general model launch.",
+          "signal_score": 42,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 6,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",
