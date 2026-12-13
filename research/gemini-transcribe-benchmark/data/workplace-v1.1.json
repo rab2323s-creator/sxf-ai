@@ -1,0 +1,1503 @@
+{
+  "schema": "sxf-workplace-v1.1",
+  "source": "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
+  "source_license": "VOICECODEBENCH-LICENSE.txt",
+  "source_copyright": "Copyright (c) 2026 BeSimple AI",
+  "authors": [
+    "Rabeh Abou Ghazy",
+    "SXF / AI Research Team"
+  ],
+  "models": [
+    "gemini-transcribe-1",
+    "gemini-transcribe-live-1"
+  ],
+  "api_version": "v1beta",
+  "source_challenge_sha256": "b9baff81744189638337f2d22ccca4484bf3a290244332462b5908053529cda0",
+  "method": "Curated ten-clip extension; raw service payloads, response IDs, streaming events and attempt logs excluded. Acoustic and canonical WER use the v1.0 tokenizer; case-sensitive substring and acoustic token-sequence diagnostics are not official VoiceCodeBench metrics. No audio redistribution.",
+  "rows": [
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 45,
+      "id": "technical_it_dev_001",
+      "speaker_id": "speaker_d5236ff73943",
+      "domain": "technical_it_dev",
+      "reference": "Run npm run deploy double dash target staging first, please, and do it from the clean checkout before anyone retries the release job. I need the preview only, so add double dash plan, not dash p and do not promote the artifact yet. The failure started right after v3 dot 1 dot 9 went up, and staging is showing the old bundle on one node while the health check says green. If the plan still wants to replace assets, stop there and paste the diff into the deploy thread. I'm trying to catch this before QA burns another pass on a mixed build.",
+      "canonical_reference": "Run npm run deploy --target staging first, please, and do it from the clean checkout before anyone retries the release job. I need the preview only, so add --plan and do not promote the artifact yet. The failure started right after v3.1.9 went up, and staging is showing the old bundle on one node while the health check says green. If the plan still wants to replace assets, stop there and paste the diff into the deploy thread. I'm trying to catch this before QA burns another pass on a mixed build.",
+      "entities": [
+        {
+          "id": "technical_it_dev_001_e01",
+          "type": "command",
+          "role": "deploy_command",
+          "acoustic": "npm run deploy double dash target staging",
+          "canonical": "npm run deploy --target staging"
+        },
+        {
+          "id": "technical_it_dev_001_e02",
+          "type": "cli_flag",
+          "role": "dry_run_flag",
+          "acoustic": "double dash plan, not dash p",
+          "canonical": "--plan"
+        },
+        {
+          "id": "technical_it_dev_001_e03",
+          "type": "version",
+          "role": "release_version",
+          "acoustic": "v3 dot 1 dot 9",
+          "canonical": "v3.1.9"
+        }
+      ],
+      "file_name": "audio/046.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=45&length=1",
+      "source_duration": 45.18,
+      "source_sha256": "eb3bedc39c95d6364865fd73e13e9e1a0c7ffa00cf9b5d68f882a1b4a42b2a0b",
+      "pcm_sha256": "610b484e204001fab24abe6e7febe329e5711c2e26a5453273fd1a0c6633ab1f",
+      "audio_seconds": 45.18,
+      "offline": {
+        "text": "Run npm run deploy -- --target staging first, please, and do it from the clean checkout before anyone retries the release job. I need the preview only, so add --plan, not -p, and do not promote the artifact yet. The failure started right after v3.1.9 went up, and staging is showing the old bundle on one node while the health check says green. If the plan still wants to replace assets, stop there and paste the diff into the deploy thread. I'm trying to catch this before QA burns another pass on a mixed build.",
+        "elapsed_seconds": 2.0614654169767164,
+        "status": "ok",
+        "score": {
+          "errors": 7,
+          "reference_words": 103,
+          "wer": 0.06796116504854369
+        },
+        "canonical_score": {
+          "errors": 2,
+          "reference_words": 94,
+          "wer": 0.02127659574468085
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_001_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_001_e02",
+            "type": "cli_flag",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_001_e03",
+            "type": "version",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      },
+      "live": {
+        "text": "Run npm run deploy -- --target staging first please, and do it from the clean checkout before anyone retries the release job. I need the preview only, so add --plan not -p and do not promote the artifact yet. The failure started right after v3.1.9 went up, and staging is showing the old bundle on one node while the health check says green. If the plan still wants to replace assets, stop there and paste the diff into the deploy thread. I'm trying to catch this before QA burns another pass on a mixed build.",
+        "status": "ok",
+        "connection_seconds": 0.16240937501424924,
+        "first_text_seconds": 2.430304082983639,
+        "last_final_seconds": 45.14115912502166,
+        "stream_end_seconds": 45.181232290982734,
+        "last_final_minus_stream_end_seconds": -0.040073165961075574,
+        "completion_event_seconds": 45.141231665969826,
+        "completion_before_stream_end": true,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 7,
+          "reference_words": 103,
+          "wer": 0.06796116504854369
+        },
+        "canonical_score": {
+          "errors": 2,
+          "reference_words": 94,
+          "wer": 0.02127659574468085
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_001_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_001_e02",
+            "type": "cli_flag",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_001_e03",
+            "type": "version",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 46,
+      "id": "technical_it_dev_002",
+      "speaker_id": "speaker_4664ed2e5dff",
+      "domain": "technical_it_dev",
+      "reference": "Hold on, I don't think this is a full service outage yet. The bridge is noisy because traffic to one nine two dot zero dot two dot one seven looks normal until anything hits port five zero zero five one, then the worker threads pile up and the alerts make it sound wider than it is. Can someone put iptables dash A INPUT dash s 10 dot 41 dot 8 dot 9 dash j DROP on the edge box for two minutes while I watch the error rate. If the queue drains after that, we keep the block and write up the source. If it doesn't move, I'll stop blaming that host and we reopen the gRPC listener check.",
+      "canonical_reference": "Hold on, I don't think this is a full service outage yet. The bridge is noisy because traffic to 192.0.2.17 looks normal until anything hits 50051, then the worker threads pile up and the alerts make it sound wider than it is. Can someone put iptables -A INPUT -s 10.41.8.9 -j DROP on the edge box for two minutes while I watch the error rate. If the queue drains after that, we keep the block and write up the source. If it doesn't move, I'll stop blaming that host and we reopen the gRPC listener check.",
+      "entities": [
+        {
+          "id": "technical_it_dev_002_e01",
+          "type": "command",
+          "role": "mitigation_command",
+          "acoustic": "iptables dash A INPUT dash s 10 dot 41 dot 8 dot 9 dash j DROP",
+          "canonical": "iptables -A INPUT -s 10.41.8.9 -j DROP"
+        },
+        {
+          "id": "technical_it_dev_002_e02",
+          "type": "ip_address",
+          "role": "affected_ip",
+          "acoustic": "one nine two dot zero dot two dot one seven",
+          "canonical": "192.0.2.17"
+        },
+        {
+          "id": "technical_it_dev_002_e03",
+          "type": "port_number",
+          "role": "affected_port",
+          "acoustic": "port five zero zero five one",
+          "canonical": "50051"
+        }
+      ],
+      "file_name": "audio/047.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=46&length=1",
+      "source_duration": 42.48,
+      "source_sha256": "5df496f5a378369394c561d27039dc922fb2840afc9e6580ed108ce2bd0c8c72",
+      "pcm_sha256": "59e9533d47fc0e4db7443152d8cc4103f725dd3a3bb4610612a575fe717781c0",
+      "audio_seconds": 42.48,
+      "offline": {
+        "text": "Hold on, I don't think this is a full service outage yet. The bridge is noisy because traffic to 192.0.2.17 looks normal until anything hits port 50051. Then the worker threads pile up and the alerts make it sound wider than it is. Can someone put ip tables -A INPUT -s 10.41.8.9 -j DROP on the edge box for 2 minutes while I watch the error rate? If the queue drains after that, we keep the block and write up the source. If it doesn't move, I'll stop blaming that host and we reopen the gRPC listener check.",
+        "elapsed_seconds": 2.018432250013575,
+        "status": "ok",
+        "score": {
+          "errors": 23,
+          "reference_words": 119,
+          "wer": 0.19327731092436976
+        },
+        "canonical_score": {
+          "errors": 4,
+          "reference_words": 102,
+          "wer": 0.0392156862745098
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_002_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_002_e02",
+            "type": "ip_address",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_002_e03",
+            "type": "port_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      },
+      "live": {
+        "text": "Hold on, I don't think this is a full service outage yet. The bridge is noisy because traffic to 192.0.2.17 looks normal until anything hits port 50051. Then the worker threads pile up and the alerts make it sound wider than it is. Can someone put ip tables -A INPUT -s 10.41.8.9 -j DROP on the edge box for 2 minutes while I watch the error rate? If the queue drains after that, we keep the block and write up the source. If it doesn't move, I'll stop blaming that host and we reopen the gRPC listener check.",
+        "status": "ok",
+        "connection_seconds": 0.22932612500153482,
+        "first_text_seconds": 2.5851928329793736,
+        "last_final_seconds": 42.6723753749975,
+        "stream_end_seconds": 42.48115341697121,
+        "last_final_minus_stream_end_seconds": 0.19122195802628994,
+        "completion_event_seconds": 42.672516166989226,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 23,
+          "reference_words": 119,
+          "wer": 0.19327731092436976
+        },
+        "canonical_score": {
+          "errors": 4,
+          "reference_words": 102,
+          "wer": 0.0392156862745098
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_002_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_002_e02",
+            "type": "ip_address",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_002_e03",
+            "type": "port_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 48,
+      "id": "technical_it_dev_004",
+      "speaker_id": "speaker_2e79057a73c3",
+      "domain": "technical_it_dev",
+      "reference": "Before I change the test helper, I need one clean repro from the failing branch. Please open src slash billing slash underscore underscore tests underscore underscore slash ledger dot test dot ts and run npm test double dash double dash grep auth once from a fresh install, then rerun only the matching case with dash k if the suite still passes too much noise. The bug shows up when the mocked ledger balance keeps state between auth checks, so don't update snapshots yet. Just paste the first assertion failure and the seed. If it goes green twice, close my request with that note.",
+      "canonical_reference": "Before I change the test helper, I need one clean repro from the failing branch. Please open src/billing/__tests__/ledger.test.ts and run npm test -- --grep auth once from a fresh install, then rerun only the matching case with -k if the suite still passes too much noise. The bug shows up when the mocked ledger balance keeps state between auth checks, so don't update snapshots yet. Just paste the first assertion failure and the seed. If it goes green twice, close my request with that note.",
+      "entities": [
+        {
+          "id": "technical_it_dev_004_e01",
+          "type": "command",
+          "role": "test_command",
+          "acoustic": "npm test double dash double dash grep auth",
+          "canonical": "npm test -- --grep auth"
+        },
+        {
+          "id": "technical_it_dev_004_e02",
+          "type": "cli_flag",
+          "role": "test_filter_flag",
+          "acoustic": "dash k",
+          "canonical": "-k"
+        },
+        {
+          "id": "technical_it_dev_004_e03",
+          "type": "file_path",
+          "role": "test_file",
+          "acoustic": "src slash billing slash underscore underscore tests underscore underscore slash ledger dot test dot ts",
+          "canonical": "src/billing/__tests__/ledger.test.ts"
+        }
+      ],
+      "file_name": "audio/049.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=48&length=1",
+      "source_duration": 51.78,
+      "source_sha256": "1c47b885018b9c8a9096b0f93bd648c3436423471b240bd8fcd87c788f2d4412",
+      "pcm_sha256": "8f42c93c3351cf2ae73fb5bf22064fb527c22adb0fb12cb6a5f2ae32b24e289f",
+      "audio_seconds": 51.78,
+      "offline": {
+        "text": "Before I change the test helper, I need one clean repro from the failing branch. Please open src/billing/__tests__/ledger.test.ts and run npm test -- --grep auth once from a fresh install. Then rerun only the matching case with -k if the suit still passes too much noise. The bug shows up when the mock ledger balance keeps state between auth checks, so don't update snapshots yet. Just paste the first assertion failure and the seed. If it goes green twice, close my request with that note.",
+        "elapsed_seconds": 2.2451499169692397,
+        "status": "ok",
+        "score": {
+          "errors": 16,
+          "reference_words": 103,
+          "wer": 0.1553398058252427
+        },
+        "canonical_score": {
+          "errors": 2,
+          "reference_words": 89,
+          "wer": 0.02247191011235955
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_004_e01",
+            "type": "command",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_004_e02",
+            "type": "cli_flag",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_004_e03",
+            "type": "file_path",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      },
+      "live": {
+        "text": "Before I change the test helper, I need one clean repro from the failing branch. Please open src/billing/__tests__/ledger.test.ts and run `npm test -- --grep \"auth once\" from a fresh install. Then rerun only the matching case with -k if the suite still passes too much noise. The bug shows up when the mock ledger balance keeps state between auth checks, so don't update snapshots yet. Just paste the first assertion failure and the seed. If it goes green twice, close my request with that note.",
+        "status": "ok",
+        "connection_seconds": 0.23790770897176117,
+        "first_text_seconds": 2.3274587910273112,
+        "last_final_seconds": 52.389010832994245,
+        "stream_end_seconds": 51.78041204100009,
+        "last_final_minus_stream_end_seconds": 0.6085987919941545,
+        "completion_event_seconds": 52.389167083019856,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 15,
+          "reference_words": 103,
+          "wer": 0.14563106796116504
+        },
+        "canonical_score": {
+          "errors": 1,
+          "reference_words": 89,
+          "wer": 0.011235955056179775
+        },
+        "entity_diagnostic": [
+          {
+            "id": "technical_it_dev_004_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_004_e02",
+            "type": "cli_flag",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "technical_it_dev_004_e03",
+            "type": "file_path",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 0,
+      "id": "contact_routing_001",
+      "speaker_id": "speaker_5aae5afa4bc1",
+      "domain": "contact_routing",
+      "reference": "Hi, I need someone from GitHub Support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning, and I would rather talk it through than keep trading messages. The best number to reach me at is area code two one two five five five zero one zero zero. This is Rina Kell, and the spelling is R I N A K E L L. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back.",
+      "canonical_reference": "Hi, I need someone from GitHub Support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning, and I would rather talk it through than keep trading messages. The best number to reach me at is 212-555-0100. This is Rina Kell, and the spelling is R I N A K E L L. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back.",
+      "entities": [
+        {
+          "id": "contact_routing_001_e01",
+          "type": "person_or_team_name",
+          "role": "requesting_organization_or_team",
+          "acoustic": "GitHub Support",
+          "canonical": "GitHub Support"
+        },
+        {
+          "id": "contact_routing_001_e02",
+          "type": "phone_number",
+          "role": "callback_number",
+          "acoustic": "area code two one two five five five zero one zero zero",
+          "canonical": "212-555-0100"
+        },
+        {
+          "id": "contact_routing_001_e03",
+          "type": "spelled_sequence",
+          "role": "requester_name_spelling",
+          "acoustic": "R I N A K E L L",
+          "canonical": "R I N A K E L L"
+        }
+      ],
+      "file_name": "audio/001.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=0&length=1",
+      "source_duration": 34.92,
+      "source_sha256": "8414fd7e51da0f50b4e73dca357fcfc5d771b14f16b91bb77020fcaa5c3617e6",
+      "pcm_sha256": "386415e037c800ad646ebbfc9710e9031deb3a8061211986a930dafc0eef39d7",
+      "audio_seconds": 34.92,
+      "offline": {
+        "text": "Hi, I need someone from GitHub support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning, and I would rather talk it through than keep trading messages. The best number to reach me at is area code 212-555-0100. This is Rina Kell, and the spelling is r i n a k e l l. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back.",
+        "elapsed_seconds": 1.6961804580059834,
+        "status": "ok",
+        "score": {
+          "errors": 10,
+          "reference_words": 105,
+          "wer": 0.09523809523809523
+        },
+        "canonical_score": {
+          "errors": 2,
+          "reference_words": 96,
+          "wer": 0.020833333333333332
+        },
+        "entity_diagnostic": [
+          {
+            "id": "contact_routing_001_e01",
+            "type": "person_or_team_name",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "contact_routing_001_e02",
+            "type": "phone_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "contact_routing_001_e03",
+            "type": "spelled_sequence",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "Hi, I need someone from GitHub support to call me back when they can. I have a code issue that is blocking the work I was trying to finish this morning and I would rather talk it through than keep trading messages. The best number to reach me at is area code 212-555-0100. This is Rina Kell and the spelling is R I N A K E L L. I am near my laptop for the next hour today. If you reach voicemail, just leave me the direct case number and I will call right back.",
+        "status": "ok",
+        "connection_seconds": 0.17865916597656906,
+        "first_text_seconds": 2.749285958998371,
+        "last_final_seconds": 35.083435916982125,
+        "stream_end_seconds": 34.92117166699609,
+        "last_final_minus_stream_end_seconds": 0.1622642499860376,
+        "completion_event_seconds": 35.08360841701506,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 10,
+          "reference_words": 105,
+          "wer": 0.09523809523809523
+        },
+        "canonical_score": {
+          "errors": 2,
+          "reference_words": 96,
+          "wer": 0.020833333333333332
+        },
+        "entity_diagnostic": [
+          {
+            "id": "contact_routing_001_e01",
+            "type": "person_or_team_name",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "contact_routing_001_e02",
+            "type": "phone_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "contact_routing_001_e03",
+            "type": "spelled_sequence",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 100,
+      "id": "retail_logistics_order_001",
+      "speaker_id": "speaker_1061b17cc01a",
+      "domain": "retail_logistics_order",
+      "reference": "Can you check my order first, please, because tracking still says label created and the floor delivery is supposed to go out today. The ship to line should be 5871 Dovetail Way Floor 12 Springfield Illinois 62704. If that address is not what you see, stop the release and call me at seven seven three five five five oh one four four before the dock closes. I also need the status reply sent to D I M A dot R E E D at order trail dot example dot net, not just posted in the store account. I'm asking now because our stockroom is holding space for this cartoon, and I also need to know whether it is actually moving or still waiting on a scan.",
+      "canonical_reference": "Can you check my order first, please, because tracking still says label created and the floor delivery is supposed to go out today. The ship to line should be 5871 Dovetail Way, Floor 12, Springfield, IL 62704. If that address is not what you see, stop the release and call me at 773-555-0144 before the dock closes. I also need the status reply sent to dima.reed@ordertrail.example.net, not just posted in the store account. I'm asking now because our stockroom is holding space for this cartoon, and I also need to know whether it is actually moving or still waiting on a scan.",
+      "entities": [
+        {
+          "id": "retail_logistics_order_001_e01",
+          "type": "email_address",
+          "role": "customer_email",
+          "acoustic": "D I M A dot R E E D at order trail dot example dot net",
+          "canonical": "dima.reed@ordertrail.example.net"
+        },
+        {
+          "id": "retail_logistics_order_001_e02",
+          "type": "phone_number",
+          "role": "customer_phone",
+          "acoustic": "seven seven three five five five oh one four four",
+          "canonical": "773-555-0144"
+        },
+        {
+          "id": "retail_logistics_order_001_e03",
+          "type": "postal_address",
+          "role": "ship_to_address",
+          "acoustic": "5871 Dovetail Way Floor 12 Springfield Illinois 62704",
+          "canonical": "5871 Dovetail Way, Floor 12, Springfield, IL 62704"
+        }
+      ],
+      "file_name": "audio/101.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=100&length=1",
+      "source_duration": 70.86,
+      "source_sha256": "94396f1e755998a1d16b23d89faf363a765f0eee88b948d00bffd5b3baa28af8",
+      "pcm_sha256": "c0d860c23e20880aeb0e93e087e5e81272f001048ba49f8c15be478415a5299c",
+      "audio_seconds": 70.86,
+      "offline": {
+        "text": "Can you check my order first, please? Because tracking still says label created and the floor delivery is supposed to go out today. The ship to line should be 5871 Dovetail Way, Floor 12, Springfield, Illinois 62704. If that address is not what you see, stop the release and call me at 773-555-0144 before the dock closes. I also need the status reply sent to dima.reed@ordertrail.example.net, not just posted in the store account. I'm asking now because our stockroom is holding space for this cartoon. And I also need to know whether it is actually moving or still waiting on a scan.",
+        "elapsed_seconds": 3.20328866597265,
+        "status": "ok",
+        "score": {
+          "errors": 24,
+          "reference_words": 126,
+          "wer": 0.19047619047619047
+        },
+        "canonical_score": {
+          "errors": 1,
+          "reference_words": 108,
+          "wer": 0.009259259259259259
+        },
+        "entity_diagnostic": [
+          {
+            "id": "retail_logistics_order_001_e01",
+            "type": "email_address",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "retail_logistics_order_001_e02",
+            "type": "phone_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "retail_logistics_order_001_e03",
+            "type": "postal_address",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "Can you check my order first, please, because tracking still says label created and the floor delivery is supposed to go out today. The ship to line should be 5871 Dovetail Way, Floor 12, Springfield, Illinois 62704. If that address is not what you see, stop the release and call me at 773-555-0144 before the dock closes. I also need the status reply sent to dima.reet@ordertrail.example.net, not just posted in the store account. I'm asking now because our stockroom is holding space for this carton, and I also need to know whether it is actually moving or still waiting on a scan.",
+        "status": "ok",
+        "connection_seconds": 0.22571779100690037,
+        "first_text_seconds": 1.534626709006261,
+        "last_final_seconds": 71.50165120902238,
+        "stream_end_seconds": 70.86107466701651,
+        "last_final_minus_stream_end_seconds": 0.6405765420058742,
+        "completion_event_seconds": 71.50179187499452,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 25,
+          "reference_words": 126,
+          "wer": 0.1984126984126984
+        },
+        "canonical_score": {
+          "errors": 3,
+          "reference_words": 108,
+          "wer": 0.027777777777777776
+        },
+        "entity_diagnostic": [
+          {
+            "id": "retail_logistics_order_001_e01",
+            "type": "email_address",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "retail_logistics_order_001_e02",
+            "type": "phone_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "retail_logistics_order_001_e03",
+            "type": "postal_address",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 150,
+      "id": "finance_billing_006",
+      "speaker_id": "speaker_0126574a74dd",
+      "domain": "finance_billing",
+      "reference": "I am closing the April account update, and one line still needs a review note before the client copy is posted. Use brokerage slash 2026 dash 04 dash summary dot csv as the source file, because the dashboard rounded the share count and made the sleeve look cleaner than it is. The fund name should be entered as S E T H Y U L E F U N D, with symbol N A V, and the current position is eight one two one shares. Leave portfolio model v2 dot 9 dot 9 in place for now. Apply camel case sector cap rule only to cap the sector exposure at forty percent, then tag the account for tracking error drift, and do not overwrite last quarter commentary while you make that tag. This is an operations update, not a recommendation to rebalance, so please send it to supervision if the statement total disagrees with the custodian export.",
+      "canonical_reference": "I am closing the April account update, and one line still needs a review note before the client copy is posted. Use brokerage/2026-04-summary.csv as the source file, because the dashboard rounded the share count and made the sleeve look cleaner than it is. The fund name should be entered as S E T H Y U L E F U N D, with symbol NAV, and the current position is 8121 shares. Leave portfolio model v2.9.9 in place for now. Apply sectorCapRule only to cap the sector exposure at 40%, then tag the account for tracking error drift, and do not overwrite last quarter commentary while you make that tag. This is an operations update, not a recommendation to rebalance, so please send it to supervision if the statement total disagrees with the custodian export.",
+      "entities": [
+        {
+          "id": "finance_billing_006_e01",
+          "type": "file_path",
+          "role": "statement_file",
+          "acoustic": "brokerage slash 2026 dash 04 dash summary dot csv",
+          "canonical": "brokerage/2026-04-summary.csv"
+        },
+        {
+          "id": "finance_billing_006_e02",
+          "type": "spelled_sequence",
+          "role": "fund_name_spelling",
+          "acoustic": "S E T H Y U L E F U N D",
+          "canonical": "S E T H Y U L E F U N D"
+        },
+        {
+          "id": "finance_billing_006_e03",
+          "type": "code_symbol",
+          "role": "allocation_rule_key",
+          "acoustic": "camel case sector cap rule",
+          "canonical": "sectorCapRule"
+        },
+        {
+          "id": "finance_billing_006_e04",
+          "type": "percentage",
+          "role": "allocation_percent",
+          "acoustic": "forty percent",
+          "canonical": "40%"
+        },
+        {
+          "id": "finance_billing_006_e05",
+          "type": "version",
+          "role": "portfolio_version",
+          "acoustic": "v2 dot 9 dot 9",
+          "canonical": "v2.9.9"
+        },
+        {
+          "id": "finance_billing_006_e06",
+          "type": "acronym_or_initialism",
+          "role": "fund_symbol",
+          "acoustic": "N A V",
+          "canonical": "NAV"
+        },
+        {
+          "id": "finance_billing_006_e07",
+          "type": "plain_number",
+          "role": "share_count",
+          "acoustic": "eight one two one",
+          "canonical": "8121"
+        },
+        {
+          "id": "finance_billing_006_e08",
+          "type": "domain_term",
+          "role": "portfolio_condition",
+          "acoustic": "tracking error drift",
+          "canonical": "tracking error drift"
+        }
+      ],
+      "file_name": "audio/151.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=150&length=1",
+      "source_duration": 58.4825,
+      "source_sha256": "3e06dc154ea65945c8b00b8a86f219ae445b09af0417b65d4626e860c112e18c",
+      "pcm_sha256": "e4a7ebaa70685f090b8ae26d01a53e7b37c7b750da2bf27c4de714dd4758dc5c",
+      "audio_seconds": 58.4825,
+      "offline": {
+        "text": "I'm closing the April account update, and one line still needs a review note before the client copy is posted. Use brokerage/2026-04-summary.csv as the source file. Because the dashboard rounded the share account and made the sleeve look cleaner than it is, the fund name should be entered as S E T H Y U L E F U N D with symbol NAV, and the current position is 8121 shares. Leave portfolio model v2.9.9 in place for now. Apply camel case sector cap rule only to cap the sector exposure at 40%. Then, tag the account for tracking error drift, and do not overwrite last quarter commentary while you make that tag. This is an operations update, not a recommendation to rebalance, so please send it to supervision if the statement total disagrees with the custodian export.",
+        "elapsed_seconds": 2.7541693330276757,
+        "status": "ok",
+        "score": {
+          "errors": 18,
+          "reference_words": 157,
+          "wer": 0.11464968152866242
+        },
+        "canonical_score": {
+          "errors": 8,
+          "reference_words": 141,
+          "wer": 0.05673758865248227
+        },
+        "entity_diagnostic": [
+          {
+            "id": "finance_billing_006_e01",
+            "type": "file_path",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e02",
+            "type": "spelled_sequence",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "finance_billing_006_e03",
+            "type": "code_symbol",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "finance_billing_006_e04",
+            "type": "percentage",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e05",
+            "type": "version",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e06",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e07",
+            "type": "plain_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "I'm closing the April account update and one line still needs a review note before the client copy is posted. Use brokerage/2026-04-summary.csv as the source file. Because the dashboard rounded the share account and made the sleeve look cleaner than it is, the fund name should be entered as S E T H Y U L E F U N D with symbol NAV and the current position is 8121 shares. Leave portfolio model v2.9.9 in place for now. Apply camel case sector cap rule only to cap the sector exposure at 40%. Then tag the account for tracking error drift and do not overwrite last quarter commentary while you make that tag. This is an operations update, not a recommendation to rebalance, so please send it to supervision if the statement total disagrees with the custodian export.",
+        "status": "ok",
+        "connection_seconds": 0.20955991599475965,
+        "first_text_seconds": 2.5796910420176573,
+        "last_final_seconds": 58.91149895900162,
+        "stream_end_seconds": 58.48369050002657,
+        "last_final_minus_stream_end_seconds": 0.4278084589750506,
+        "completion_event_seconds": 58.9132692500134,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 18,
+          "reference_words": 157,
+          "wer": 0.11464968152866242
+        },
+        "canonical_score": {
+          "errors": 8,
+          "reference_words": 141,
+          "wer": 0.05673758865248227
+        },
+        "entity_diagnostic": [
+          {
+            "id": "finance_billing_006_e01",
+            "type": "file_path",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e02",
+            "type": "spelled_sequence",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "finance_billing_006_e03",
+            "type": "code_symbol",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "finance_billing_006_e04",
+            "type": "percentage",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e05",
+            "type": "version",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e06",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e07",
+            "type": "plain_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "finance_billing_006_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 190,
+      "id": "healthcare_admin_006",
+      "speaker_id": "speaker_86c024cb142f",
+      "domain": "healthcare_admin",
+      "reference": "I'm trying to close a portal access ticket before the afternoon queue rolls over. The patient name spelling on the account is O L I N W A R D, and the email showing on the failed sign in is T A L I dot S O L at access dash mail dot example dot org. The patient gets locked out for fifteen minutes after the security prompt loops, so please don't reset the chart invitation again. Use ticket P O R T A L dash six X Q nine and compare the entry in logins slash portal slash login dash 2026 dash 05 dash 06 dot jsonl for the attempt at twelve fifty P M Pacific. It looks tied to S S O rather than a bad password. One more detail, the account is also linked to a continuous glucose monitor, so keep the portal record active while access support checks the identity setting. If they need a reply, ask only whether the email should be corrected or the sign in method should be reconnected.",
+      "canonical_reference": "I'm trying to close a portal access ticket before the afternoon queue rolls over. The patient name spelling on the account is O L I N W A R D, and the email showing on the failed sign in is tali.sol@access-mail.example.org. The patient gets locked out for 15 minutes after the security prompt loops, so please don't reset the chart invitation again. Use ticket PORTAL-6XQ9 and compare the entry in logins/portal/login-2026-05-06.jsonl for the attempt at 12:50 PM PT. It looks tied to SSO rather than a bad password. One more detail, the account is also linked to a continuous glucose monitor, so keep the portal record active while access support checks the identity setting. If they need a reply, ask only whether the email should be corrected or the sign in method should be reconnected.",
+      "entities": [
+        {
+          "id": "healthcare_admin_006_e01",
+          "type": "spelled_sequence",
+          "role": "patient_name_spelling",
+          "acoustic": "O L I N W A R D",
+          "canonical": "O L I N W A R D"
+        },
+        {
+          "id": "healthcare_admin_006_e02",
+          "type": "measurement",
+          "role": "lockout_minutes",
+          "acoustic": "fifteen minutes",
+          "canonical": "15 minutes"
+        },
+        {
+          "id": "healthcare_admin_006_e03",
+          "type": "reference_id",
+          "role": "portal_ticket",
+          "acoustic": "P O R T A L dash six X Q nine",
+          "canonical": "PORTAL-6XQ9"
+        },
+        {
+          "id": "healthcare_admin_006_e04",
+          "type": "email_address",
+          "role": "patient_email",
+          "acoustic": "T A L I dot S O L at access dash mail dot example dot org",
+          "canonical": "tali.sol@access-mail.example.org"
+        },
+        {
+          "id": "healthcare_admin_006_e05",
+          "type": "file_path",
+          "role": "portal_log_path",
+          "acoustic": "logins slash portal slash login dash 2026 dash 05 dash 06 dot jsonl",
+          "canonical": "logins/portal/login-2026-05-06.jsonl"
+        },
+        {
+          "id": "healthcare_admin_006_e06",
+          "type": "time",
+          "role": "login_time",
+          "acoustic": "twelve fifty P M Pacific",
+          "canonical": "12:50 PM PT"
+        },
+        {
+          "id": "healthcare_admin_006_e07",
+          "type": "acronym_or_initialism",
+          "role": "portal_code",
+          "acoustic": "S S O",
+          "canonical": "SSO"
+        },
+        {
+          "id": "healthcare_admin_006_e08",
+          "type": "domain_term",
+          "role": "connected_medical_device",
+          "acoustic": "continuous glucose monitor",
+          "canonical": "continuous glucose monitor"
+        }
+      ],
+      "file_name": "audio/191.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=190&length=1",
+      "source_duration": 77.04,
+      "source_sha256": "c220895ec9f69b5277e1219361a61a5eb808fb729072079738dadb0da7160575",
+      "pcm_sha256": "2e7ec57f1a7f16a4de2a130a0ae6ab525f4871ab54a70e679f08bc542645aadc",
+      "audio_seconds": 77.04,
+      "offline": {
+        "text": "I'm trying to close a portal access ticket before the afternoon queue rolls over. The patient name spelling on the account is O L I N W A R D, and the email showing on the failed sign in is t a l i . s o l @ access-mail.example.org. The patient gets locked out for 15 minutes after the security prompt loops, so please don't reset the chart invitation again. Use ticket PORTAL-6XQ9 and compare the entry in logins/portal/login-2026-05-06.json for the attempt at 12:50 p.m. Pacific. It looks tied to SSO rather than a bad password. One more detail. The account is also linked to a continuous glucose monitor, so keep the portal record active while access support checks the identity setting. If they need a reply, ask only whether the email should be corrected or the sign-in method should be reconnected.",
+        "elapsed_seconds": 2.6234107079799287,
+        "status": "ok",
+        "score": {
+          "errors": 29,
+          "reference_words": 176,
+          "wer": 0.16477272727272727
+        },
+        "canonical_score": {
+          "errors": 11,
+          "reference_words": 148,
+          "wer": 0.07432432432432433
+        },
+        "entity_diagnostic": [
+          {
+            "id": "healthcare_admin_006_e01",
+            "type": "spelled_sequence",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "healthcare_admin_006_e02",
+            "type": "measurement",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e03",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e04",
+            "type": "email_address",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e05",
+            "type": "file_path",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e06",
+            "type": "time",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e07",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "I'm trying to close a portal access ticket before the afternoon queue rolls over. The patient name spelling on the account is O L I N W A R D and the email showing on the failed sign-in is t a l i . s o l @ access-mail.example.org.  The patient gets locked out for 15 minutes after the security prompt loops, so please don't reset the chart invitation again.  Use ticket PORTAL-6XQ9 and compare the entry in logins/portal/login-2026-05-06.jsonl for the attempt at 12:50 PM Pacific.  It looks tied to SSO rather than a bad password.  One more detail: the account is also linked to a continuous glucose monitor, so keep the portal record active while access support checks the identity setting. If they need a reply, ask only whether the email should be corrected or the sign-in method should be reconnected.",
+        "status": "ok",
+        "connection_seconds": 0.1767832919722423,
+        "first_text_seconds": 2.458318041986786,
+        "last_final_seconds": 76.09737845801283,
+        "stream_end_seconds": 77.04118858301081,
+        "last_final_minus_stream_end_seconds": -0.9438101249979809,
+        "completion_event_seconds": 76.09757000004174,
+        "completion_before_stream_end": true,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 30,
+          "reference_words": 176,
+          "wer": 0.17045454545454544
+        },
+        "canonical_score": {
+          "errors": 8,
+          "reference_words": 148,
+          "wer": 0.05405405405405406
+        },
+        "entity_diagnostic": [
+          {
+            "id": "healthcare_admin_006_e01",
+            "type": "spelled_sequence",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "healthcare_admin_006_e02",
+            "type": "measurement",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e03",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e04",
+            "type": "email_address",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e05",
+            "type": "file_path",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e06",
+            "type": "time",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e07",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "healthcare_admin_006_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 220,
+      "id": "legal_insurance_government_001",
+      "speaker_id": "speaker_9a7eba1ef1e9",
+      "domain": "legal_insurance_government",
+      "reference": "Can you open the intake now and put this on the existing case before the lobby closes. The case number is two four dash C V dash one one eight two. I'm not asking for advice, just the administrative intake record. Client name is spelled F A Y E C A D E, and the intake date should be August 23 2025. Please mark it as a new walk in packet, not a claim update, because the clerk already scanned the signed release and I need the file ready for eligibility review before four today.",
+      "canonical_reference": "Can you open the intake now and put this on the existing case before the lobby closes. The case number is 24-CV-1182. I'm not asking for advice, just the administrative intake record. Client name is spelled F A Y E C A D E, and the intake date should be August 23, 2025. Please mark it as a new walk in packet, not a claim update, because the clerk already scanned the signed release and I need the file ready for eligibility review before four today.",
+      "entities": [
+        {
+          "id": "legal_insurance_government_001_e01",
+          "type": "reference_id",
+          "role": "case_number",
+          "acoustic": "two four dash C V dash one one eight two",
+          "canonical": "24-CV-1182"
+        },
+        {
+          "id": "legal_insurance_government_001_e02",
+          "type": "spelled_sequence",
+          "role": "client_name_spelling",
+          "acoustic": "F A Y E C A D E",
+          "canonical": "F A Y E C A D E"
+        },
+        {
+          "id": "legal_insurance_government_001_e03",
+          "type": "date",
+          "role": "intake_date",
+          "acoustic": "August 23 2025",
+          "canonical": "August 23, 2025"
+        }
+      ],
+      "file_name": "audio/221.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=220&length=1",
+      "source_duration": 36.7935,
+      "source_sha256": "efafdcf6cde8c292244b5420c10056b9accdd41081f7d00feab4a6e32e415fac",
+      "pcm_sha256": "597b0a7b21a4018ea6edbe40557f3d85cbe267abae34670b5a5de2bc5d1b33ee",
+      "audio_seconds": 36.7935,
+      "offline": {
+        "text": "Can you open the intake now and put this on the existing case before the lobby closes? The case number is 24-CV-1182. I'm not asking for advice, just an administrative intake record. Client name is spelled f a y e c a d e and the intake date should be August 23rd, 2025. Please mark it as a new walk-in packet, not a claim update, because the clerk already scanned the signed release and I need the file ready for eligibility review before 4:00 today.",
+        "elapsed_seconds": 1.5846139580244198,
+        "status": "ok",
+        "score": {
+          "errors": 14,
+          "reference_words": 95,
+          "wer": 0.14736842105263157
+        },
+        "canonical_score": {
+          "errors": 4,
+          "reference_words": 88,
+          "wer": 0.045454545454545456
+        },
+        "entity_diagnostic": [
+          {
+            "id": "legal_insurance_government_001_e01",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "legal_insurance_government_001_e02",
+            "type": "spelled_sequence",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "legal_insurance_government_001_e03",
+            "type": "date",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          }
+        ]
+      },
+      "live": {
+        "text": "Can you open the intake now and put this on the existing case before the lobby closes? The case number is 24-CV-1182. I'm not asking for advice, just the administrative intake record. Client name is spelled F-A-Y-E C-A-D-E and the intake date should be August 23rd, 2025. Please mark it as a new walk-in packet, not a claim update, because the clerk already scanned the signed release and I need the file ready for eligibility review before 4:00 today.",
+        "status": "ok",
+        "connection_seconds": 0.19883349997689947,
+        "first_text_seconds": 2.480602458002977,
+        "last_final_seconds": 37.320333208015654,
+        "stream_end_seconds": 36.794338917010464,
+        "last_final_minus_stream_end_seconds": 0.5259942910051905,
+        "completion_event_seconds": 37.320495292020496,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 13,
+          "reference_words": 95,
+          "wer": 0.1368421052631579
+        },
+        "canonical_score": {
+          "errors": 3,
+          "reference_words": 88,
+          "wer": 0.03409090909090909
+        },
+        "entity_diagnostic": [
+          {
+            "id": "legal_insurance_government_001_e01",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "legal_insurance_government_001_e02",
+            "type": "spelled_sequence",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "legal_insurance_government_001_e03",
+            "type": "date",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 270,
+      "id": "education_workplace_016",
+      "speaker_id": "speaker_17bd4c22e326",
+      "domain": "education_workplace",
+      "reference": "I’m reconciling yesterday’s department training roster, and one completed item is sitting in pending review after the roster import. Please update training record C E R T dash O S H A dash one one eight for employee ID W O R K D A Y dash one one seven six two. The completion belongs to course code H I S T dash two one four, with the date entered as September 21 2027. They were marked present on the sign in sheet, so this should be a record correction only. Don’t send a reminder or create another enrollment. Once it posts, the chair can pull a clean transcript for the adjunct orientation file and close the spreadsheet exception.",
+      "canonical_reference": "I’m reconciling yesterday’s department training roster, and one completed item is sitting in pending review after the roster import. Please update training record CERT-OSHA-118 for employee ID WORKDAY-11762. The completion belongs to course code HIST-214, with the date entered as September 21, 2027. They were marked present on the sign in sheet, so this should be a record correction only. Don’t send a reminder or create another enrollment. Once it posts, the chair can pull a clean transcript for the adjunct orientation file and close the spreadsheet exception.",
+      "entities": [
+        {
+          "id": "education_workplace_016_e01",
+          "type": "reference_id",
+          "role": "training_record",
+          "acoustic": "C E R T dash O S H A dash one one eight",
+          "canonical": "CERT-OSHA-118"
+        },
+        {
+          "id": "education_workplace_016_e02",
+          "type": "account_or_record_number",
+          "role": "employee_id",
+          "acoustic": "W O R K D A Y dash one one seven six two",
+          "canonical": "WORKDAY-11762"
+        },
+        {
+          "id": "education_workplace_016_e03",
+          "type": "product_code",
+          "role": "course_code",
+          "acoustic": "H I S T dash two one four",
+          "canonical": "HIST-214"
+        },
+        {
+          "id": "education_workplace_016_e04",
+          "type": "date",
+          "role": "completion_date",
+          "acoustic": "September 21 2027",
+          "canonical": "September 21, 2027"
+        }
+      ],
+      "file_name": "audio/271.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=270&length=1",
+      "source_duration": 59.64,
+      "source_sha256": "a4978edc00b687e87eea813a681698a54f3e6bcd7f20f64b3cf29097154b85d5",
+      "pcm_sha256": "cf5e6db21b1c4e1df4539e30a4be42183e52f1f422a6e11921d0ee55720f2e32",
+      "audio_seconds": 59.64,
+      "offline": {
+        "text": "I'm reconciling yesterday's department training roster, and one completed item is sitting in pending review after the roster import. Please update training record CERT-OSHA-118 for employee ID WORKDAY-11762. The completion belongs to course code HIST-214 with a date entered as September 21, 2027. They were marked present on the sign-in sheet, so this should be a record correction only. Don't send a reminder or create another enrollment. Once it posts, the chair can pull a clean transcript for the adjunct orientation file and close the spreadsheet exception.",
+        "elapsed_seconds": 4.267908499983605,
+        "status": "ok",
+        "score": {
+          "errors": 35,
+          "reference_words": 119,
+          "wer": 0.29411764705882354
+        },
+        "canonical_score": {
+          "errors": 1,
+          "reference_words": 92,
+          "wer": 0.010869565217391304
+        },
+        "entity_diagnostic": [
+          {
+            "id": "education_workplace_016_e01",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e02",
+            "type": "account_or_record_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e03",
+            "type": "product_code",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e04",
+            "type": "date",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "I'm reconciling yesterday's department training roster and one completed item is sitting in pending review after the roster import. Please update training record CERT-OSHA-118 for employee ID WORKDAY-11762. The completion belongs to course code HIST-214 with a date entered as September 21, 2027. They were marked present on the sign-in sheet, so this should be a record correction only. Don't send a reminder or create another enrollment. Once it posts, the chair can pull a clean transcript for the adjunct orientation file and close the spreadsheet exception.",
+        "status": "ok",
+        "connection_seconds": 0.15879854100057855,
+        "first_text_seconds": 2.1623760419897735,
+        "last_final_seconds": 58.638933500042185,
+        "stream_end_seconds": 59.64110200002324,
+        "last_final_minus_stream_end_seconds": -1.0021684999810532,
+        "completion_event_seconds": 58.63908779202029,
+        "completion_before_stream_end": true,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 35,
+          "reference_words": 119,
+          "wer": 0.29411764705882354
+        },
+        "canonical_score": {
+          "errors": 1,
+          "reference_words": 92,
+          "wer": 0.010869565217391304
+        },
+        "entity_diagnostic": [
+          {
+            "id": "education_workplace_016_e01",
+            "type": "reference_id",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e02",
+            "type": "account_or_record_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e03",
+            "type": "product_code",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "education_workplace_016_e04",
+            "type": "date",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "entities",
+      "dataset": "besimple-ai/voice-code-bench",
+      "config": "default",
+      "split": "test",
+      "row_index": 280,
+      "id": "dense_mixed_stress_001",
+      "speaker_id": "speaker_34458f3baa1b",
+      "domain": "dense_mixed_stress",
+      "reference": "On the bridge I'm still not calling root cause, but the pattern tightened around camel case edge gateway after one thirty six A M Eastern. We saw traffic from two zero three dot zero dot one one three dot three four leaning into port two seven nine one oh, then the alert flipped to P zero once the counter hit four two two. My read is that the retry storm is real, though we may be mixing one noisy client with a bad node drain. The part I can't separate yet is whether this is capacity pressure or a stuck path through that host. Before anyone makes the wider change, I want the node cordon operation tested as a reversible step. Use kubectl cordon node dash 17 double dash dry dash run equals server first so we can prove the API accepts it without moving the node yet. If that comes back clean, we'll cordon for real and watch the error rate for five minutes before touching anything else.",
+      "canonical_reference": "On the bridge I'm still not calling root cause, but the pattern tightened around edgeGateway after 1:36 AM ET. We saw traffic from 203.0.113.34 leaning into 27910, then the alert flipped to P0 once the counter hit 422. My read is that the retry storm is real, though we may be mixing one noisy client with a bad node drain. The part I can't separate yet is whether this is capacity pressure or a stuck path through that host. Before anyone makes the wider change, I want the node cordon operation tested as a reversible step. Use kubectl cordon node-17 --dry-run=server first so we can prove the API accepts it without moving the node yet. If that comes back clean, we'll cordon for real and watch the error rate for five minutes before touching anything else.",
+      "entities": [
+        {
+          "id": "dense_mixed_stress_001_e01",
+          "type": "command",
+          "role": "mitigation_command",
+          "acoustic": "kubectl cordon node dash 17 double dash dry dash run equals server",
+          "canonical": "kubectl cordon node-17 --dry-run=server"
+        },
+        {
+          "id": "dense_mixed_stress_001_e02",
+          "type": "code_symbol",
+          "role": "service_name",
+          "acoustic": "camel case edge gateway",
+          "canonical": "edgeGateway"
+        },
+        {
+          "id": "dense_mixed_stress_001_e03",
+          "type": "time",
+          "role": "incident_time",
+          "acoustic": "one thirty six A M Eastern",
+          "canonical": "1:36 AM ET"
+        },
+        {
+          "id": "dense_mixed_stress_001_e04",
+          "type": "ip_address",
+          "role": "affected_ip",
+          "acoustic": "two zero three dot zero dot one one three dot three four",
+          "canonical": "203.0.113.34"
+        },
+        {
+          "id": "dense_mixed_stress_001_e05",
+          "type": "port_number",
+          "role": "affected_port",
+          "acoustic": "port two seven nine one oh",
+          "canonical": "27910"
+        },
+        {
+          "id": "dense_mixed_stress_001_e06",
+          "type": "acronym_or_initialism",
+          "role": "severity_code",
+          "acoustic": "P zero",
+          "canonical": "P0"
+        },
+        {
+          "id": "dense_mixed_stress_001_e07",
+          "type": "plain_number",
+          "role": "error_count",
+          "acoustic": "four two two",
+          "canonical": "422"
+        },
+        {
+          "id": "dense_mixed_stress_001_e08",
+          "type": "domain_term",
+          "role": "incident_operation",
+          "acoustic": "node cordon operation",
+          "canonical": "node cordon operation"
+        }
+      ],
+      "file_name": "audio/281.wav",
+      "source_query": "https://datasets-server.huggingface.co/rows?dataset=besimple-ai%2Fvoice-code-bench&config=default&split=test&offset=280&length=1",
+      "source_duration": 70.6575,
+      "source_sha256": "c434605d823c1175d8eb6cb39cdb43d57d83bd788d462b7b979154a99962f426",
+      "pcm_sha256": "d8e084f12cd862b65e874e498a524a3e1e719b87c0ed23263588150c17780a78",
+      "audio_seconds": 70.6575,
+      "offline": {
+        "text": "On the bridge, I'm still not calling root cause, but the pattern tightened around camel case edge gateway after 1:36 a.m. Eastern. We saw traffic from 203.0.113.34 leaning into port 2791. Oh, then the alert flipped P0 once the counter hit 422. My read is that the retry storm is real, though we may be mixing one noisy client with a bad node drain. The part I can't separate yet is whether this is capacity pressure or a stuck path through that host. Before anyone makes the wider change, I want the node cordon operation tested as a reversible step. Use cubectal cordon node-17--dry-run=server first so we can prove the API accepts it without moving the node yet. If that comes back clean, we'll cordon for real and watch the error rate for 5 minutes before touching anything else.",
+        "elapsed_seconds": 2.596923250006512,
+        "status": "ok",
+        "score": {
+          "errors": 32,
+          "reference_words": 169,
+          "wer": 0.1893491124260355
+        },
+        "canonical_score": {
+          "errors": 13,
+          "reference_words": 143,
+          "wer": 0.09090909090909091
+        },
+        "entity_diagnostic": [
+          {
+            "id": "dense_mixed_stress_001_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e02",
+            "type": "code_symbol",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "dense_mixed_stress_001_e03",
+            "type": "time",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e04",
+            "type": "ip_address",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e05",
+            "type": "port_number",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e06",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e07",
+            "type": "plain_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      },
+      "live": {
+        "text": "On the bridge, I'm still not calling root cause, but the pattern tightened around camel case edge gateway after 1:36 a.m. Eastern. We saw traffic from 203.0.113.34 leaning into port 2791. Oh, then the alert flipped P0 once the counter hit 422. My read is that the retry storm is real, though we may be mixing one noisy client with a bad node drain. The part I can't separate yet is whether this is capacity pressure or a stuck path through that host. Before anyone makes the wider change, I want the node cordon operation tested as a reversible step. Use cubectl cordon node-17 --dry-run=server first so we can prove the API accepts it without moving the node yet. If that comes back clean, we'll cordon for real and watch the error rate for 5 minutes before touching anything else.",
+        "status": "ok",
+        "connection_seconds": 0.20198579202406108,
+        "first_text_seconds": 0.991290999983903,
+        "last_final_seconds": 71.8290065000183,
+        "stream_end_seconds": 70.65859949996229,
+        "last_final_minus_stream_end_seconds": 1.1704070000560023,
+        "completion_event_seconds": 71.82917041599285,
+        "completion_before_stream_end": false,
+        "completion_rule": "v2",
+        "score": {
+          "errors": 32,
+          "reference_words": 169,
+          "wer": 0.1893491124260355
+        },
+        "canonical_score": {
+          "errors": 13,
+          "reference_words": 143,
+          "wer": 0.09090909090909091
+        },
+        "entity_diagnostic": [
+          {
+            "id": "dense_mixed_stress_001_e01",
+            "type": "command",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e02",
+            "type": "code_symbol",
+            "canonical_exact": false,
+            "acoustic_token_match": true
+          },
+          {
+            "id": "dense_mixed_stress_001_e03",
+            "type": "time",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e04",
+            "type": "ip_address",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e05",
+            "type": "port_number",
+            "canonical_exact": false,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e06",
+            "type": "acronym_or_initialism",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e07",
+            "type": "plain_number",
+            "canonical_exact": true,
+            "acoustic_token_match": false
+          },
+          {
+            "id": "dense_mixed_stress_001_e08",
+            "type": "domain_term",
+            "canonical_exact": true,
+            "acoustic_token_match": true
+          }
+        ]
+      }
+    }
+  ]
+}
