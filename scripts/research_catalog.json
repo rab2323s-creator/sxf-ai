@@ -1,5 +1,345 @@
 [
   {
+    "id": "emagi-digital-employees",
+    "slug": "emagi-digital-employees",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–9 December 2026",
+    "title": "Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees",
+    "subtitle": "How persistent operational identity, reusable skills and delegated responsibility change the unit of AI work.",
+    "abstract": "How persistent operational identity, reusable skills and delegated responsibility change the unit of AI work.",
+    "type": "Technical Case Study",
+    "category": "agents",
+    "secondary_categories": [
+      "architecture",
+      "applications"
+    ],
+    "tags": [
+      "EmAGI",
+      "Digital employees",
+      "Ada",
+      "Agent memory",
+      "Reliability"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-13",
+    "revised": "2026-12-13",
+    "social": {
+      "src": "/assets/research/emagi/study-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/emagi/study-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees — SXF / AI Research, December 2026"
+    },
+    "seo_title": "EmAGI Digital Employees: Inside the Architecture | SXF / AI",
+    "description": "SXF / AI evaluated EmAGI’s digital employee Ada in editorial work, tracking persistent memory, delegated reviews, monitoring failures and human oversight.",
+    "canonical": "/research/case-studies/emagi-digital-employees/",
+    "methodology": "One employee, one primary conversation, a seven-question founder interview and an independent replay of the experimental monitoring tests.",
+    "primary_sources": [
+      {
+        "label": "EmAGI memory documentation",
+        "href": "https://emagi.ai/docs/memory"
+      },
+      {
+        "label": "EmAGI pricing",
+        "href": "https://emagi.ai/pricing"
+      },
+      {
+        "label": "Evidence and reproducibility",
+        "href": "/research/case-studies/emagi-digital-employees/evidence/"
+      }
+    ],
+    "disclosures": [
+      "EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently."
+    ],
+    "limitations": [
+      "One exploratory case. No controlled performance comparison, security certification or measured return on investment."
+    ],
+    "reading_minutes": 50,
+    "related": [
+      "emagi-digital-employees-analysis",
+      "emagi-digital-employees-interview",
+      "emagi-digital-employees-evidence",
+      "hermoso-agentic-marketing",
+      "sxf-agent-lab-2026",
+      "sxf-coding-agent-architecture-2026"
+    ],
+    "pdf": "/research/case-studies/emagi-digital-employees/assets/emagi-digital-employees-research.pdf",
+    "featured": 1,
+    "cover": {
+      "src": "/assets/research/emagi/responsibility.svg",
+      "width": 760,
+      "height": 650,
+      "alt": "Four conceptual layers of continuing work from mandate and execution to memory and human review.",
+      "caption": "SXF / AI’s conceptual view of a continuing responsibility. Human review informs the next cycle."
+    },
+    "method_url": "/research/case-studies/emagi-digital-employees/#1-research-design-real-responsibilities-bounded-authority",
+    "interviews": [
+      {
+        "label": "Technical interview",
+        "href": "/research/case-studies/emagi-digital-employees/interview/"
+      }
+    ],
+    "evidence": [
+      {
+        "label": "Editorial analysis",
+        "href": "/research/case-studies/emagi-digital-employees/analysis/"
+      },
+      {
+        "label": "Evidence note",
+        "href": "/research/case-studies/emagi-digital-employees/evidence/"
+      }
+    ],
+    "breadcrumb": "EmAGI Digital Employees"
+  },
+  {
+    "id": "emagi-digital-employees-analysis",
+    "slug": "emagi-digital-employees-analysis",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–9 December 2026",
+    "title": "The Next Unit of AI Work Is the Responsibility",
+    "subtitle": "What the EmAGI evaluation reveals about the transition from capable agents to persistent digital coworkers.",
+    "abstract": "What the EmAGI evaluation reveals about the transition from capable agents to persistent digital coworkers.",
+    "type": "Editorial Analysis",
+    "category": "architecture",
+    "secondary_categories": [
+      "agents"
+    ],
+    "tags": [
+      "EmAGI",
+      "Digital employees",
+      "Ada",
+      "Agent memory",
+      "Reliability"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-13",
+    "revised": "2026-12-13",
+    "social": {
+      "src": "/assets/research/emagi/analysis-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "The Next Unit of AI Work Is the Responsibility — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/emagi/analysis-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "The Next Unit of AI Work Is the Responsibility — SXF / AI Research, December 2026"
+    },
+    "seo_title": "EmAGI and the Next Unit of AI Work | SXF / AI Research",
+    "description": "What happens after an AI agent delivers an answer? SXF / AI examines responsibility, memory, reliability and the economics of continuing work in EmAGI.",
+    "canonical": "/research/case-studies/emagi-digital-employees/analysis/",
+    "methodology": "One employee, one primary conversation, a seven-question founder interview and an independent replay of the experimental monitoring tests.",
+    "primary_sources": [
+      {
+        "label": "Full study",
+        "href": "/research/case-studies/emagi-digital-employees/"
+      }
+    ],
+    "disclosures": [
+      "EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently."
+    ],
+    "limitations": [
+      "One exploratory case. No controlled performance comparison, security certification or measured return on investment."
+    ],
+    "reading_minutes": 10,
+    "related": [
+      "emagi-digital-employees"
+    ],
+    "pdf": "/research/case-studies/emagi-digital-employees/assets/emagi-editorial-analysis.pdf",
+    "parent": "emagi-digital-employees",
+    "breadcrumb": "Editorial analysis"
+  },
+  {
+    "id": "emagi-digital-employees-interview",
+    "slug": "emagi-digital-employees-interview",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–9 December 2026",
+    "title": "Engineering the Persistent Digital Employee: An Interview with Mykola Kolomyts, EmAGI",
+    "subtitle": "Seven questions on architecture, persistent learning, initiative, reliability, model independence, security and the future of digital work.",
+    "abstract": "Seven questions on architecture, persistent learning, initiative, reliability, model independence, security and the future of digital work.",
+    "type": "Research Interview",
+    "category": "interviews",
+    "secondary_categories": [
+      "agents",
+      "architecture"
+    ],
+    "tags": [
+      "EmAGI",
+      "Digital employees",
+      "Ada",
+      "Agent memory",
+      "Reliability"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-13",
+    "revised": "2026-12-13",
+    "social": {
+      "src": "/assets/research/emagi/interview-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Engineering the Persistent Digital Employee: An Interview with Mykola Kolomyts, EmAGI — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/emagi/interview-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Engineering the Persistent Digital Employee: An Interview with Mykola Kolomyts, EmAGI — SXF / AI Research, December 2026"
+    },
+    "seo_title": "EmAGI Founder Mykola Kolomyts on Digital Employees | SXF / AI",
+    "description": "Seven questions for EmAGI founder Mykola Kolomyts on persistent learning, initiative, model independence, security and the engineering of digital employees.",
+    "canonical": "/research/case-studies/emagi-digital-employees/interview/",
+    "methodology": "One employee, one primary conversation, a seven-question founder interview and an independent replay of the experimental monitoring tests.",
+    "primary_sources": [
+      {
+        "label": "Full study",
+        "href": "/research/case-studies/emagi-digital-employees/"
+      },
+      {
+        "label": "Superagency in the workplace: Empowering people to unlock AI’s full potential",
+        "href": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work"
+      }
+    ],
+    "disclosures": [
+      "EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently."
+    ],
+    "limitations": [
+      "One exploratory case. No controlled performance comparison, security certification or measured return on investment."
+    ],
+    "reading_minutes": 14,
+    "related": [
+      "emagi-digital-employees"
+    ],
+    "pdf": "/research/case-studies/emagi-digital-employees/assets/emagi-founder-interview.pdf",
+    "parent": "emagi-digital-employees",
+    "respondent": "Mykola Kolomyts, Founder, EmAGI",
+    "breadcrumb": "Founder interview"
+  },
+  {
+    "id": "emagi-digital-employees-evidence",
+    "slug": "emagi-digital-employees-evidence",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–9 December 2026",
+    "title": "Evidence and Reproducibility Note",
+    "subtitle": "Evidence boundaries, retained artifacts and independent verification.",
+    "abstract": "Evidence boundaries, retained artifacts and independent verification.",
+    "type": "Evidence Note",
+    "category": "agents",
+    "secondary_categories": [
+      "benchmarks"
+    ],
+    "tags": [
+      "EmAGI",
+      "Digital employees",
+      "Ada",
+      "Agent memory",
+      "Reliability"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-13",
+    "revised": "2026-12-13",
+    "social": {
+      "src": "/assets/research/emagi/evidence-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Evidence and Reproducibility Note — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/emagi/evidence-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Evidence and Reproducibility Note — SXF / AI Research, December 2026"
+    },
+    "seo_title": "EmAGI Research Evidence and Reproducibility | SXF / AI",
+    "description": "Review the EmAGI evidence register, dashboard measurements, archive checksums and independent monitoring replay, including the failed DNS assertion.",
+    "canonical": "/research/case-studies/emagi-digital-employees/evidence/",
+    "methodology": "One employee, one primary conversation, a seven-question founder interview and an independent replay of the experimental monitoring tests.",
+    "primary_sources": [
+      {
+        "label": "Full study",
+        "href": "/research/case-studies/emagi-digital-employees/"
+      }
+    ],
+    "disclosures": [
+      "EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently."
+    ],
+    "limitations": [
+      "One exploratory case. No controlled performance comparison, security certification or measured return on investment."
+    ],
+    "reading_minutes": 5,
+    "related": [
+      "emagi-digital-employees"
+    ],
+    "pdf": "/research/case-studies/emagi-digital-employees/assets/emagi-evidence-note.pdf",
+    "parent": "emagi-digital-employees",
+    "breadcrumb": "Evidence note"
+  },
+  {
     "id": "hermoso-agentic-marketing",
     "slug": "hermoso-agentic-marketing",
     "status": "published",
@@ -150,7 +490,7 @@
       "height": 630,
       "alt": "Cover of From AI Tools to Agentic Marketing Systems: Inside Hermoso"
     },
-    "featured": 1,
+    "featured": 2,
     "pdf": "/research/case-studies/hermoso-agentic-marketing/assets/hermoso-agentic-marketing-research.pdf",
     "method_url": "/research/case-studies/hermoso-agentic-marketing/#section-2",
     "interviews": [
@@ -393,7 +733,7 @@
         "href": "/research/google-ai-mode-vs-chatgpt-search/full-study/#downloads"
       }
     ],
-    "featured": 2,
+    "featured": 3,
     "status": "published"
   },
   {

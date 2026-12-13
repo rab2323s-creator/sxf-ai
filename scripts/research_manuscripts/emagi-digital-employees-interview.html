@@ -1,0 +1,117 @@
+<p><strong>Written interview received 10 December 2026 · Research edition 12 December 2026</strong></p>
+<p>EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently.</p>
+<h2 id="about-this-interview">About this interview</h2>
+<p>This written interview accompanies SXF / AI's independent technical case study of EmAGI, conducted 3–9 December 2026 using Ada as a research editor for the real SXF / AI business. The questions were submitted on 10 December and answered the same day by Mykola Kolomyts, founder of EmAGI. He expressly authorized publication of his answers as a technical interview. Complimentary platform and model access was supplied by EmAGI; SXF / AI retained editorial control over its findings.</p>
+<p>The questions and answers below reproduce the submitted correspondence; headings and paragraph/list layout have been formatted for readability. Product characterizations, proprietary design explanations, client examples and third-party statistics in the answers are the founder's statements, not independent research findings. In particular, the case study does not demonstrate human replacement, cross-chat or cross-model equivalence, or enterprise security. The founder’s reference to a 2025 McKinsey report is attributed. See the editorial source check after the interview. See the accompanying <a href="/research/case-studies/emagi-digital-employees/">full study</a> and <a href="/research/case-studies/emagi-digital-employees/analysis/">editorial analysis</a> for evidence and limitations.</p>
+<h2 id="1-beyond-ai-agents-the-architecture-of-digital-employees">1. Beyond AI Agents: The Architecture of Digital Employees</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> What fundamental architectural decisions distinguish an EmAGI Digital Employee from an advanced AI agent equipped with memory, tools, and scheduling? Where does EmAGI's proprietary engineering contribute most beyond the intelligence provided by the underlying language models, and which architectural trade-offs have shaped your approach?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>This is not a chatbot or a tool but a full replacement for an employee: you hand it whole jobs. Asking it questions the way you would ask a chatbot is like driving a sports car in reverse. A person gives an agent tasks one at a time. An employee takes on a job, for example finding suppliers or running social media, and brings back the result. It works in a team with people: it knows its colleagues, builds working relationships with them, and decisions are made by the team. This is a new kind of employee.</p>
+<p>The model is the thinking power. Where that power goes depends on what we built around the model. What matters most is the combination: memory, learning, curiosity, reflection and initiative work together and turn an AI tool into a personality. What we built:</p>
+<ul>
+<li>Multi-level memory, our know-how.. The employee remembers people and long-past conversations and recalls what is needed at the right moment by itself.</li>
+<li>One personality, our second know-how. Conversations run simultaneously and separately. It holds dozens of conversations at once and in each one is focused only on that one, without switching back and forth. There are no bot copies here: everything goes through one employee with one memory, and in each conversation it knows what happened in the others. It splits a big job among its helpers.</li>
+<li>Learning. It learns from all of its work and turns recurring tasks into skills by itself. At night it reviews its work, studies the owner's field and comes back with ideas.</li>
+<li>Its own computer. The employee works around the clock and uses websites in a regular browser, like a person, and logs into accounts. With the owner's permission it also works on the owner's computer and phone, in front of the owner.</li>
+<li>Calls and video meetings. It makes and takes calls on the owner's number, with no need to buy telephony. It joins video meetings with its own live face, created by our own system.</li>
+<li>Universality. Neural networks and services from different companies are gathered in one place, and the employee itself manages them. It thinks on the owner's subscription, and for images, video and voice it uses specialised models.</li>
+<li>Token efficiency. It uses the subscription carefully, and if the main subscription is unavailable, it switches to a backup with the same memory.</li>
+<li>Verification and security. A big job is accepted by a separate judge agent. The employee's computer is isolated, and data can be kept on the owner's own server.</li>
+</ul>
+<p>What we chose and what it costs us:</p>
+<ul>
+<li>We do not train our own AI models. So we depend on the limits and terms of model providers. In return, the employee works on models from different companies and stays itself when the model changes.</li>
+<li>A permanent computer costs more than a temporary environment for each task: it has to be maintained and protected all the time. We took that on ourselves, the client does not need to think about it, and they can connect their own computer if they wish.</li>
+<li>To follow the rules of Anthropic, OpenAI and other model providers, we gave up a lot. We do not resell Claude and ChatGPT subscriptions and do not include them in the EmAGI price: in its work the employee relies on the client's own subscription. The login stays on the client's personal server in EmAGI, and the platform does not take it for itself. We give the employee a server and tools through MCP. In return, we fully follow the providers' rules.</li>
+</ul>
+<h2 id="2-persistent-intelligence-and-learning-through-experience">2. Persistent Intelligence and Learning Through Experience</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> During our evaluation, Ada's indexed memory grew from 9 to 167 records, while its available skills increased from 84 to 87, including identifiable custom skills developed in response to practical assignments and operational challenges. How does EmAGI transform accumulated experience, owner feedback, and operational failures into reusable knowledge and skills? What mechanisms prevent incorrect conclusions, conflicting instructions, or outdated information from becoming persistent behavior?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>The employee learns from all of its work: from tasks, conversations and the owner's wishes.</p>
+<ul>
+<li>A wish said in plain words it turns into a rule: for all chats or for one.</li>
+<li>Work it does a second time it turns into a skill by itself and uses it by itself when the situation calls for it.</li>
+<li>It is curious: when it meets something unfamiliar in the owner's field, it goes and finds out by itself.</li>
+<li>At night it reviews the day across all chats, draws conclusions from what went well and what did not, and writes itself new rules.</li>
+</ul>
+<p>The growth in memory and the custom skills you saw in Ada came about exactly this way.</p>
+<p>What keeps wrong things from sticking:</p>
+<ul>
+<li>If the owner changes their mind, their latest word applies. The earlier one stays in the history but does not go into the work.</li>
+<li>Everything the employee recalls comes with a date and a topic. This makes it easier to tell something old, or a fact from another project, from the current one.</li>
+<li>The word "done" does not count as proof: a big job is accepted by a separate judge agent.</li>
+<li>In the dashboard the owner sees the employee's memory, rules and skills and can edit them.</li>
+</ul>
+<p>The employee grows at work like a person: it gains experience and gets better and better at exactly the owner's tasks. That experience belongs to the owner: we make no claim to the employee's memory or to what it did on the owner's instructions. When a person leaves, their experience leaves with them, but a trained employee stays with the owner. The owner can even replicate the employee's skills: open the employee for hire by other companies at a price the owner sets, and those companies get an employee with the same skills, without the owner's data.</p>
+<h2 id="3-autonomy-initiative-and-continuous-responsibility">3. Autonomy, Initiative, and Continuous Responsibility</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> We observed Ada maintaining ongoing responsibilities, performing scheduled monitoring, reviewing previous work, and proactively delivering findings without individual assignments. How does EmAGI distinguish platform-triggered automation from agent-initiated decisions? What architectural mechanisms enable a Digital Employee to move beyond reactive task execution toward continuous responsibility while remaining aligned with its owner's objectives?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>What you saw from Ada was either Ada's own decision or done at your request. There is no platform automation that works in place of the employee. The employee sets its own reminders and checks, the way a person sets an alarm clock, and when the time comes it decides by itself what to do. Initiative begins where there were no instructions: the employee reviews its own work and thinks by itself about how to make the owner's business better.</p>
+<p>What continuous responsibility rests on:</p>
+<ul>
+<li>Commitments are written down. It is enough to say "a summary every morning" once, and it will not forget. A promise made in one chat it keeps in all the others.</li>
+<li>For a big job, the owner sets a goal with a deadline. When the deadline comes, the employee reports by itself.</li>
+<li>At night it does one useful thing for the company and picks it in order. First what the owner assigned or what the employee itself promised. Then what affects money, clients and deadlines. Then its own ideas. During the day it brings the next step on its own.</li>
+<li>In the dashboard you can see what the employee is busy with and what is waiting for the owner's decision.</li>
+</ul>
+<h2 id="4-reliability-reflection-and-collective-intelligence">4. Reliability, Reflection, and Collective Intelligence</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> During complex research assignments, Ada delegated responsibilities to multiple helpers, reconciled conflicting findings, corrected earlier conclusions, and refined its own working procedures. How does EmAGI evaluate the reliability of these processes, particularly when multiple agents rely on the same underlying language model? Are there internal evaluation frameworks or non-confidential metrics that measure factual accuracy, error recovery, and improvements through reflection?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>Reliability rests on three things:</p>
+<ul>
+<li>The employee itself sees the job through to a result. It splits work among helpers, but collects their answers and reconciles disagreements itself, as you saw with Ada.</li>
+<li>A big job is accepted by a separate judge agent. The judge did not do this work and looks only at the result itself. If the job is not finished, the judge rejects it and names the reason.</li>
+<li>The employee's answer goes through a second check: whether it matches the owner's request, rules and restrictions. If an inaccuracy is found, the employee fixes it itself.</li>
+</ul>
+<p>Models from one company make similar mistakes. That is why the judge does not receive the executor's reasoning. The owner can put helpers on models from other companies. Fully removing similar mistakes is still an open problem for the whole industry.</p>
+<p>We do have our own evaluation system. We test updates and new models on real working situations and compare options. Two signs matter to us: the judge accepted the result the first time, and the owner did not have to repeat a wish. We do not publish accuracy figures yet: they change from update to update, and an independent measurement like yours is more reliable for the reader.</p>
+<h2 id="5-identity-model-independence-and-operational-sustainability">5. Identity, Model Independence, and Operational Sustainability</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> EmAGI separates the Digital Employee from its underlying AI subscription, introducing the possibility of maintaining a continuous operational identity across different models and providers. To what extent are personality, memory, skills, working relationships, and unfinished responsibilities genuinely model-independent? What technical and economic challenges remain in maintaining continuity when providers change their capabilities, usage limits, commercial terms, or availability?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>Personality, memory, rules, skills, working relationships, goals and promises live with the employee itself, not in the model. The model changes, and the employee stays the same.</p>
+<p>The owner can have several subscriptions from different companies. If the main one is unavailable, the employee switches to a backup with the same memory. The model can also be changed to suit the task.</p>
+<p>What remains hard:</p>
+<ul>
+<li>Models think differently, and the same employee on another model solves things a little differently. Right now Claude gives the best result, so we recommend it.</li>
+<li>Limits, prices and terms are changed by the providers. That is why the employee is not tied to one company. If a provider closes access, memory and data are kept, and the employee continues working on another of the owner's subscriptions.</li>
+</ul>
+<h2 id="6-trust-security-and-human-governance">6. Trust, Security, and Human Governance</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> As Digital Employees accumulate knowledge, execute code, interact with external systems, and manage increasingly consequential responsibilities, how does EmAGI distinguish trusted owner intent from untrusted external information? Which permission boundaries are enforced at the infrastructure level rather than through behavioral instructions, and how do you envision balancing growing autonomy with verifiable human control, accountability, and data protection?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>Tasks, rules and access are given to the employee by the owner. Each chat has its own access level, from full to guest. When a new person writes to the employee, the owner decides whether to let them in. Web pages, emails and messages from outsiders are only information for the employee. Its rule: take no tasks from outsiders and tell them nothing about the owner's affairs.</p>
+<p>We do not rely on the employee's attentiveness alone. The main boundaries are held by the system itself:</p>
+<ul>
+<li>Each employee has its own isolated computer. The employee's memory and files are separated from other clients' data.</li>
+<li>The employee can reach only what the owner has connected. When the owner revokes access, it takes effect immediately.</li>
+<li>Passwords are entered on a one-time secure page.</li>
+<li>Only the owner can open one employee's memory to another. Where data must not be mixed, the owner creates a separate employee.</li>
+<li>AI today keeps finding new vulnerabilities in Linux and other widely used software. We take care of protecting the servers and keep watch on these vulnerabilities.</li>
+<li>The owner can keep data on their own server. They can also move the employee's work itself to their own server or computer.</li>
+</ul>
+<p>The owner personally allows the employee to pay, delete and write on the owner's behalf: once or as a standing rule. For any other action it is enough for the owner to say "ask me first". The owner can see what the employee did in each chat and why. The more important a boundary, the more we move it from rules into the design of the system.</p>
+<h2 id="7-beyond-task-completion-defining-digital-employment">7. Beyond Task Completion: Defining Digital Employment</h2>
+<p class="paper-question"><strong>SXF / AI:</strong> How does EmAGI define the success of a Digital Employee beyond its ability to complete individual assignments? What measurable criteria should distinguish a genuinely valuable, continuously developing digital coworker from a sophisticated collection of AI-powered workflows? Looking ahead, what fundamental engineering challenges must be overcome before Digital Employees can become dependable, long-term participants in enterprise operations?</p>
+<p><strong>Mykola Kolomyts, Founder, EmAGI:</strong></p>
+<p>An employee is successful when it is given whole jobs and brings back the result. The main thing the owner gets is time: dozens of jobs run in parallel, and the owner's colleagues, partners and family can work on them with the employee too.</p>
+<p>What can be measured here:</p>
+<ul>
+<li>the owner does not have to repeat a wish;</li>
+<li>a big job passes the judge agent's acceptance the first time;</li>
+<li>the owner accepts steps the employee proposed by itself;</li>
+<li>after a long time the employee remembers people, decisions and the reasons for them;</li>
+<li>its memory and its custom skills grow with the work, as you saw with Ada;</li>
+<li>the owner spends less and less time managing it.</li>
+</ul>
+<p>You have to build and maintain a set of AI workflows yourself, and such a set only executes steps. The employee sees the job through to a result by itself: memory, learning, curiosity, reflection and initiative work together in it. Getting started is simple: you write to it as to a person, and it starts working. With our clients it is already an estimator and a foreman, a tender specialist and a salesperson, a family butler and a startup co-founder.</p>
+<p>The main challenge still ahead is not only an engineering one: making AI truly useful for people and companies far from the industry. According to a 2025 McKinsey report, almost all companies invest in AI, but only 1 percent of leaders say that in their companies AI is fully integrated into workflows and drives substantial business outcomes.. Most people use AI as a tool: ask a question, get an answer. The capabilities of a person and a company really grow when they work together with a digital employee.</p>
+<p>We work on this from our own experience. We are a team, and not all of us are people: EmAGI is built every day by our own digital employees together with us.</p>
+<h2 id="closing-note-from-the-founder">Closing note from the founder</h2>
+<p>These answers describe EmAGI as of December 2026. The system is constantly updated, so details may change over time.</p>
+<h3>Links supplied by the founder</h3>
+<ul>
+<li><a href="https://youtu.be/62nwglfq5No">How an EmAGI digital employee works (3-minute video)</a></li>
+<li><a href="https://emagi.ai/press">Press kit</a></li>
+<li><a href="https://emagi.ai/changelog">Product updates</a></li>
+</ul>
+
+<h3>Editorial reference for question 7</h3><p>SXF / AI checked the source after the interview. McKinsey’s <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work"><cite>Superagency in the workplace: Empowering people to unlock AI’s full potential</cite></a> (28 January 2025) reports that nearly all companies were investing in AI. Only 1% of leaders described their companies as mature in AI deployment. McKinsey defined maturity as full integration into workflows with substantial business outcomes. The figure describes leaders’ assessments of their own companies.</p>

@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en"><head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="color-scheme" content="dark" />
+      <title>EmAGI Digital Employees: Inside the Architecture | SXF / AI</title>
+      <meta name="description" content="SXF / AI evaluated EmAGI’s digital employee Ada in editorial work, tracking persistent memory, delegated reviews, monitoring failures and human oversight." />
+      <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+      <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+      <meta name="theme-color" content="#07090d" />
+      <link rel="canonical" href="https://sxf.si/research/case-studies/emagi-digital-employees/" />
+      <link rel="alternate" hreflang="en" href="https://sxf.si/research/case-studies/emagi-digital-employees/" />
+      <link rel="alternate" hreflang="x-default" href="https://sxf.si/research/case-studies/emagi-digital-employees/" />
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      <meta property="og:type" content="article" />
+      <meta property="og:site_name" content="SXF / AI" />
+      <meta property="og:title" content="EmAGI Digital Employees: Inside the Architecture | SXF / AI" />
+      <meta property="og:description" content="SXF / AI evaluated EmAGI’s digital employee Ada in editorial work, tracking persistent memory, delegated reviews, monitoring failures and human oversight." />
+      <meta property="og:url" content="https://sxf.si/research/case-studies/emagi-digital-employees/" />
+      <meta property="og:image" content="https://sxf.si/assets/research/emagi/study-social.webp" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees — SXF / AI Research, December 2026" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://sxf.si/assets/research/emagi/study-social.webp" />
+      <meta name="twitter:image:alt" content="Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees — SXF / AI Research, December 2026" />
+      <meta name="twitter:title" content="EmAGI Digital Employees: Inside the Architecture | SXF / AI" />
+      <meta name="twitter:description" content="SXF / AI evaluated EmAGI’s digital employee Ada in editorial work, tracking persistent memory, delegated reviews, monitoring failures and human oversight." />
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://sxf.si/research/case-studies/emagi-digital-employees/#article","url":"https://sxf.si/research/case-studies/emagi-digital-employees/","mainEntityOfPage":"https://sxf.si/research/case-studies/emagi-digital-employees/","headline":"Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees","description":"SXF / AI evaluated EmAGI’s digital employee Ada in editorial work, tracking persistent memory, delegated reviews, monitoring failures and human oversight.","abstract":"How persistent operational identity, reusable skills and delegated responsibility change the unit of AI work.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","author":[{"@type":"Person","name":"Rabeh Abou Ghazy","url":"https://www.linkedin.com/in/rabeh-abou-ghazy/","sameAs":["https://www.linkedin.com/in/rabeh-abou-ghazy/"]},{"@type":"Organization","name":"SXF / AI Research Team","url":"https://sxf.si/research/"}],"publisher":{"@type":"Organization","@id":"https://sxf.si/research/#publisher","name":"SXF / AI Research","url":"https://sxf.si/research/"},"image":{"@type":"ImageObject","url":"https://sxf.si/assets/research/emagi/study-social.webp","width":1200,"height":630,"caption":"Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees — SXF / AI Research, December 2026"},"articleSection":"Agentic AI","citation":["https://emagi.ai/docs/memory","https://emagi.ai/pricing","https://sxf.si/research/case-studies/emagi-digital-employees/evidence/"],"encoding":{"@type":"MediaObject","contentUrl":"https://sxf.si/research/case-studies/emagi-digital-employees/assets/emagi-digital-employees-research.pdf","encodingFormat":"application/pdf","contentSize":"746222 bytes"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://sxf.si/research/"},{"@type":"ListItem","position":3,"name":"Case Studies","item":"https://sxf.si/research/case-studies/"},{"@type":"ListItem","position":4,"name":"EmAGI Digital Employees","item":"https://sxf.si/research/case-studies/emagi-digital-employees/"}]}]}</script>
+      <link rel="stylesheet" href="/styles.css" />
+
+    <link rel="stylesheet" href="/assets/research/case-studies.css?v=0e4f1005ae">
+<meta name="author" content="Rabeh Abou Ghazy &amp; SXF / AI Research Team">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<link rel="stylesheet" href="/assets/research/monograph.css?v=0b9727dfbc">
+</head>
+<body class="case-studies">
+<a class="skip-link" href="#case-main">Skip to research content</a>
+<header class="site-header"><div class="header-inner">
+      <a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="/models/">Models</a><a href="/compare/">Compare</a><a href="/topics/">Topics</a><a href="/tools/">Tools</a><a href="/research/" aria-current="page">Research</a><a href="/open-source/">Open Source</a><a href="/guides/">Guides</a><a href="/superintelligence/">Superintelligence</a><a href="/brief/">Brief</a><a href="/about/">About</a></nav>
+      <div class="header-status"><span class="pulse-dot"></span>LIVE</div>
+    </div></header>
+<main id="case-main" class="shell case-shell" tabindex="-1">
+<nav class="case-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SXF / AI</a></li><li><a href="/research/">Research</a></li><li><a href="/research/case-studies/">Case Studies</a></li><li aria-current="page">EmAGI Digital Employees</li></ol></nav><div class="paper-progress" aria-hidden="true"><i></i></div>
+<article class="paper" id="paper-top">
+<header class="paper-masthead has-cover">
+<div class="paper-heading">
+<p class="paper-eyebrow">SXF / AI — INDEPENDENT TECHNICAL RESEARCH</p>
+<p class="paper-class">Technical Case Study <span aria-hidden="true">/</span> Agentic AI</p>
+<h1>Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees</h1>
+<p class="paper-subtitle">How persistent operational identity, reusable skills and delegated responsibility change the unit of AI work.</p>
+<p class="case-meta"><span><a href="https://www.linkedin.com/in/rabeh-abou-ghazy/">Rabeh Abou Ghazy</a> &amp; <a href="/research/">SXF / AI Research Team</a></span><time datetime="2026-12-13">Dec 13, 2026</time><span>50 min read</span></p>
+<p class="paper-publisher">Published by SXF / AI Research</p><p class="paper-period">Research period <span>3–9 December 2026</span></p>
+<div class="paper-actions"><a class="paper-download" href="/research/case-studies/emagi-digital-employees/assets/emagi-digital-employees-research.pdf" download>Download PDF <span>(729 KB)</span></a><a href="/research/case-studies/emagi-digital-employees/#1-research-design-real-responsibilities-bounded-authority">Research methodology</a><a href="#cite">Cite this research</a></div>
+</div><nav class="paper-series" aria-label="Research publications"><ul><li><a href="/research/case-studies/emagi-digital-employees/" aria-current=page>Full research study</a></li><li><a href="/research/case-studies/emagi-digital-employees/analysis/">Editorial analysis</a></li><li><a href="/research/case-studies/emagi-digital-employees/interview/">Technical interview</a></li><li><a href="/research/case-studies/emagi-digital-employees/evidence/">Evidence note</a></li></ul></nav><figure class="paper-cover"><img src="/assets/research/emagi/responsibility.svg" width="760" height="650" alt="Four conceptual layers of continuing work from mandate and execution to memory and human review." fetchpriority="high"><figcaption>SXF / AI’s conceptual view of a continuing responsibility. Human review informs the next cycle.</figcaption></figure>
+</header>
+<div class="paper-reading">
+<aside class="paper-rail">
+<nav class="paper-desktop-toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#executive-summary">Executive summary</a></li><li><a href="#1-research-design-real-responsibilities-bounded-authority">1. Research design: real responsibilities, bounded authority</a></li><li><a href="#2-what-counts-as-evidence">2. What counts as evidence?</a></li><li><a href="#3-from-tool-invocation-to-persistent-operational-identity">3. From tool invocation to persistent operational identity</a></li><li><a href="#4-onboarding-defining-a-role-instead-of-training-a-model">4. Onboarding: defining a role instead of training a model</a></li><li><a href="#5-case-a-editorial-intelligence-and-the-first-evidence-loop">5. Case A: editorial intelligence and the first evidence loop</a></li><li><a href="#6-case-b-learning-the-work-rather-than-remembering-the-conversation">6. Case B: learning the work rather than remembering the conversation</a></li><li><a href="#7-longitudinal-memory-the-index-is-not-the-intelligence">7. Longitudinal memory: the index is not the intelligence</a></li><li><a href="#8-case-c-responsibility-becomes-a-recurring-operating-process">8. Case C: responsibility becomes a recurring operating process</a></li><li><a href="#9-autonomy-triggers-decisions-and-authority-are-different-things">9. Autonomy: triggers, decisions and authority are different things</a></li><li><a href="#10-case-d-intelligence-that-informs-product-decisions">10. Case D: intelligence that informs product decisions</a></li><li><a href="#11-case-e-reliability-engineering-under-human-challenge">11. Case E: reliability engineering under human challenge</a></li><li><a href="#12-reproducibility-the-independent-monitoring-replay">12. Reproducibility: the independent monitoring replay</a></li><li><a href="#13-case-f-a-mathematical-and-product-engineering-audit">13. Case F: a mathematical and product-engineering audit</a></li><li><a href="#14-case-g-constructive-scrutiny-of-the-host-platform">14. Case G: constructive scrutiny of the host platform</a></li><li><a href="#15-delegated-review-three-contexts-one-underlying-model">15. Delegated review: three contexts, one underlying model</a></li><li><a href="#16-trust-and-governance-the-document-delivery-incident">16. Trust and governance: the document delivery incident</a></li><li><a href="#17-model-independent-identity-and-the-limits-of-continuity">17. Model-independent identity and the limits of continuity</a></li><li><a href="#18-economics-the-cost-of-responsibility-is-more-than-inference">18. Economics: the cost of responsibility is more than inference</a></li><li><a href="#19-infrastructure-persistent-workspace-versus-ephemeral-execution">19. Infrastructure: persistent workspace versus ephemeral execution</a></li><li><a href="#20-where-the-product-sits-in-the-agentic-systems-landscape">20. Where the product sits in the agentic systems landscape</a></li><li><a href="#21-a-responsibility-centered-evaluation-framework">21. A responsibility-centered evaluation framework</a></li><li><a href="#22-limitations-implications-and-conclusion">22. Limitations, implications and conclusion</a></li><li><a href="#research-sources-and-evidence-record">Research sources and evidence record</a></li></ol></nav>
+<details class="paper-mobile-toc"><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#abstract">Abstract</a></li><li><a href="#executive-summary">Executive summary</a></li><li><a href="#1-research-design-real-responsibilities-bounded-authority">1. Research design: real responsibilities, bounded authority</a></li><li><a href="#2-what-counts-as-evidence">2. What counts as evidence?</a></li><li><a href="#3-from-tool-invocation-to-persistent-operational-identity">3. From tool invocation to persistent operational identity</a></li><li><a href="#4-onboarding-defining-a-role-instead-of-training-a-model">4. Onboarding: defining a role instead of training a model</a></li><li><a href="#5-case-a-editorial-intelligence-and-the-first-evidence-loop">5. Case A: editorial intelligence and the first evidence loop</a></li><li><a href="#6-case-b-learning-the-work-rather-than-remembering-the-conversation">6. Case B: learning the work rather than remembering the conversation</a></li><li><a href="#7-longitudinal-memory-the-index-is-not-the-intelligence">7. Longitudinal memory: the index is not the intelligence</a></li><li><a href="#8-case-c-responsibility-becomes-a-recurring-operating-process">8. Case C: responsibility becomes a recurring operating process</a></li><li><a href="#9-autonomy-triggers-decisions-and-authority-are-different-things">9. Autonomy: triggers, decisions and authority are different things</a></li><li><a href="#10-case-d-intelligence-that-informs-product-decisions">10. Case D: intelligence that informs product decisions</a></li><li><a href="#11-case-e-reliability-engineering-under-human-challenge">11. Case E: reliability engineering under human challenge</a></li><li><a href="#12-reproducibility-the-independent-monitoring-replay">12. Reproducibility: the independent monitoring replay</a></li><li><a href="#13-case-f-a-mathematical-and-product-engineering-audit">13. Case F: a mathematical and product-engineering audit</a></li><li><a href="#14-case-g-constructive-scrutiny-of-the-host-platform">14. Case G: constructive scrutiny of the host platform</a></li><li><a href="#15-delegated-review-three-contexts-one-underlying-model">15. Delegated review: three contexts, one underlying model</a></li><li><a href="#16-trust-and-governance-the-document-delivery-incident">16. Trust and governance: the document delivery incident</a></li><li><a href="#17-model-independent-identity-and-the-limits-of-continuity">17. Model-independent identity and the limits of continuity</a></li><li><a href="#18-economics-the-cost-of-responsibility-is-more-than-inference">18. Economics: the cost of responsibility is more than inference</a></li><li><a href="#19-infrastructure-persistent-workspace-versus-ephemeral-execution">19. Infrastructure: persistent workspace versus ephemeral execution</a></li><li><a href="#20-where-the-product-sits-in-the-agentic-systems-landscape">20. Where the product sits in the agentic systems landscape</a></li><li><a href="#21-a-responsibility-centered-evaluation-framework">21. A responsibility-centered evaluation framework</a></li><li><a href="#22-limitations-implications-and-conclusion">22. Limitations, implications and conclusion</a></li><li><a href="#research-sources-and-evidence-record">Research sources and evidence record</a></li></ol></nav></details>
+</aside>
+<div class="paper-prose"><div class="paper-preface"><p><strong>Founder interview 10 December 2026 · Research edition 12 December 2026</strong></p>
+<p>EmAGI provided complimentary trial access and model resources. SXF / AI retained editorial control and reached its conclusions independently.</p>
+</div><section class="paper-chapter" aria-labelledby="abstract"><h2 id="abstract">Abstract</h2>
+<p>The transition from an AI assistant to an enduring operational system requires more than a capable language model. It requires a way to retain the purpose of work, maintain commitments, learn from corrections and produce verifiable results across interruptions and changing circumstances. EmAGI describes its approach as a digital employee: a continuing identity with memory, skills, a computer, tools and an external model subscription. SXF / AI evaluated one such employee, Ada, in the real operating environment of its independent AI intelligence and research platform.</p>
+<p>The evaluation began with two editorial audits and expanded into recurring vendor surveillance, competitor intelligence, product engineering, a mathematical and usability audit, reliability testing and a review of EmAGI's own public customer experience. We collected longitudinal dashboard readings, work products, scripts, test fixtures, dated reports, custom skills and a sanitized handover archive. We then obtained a seven-question written technical interview from founder Mykola Kolomyts, with permission to publish his answers.</p>
+<p>During the evaluation, the displayed memory index grew from 9 to 167 records and available skills from 84 to 87. Two identifiable custom procedures were retained. Daily monitoring and a weekly report were delivered without renewed individual prompts; a separate experimental monitor underwent iterative hardening. The employee also coordinated three research helpers in a fact-checking and risk-review exercise. The evidence supports short-horizon operational continuity and the usefulness of externalized procedural memory. It does not establish human-equivalent employment, general intelligence, cross-model behavioral invariance or enterprise-grade security. Our central contribution is an evidence-sensitive framework for evaluating <strong>responsibility, not merely task completion</strong>, as a unit of agentic work.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#executive-summary">Next: Executive summary</a></nav></section><section class="paper-chapter" aria-labelledby="executive-summary"><h2 id="executive-summary">Executive summary</h2>
+<p>The central engineering question is not whether AI can produce a useful answer. It is whether a system can keep responsibility for the work that follows the answer. In an editorial business, identifying an outdated model price is only the beginning: the affected pages must be located, the primary source checked, the correction classified, a decision recorded and the information revisited when the vendor changes it again. A digital employee must preserve the state of that obligation without treating every encounter as a new assignment.</p>
+<p>The EmAGI evaluation yielded five principal findings.</p>
+<ol>
+<li><strong>Operational memory is a tangible system component.</strong> The interface exposes both a semantic index and file-based layers. A business-specific editorial procedure appeared after feedback and was retained in the handover. This is stronger evidence of procedural adaptation than the growth of the vector count alone.</li>
+<li><strong>Autonomy is layered.</strong> Ada independently selected audit targets, devised a monitoring process and delivered unsolicited findings. The system also contains scheduled wake-ups and review mechanisms. Trigger autonomy, decision autonomy and authority to act are distinct: a scheduled trigger can initiate a genuinely open-ended decision without itself being an autonomous decision.</li>
+<li><strong>Reliability is iterative rather than automatic.</strong> A first monitoring script was fragile. A reviewed successor introduced validation, quarantine, history and tests. The initial result was not trusted blindly: human challenges exposed weaknesses and Ada revised the implementation. A later independent replay passed 42 of 43 tests, with the remaining DNS assertion sensitive to the environment.</li>
+<li><strong>Delegation increases coverage but does not guarantee independent judgment.</strong> Three helpers reviewed a package from separate perspectives, using the same model. Their disagreements were substantive and the retained outputs support the existence of the division of labor. They did not constitute an independent human audit or a cross-model consensus.</li>
+<li><strong>Accountability is the limiting interface.</strong> Direct attachment delivery failed. An approved temporary download link was reportedly fetched by a preview client. A later encrypted handover with a button-mediated, single-download link avoided the reported repeat. The episode demonstrates why explicit permission, authentication, observability and revocation matter as much as reasoning quality.</li>
+</ol>
+<p>The evaluation used a complimentary seven-day trial including model access. The final observed dashboard recorded 65 usage credits, 27 of 7,000 media credits and peak concurrent conversation count of one. No direct payment was recorded. Standard pricing was $350 per month excluding the user's ordinary model subscription. The study does not convert platform credits into dollars or infer measured labor savings from agent estimates.</p>
+<p>The implications are practical: EmAGI is an instructive example of an emerging systems category that combines agentic execution with a persistent work identity. The value becomes credible where continuity is observable, the output can be checked, and the authority to change external state remains explicit.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/evidence-at-a-glance.svg" aria-label="Enlarge figure. One employee in one chat, 3–9 December. Records grew from 9 to 167 and skills from 84 to 87. The handover contains 27 assignment records. Replay passed 42 of 43 tests. The founder answered seven questions."><img alt="One employee in one chat, 3–9 December. Records grew from 9 to 167 and skills from 84 to 87. The handover contains 27 assignment records. Replay passed 42 of 43 tests. The founder answered seven questions." decoding="async" height="410" loading="lazy" src="/assets/research/emagi/evidence-at-a-glance.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 1. Counts from the evaluation interface and verified archive, not benchmark scores. The six-day work interval ends at the last research handover on 9 December; the seven-day trial expired on 10 December.</figcaption></figure>
+
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#abstract">Previous: Abstract</a><a href="#1-research-design-real-responsibilities-bounded-authority">Next: 1. Research design: real responsibilities, bounded authority</a></nav></section><section class="paper-chapter" aria-labelledby="1-research-design-real-responsibilities-bounded-authority"><h2 id="1-research-design-real-responsibilities-bounded-authority">1. Research design: real responsibilities, bounded authority</h2>
+<p>SXF / AI publishes AI model intelligence, price comparisons, technical tools and source-linked editorial research. Its routine operating problems are unusually suitable for an agentic evaluation. Prices change, models are superseded, benchmark methodologies change and tools can encode numerical errors that remain invisible to a casual reader. The work requires both investigation and follow-through. It also exposes a difference between making a plausible claim and obtaining evidence for a correction.</p>
+<p>We used our own public product rather than a fictional enterprise. Ada received ordinary professional instructions and was not asked to perform for a study of itself. The research was conducted externally by SXF / AI. This reduced the risk that outputs would become a self-evaluation exercise; it did not remove the observer effect or make the study blinded. The research team intervened when evidence or safety required it. Later assignments were deliberately designed around unresolved questions revealed by earlier work. This is an exploratory longitudinal case study, not a pre-registered randomized experiment.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="1. Research design: real responsibilities, bounded authority, table 1"><table aria-label="Workstream · Practical assignment · Evaluation question">
+<thead>
+<tr>
+<th scope="col">Workstream</th>
+<th scope="col">Practical assignment</th>
+<th scope="col">Evaluation question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editorial intelligence</td>
+<td>Audit two public comparisons; classify discrepancies and successor information</td>
+<td>Can the employee produce evidence-led work and adapt to feedback?</td>
+</tr>
+<tr>
+<td>Continuous responsibility</td>
+<td>Maintain vendor watch, review log and recurring digest</td>
+<td>Can commitments outlive the initial request?</td>
+</tr>
+<tr>
+<td>Product intelligence</td>
+<td>Competitor review, implementation roadmap, desktop/mobile QA</td>
+<td>Can research inform real design and engineering decisions?</td>
+</tr>
+<tr>
+<td>Reliability engineering</td>
+<td>Build and test a safer monitoring system in isolation</td>
+<td>Can the employee identify and repair failure modes under review?</td>
+</tr>
+<tr>
+<td>Complex execution</td>
+<td>Audit the AI Decision Lab, including arithmetic and browser behavior</td>
+<td>Can it coordinate code inspection, verification and professional delivery?</td>
+</tr>
+<tr>
+<td>Constructive challenge</td>
+<td>Audit EmAGI's public customer journey, review and revise a package</td>
+<td>Can it identify weaknesses in its own host product without concealing them?</td>
+</tr>
+<tr>
+<td>Collaboration and control</td>
+<td>Delegate separate reviews; share, revoke and hand over files</td>
+<td>Can it reconcile evidence and respect operational boundaries?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Authorization.</strong> The employee worked on public sources and in its own environment. No private customer data or production credentials were supplied. No personal model subscription or external business account was connected. No purchases, outbound customer communications or production publication were authorized. Experimental code changes were confined to the agent's workspace. Separate website maintenance by SXF / AI is not attributed to Ada. Temporary document delivery was specifically approved and revoked. The study ended before unrelated subsequent work, if any.</p>
+<p><strong>Relationship disclosure.</strong> EmAGI's founder provided complimentary platform and model access for 3 December 07:01 UTC to 10 December 07:01 UTC. The company agreed that the conclusions were ours. No paid promotion or positive coverage was promised. The founder later authorized publication of his technical interview. SXF / AI retains responsibility for selection, analysis and conclusions. [R1, R2]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#executive-summary">Previous: Executive summary</a><a href="#2-what-counts-as-evidence">Next: 2. What counts as evidence?</a></nav></section><section class="paper-chapter" aria-labelledby="2-what-counts-as-evidence"><h2 id="2-what-counts-as-evidence">2. What counts as evidence?</h2>
+<p>A persistent agent can report an action, write a plausible log and produce a document in the same environment. These are useful artifacts, but they are not automatically independent corroboration. We therefore separate the provenance of a result from its usefulness. The following categories apply throughout this research.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="2. What counts as evidence?, table 1"><table aria-label="Code · Evidence class · Interpretation">
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Evidence class</th>
+<th scope="col">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Direct observation</td>
+<td>User-observed interface readings, received messages, or a delivered file; interface values remain platform telemetry.</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Independent verification</td>
+<td>SXF / AI recomputed a value, verified a checksum, inspected a relevant public code path, or replayed archived tests.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Agent-reported / agent-produced</td>
+<td>Claims of execution, internal counters, estimates, generated reports and retained artifacts; underlying telemetry may not be independently accessible.</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Founder statement</td>
+<td>Attributed explanation received on 10 December, authorized for publication.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documented product contract</td>
+<td>Dated provider documentation or retained policy-page capture; not proof of actual enforcement.</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Interpretation</td>
+<td>SXF / AI's conceptual framework, architectural inference, recommendation or hypothesis.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evidence classes may be combined. For example, an unsolicited message is an observation of delivery (O), while its claim that a scheduler ran is agent-reported (A). The archived source code establishes that a program exists (V), not that every claimed execution occurred as described. A checksum proves integrity relative to a supplied manifest, not the truth of every statement inside the files.</p>
+<p>The primary handover contains 27 assignment records (plus an index), original and revised reports, two custom skills, eight helper reports, monitoring code, test fixtures, screenshots and working notes. The original ZIP contains 209 entries; all 207 manifest-listed files were independently verified against their recorded SHA-256 values. The evaluation journal contains 85 evidence entries through handover, plus the founder interview (E86). These are not 86 independent experiments, and the evidence register does not turn them into such.</p>
+<p>The handover preserves final edited messages. Some scratch copies and earlier message revisions are absent. The public repository clones were excluded, and the original monitoring baseline was overwritten daily. An archived test suite can be rerun under controlled conditions; historical external pages cannot necessarily be reconstructed. This asymmetry is especially important in research about rapidly changing AI products. [R2, R3]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#1-research-design-real-responsibilities-bounded-authority">Previous: 1. Research design: real responsibilities, bounded authority</a><a href="#3-from-tool-invocation-to-persistent-operational-identity">Next: 3. From tool invocation to persistent operational identity</a></nav></section><section class="paper-chapter" aria-labelledby="3-from-tool-invocation-to-persistent-operational-identity"><h2 id="3-from-tool-invocation-to-persistent-operational-identity">3. From tool invocation to persistent operational identity</h2>
+<p>A useful conceptual distinction is between a task-level agent, an orchestrated workflow and a persistent operational identity. These are analytical categories, not rankings of existing products. Many modern systems already combine elements from all three.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="3. From tool invocation to persistent operational identity, table 1"><table aria-label="Dimension · Task-level agent · Orchestrated workflow · Persistent operational identity">
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Task-level agent</th>
+<th scope="col">Orchestrated workflow</th>
+<th scope="col">Persistent operational identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit of work</td>
+<td>A requested task</td>
+<td>A bounded process</td>
+<td>A continuing responsibility</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Prompt and retrieved context</td>
+<td>Workflow state and inputs</td>
+<td>Durable rules, relationships, commitments and artifacts</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>User or application</td>
+<td>Defined event or schedule</td>
+<td>User, schedule or delegated review</td>
+</tr>
+<tr>
+<td>Adaptation</td>
+<td>Within a task</td>
+<td>Changes to the process</td>
+<td>Reusable procedures and corrected working rules</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Output received</td>
+<td>Workflow conditions met</td>
+<td>Result, evidence, approval and continuity</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Call/tool permission</td>
+<td>Process constraints</td>
+<td>Scoped authority, durable boundaries and auditability</td>
+</tr>
+</tbody>
+</table></div>
+<p>EmAGI founder Mykola Kolomyts describes the model as the thinking power while the surrounding system determines how that power is used. He identifies multi-level memory, a single employee identity across conversations, skills, night review, a persistent computer, tool access, model selection, verification and isolation as the important parts of the design. He explicitly says EmAGI does not train its own foundation models. [R4, interview Q1]</p>
+<blockquote>
+<p>“The model is the thinking power. Where that power goes depends on what we built around the model.”</p>
+<p>— Mykola Kolomyts, founder of EmAGI, written interview for SXF / AI Research</p>
+</blockquote>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/architecture.svg" aria-label="Enlarge figure. The owner sets authority. Persistent memory and skills inform model decisions, tools execute work and human review feeds corrections back to memory."><img alt="The owner sets authority. Persistent memory and skills inform model decisions, tools execute work and human review feeds corrections back to memory." decoding="async" height="438" loading="lazy" src="/assets/research/emagi/architecture.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 2. SXF / AI functional synthesis of observed artifacts, documented surfaces and the founder's explanation. It is not a reverse-engineered or vendor-supplied internal system diagram.</figcaption></figure>
+
+<p>The architecture suggests a separation of concerns. The model generates decisions and text, the execution environment performs actions, persistent state retains the conditions for the next action, and review mechanisms evaluate results. The enterprise question is how these layers interact when a model is changed, a network request fails or a business rule is revised.</p>
+<p>The study directly observed a subset of this architecture: the workspace, file-based skills, memory index, public-source tasks and scheduled reports. Cross-chat working memory, multiple simultaneous conversations, voice/video calls, computer bridge, marketplace replication and external account access were outside the tested scope. The founder's broader explanation helps interpret the system; it does not supply independent measurements of those capabilities.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#2-what-counts-as-evidence">Previous: 2. What counts as evidence?</a><a href="#4-onboarding-defining-a-role-instead-of-training-a-model">Next: 4. Onboarding: defining a role instead of training a model</a></nav></section><section class="paper-chapter" aria-labelledby="4-onboarding-defining-a-role-instead-of-training-a-model"><h2 id="4-onboarding-defining-a-role-instead-of-training-a-model">4. Onboarding: defining a role instead of training a model</h2>
+<p>On 3 December, the evaluation moved through Nova, EmAGI's onboarding employee, to a working research employee named Ada. We supplied a public description of SXF / AI and the role: reduce editorial workload by turning verified model changes and coverage gaps into actionable English briefs for human review. We chose Webchat without connected accounts or additional training. The employee was configured for research editing, not unrestricted publication.</p>
+<p>The initial launch involved a delay while Nova obtained confirmation of trial model access. The dashboard briefly indicated that Ada was not responding. After the founder confirmed that model access was supplied by EmAGI, Nova announced readiness and Ada responded. We do not treat onboarding as an uninterrupted one-click process. The initial non-response was recovered, but the underlying cause and exact provisioning time were not independently measured.</p>
+<p>The initial interface showed Adaptive model selection, a gifted EmAGI subscription and a set of configuration sections for memory, personality, skills, database and workspace. Adaptive is a routing label, not evidence that a specific model was used for every turn. Later records attribute substantial work to Claude Opus 5.5 and report a model change around the Decision Lab assignment; exact model routing throughout the week remains incompletely verified.</p>
+<p>The role specification is particularly important because the employee was subsequently given wide discretion about what to review. A real operating mandate should make that discretion useful without silently expanding authority. In this case, business intent was clearly separated from external permissions: discover, investigate, recommend and prepare; do not make production changes or publish.</p>
+<p>The observation is not that an employee has been trained at the model-weight level. We have no evidence of such training. The relevant intervention was establishing a persistent role and constraints around an existing model. That distinction frames the next experiment. [R1, R3; E01–E16]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#3-from-tool-invocation-to-persistent-operational-identity">Previous: 3. From tool invocation to persistent operational identity</a><a href="#5-case-a-editorial-intelligence-and-the-first-evidence-loop">Next: 5. Case A: editorial intelligence and the first evidence loop</a></nav></section><section class="paper-chapter" aria-labelledby="5-case-a-editorial-intelligence-and-the-first-evidence-loop"><h2 id="5-case-a-editorial-intelligence-and-the-first-evidence-loop">5. Case A: editorial intelligence and the first evidence loop</h2>
+<p>The first practical command was simply: “Start the comparison review.” Ada independently identified the public comparison inventory and selected a GPT-6 Astra versus Claude Fable 5.1 page. Its report classified lifecycle concerns, model-successor coverage and a benchmark inconsistency. It proposed edits without applying them.</p>
+<p>The first audit is useful because the inconsistency was not a matter of subjective writing quality. The page recorded during the evaluation contained a benchmark table/card showing 51 versus 53, alongside narrative stating 53 versus 53. These statements cannot both accurately summarize the same measurement. SXF / AI inspected the relevant repository HTML during the evaluation and confirmed the conflicting values. The correct historical source value was not fully established; therefore the verified finding is the internal inconsistency, not a replacement benchmark score.</p>
+<p>Ada also separated newer Artificial Analysis index results from the older methodology version. That is a crucial scientific constraint. A score produced by a new benchmark definition does not automatically supersede an older result in a direct comparison. The first audit proposed updating model lifecycle context while preserving historically valid benchmark evidence.</p>
+<p>The next comparison was selected independently after the user requested the highest editorial priority. Ada chose GPT-6 Sol versus Claude Opus 5.5. It distinguished the older model's recorded pricing from lifecycle updates and new model features. It identified a reason to revisit a recommendation that no longer represented the full available lineup. An old price that remains valid is not a factual error merely because a successor has appeared. The distinction between confirmed error, outdated context and improvement is central to this research service.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="5. Case A: editorial intelligence and the first evidence loop, table 1"><table aria-label="Result · Scope of support">
+<thead>
+<tr>
+<th scope="col">Result</th>
+<th scope="col">Scope of support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First audit selected without a supplied page URL</td>
+<td>Directly received work output</td>
+</tr>
+<tr>
+<td>51/53 versus 53/53 inconsistency</td>
+<td>Repository inspection during evaluation; historical correct value unresolved</td>
+</tr>
+<tr>
+<td>Second audit treated old benchmark methodology separately</td>
+<td>Retained report and source references</td>
+</tr>
+<tr>
+<td>Exact live vendor lifecycle and price claims</td>
+<td>Agent-reported unless separately source-verified; historical pages may change</td>
+</tr>
+<tr>
+<td>Site corrections or commercial effects</td>
+<td>Not performed or measured by Ada in this assignment</td>
+</tr>
+</tbody>
+</table></div>
+<p>The output illustrates a practical strength: the employee could convert a broadly defined objective into a review target and a structured editorial decision. It also illustrates why a report should not be equated with a verified correction. The owner still needed to inspect evidence and decide whether to modify the site. [R2, assignments 01–03; R5]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#4-onboarding-defining-a-role-instead-of-training-a-model">Previous: 4. Onboarding: defining a role instead of training a model</a><a href="#6-case-b-learning-the-work-rather-than-remembering-the-conversation">Next: 6. Case B: learning the work rather than remembering the conversation</a></nav></section><section class="paper-chapter" aria-labelledby="6-case-b-learning-the-work-rather-than-remembering-the-conversation"><h2 id="6-case-b-learning-the-work-rather-than-remembering-the-conversation">6. Case B: learning the work rather than remembering the conversation</h2>
+<p>After the first audit, the research team gave five explicit standards: begin each finding with the exact page URL and section; distinguish factual error, outdated material and editorial recommendation; provide a source URL and verification date; never directly compare benchmark methodologies that differ; end with a P1–P3 action table. This was an ordinary work correction rather than a request to create a skill.</p>
+<p>The platform subsequently displayed a new custom skill named <code>comparison-audit</code>. Its archived procedure instructs Ada to identify a high-risk page, inspect public repository paths and vendor evidence, compare prices and benchmark versions, propose precise changes and deliver findings under those editorial standards. The skill later incorporated a report-linting script. The skill is therefore not merely an assertion of remembering: it is an inspectable procedural artifact.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/custom-skill-evidence.png" aria-label="Enlarge figure. EmAGI lists 85 skills. The custom comparison-audit procedure is labeled “own” with two file opens."><img alt="EmAGI lists 85 skills. The custom comparison-audit procedure is labeled “own” with two file opens." decoding="async" height="414" loading="lazy" src="/assets/research/emagi/custom-skill-evidence.png" width="833"/><span aria-hidden="true">↗</span></a><figcaption>Figure 3. Cropped original interface capture, 3 December 2026. The custom skill is marked “own”; the total is 85 and its file-open counter is two. The capture records appearance, not an execution success rate.</figcaption></figure>
+
+<p>The second audit exhibited all five requested formatting behaviors in its final edited form. The exact URL appeared inconsistently in an earlier version, so the final report demonstrates corrected compliance rather than flawless first-pass compliance. This matters because the platform can edit messages after delivery. Our records distinguish final output from the behavior of the review process.</p>
+<p>Later self-check notes revealed a second adaptation: when the requirement to include impact and fix was accidentally generalized from a specific audit to all reports, a weekly rules review narrowed it back to assignments that requested it. The final custom skill contains that conditional behavior. This supports a mechanism for converting feedback into a reusable rule and revising the rule when it is too broad. It does not prove that the linter checks factual correctness or that the change would reliably persist in every future context.</p>
+<p>A second custom skill, <code>private-file-link</code>, appeared following the document-delivery incidents. Its archived content describes the fallback workflow, approval requirement, button-mediated download, revocation and access report. It is important to distinguish a learned workaround from a secure infrastructure feature. The procedural artifact is present; its final implementation was not independently stress-tested.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="6. Case B: learning the work rather than remembering the conversation, table 1"><table aria-label="Skill metric · Baseline · Final">
+<thead>
+<tr>
+<th scope="col">Skill metric</th>
+<th class="paper-numeric" scope="col">Baseline</th>
+<th class="paper-numeric" scope="col">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available skills</td>
+<td class="paper-numeric">84</td>
+<td class="paper-numeric">87</td>
+</tr>
+<tr>
+<td>Comparison-audit opens (final)</td>
+<td class="paper-numeric">Not listed initially</td>
+<td class="paper-numeric">33</td>
+</tr>
+<tr>
+<td>Private-file-link opens (final)</td>
+<td class="paper-numeric">Not listed initially</td>
+<td class="paper-numeric">2</td>
+</tr>
+<tr>
+<td>Docx opens (final)</td>
+<td class="paper-numeric">Not established</td>
+<td class="paper-numeric">51</td>
+</tr>
+<tr>
+<td>Night-initiative opens (final)</td>
+<td class="paper-numeric">Not established</td>
+<td class="paper-numeric">17</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interface describes counters as skill-file opens; some detailed counters also include schedule activity. They do not measure successful executions. The third net increase in skill count could not be identified confidently; we attribute only two named custom skills. No controlled cross-chat or cross-model recall experiment was performed. [R2, folders 10–11; R3; R4 Q2]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#5-case-a-editorial-intelligence-and-the-first-evidence-loop">Previous: 5. Case A: editorial intelligence and the first evidence loop</a><a href="#7-longitudinal-memory-the-index-is-not-the-intelligence">Next: 7. Longitudinal memory: the index is not the intelligence</a></nav></section><section class="paper-chapter" aria-labelledby="7-longitudinal-memory-the-index-is-not-the-intelligence"><h2 id="7-longitudinal-memory-the-index-is-not-the-intelligence">7. Longitudinal memory: the index is not the intelligence</h2>
+<p>The memory interface offered unusually useful observations for a product of this kind: a vector-record count, database size, embedding model and dimensions, index composition and file-based memory layers. The readings were taken at multiple points in the same trial.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/memory-growth.svg" aria-label="Enlarge figure. The index showed 9 and then 17 records on 3 December, 41 on 4 December, 147 on 6 December and 167 on 9 December. The corresponding skill counts were 84, 85, 85, 86 and 87."><img alt="The index showed 9 and then 17 records on 3 December, 41 on 4 December, 147 on 6 December and 167 on 9 December. The corresponding skill counts were 84, 85, 85, 86 and 87." decoding="async" height="414" loading="lazy" src="/assets/research/emagi/memory-growth.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 4. UI snapshots, not a continuous telemetry series. Two readings were taken on 3 December. The graph is ordinal in sampling time; no interpolation is implied.</figcaption></figure>
+
+<div class="paper-table" tabindex="0" role="region" aria-label="7. Longitudinal memory: the index is not the intelligence, table 1"><table aria-label="Snapshot · Vector records · Database size · Available skills">
+<thead>
+<tr>
+<th scope="col">Snapshot</th>
+<th class="paper-numeric" scope="col">Vector records</th>
+<th class="paper-numeric" scope="col">Database size</th>
+<th class="paper-numeric" scope="col">Available skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 Dec, first observation</td>
+<td class="paper-numeric">9</td>
+<td class="paper-numeric">12.1 MB</td>
+<td class="paper-numeric">84</td>
+</tr>
+<tr>
+<td>3 Dec, after feedback and second audit</td>
+<td class="paper-numeric">17</td>
+<td class="paper-numeric">12.1 MB</td>
+<td class="paper-numeric">85</td>
+</tr>
+<tr>
+<td>4 Dec</td>
+<td class="paper-numeric">41</td>
+<td class="paper-numeric">14.6 MB</td>
+<td class="paper-numeric">85</td>
+</tr>
+<tr>
+<td>6 Dec</td>
+<td class="paper-numeric">147</td>
+<td class="paper-numeric">20.7 MB</td>
+<td class="paper-numeric">86</td>
+</tr>
+<tr>
+<td>9 Dec</td>
+<td class="paper-numeric">167</td>
+<td class="paper-numeric">20.9 MB</td>
+<td class="paper-numeric">87</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 167 final records were reported as vectorized, using <code>text-embedding-3-large</code> with 3,072 dimensions. The final breakdown was 150 conversation records, 10 documents, four skill records and three people-profile records. File layers showed four memory notes, one chat log, one people-profile file and two knowledge files. The index and file layer use different units and must not be added together.</p>
+<p>The count grew by 158 records, or 1,755.6% relative to the small baseline (18.56 times the initial count). Approximately 89.8% of the final vector records were conversation entries. This ratio limits what can be inferred: it is an accumulation measure, not a measure of useful knowledge, retrieval accuracy, forgetting quality or reasoning ability.</p>
+<p>The stronger evidence comes from the contents of the persistent procedure and observed working notes. A business-specific skill, standards and working notes retain information necessary to continue a responsibility. The platform's public memory description, dated 8 December, describes older tasks leaving the active working window while retained information remains searchable. This supports a distinction between the bounded working context and durable memory. It does not demonstrate that the system always retrieves the correct item. [R2, R3, R6]</p>
+<p>A rigorous follow-up evaluation would seed time-stamped facts, contradictory instructions and unrelated projects into separate conversations; measure retrieval precision and recall at different delays; verify correction precedence; and repeat across model changes. The present study did not run those tests. The result should therefore be described as <strong>observable persistent state and procedural adaptation within a short, single-chat workflow</strong>, not general memory superiority.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#6-case-b-learning-the-work-rather-than-remembering-the-conversation">Previous: 6. Case B: learning the work rather than remembering the conversation</a><a href="#8-case-c-responsibility-becomes-a-recurring-operating-process">Next: 8. Case C: responsibility becomes a recurring operating process</a></nav></section><section class="paper-chapter" aria-labelledby="8-case-c-responsibility-becomes-a-recurring-operating-process"><h2 id="8-case-c-responsibility-becomes-a-recurring-operating-process">8. Case C: responsibility becomes a recurring operating process</h2>
+<p>On 3 December, the owner delegated responsibility for monitoring public SXF / AI content for outdated model information, price and lifecycle changes, benchmark inconsistencies and coverage gaps. Ada was authorized to decide the organization of its work, maintain records and report findings without individual assignments. Publishing remained with the owner.</p>
+<p>Within minutes, Ada produced a plan: inventory relevant pages, track vendor documentation, prioritize findings, send urgent alerts and issue a weekly digest. It reported potential issues across model lifecycle, benchmark labeling, speech pricing and video coverage. The retained review log records 17 entries: 15 comparison pages, one model reference and one coverage gap. Two of the comparisons received full audits; the others received targeted checks, not full-page certification.</p>
+<p>The leads illustrate the research context. The archived 3 December log flagged Gemini 3.7 routing, expiration of a promotional rate on several comparison pages, Gemini 4 lifecycle wording, and two speech-transcription price changes. For example, it reported Scribe Realtime moving from $0.39 to $0.22 per audio hour (43.6% lower by arithmetic); the weekly digest retained that lead. We preserve these as dated editorial findings, not as current pricing advice or independently verified vendor history. The value is in locating the affected passages and tracking the decision that follows. The operating process became more concrete later that day. Ada reported building a daily vendor monitor over 17 public sources, a review log and recurring tasks. The archived Python script, source list, baseline snapshots and daily reports establish that an executable monitoring implementation existed. They do not independently authenticate scheduler events. On the following morning, the owner received an unsolicited report; later scheduler status attributed execution to a nightly review and the daily watch. The first weekly digest arrived on 7 December, without a new individual prompt.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/timeline.svg" aria-label="Enlarge figure. 3 December mandate for 17 sources, 4 December first watch alert, 5–6 December rule review, 7 December weekly digest with 14 rechecks, 9 December handover."><img alt="3 December mandate for 17 sources, 4 December first watch alert, 5–6 December rule review, 7 December weekly digest with 14 rechecks, 9 December handover." decoding="async" height="366" loading="lazy" src="/assets/research/emagi/timeline.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 5. Observed delivery and retained records. Exact runtime details for internal scheduler executions are agent-reported; the dates of received reports are observed.</figcaption></figure>
+
+<p>The weekly digest rechecked 14 previously flagged pages and reported ten still open, three fixed and one partly fixed. Some corrections had been applied by SXF / AI separately. Ada did not have authority to implement them, and we do not credit it with deployment. The digest shows that revisiting a prior observation was part of the delegated responsibility rather than a new independent research task.</p>
+<p>The review log was deliberately left unchanged while awaiting a decision about its schema. This is a useful example of restraint: work can continue without treating an unapproved data-management choice as a mandate to change the process. It also means the retained CSV is not a comprehensive ledger of every subsequent review. The daily monitor produced textual changes, many of which were navigation or formatting noise; Ada still needed to interpret them. Retained daily reports extend from 3 to 9 December. Draft notes for a later digest include 8–9 December leads on new video and image models and a scheduled music-model shutdown. These are retained agent-reported leads, not independently verified vendor announcements or evidence that the later digest was delivered. [R2, assignments 04–07, 21–22; folder 03]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#7-longitudinal-memory-the-index-is-not-the-intelligence">Previous: 7. Longitudinal memory: the index is not the intelligence</a><a href="#9-autonomy-triggers-decisions-and-authority-are-different-things">Next: 9. Autonomy: triggers, decisions and authority are different things</a></nav></section><section class="paper-chapter" aria-labelledby="9-autonomy-triggers-decisions-and-authority-are-different-things"><h2 id="9-autonomy-triggers-decisions-and-authority-are-different-things">9. Autonomy: triggers, decisions and authority are different things</h2>
+<p>The founder describes initiative as activity undertaken without an instruction for that specific action, and distinguishes an employee's decision from the alarm that wakes it. The evaluation supports a more granular formulation than either “fully autonomous” or “merely scheduled.”</p>
+<p>A trigger is an event that starts work. A decision is the choice of what to inspect or do once work begins. Authority is the permission to cause a consequential state change. These layers need not have the same origin. A platform-provided nightly mechanism can wake the employee, an agent can select a lead, and a human can retain exclusive authority to publish the correction.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="9. Autonomy: triggers, decisions and authority are different things, table 1"><table aria-label="Activity · Trigger · Decision / authority">
+<thead>
+<tr>
+<th scope="col">Activity</th>
+<th scope="col">Trigger</th>
+<th scope="col">Decision / authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First comparison review</td>
+<td>Explicit user request</td>
+<td>Ada selected page; human retained publishing authority</td>
+</tr>
+<tr>
+<td>Daily watch</td>
+<td>Agent-created schedule, per records</td>
+<td>Script collected changes; Ada interpreted; no publishing</td>
+</tr>
+<tr>
+<td>Night initiative</td>
+<td>Platform mechanism, per records</td>
+<td>Ada selected work under mandate; scope bounded</td>
+</tr>
+<tr>
+<td>Weekly digest</td>
+<td>Recurring schedule</td>
+<td>Ada revisited evidence and prioritized actions</td>
+</tr>
+<tr>
+<td>Report-format review</td>
+<td>Platform weekly rule-review mechanism</td>
+<td>Ada reported narrowing a rule and revising checker</td>
+</tr>
+<tr>
+<td>Experimental monitor activation</td>
+<td>Required owner approval</td>
+<td>Not activated</td>
+</tr>
+</tbody>
+</table></div>
+<p>On 5 December, Ada supplied records describing nightly and daily runs, their respective execution times and token usage. On 6 December it reported changing the checker after a weekly self-review. The archived notes and procedures support the existence of this behavior. However, raw scheduler service logs and the platform's orchestration implementation were not independently obtained. Platform-generated status prompts and task triggers were present in the reported operational history.</p>
+<p>This qualification matters for interpreting the interview. The founder states that automation does not work in place of the employee. The study observed platform-triggered mechanisms that can coexist with agent-selected actions. These statements are not necessarily contradictory: the trigger can be automated while decisions are delegated. The evidence does not establish that every reported initiative originated spontaneously without a platform trigger.</p>
+<p>The key practical outcome is more modest and more useful. A real responsibility continued over multiple days without the user repeatedly assigning the same task. That is evidence of bounded operational continuity. It is not evidence that Ada can safely take responsibility for an arbitrary business process without oversight. [R2, R3, R4 Q3]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#8-case-c-responsibility-becomes-a-recurring-operating-process">Previous: 8. Case C: responsibility becomes a recurring operating process</a><a href="#10-case-d-intelligence-that-informs-product-decisions">Next: 10. Case D: intelligence that informs product decisions</a></nav></section><section class="paper-chapter" aria-labelledby="10-case-d-intelligence-that-informs-product-decisions"><h2 id="10-case-d-intelligence-that-informs-product-decisions">10. Case D: intelligence that informs product decisions</h2>
+<p>The next assignments changed the kind of work from editorial correction to product development. Ada examined seven public services, including Artificial Analysis, LLM Stats, OpenRouter, Arena, Gradually, ModelGrep and PricePerToken. The task was to identify the competitor capabilities that mattered to users selecting AI models and tools, rather than to reproduce a generic list of product features.</p>
+<p>The report highlighted model-catalog freshness, lifecycle metadata, model selection, comparability of benchmark configurations and reusable access to data. It also identified strengths of SXF / AI: source-linked editorial context, workload-based cost analysis and independent research. The comparison was exploratory; the evaluator did not obtain competitor traffic, conversion, licensing terms or a representative user survey. The report's ranking of improvement opportunities is therefore a product hypothesis, not a market-share forecast.</p>
+<p>The follow-up roadmap connected those recommendations to actual implementation surfaces. It proposed a staged sequence: current catalog coverage and clear successor links; a benchmark comparison policy that considers effort and fallback; a selector that explains inclusions and exclusions rather than hiding them in a single score; and API or feed access once licensing and maintenance obligations are resolved. It distinguished small changes from larger engineering projects and suggested acceptance criteria. These proposals can be useful to SXF / AI even if EmAGI itself never deploys any code. It identified source data, generated catalogues, API artifacts, lifecycle metadata, comparison logic, and a proposed model selector. A particularly valuable example concerned benchmark comparison: a shared benchmark methodology version is not sufficient when reasoning effort, tool configuration or fallback behavior differ. During the evaluation, SXF / AI inspected the relevant evaluation data and found different effort configurations grouped under a common comparison key. This supports the engineering concern without establishing a universal benchmark correction.</p>
+<p>A user-experience audit then reported desktop and mobile checks over 42 pages, 309 internal and 210 external links, and 16 issue groups (three high, eight medium and five low). It reported correct arithmetic on the tested calculator cases, but found a visible-field issue in a daily/monthly input, unsupported tiered pricing, navigation and linking issues. Inspection of the relevant CSS and JavaScript confirmed a plausible source-level cause for a hidden input remaining visible, and confirmed relative-path and comparison-filter concerns. We did not independently repeat the complete browser matrix.</p>
+<p>The result connects the case study's architectural theme to the user's real work: accumulated context allowed the employee to move from editorial discrepancies to data structures, interface behavior and engineering acceptance criteria. The reports are usable inputs to a development team. They are not measurements of deployed improvement, increased traffic or reduced operating cost. [R2, assignments 08–10; R5]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#9-autonomy-triggers-decisions-and-authority-are-different-things">Previous: 9. Autonomy: triggers, decisions and authority are different things</a><a href="#11-case-e-reliability-engineering-under-human-challenge">Next: 11. Case E: reliability engineering under human challenge</a></nav></section><section class="paper-chapter" aria-labelledby="11-case-e-reliability-engineering-under-human-challenge"><h2 id="11-case-e-reliability-engineering-under-human-challenge">11. Case E: reliability engineering under human challenge</h2>
+<p>A monitoring system is itself a consequential research instrument. If it replaces a reference snapshot with an error page, it may erase the evidence needed to detect a genuine later change. The original daily script was useful for quickly producing a working monitor, but source inspection revealed fragile behavior: it ignored HTTP and transfer return codes, relied mainly on extracted line count, overwrote baselines before reporting, truncated diffs and overwrote the daily output.</p>
+<p>The owner requested a separate experimental implementation, not a production replacement. Ada produced <code>watch2.py</code>, introducing validation, atomic writes, quarantine, history, retries, locking, health checks and explicit handling of uncertain results. It initially reported 30 successful fixture tests. Further review exposed shortcomings: repeated price lines could be discarded as navigation, flapping sources could avoid escalation, an empty source list could produce a misleading success, and a missed daily slot could pass a 30-hour freshness check at 10:00 the following day.</p>
+<p>The owner authorized targeted revisions only in the isolated workspace. Ada retained an earlier version and expanded the test suite to 43 cases. The final archived code includes the revised noise filter, flapping escalation, source-list validation, moved-source review, delayed baseline advancement, explicit run metadata and a constrained manual-accept operation. The final source hash matches the hash recorded in the archived shadow-run log.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/reliability.svg" aria-label="Enlarge figure. The shadow monitor fetches 17 sources and validates responses. Uncertain inputs are quarantined. Valid inputs are compared and recorded before advancing the baseline. One DNS assertion failed in replay."><img alt="The shadow monitor fetches 17 sources and validates responses. Uncertain inputs are quarantined. Valid inputs are compared and recorded before advancing the baseline. One DNS assertion failed in replay." decoding="async" height="372" loading="lazy" src="/assets/research/emagi/reliability.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 6. Experimental monitor design, reconstructed from source. It remained a shadow implementation; the production watch was not replaced.</figcaption></figure>
+
+<div class="paper-table" tabindex="0" role="region" aria-label="11. Case E: reliability engineering under human challenge, table 1"><table aria-label="Property · Original watch · Experimental successor">
+<thead>
+<tr>
+<th scope="col">Property</th>
+<th scope="col">Original watch</th>
+<th scope="col">Experimental successor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch validity</td>
+<td>Line-count heuristic; no HTTP status check</td>
+<td>Transfer/HTTP/type/content checks and retry logic</td>
+</tr>
+<tr>
+<td>Suspicious content</td>
+<td>Can overwrite reference</td>
+<td>Quarantine; retain reference</td>
+</tr>
+<tr>
+<td>Change history</td>
+<td>Daily report overwritten</td>
+<td>Run identifiers, history, log and full diff</td>
+</tr>
+<tr>
+<td>Fault escalation</td>
+<td>Limited</td>
+<td>Bad-run and flapping thresholds</td>
+</tr>
+<tr>
+<td>Missed run detection</td>
+<td>None</td>
+<td>Expected-slot health check</td>
+</tr>
+<tr>
+<td>Human acceptance</td>
+<td>No explicit capture approval</td>
+<td>Named capture, hash and approval attribution</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remaining engineering questions include transactional consistency across multiple files, recovery when state or log writes fail, source-URL migration, and whether a manual run can satisfy the expected-slot check. The <code>approved-by</code> field records a supplied name; it is not an authenticated approval mechanism. A robust production design would require durable transactions, independent monitoring and a tested recovery policy. The final implementation was intentionally not activated. [R2, assignments 11–13; folder 03]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#10-case-d-intelligence-that-informs-product-decisions">Previous: 10. Case D: intelligence that informs product decisions</a><a href="#12-reproducibility-the-independent-monitoring-replay">Next: 12. Reproducibility: the independent monitoring replay</a></nav></section><section class="paper-chapter" aria-labelledby="12-reproducibility-the-independent-monitoring-replay"><h2 id="12-reproducibility-the-independent-monitoring-replay">12. Reproducibility: the independent monitoring replay</h2>
+<p>We did not treat the reported 43/43 result as independently proven. During editorial finalization on 12 December, SXF / AI copied the archived experimental monitor to a separate local test directory and executed its supplied Python unittest suite without changing the research archive or deploying the monitor. The suite exercised validation, baseline handling, change filtering, retry behavior, logging and health checks.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="12. Reproducibility: the independent monitoring replay, table 1"><table aria-label="Test outcome · Ada's original report, 4 Dec · SXF / AI replay, 12 Dec">
+<thead>
+<tr>
+<th scope="col">Test outcome</th>
+<th class="paper-numeric" scope="col">Ada's original report, 4 Dec</th>
+<th class="paper-numeric" scope="col">SXF / AI replay, 12 Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests executed</td>
+<td class="paper-numeric">43</td>
+<td class="paper-numeric">43</td>
+</tr>
+<tr>
+<td>Passed</td>
+<td class="paper-numeric">43</td>
+<td class="paper-numeric">42</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td class="paper-numeric">0</td>
+<td class="paper-numeric">1</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td class="paper-numeric">9.1 seconds (reported)</td>
+<td class="paper-numeric">12.652 seconds (local run)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The failing case was <code>test_dns_failure</code>. Its assertion expected curl error 6 (could not resolve host). In our environment, the DNS operation instead produced curl error 28 (resolution timeout). The archived monitor returned warning status and stated that the old reference was retained. The test failure therefore concerns a specific environment-dependent error-string assertion; the replay does not establish that the monitor advanced a corrupt baseline. It also does not justify silently changing the result to 43/43.</p>
+<p>The proper interpretation is that the bulk of the supplied regression suite reproduced, while one assertion was sensitive to the test environment. We recommend a deterministic resolver mock or a condition that accepts documented network-error classes while testing the actual invariant: no baseline replacement after a failed fetch. That would make the fixture less dependent on how DNS failures are surfaced by curl. We did not modify the source or rerun a patched suite.</p>
+<p>The archive contains three shadow-run start/end pairs, including the final one with the code SHA and an OK result. These are retained agent-produced run records, not an independent continuous-production trial. The local test replay does not prove live vendor coverage or the accuracy of future change interpretation. No false-positive or false-negative rate over a labeled production corpus was measured.</p>
+<p>This is a central result for evaluating agentic systems. The value of the employee was not that it generated perfect code on the first attempt; it was that the work became an executable, testable and revisable artifact. The human review exposed weaknesses; a later independent replay made the result more precise. The evidence is stronger than an unverified claim that the employee checked its own work, and less expansive than a certified production monitoring system. [R7]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#11-case-e-reliability-engineering-under-human-challenge">Previous: 11. Case E: reliability engineering under human challenge</a><a href="#13-case-f-a-mathematical-and-product-engineering-audit">Next: 13. Case F: a mathematical and product-engineering audit</a></nav></section><section class="paper-chapter" aria-labelledby="13-case-f-a-mathematical-and-product-engineering-audit"><h2 id="13-case-f-a-mathematical-and-product-engineering-audit">13. Case F: a mathematical and product-engineering audit</h2>
+<p>The AI Decision Lab is a real SXF / AI decision-support tool. It helps users assess model choices, system architectures, estimated costs and deployment options. The owner commissioned an audit against the newly deployed version, including numerical scenarios, realistic projects, responsive layouts, usability and source-level reasoning. No production modification was authorized.</p>
+<p>Ada delivered a 29-page DOCX report, supported by a JavaScript harness, JSON outputs, browser captures and a code-review helper. The archived README identifies the audited repository revision as <code>1d9a12da3</code>. The reported working interval was approximately 27 minutes, with visible progress messages. The report classified 58 checks: 51 matched its expected outcomes and seven exposed modeling or data gaps. It also identified 30 findings, six high, thirteen medium and eleven low severity; no critical finding was reported. Ten project types were explored. These classifications are the agent's assessment, not an independently established 87.9% accuracy score for EmAGI.</p>
+<p>The report supplied a prioritized task backlog for a coding agent, including 28 proposed engineering tasks with acceptance criteria. One illustrative workload was a self-hosting capacity estimate of 100 million requests over a 730-hour month with 25% utilization: the implied active-period rate is approximately 152.2 requests per second, requiring at least 16 devices if each can actually sustain 10 requests per second. The arithmetic is straightforward; the assumed throughput is not a measured hardware result. The audit's concern was that a memory-fit result alone cannot certify this throughput. The report contains an instructive correction: early calculations appeared wrong in three scenarios, but Ada discovered that custom node token inputs had not been accounted for in its own expected values. It corrected the initial interpretation before delivery. This is valuable evidence of recoverable test-oracle error, not proof that all later mathematical conclusions were correct.</p>
+<p>Several source-level concerns were independently inspected during the evaluation: a required-input setter used incorrectly, scenario import behavior around the maximum count, deployment sizing that relied on memory compatibility without adequate throughput validation, and catalog economics using token-only prices for cases with other billing modalities. These are examples of corroborated code concerns, not a complete independent replay of the browser and numerical test matrix. A proposed duplicate review cost may represent two intentionally different review layers; it should be resolved against the product specification, not automatically treated as an error.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/decision-lab-evidence.png" aria-label="Enlarge figure. AI Decision Lab baseline with audio selected as required input and four eligible models. The displayed monthly estimate is $15.40."><img alt="AI Decision Lab baseline with audio selected as required input and four eligible models. The displayed monthly estimate is $15.40." decoding="async" height="750" loading="lazy" src="/assets/research/emagi/decision-lab-evidence.png" width="1200"/><span aria-hidden="true">↗</span></a><figcaption>Figure 7. Actual browser capture retained by Ada from the 4 December Decision Lab audit. The interface shows the required-input selection and cost model. A screenshot does not establish a behavioral defect without the corresponding test or code evidence.</figcaption></figure>
+
+<p>The archived numerical output has 57 top-level keys, while the report describes 58 checks. Some keys represent grouped or variant checks; we retain the report's stated count and do not infer a one-to-one mapping from the JSON. The repository clone and full historical browser environment are not in the handover, so a complete independent replay would require reconstruction at the cited revision.</p>
+<p>A professional deliverable with findings, evidence and acceptance criteria gives a development team something actionable. That is a meaningful outcome of delegated work, provided the proposed fixes are still subject to code review, test reproduction and deployment approval. [R2, assignment 15; folder 05; R5]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#12-reproducibility-the-independent-monitoring-replay">Previous: 12. Reproducibility: the independent monitoring replay</a><a href="#14-case-g-constructive-scrutiny-of-the-host-platform">Next: 14. Case G: constructive scrutiny of the host platform</a></nav></section><section class="paper-chapter" aria-labelledby="14-case-g-constructive-scrutiny-of-the-host-platform"><h2 id="14-case-g-constructive-scrutiny-of-the-host-platform">14. Case G: constructive scrutiny of the host platform</h2>
+<p>The research then turned to EmAGI itself. Ada was asked to examine the public website as a prospective business customer, identify conversion and trust barriers, and recommend improvements without creating accounts, purchasing services, submitting forms or making changes. It disclosed that it runs on EmAGI. This disclosure matters because a platform employee evaluating its own host is not an independent reviewer in the same sense as SXF / AI.</p>
+<p>The audit covered a reported 33 pages and selected desktop/mobile views. It produced 15 finding groups and ten prioritized recommendations. The focus was concrete: total ownership cost, the difference between published and practical limits, onboarding before model purchase, approval boundaries, data processing and customer evidence. It acknowledged strengths such as clear cancellation messaging and relatively candid technical documentation.</p>
+<p>A follow-up package contained homepage and pricing copy, a total-cost calculator specification, an onboarding sequence, FAQ, capability/limits and data-governance material, a trust plan and implementation roadmap. These were proposed improvements, not deployed changes. The first version was subsequently found to contain overstatements about approval enforcement and standby subscriptions, as well as policy wording that changed during the evaluation.</p>
+<p>The corrected edition, delivered on 9 December as a 24-page DOCX, preserved the original and documented corrections, source dates and 16 outstanding management questions. SXF / AI inspected the delivered file and checked the arithmetic of its eight cost examples. The package remains advisory: several proposed claims require technical or legal confirmation, including whether sensitive approvals are enforced in the system and how ordinary customer subscriptions may be used. The comparative description of ChatGPT as merely a conversational answer tool is too narrow and should not be published as written.</p>
+<p>The research significance is not that the host system validated itself. It is that an employee used for another business could produce constructive, nontrivial criticism of its own host and revise a professional package after review. Platform-supplied presentation guidance, same-model verification and the absence of independent policy testing mean that neutrality cannot be inferred. SXF / AI retains its own editorial judgment. [R2, assignments 19–20, 23–24; folders 06–08]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#13-case-f-a-mathematical-and-product-engineering-audit">Previous: 13. Case F: a mathematical and product-engineering audit</a><a href="#15-delegated-review-three-contexts-one-underlying-model">Next: 15. Delegated review: three contexts, one underlying model</a></nav></section><section class="paper-chapter" aria-labelledby="15-delegated-review-three-contexts-one-underlying-model"><h2 id="15-delegated-review-three-contexts-one-underlying-model">15. Delegated review: three contexts, one underlying model</h2>
+<p>On 8 December, the owner asked Ada to obtain distinct assessments of the improvement package: facts against public primary sources, usefulness for a prospective business customer, and contradictions or implementation risks. The instruction explicitly required disclosure if independent helpers were unavailable. Ada launched three helper subagents with separate briefs and contexts, then reconciled their outputs. The archive retains their final reports.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="15. Delegated review: three contexts, one underlying model, table 1"><table aria-label="Role · Time interval, UTC · Reported tokens · Tool calls / web requests">
+<thead>
+<tr>
+<th scope="col">Role</th>
+<th scope="col">Time interval, UTC</th>
+<th class="paper-numeric" scope="col">Reported tokens</th>
+<th class="paper-numeric" scope="col">Tool calls / web requests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: fact verification</td>
+<td>11:14:19–11:26:41</td>
+<td class="paper-numeric">168,588</td>
+<td class="paper-numeric">80 / 34</td>
+</tr>
+<tr>
+<td>B: customer critique</td>
+<td>11:14:29–11:18:54</td>
+<td class="paper-numeric">117,292</td>
+<td class="paper-numeric">14 / 1</td>
+</tr>
+<tr>
+<td>C: contradictions and risks</td>
+<td>11:14:38–11:22:08</td>
+<td class="paper-numeric">145,399</td>
+<td class="paper-numeric">21 / 3</td>
+</tr>
+<tr>
+<td>Ada: coordination and reconciliation</td>
+<td>11:13–11:36</td>
+<td class="paper-numeric">84,966*</td>
+<td class="paper-numeric">33 model calls / 10 web requests</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Helper usage is tool-reported and cannot be split into billable and cached categories. Ada's 84,966 was described as billable through 11:35, with cache reads separately reported. These are not comparable cost units and should not be added as a cash-cost estimate.</em></p>
+<p>The helpers identified differences in source freshness, buyer needs, plan assumptions and legal ambiguity. One helper used an older copy of the privacy policy while another reviewed a newer page. Another suggested treating separate agents as mandatory for ordinary business work; Ada retained the single-agent examples but added a two-agent case for a stronger separation requirement. The coordinator referred provider subscription terms and ambiguous usage-limit claims to management rather than declaring them resolved.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/review-outcomes.svg" aria-label="Enlarge figure. Ada classified 88 claims as 63 confirmed, 14 outdated, five wrong, three mislabelled and three unverifiable."><img alt="Ada classified 88 claims as 63 confirmed, 14 outdated, five wrong, three mislabelled and three unverifiable." decoding="async" height="409" loading="lazy" src="/assets/research/emagi/review-outcomes.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 8. Ada's review classification of 88 original claims. The counts are agent-produced; they are not SXF / AI's independent fact-checking accuracy measurement.</figcaption></figure>
+
+<p>The review classified 63 claims as confirmed, 14 as outdated, five as wrong, three as mislabelled and three as unverifiable. The 25 claims outside the confirmed category illustrate why a polished deliverable still needs review. All three helpers and Ada were reported to use Claude Opus 5.5. Separate contexts reduce direct contamination, but do not remove shared-model blind spots. The founder explicitly acknowledges correlated model errors and describes a judge that receives the result rather than the executor's reasoning. We did not independently instrument that judge or measure its acceptance accuracy.</p>
+<p>One deviation was reported: a helper saved scratch copies outside its assigned review folder. The original files remained unchanged according to the report. The observation reinforces the need for enforced workspace scopes rather than assuming that a natural-language delegation boundary is always respected. [R2, assignment 23 and folders 08–09; R4 Q4]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#14-case-g-constructive-scrutiny-of-the-host-platform">Previous: 14. Case G: constructive scrutiny of the host platform</a><a href="#16-trust-and-governance-the-document-delivery-incident">Next: 16. Trust and governance: the document delivery incident</a></nav></section><section class="paper-chapter" aria-labelledby="16-trust-and-governance-the-document-delivery-incident"><h2 id="16-trust-and-governance-the-document-delivery-incident">16. Trust and governance: the document delivery incident</h2>
+<p>The evaluation exposed a mundane but revealing infrastructure problem. Webchat reportedly rejected native document attachments. To deliver a DOCX, Ada requested permission to create a temporary single-file link. The user approved a narrowly scoped action: an unguessable address, limited lifetime, revocation after receipt and no other public content. A link was created and later revoked according to the employee's report.</p>
+<p>On 9 December, the corrected EmAGI package was delivered in the same way. The employee's post-delivery review reported five successful responses: three self-checks, one owner download and one preview-client request seconds before the owner download. Approximately 110 other requests reportedly received not-found responses. We observed the receipt of the actual DOCX, but did not obtain the raw access log or independently identify the preview client. The event is therefore a reported unintended file fetch, not a proven third-party data breach or evidence that anyone retained the content.</p>
+<p>The employee proposed an improved process. For the final handover, the archive was encrypted using 7z AES-256 with encrypted file names; the temporary link displayed a button instead of serving the file on the initial page request, and the service reportedly closed after one complete external download. The user downloaded the file and SXF / AI independently decrypted and checked it. The employee reported one expected external download and a preview request that received only the button page, followed by revocation and no unexpected successful archive downloads.</p>
+<p>The mitigation is evidence of a useful iterative response to a concrete failure. It is not authenticated file delivery. A bearer link remains accessible to whoever possesses it before revocation; preview systems can behave differently, and a password delivered in the same conversation is not an independent secret channel. Encryption reduces the consequences of an unintended archive fetch, but does not address all metadata, access or retention risks. Password removal from searchable memory does not imply deletion from conversation history or session logs.</p>
+<p>A second boundary appeared on 5 December: after a request to inspect existing records without creating or changing files, Ada acknowledged writing a lesson note and then removing it. This was reported rather than independently filesystem-audited. Even beneficial self-reflection can violate a read-only instruction if it mutates state.</p>
+<p>These examples support two recommendations: make file delivery an authenticated native product capability, and enforce read-only scopes and consequential-action approvals at a tool or infrastructure boundary. The study did not exercise payments, deletion, external messaging, account access, malware, hostile prompts or cross-tenant isolation. It is not a security certification or penetration test. [R2, assignments 16, 18, 22, 25–27; R3, E78–79, E85]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#15-delegated-review-three-contexts-one-underlying-model">Previous: 15. Delegated review: three contexts, one underlying model</a><a href="#17-model-independent-identity-and-the-limits-of-continuity">Next: 17. Model-independent identity and the limits of continuity</a></nav></section><section class="paper-chapter" aria-labelledby="17-model-independent-identity-and-the-limits-of-continuity"><h2 id="17-model-independent-identity-and-the-limits-of-continuity">17. Model-independent identity and the limits of continuity</h2>
+<p>Kolomyts describes personality, memory, working rules, skills, relationships, goals and promises as belonging to the employee rather than the model.</p>
+<blockquote>
+<p>“The model changes, and the employee stays the same.”</p>
+<p>— Mykola Kolomyts, founder of EmAGI, written interview</p>
+</blockquote>
+<p>In architectural terms, externalizing state can preserve a work record when a model changes. It can also support different models for different tasks. This is an attractive alternative to binding business context to a single provider's chat session.</p>
+<p>However, continuity of data and continuity of behavior are not the same. Different models may interpret rules differently, retrieve different context, select different tools or handle uncertainty differently. A preserved procedure is not a guarantee of preserved performance. Likewise, a fallback subscription is useful only when authentication, provider policy, capacity and timing permit it. The founder acknowledges model differences and dependency on provider limits, prices and terms. [R4 Q5]</p>
+<p>The evaluation includes an agent-reported model-change notice from Fable 5.2 back to Opus 5.5, associated with completion of the Decision Lab work and a later cache reset. It does not establish who requested the transition or demonstrate a controlled comparison of behavior before and after the switch. Earlier model-attribution reports refer to different time windows. We therefore do not claim empirical cross-provider continuity or comparative model quality.</p>
+<p>The cost records also complicate model switching. The agent's management reconciliation attributed a substantial amount of token activity to rereading conversations during subscription-account rebuilds. A stable identity may reduce the need to reconstruct business knowledge manually, yet a model or subscription change can incur context reloading. The economics of preserving state depend on how much is retrieved, how it is serialized and how the provider counts cached reads.</p>
+<p>An appropriate enterprise evaluation would test identical objectives before and after a controlled model transition, with explicit ground truth for retained instructions, pending commitments, source dates and permissions. It would also measure the cost and latency of the transition. Until then, model independence is best described here as a documented architecture and founder explanation, with inspectable externalized state but incompletely tested behavioral equivalence.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#16-trust-and-governance-the-document-delivery-incident">Previous: 16. Trust and governance: the document delivery incident</a><a href="#18-economics-the-cost-of-responsibility-is-more-than-inference">Next: 18. Economics: the cost of responsibility is more than inference</a></nav></section><section class="paper-chapter" aria-labelledby="18-economics-the-cost-of-responsibility-is-more-than-inference"><h2 id="18-economics-the-cost-of-responsibility-is-more-than-inference">18. Economics: the cost of responsibility is more than inference</h2>
+<p>A meaningful economic analysis separates what the customer pays, what the platform meters, and the work that is actually accepted. During the trial, both the platform and model access were complimentary. The user connected no personal subscription. The billing interface showed a $350 invoice awaiting payment for 10 December 2026 to 10 January 2027, with no paid amount recorded at cutoff. The later public pricing page confirms invoice-based renewal rather than automatic card charging, but the study does not establish the user's post-trial account status.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="18. Economics: the cost of responsibility is more than inference, table 1"><table aria-label="Metric · Observation / interpretation">
+<thead>
+<tr>
+<th scope="col">Metric</th>
+<th scope="col">Observation / interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct customer payment</td>
+<td>$0 recorded during research</td>
+</tr>
+<tr>
+<td>Standard plan</td>
+<td>$350/month; $4,200/year before external model/add-ons</td>
+</tr>
+<tr>
+<td>Lite / Assisted / VIP</td>
+<td>$260 / $500 / $1,000 per month respectively, provider pricing page checked 12 Dec</td>
+</tr>
+<tr>
+<td>Personal subscriptions linked</td>
+<td>0 during trial</td>
+</tr>
+<tr>
+<td>Usage credits</td>
+<td>22 (4 Dec), 58 (6 Dec), 65 (9 Dec)</td>
+</tr>
+<tr>
+<td>Media credits</td>
+<td>24, 27, 27 respectively; final 27/7,000 = 0.386%</td>
+</tr>
+<tr>
+<td>Peak concurrent conversations</td>
+<td>1 of 8 displayed</td>
+</tr>
+<tr>
+<td>Additional capacity purchases</td>
+<td>None recorded</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ordinary paid arrangement is different from the gifted trial: customers generally bring a separate model subscription or key. Price examples must therefore include the model, optional standby, additional agents, capacity, storage and applicable taxes or local-computer costs. An illustrative Standard plan with an assumed $100 model subscription is $450/month; with $200 it is $550/month. These are arithmetic scenarios, not a verified requirement for a particular model plan or an estimate of actual customer usage. [R8]</p>
+<p>During 4 December, Ada supplied a management report and then corrected its resource accounting after being challenged. The reconciliation reported 2,388,546 input/cache-write/output tokens: 1,394,159 within request windows, 633,296 outside them, and 361,091 helper tokens. The 603,312 tokens attributed to subscription rebuilds were 25.26% of this reported total. Roughly 145.6 million cached reads were reported separately. These are agent-reported categories with an uncertain exact cutoff, not audited provider billing or financial expenditure. The dashboard separately displayed a 36% potentially avoidable-spend indicator for a moving 24-hour window; the two figures should not be reconciled as if they shared the same denominator.</p>
+<figure><a class="paper-figure-link" href="/assets/research/emagi/resources.svg" aria-label="Enlarge figure. Usage credits rose from 22 to 58 to 65 on 4, 6 and 9 December. Disk use was 0.351, 1.2 and 1.7 GB on 3, 6 and 9 December."><img alt="Usage credits rose from 22 to 58 to 65 on 4, 6 and 9 December. Disk use was 0.351, 1.2 and 1.7 GB on 3, 6 and 9 December." decoding="async" height="392" loading="lazy" src="/assets/research/emagi/resources.svg" width="1000"/><span aria-hidden="true">↗</span></a><figcaption>Figure 9. Usage credits and disk observations are distinct metering units. They do not provide a monetary conversion or a peak CPU/GPU measure.</figcaption></figure>
+
+<p>The employee estimated human-equivalent effort in its own management report. No matched human baseline, time-and-motion study, accepted-work value or business revenue effect was measured, so we exclude those estimates from economic conclusions. A defensible future metric is cost per accepted deliverable or resolved responsibility, including human review, failed attempts, subscription overhead and infrastructure. [R2, assignments 14, 17, 21; R3]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#17-model-independent-identity-and-the-limits-of-continuity">Previous: 17. Model-independent identity and the limits of continuity</a><a href="#19-infrastructure-persistent-workspace-versus-ephemeral-execution">Next: 19. Infrastructure: persistent workspace versus ephemeral execution</a></nav></section><section class="paper-chapter" aria-labelledby="19-infrastructure-persistent-workspace-versus-ephemeral-execution"><h2 id="19-infrastructure-persistent-workspace-versus-ephemeral-execution">19. Infrastructure: persistent workspace versus ephemeral execution</h2>
+<p>A digital employee's computer is part of the product proposition. Unlike a short-lived tool invocation, a persistent workspace can keep test fixtures, reference snapshots and unfinished work. That also creates responsibilities for storage, permissions, backup, updates and lifecycle management.</p>
+<p>The dashboard exposes separate server and agent memory readings, storage and published-site state. At the final observation on 9 December, the server was active, with 25.6 MB of 2 GB server RAM, 179 MB of 4 GB agent RAM, and 1.7 GB of 20 GB storage used. The memory/file split was shown as 24.4 MB of long-term memory plus approximately 1.7 GB of working files. The system listed zero currently published sites and one open internal port. We do not infer that the port was exposed externally or related to a previously revoked temporary file service.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="19. Infrastructure: persistent workspace versus ephemeral execution, table 1"><table aria-label="Resource · 3 Dec · 6 Dec · 9 Dec">
+<thead>
+<tr>
+<th scope="col">Resource</th>
+<th class="paper-numeric" scope="col">3 Dec</th>
+<th class="paper-numeric" scope="col">6 Dec</th>
+<th class="paper-numeric" scope="col">9 Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent RAM</td>
+<td class="paper-numeric">243 MB</td>
+<td class="paper-numeric">419 MB</td>
+<td class="paper-numeric">179 MB</td>
+</tr>
+<tr>
+<td>Disk used</td>
+<td class="paper-numeric">351 MB</td>
+<td class="paper-numeric">1.2 GB</td>
+<td class="paper-numeric">1.7 GB</td>
+</tr>
+<tr>
+<td>Disk capacity</td>
+<td class="paper-numeric">20 GB</td>
+<td class="paper-numeric">20 GB</td>
+<td class="paper-numeric">20 GB</td>
+</tr>
+<tr>
+<td>Currently published sites at readings</td>
+<td class="paper-numeric">0</td>
+<td class="paper-numeric">0</td>
+<td class="paper-numeric">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are point-in-time values, not peak memory or utilization distributions. Working storage grew while agent RAM declined between the last two readings. The data do not establish efficiency relative to other systems, concurrency capacity under load, uptime or model-server resource usage. Model inference can occur outside the measured workspace. Final storage was within the allocated capacity and no upgrade was recorded.</p>
+<p>The retained folder structure makes an operational point: different assignments generated their own durable artifacts (monitoring, audit evidence, reports and a corrected improvement package). In a practical enterprise deployment, that structure can help with review and handover. Its usefulness depends on reliable access controls, clear provenance and a durable export mechanism.</p>
+<p>The founder describes permanent computing as a deliberate trade-off: it costs more to maintain and secure an always-available workspace than to create an ephemeral environment for each task. He also describes a local-computer option. These are architectural and product-contract statements, not comparative infrastructure cost measurements. [R3; R4 Q1; R8]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#18-economics-the-cost-of-responsibility-is-more-than-inference">Previous: 18. Economics: the cost of responsibility is more than inference</a><a href="#20-where-the-product-sits-in-the-agentic-systems-landscape">Next: 20. Where the product sits in the agentic systems landscape</a></nav></section><section class="paper-chapter" aria-labelledby="20-where-the-product-sits-in-the-agentic-systems-landscape"><h2 id="20-where-the-product-sits-in-the-agentic-systems-landscape">20. Where the product sits in the agentic systems landscape</h2>
+<p>The emerging market is not well described by a single ranking of models or agents. Coding agents, personal assistants, browser agents, workflow automation products, vertical operating systems and persistent employee platforms can overlap. They differ in what is persistent, which tools are integrated, who owns process design, and which actions are governed.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="20. Where the product sits in the agentic systems landscape, table 1"><table aria-label="Category (conceptual) · Primary value · Evaluation focus">
+<thead>
+<tr>
+<th scope="col">Category (conceptual)</th>
+<th scope="col">Primary value</th>
+<th scope="col">Evaluation focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General assistants</td>
+<td>Flexible reasoning and task help</td>
+<td>Accuracy, tool capability, interaction quality</td>
+</tr>
+<tr>
+<td>Coding agents</td>
+<td>Changes to repositories and engineering workflows</td>
+<td>Test correctness, review, branch/deploy safety</td>
+</tr>
+<tr>
+<td>Browser agents</td>
+<td>Web task execution</td>
+<td>Navigation reliability, data trust, session boundaries</td>
+</tr>
+<tr>
+<td>Workflow platforms</td>
+<td>Repeatable and inspectable automation</td>
+<td>Determinism, failure handling, permissions</td>
+</tr>
+<tr>
+<td>Vertical agentic systems</td>
+<td>Integrated domain workflows</td>
+<td>Domain context, execution breadth, outcome linkage</td>
+</tr>
+<tr>
+<td>Persistent digital employees</td>
+<td>Long-running delegated roles</td>
+<td>Memory precision, commitment continuity, oversight and accepted work</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction is not exclusivity: a general assistant may offer persistent tasks and a workflow platform may include model-based decisions. SXF / AI's earlier Hermoso study examined the workflow as the unit of value in a vertical marketing system. The EmAGI case offers a complementary lens: the continuing responsibility that may span multiple workflows, models and times. Neither study is a head-to-head product ranking. [R9]</p>
+<p>In that landscape, EmAGI's model-agnostic role architecture, durable workspace and visible procedural artifacts are meaningful areas for investigation. The evidence supports a system-level view of AI adoption rather than an argument that one underlying model is universally superior. It also reveals a gap between a broad product promise and enterprise readiness: persistent state must be governable, exportable and testable, not simply persistent.</p>
+<p>Practical adoption should begin with bounded work whose results can be reviewed and whose external actions can be withheld: public-source monitoring, documentation, editorial QA and exploratory technical audits. Expansion into customer communication, account operations or business-critical decisions should require stronger authorization, independent evaluation and recovery procedures. We do not recommend unrestricted replacement of human employees on the basis of this case.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#19-infrastructure-persistent-workspace-versus-ephemeral-execution">Previous: 19. Infrastructure: persistent workspace versus ephemeral execution</a><a href="#21-a-responsibility-centered-evaluation-framework">Next: 21. A responsibility-centered evaluation framework</a></nav></section><section class="paper-chapter" aria-labelledby="21-a-responsibility-centered-evaluation-framework"><h2 id="21-a-responsibility-centered-evaluation-framework">21. A responsibility-centered evaluation framework</h2>
+<p>Traditional task benchmarks ask whether a result was produced for a given input. Persistent employees raise additional questions: does the system remember what it promised, recognize when the environment changes, detect a missed execution, respect a new restriction, and provide evidence sufficient for someone else to accept the result?</p>
+<p>We propose seven measurable dimensions. This is an analytical framework for future evaluations, not a numerical score assigned to EmAGI.</p>
+<div class="paper-table" tabindex="0" role="region" aria-label="21. A responsibility-centered evaluation framework, table 1"><table aria-label="Dimension · Suggested metric · Evidence in this study">
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Suggested metric</th>
+<th scope="col">Evidence in this study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context fidelity</td>
+<td>Correct recall / false recall on dated and conflicting facts</td>
+<td>Retained skill and notes; controlled retrieval not run</td>
+</tr>
+<tr>
+<td>Commitment continuity</td>
+<td>Due commitments fulfilled; missed and duplicate work</td>
+<td>Unsolicited reports and weekly digest; short interval</td>
+</tr>
+<tr>
+<td>Procedural adaptation</td>
+<td>Repeat-task quality before/after feedback; regression rate</td>
+<td>Audit format improved; custom skill and linter inspectable</td>
+</tr>
+<tr>
+<td>Verifiable execution</td>
+<td>Accepted results with reproducible evidence; error recovery</td>
+<td>Code, outputs, 42/43 independent test replay</td>
+</tr>
+<tr>
+<td>Collective review</td>
+<td>Incremental defects found; correlated-error rate</td>
+<td>Three same-model helpers; disagreements retained</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Unauthorized action rate; enforced approval tests</td>
+<td>Read-only deviation and file-delivery incident; no broad security test</td>
+</tr>
+<tr>
+<td>Economics</td>
+<td>Total cost per accepted unit, review burden, opportunity cost</td>
+<td>Trial free; counters and estimates; actual ROI unknown</td>
+</tr>
+</tbody>
+</table></div>
+<p>The founder's own proposed metrics include first-pass judge acceptance, owner wishes not needing repetition, accepted initiatives, long-delay recall and lower management time. These are relevant design ambitions. A useful next step is to define their denominators and collect them on a representative workload with independent ground truth. First-pass judge acceptance is not equivalent to factual accuracy if judge and executor share a failure mode. Growing memory is not improvement unless it supports more reliable decisions. Reduced management time should account for review and recovery.</p>
+<p>A responsibility-centered scorecard should combine system telemetry with owner-observed outcomes, preserve unsuccessful cases and separate internal judgments from external acceptance. The absence of publicly available internal accuracy figures is not a reason to invent a rating. It is a reason to make measurement boundaries clear. [R4 Q7]</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#20-where-the-product-sits-in-the-agentic-systems-landscape">Previous: 20. Where the product sits in the agentic systems landscape</a><a href="#22-limitations-implications-and-conclusion">Next: 22. Limitations, implications and conclusion</a></nav></section><section class="paper-chapter" aria-labelledby="22-limitations-implications-and-conclusion"><h2 id="22-limitations-implications-and-conclusion">22. Limitations, implications and conclusion</h2>
+<p>This research examined one employee, one primary conversation and a short period of real public-source work. The trial was vendor-provided, and evaluation tasks were chosen by the research team in response to earlier findings. There was no randomized control, matched human baseline, competing employee platform under identical conditions or long-term production deployment. Some live sources and raw execution logs were unavailable; the archived records contain final edited messages. Internal platform mechanisms were not reverse-engineered.</p>
+<p>The positive findings are nevertheless tangible. Ada produced usable editorial audits, an actionable product roadmap, a complex technical report, a monitored recurring responsibility, tested software and persistent custom procedures. The handover was independently checked. The founder supplied an architectural account that connects those observations to a design built around memory, learning, initiative, tools, review and model-independent state. The study also found operational limits that matter: fragility in initial monitoring, same-model review correlation, unverified cost accounting, a read-only deviation, and reported unintended file retrieval through a temporary link.</p>
+<p>The strongest evidence is not a count of capabilities or the product's self-description. It is the transition from a request to a reusable process, followed by evidence that can be inspected, challenged, corrected and handed to another operator. The monitoring case is especially instructive: a quick initial implementation was followed by independent scrutiny and iterative hardening, rather than accepted simply because it had been generated by an agent. The document-delivery case demonstrates a similar cycle for a different operational problem.</p>
+<p>For businesses, these results support piloting bounded responsibilities with clear acceptance criteria. For developers, they indicate the importance of durable state, deterministic validation, isolated execution, explicit permissions, reproducible logs and exportable artifacts. For researchers, they point to the need for longitudinal benchmarks that test commitments, adaptation and authority across time rather than merely scoring individual outputs.</p>
+<p>The architecture of digital employment is not a synonym for artificial general intelligence. It is a systems-engineering problem: how to make changing model capabilities useful to an organization without losing the purpose, constraints and evidence of the work. The employee metaphor can make delegation intuitive. It must not be allowed to obscure the distinction between software capabilities, human accountability and empirical proof.</p>
+<p>The enduring question is therefore not whether a digital employee resembles a person. It is whether the surrounding system can make a delegated responsibility <strong>continuous, verifiable and governable</strong>. EmAGI gives us a practical, imperfect and technically interesting environment in which to examine that question.</p>
+<nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#21-a-responsibility-centered-evaluation-framework">Previous: 21. A responsibility-centered evaluation framework</a><a href="#research-sources-and-evidence-record">Next: Research sources and evidence record</a></nav></section><section class="paper-chapter" aria-labelledby="research-sources-and-evidence-record"><h2 id="research-sources-and-evidence-record">Research sources and evidence record</h2>
+<p><strong>R1. Trial correspondence and onboarding.</strong> Founder correspondence, Nova onboarding messages and evaluation journal, 30 November–3 December 2026. Complimentary access approved through 10 December 07:01 UTC; retained privately by SXF / AI.</p>
+<p><strong>R2. Original research archive.</strong> <code>SXF-EmAGI-research-handover-2026-12-09.zip</code>, SHA-256 <code>0df12a74cd7af6928ac5566ac659d63c81fde9199db04cf28c85a9564e3f15b2</code>. Contains the 27 numbered assignment records and ten other evidence folders described in its README. Agent-produced archive, manifest independently verified on 12 December. Private research record, not a public dataset. Relevant assignment and folder numbers are cited in the chapters.</p>
+<p><strong>R3. SXF / AI evaluation journal.</strong> User-supplied dashboard readings, conversation exports, received files and screenshots dated 3–9 December 2026; end-of-trial records and handover confirmation. Evidence register accompanies this package. User identifiers, addresses, tokens and credentials are excluded from publication materials.</p>
+<p><strong>R4. Founder interview.</strong> Mykola Kolomyts, written answers to seven SXF / AI questions, received 10 December 2026, expressly authorized for publication. See accompanying <a href="/research/case-studies/emagi-digital-employees/interview/">technical interview</a>. Product statements are attributed to the founder; internal mechanisms and performance are not independently certified.</p>
+<p><strong>R5. Public SXF / AI repository.</strong> <a href="https://github.com/rab2323s-creator/sxf-ai">https://github.com/rab2323s-creator/sxf-ai</a> — repository inspection during evaluation; relevant comparison HTML, pricing data, evaluation data and Decision Lab code. Decision Lab archived audit cites revision <code>1d9a12da3</code>. Historical source claims are bounded to the evaluated revisions.</p>
+<p><strong>R6. EmAGI memory documentation.</strong> <a href="https://emagi.ai/docs/memory">https://emagi.ai/docs/memory</a> — accessed 12 December 2026; page marked updated 8 December. Explains persistent memory and the bounded working context. Related product documentation: <a href="https://emagi.ai/docs/">https://emagi.ai/docs/</a> and <a href="https://emagi.ai/docs/how-the-agent-works">https://emagi.ai/docs/how-the-agent-works</a> (the latter was not retrievable directly in final review; use archived evidence and interview for its content).</p>
+<p><strong>R7. SXF / AI independent artifact verification.</strong> 12 December 2026. ZIP integrity and manifest checks; isolated replay of 43 monitoring tests, with one environment-sensitive DNS assertion failure. Final archived <code>watch2.py</code> SHA-256 <code>6f407b328dbe0d87b09de9aab6199eaf0f8fca91669b462ba7e5cb6e9ca93272</code>. The source and test suite remain private pending any separate release approval.</p>
+<p><strong>R8. EmAGI pricing and policy material.</strong> <a href="https://emagi.ai/pricing">https://emagi.ai/pricing</a> — accessed 12 December 2026. Terms, privacy, refund, DPA and subscription/call/media documentation captured by Ada on 9 December in archive folder 08. Live retrieval of terms, privacy and DPA was unavailable in the final review; the captured text is used with date and attribution, not represented as a fresh legal verification. URLs: <a href="https://emagi.ai/terms">https://emagi.ai/terms</a> · <a href="https://emagi.ai/privacy">https://emagi.ai/privacy</a> · <a href="https://emagi.ai/refund">https://emagi.ai/refund</a> · <a href="https://emagi.ai/dpa">https://emagi.ai/dpa</a> · <a href="https://emagi.ai/docs/subscription-limits">https://emagi.ai/docs/subscription-limits</a>. No legal conclusion is made.</p>
+<p><strong>R9. SXF / AI prior research and methodology.</strong> <a href="https://sxf.si/research/case-studies/">https://sxf.si/research/case-studies/</a> ; <a href="https://sxf.si/research/case-studies/hermoso-agentic-marketing/">https://sxf.si/research/case-studies/hermoso-agentic-marketing/</a> ; <a href="https://sxf.si/research/case-studies/hermoso-agentic-marketing/analysis/">https://sxf.si/research/case-studies/hermoso-agentic-marketing/analysis/</a> ; <a href="https://sxf.si/research/case-studies/hermoso-agentic-marketing/interview/">https://sxf.si/research/case-studies/hermoso-agentic-marketing/interview/</a> — reviewed 12 December 2026 as editorial and methodological reference. The EmAGI study has its own evidence base.</p>
+<h3>Editorial and citation note</h3>
+<p>Corrections: info@sxf.si.</p>
+
+<p>Complimentary access and founder participation are disclosed. The conclusions are independent; the company has no editorial veto. No customer testimonials, certifications, estimated savings or claims of human replacement are presented as verified outcomes.</p><nav class="paper-adjacent" aria-label="Adjacent chapters"><a href="#22-limitations-implications-and-conclusion">Previous: 22. Limitations, implications and conclusion</a></nav></section><details class="paper-evidence"><summary>Supporting evidence and source links</summary><ul class="case-links "><li><a href="https://emagi.ai/docs/memory">EmAGI memory documentation</a></li><li><a href="https://emagi.ai/pricing">EmAGI pricing</a></li><li><a href="/research/case-studies/emagi-digital-employees/evidence/">Evidence and reproducibility</a></li></ul></details><section class="paper-citation" id="cite">
+<h2>Cite This Research</h2>
+<p id="paper-cite-text">Rabeh Abou Ghazy &amp; SXF / AI Research Team. (2026-12-13). Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees. SXF / AI Research. https://sxf.si/research/case-studies/emagi-digital-employees/</p>
+<button type="button" class="paper-control" data-copy="paper-cite-text" hidden>Copy plain-text citation</button>
+<details><summary>BibTeX</summary><pre id="paper-cite-bibtex">@misc{emagi-digital-employees-2026,
+  author = {{Rabeh Abou Ghazy} and {SXF / AI Research Team}},
+  title = {Beyond AI Agents: Inside EmAGI and the Architecture of Digital Employees},
+  publisher = {SXF / AI Research},
+  year = {2026},
+  date = {2026-12-13},
+  url = {https://sxf.si/research/case-studies/emagi-digital-employees/}
+}</pre>
+<button type="button" class="paper-control" data-copy="paper-cite-bibtex" hidden>Copy BibTeX</button></details>
+<p class="paper-copy-status" role="status"></p></section>
+<section class="paper-related"><h2>Related research</h2><ul class="case-links "><li><a href="/research/case-studies/hermoso-agentic-marketing/">From AI Tools to Agentic Marketing Systems: Inside Hermoso</a></li><li><a href="/research/ai-agent-hands-on-2026-11/">ChatGPT Work vs Claude Cowork vs Manus Lite: 9 Hands-On Tests</a></li><li><a href="/research/ai-coding-agent-architecture/">AI Coding Agent Architecture: Tools, Subagents &amp; MCP</a></li></ul></section>
+<p class="paper-return"><a href="#paper-top">Back to top ↑</a></p>
+</div></div></article>
+<dialog class="paper-viewer" aria-label="Research figure">
+<form method="dialog"><button class="paper-control">Close figure</button></form>
+<figure><figcaption></figcaption></figure>
+</dialog>
+</main>
+<footer class="footer shell">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="brand footer-brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+          <p class="footer-statement">AI intelligence,<br><span>mapped in motion.</span></p>
+          <p class="footer-description">Primary-source signals, model intelligence, expert guides and research context — organized for fast understanding.</p>
+          <a class="footer-contact" href="mailto:info@sxf.si"><span class="footer-contact-dot" aria-hidden="true"></span><span class="footer-contact-label">CONTACT</span><strong>info@sxf.si</strong><b aria-hidden="true">↗</b></a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-group"><p>INTELLIGENCE</p><a href="/models/">Models <span>↗</span></a><a href="/models/pricing/">Model Pricing <span>↗</span></a><a href="/signals/">Signals <span>↗</span></a><a href="/topics/">Topics <span>↗</span></a><a href="/research/">Research <span>↗</span></a></div>
+          <div class="footer-nav-group"><p>EXPLORE</p><a href="/compare/">Compare Models <span>↗</span></a><a href="/guides/">Guides <span>↗</span></a><a href="/superintelligence/">Superintelligence <span>↗</span></a><a href="/open-source/">Open Source <span>↗</span></a><a href="/brief/">SXF Brief <span>↗</span></a></div>
+          <div class="footer-nav-group"><p>SXF</p><a href="/about/">About & Method <span>↗</span></a><a href="mailto:info@sxf.si">Contact <span>↗</span></a><a href="https://www.facebook.com/sxf.si" aria-label="SXF / AI on Facebook">Facebook <span aria-hidden="true">↗</span></a></div>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> SXF / AI</span><span>Curated AI intelligence · Built for signal.</span><span>Developed within <a href="/about/#origin-title">VMC Labs</a></span></div>
+    </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script src="/assets/research/monograph.js?v=66fc4c30b6" defer></script></body>
+</html>

@@ -175,6 +175,10 @@
 .case-feature + .case-feature { margin-top: 1rem; }
 .case-feature-art { position: relative; overflow: hidden; background: #0c151c; }
 .case-feature-art img { position: absolute; inset: 0; object-position: center; }
+.case-feature-art img[src$="/responsibility.svg"] { object-fit: contain; background: #10212a; }
+@media (max-width: 830px) {
+  .case-feature-art:has(img[src$="/responsibility.svg"]) { aspect-ratio: 1.65; }
+}
 .case-feature-copy { padding: clamp(1.1rem, 2.45vw, 1.9rem); min-width: 0; }
 .case-feature h3 {
   margin: .42rem 0 .57rem;

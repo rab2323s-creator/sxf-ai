@@ -27,7 +27,7 @@ LAUNCH_DATE = "2026-12-01"
 PAGE_SIZE = 12
 PUBLISH_TYPES = {
     "Technical Case Study", "Original Research", "Technical Evaluation",
-    "Architecture Analysis", "Editorial Analysis", "Comparative Study", "Research Interview", "Benchmark Report",
+    "Architecture Analysis", "Editorial Analysis", "Comparative Study", "Research Interview", "Benchmark Report", "Evidence Note",
 }
 # Categories are sections of the hub and do not have separate indexable URLs.
 CATEGORIES = {
@@ -55,6 +55,10 @@ CATEGORIES = {
 }
 HEADERS_MARKER = "# SXF research PDF canonical headers"
 INDEXABLE_RESEARCH_PDFS = {
+    "/research/case-studies/emagi-digital-employees/assets/emagi-digital-employees-research.pdf",
+    "/research/case-studies/emagi-digital-employees/assets/emagi-editorial-analysis.pdf",
+    "/research/case-studies/emagi-digital-employees/assets/emagi-founder-interview.pdf",
+    "/research/case-studies/emagi-digital-employees/assets/emagi-evidence-note.pdf",
     "/research/case-studies/hermoso-agentic-marketing/assets/hermoso-agentic-marketing-research.pdf",
 }
 
@@ -95,6 +99,7 @@ class Publication(TypedDict):
     status: str
     title: str
     subtitle: NotRequired[str]
+    breadcrumb: NotRequired[str]
     abstract: str
     type: str
     category: str
@@ -140,6 +145,11 @@ def safe_href(href: str) -> bool:
     if href.startswith("/") and not href.startswith("//"):
         return not url.query and all(part not in {".", ".."} for part in url.path.split("/"))
     return url.scheme == "https" and bool(url.hostname) and url.username is None
+
+
+def pdf_directory(pub: Publication) -> str:
+    """Companion editions share the study's download directory."""
+    return (HUB + pub["parent"] + "/" if "parent" in pub else pub["canonical"]) + "assets/"
 
 
 def load_catalog(root: Path) -> list[Publication]:
@@ -238,7 +248,7 @@ def load_catalog(root: Path) -> list[Publication]:
             pdf = pub["pdf"]
             parsed = urlsplit(pdf)
             if (not parsed.path.endswith(".pdf") or parsed.query or parsed.fragment
-                    or (is_native and absolute(pdf).startswith(BASE + "/") and not pdf.startswith(canonical + "assets/"))):
+                    or (is_native and absolute(pdf).startswith(BASE + "/") and not pdf.startswith(pdf_directory(pub)))):
                 raise ValueError(f"Invalid PDF address: {slug}")
         published.append(pub)
     if missing := (managed_links | parents) - seen_urls:
@@ -678,13 +688,13 @@ def build(root: Path = ROOT, *, check: bool = False) -> None:
                 assets.append(art["src"])
         if "pdf" in pub:
             assets.append(pub["pdf"])
-            if pub["pdf"].startswith(pub["canonical"] + "assets/"):
+            if pub["pdf"].startswith(pdf_directory(pub)):
                 indexable = pub["pdf"] in INDEXABLE_RESEARCH_PDFS
                 canonical = pub["pdf"] if indexable else pub["canonical"]
                 robots = "index, follow" if indexable else "noindex"
                 pdf_rules.append(f'{pub["pdf"]}\n  Link: <{absolute(canonical)}>; rel="canonical"\n  X-Robots-Tag: {robots}')
-        prefix = pub["canonical"] + "assets/"
         for asset in set(assets):
+            prefix = pdf_directory(pub) if asset == pub.get("pdf") else pub["canonical"] + "assets/"
             normalized = urlsplit(asset).path
             if not asset.startswith(HUB) or "/assets/" not in normalized:
                 continue
@@ -698,7 +708,10 @@ def build(root: Path = ROOT, *, check: bool = False) -> None:
             source = root / "scripts" / "research_assets" / pub["slug"] / name
             if source.is_symlink() or source.resolve() != source:
                 raise ValueError(f"Research asset sources cannot traverse symlinks: {source}")
-            output[public_dir / "assets" / name] = source.read_bytes()
+            destination = root / prefix.strip("/") / name
+            if destination in output:
+                raise ValueError(f"Duplicate publication asset: {asset}")
+            output[destination] = source.read_bytes()
     headers = root / "_headers"
     existing_headers = headers.read_text(encoding="utf-8").split(HEADERS_MARKER, 1)[0].rstrip()
     header_tail = "\n\n" + HEADERS_MARKER + "\n" + "\n\n".join(sorted(pdf_rules)) if pdf_rules else ""

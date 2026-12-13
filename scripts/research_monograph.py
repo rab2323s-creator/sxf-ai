@@ -144,7 +144,8 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
     primary = parent or pub
     path = pub["canonical"]
     url = absolute(path)
-    crumbs, trail = breadcrumbs(path, pub["title"], (parent["canonical"], parent["title"]) if parent else None)
+    crumbs, trail = breadcrumbs(path, pub.get("breadcrumb", pub["title"]),
+                                (parent["canonical"], parent.get("breadcrumb", parent["title"])) if parent else None)
     art = pub["social"]
     image = {"@type": "ImageObject", "url": absolute(art["src"]), "width": art["width"],
              "height": art["height"], "caption": art["alt"]}
@@ -163,11 +164,11 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
         schema["isPartOf"] = {"@type": "Article", "@id": absolute(parent["canonical"]) + "#article"}
     collection = [primary] + sorted(
         (item for item in records.values() if item.get("parent") == primary["id"]),
-        key=lambda item: item["canonical"],
+        key=lambda item: (item["type"] == "Evidence Note", item["canonical"]),
     )
     tabs = '<nav class="paper-series" aria-label="Research publications"><ul>' + "".join(
         f'<li><a href="{escape(item["canonical"])}"{" aria-current=page" if item == pub else ""}>'
-        f'{escape("Full research study" if item == primary else item["type"].replace("Research Interview", "Technical interview").replace("Editorial Analysis", "Editorial analysis"))}</a></li>'
+        f'{escape("Full research study" if item == primary else item["type"].replace("Evidence Note", "Evidence note").replace("Research Interview", "Technical interview").replace("Editorial Analysis", "Editorial analysis"))}</a></li>'
         for item in collection
     ) + "</ul></nav>"
     toc, body = render_manuscript(root, pub["slug"])
@@ -229,7 +230,7 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
 </div></div></article>
 <dialog class="paper-viewer" aria-label="Research figure">
 <form method="dialog"><button class="paper-control">Close figure</button></form>
-<figure><img alt="" width="1" height="1"><figcaption></figcaption></figure>
+<figure><figcaption></figcaption></figure>
 </dialog>'''
     return document(pub["seo_title"], pub["description"], path, [schema, trail], main,
                     social=art, article=True, monograph=pub)
