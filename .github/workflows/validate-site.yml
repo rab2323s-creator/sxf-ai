@@ -347,8 +347,15 @@ jobs:
           python-version: "3.12"
       - name: Install browser test dependencies
         run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          python -m pip install --retries 3 --timeout 45 playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        run: |
+          # A stalled runner mirror must not leave the whole browser suite waiting.
+          # Retry the same pinned install once. Both failures still fail the job.
+          if ! timeout --kill-after=30s 5m python -m playwright install --with-deps chromium; then
+            echo "::warning::Chromium installation failed or timed out. Retrying once."
+            timeout --kill-after=30s 5m python -m playwright install --with-deps chromium
+          fi
       - name: Browser agent comparison responsive Chromium and synthetic task lab
         run: |
           python tests/test_browser_agents_browser.py

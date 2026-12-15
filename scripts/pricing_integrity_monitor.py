@@ -69,8 +69,46 @@ def observe(url, *, accept="text/html,text/plain,application/json"):
     except Exception as exc:
         return {"error":str(exc)[:300]}
 
+KLING_PRICING = "https://kling.ai/dev/pricing?scrollTo=video-package"
+
+
+def kling_fingerprint(text):
+    # The public package page lists native units for several models.
+    # Fingerprint only the price section. Never infer USD or a model-specific rate.
+    start, _, tail = text.partition("Model Version")
+    body, separator, _ = tail.partition("More Pricing")
+    if "Video API" not in start or not separator or "Units/s" not in body or "Kling" not in body:
+        raise ValueError("Kling public package pricing is incomplete")
+    return fingerprint(body.encode(), "text/plain")
+
+
+def observe_kling(primary_error):
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                page = browser.new_page(locale="en-US", accept_downloads=False)
+                response = page.goto(KLING_PRICING, wait_until="domcontentloaded", timeout=20000)
+                if not response or not response.ok or page.url != KLING_PRICING:
+                    raise ValueError("Unexpected Kling source")
+                page.get_by_text("More Pricing", exact=True).first.wait_for(timeout=10000)
+                first = kling_fingerprint(page.locator("body").inner_text())
+                page.wait_for_timeout(1200)
+                if page.url != KLING_PRICING or first != kling_fingerprint(page.locator("body").inner_text()):
+                    raise ValueError("Kling package prices are unstable")
+                return {"sha256": first, "http_status": response.status, "resolved_url": page.url,
+                        "fallback_source": KLING_PRICING + "#rendered", "primary_error": primary_error}
+            finally:
+                browser.close()
+    except Exception as exc:
+        return {"error": primary_error, "fallback_error": str(exc)[:240]}
+
+
 def observe_pricing_document(url):
     result = observe(url)
+    if url == KLING_PRICING and "error" in result:
+        return observe_kling(result["error"])
     alternatives = {
         GOOGLE_PRICING: GOOGLE_PRICING_FALLBACK,
         "https://ai.google.dev/gemini-api/docs/pricing": GOOGLE_PRICING_FALLBACK,

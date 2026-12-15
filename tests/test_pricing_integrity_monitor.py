@@ -15,6 +15,14 @@ from lifecycle_monitor import validate_sources, lifecycle_observation, lifecycle
 
 
 class MonitorTests(unittest.TestCase):
+    def test_dynamic_video_fingerprint(self):
+        from pricing_integrity_monitor import kling_fingerprint
+        price = "Video API Model Version Kling " + "Rate 1.2 Units/s " * 8 + "More Pricing"
+        self.assertEqual(kling_fingerprint(price), kling_fingerprint(price + "Cookie preferences"))
+        self.assertNotEqual(kling_fingerprint(price), kling_fingerprint(price.replace("1.2", "2.1")))
+        with self.assertRaises(ValueError):
+            kling_fingerprint(price.replace("More Pricing", ""))
+
     def test_change_stays_pending(self):
         baseline = observation_record({"sha256": "a"}, {}, ["model"])
         self.assertEqual(baseline["state"], "baseline")

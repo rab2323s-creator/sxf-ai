@@ -11,8 +11,12 @@ on:
       - "scripts/pricing_discovery_sources.cjs"
       - "tests/test_merge_pending_candidates.py"
       - "data/model-candidates/approved-*.json"
-  schedule:
-    - cron: "49 7 * * *"
+  # A separate daily cron can run before a delayed monitor, leaving only
+  # expired evidence. Consume a completed main observation while it is fresh.
+  workflow_run:
+    workflows: ["Monitor official pricing documents"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,7 +39,14 @@ jobs:
           python scripts/validate_model_candidates.py
   intake:
     needs: test
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.event == 'schedule' &&
+        github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

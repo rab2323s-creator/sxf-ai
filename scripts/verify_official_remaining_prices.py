@@ -88,9 +88,10 @@ def fetch_vendor(provider,url):
     if not allowed_url(provider,url):
         raise ValueError("Unapproved source URL")
     redirect=VendorRedirect(provider)
-    with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":"text/html"}),timeout=25) as response:
+    accept="text/markdown" if provider=="Deepgram" else "text/html"
+    with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":accept}),timeout=25) as response:
         final=response.geturl()
-        if not allowed_url(provider,final) or response.headers.get_content_type()!="text/html":
+        if not allowed_url(provider,final) or response.headers.get_content_type()!=accept:
             raise ValueError("Unexpected source response")
         raw=response.read(8*1024*1024+1)
         if len(raw)>8*1024*1024:
@@ -172,6 +173,28 @@ def kimi_card(page):
     row=only(rows(page,header,"kimi-k3"),"Kimi K3 exact row missing or duplicated")
     require(row[1]=="1M tokens","Kimi unit mismatch")
     return {"kimi-k3":evidence("Official K3 API pricing guide; cache-write/storage policy and effective date need review",{"cached_input":decimal(row[2]),"input":decimal(row[3]),"output":decimal(row[4])},status="new_observation_review_required")}
+
+def deepgram_markdown(text):
+    """Match the exact mode and PAYG column even when the vendor changes tab order."""
+    section=only(re.findall(r"^#### Speech-to-text(?: \(Promo pricing\))?\s*$(.*?)(?=^#{1,4} |\Z)",text,re.M|re.S),
+                 "Speech-to-text price section missing or ambiguous")
+    out={}
+    for mode,label,mid in (("Pre-recorded","Nova-3 Monolingual","nova-3"),
+                           ("Streaming","Flux STT English","flux-general-en")):
+        table=only(re.findall(r"^##### "+mode+r"\s*$(.*?)(?=^##### |\Z)",section,re.M|re.S),
+                   "Missing or ambiguous speech mode")
+        rows=[[norm(v) for v in line.strip("|").split("|")] for line in table.splitlines() if line.startswith("|")]
+        require(rows and rows[0]==["API","Pay as you go","Growth","Enterprise"],"Unexpected speech price header")
+        row=only([r for r in rows if len(r)==4 and r[0]==label],"Ambiguous speech row")
+        match=re.fullmatch(r"\$(\d+(?:\.\d+)?)(?: \(was \$(\d+(?:\.\d+)?)\))? / min",row[1])
+        require(match is not None,"USD per minute scope unconfirmed")
+        fields={"minute":Decimal(match[1])}
+        if match[2]:
+            fields["previous_minute"]=Decimal(match[2])
+        out[mid]=evidence(mode+" "+label+" pay-as-you-go USD per audio minute. Promotion dates require review.",
+                          fields,status="conditional_rates_review_required")
+    return out
+
 
 def deepgram_rates(page):
     text=norm(" ".join(page.text))
@@ -482,8 +505,11 @@ def observe(catalog,provider,url,now):
             report["requested_source"]=requested
             report["resolved_source"]=final
             report["redirect_chain"]=chain
-            page=Page(raw.decode("utf-8"))
-            observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
+            if provider=="Deepgram":
+                observed=deepgram_markdown(raw.decode("utf-8"))
+            else:
+                page=Page(raw.decode("utf-8"))
+                observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
         except Exception as exc:
             if provider not in ("Alibaba Cloud","Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
                 raise

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card
+from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card,deepgram_markdown
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 def table(header,rows):
     return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
@@ -74,6 +74,19 @@ class Test(unittest.TestCase):
         body=table(h,[r])
         self.assertEqual(parse("Alibaba Cloud",Page(body+body))["qwen3.8-max"]["fields"]["output"],Decimal("4.951"))
         with self.assertRaises(ValueError):parse("Alibaba Cloud",Page(body+body.replace("$4.951","$4.952")))
+    def test_deepgram_mode_separation(self):
+        header = "| API | Pay as you go | Growth | Enterprise |\n"
+        body = ("#### Speech-to-text (Promo pricing)\n##### Streaming\n" + header +
+                "| Flux STT English | $0.0065 (was $0.0077) / min | - | - |\n"
+                "| Nova-3 Monolingual | $0.0048 / min | - | - |\n##### Pre-recorded\n" + header +
+                "| Nova-3 Monolingual | $0.0043 / min | - | - |\n#### Speech-to-text add-ons\n")
+        rates = deepgram_markdown(body)
+        self.assertEqual(rates["nova-3"]["fields"]["minute"], Decimal("0.0043"))
+        self.assertEqual(rates["flux-general-en"]["fields"]["previous_minute"], Decimal("0.0077"))
+        for bad in (body.replace("Pre-recorded", "Streaming"), body.replace("min", "hour"), body + body):
+            with self.assertRaises(ValueError):
+                deepgram_markdown(bad)
+
     def test_deepgram(self):
         body="Speech-to-text Pay as you go"+table(["API","Pay as you go","Growth","Enterprise"],[["Flux STT English","$0.0077 / min","$0.0065 / min","-"]])
         self.assertEqual(parse("Deepgram",Page(body))["flux-general-en"]["fields"]["observed_rate_sets"],[[Decimal("0.0077")]])
