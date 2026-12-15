@@ -45,6 +45,12 @@ const documentSources = [
 
 function documentHints(markdown, source) {
   const {provider, url, prefix = "", cutoff, pattern} = source;
+  // The new Mistral index links to relative per-model llms.txt files.
+  // Normalize only this exact path before applying the first-party family filter.
+  if (provider === "Mistral AI") {
+    markdown = markdown.replace(/\(\/llms\/models\/([a-z0-9.-]+)\/llms\.txt\)/g,
+      "(https://docs.mistral.ai/models/$1.md)");
+  }
   const cutoffIndex = cutoff ? markdown.search(cutoff) : -1;
   const modelList = cutoffIndex >= 0 ? markdown.slice(0, cutoffIndex) : markdown;
   const models = new Map();

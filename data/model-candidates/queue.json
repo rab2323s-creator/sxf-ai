@@ -21,7 +21,17 @@
       "proposed_record": {
         "model_id": "amazon.nova-2-sonic-v1:0",
         "model": "Amazon Nova 2 Sonic",
-        "provider": "Amazon"
+        "provider": "Amazon",
+        "released_at": "2025-12-02",
+        "lifecycle": {
+          "status": "current"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true
+        },
+        "context_window": 1000000,
+        "max_output": 64000
       },
       "diff": {
         "model_id": {
@@ -141,7 +151,28 @@
       "proposed_record": {
         "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
         "model": "Amazon Nova Multimodal Embeddings",
-        "provider": "Amazon"
+        "provider": "Amazon",
+        "released_at": "2025-10-28",
+        "lifecycle": {
+          "status": "current"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true
+        },
+        "context_window": null,
+        "max_output": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "embedding"
+          ]
+        }
       },
       "diff": {
         "model_id": {
@@ -319,7 +350,16 @@
         "reasoning": {
           "type": "reasoning effort",
           "none_supported": false
-        }
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use"
+        ]
       },
       "diff": {
         "model_id": {
@@ -386,6 +426,11 @@
           "url": "https://developers.openai.com/api/docs/changelog",
           "source_type": "official_changelog",
           "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T15:37:57Z"
         }
       ],
       "validation": {
@@ -440,7 +485,16 @@
         "reasoning": {
           "type": "reasoning effort",
           "none_supported": false
-        }
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use"
+        ]
       },
       "diff": {
         "model_id": {
@@ -564,7 +618,8 @@
           "always_on": true,
           "default": "high"
         },
-        "access_note": "Available via Claude API subject to provider access and retention requirements."
+        "access_note": "Available via Claude API subject to provider access and retention requirements.",
+        "calculator_eligible": false
       },
       "diff": {
         "model_id": {
@@ -619,6 +674,11 @@
           "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
           "source_type": "official_api_reference",
           "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:33Z"
         }
       ],
       "validation": {
@@ -675,7 +735,8 @@
           "always_on": true,
           "default": "high"
         },
-        "access_note": "Access restricted to verified organizations; not a generally accessible substitute."
+        "access_note": "Access restricted to verified organizations; not a generally accessible substitute.",
+        "calculator_eligible": false
       },
       "diff": {
         "model_id": {
@@ -725,6 +786,11 @@
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T17:00:00Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:33Z"
         }
       ],
       "validation": {
@@ -770,15 +836,32 @@
             "image",
             "video",
             "audio",
-            "pdf"
+            "PDF"
           ],
           "output": [
             "text"
           ]
         },
         "notes": [
-          "Default synchronous output limit; long decode supports up to 1,048,576 within the unified context window.",
-          "Cached rate is for implicit caching only."
+          "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+        ],
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use",
+          "long-context"
         ]
       },
       "diff": {
@@ -846,6 +929,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon?frmapp=yes",
           "source_type": "official_model_doc",
           "retrieved_at": "2026-11-30T19:23:53Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
         }
       ],
       "validation": {
@@ -884,12 +972,44 @@
         "model": "Gemini 4 Argon",
         "family": "Gemini 4",
         "notes": [
-          "Model ID and rates confirmed on pricing page; separate model specifications require verification. Implicit caching only.",
-          "Official deprecation notice sets automatic routing to gemini-4-carbon from 2026-12-15 at Carbon rates. Keep historical Argon pricing separate."
+          "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+          "Historical only. Requests route to gemini-4-carbon at Carbon rates from 2026-12-15."
         ],
         "lifecycle": {
           "status": "deprecated"
-        }
+        },
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 1048576,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use",
+          "long-context"
+        ]
       },
       "diff": {
         "model_id": {
@@ -969,6 +1089,11 @@
           "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
           "source_type": "official_model_doc",
           "retrieved_at": "2026-12-09T15:53:52Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
         }
       ],
       "validation": {
@@ -1007,7 +1132,40 @@
         "model": "Gemini 4 Neon",
         "family": "Gemini 4",
         "notes": [
-          "Official product page confirms unified 1M context and default 64K synchronous output; exact token limits and lifecycle require model-document verification. Implicit caching only."
+          "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+        ],
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 1048576,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use",
+          "long-context"
         ]
       },
       "diff": {
@@ -1066,6 +1224,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon?frmapp=yes",
           "source_type": "official_model_doc",
           "retrieved_at": "2026-11-30T19:23:54Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
         }
       ],
       "validation": {
@@ -1111,15 +1274,33 @@
             "image",
             "video",
             "audio",
-            "pdf"
+            "PDF"
           ],
           "output": [
             "text"
           ]
         },
         "notes": [
-          "Default synchronous output limit; long decode supports up to 1,048,576 within the unified context window.",
-          "Cached rate is for implicit caching only."
+          "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+        ],
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use",
+          "long-context"
         ]
       },
       "diff": {
@@ -1178,6 +1359,11 @@
           "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen?frmapp=yes",
           "source_type": "official_model_doc",
           "retrieved_at": "2026-11-30T19:23:54Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
         }
       ],
       "validation": {
@@ -2490,7 +2676,37 @@
         "confidence": "high",
         "possible_duplicates": []
       },
-      "proposed_record": null,
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-live",
+        "model": "Gemini 4 Live",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 131072,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": [
+          "tool-use",
+          "reasoning",
+          "speech-to-speech"
+        ],
+        "notes": [
+          "The model page specifies an input token limit. Do not infer a combined context ceiling."
+        ]
+      },
       "diff": {
         "model_id": {
           "before": null,
@@ -2534,6 +2750,14 @@
               "audio_output_per_minute": "0.018"
             }
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 131072
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -2546,6 +2770,11 @@
           "url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
           "source_type": "official_pricing",
           "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
         }
       ],
       "validation": {
@@ -2577,7 +2806,35 @@
         "confidence": "high",
         "possible_duplicates": []
       },
-      "proposed_record": null,
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-nano-banana-3",
+        "model": "Gemini Nano Banana 3",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 131072,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "capabilities": [
+          "image-generation",
+          "reasoning"
+        ],
+        "notes": [
+          "The model page specifies an input token limit. Do not infer a combined context ceiling."
+        ]
+      },
       "diff": {
         "model_id": {
           "before": null,
@@ -2620,6 +2877,14 @@
               "image_8k": "0.3402"
             }
           }
+        },
+        "context_window": {
+          "before": null,
+          "after": 131072
+        },
+        "max_output": {
+          "before": null,
+          "after": 65536
         }
       },
       "evidence": [
@@ -2632,6 +2897,11 @@
           "url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
           "source_type": "official_pricing",
           "retrieved_at": "2026-12-09T15:41:49Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:32Z"
         }
       ],
       "validation": {
@@ -2639,6 +2909,824 @@
         "errors": [],
         "warnings": [
           "API image generation and editing. Verify supported sizes and service-tier terms on the official model page. Effective dates and separate media, service and grounding meters require review. Keep out of simple base-rate comparisons until all required contract fields are represented."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gpt_6_3_astra",
+      "detected_at": "2026-12-15T15:37:57Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-6.3-astra",
+        "display_name": "GPT-6.3 Astra"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-6.3-astra",
+        "model": "GPT-6.3 Astra",
+        "family": "GPT-6.3",
+        "context_window": 1050000,
+        "max_input_tokens": 922000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use"
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-6.3-astra"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "8.00",
+                  "output": "40.00",
+                  "cached_input": "0.40",
+                  "cache_write_30m": "10.00",
+                  "cache_write_12h": "20.00"
+                }
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write_30m": 2,
+                "cache_write_12h": 2,
+                "output": 1.5
+              }
+            },
+            "context_bands_by_service_tier": {
+              "Standard": {
+                "short_context": {
+                  "input": "8.00",
+                  "output": "40.00",
+                  "cached_input": "0.40",
+                  "cache_write_30m": "10.00",
+                  "cache_write_12h": "20.00"
+                },
+                "long_context": {
+                  "input": "16.00",
+                  "output": "60.00",
+                  "cached_input": "0.80",
+                  "cache_write_30m": "20.00",
+                  "cache_write_12h": "40.00"
+                }
+              },
+              "Fast": {
+                "short_context": {
+                  "input": "16.00",
+                  "output": "80.00",
+                  "cached_input": "0.80",
+                  "cache_write_30m": "20.00",
+                  "cache_write_12h": "40.00"
+                },
+                "long_context": {
+                  "input": "32.00",
+                  "output": "120.00",
+                  "cached_input": "1.60",
+                  "cache_write_30m": "40.00",
+                  "cache_write_12h": "80.00"
+                }
+              },
+              "Batch": {
+                "short_context": {
+                  "input": "4.00",
+                  "output": "20.00",
+                  "cached_input": "0.20",
+                  "cache_write_30m": "5.00",
+                  "cache_write_12h": "10.00"
+                },
+                "long_context": {
+                  "input": "8.00",
+                  "output": "30.00",
+                  "cached_input": "0.40",
+                  "cache_write_30m": "10.00",
+                  "cache_write_12h": "20.00"
+                }
+              }
+            }
+          }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1050000
+        },
+        "max_output": {
+          "before": null,
+          "after": 128000
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T15:37:57Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T15:36:53+00:00"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Text token observations only. Effective start is unpublished. Do not equate release, retrieval and effective dates. Check separate tool and media charges and validate a canonical contract before requesting publication."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gpt_6_1_terra",
+      "detected_at": "2026-12-15T15:37:57Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-6.1-terra",
+        "display_name": "GPT-6.1 Terra"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-6.1-terra",
+        "model": "GPT-6.1 Terra",
+        "family": "GPT-6.1",
+        "context_window": 1050000,
+        "max_input_tokens": 922000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "capabilities": [
+          "reasoning",
+          "vision",
+          "tool-use"
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-6.1-terra"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "service_tier": "Standard",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "1.00",
+                  "output": "5.00",
+                  "cached_input": "0.05",
+                  "cache_write_30m": "1.25",
+                  "cache_write_12h": "2.50"
+                }
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write_30m": 2,
+                "cache_write_12h": 2,
+                "output": 1.5
+              }
+            },
+            "context_bands_by_service_tier": {
+              "Standard": {
+                "short_context": {
+                  "input": "1.00",
+                  "output": "5.00",
+                  "cached_input": "0.05",
+                  "cache_write_30m": "1.25",
+                  "cache_write_12h": "2.50"
+                },
+                "long_context": {
+                  "input": "2.00",
+                  "output": "7.50",
+                  "cached_input": "0.10",
+                  "cache_write_30m": "2.50",
+                  "cache_write_12h": "5.00"
+                }
+              },
+              "Fast": {
+                "short_context": {
+                  "input": "2.00",
+                  "output": "10.00",
+                  "cached_input": "0.10",
+                  "cache_write_30m": "2.50",
+                  "cache_write_12h": "5.00"
+                },
+                "long_context": {
+                  "input": "4.00",
+                  "output": "15.00",
+                  "cached_input": "0.20",
+                  "cache_write_30m": "5.00",
+                  "cache_write_12h": "10.00"
+                }
+              },
+              "Batch": {
+                "short_context": {
+                  "input": "0.50",
+                  "output": "2.50",
+                  "cached_input": "0.025",
+                  "cache_write_30m": "0.625",
+                  "cache_write_12h": "1.25"
+                },
+                "long_context": {
+                  "input": "1.00",
+                  "output": "3.75",
+                  "cached_input": "0.05",
+                  "cache_write_30m": "1.25",
+                  "cache_write_12h": "2.50"
+                }
+              },
+              "Flex": {
+                "short_context": {
+                  "input": "0.50",
+                  "output": "2.50",
+                  "cached_input": "0.025",
+                  "cache_write_30m": "0.625",
+                  "cache_write_12h": "1.25"
+                },
+                "long_context": {
+                  "input": "1.00",
+                  "output": "3.75",
+                  "cached_input": "0.05",
+                  "cache_write_30m": "1.25",
+                  "cache_write_12h": "2.50"
+                }
+              }
+            }
+          }
+        },
+        "context_window": {
+          "before": null,
+          "after": 1050000
+        },
+        "max_output": {
+          "before": null,
+          "after": 128000
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T15:37:57Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T15:36:53+00:00"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Text token observations only. Effective start is unpublished. Do not equate release, retrieval and effective dates. Check separate tool and media charges and validate a canonical contract before requesting publication."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_4_live_translate",
+      "detected_at": "2026-12-15T16:00:31Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-live-translate",
+        "display_name": "Gemini 4 Live Translate"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "gemini-4-live-translate",
+        "model": "Gemini 4 Live Translate",
+        "provider": "Google",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 16384,
+        "max_output": 32768,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "capabilities": [
+          "speech-to-speech"
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-4-live-translate"
+        },
+        "context_window": {
+          "before": null,
+          "after": 16384
+        },
+        "max_output": {
+          "before": null,
+          "after": 32768
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "audio",
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+            "effective_from": null,
+            "service_tier": "Paid",
+            "rates": {
+              "audio_input": "3.50",
+              "audio_output": "21.00"
+            },
+            "reported_equivalents": {
+              "audio_input_per_minute": "0.0053",
+              "audio_output_per_minute": "0.0315"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:31Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T15:37:47Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Input and output limits are separate. Per-minute figures are examples only. Do not infer a flat minute rate, a text translation output charge or a historical start."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_transcribe_1",
+      "detected_at": "2026-12-15T16:00:32Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-transcribe-1",
+        "display_name": "Gemini Transcribe 1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "gemini-transcribe-1",
+        "model": "Gemini Transcribe 1",
+        "provider": "Google",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 1048576,
+        "max_output": 262144,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "transcription"
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-transcribe-1"
+        },
+        "context_window": {
+          "before": null,
+          "after": 1048576
+        },
+        "max_output": {
+          "before": null,
+          "after": 262144
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+            "effective_from": null,
+            "service_tier": "Paid",
+            "rates": {
+              "audio_input": "1.25",
+              "text_output": "7.50"
+            },
+            "reported_equivalents": {
+              "audio_input_per_minute": "0.0019",
+              "text_output_per_minute": "0.0013"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:32Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T15:37:47Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Input and output limits are separate. Per-minute figures are examples only. Do not infer a flat minute rate, a text translation output charge or a historical start."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_gemini_transcribe_live_1",
+      "detected_at": "2026-12-15T16:00:32Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-transcribe-live-1",
+        "display_name": "Gemini Transcribe Live 1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "gemini-transcribe-live-1",
+        "model": "Gemini Transcribe Live 1",
+        "provider": "Google",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 32768,
+        "max_output": 8192,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "transcription"
+        ]
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-transcribe-live-1"
+        },
+        "context_window": {
+          "before": null,
+          "after": 32768
+        },
+        "max_output": {
+          "before": null,
+          "after": 8192
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "contract_type": "multimodal",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+            "effective_from": null,
+            "service_tier": "Paid",
+            "rates": {
+              "audio_input": "2.50",
+              "text_output": "15.00"
+            },
+            "reported_equivalents": {
+              "audio_input_per_minute": "0.0038",
+              "text_output_per_minute": "0.0026"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:32Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T15:37:47Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Input and output limits are separate. Per-minute figures are examples only. Do not infer a flat minute rate, a text translation output charge or a historical start."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_verified_glm_5_4",
+      "detected_at": "2026-12-15T16:00:32Z",
+      "provider": "Z.ai",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "glm-5.4",
+        "display_name": "GLM-5.4"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "model_id": "glm-5.4",
+        "model": "GLM-5.4",
+        "provider": "Z.ai",
+        "access": {
+          "official_api": true
+        },
+        "calculator_eligible": false,
+        "context_window": 1000000,
+        "max_output": 128000,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "glm-5.4"
+        },
+        "context_window": {
+          "before": null,
+          "after": 1000000
+        },
+        "max_output": {
+          "before": null,
+          "after": 128000
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "file"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-15",
+            "currency": "USD",
+            "meter": "tokens",
+            "quantity": 1000000,
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "service_tier": "Standard",
+            "periods": [
+              {
+                "effective_from": null,
+                "effective_through": null,
+                "rates": {
+                  "input": "1.4",
+                  "cached_input": "0.26",
+                  "output": "4.4"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-15T16:00:32Z"
+        },
+        {
+          "url": "https://docs.z.ai/guides/overview/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T16:00:32Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "The model card states 1M and 128K. Check exact token boundaries and file support before enabling calculations. Temporary storage promotion is not a permanent zero rate."
         ]
       },
       "review": {

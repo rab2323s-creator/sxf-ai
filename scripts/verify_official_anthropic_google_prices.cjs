@@ -54,21 +54,36 @@ function googleAmount(raw,key,day){
  if(Date.parse(start)-Date.parse(end)!==86400000)return null;
  return day<=end?a[1]:b[1];
 }
+// Current AI Studio Markdown embeds a single HTML table under each tier.
+// Feed only an exact Standard table into the same unit/date checks as the legacy markup.
+function googleStandardTable(section){
+ const tables=[...section.matchAll(/^Standard\s*<table>([\s\S]*?)<\/table>/gm)];
+ if(tables.length!==1)return null;
+ const rows=[];
+ for(const [,row] of tables[0][1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)){
+  const cells=[...row.matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(m=>m[2].trim());
+  if(cells.length!==3||cells.some(cell=>/^\s*(?:---|\* )/m.test(cell)))return null;
+  rows.push(cells.map(cell=>"* "+cell).join("\n"));
+ }
+ return rows.join("\n---\n");
+}
 function parseGoogle(body,day){
  const sections=body.split(/^## /m).slice(1),out=new Map(),seen=new Set();
  if(!body.includes("# Gemini Developer API pricing"))throw Error("Google document title unconfirmed");
  for(const section of sections){
-  const first=section.split("\n")[0],idLines=[...section.matchAll(/`([a-z0-9][a-z0-9.-]*)`/g)];
-  const pre=section.split(/\{% tab title="Standard" %\}|^### Standard\s*$/m)[0];
+  const first=section.split("\n")[0];
+  const pre=section.split(/\{% tab title="Standard" %\}|^(?:### )?Standard\s*$/m)[0];
   const explicit=[...new Set([...pre.matchAll(/`([a-z0-9][a-z0-9.-]*)`/g)].map(m=>m[1]).filter(x=>googleIds.includes(x)))];
   if(explicit.length!==1)continue;
   const id=explicit[0];
-  if(!first.includes('{% id="'+id+'" %}')&&!(id==="gemini-embedding-001"&&first.includes('{% id="gemini-embedding" %}')))continue;
+  const anchor=id==="gemini-embedding-001"?"gemini-embedding":id;
+  if(!first.includes('{% id="'+anchor+'" %}')&&!first.endsWith("{#"+anchor+"}"))continue;
   if(seen.has(id))throw Error("Duplicate Gemini section");seen.add(id);
   const tabs=[...section.matchAll(/\{% tab title="Standard" %\}([\s\S]*?)\{% \/tab %\}/g)];
-  if(tabs.length!==1)continue;
-  const tables=[...tabs[0][1].matchAll(/\{% table %\}([\s\S]*?)\{% \/table %\}/g)];if(tables.length!==1)continue;
-  const chunks=tables[0][1].trim().split(/^\s*---\s*$/m).map(x=>x.trim());
+  const tables=tabs.length===1?[...tabs[0][1].matchAll(/\{% table %\}([\s\S]*?)\{% \/table %\}/g)]:[];
+  const table=tabs.length===0?googleStandardTable(section):tables.length===1?tables[0][1]:null;
+  if(!table)continue;
+  const chunks=table.trim().split(/^\s*---\s*$/m).map(x=>x.trim());
   if(chunks[0].split(/\n/).map(x=>x.trim()).filter(Boolean).join("\n")!=="* Feature\n* Free Tier\n* Paid Tier, per 1M tokens in USD")continue;
   const keys={"Input price":"input","Text input price":"input","Output price (including thinking tokens)":"output","Context caching price":"cached_input"};
   const rates={};let ambiguous=false;

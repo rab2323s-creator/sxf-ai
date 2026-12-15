@@ -81,6 +81,15 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(recovered["state"], "changed")
         self.assertTrue(recovered["pending_change"])
 
+    def test_lifecycle_markdown_and_unexpected_redirect(self):
+        url = "https://aistudio.google.com/docs/deprecations#embedding-models"
+        for host in ("aistudio.google.com", "example.net"):
+            with patch("pricing_integrity_monitor.observe", side_effect=[
+                {"error": "empty shell"}, {"sha256": "b", "resolved_url": "https://" + host + "/docs/deprecations"}
+            ]):
+                result = observe_pricing_document(url)
+                self.assertEqual("sha256" in result, host == "aistudio.google.com")
+
     def test_pending_coverage_excludes_non_current_and_duplicate_identities(self):
         def candidate(model, status="pending", lifecycle=None):
             return {"provider": "Example", "observed_identity": {"provider_native_id": model},

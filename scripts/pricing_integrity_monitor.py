@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from build_reverification_queue import review_interval
+from build_reverification_queue import build_queue, review_interval
 from lifecycle_monitor import validate_sources, lifecycle_report
 from benchmark_monitor import observe_methodology, build_report as benchmark_report
 from aa_intelligence_dashboard import load_review
@@ -71,11 +71,26 @@ def observe(url, *, accept="text/html,text/plain,application/json"):
 
 def observe_pricing_document(url):
     result = observe(url)
-    if "sha256" in result or url not in {GOOGLE_PRICING, "https://ai.google.dev/gemini-api/docs/pricing"}:
+    alternatives = {
+        GOOGLE_PRICING: GOOGLE_PRICING_FALLBACK,
+        "https://ai.google.dev/gemini-api/docs/pricing": GOOGLE_PRICING_FALLBACK,
+        "https://www.byteplus.com/en/product/modelark/pricing":
+            "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+        **{f"https://aistudio.google.com/docs/{doc}": f"https://ai.google.dev/gemini-api/docs/{doc}?frmapp=yes"
+           for doc in ("changelog", "deprecations")},
+    }
+    source = alternatives.get(url.split("#")[0])
+    if "sha256" in result or not source:
         return result
-    fallback = observe(GOOGLE_PRICING_FALLBACK, accept="text/markdown,text/plain,*/*")
+    fallback = observe(source, accept="text/markdown,text/plain,*/*")
     if "sha256" in fallback:
-        return {**fallback, "fallback_source": GOOGLE_PRICING_FALLBACK, "primary_error": result["error"]}
+        final = urlparse(fallback.get("resolved_url", source))
+        allowed = {urlparse(source).hostname}
+        if "ai.google.dev" in allowed:
+            allowed.add("aistudio.google.com")
+        if final.scheme != "https" or final.hostname not in allowed:
+            return {**result, "fallback_error": "Unexpected official documentation redirect"}
+        return {**fallback, "fallback_source": source, "primary_error": result["error"]}
     return {**result, "fallback_error": fallback["error"]}
 
 
@@ -178,11 +193,14 @@ def main():
     parser.add_argument("--previous",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--model", action="append", default=[], help="Limit review to this published model ID. Repeat as needed.")
+    parser.add_argument("--pricing-and-lifecycle-only", action="store_true",
+                        help="Observe all official documents without contacting third-party benchmark sites.")
     parser.add_argument("--queue-only", action="store_true", help="Report review windows and pending coverage without fetching sources.")
     args=parser.parse_args()
     if (args.model or args.queue_only) and args.previous.resolve() == args.output.resolve():
         parser.error("Use a separate output for a targeted or queue-only report.")
-    models=json.loads((ROOT/"data/model-pricing.json").read_text())["models"]
+    catalog=json.loads((ROOT/"data/model-pricing.json").read_text())
+    models=catalog["models"]
     old=json.loads(args.previous.read_text()) if args.previous.exists() else {}
     lifecycle=json.loads((ROOT/"data/model-lifecycle.json").read_text())["transitions"]
     published_ids = {model["model_id"] for model in models}
@@ -205,14 +223,17 @@ def main():
         config = json.loads((ROOT / "data/lifecycle-sources.json").read_text())
         lifecycle_sources = validate_sources(config, {model["provider"] for model in models})
         with ThreadPoolExecutor(max_workers=5) as pool:
-            fetched = pool.map(observe, [source["url"] for source in lifecycle_sources])
+            fetched = pool.map(observe_pricing_document, [source["url"] for source in lifecycle_sources])
             lifecycle_results = {source["id"]: result for source, result in zip(lifecycle_sources, fetched)}
     now=datetime.now(timezone.utc)
-    report={"checked_at":now.isoformat(),"observations":observations,"review_queue":review_queue(models,now.date())}
+    freshness = build_queue({**catalog, "models": models}, now.date())
+    report={"checked_at":now.isoformat(), "catalog_snapshot":catalog["source_verified"],
+            "as_of":freshness["as_of"], "freshness":freshness["summary"],"observations":observations,"review_queue":review_queue(models,now.date())}
     if not args.model and not args.queue_only:
         report["lifecycle"] = lifecycle_report(lifecycle_sources, lifecycle_results, old.get("lifecycle", {}),
                                                models, lifecycle, now.date(), observation_record)
         print("SXF lifecycle source observations:", report["lifecycle"]["summary"])
+    if not (args.model or args.queue_only or args.pricing_and_lifecycle_only):
         evaluations = json.loads((ROOT / "data/model-evaluations.json").read_text())
         review = load_review()
         report["benchmark_methodology"] = benchmark_report(

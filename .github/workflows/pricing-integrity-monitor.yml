@@ -84,7 +84,11 @@ jobs:
           python scripts/test_benchmark_monitor.py
       - name: Observe official pricing and lifecycle documentation
         run: |
-          python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json
+          scope=()
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            scope+=(--pricing-and-lifecycle-only)
+          fi
+          python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json "${scope[@]}"
           mv .pricing-monitor/next.json .pricing-monitor/report.json
       - uses: actions/cache/save@v4
         with:

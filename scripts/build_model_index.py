@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from pricing_rate_review import reviewed_standard_period
@@ -58,11 +58,11 @@ def compact_standard_rate(model: dict, verified: str):
     return {key: rates[key] for key in basis["dimensions"] if key in rates} or None
 
 
-def build_index(catalog: dict) -> dict:
+def build_index(catalog: dict, as_of: date | None = None) -> dict:
     # The compact index keeps source_verified as provenance but selects the
     # effective billing rates for the current UTC date.
     verified = catalog["source_verified"]
-    effective_date = datetime.now(timezone.utc).date().isoformat()
+    effective_date = (as_of or datetime.now(timezone.utc).date()).isoformat()
     models = []
     for model in catalog["models"]:
         row = {
@@ -106,10 +106,11 @@ def rendered(index: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="UTC billing date")
     args = parser.parse_args()
     try:
         catalog = load_json(CATALOG_PATH)
-        expected = rendered(build_index(catalog))
+        expected = rendered(build_index(catalog, args.as_of))
         if args.check:
             actual = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else ""
             if actual != expected:

@@ -10,6 +10,15 @@ CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json
 def table(header,rows):
     return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
 class Test(unittest.TestCase):
+    def test_qwen_regional_card(self):
+        body = "Model Calling ID (model parameter value): qwen3.8-max Model Price China (Beijing) Singapore " + table(
+            ["Billing item", "Price (USD)", "Unit"],
+            [[k, v, "Per million tokens"] for k, v in (("Input","2"),("Output","3"),("Input (cache hit)","0.1"))])
+        self.assertEqual(parse("Alibaba Cloud", Page(body))["qwen3.8-max"]["status"], "conditional_rates_review_required")
+        for bad in (body.replace("million","thousand"), body.replace("cache hit","cache write"), body.replace("3.8","3.7")):
+            with self.assertRaises(ValueError):
+                parse("Alibaba Cloud", Page(bad))
+
     def test_provider_partition(self):
         existing={"OpenAI","Anthropic","Google","xAI","DeepSeek","Mistral AI","Runway","Ideogram","Black Forest Labs","ElevenLabs"}
         self.assertEqual(set(SOURCES),{m["provider"] for m in CATALOG["models"]}-existing)

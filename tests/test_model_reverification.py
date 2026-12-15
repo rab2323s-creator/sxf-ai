@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for deterministic model reverification scheduling."""
 
+from datetime import date, datetime, timedelta, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -13,10 +14,18 @@ spec.loader.exec_module(module)
 
 catalog = json.loads((ROOT / "data/model-pricing.json").read_text(encoding="utf-8"))
 published = json.loads((ROOT / "data/model-reverification.json").read_text(encoding="utf-8"))
-built = module.build_queue(catalog)
+snapshot = date.fromisoformat(catalog["source_verified"])
+anchor = date.fromisoformat(published["as_of"])
+assert snapshot <= anchor <= datetime.now(timezone.utc).date()
+built = module.build_queue(catalog, anchor)
+assert module.build_queue(catalog)["as_of"] == datetime.now(timezone.utc).date().isoformat()
+assert module.build_queue(catalog, snapshot)["as_of"] == catalog["source_verified"]
+due = anchor + timedelta(days=1)
+assert [module.status_for(day, due) for day in (anchor, due, due + timedelta(days=1))] == ["fresh", "due", "overdue"]
+assert module.build_queue(catalog, anchor + timedelta(days=181))["summary"]["overdue"] == len(catalog["models"])
 
 assert built == published, "Published model-reverification.json is stale"
-assert built["as_of"] == catalog["source_verified"]
+assert built["as_of"] == anchor.isoformat()
 assert built["summary"]["total"] == len(catalog["models"])
 assert len(built["items"]) == len({item["model_id"] for item in built["items"]})
 assert {item["model_id"] for item in built["items"]} == {m["model_id"] for m in catalog["models"]}

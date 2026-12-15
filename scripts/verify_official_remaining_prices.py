@@ -134,6 +134,22 @@ def qwen_card(page):
     # context and retain each distinct regional rate set, never assume that
     # the cheapest table is Global or choose a region by row order.
     text=norm(" ".join(page.text))
+    if "Model Calling ID (model parameter value): qwen3.8-max" in text and "Billing item" in text:
+        require("Model Price" in text and "China (Beijing)" in text and "Singapore" in text,
+                "Qwen regional price section missing")
+        groups=[]
+        for table in page.tables:
+            if not table or table[0] != ["Billing item","Price (USD)","Unit"]:
+                continue
+            rates={}
+            for label,key in (("Input","input"),("Output","output"),("Input (cache hit)","cached_input")):
+                row=only([r for r in table[1:] if len(r)==3 and r[0]==label],"Ambiguous regional rate")
+                require(row[2]=="Per million tokens","Qwen unit changed")
+                rates[key]=decimal(row[1],r"(\d+(?:\.\d+)?)")
+            if rates not in groups: groups.append(rates)
+        require(bool(groups),"No complete Qwen price table")
+        return {"qwen3.8-max":evidence("Regional list prices only. No promotional or Global scope inferred.",
+                {"distinct_regional_rate_sets":groups},status="conditional_rates_review_required")}
     require(re.search(r"\bqwen3\.8-max\b",text,re.I) is not None and "Scope: Global" in text,"Qwen identity/Global scope not confirmed")
     header=["Billing Item","Price (USD)","Unit"]
     groups=[]
@@ -249,7 +265,7 @@ def cohere_policy(page):
 def parse(provider,page):
     text=norm(" ".join(page.text))
     out={}
-    if provider=="Alibaba Cloud" and "Billing Item" in text:
+    if provider=="Alibaba Cloud" and ("Billing Item" in text or "Billing item" in text):
         return qwen_card(page)
     if provider=="Moonshot AI" and "Kimi K3: Open Frontier Intelligence" in text:
         pattern=r"select\s+`?kimi-k3`?\s*\.\s+Pricing is \$(\d+(?:\.\d+)?)/MTok for cache-hit input, \$(\d+(?:\.\d+)?)/MTok for cache-miss input, and \$(\d+(?:\.\d+)?)/MTok for output\."
@@ -425,6 +441,11 @@ def browser_observe(provider,url):
             page.route("**/*",guard)
             response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
             require(response and response.ok and allowed_url(provider,page.url),"Unexpected browser source response")
+            if provider=="MiniMax":
+                # M3 moved into a collapsed legacy section. Never select the newer Flash model.
+                legacy=page.get_by_text("Legacy Models",exact=True)
+                if legacy.count() and not page.get_by_text("MiniMax-M3",exact=True).first.is_visible():
+                    legacy.first.click(timeout=4000)
             end=time.monotonic()+15
             previous=None
             stable_since=None
@@ -464,7 +485,7 @@ def observe(catalog,provider,url,now):
             page=Page(raw.decode("utf-8"))
             observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
         except Exception as exc:
-            if provider not in ("Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
+            if provider not in ("Alibaba Cloud","Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
                 raise
             report["static_error"]=str(exc)[:220]
             # Do not bypass a rejected redirect. Browser navigation is also

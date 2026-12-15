@@ -18,3 +18,7 @@ assert.throws(()=>parseStandard(fixture.replace("gpt-6-luna |","gpt-6.1-sol |"))
 assert.throws(()=>parseStandard(fixture.replace("$0.125","USD 0.125")));
 const before=JSON.stringify(catalog);run(fixture);assert.equal(JSON.stringify(catalog),before);
 console.log("PASS: official Standard pricing evidence, exact IDs, units, context, duplicates, unknown rates and read-only isolation");
+const fast = fixture.replace("Batch\n### Batch pricing data",
+  '<a id="background-completion-windows"></a>\nSee [eligible background requests].\nFast\n### Fast pricing data');
+assert.deepEqual(run(fast), run(fixture));
+assert.throws(() => parseStandard(fast.replace("See ", "| Unexpected | ")));

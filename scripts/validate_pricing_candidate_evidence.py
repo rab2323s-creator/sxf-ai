@@ -52,6 +52,11 @@ def validate_regional_observation(candidate, observation):
 
 
 MULTIMODAL_CONTRACTS = {
+    "gemini-4-live-translate": ("Paid", {"audio_input", "audio_output"},
+                                {"audio_input_per_minute", "audio_output_per_minute"}),
+    **{model_id: ("Paid", {"audio_input", "text_output"},
+                  {"audio_input_per_minute", "text_output_per_minute"})
+       for model_id in ("gemini-transcribe-1", "gemini-transcribe-live-1")},
     "gemini-4-live": ("Paid", {"text_input", "audio_input", "image_video_input", "text_output", "audio_output"},
                       {"audio_input_per_minute", "audio_output_per_minute"}),
     "gemini-nano-banana-3": ("Standard", {"text_image_video_input", "text_thinking_output", "image_output"},
@@ -124,7 +129,10 @@ def validate_observations(queue,registry):
         check(current==1,label+": ambiguous observed rate")
         bands = o.get("context_bands_by_service_tier")
         if bands is not None:
-            check(set(bands) == {"Standard", "Batch", "Flex", "Fast"}, label + ": incomplete service tiers")
+            expected = {"Standard", "Batch", "Fast"}
+            if c["observed_identity"]["provider_native_id"] != "gpt-6.3-astra":
+                expected.add("Flex")
+            check(set(bands) == expected, label + ": incomplete service tiers")
             check(len(periods) == 1 and bands["Standard"]["short_context"] == periods[0]["rates"],
                   label + ": inconsistent short-context Standard prices")
             dimensions = {"input", "output", "cached_input", "cache_write_30m", "cache_write_12h"}

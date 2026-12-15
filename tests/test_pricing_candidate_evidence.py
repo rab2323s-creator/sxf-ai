@@ -40,3 +40,19 @@ except ValueError:
 else:
     raise AssertionError("Invalid media rate accepted")
 print("PASS: verified candidate membership, effective dates, multimodal prices, nonfinite/negative amounts and overlap rejection")
+
+# A new Standard row cannot validate a missing or malformed long-context tier.
+for key in ("gpt-6.3-astra", "gpt-6.1-terra"):
+    bad = copy.deepcopy(queue)
+    item = next(c for c in bad["candidates"] if c["observed_identity"]["provider_native_id"] == key)
+    del item["diff"]["pricing"]["after"]["context_bands_by_service_tier"]["Fast"]["long_context"]["output"]
+    try:
+        validate_observations(bad, registry)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Incomplete context-specific Fast rates accepted")
+for key in ("gemini-transcribe-1", "gemini-transcribe-live-1", "gemini-4-live-translate"):
+    pricing = byid[key]["diff"]["pricing"]["after"]
+    assert pricing["effective_from"] is None and pricing["meter"] == "tokens"
+    assert "audio_input" in pricing["rates"] and "audio_input_per_minute" in pricing["reported_equivalents"]

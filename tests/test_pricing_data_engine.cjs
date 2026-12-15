@@ -79,3 +79,8 @@ const shield=publicDiscovery.discovery.find(r=>r.document_id_hint==="shieldstral
 assert.equal(shield?.disposition,"identity_review");
 assert.deepEqual(shield.identity.possible_duplicates,["shieldstral-1.0"]);
 console.log("PASS: verified public model index shapes, third-party exclusion, identity deduplication and review-only document hints");
+assert.deepEqual(documentHints([
+  "- [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt)",
+  "- [Other vendor](/llms/models/deepseek-v4-pro/llms.txt)",
+  "- [Untrusted](https://other.invalid/llms/models/mistral-false/llms.txt)"
+].join("\n"),mi).map(row=>row.id),["mistral-medium-3-5-26-04"]);
