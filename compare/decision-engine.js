@@ -48,18 +48,32 @@
   }
 
   function pricing(model, task, date) {
-    if (!task?.ok || !model || model.pricing_basis?.meter !== "tokens" ||
-        model.pricing_status !== "official-paid" || model.calculator_eligible !== true) {
+    const policy = sharedPolicy();
+    if (!task?.ok || !policy.canQuoteTokens(model) || model.limited_access) {
       return {available: false, reason: "No directly comparable official Standard token pricing."};
     }
-    const quote = sharedPolicy().tokenQuote(model, {
-      date, input: task.input, cached: task.cached, output: task.output
+    // Compare has no region selector. Accept only one explicit Global Standard
+    // endpoint, with both limits documented. Never pick among regional contracts.
+    let scope;
+    if (!model.calculator_eligible) {
+      const groups = policy.endpointGroups(model, date);
+      const tier = model.pricing?.tiered;
+      if (!tier || model.pricing.regional || date < tier.verified_at ||
+          !Number.isFinite(model.context_window) || !Number.isFinite(model.max_output) ||
+          groups.length !== 1 || groups[0].scope !== "Global" ||
+          groups[0].regions.length !== 1 || groups[0].regions[0] !== "Global Standard API") {
+        return {available: false, reason: "No single comparable Global Standard workload contract."};
+      }
+      scope = groups[0].scope;
+    }
+    const quote = policy.tokenQuote(model, {
+      date, input: task.input, cached: task.cached, output: task.output, scope
     });
     if (!quote.ok) return {available: false, reason: quote.message};
     return {available: true, total: quote.total, monthly: quote.total * task.requests,
       long: quote.long, reviewRequired: quote.reviewRequired,
       breakdown: {input: quote.inputCost, cached: quote.cachedCost, output: quote.outputCost},
-      notes: quote.label};
+      rates: quote.rates, snapshot: quote.snapshot, notes: quote.label};
   }
 
   function capacityWarnings(model, task) {

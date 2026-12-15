@@ -32,7 +32,7 @@ FIXED = (
     "api/v1/models.json", "data/model-pricing.json", "data/model-index.json",
     "data/model-history.json", "data/model-evaluations.json", "data/model-comparisons.json",
     "data/local-llm-catalog.json", "data/news.json", "sitemap.xml", "robots.txt",
-    "models/explorer.js", "models/pricing/pricing.js", "compare/compare.js",
+    "models/explorer.js", "models/pricing/pricing.js", "compare/compare.js", "compare/decision-engine.js",
     "tools/ai-model-cost-calculator/calculator.js", "assets/pricing-policy.js",
     "assets/project-economics.js", "assets/pricing-media.js", "styles.css", "app.js",
     "data/model-lifecycle.json", "data/model-reverification.json", "models/explorer-v2.css",

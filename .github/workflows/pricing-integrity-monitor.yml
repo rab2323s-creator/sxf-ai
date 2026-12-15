@@ -43,7 +43,7 @@ jobs:
   monitor:
     # Match the existing successful Playwright browser QA runner.
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,8 +87,11 @@ jobs:
         # for the other providers even if the browser installation fails.
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          python -m pip install --retries 3 --timeout 45 playwright==1.56.0
+          if ! timeout --kill-after=30s 5m python -m playwright install --with-deps chromium; then
+            echo "::warning::Chromium installation failed or timed out. Retrying once."
+            timeout --kill-after=30s 5m python -m playwright install --with-deps chromium
+          fi
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           with sync_playwright() as pw:

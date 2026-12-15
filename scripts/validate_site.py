@@ -1153,8 +1153,10 @@ def validate_compare_contracts_and_model_histories():
     ):
         if marker_text not in hub_html:
             fail(f"compare hub missing v2 marker: {marker_text}")
-    if "effectiveRates" not in compare_js_text or "modelCost" not in compare_js_text:
-        fail("compare builder must apply catalog pricing rules")
+    engine_text = (ROOT / "compare/decision-engine.js").read_text(encoding="utf-8")
+    if (not all(f"engine.pricing({side}, task, utcToday())" in compare_js_text for side in ("left", "right"))
+            or "policy.tokenQuote(model," not in engine_text or "policy.endpointGroups(model, date)" not in engine_text):
+        fail("compare builder must apply the shared pricing policy to both models and resolve documented scopes")
     if "best model" in compare_js_text.lower():
         fail("compare builder must not manufacture a universal best-model claim")
 
