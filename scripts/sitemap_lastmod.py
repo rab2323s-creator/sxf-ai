@@ -121,6 +121,11 @@ def content_fingerprint(root: Path, url: str, base_url: str) -> str:
         *parsed.parts,
     ]
     route = urlsplit(url).path
+    if route.startswith("/compare/"):
+        # A partial catalog refresh can move the global snapshot without
+        # changing either model. Keep model dates, history and facts significant.
+        parts = [re.sub(r"^Catalog \d{4}-\d{2}-\d{2} · History ", "Catalog · History ", part)
+                 for part in parts]
     for name in DYNAMIC_DATA.get(route, ()):
         file = root / "data" / name
         if not file.is_file():

@@ -61,10 +61,10 @@ def main():
     assert html.index('href="/providers/a-and-co/"') < html.index('href="/providers/zeta-labs/"')
     assert '<strong>A &amp; Co</strong>' in html
     assert '<strong>Zeta &quot;Labs&quot;</strong>' in html
-    assert '2 tracked models · 1 calculator-priced · verified 2026-10-07' in html
-    assert '1 tracked model · 0 calculator-priced · verified 2026-10-01' in html
+    assert '2 tracked models · 1 calculator-priced · latest model check 2026-10-07' in html
+    assert '1 tracked model · 0 calculator-priced · latest model check 2026-10-01' in html
     assert '<strong>3</strong><span>tracked models</span>' in html
-    assert '<strong>2026-10-08</strong><span>catalog verified</span>' in html
+    assert '<strong>2026-10-08</strong><span>catalog snapshot</span>' in html
     assert calls == ["a-1", "a-2", "zeta-1"], "Paid pricing callback order changed"
     assert catalog == unchanged, "Directory generation mutated catalog"
 

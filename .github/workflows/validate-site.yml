@@ -385,6 +385,8 @@ jobs:
           name: alibaba-browser-screenshots
           path: alibaba-browser-screenshots/*.png
           if-no-files-found: ignore
+      - name: Check Model Explorer filters, fallback and mobile accessibility
+        run: python tests/test_model_explorer_browser.py
       - name: Prepare the AI Project Cost Calculator pre-release snapshot
         if: github.event_name == 'pull_request'
         env:

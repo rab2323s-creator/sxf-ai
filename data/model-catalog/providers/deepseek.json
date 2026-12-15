@@ -41,6 +41,7 @@
         "https://api-docs.deepseek.com/updates/"
       ],
       "notes": [
+        "On December 14, 2026, DeepSeek updated the existing deepseek-flash endpoint to DeepSeek-V4.1-Flash-1214. The provider continues to accept the two legacy identifiers and bills their requests at Flash rates.",
         "DeepSeek publishes time-variable peak and off-peak USD token rates rather than one fixed Standard rate.",
         "Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays; all other times are off-peak.",
         "The model is excluded from the SXF fixed-rate calculator until time-variable pricing is represented explicitly in calculator UX.",
@@ -65,19 +66,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
-          "modalities": "https://api-docs.deepseek.com/api/list-models/",
+          "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/api/list-models/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",
@@ -96,7 +97,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "pricing_basis": {
         "meter": "tokens",
@@ -168,19 +170,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
           "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/updates/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",

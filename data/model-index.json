@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
-  "source_verified": "2026-12-08",
+  "source_verified": "2026-12-15",
   "model_count": 113,
   "provider_count": 21,
   "models": [
@@ -626,7 +626,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "access": {
         "official_api": true,
@@ -642,7 +643,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {
@@ -1379,7 +1380,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {
@@ -1872,7 +1873,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-11-26",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {
@@ -3192,7 +3193,7 @@
         "meter": "tokens",
         "display_unit": "per million tokens, <=200K or >200K prompt tier"
       },
-      "verified_at": "2026-11-26",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {

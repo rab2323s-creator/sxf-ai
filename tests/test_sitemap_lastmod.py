@@ -61,6 +61,14 @@ def main():
         sitemap.write_text(xml(again), encoding="utf-8")
         validate_sitemap_state(sitemap, BASE)
 
+        comparison = root / "compare" / "example" / "index.html"
+        comparison.parent.mkdir(parents=True)
+        def comparison_hash(snapshot, rate):
+            comparison.write_text(page(f"<span>Catalog {snapshot} · History 2026-10-01</span><p>{rate}</p>"))
+            return content_fingerprint(root, BASE + "/compare/example/", BASE)
+        assert comparison_hash("2026-10-01", "$4") == comparison_hash("2026-10-08", "$4")
+        assert comparison_hash("2026-10-01", "$4") != comparison_hash("2026-10-08", "$8")
+
         # A visible factual change bumps the date, and then remains stable.
         target.write_text(page("A corrected and expanded explanation"), encoding="utf-8")
         corrected = synchronize_lastmod(again, sitemap, BASE, today="2026-10-12")

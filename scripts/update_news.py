@@ -1852,8 +1852,11 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
         for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h", "output"):
-            if key in rates and key in multipliers:
-                rates[key] = rates[key] * multipliers[key]
+            if key in rates:
+                if key in multipliers and rates[key] is not None:
+                    rates[key] *= multipliers[key]
+                else:
+                    rates.pop(key)
         rates["long_context_applied"] = True
     else:
         rates["long_context_applied"] = False
@@ -4014,6 +4017,11 @@ def tracked_models_html(items):
     return "".join(cards)
 
 def model_explorer_html():
+    from build_model_index import build_index, rendered
+    day = datetime.now(timezone.utc).date()
+    # The full response digest also detects partial or mixed CDN deployments
+    # where a price or capability changed without changing the model count.
+    checksum = hashlib.sha256(rendered(build_index(MODEL_PRICING_CATALOG, day)).encode()).hexdigest()
     verified = MODEL_PRICING_CATALOG["source_verified"]
     models = MODEL_PRICING_CATALOG["models"]
     providers = sorted({model["provider"] for model in models})
@@ -4026,19 +4034,20 @@ def model_explorer_html():
         pricing_status = model_pricing_status(model)
         basis = model.get("pricing_basis", {})
         meter = basis.get("meter")
-        period = catalog_period_for_date(model)
+        period = catalog_period_for_date(model, day)
         capabilities = model.get("capabilities", [])
         search = " ".join([
-            model["model"], model["model_id"], model["provider"],
+            model["model"], model["model_id"], model["provider"], " ".join(model.get("aliases", [])),
             model.get("family", ""), model.get("positioning", ""),
             " ".join(modalities), " ".join(capabilities), pricing_status, str(meter or ""),
         ]).lower()
 
         input_value = float("inf")
         output_value = float("inf")
-        input_label = "Not published"
-        cached_label = "—"
-        output_label = "—"
+        blocked = {item["dimension"] for item in active_rate_reviews(model, day)}
+        input_label = "Review required" if blocked & {"input", *basis.get("dimensions", [])[:1]} else "Not published"
+        cached_label = "Review required" if "cached_input" in blocked else "—"
+        output_label = "Review required" if "output" in blocked else "—"
 
         if pricing_status == "official-paid" and period:
             if meter == "tokens":
@@ -4069,6 +4078,8 @@ def model_explorer_html():
             input_label = regional
             cached_label = output_label = "—"
 
+        if meter != "tokens" or basis.get("quantity") != 1_000_000 or not model.get("calculator_eligible"):
+            input_value = output_value = float("inf")
         context = model.get("context_window")
         context_value = "" if context is None else str(int(context))
         context_label = "Not published" if context is None else f"{int(context):,}<small>tokens</small>"
@@ -4100,11 +4111,12 @@ def model_explorer_html():
         for provider in providers
     ]
 
-    return f'''<section class="model-explorer shell" data-model-explorer aria-labelledby="model-explorer-title">
+    return f'''<section class="model-explorer shell" data-model-explorer data-index-sha256="{checksum}" aria-labelledby="model-explorer-title">
       <div class="model-explorer-head">
         <div><p class="eyebrow">SXF MODEL DATABASE</p><h2 id="model-explorer-title">Compare verified model economics and limits.</h2><p>One normalized view of provider-published Standard pricing, native billing units, context windows and output limits.</p></div>
-        <div class="model-verification-badge"><span>PRIMARY-SOURCE VERIFIED</span><strong>{escape(verified)}</strong><small>{len(models)} models · {len(providers)} providers</small></div>
+        <div class="model-verification-badge"><span>CATALOG SNAPSHOT</span><strong>{escape(verified)}</strong><small>{len(models)} models · {len(providers)} providers</small></div>
       </div>
+      <p class="model-review-summary">PRIMARY-SOURCE VERIFIED · Each row shows its own verification date. <span id="modelReviewSummary" role="status"></span></p>
       <div class="model-explorer-toolbar">
         <label class="model-search"><span class="sr-only">Search model database</span><input id="modelExplorerSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
         <div class="model-provider-filters" aria-label="Filter models by provider">{"".join(provider_buttons)}</div>
@@ -6098,13 +6110,8 @@ def generic_provider_page_html(provider, items):
         basis = model.get("pricing_basis", {})
         meter = basis.get("meter")
         display_unit = basis.get("display_unit", "")
-        schedule = model.get("pricing", {}).get("standard", [])
-        period = next((
-            candidate for candidate in schedule
-            if MODEL_PRICING_CATALOG["source_verified"] >= candidate["start"]
-            and (not candidate.get("end") or MODEL_PRICING_CATALOG["source_verified"] <= candidate["end"])
-        ), None)
-        pricing = pricing_status
+        period = catalog_period_for_date(model)
+        pricing = "Review required" if pricing_status == "official-paid" else pricing_status
         if pricing_status == "official-paid" and period:
             if meter == "tokens":
                 parts = []
@@ -6112,8 +6119,8 @@ def generic_provider_page_html(provider, items):
                     parts.append(f'{catalog_price_label(period["input"])} input')
                 if period.get("output") is not None:
                     parts.append(f'{catalog_price_label(period["output"])} output')
-                pricing = " · ".join(parts)
-                if pricing and display_unit:
+                pricing = " · ".join(parts) if parts else "Review required"
+                if parts and display_unit:
                     pricing += f" {display_unit}"
             else:
                 dimensions = basis.get("dimensions", [])
@@ -11478,7 +11485,7 @@ def model_pricing_page_html():
           <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>Pricing</span></nav>
           <div class="pricing-hero-grid">
             <div>
-              <p class="eyebrow">MODEL ECONOMICS / PRIMARY-SOURCE VERIFIED {escape(verified)}</p>
+              <p class="eyebrow">CATALOG SNAPSHOT {escape(verified)} · PRIMARY-SOURCE VERIFIED DATES VARY BY MODEL</p>
               <h1>AI Model Pricing &amp; API Cost Comparison</h1>
             </div>
             <div class="pricing-hero-copy">

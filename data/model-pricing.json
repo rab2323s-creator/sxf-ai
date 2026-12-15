@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-08",
+  "source_verified": "2026-12-15",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -2470,6 +2470,7 @@
         "https://api-docs.deepseek.com/updates/"
       ],
       "notes": [
+        "On December 14, 2026, DeepSeek updated the existing deepseek-flash endpoint to DeepSeek-V4.1-Flash-1214. The provider continues to accept the two legacy identifiers and bills their requests at Flash rates.",
         "DeepSeek publishes time-variable peak and off-peak USD token rates rather than one fixed Standard rate.",
         "Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays; all other times are off-peak.",
         "The model is excluded from the SXF fixed-rate calculator until time-variable pricing is represented explicitly in calculator UX.",
@@ -2494,19 +2495,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
-          "modalities": "https://api-docs.deepseek.com/api/list-models/",
+          "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/api/list-models/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",
@@ -2525,7 +2526,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "pricing_basis": {
         "meter": "tokens",
@@ -4761,19 +4763,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
           "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/updates/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",
@@ -6402,7 +6404,8 @@
       "official_sources": [
         "https://docs.mistral.ai/models/shieldstral-1-0",
         "https://docs.mistral.ai/models",
-        "https://docs.mistral.ai/inference/pricing"
+        "https://docs.mistral.ai/inference/pricing",
+        "https://huggingface.co/mistralai/Shieldstral-1.0-3B"
       ],
       "notes": [
         "Public Preview model released August 4, 2026 under Apache 2.0.",
@@ -6411,7 +6414,7 @@
       ],
       "pricing": {},
       "provenance": {
-        "verified_at": "2026-11-26",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://docs.mistral.ai/models/shieldstral-1-0",
@@ -10368,7 +10371,7 @@
         "https://ai.google.dev/gemini-api/docs/deprecations"
       ],
       "provenance": {
-        "verified_at": "2026-11-26",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
