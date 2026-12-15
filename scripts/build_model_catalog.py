@@ -181,10 +181,15 @@ def validate_media_billing(model: dict, label: str) -> None:
     if "media_billing" not in model:
         return
     billing = model["media_billing"]
-    require(isinstance(billing, dict) and set(billing) == {"observed_at", "source_url", "dimensions"},
+    fields = {"observed_at", "source_url", "dimensions"}
+    require(isinstance(billing, dict) and set(billing) in (fields, fields | {"region"}),
             f"{label}: invalid observed media billing record")
     require(model["pricing_status"] == "official-paid" and billing["source_url"] in model["official_sources"],
             f"{label}: media billing requires an official paid source")
+    if "region" in billing:
+        require(model["provider"] == "Amazon" and billing["region"] == "us-east-1" and
+                re.fullmatch(r"https://pricing\.us-east-1\.amazonaws\.com/offers/v1\.0/aws/AmazonBedrock/[0-9]{14}/us-east-1/index\.json", billing["source_url"]),
+                f"{label}: region must match a versioned AWS US East price list")
     observed = billing["observed_at"]
     try:
         valid_date = isinstance(observed, str) and date.fromisoformat(observed).isoformat() == observed

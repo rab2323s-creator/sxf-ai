@@ -70,35 +70,9 @@
 
   const rate = value => window.SXFPricing.formatRate(value);
 
-  const isTokenCalculatorModel = model =>
-    model?.pricing_basis?.meter === "tokens" &&
-    model?.pricing_status === "official-paid" &&
-    model?.calculator_eligible === true;
-
-  const pricingQuantity = model => Number(model?.pricing_basis?.quantity || 1_000_000);
   const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
 
   const {utcToday, periodForDate, reviewWarning} = window.SXFPricing;
-  const effectiveRates = (model, totalInput) => {
-    if (!isTokenCalculatorModel(model)) return null;
-    return window.SXFPricing.effectiveRates(model, utcToday(), totalInput);
-  };
-
-  const modelCost = (model, input, cached, output) => {
-    const effective = effectiveRates(model, input + cached);
-    if (!effective) return null;
-    const r = effective.rates;
-    const quantity = pricingQuantity(model);
-    if (!Number.isFinite(r.input) || !Number.isFinite(r.output) || (cached > 0 && !Number.isFinite(r.cached_input))) return null;
-    const cachedRate = r.cached_input ?? 0;
-    return {
-      total: input / quantity * r.input +
-        cached / quantity * cachedRate +
-        output / quantity * r.output,
-      effective
-    };
-  };
-
   const contextLabel = model => {
     if (!Number.isFinite(Number(model.context_window)) || model.context_window == null) return "Not published";
     return Number(model.context_window).toLocaleString() + " tokens";
@@ -110,8 +84,8 @@
     return Number(model.max_output).toLocaleString() + " tokens";
   };
 
-  const pricingLabel = model => {
-    const p = periodForDate(model, utcToday());
+  const pricingLabel = (model, cost) => {
+    const p = cost?.rates || periodForDate(model, utcToday());
     if (!p) return model.pricing_status || "not-published";
     const basis = model.pricing_basis || {};
     if (basis.meter !== "tokens") {
@@ -123,9 +97,9 @@
       return parts.length ? parts.join(" · ") + " " + (basis.display_unit || "") : (model.pricing_status || "not-published");
     }
     const parts = [];
-    if (Number.isFinite(Number(p.input))) parts.push(rate(p.input) + " input");
-    if (Number.isFinite(Number(p.cached_input))) parts.push(rate(p.cached_input) + " cached");
-    if (Number.isFinite(Number(p.output))) parts.push(rate(p.output) + " output");
+    if (Number.isFinite(p.input)) parts.push(rate(p.input) + " input");
+    if (Number.isFinite(p.cached_input)) parts.push(rate(p.cached_input) + " cached");
+    if (Number.isFinite(p.output)) parts.push(rate(p.output) + " output");
     return parts.length ? parts.join(" · ") + " " + pricingDisplayUnit(model) : (model.pricing_status || "not-published");
   };
 
@@ -138,7 +112,7 @@
 
   const card = (model, cost) => {
     const inputs = (model.modalities?.input || []).join(" + ") || "Not published";
-    const longLabel = cost?.long ? "Long-context pricing active" : "Standard pricing";
+    const longLabel = cost?.snapshot ? esc(cost.notes) : cost?.long ? "Long-context pricing active" : "Standard pricing";
     return `<article class="compare-builder-model">
       <div class="compare-builder-model-meta"><span>${model.provider}</span><small>${model.pricing_status}</small></div>
       <h3>${model.model}</h3>
@@ -147,7 +121,7 @@
         <div><dt>Max output</dt><dd>${outputLabel(model)}</dd></div>
         <div><dt>Inputs</dt><dd>${inputs}</dd></div>
         <div><dt>Reasoning</dt><dd>${reasoningLabel(model)}</dd></div>
-        <div><dt>Pricing</dt><dd>${pricingLabel(model)}</dd></div>
+        <div><dt>Pricing</dt><dd>${pricingLabel(model,cost)}</dd></div>
         <div><dt>Workload cost</dt><dd>${cost ? money(cost.total) : "Not directly comparable"}</dd></div>
       </dl>
       <p class="compare-builder-rate-note">${cost?.reviewRequired ? reviewWarning : cost ? longLabel : "Excluded from direct paid-token arithmetic"}</p>

@@ -16,7 +16,13 @@ const modelProfiles = new Map([
 
 export function nativeProfile(model) {
   // A new or changed billing contract needs an explicit compatibility review.
-  return modelProfiles.get(model.model_id) || null;
+  const profile = modelProfiles.get(model.model_id);
+  if (!profile) return null;
+  const [meter, dimension] = profile === "ocr-pages" ? ["pages", "page"] :
+    profile === "ideogram-turbo" ? ["images", "image"] : ["minutes", "minute"];
+  const basis = model.pricing_basis;
+  return basis?.meter === meter && basis.dimensions?.length === 1 && basis.dimensions[0] === dimension &&
+    !model.pricing?.regional?.native_unit ? profile : null;
 }
 
 export function comparisonKey(model, rate, workload) {

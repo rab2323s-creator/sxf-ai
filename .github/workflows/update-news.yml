@@ -162,8 +162,12 @@ jobs:
           python tests/test_ai_auto_enrichment.py
       - name: Handle missing context sizes in generated evaluation explorer
         run: python scripts/patch_nullable_evaluation_context.py
-      - name: Refresh effective-date model price index
-        run: python scripts/build_model_index.py
+      - name: Refresh UTC rates and review deadlines from the approved catalog
+        run: |
+          python scripts/build_model_catalog.py --check
+          python scripts/build_model_index.py
+          python scripts/build_reverification_queue.py
+          python tests/test_model_reverification.py
       - name: North Small Translate source, schema and regeneration contract
         run: |
           python tests/test_north_small_translate_page.py
@@ -199,8 +203,9 @@ jobs:
           python scripts/ensure_model_evaluation_sections.py --check
       - name: Prepare AI enrichment candidates
         run: python scripts/prepare_ai_enrichment.py
+      # Repository pushes and pull requests must never consume inference credits.
       - name: Run guarded hot-news AI enrichment
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"

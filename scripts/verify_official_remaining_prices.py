@@ -88,9 +88,10 @@ def fetch_vendor(provider,url):
     if not allowed_url(provider,url):
         raise ValueError("Unapproved source URL")
     redirect=VendorRedirect(provider)
-    with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":"text/html"}),timeout=25) as response:
+    accept="text/markdown" if provider=="Deepgram" else "text/html"
+    with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":accept}),timeout=25) as response:
         final=response.geturl()
-        if not allowed_url(provider,final) or response.headers.get_content_type()!="text/html":
+        if not allowed_url(provider,final) or response.headers.get_content_type()!=accept:
             raise ValueError("Unexpected source response")
         raw=response.read(8*1024*1024+1)
         if len(raw)>8*1024*1024:
@@ -134,6 +135,22 @@ def qwen_card(page):
     # context and retain each distinct regional rate set, never assume that
     # the cheapest table is Global or choose a region by row order.
     text=norm(" ".join(page.text))
+    if "Model Calling ID (model parameter value): qwen3.8-max" in text and "Billing item" in text:
+        require("Model Price" in text and "China (Beijing)" in text and "Singapore" in text,
+                "Qwen regional price section missing")
+        groups=[]
+        for table in page.tables:
+            if not table or table[0] != ["Billing item","Price (USD)","Unit"]:
+                continue
+            rates={}
+            for label,key in (("Input","input"),("Output","output"),("Input (cache hit)","cached_input")):
+                row=only([r for r in table[1:] if len(r)==3 and r[0]==label],"Ambiguous regional rate")
+                require(row[2]=="Per million tokens","Qwen unit changed")
+                rates[key]=decimal(row[1],r"(\d+(?:\.\d+)?)")
+            if rates not in groups: groups.append(rates)
+        require(bool(groups),"No complete Qwen price table")
+        return {"qwen3.8-max":evidence("Regional list prices only. No promotional or Global scope inferred.",
+                {"distinct_regional_rate_sets":groups},status="conditional_rates_review_required")}
     require(re.search(r"\bqwen3\.8-max\b",text,re.I) is not None and "Scope: Global" in text,"Qwen identity/Global scope not confirmed")
     header=["Billing Item","Price (USD)","Unit"]
     groups=[]
@@ -156,6 +173,28 @@ def kimi_card(page):
     row=only(rows(page,header,"kimi-k3"),"Kimi K3 exact row missing or duplicated")
     require(row[1]=="1M tokens","Kimi unit mismatch")
     return {"kimi-k3":evidence("Official K3 API pricing guide; cache-write/storage policy and effective date need review",{"cached_input":decimal(row[2]),"input":decimal(row[3]),"output":decimal(row[4])},status="new_observation_review_required")}
+
+def deepgram_markdown(text):
+    """Match the exact mode and PAYG column even when the vendor changes tab order."""
+    section=only(re.findall(r"^#### Speech-to-text(?: \(Promo pricing\))?\s*$(.*?)(?=^#{1,4} |\Z)",text,re.M|re.S),
+                 "Speech-to-text price section missing or ambiguous")
+    out={}
+    for mode,label,mid in (("Pre-recorded","Nova-3 Monolingual","nova-3"),
+                           ("Streaming","Flux STT English","flux-general-en")):
+        table=only(re.findall(r"^##### "+mode+r"\s*$(.*?)(?=^##### |\Z)",section,re.M|re.S),
+                   "Missing or ambiguous speech mode")
+        rows=[[norm(v) for v in line.strip("|").split("|")] for line in table.splitlines() if line.startswith("|")]
+        require(rows and rows[0]==["API","Pay as you go","Growth","Enterprise"],"Unexpected speech price header")
+        row=only([r for r in rows if len(r)==4 and r[0]==label],"Ambiguous speech row")
+        match=re.fullmatch(r"\$(\d+(?:\.\d+)?)(?: \(was \$(\d+(?:\.\d+)?)\))? / min",row[1])
+        require(match is not None,"USD per minute scope unconfirmed")
+        fields={"minute":Decimal(match[1])}
+        if match[2]:
+            fields["previous_minute"]=Decimal(match[2])
+        out[mid]=evidence(mode+" "+label+" pay-as-you-go USD per audio minute. Promotion dates require review.",
+                          fields,status="conditional_rates_review_required")
+    return out
+
 
 def deepgram_rates(page):
     text=norm(" ".join(page.text))
@@ -249,7 +288,7 @@ def cohere_policy(page):
 def parse(provider,page):
     text=norm(" ".join(page.text))
     out={}
-    if provider=="Alibaba Cloud" and "Billing Item" in text:
+    if provider=="Alibaba Cloud" and ("Billing Item" in text or "Billing item" in text):
         return qwen_card(page)
     if provider=="Moonshot AI" and "Kimi K3: Open Frontier Intelligence" in text:
         pattern=r"select\s+`?kimi-k3`?\s*\.\s+Pricing is \$(\d+(?:\.\d+)?)/MTok for cache-hit input, \$(\d+(?:\.\d+)?)/MTok for cache-miss input, and \$(\d+(?:\.\d+)?)/MTok for output\."
@@ -384,6 +423,24 @@ def compare(catalog,provider,observed,day):
         if len(periods)==1:
             p=periods[0]
             row["catalog_reference"]={k:p.get("rates",{}).get(k,p.get(k)) for k in m["pricing_basis"]["dimensions"] if k in p or k in p.get("rates",{})}
+        # GLM-5.3 is a single observed global token band. Keep promotional storage
+        # and the raw observation separate from these three comparable dimensions.
+        if provider == "Z.ai" and mid == "glm-5.3":
+            snapshot = m["pricing"].get("tiered", {})
+            scopes = snapshot.get("scopes", [])
+            bands = scopes[0].get("tiers", []) if len(scopes)==1 and scopes[0]["scope"]=="Global" else []
+            basis = m["pricing_basis"]
+            if (m["pricing_status"]=="official-paid" and basis["meter"]=="tokens" and basis["quantity"]==1000000
+                    and snapshot.get("source_url")==SOURCES[provider]+".md" and snapshot["verified_at"]<=day
+                    and len(bands)==1 and bands[0]["min_input_tokens"]==1 and bands[0]["max_input_tokens"] is None
+                    and set(obs["fields"])=={"input","cached_input","output"} and all(k in bands[0] for k in obs["fields"])):
+                row["observed_fields"] = obs["fields"]
+                row["fields"] = [
+                    {"dimension": key, "catalog_amount": bands[0][key], "observed_usd": str(value),
+                     "status": "match" if Decimal(str(bands[0][key])) == value else "difference"}
+                    for key, value in obs["fields"].items()
+                ]
+                row["status"] = "stored_values_match" if all(f["status"]=="match" for f in row["fields"]) else "review_required"
         row["catalog_basis"]=m["pricing_basis"]
         row["catalog_status"]=m["pricing_status"]
         row["existing_rate_reviews"]=m.get("rate_reviews",[])
@@ -425,6 +482,11 @@ def browser_observe(provider,url):
             page.route("**/*",guard)
             response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
             require(response and response.ok and allowed_url(provider,page.url),"Unexpected browser source response")
+            if provider=="MiniMax":
+                # M3 moved into a collapsed legacy section. Never select the newer Flash model.
+                legacy=page.get_by_text("Legacy Models",exact=True)
+                if legacy.count() and not page.get_by_text("MiniMax-M3",exact=True).first.is_visible():
+                    legacy.first.click(timeout=4000)
             end=time.monotonic()+15
             previous=None
             stable_since=None
@@ -461,10 +523,13 @@ def observe(catalog,provider,url,now):
             report["requested_source"]=requested
             report["resolved_source"]=final
             report["redirect_chain"]=chain
-            page=Page(raw.decode("utf-8"))
-            observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
+            if provider=="Deepgram":
+                observed=deepgram_markdown(raw.decode("utf-8"))
+            else:
+                page=Page(raw.decode("utf-8"))
+                observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)
         except Exception as exc:
-            if provider not in ("Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
+            if provider not in ("Alibaba Cloud","Cohere","MiniMax","Deepgram","ByteDance","Stability AI","Moonshot AI"):
                 raise
             report["static_error"]=str(exc)[:220]
             # Do not bypass a rejected redirect. Browser navigation is also

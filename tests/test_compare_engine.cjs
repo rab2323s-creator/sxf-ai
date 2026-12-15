@@ -53,3 +53,18 @@ assert.equal(E.benchmarkPairs(b,"a","b")[0].configurationDiffers,true);
 b.observations[1].comparable_group="another";
 assert.equal(E.benchmarkPairs(b,"a","b").length,0);
 console.log("PASS: 17 workload, pricing, limits and evidence regression assertions");
+const catalog = require("../api/v1/models.json");
+const price = (id, task, day = "2026-12-15") =>
+  E.pricing(catalog.models.find(m=>m.model_id===id), task, day);
+const shortBand = price("gpt-6.2-astra",t(272000,0,0));
+assert.ok(shortBand.snapshot && shortBand.available && shortBand.notes.includes("Global"));
+assert.equal(shortBand.rates.input,8);
+assert.equal(price("gpt-6.2-astra",t(272000,1,1)).rates.input,16);
+assert.equal(price("gpt-6.2-astra",t(272000,1,1)).rates.output,60);
+assert.equal(price("gpt-6.2-astra",t(922001,0,1)).available,false);
+assert.equal(price("gpt-6.2-astra",t(),"2026-12-14").available,false);
+assert.equal(price("gemini-4-neon",t(2000,1,1)).available,false);
+for(const id of ["glm-5.3","claude-haiku-5-5","qwen3.8-flash","claude-mythos-5-2","gemini-4-live"]) {
+  assert.equal(price(id,t()).available,false,id);
+}
+console.log("PASS: Compare single-scope Standard quotes, limits, date, threshold, scope and availability guards.");

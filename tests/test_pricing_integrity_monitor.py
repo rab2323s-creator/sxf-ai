@@ -15,6 +15,14 @@ from lifecycle_monitor import validate_sources, lifecycle_observation, lifecycle
 
 
 class MonitorTests(unittest.TestCase):
+    def test_dynamic_video_fingerprint(self):
+        from pricing_integrity_monitor import kling_fingerprint
+        price = "Video API Model Version Kling " + "Rate 1.2 Units/s " * 8 + "More Pricing"
+        self.assertEqual(kling_fingerprint(price), kling_fingerprint(price + "Cookie preferences"))
+        self.assertNotEqual(kling_fingerprint(price), kling_fingerprint(price.replace("1.2", "2.1")))
+        with self.assertRaises(ValueError):
+            kling_fingerprint(price.replace("More Pricing", ""))
+
     def test_change_stays_pending(self):
         baseline = observation_record({"sha256": "a"}, {}, ["model"])
         self.assertEqual(baseline["state"], "baseline")
@@ -80,6 +88,15 @@ class MonitorTests(unittest.TestCase):
         recovered = observation_record({**result, "sha256": "new fallback"}, outage, ["model"])
         self.assertEqual(recovered["state"], "changed")
         self.assertTrue(recovered["pending_change"])
+
+    def test_lifecycle_markdown_and_unexpected_redirect(self):
+        url = "https://aistudio.google.com/docs/deprecations#embedding-models"
+        for host in ("aistudio.google.com", "example.net"):
+            with patch("pricing_integrity_monitor.observe", side_effect=[
+                {"error": "empty shell"}, {"sha256": "b", "resolved_url": "https://" + host + "/docs/deprecations"}
+            ]):
+                result = observe_pricing_document(url)
+                self.assertEqual("sha256" in result, host == "aistudio.google.com")
 
     def test_pending_coverage_excludes_non_current_and_duplicate_identities(self):
         def candidate(model, status="pending", lifecycle=None):

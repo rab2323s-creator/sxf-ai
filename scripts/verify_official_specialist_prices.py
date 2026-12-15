@@ -13,7 +13,7 @@ from verify_official_deepseek_xai_mistral_prices import Page, fetch, norm, only,
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     "Runway": "https://docs.dev.runwayml.com/guides/pricing/",
-    "Ideogram": "https://ideogram.ai/pricing/?pricing_tab=api",
+    "Ideogram": "https://ideogram.ai/pricing/api/",
     "Black Forest Labs": "https://docs.bfl.ai/quick_start/pricing",
     "ElevenLabs": "https://elevenlabs.io/pricing/api",
 }

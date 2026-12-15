@@ -5,11 +5,20 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card
+from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card,deepgram_markdown
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 def table(header,rows):
     return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
 class Test(unittest.TestCase):
+    def test_qwen_regional_card(self):
+        body = "Model Calling ID (model parameter value): qwen3.8-max Model Price China (Beijing) Singapore " + table(
+            ["Billing item", "Price (USD)", "Unit"],
+            [[k, v, "Per million tokens"] for k, v in (("Input","2"),("Output","3"),("Input (cache hit)","0.1"))])
+        self.assertEqual(parse("Alibaba Cloud", Page(body))["qwen3.8-max"]["status"], "conditional_rates_review_required")
+        for bad in (body.replace("million","thousand"), body.replace("cache hit","cache write"), body.replace("3.8","3.7")):
+            with self.assertRaises(ValueError):
+                parse("Alibaba Cloud", Page(bad))
+
     def test_provider_partition(self):
         existing={"OpenAI","Anthropic","Google","xAI","DeepSeek","Mistral AI","Runway","Ideogram","Black Forest Labs","ElevenLabs"}
         self.assertEqual(set(SOURCES),{m["provider"] for m in CATALOG["models"]}-existing)
@@ -22,6 +31,16 @@ class Test(unittest.TestCase):
         got=parse("Z.ai",Page(body))["glm-5.3"]
         self.assertEqual(got["fields"]["input"],Decimal("1.4"))
         self.assertEqual(got["status"],"new_observation_review_required")
+        def check(prices, day="2026-12-15"):
+            rows=compare(CATALOG,"Z.ai",parse("Z.ai",Page(prices)),day)
+            return next(m for m in rows if m["model_id"]=="glm-5.3")
+        self.assertEqual(check(body)["status"],"stored_values_match")
+        self.assertEqual(len(check(body)["fields"]),3)
+        self.assertEqual(check(body)["storage_note"],"Limited-time Free")
+        self.assertEqual(check(body,"2026-12-14")["status"],"new_observation_review_required")
+        changed=check(body.replace("$0.26","$0.27"))
+        self.assertEqual(changed["status"],"review_required")
+        self.assertEqual([x["dimension"] for x in changed["fields"] if x["status"]=="difference"],["cached_input"])
         for bad in (body.replace("USD","CNY"),body.replace("1M tokens","1K tokens"),body.replace("GLM-5.3","GLM-5.3-Flash"),body+body):
             with self.assertRaises(ValueError):parse("Z.ai",Page(bad))
     def test_ideogram_dated(self):
@@ -65,6 +84,19 @@ class Test(unittest.TestCase):
         body=table(h,[r])
         self.assertEqual(parse("Alibaba Cloud",Page(body+body))["qwen3.8-max"]["fields"]["output"],Decimal("4.951"))
         with self.assertRaises(ValueError):parse("Alibaba Cloud",Page(body+body.replace("$4.951","$4.952")))
+    def test_deepgram_mode_separation(self):
+        header = "| API | Pay as you go | Growth | Enterprise |\n"
+        body = ("#### Speech-to-text (Promo pricing)\n##### Streaming\n" + header +
+                "| Flux STT English | $0.0065 (was $0.0077) / min | - | - |\n"
+                "| Nova-3 Monolingual | $0.0048 / min | - | - |\n##### Pre-recorded\n" + header +
+                "| Nova-3 Monolingual | $0.0043 / min | - | - |\n#### Speech-to-text add-ons\n")
+        rates = deepgram_markdown(body)
+        self.assertEqual(rates["nova-3"]["fields"]["minute"], Decimal("0.0043"))
+        self.assertEqual(rates["flux-general-en"]["fields"]["previous_minute"], Decimal("0.0077"))
+        for bad in (body.replace("Pre-recorded", "Streaming"), body.replace("min", "hour"), body + body):
+            with self.assertRaises(ValueError):
+                deepgram_markdown(bad)
+
     def test_deepgram(self):
         body="Speech-to-text Pay as you go"+table(["API","Pay as you go","Growth","Enterprise"],[["Flux STT English","$0.0077 / min","$0.0065 / min","-"]])
         self.assertEqual(parse("Deepgram",Page(body))["flux-general-en"]["fields"]["observed_rate_sets"],[[Decimal("0.0077")]])

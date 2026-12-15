@@ -35,6 +35,10 @@
       previousEnd = period.end ?? null;
     });
     const active = ordered.find(period => date >= period.start && (!period.end || date <= period.end));
+    if (active && date < model.pricing.cache_write_12h_observed_at) {
+      const {cache_write_12h, ...historical} = active;
+      return reviewedRates(model, historical, date);
+    }
     return reviewedRates(model, active || null, date);
   };
   const cacheWriteKinds = Object.freeze(["cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"]);
@@ -46,9 +50,10 @@
     const long = Boolean(longRule && (totalInput > Number(longRule.threshold_input_tokens) || (totalInput === Number(longRule.threshold_input_tokens) && (longRule.condition || "").includes("at or above"))));
     if (long) {
       for (const field of ["input", "cached_input", ...cacheWriteKinds, "output"]) {
-        if (typeof rates[field] === "number" && typeof longRule.multipliers?.[field] === "number") {
-          rates[field] *= longRule.multipliers[field];
-        }
+        if (!Object.hasOwn(rates, field)) continue;
+        const multiplier = longRule.multipliers?.[field];
+        if (validRate(rates[field]) && validRate(multiplier)) rates[field] *= multiplier;
+        else delete rates[field];
       }
     }
     return {rates, long, longRule, reviewRequired: reviewDue(model)};
@@ -62,14 +67,18 @@
     });
   };
   // A dated Standard period and an undated tier snapshot are distinct contracts.
-  const scopesFor = model => model?.pricing?.tiered?.scopes || [];
+  const tieredFor = (model, date) => {
+    const {tiered, previous_tiered} = model?.pricing || {};
+    return previous_tiered && date < tiered?.verified_at ? previous_tiered : tiered;
+  };
+  const scopesFor = (model, date) => tieredFor(model, date)?.scopes || [];
   const regionalFor = model => model?.pricing?.regional;
   const regionalUnit = model => regionalFor(model)?.native_unit;
   const endpointGroups = (model, date) => {
     const regional = regionalFor(model);
-    if (!regional) return scopesFor(model);
+    if (!regional) return scopesFor(model,date);
     if (!date || date >= regional.observed_at) return regional.contracts;
-    return regional.legacy_standard ? [regional.legacy_standard] : scopesFor(model);
+    return regional.legacy_standard ? [regional.legacy_standard] : scopesFor(model,date);
   };
   const error = message => ({ok:false,message});
   const validRate = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -113,13 +122,16 @@
     const quantity=model.pricing_basis.quantity;
     if(!Number.isFinite(quantity)||quantity<=0) return error("Unknown billing quantity.");
     const totalInput=input+cached+cacheWrite;
+    if(totalInput > model.max_input_tokens) return error("Input exceeds the published maximum input.");
+    if((cached || cacheWrite) && totalInput < model.pricing?.cache_min_input_tokens)
+      return error("Cache estimate requires at least " + model.pricing.cache_min_input_tokens.toLocaleString("en-US") + " input tokens.");
     if(Number.isFinite(model.context_window) && totalInput+output>model.context_window)
       return error("Input plus output exceeds the published context window.");
     if(Number.isFinite(model.max_output) && output>model.max_output)
       return error("Output exceeds the published maximum output.");
     let rates, label, long=false, longRule=null, snapshot=false, sourceUrl, observed, effectivePeriod;
     let readDimension="cached_input", writeDimension=cacheWriteKind;
-    const tiered=model.pricing?.tiered;
+    const tiered=tieredFor(model,date);
     const regional=regionalFor(model);
     const useRegional=standard && regional && date>=regional.observed_at;
     if (standard && regional && !useRegional && (scope || region) &&
@@ -178,7 +190,7 @@
       if(model.provider==="Alibaba Cloud" && date!==tiered.verified_at &&
          (reviewDue(model,today,tiered.verified_at) || model.lifecycle?.status!=="current"))
         return error("Reverification is due. Use the recorded observation date.");
-      const selected=scopesFor(model).find(s=>s.scope===scope);
+      const selected=scopesFor(model,date).find(s=>s.scope===scope);
       if(!selected) return error("Select an explicitly documented billing region.");
       const tier=selected.tiers.find(t=>totalInput>=t.min_input_tokens &&
          (t.max_input_tokens==null||totalInput<=t.max_input_tokens));
@@ -216,7 +228,7 @@
     if(cached>0 && !validRate(rates[readDimension])) return error("No published cached-input rate for this billing period. Use uncached input instead.");
     if(cacheWrite>0 && ((!useRegional && !cacheWriteKinds.includes(writeDimension)) || !validRate(rates[writeDimension])))
       return error("No published rate for the selected cache write.");
-    const inputCost=input/quantity*rates.input, cachedCost=cached/quantity*(rates[readDimension]??0), outputCost=output/quantity*rates.output;
+    const inputCost=input/quantity*rates.input, cachedCost=cached>0?cached/quantity*rates[readDimension]:0, outputCost=output/quantity*rates.output;
     const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[writeDimension]:0;
     const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");

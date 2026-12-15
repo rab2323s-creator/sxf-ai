@@ -1,6 +1,6 @@
 # S2: pending candidate intake
 
-Daily 07:49 UTC or manual dispatch on main. PR runs offline tests only. Reads the latest completed scheduled/manual official monitor artifact, checks its age (12 hours), catalog hash, candidate contract, and agreement between the engine report and pending queue. A failed latest completed run is not silently replaced by older evidence.
+After a successful scheduled official monitor on this repository’s main branch, or by manual dispatch on main. The intake job runs from the default branch and reads only trusted operational runs. PR runs offline tests only. Reads the latest completed scheduled/manual official monitor artifact, checks its age (12 hours), catalog hash, candidate contract, and agreement between the engine report and pending queue. A failed latest completed run is not silently replaced by older evidence.
 
 Only identity-only, pending new-model candidates from the existing engine qualify, with an exact public documentation slug corroborating an available official API observation. The current allowlist covers OpenAI, Anthropic and Google public indexes and inventory endpoints. No account-specific display names or free-form payloads are copied. Deduplication checks IDs, provider/native identity and normalized display names in the active queue and approved archives. Canonical registry resolution is revalidated. Conflicting, unsupported or uncorroborated rows are withheld; the summary records counts. No pricing, capabilities, lifecycle or other facts are inferred.
 

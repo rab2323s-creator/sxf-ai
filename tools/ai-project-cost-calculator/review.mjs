@@ -5,7 +5,7 @@ import {cleanDisplayText, presets, priorities, edgeKinds, emptyMeasurements} fro
 import {single, compute, vramFinder, workloadForNode} from "./economics.mjs";
 import {equivalentComparison, localCapacityEvidence, localEstimate} from "./local.mjs";
 import {contractNotes, deploymentLabels, modelLabel, modelOptions} from "./requirements.mjs";
-import {componentLabel, costTable, routingAlternatives, summaryRows} from "./workflows.mjs";
+import {componentLabel, costTable, routingOptions, summaryRows} from "./workflows.mjs";
 import {h, btn, p, title, section, details, fields, box, select, input, field, numeric, table, usd, num, percent, link, notice, check} from "./dom.mjs";
 
 export function deployment(ctx) {
@@ -208,7 +208,7 @@ export function reportRows(ctx) {
   const sample = sampleApplicability(s, result.evaluationFingerprint());
   const localCapacity = result.hasLocal ? localCapacityEvidence(result.local) : null;
   const activeStages = result.graph?.rows.filter(row => row.id !== "source" && row.calls > 0) || [];
-  const workflow = activeStages.map(row => catalog.byId.get(row.node.modelId)?.model || componentLabel(row.node));
+  const workflow = activeStages.map(row => catalog.byId.get(row.node.modelId)?.model || row.node.modelId || componentLabel(row.node));
   const budgetStatus = s.budget === null ? "No cap set" : !total ? "Quote unavailable" :
     result.noCapacity ? "Illustrative local costs · " + localCapacity.label : result.overBudget ? "Over budget" : "Within budget";
   return {
@@ -220,7 +220,7 @@ export function reportRows(ctx) {
       ["First-year break-even (requests per month)", total?.breakEvenRequests == null ? null : Math.ceil(total.breakEvenRequests)]
     ],
     requirements: [
-      ["Scenario", s.name], ["Project", presets[s.project].label], ["Priority", priorities[s.priority]],
+      ["Scenario", s.name], ["Reference model", w.modelId || "Automatic"], ["Project", presets[s.project].label], ["Priority", priorities[s.priority]],
       ["Volume", s.requests], ["Monthly budget (USD)", s.budget], ["Deployment", deploymentLabels[s.deployment]],
       ["Providers", s.providers.join(", ") || "All"], ["Required capabilities", s.required.join(", ")],
       ["Input modalities", s.inputMedia.join(", ")], ["Output modalities", s.outputMedia.join(", ")],
@@ -243,7 +243,7 @@ export function reportRows(ctx) {
     ],
     costs: summaryRows(s, result),
     components: (result.graph?.rows || []).filter(row => row.id !== "source").map(row => [
-      componentLabel(row.node), catalog.byId.get(row.node.modelId)?.model_id, row.calls, row.monthly,
+      componentLabel(row.node), row.node.modelId || null, row.calls, row.monthly,
       row.api.label || row.api.message, row.api.sourceUrl, row.api.checked]),
     localStages: activeStages.filter(row => row.node.type === "local").map(row => ({
       component: componentLabel(row.node), componentId: row.id, modelId: row.node.modelId || null,
@@ -271,7 +271,7 @@ export function reportRows(ctx) {
       row.excluded.length ? "Excluded" : row.uncertain.length ? "Insufficient evidence" : "Eligible",
       [...row.excluded, ...row.uncertain, ...row.warnings].join("; "), row.monthly, row.quote?.sourceUrl,
       row.model.provenance?.evidence?.model_identity]),
-    alternatives: routingAlternatives(ctx).list.map(item => [item.name, item.result.total?.monthly, item.result.total?.annual, item.reason]),
+    alternatives: routingOptions(ctx).list.map(item => [item.name, item.result.total?.monthly, item.result.total?.annual, item.reason]),
     evidence: found.rows.filter(row => analysisModelIds(ctx).has(row.model.model_id)).flatMap(row => row.evidence.map(item => ({
       model: row.model.model_id, observation: item.row.observation_id, benchmark: item.benchmark.benchmark_id,
       version: item.benchmark.version, configuration: item.row.model_configuration, measuredOn: item.row.observed_at,

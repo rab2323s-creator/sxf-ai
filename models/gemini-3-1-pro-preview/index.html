@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="Gemini 3.1 Pro Preview — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="Gemini 3.1 Pro Preview reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-3-1-pro-preview/#article","headline":"Gemini 3.1 Pro Preview — API Specs, Context & Pricing","description":"Gemini 3.1 Pro Preview reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-3-1-pro-preview/","dateModified":"2026-11-26","about":{"@type":"Thing","name":"Gemini 3.1 Pro Preview"},"citation":["https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview","https://ai.google.dev/gemini-api/docs/pricing","https://aistudio.google.com/docs/models/gemini-3.1-pro-preview","https://ai.google.dev/gemini-api/docs/deprecations"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini 3.1 Pro Preview","item":"https://sxf.si/models/gemini-3-1-pro-preview/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-3-1-pro-preview/#article","headline":"Gemini 3.1 Pro Preview — API Specs, Context & Pricing","description":"Gemini 3.1 Pro Preview reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-3-1-pro-preview/","dateModified":"2026-12-15","about":{"@type":"Thing","name":"Gemini 3.1 Pro Preview"},"citation":["https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview","https://ai.google.dev/gemini-api/docs/pricing","https://aistudio.google.com/docs/models/gemini-3.1-pro-preview","https://ai.google.dev/gemini-api/docs/deprecations"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini 3.1 Pro Preview","item":"https://sxf.si/models/gemini-3-1-pro-preview/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -42,7 +42,7 @@
         <div class="collection-stats">
           <div><strong>1,048,576</strong><span>context tokens</span></div>
           <div><strong>65,536</strong><span>max output</span></div>
-          <div><strong>2026-11-26</strong><span>last verified</span></div>
+          <div><strong>2026-12-15</strong><span>last verified</span></div>
         </div>
       </section>
 <section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="gemini-3-1-pro-preview"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-11-26</p><h2>Gemini 3.1 Pro Preview: availability and complete cost tiers</h2><p>Google&#x27;s lifecycle table has no announced shutdown date for gemini-3.1-pro-preview; the endpoint remains Preview, not GA. The separate gemini-3.1-pro-preview-customtools endpoint prioritizes custom tools in agent workflows and uses the same pricing. Standard per-million rates for prompts up to 200K tokens are $2 input, $0.20 cached input and $12 output including thinking; above 200K they are $4, $0.40 and $18. Cache storage is $4.50 per million token-hours. The model card confirms 1,048,576 input and 65,536 output tokens and support for Batch, Flex and Priority; Live API and image generation are not supported. Search grounding is separately billed per query beyond the shared allowance.</p></div><p class="reference-note">Primary sources: <a href="https://aistudio.google.com/docs/models/gemini-3.1-pro-preview" target="_blank" rel="noopener noreferrer">Provider documentation</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Provider pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">Provider lifecycle schedule</a></p></section>
@@ -81,7 +81,7 @@
           </div>
         </section>
 
-        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">REGIONAL TIERED PRICING</p><h2>Published list rates depend on request input length and region.</h2></div><div class="model-caveat-list"><div><span>Global · Global Standard API · 1–200,000 input tokens/request</span><p>$2.00 input · $12.00 output per 1 million tokens</p></div><div><span>Global · Global Standard API · 200,001+ input tokens/request (within model limits)</span><p>$4.00 input · $18.00 output per 1 million tokens</p></div></div><p class="reference-note">Official list prices verified 2026-11-26; no historical effective-start date is claimed. Promotion prices are excluded. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official pricing evidence ↗</a></p></section>
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">REGIONAL TIERED PRICING</p><h2>Published list rates depend on request input length and region.</h2></div><div class="model-caveat-list"><div><span>Global · Global Standard API · 1–200,000 input tokens/request</span><p>$2.00 input · $12.00 output · $0.20 cache read per 1 million tokens</p></div><div><span>Global · Global Standard API · 200,001+ input tokens/request (within model limits)</span><p>$4.00 input · $18.00 output · $0.40 cache read per 1 million tokens</p></div></div><p class="reference-note">Official list prices verified 2026-12-15; no historical effective-start date is claimed. Promotion prices are excluded. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official pricing evidence ↗</a></p></section>
 
         <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Official API ID gemini-3.1-pro-preview; preview availability may change.</p></div><div><span>02</span><p>Standard tiered input/output token prices per million: $2/$12 for prompts &lt;=200K, $4/$18 above 200K; caching and grounding are additional.</p></div><div><span>03</span><p>Fixed token calculator disabled because the rate depends on prompt length.</p></div><div><span>04</span><p>Preview has no announced shutdown; customtools is a separate endpoint at the same pricing. Cache reads $0.20/$0.40 per million input tokens by prompt length; storage $4.50 per million token-hours.</p></div></div></section>
 
@@ -101,9 +101,16 @@
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="gemini-3.1-pro-preview">
-      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Gemini 3.1 Pro Preview: what changed.</h2></div><span>1 verified change since 2026-10-12</span></div>
-      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_a7fe7c51d6d58e836c3d" data-model-id="gemini-3.1-pro-preview">
+      <section class="model-change-watch shell" data-what-changed data-change-count="2" data-change-models="gemini-3.1-pro-preview">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Gemini 3.1 Pro Preview: what changed.</h2></div><span>2 verified changes since 2026-10-12</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_2eee419ce6a934f9e89d" data-model-id="gemini-3.1-pro-preview">
+              <div class="change-watch-meta"><span>Gemini 3.1 Pro Preview</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="pricing_change">
+              <span>Pricing schedule</span>
+              <div><del>No recorded Standard period</del><b>→</b><ins>No recorded Standard period</ins></div>
+            </div></div>
+              <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article><article class="change-watch-card" data-change-event="evt_a7fe7c51d6d58e836c3d" data-model-id="gemini-3.1-pro-preview">
               <div class="change-watch-meta"><span>Gemini 3.1 Pro Preview</span><time datetime="2026-11-26">2026-11-26</time></div>
               <div class="change-deltas"><div class="change-delta" data-change-type="pricing_change">
               <span>Pricing schedule</span>
@@ -116,7 +123,11 @@
     </section>
       <section class="model-history shell" data-model-history data-history-models="gemini-3.1-pro-preview">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>Gemini 3.1 Pro Preview verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_a7fe7c51d6d58e836c3d" data-model-id="gemini-3.1-pro-preview">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_2eee419ce6a934f9e89d" data-model-id="gemini-3.1-pro-preview">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <h3>Gemini 3.1 Pro Preview</h3><p>Pricing schedule: No recorded Standard period → No recorded Standard period</p>
+              <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_a7fe7c51d6d58e836c3d" data-model-id="gemini-3.1-pro-preview">
               <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-11-26">2026-11-26</time></div>
               <h3>Gemini 3.1 Pro Preview</h3><p>Pricing schedule: No recorded Standard period → No recorded Standard period</p>
               <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
@@ -125,7 +136,7 @@
               <h3>Gemini 3.1 Pro Preview</h3><p>Baseline verified: 1,048,576 context · 65,536 max output</p>
               <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head ba251857e581…</p>
+      <p class="reference-note">Append-only SXF ledger · 3 verified events · chain head b8cbc60dd9a1…</p>
     </section>
       
     <section class="model-compare-bridge shell" data-model-comparisons="gemini-3.1-pro-preview">

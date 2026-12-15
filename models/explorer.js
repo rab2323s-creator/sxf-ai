@@ -51,19 +51,26 @@
   let visibleLimit = PAGE_SIZE;
 
   const normalize = value => String(value || "").trim().toLowerCase();
+  const summary = document.getElementById("modelReviewSummary");
+  count?.setAttribute("role", "status");
   const numeric = (row, key) => {
-    if ((key === "input" || key === "output") && row.dataset.pricingStatus !== "official-paid") {
-      return Number.POSITIVE_INFINITY;
-    }
-    const value = Number(row.dataset[key] || 0);
-    return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
+    const raw = row.dataset[key];
+    const value = Number(raw);
+    if (key === "context") return raw && Number.isFinite(value) && value > 0 ? value : -Infinity;
+    if (key === "order") return value;
+    const model = modelByRow.get(row);
+    if (row.dataset.pricingStatus !== "official-paid" || !raw || !Number.isFinite(value) || value < 0 ||
+        model && (model.pricing_basis.meter !== "tokens" || !model.calculator_eligible ||
+          !Number.isFinite(model.standard_rate?.[key]))) return Infinity;
+    return value;
   };
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
+    ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
 
   const filters = document.createElement("div");
   filters.className = "model-explorer-facets";
   filters.id = "modelExplorerFacets";
-  filters.setAttribute("role", "dialog");
-  filters.setAttribute("aria-modal", "true");
+  filters.setAttribute("role", "group");
   filters.setAttribute("aria-label", "Model filters");
   filters.innerHTML = `
     <div class="model-mobile-sheet-head">
@@ -149,15 +156,34 @@
   const mobileCount = mobileBar.querySelector("#modelMobileCount");
   const mobileFilterClose = filters.querySelector("#modelMobileFilterClose");
 
+  const frozen = new Set();
+  mobileBackdrop.tabIndex = -1;
+  mobileBackdrop.setAttribute("aria-hidden", "true");
   const setMobileFiltersOpen = open => {
+    const wasOpen = root.classList.contains("mobile-filters-open");
+    if (wasOpen === open) return;
     root.classList.toggle("mobile-filters-open", open);
+    document.documentElement.classList.toggle("model-filters-lock", open);
     mobileBackdrop.hidden = !open;
-    mobileFilterButton?.setAttribute("aria-expanded", String(open));
+    mobileFilterButton.setAttribute("aria-expanded", String(open));
+    filters.setAttribute("role", open ? "dialog" : "group");
     if (open) {
-      document.documentElement.classList.add("model-filters-lock");
-      window.setTimeout(() => filters.querySelector("button,select,input")?.focus(), 0);
+      filters.setAttribute("aria-modal", "true");
+      for (let node = filters; node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling !== node && sibling !== mobileBackdrop && !sibling.inert) {
+            sibling.inert = true;
+            frozen.add(sibling);
+          }
+        }
+      }
+      filters.scrollTop = 0;
+      mobileFilterClose.focus({preventScroll: true});
     } else {
-      document.documentElement.classList.remove("model-filters-lock");
+      filters.removeAttribute("aria-modal");
+      for (const node of frozen) node.inert = false;
+      frozen.clear();
+      (mobileQuery.matches ? mobileFilterButton : search)?.focus({preventScroll: true});
     }
   };
 
@@ -184,7 +210,7 @@
       <span class="sr-only">Search providers</span>
       <input type="search" id="modelProviderSearch" placeholder="Search providers…" autocomplete="off">
     </label>
-    <div class="model-provider-options" role="listbox" aria-label="All model providers"></div>
+    <div class="model-provider-options" role="group" aria-label="All model providers"></div>
   `;
   providerWrap?.appendChild(providerMoreButton);
   providerWrap?.appendChild(providerPicker);
@@ -198,7 +224,7 @@
       option.type = "button";
       option.className = "model-provider-option";
       option.dataset.providerOption = button.dataset.modelProvider || "";
-      option.setAttribute("role", "option");
+      option.setAttribute("aria-pressed", "false");
       option.textContent = button.textContent?.trim() || button.dataset.modelProvider || "";
       providerOptions?.appendChild(option);
     }
@@ -264,7 +290,7 @@
     providerOptions?.querySelectorAll("[data-provider-option]").forEach(button => {
       const active = button.dataset.providerOption === provider;
       button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", String(active));
+      button.setAttribute("aria-pressed", String(active));
     });
     const hiddenProviderActive = provider !== "all" && !quickProviderNames.has(provider);
     providerMoreButton.classList.toggle("is-active", hiddenProviderActive);
@@ -302,8 +328,8 @@
     if (!activeFilters) return;
     const entries = activeFilterEntries();
     const markup = entries.map(entry =>
-      '<button type="button" class="model-active-filter" data-remove-filter="' + entry.key + '">' +
-      entry.label + ' <span aria-hidden="true">×</span></button>'
+      '<button type="button" class="model-active-filter" data-remove-filter="' + escapeHtml(entry.key) + '">' +
+      escapeHtml(entry.label) + ' <span aria-hidden="true">×</span></button>'
     ).join("") + (entries.length > 1 ? '<button type="button" class="model-active-clear" data-clear-all>Clear all</button>' : "");
     activeFilters.hidden = entries.length === 0;
     activeFilters.innerHTML = markup;
@@ -342,6 +368,13 @@
     }
     if (lifecycleFilter) lifecycleFilter.value = validValues(lifecycleFilter).has(params.get("lifecycle")) ? params.get("lifecycle") : "all";
     if (verificationFilter) verificationFilter.value = validValues(verificationFilter).has(params.get("verified")) ? params.get("verified") : "all";
+    if (root.classList.contains("catalog-fallback")) {
+      for (const control of [taskFilter, accessFilter, lifecycleFilter, verificationFilter]) control.value = "all";
+      for (const button of capabilityButtons) {
+        button.setAttribute("aria-pressed", "false");
+        button.classList.remove("is-active");
+      }
+    }
     setSecondaryOpen(secondaryFilterCount() > 0);
     renderActiveFilters();
   };
@@ -380,12 +413,42 @@
   const capabilitySet = model => new Set((model?.capabilities || []).map(normalize));
   const supports = (model, capability) => capabilitySet(model).has(capability);
   const isOpenWeight = model => model?.access?.open_weight === true;
+  const utcDay = () => new Date().toISOString().slice(0, 10);
+  let today = utcDay();
   const verificationAge = model => {
-    if (!catalog?.source_verified || !model?.verified_at) return Number.POSITIVE_INFINITY;
-    const anchor = new Date(catalog.source_verified + "T00:00:00Z");
-    const verified = new Date(model.verified_at + "T00:00:00Z");
-    return Math.max(0, Math.round((anchor - verified) / 86400000));
+    const date = model?.verified_at;
+    const stamp = Date.parse(date);
+    if (!Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0, 10) !== date || date > today)
+      return Infinity;
+    return (Date.parse(today) - stamp) / 86400000;
   };
+  const refreshReview = () => {
+    if (!catalog || !summary) return;
+    let fresh = 0, due = 0, overdue = 0;
+    for (const model of catalog.models) {
+      const age = verificationAge(model);
+      const days = window.SXFPricing.reviewInterval(model);
+      if (age < days) fresh++;
+      else if (age === days) due++;
+      else overdue++;
+    }
+    summary.textContent = today + " UTC · Fresh " + fresh + " · Due " + due + " · Overdue " + overdue;
+  };
+  const rollover = () => {
+    if (today === utcDay()) return;
+    today = utcDay();
+    refreshReview();
+    apply(null, false);
+  };
+  document.addEventListener("visibilitychange", rollover);
+  window.addEventListener("pageshow", rollover);
+  const scheduleMidnight = () => {
+    setTimeout(() => {
+      rollover();
+      scheduleMidnight();
+    }, 86400000 - Date.now() % 86400000 + 10);
+  };
+  scheduleMidnight();
 
   const updateDock = () => {
     const models = [...selected].map(id => (catalog?.models || []).find(model => model.model_id === id)).filter(Boolean);
@@ -394,6 +457,7 @@
     const ready = models.length === 2;
     compareLaunch.setAttribute("aria-disabled", ready ? "false" : "true");
     compareLaunch.classList.toggle("is-disabled", !ready);
+    compareLaunch.tabIndex = ready ? 0 : -1;
     compareLaunch.href = ready
       ? "/compare/?a=" + encodeURIComponent(models[0].model_id) + "&b=" + encodeURIComponent(models[1].model_id)
       : "/compare/";
@@ -413,10 +477,9 @@
     const model = modelForRow(row);
     if (!model) return;
     if (checked && selected.size >= 2 && !selected.has(model.model_id)) {
-      const first = selected.values().next().value;
-      selected.delete(first);
-      const previous = rows.find(item => modelForRow(item)?.model_id === first);
-      if (previous) syncSelectionUi(previous, false);
+      syncSelectionUi(row, false);
+      compareNames.textContent = "Deselect a model before choosing another.";
+      return;
     }
     if (checked) selected.add(model.model_id);
     else selected.delete(model.model_id);
@@ -493,25 +556,25 @@
         card.dataset.modelCard = model.model_id;
         card.innerHTML = `
           <div class="model-card-topline">
-            <div class="model-card-provider"><span>${model.provider}</span><small>${model.family || ""}</small></div>
+            <div class="model-card-provider"><span>${escapeHtml(model.provider)}</span><small>${escapeHtml(model.family || "")}</small></div>
             <label class="model-card-compare">
-              <input type="checkbox" class="model-card-compare-check" aria-label="Select ${model.model} for comparison">
+              <input type="checkbox" class="model-card-compare-check" aria-label="Select ${escapeHtml(model.model)} for comparison">
               <span>Compare</span>
             </label>
           </div>
-          <a class="model-card-title" href="${row.querySelector("th[scope='row'] a")?.getAttribute("href") || "#"}">
-            <strong>${model.model}</strong>
-            <small>${model.model_id}</small>
+          <a class="model-card-title" href="${escapeHtml(row.querySelector("th[scope='row'] a")?.getAttribute("href") || "#")}">
+            <strong>${escapeHtml(model.model)}</strong>
+            <small>${escapeHtml(model.model_id)}</small>
           </a>
           <div class="model-card-facts">
             <div><span>Context</span><strong>${context}</strong></div>
-            <div><span>Input</span><strong>${primaryRate}</strong></div>
-            <div><span>Output</span><strong>${outputRate}</strong></div>
+            <div><span>Input</span><strong>${escapeHtml(primaryRate)}</strong></div>
+            <div><span>Output</span><strong>${escapeHtml(outputRate)}</strong></div>
           </div>
           <div class="model-card-tags">${tags.slice(0, 4).map(tag => "<span>" + tag + "</span>").join("")}</div>
           <div class="model-card-actions">
-            <a href="${row.querySelector("th[scope='row'] a")?.getAttribute("href") || "#"}">View model <b>↗</b></a>
-            <span>Verified ${model.verified_at || ""}</span>
+            <a href="${escapeHtml(row.querySelector("th[scope='row'] a")?.getAttribute("href") || "#")}">View model <b>↗</b></a>
+            <span>Verified ${escapeHtml(model.verified_at || "")}</span>
           </div>
         `;
         const cardInput = card.querySelector(".model-card-compare-check");
@@ -526,6 +589,10 @@
   const apply = (historyMode = "replace", resetWindow = true) => {
     if (resetWindow) visibleLimit = PAGE_SIZE;
 
+    if (today !== utcDay()) {
+      today = utcDay();
+      refreshReview();
+    }
     const query = normalize(search?.value);
     const mode = sort?.value || "default";
     const caps = activeCapabilities();
@@ -558,8 +625,8 @@
         (access === "self-hostable" && model?.access?.self_hostable === true);
       const lifecycleMatch = lifecycle === "all" || model?.lifecycle?.status === lifecycle;
       const verificationMatch = maxAge == null || verificationAge(model) <= maxAge;
-      return providerMatch && queryMatch && capabilityMatch && taskMatch && contextMatch &&
-        accessMatch && lifecycleMatch && verificationMatch;
+      return providerMatch && queryMatch && contextMatch && (!catalog ||
+        capabilityMatch && taskMatch && accessMatch && lifecycleMatch && verificationMatch);
     });
 
     const renderedRows = new Set(matches.slice(0, visibleLimit));
@@ -623,6 +690,7 @@
     const button = event.target.closest("[data-provider-option]");
     if (!button) return;
     setProvider(button.dataset.providerOption || "all");
+    providerMoreButton.focus();
   });
   providerMoreButton.addEventListener("click", () => {
     const open = providerPicker.hidden;
@@ -684,9 +752,24 @@
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-      setMobileFiltersOpen(false);
-      closeProviderPicker();
-      if (!secondaryFilters?.hidden && secondaryFilterCount() === 0) setSecondaryOpen(false);
+      if (!providerPicker.hidden) {
+        closeProviderPicker();
+        providerMoreButton.focus();
+      } else if (root.classList.contains("mobile-filters-open")) {
+        setMobileFiltersOpen(false);
+      } else if (!secondaryFilters.hidden && secondaryFilterCount() === 0) {
+        setSecondaryOpen(false);
+        moreFiltersButton.focus();
+      }
+    }
+    if (event.key === "Tab" && root.classList.contains("mobile-filters-open")) {
+      const items = [...filters.querySelectorAll("button:enabled,select:enabled,input:enabled")]
+        .filter(el => el.getClientRects().length);
+      const first = items[0], last = items.at(-1);
+      if (event.shiftKey && document.activeElement === first || !event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     }
   });
 
@@ -746,6 +829,10 @@
   const mobileQuery = window.matchMedia("(max-width: 680px)");
   const syncMobileMode = () => {
     if (mobileQuery.matches) {
+      // A sticky, blurred toolbar establishes a containing block for fixed children.
+      // Keep the sheet and its backdrop together outside that stacking context.
+      root.appendChild(filters);
+      closeProviderPicker();
       providerButtons.forEach(button => { button.hidden = false; });
       const searchWrap = search?.closest(".model-search");
       if (mobileFilterButton && searchWrap?.parentElement === toolbar && mobileFilterButton.parentElement !== toolbar) {
@@ -759,6 +846,7 @@
       }
     } else {
       setMobileFiltersOpen(false);
+      toolbar.appendChild(filters);
       providerButtons.forEach(button => {
         button.hidden = !quickProviderNames.has(button.dataset.modelProvider || "");
       });
@@ -772,18 +860,34 @@
   mobileQuery.addEventListener?.("change", syncMobileMode);
   syncMobileMode();
 
-  fetch("/data/model-index.json", {cache: "no-store"})
-    .then(response => {
+  const advanced = [...capabilityButtons, taskFilter, accessFilter, lifecycleFilter, verificationFilter];
+  advanced.forEach(control => { control.disabled = true; });
+  apply(null);
+  fetch("/data/model-index.json", {cache: "no-store", signal: AbortSignal.timeout?.(12000)})
+    .then(async response => {
       if (!response.ok) throw new Error("model-index");
-      return response.json();
+      const bytes = await response.arrayBuffer();
+      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+      const hex = Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+      if (hex !== root.dataset.indexSha256) throw new Error("Catalog versions differ");
+      return JSON.parse(new TextDecoder().decode(bytes));
     })
     .then(data => {
+      if (data.schema_version !== "1.0" || !Array.isArray(data.models) ||
+          data.models.length !== rows.length || data.model_count !== rows.length ||
+          new Set(data.models.map(model => model.provider)).size !== data.provider_count ||
+          !window.SXFPricing?.reviewInterval) throw new Error("Incomplete model index");
+      const byId = new Map(data.models.map(model => [model.model_id, model]));
+      if (byId.size !== rows.length || rows.some(row => {
+        const model = byId.get(row.dataset.modelId);
+        return !model || model.provider !== row.dataset.provider || !Array.isArray(model.capabilities) ||
+          !model.access || !model.pricing_basis || !model.lifecycle || !Number.isFinite(verificationAge(model)) ||
+          model.sxf_url !== row.querySelector("th a")?.getAttribute("href");
+      })) throw new Error("Missing model metadata");
+      modelByRow = new Map(rows.map(row => [row, byId.get(row.dataset.modelId)]));
       catalog = data;
-      const byId = new Map((data.models || []).map(model => [model.model_id, model]));
-      rows.forEach(row => {
-        const model = byId.get(row.dataset.modelId || "");
-        if (model) modelByRow.set(row, model);
-      });
+      advanced.forEach(control => { control.disabled = false; });
+      refreshReview();
       enhanceRows();
       const badge = root.querySelector(".model-verification-badge strong");
       const meta = root.querySelector(".model-verification-badge small");
@@ -809,8 +913,8 @@
         return n.toLocaleString();
       };
       const verifiedRates = models.map(model => {
-        const input = Number(model?.standard_rate?.input);
-        return model.pricing_status === "official-paid" && model.calculator_eligible === true && Number.isFinite(input)
+        const input = model.standard_rate?.input;
+        return model.pricing_status === "official-paid" && model.pricing_basis.meter === "tokens" && model.calculator_eligible === true && Number.isFinite(input) && input >= 0
           ? {model, input}
           : null;
       }).filter(Boolean);
@@ -831,7 +935,12 @@
       apply(null, true);
     })
     .catch(() => {
+      catalog = null;
+      modelByRow.clear();
       root.classList.add("catalog-fallback");
+      readUrlState();
+      advanced.forEach(control => { control.disabled = true; });
+      if (summary) summary.textContent = "Advanced filters and comparison are unavailable. Search, provider and context filters use the displayed catalog. Reload to retry.";
       apply(null, true);
     });
 })();

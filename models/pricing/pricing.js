@@ -132,6 +132,8 @@
       nativeDimension.replaceChildren(...options);
       const endpoints=unit ? regionalFor(model).contracts.flatMap(group=>group.regions.map(region=>
         option(JSON.stringify([group.scope,region]),group.scope+" · "+region))) : [];
+      const mediaRegion=model.media_billing?.region;
+      if(mediaRegion) endpoints.push(option(JSON.stringify(["In-Region",mediaRegion]),"In-Region · "+mediaRegion));
       nativeEndpoint.replaceChildren(...endpoints);
       nativeEndpointField.hidden=!endpoints.length;
     }
@@ -139,7 +141,7 @@
     const dimension=nativeDimension.value, date=pricingDate.value||utcToday();
     const media=model.media_billing?.dimensions?.find(d=>d.id===dimension);
     const [scope,region]=nativeEndpoint.value?JSON.parse(nativeEndpoint.value):[];
-    const result=media ? window.SXFMedia.quote(model,{date,dimension,units}) : nativeQuote(model,{date,dimension,units,scope,region});
+    const result=media ? window.SXFMedia.quote(model,{date,dimension,units,scope,region}) : nativeQuote(model,{date,dimension,units,scope,region});
     basis.textContent=media?media.label+" · "+media.unit:unit?.display_unit||model.pricing_basis.display_unit;
     showSource(nativeSource,media?model.media_billing.source_url:result.sourceUrl||model.provenance.evidence.pricing);
     total.textContent=result.ok?money(result.total):"—";

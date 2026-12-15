@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-08",
+  "source_verified": "2026-12-15",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -47,7 +47,8 @@
       "sxf_url": "/models/gpt-6-astra/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-6-astra",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "pricing": {
         "standard": [
@@ -57,7 +58,8 @@
             "input": 10,
             "cached_input": 1,
             "cache_write": 12.5,
-            "output": 50
+            "output": 50,
+            "cache_write_12h": 25.0
           }
         ],
         "long_context": {
@@ -68,12 +70,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-11-10",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-6-astra",
@@ -82,7 +86,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6-astra",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-6-astra",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-6-astra",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-6-astra",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6-astra",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-6-astra"
@@ -264,7 +268,8 @@
       "sxf_url": "/models/gpt-6-sol/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-6-sol",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "pricing": {
         "standard": [
@@ -274,7 +279,8 @@
             "input": 2,
             "cached_input": 0.2,
             "cache_write": 2.5,
-            "output": 10
+            "output": 10,
+            "cache_write_12h": 5.0
           }
         ],
         "long_context": {
@@ -285,12 +291,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-11-10",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-6-sol",
@@ -299,7 +307,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6-sol",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-6-sol",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-6-sol",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-6-sol",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6-sol",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-6-sol"
@@ -454,7 +462,8 @@
       "sxf_url": "/models/gpt-6-luna/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-6-luna",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "pricing": {
         "standard": [
@@ -464,7 +473,8 @@
             "input": 0.1,
             "cached_input": 0.01,
             "cache_write": 0.125,
-            "output": 0.5
+            "output": 0.5,
+            "cache_write_12h": 0.25
           }
         ],
         "long_context": {
@@ -475,12 +485,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-09-27",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-6-luna",
@@ -489,7 +501,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6-luna",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-6-luna",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-6-luna",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6-luna",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-6-luna"
@@ -856,7 +868,8 @@
       "sxf_url": "/models/gpt-5-6/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "pricing": {
         "standard": [
@@ -866,7 +879,8 @@
             "input": 2,
             "cached_input": 0.2,
             "cache_write": 2.5,
-            "output": 12
+            "output": 12,
+            "cache_write_12h": 5.0
           }
         ],
         "long_context": {
@@ -877,12 +891,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-09-27",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
@@ -891,7 +907,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
@@ -1044,7 +1060,8 @@
       "sxf_url": "/models/gpt-5-6-luna/",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-        "https://developers.openai.com/api/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "pricing": {
         "standard": [
@@ -1054,7 +1071,8 @@
             "input": 0.2,
             "cached_input": 0.02,
             "cache_write": 0.25,
-            "output": 1.2
+            "output": 1.2,
+            "cache_write_12h": 0.5
           }
         ],
         "long_context": {
@@ -1065,12 +1083,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-09-27",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
@@ -1079,7 +1099,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
           "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
@@ -1218,7 +1238,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "PDF"
         ],
         "output": [
           "text"
@@ -1228,7 +1249,8 @@
       "sxf_url": "/models/claude-fable-5-1/",
       "official_sources": [
         "https://platform.claude.com/docs/en/models/fable-5-1/overview",
-        "https://platform.claude.com/docs/en/about-claude/pricing"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "pricing": {
         "standard": [
@@ -1244,7 +1266,7 @@
         ]
       },
       "provenance": {
-        "verified_at": "2026-09-27",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
@@ -1252,7 +1274,7 @@
           "max_output": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
           "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
           "reasoning": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
-          "modalities": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+          "modalities": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
           "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
           "access": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
           "lifecycle": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
@@ -1326,7 +1348,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "PDF"
         ],
         "output": [
           "text"
@@ -1336,7 +1359,9 @@
       "sxf_url": "/models/claude-opus-5-5/",
       "official_sources": [
         "https://platform.claude.com/docs/en/models/opus-5-5/overview",
-        "https://platform.claude.com/docs/en/about-claude/pricing"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "pricing": {
         "standard": [
@@ -1352,7 +1377,7 @@
         ]
       },
       "provenance": {
-        "verified_at": "2026-09-27",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
@@ -1360,11 +1385,11 @@
           "max_output": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
           "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
           "reasoning": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
-          "modalities": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+          "modalities": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
           "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
           "access": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
           "lifecycle": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
-          "capabilities": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+          "capabilities": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
         }
       },
       "pricing_status": "official-paid",
@@ -1384,7 +1409,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "pricing_basis": {
         "meter": "tokens",
@@ -2470,6 +2496,7 @@
         "https://api-docs.deepseek.com/updates/"
       ],
       "notes": [
+        "On December 14, 2026, DeepSeek updated the existing deepseek-flash endpoint to DeepSeek-V4.1-Flash-1214. The provider continues to accept the two legacy identifiers and bills their requests at Flash rates.",
         "DeepSeek publishes time-variable peak and off-peak USD token rates rather than one fixed Standard rate.",
         "Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays; all other times are off-peak.",
         "The model is excluded from the SXF fixed-rate calculator until time-variable pricing is represented explicitly in calculator UX.",
@@ -2494,19 +2521,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
-          "modalities": "https://api-docs.deepseek.com/api/list-models/",
+          "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/api/list-models/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",
@@ -2525,7 +2552,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "pricing_basis": {
         "meter": "tokens",
@@ -4268,7 +4296,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "PDF"
         ],
         "output": [
           "text"
@@ -4278,7 +4307,8 @@
       "sxf_url": "/models/claude-sonnet-5-5/",
       "official_sources": [
         "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
-        "https://platform.claude.com/docs/en/about-claude/pricing"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "pricing": {
         "standard": [
@@ -4303,7 +4333,7 @@
         ]
       },
       "provenance": {
-        "verified_at": "2026-11-10",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
@@ -4311,7 +4341,7 @@
           "max_output": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
           "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
           "reasoning": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
-          "modalities": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "modalities": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
           "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
           "access": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
           "lifecycle": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
@@ -4761,19 +4791,19 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-10-06",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://api-docs.deepseek.com/api/list-models/",
-          "context_window": "https://api-docs.deepseek.com/api/list-models/",
-          "max_output": "https://api-docs.deepseek.com/api/list-models/",
+          "context_window": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "max_output": "https://api-docs.deepseek.com/quick_start/pricing/",
           "knowledge_cutoff": "https://api-docs.deepseek.com/api/list-models/",
           "reasoning": "https://api-docs.deepseek.com/guides/thinking_mode/",
           "modalities": "https://api-docs.deepseek.com/quick_start/pricing/",
           "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
           "access": "https://api-docs.deepseek.com/api/list-models/",
-          "lifecycle": "https://api-docs.deepseek.com/updates/",
-          "capabilities": "https://api-docs.deepseek.com/api/list-models/"
+          "lifecycle": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "capabilities": "https://api-docs.deepseek.com/quick_start/pricing/"
         }
       },
       "pricing_status": "official-paid",
@@ -5801,7 +5831,8 @@
         "https://developers.openai.com/api/docs/changelog",
         "https://openai.com/index/introducing-gpt-6-1-sol/",
         "https://deploymentsafety.openai.com/gpt-6-1-sol/respecting-auto-review",
-        "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+        "https://developers.openai.com/api/docs/pricing.md"
       ],
       "notes": [
         "Released September 29, 2026 as the newer Sol model, positioned near GPT-6 Astra for complex work at one-fifth of Astra's standard input/output token prices.",
@@ -5817,7 +5848,8 @@
             "input": 2,
             "cached_input": 0.1,
             "cache_write": 2.5,
-            "output": 10
+            "output": 10,
+            "cache_write_12h": 5.0
           }
         ],
         "long_context": {
@@ -5828,12 +5860,14 @@
             "input": 2,
             "cached_input": 2,
             "cache_write": 2,
-            "output": 1.5
+            "output": 1.5,
+            "cache_write_12h": 2
           }
-        }
+        },
+        "cache_write_12h_observed_at": "2026-12-15"
       },
       "provenance": {
-        "verified_at": "2026-10-07",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
@@ -5842,7 +5876,7 @@
           "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-          "pricing": "https://developers.openai.com/api/docs/pricing",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
           "lifecycle": "https://developers.openai.com/api/docs/changelog",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
@@ -6402,7 +6436,8 @@
       "official_sources": [
         "https://docs.mistral.ai/models/shieldstral-1-0",
         "https://docs.mistral.ai/models",
-        "https://docs.mistral.ai/inference/pricing"
+        "https://docs.mistral.ai/inference/pricing",
+        "https://huggingface.co/mistralai/Shieldstral-1.0-3B"
       ],
       "notes": [
         "Public Preview model released August 4, 2026 under Apache 2.0.",
@@ -6411,7 +6446,7 @@
       ],
       "pricing": {},
       "provenance": {
-        "verified_at": "2026-11-26",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://docs.mistral.ai/models/shieldstral-1-0",
@@ -6952,15 +6987,39 @@
       "official_sources": [
         "https://z.ai/blog/glm-5.3",
         "https://huggingface.co/zai-org/GLM-5.3",
-        "https://z.ai/model-api"
+        "https://z.ai/model-api",
+        "https://docs.z.ai/guides/overview/pricing.md"
       ],
       "notes": [
         "The official release documents low, high and max reasoning effort with thinking always enabled.",
         "Current publisher weights are available from Z.ai's official Hugging Face organization for local serving."
       ],
-      "pricing": {},
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 1.4,
+                  "cached_input": 0.26,
+                  "output": 4.4
+                }
+              ]
+            }
+          ]
+        }
+      },
       "provenance": {
-        "verified_at": "2026-10-07",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://z.ai/blog/glm-5.3",
@@ -6969,13 +7028,13 @@
           "knowledge_cutoff": "https://z.ai/blog/glm-5.3",
           "reasoning": "https://z.ai/blog/glm-5.3",
           "modalities": "https://huggingface.co/zai-org/GLM-5.3",
-          "pricing": "https://z.ai/model-api",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
           "access": "https://huggingface.co/zai-org/GLM-5.3",
           "lifecycle": "https://z.ai/blog/glm-5.3",
           "capabilities": "https://z.ai/blog/glm-5.3"
         }
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "access": {
         "official_api": true,
@@ -6997,6 +7056,7 @@
         "quantity": 1000000,
         "dimensions": [
           "input",
+          "cached_input",
           "output"
         ],
         "display_unit": "per 1 million tokens"
@@ -10153,7 +10213,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "PDF"
         ],
         "output": [
           "text"
@@ -10167,6 +10228,67 @@
       ],
       "pricing": {
         "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 100000,
+                  "input": 0.1,
+                  "output": 0.5,
+                  "cached_input": 0.01,
+                  "cache_write_5m": 0.125,
+                  "cache_write_1h": 0.2
+                },
+                {
+                  "min_input_tokens": 100001,
+                  "max_input_tokens": null,
+                  "input": 0.5,
+                  "output": 2.5,
+                  "cached_input": 0.05,
+                  "cache_write_5m": 0.625,
+                  "cache_write_1h": 1
+                }
+              ]
+            },
+            {
+              "scope": "US-only inference",
+              "regions": [
+                "United States"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 100000,
+                  "input": 0.11,
+                  "output": 0.55,
+                  "cached_input": 0.011,
+                  "cache_write_5m": 0.1375,
+                  "cache_write_1h": 0.22
+                },
+                {
+                  "min_input_tokens": 100001,
+                  "max_input_tokens": null,
+                  "input": 0.55,
+                  "output": 2.75,
+                  "cached_input": 0.055,
+                  "cache_write_5m": 0.6875,
+                  "cache_write_1h": 1.1
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        },
+        "previous_tiered": {
           "basis": "input_tokens_per_request",
           "verified_at": "2026-10-12",
           "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
@@ -10217,10 +10339,11 @@
       "page_template": "catalog-reference",
       "official_sources": [
         "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-        "https://platform.claude.com/docs/en/about-claude/pricing"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "provenance": {
-        "verified_at": "2026-10-12",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
@@ -10228,11 +10351,11 @@
           "max_output": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
           "knowledge_cutoff": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
           "reasoning": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-          "modalities": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "modalities": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
           "access": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
           "lifecycle": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
           "capabilities": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+          "pricing": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
         }
       },
       "calculator_eligible": false,
@@ -10312,6 +10435,36 @@
       "pricing": {
         "tiered": {
           "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 200000,
+                  "input": 2,
+                  "output": 12,
+                  "cached_input": 0.2
+                },
+                {
+                  "min_input_tokens": 200001,
+                  "max_input_tokens": null,
+                  "input": 4,
+                  "output": 18,
+                  "cached_input": 0.4
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        },
+        "previous_tiered": {
+          "basis": "input_tokens_per_request",
           "verified_at": "2026-11-26",
           "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
           "scopes": [
@@ -10368,7 +10521,7 @@
         "https://ai.google.dev/gemini-api/docs/deprecations"
       ],
       "provenance": {
-        "verified_at": "2026-11-26",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
@@ -12367,6 +12520,1890 @@
           "minute"
         ],
         "display_unit": "per minute"
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "model_id": "gpt-6.2-astra",
+      "model": "GPT-6.2 Astra",
+      "family": "GPT-6.2",
+      "context_window": 1050000,
+      "max_input_tokens": 922000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-05-18",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "released_at": "2026-11-17",
+      "reasoning": {
+        "type": "reasoning effort",
+        "none_supported": false,
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "notes": [],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Astra reasoning model for text and image inputs with a separate rate above 272,000 input tokens.",
+      "sxf_url": "/models/gpt-6-2-astra/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 272000,
+                  "input": 8.0,
+                  "cached_input": 0.4,
+                  "output": 40.0,
+                  "cache_write": 10.0,
+                  "cache_write_12h": 20.0
+                },
+                {
+                  "min_input_tokens": 272001,
+                  "max_input_tokens": null,
+                  "input": 16.0,
+                  "output": 60.0,
+                  "cached_input": 0.8,
+                  "cache_write": 20.0,
+                  "cache_write_12h": 40.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
+          "access": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md"
+        }
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "model_id": "gpt-6.2-sol",
+      "model": "GPT-6.2 Sol",
+      "family": "GPT-6.2",
+      "context_window": 1050000,
+      "max_input_tokens": 922000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-06-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "released_at": "2026-11-17",
+      "reasoning": {
+        "type": "reasoning effort",
+        "none_supported": false,
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "notes": [],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Sol model for text and image requests with configurable reasoning effort.",
+      "sxf_url": "/models/gpt-6-2-sol/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 272000,
+                  "input": 2.0,
+                  "cached_input": 0.1,
+                  "output": 10.0,
+                  "cache_write": 2.5,
+                  "cache_write_12h": 5.0
+                },
+                {
+                  "min_input_tokens": 272001,
+                  "max_input_tokens": null,
+                  "input": 4.0,
+                  "output": 15.0,
+                  "cached_input": 0.2,
+                  "cache_write": 5.0,
+                  "cache_write_12h": 10.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
+          "access": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md"
+        }
+      }
+    },
+    {
+      "provider": "Anthropic",
+      "model_id": "claude-fable-5-2",
+      "model": "Claude Fable 5.2",
+      "family": "Claude Fable 5.2",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-06",
+      "released_at": "2026-11-09",
+      "retirement_not_before": "2027-11-09",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "always_on": true,
+        "default": "high",
+        "levels": [
+          "supported"
+        ]
+      },
+      "calculator_eligible": false,
+      "notes": [
+        "Available via Claude API subject to provider access and retention requirements."
+      ],
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Adaptive thinking for long documents, images and text with up to 128,000 output tokens.",
+      "sxf_url": "/models/claude-fable-5-2/",
+      "page_template": "family-reference",
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 8.0,
+                  "cached_input": 0.2,
+                  "output": 40.0,
+                  "cache_write_5m": 10.0,
+                  "cache_write_1h": 16.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md"
+        }
+      }
+    },
+    {
+      "provider": "Anthropic",
+      "model_id": "claude-mythos-5-2",
+      "model": "Claude Mythos 5.2",
+      "family": "Claude 5",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-06",
+      "released_at": "2026-11-09",
+      "retirement_not_before": "2027-11-09",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "always_on": true,
+        "default": "high",
+        "levels": [
+          "supported"
+        ]
+      },
+      "calculator_eligible": false,
+      "notes": [
+        "Access restricted to verified organizations; not a generally accessible substitute."
+      ],
+      "limited_access": true,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Restricted-access reasoning model for verified organizations.",
+      "sxf_url": "/models/claude-mythos-5-2/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 8.0,
+                  "cached_input": 0.2,
+                  "output": 40.0,
+                  "cache_write_5m": 10.0,
+                  "cache_write_1h": 16.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md"
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon",
+      "family": "Gemini 4",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+        "Through 30 November 2026 the input, cached input and output rates were $2, $0.10 and $10 per million tokens. The start date is unconfirmed."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": true,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Multimodal reasoning with a shared context window and implicit prompt caching.",
+      "sxf_url": "/models/gemini-4-carbon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-01",
+            "end": null,
+            "input": 4.0,
+            "cached_input": 0.2,
+            "output": 20.0
+          }
+        ],
+        "cache_min_input_tokens": 4096
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-carbon.md"
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-argon",
+      "model": "Gemini 4 Argon",
+      "family": "Gemini 4",
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+        "Historical only. Requests route to gemini-4-carbon at Carbon rates from 2026-12-15.",
+        "Through 30 November 2026 the input, cached input and output rates were $2, $0.10 and $10 per million tokens. The start date is unconfirmed."
+      ],
+      "lifecycle": {
+        "status": "deprecated"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Historical Gemini endpoint redirected to Carbon on 15 December 2026.",
+      "sxf_url": "/models/gemini-4-argon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-01",
+            "end": "2026-12-14",
+            "input": 4.0,
+            "cached_input": 0.2,
+            "output": 20.0
+          }
+        ],
+        "cache_min_input_tokens": 4096
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "lifecycle": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-argon.md"
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "family": "Gemini 4",
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Multimodal model with configurable thinking up to xhigh and implicit caching.",
+      "sxf_url": "/models/gemini-4-neon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 3.0,
+                  "cached_input": 0.15,
+                  "output": 15.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-neon.md"
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "family": "Gemini 4",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Gemini model for long multimodal prompts and configurable thinking.",
+      "sxf_url": "/models/gemini-4-hydrogen/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 1.5,
+                  "cached_input": 0.075,
+                  "output": 7.5
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md"
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-live",
+      "model": "Gemini 4 Live",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 131072,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "capabilities": [
+        "tool-use",
+        "reasoning",
+        "speech-to-speech",
+        "vision",
+        "audio",
+        "video"
+      ],
+      "notes": [
+        "The model page specifies an input token limit. Do not infer a combined context ceiling.",
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "family": "Gemini 4",
+      "knowledge_cutoff": null,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Real-time audio and visual conversations billed by input and output modality.",
+      "sxf_url": "/models/gemini-4-live/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-live.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+        "dimensions": [
+          {
+            "id": "text_input",
+            "label": "Text Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.75,
+            "discrete": true
+          },
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 3.0,
+            "discrete": true
+          },
+          {
+            "id": "image_video_input",
+            "label": "Image Video Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 4.5,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 12.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-nano-banana-3",
+      "model": "Gemini Nano Banana 3",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 131072,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "image-generation",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "notes": [
+        "The model page specifies an input token limit. Do not infer a combined context ceiling.",
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+      "sxf_url": "/models/gemini-nano-banana-3/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "access": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+        "dimensions": [
+          {
+            "id": "text_image_video_input",
+            "label": "Text Image Video Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": true
+          },
+          {
+            "id": "text_thinking_output",
+            "label": "Text Thinking Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": true
+          },
+          {
+            "id": "image_output",
+            "label": "Image Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 30.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "model_id": "gpt-6.3-astra",
+      "model": "GPT-6.3 Astra",
+      "family": "GPT-6.3",
+      "context_window": 1050000,
+      "max_input_tokens": 922000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-05-18",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default": null
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "audio",
+        "long-context"
+      ],
+      "notes": [],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Astra model accepting audio, image and text with a per-request context threshold.",
+      "sxf_url": "/models/gpt-6-3-astra/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 272000,
+                  "input": 8.0,
+                  "output": 40.0,
+                  "cached_input": 0.4,
+                  "cache_write": 10.0,
+                  "cache_write_12h": 20.0
+                },
+                {
+                  "min_input_tokens": 272001,
+                  "max_input_tokens": null,
+                  "input": 16.0,
+                  "output": 60.0,
+                  "cached_input": 0.8,
+                  "cache_write": 20.0,
+                  "cache_write_12h": 40.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
+          "access": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+        }
+      },
+      "service_tiers": {
+        "Fast": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 16.0,
+                "output": 80.0,
+                "cached_input": 0.8,
+                "cache_write": 20.0,
+                "cache_write_12h": 40.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 32.0,
+                "output": 120.0,
+                "cached_input": 1.6,
+                "cache_write": 40.0,
+                "cache_write_12h": 80.0
+              }
+            }
+          ]
+        },
+        "Batch": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 4.0,
+                "output": 20.0,
+                "cached_input": 0.2,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 8.0,
+                "output": 30.0,
+                "cached_input": 0.4,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "model_id": "gpt-6.1-terra",
+      "model": "GPT-6.1 Terra",
+      "family": "GPT-6.1",
+      "context_window": 1050000,
+      "max_input_tokens": 922000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-06-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default": null
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "notes": [],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Terra model with optional reasoning for text and image inputs.",
+      "sxf_url": "/models/gpt-6-1-terra/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 272000,
+                  "input": 1.0,
+                  "output": 5.0,
+                  "cached_input": 0.05,
+                  "cache_write": 1.25,
+                  "cache_write_12h": 2.5
+                },
+                {
+                  "min_input_tokens": 272001,
+                  "max_input_tokens": null,
+                  "input": 2.0,
+                  "output": 7.5,
+                  "cached_input": 0.1,
+                  "cache_write": 2.5,
+                  "cache_write_12h": 5.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "context_window": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "max_output": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "modalities": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "pricing": "https://developers.openai.com/api/docs/pricing.md",
+          "access": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+          "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md"
+        }
+      },
+      "service_tiers": {
+        "Fast": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 2.0,
+                "output": 10.0,
+                "cached_input": 0.1,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 4.0,
+                "output": 15.0,
+                "cached_input": 0.2,
+                "cache_write": 5.0,
+                "cache_write_12h": 10.0
+              }
+            }
+          ]
+        },
+        "Batch": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.5,
+                "output": 2.5,
+                "cached_input": 0.025,
+                "cache_write": 0.625,
+                "cache_write_12h": 1.25
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.0,
+                "output": 3.75,
+                "cached_input": 0.05,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            }
+          ]
+        },
+        "Flex": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "bands": [
+            {
+              "min_input_tokens": 0,
+              "max_input_tokens": 272000,
+              "rates": {
+                "input": 0.5,
+                "output": 2.5,
+                "cached_input": 0.025,
+                "cache_write": 0.625,
+                "cache_write_12h": 1.25
+              }
+            },
+            {
+              "min_input_tokens": 272001,
+              "max_input_tokens": null,
+              "rates": {
+                "input": 1.0,
+                "output": 3.75,
+                "cached_input": 0.05,
+                "cache_write": 1.25,
+                "cache_write_12h": 2.5
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-4-live-translate",
+      "model": "Gemini 4 Live Translate",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 16384,
+      "max_output": 32768,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "speech-to-speech",
+        "audio"
+      ],
+      "family": "Gemini 4",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Live speech translation with distinct input and output audio token rates.",
+      "sxf_url": "/models/gemini-4-live-translate/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live-translate"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 3.5,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 21.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-transcribe-1",
+      "model": "Gemini Transcribe 1",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 262144,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "transcription",
+        "audio",
+        "long-context"
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
+      "sxf_url": "/models/gemini-transcribe-1/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "access": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.25,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Google",
+      "model_id": "gemini-transcribe-live-1",
+      "model": "Gemini Transcribe Live 1",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 32768,
+      "max_output": 8192,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
+      "sxf_url": "/models/gemini-transcribe-live-1/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "access": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 2.5,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 15.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Amazon",
+      "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+      "model": "Amazon Nova Multimodal Embeddings",
+      "released_at": "2025-10-28",
+      "lifecycle": {
+        "status": "current"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "context_window": null,
+      "max_output": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ]
+      },
+      "family": "Nova",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "positioning": "Amazon Bedrock embeddings for retrieval across text, image, audio and video in US East (N. Virginia).",
+      "sxf_url": "/models/amazon-nova-multimodal-embeddings/",
+      "page_template": "catalog-reference",
+      "pricing_status": "official-paid",
+      "capabilities": [
+        "embeddings",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input"
+        ],
+        "display_unit": "per 1 million text tokens, with native charges itemized for us-east-1"
+      },
+      "official_sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+      ],
+      "notes": [
+        "Standard in-region Bedrock rate in us-east-1 only. Use StartAsyncInvoke with the bedrock-runtime endpoint. Batch and other regions are excluded.",
+        "Measure each input separately. Document images and standard images use different prices. No generative output charge is assumed."
+      ],
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "region": "us-east-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "US East (N. Virginia) · Audio Input",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.00014,
+            "discrete": false
+          },
+          {
+            "id": "document_image_input",
+            "label": "US East (N. Virginia) · Document Image Input",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.0006,
+            "discrete": true
+          },
+          {
+            "id": "standard_image_input",
+            "label": "US East (N. Virginia) · Standard Image Input",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 6e-05,
+            "discrete": true
+          },
+          {
+            "id": "text_input",
+            "label": "US East (N. Virginia) · Text Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.135,
+            "discrete": true
+          },
+          {
+            "id": "video_input",
+            "label": "US East (N. Virginia) · Video Input",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.0007,
+            "discrete": false
+          }
+        ]
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "modalities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+          "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "capabilities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
+        }
       }
     }
   ],

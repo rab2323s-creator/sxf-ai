@@ -16,3 +16,11 @@ assert.equal(parseGoogle(g.replaceAll("per 1M tokens in USD","per token in EUR")
 assert.equal(parseGoogle(g.replace("gemini-3.8-flash","gemini-3.8-flash-new"),day).has("gemini-3.8-flash"),false);
 const before=JSON.stringify(catalog);compare(catalog,"Google",parseGoogle(g,day),day);assert.equal(JSON.stringify(catalog),before);
 console.log("PASS: official Anthropic and Google price evidence, tier separation, date boundaries and read-only isolation");
+const html = '# Gemini Developer API pricing\n## Gemini 3.5 Flash-Lite {#gemini-3.5-flash-lite}\n*`gemini-3.5-flash-lite`*\nStandard\n' +
+  '<table><tr><th>Feature</th><th>Free Tier</th><th>Paid Tier, per 1M tokens in USD</th></tr>' +
+  '<tr><td>Input price</td><td>Free of charge</td><td>$0.30 (text / image / video / audio)</td></tr>' +
+  '<tr><td>Output price (including thinking tokens)</td><td>Free of charge</td><td>$2.50</td></tr>' +
+  '<tr><td>Context caching price</td><td>Not available</td><td>$0.03\n$1.00 / 1,000,000 tokens per hour (storage price)</td></tr></table>\n';
+assert.deepEqual(parseGoogle(html,day).get("gemini-3.5-flash-lite"), parseGoogle(g,day).get("gemini-3.5-flash-lite"));
+assert.equal(parseGoogle(html.replace("Standard","Batch"),day).size,0);
+assert.equal(parseGoogle(html.replace("USD","EUR"),day).size,0);

@@ -159,6 +159,19 @@ try:
         page.locator("#pricingNativeEndpoint").select_option(label="International · Singapore")
         page.locator("#pricingNativeUnits").fill("3600")
         assert page.locator("#pricingNativeTotal").inner_text()=="$0.126"
+        page.clock.set_fixed_time(datetime(2026, 12, 15, tzinfo=timezone.utc))
+        page.locator("#pricingDate").fill("2026-12-15")
+        page.locator("#pricingNativeModel").select_option("amazon.nova-2-multimodal-embeddings-v1:0")
+        assert page.locator("#pricingNativeEndpoint option").all_text_contents() == ["In-Region · us-east-1"]
+        page.locator("#pricingNativeDimension").select_option("document_image_input")
+        page.locator("#pricingNativeUnits").fill("1000")
+        assert page.locator("#pricingNativeTotal").inner_text()=="$0.6"
+        page.locator("#pricingNativeDimension").select_option("standard_image_input")
+        assert page.locator("#pricingNativeTotal").inner_text()=="$0.06"
+        page.locator("#pricingNativeModel").select_option("gemini-4-live")
+        assert page.locator("#pricingNativeEndpointField").is_hidden()
+        page.locator("#pricingNativeDimension").select_option("audio_input")
+        assert page.locator("#pricingNativeTotal").inner_text()=="$0.003"
         page.close()
         page = browser.new_page(java_script_enabled=False)
         page.goto(url, wait_until="domcontentloaded")

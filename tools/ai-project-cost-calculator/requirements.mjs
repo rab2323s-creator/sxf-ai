@@ -148,7 +148,7 @@ export function requirements(ctx) {
       h("small", {}, row.model.provider + " · " + row.model.model_id)],
     [num(row.model.context_window), h("small", {}, row.model.context_window == null ? "Context unpublished" : "context tokens")],
     [usd(row.monthly), h("small", {}, row.quote?.ok ? [row.quote.label, row.priceProfile ? " · " + row.priceProfile : "", " · " + row.quote.displayUnit] : "Local analysis needed")],
-    btn("Use in workflow", () => ctx.addModel(row.model.model_id, s.deployment === "local" ? "local" : "model"),
+    btn("Use in workflow", () => ctx.addModel(row.model.model_id, s.deployment === "local" || !row.quote?.ok ? "local" : "model"),
       {id: "choose-" + row.model.model_id.replace(/[^\w-]/g, "-")})
   ]))) : notice("No models meet every documented requirement at these settings. Inspect the evidence gaps and exclusion reasons below.");
   const notes = shortlist.length ? details("candidate-notes", "Why these models are eligible", shortlist.map(row =>
@@ -176,6 +176,8 @@ export function requirements(ctx) {
       (s.workload.modelId ? "" : " based on the shortlist order") + " · " + autoModel.quote.label +
       (autoModel.quote.reviewRequired ? " · price reverification due." : ".")) : null,
     tuning, referenceNote,
+    s.workload.modelId && !configured ? notice("Saved reference " + s.workload.modelId +
+      " is unavailable. Select another model explicitly to change this scenario.") : null,
     section("Eligible shortlist", found.eligible.length + " eligible · " + missing.length + " need evidence · " + blocked.length + " excluded"),
     p(s.priority === "cost" && !found.comparable ?
       "Costs are ordered within comparable workload classes. Choose a class or a reference model to calculate a single-model estimate." :

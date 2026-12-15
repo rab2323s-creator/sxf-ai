@@ -8,14 +8,25 @@ function parseStandard(text) {
   const lines=text.split(/\r?\n/), starts=lines.flatMap((l,i)=>l.trim()===title?[i]:[]);
   if(starts.length!==1)throw Error("Expected one Standard pricing section");
   const start=starts[0],end=lines.findIndex((l,i)=>i>start&&/^#{1,6}\s/.test(l.trim()));
-  if(end<0||lines[end].trim()!=="### Batch pricing data")throw Error("Unrecognized Standard section boundary");
+  const boundary=lines[end]?.trim();
+  if(!["### Batch pricing data","### Fast pricing data"].includes(boundary))throw Error("Unrecognized Standard section boundary");
   if(!lines.slice(Math.max(0,start-25),start).some(l=>l.trim()==="Prices per 1M tokens."))throw Error("Billing unit not confirmed");
   const short=["input","output","cached_input","cache_write","cache_write_12h"];
   const longHeader=["Model","Short context input","Short context output","Short context cached input","Short context 30m write","Short context 12h write","Long context input","Long context output","Long context cached input","Long context 30m write","Long context 12h write"];
   const simpleHeader=["Model","Input","Output","Cached input"];
   const rows=new Map();let columns=null;let separator=false;
-  for(const line of lines.slice(start+1,end)){
-    const s=line.trim();if(!s.startsWith("|")){if(s&&s!=="Batch")throw Error("Unexpected content in Standard table");continue;}
+  const standard=lines.slice(start+1,end);
+  // The new page inserts a separate background-discount note before Fast.
+  const note=standard.findIndex(l=>l.trim()==='<a id="background-completion-windows"></a>');
+  if(note>=0){
+    const tail=standard.splice(note+1).map(l=>l.trim()).filter(Boolean);
+    standard.pop();
+    if(boundary!=="### Fast pricing data" || tail.length!==2 || tail[1]!=="Fast" ||
+       !tail[0].includes("[eligible background requests]") || tail[0].includes("|"))
+      throw Error("Unexpected background pricing boundary");
+  }
+  for(const line of standard){
+    const s=line.trim();if(!s.startsWith("|")){if(s&&s!==(boundary==="### Fast pricing data"?"Fast":"Batch"))throw Error("Unexpected content in Standard table");continue;}
     if(!s.endsWith("|"))throw Error("Malformed table row");
     const cells=s.slice(1,-1).split("|").map(x=>x.trim());
     if(cells[0]==="Model"){
@@ -38,7 +49,13 @@ function parseStandard(text) {
     rows.set(id,rates);
   }
   if(separator||!rows.size)throw Error("Empty Standard table");
-  const longRule=lines.filter(l=>l.trim()==="Short context: ≤272K input tokens. Long context: >272K input tokens.").length===1;
+  // The provider moved the boundary from a footer into the Flagship models introduction.
+  // An ambiguous or changed threshold must still block comparison.
+  const legacy="Short context: ≤272K input tokens. Long context: >272K input tokens.";
+  const intro="Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available. For [GPT‑6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), Long rates apply to the entire request.";
+  const statements=lines.map(l=>l.trim()).filter(l=>l.startsWith("Short context:")||l.startsWith("Use **Short**"));
+  const longRule=statements.length===1 && (statements[0]===legacy ||
+    statements[0]===intro && lines.slice(Math.max(0,start-25),start).some(l=>l.trim()===intro));
   return {rows,longRule};
 }
 function compare(catalog,parsed,day) {
@@ -47,19 +64,28 @@ function compare(catalog,parsed,day) {
   for(const m of catalog.models.filter(m=>m.provider==="OpenAI")){
     const result={model_id:m.model_id,status:"unsupported",fields:[],additional_published_fields:[]};
     results.push(result);
-    if(m.pricing_status!=="official-paid"||m.pricing_basis?.meter!=="tokens"||m.pricing_basis.quantity!==1000000||m.pricing_basis.display_unit!=="per 1 million tokens"||m.pricing?.tiered||m.pricing?.variable||m.lifecycle?.status==="deprecated")continue;
-    if(m.provenance?.evidence?.pricing!=="https://developers.openai.com/api/docs/pricing"){result.status="source_mismatch";continue;}
-    const active=(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
+    if(m.pricing_status!=="official-paid"||m.pricing_basis?.meter!=="tokens"||m.pricing_basis.quantity!==1000000||m.pricing_basis.display_unit!=="per 1 million tokens"||m.pricing?.variable||m.lifecycle?.status==="deprecated")continue;
+    if(![SOURCE,"https://developers.openai.com/api/docs/pricing", "https://developers.openai.com/api/docs/models/"+m.model_id].includes(m.provenance?.evidence?.pricing)){result.status="source_mismatch";continue;}
+    const snapshot=m.pricing?.tiered;
+    const bands=snapshot?.scopes?.find(s=>s.scope==="Global")?.tiers;
+    if(snapshot && (snapshot.verified_at>day || snapshot.source_url!==SOURCE || bands?.length!==2 ||
+       bands[0].min_input_tokens!==1 || bands[0].max_input_tokens!==272000 ||
+       bands[1].min_input_tokens!==272001 || bands[1].max_input_tokens!==null))continue;
+    const active=snapshot?[bands[0]]:(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
     if(active.length!==1){result.status="no_unique_active_period";continue;}
     const row=parsed.rows.get(m.model_id);
     if(!row){result.status="exact_row_missing";continue;}
     if(m.rate_reviews?.some(r=>r.observed_at<=day)){result.status="existing_rate_review";continue;}
-    const p=active[0],fields={};
+    const p={...active[0]},fields={};
+    if(day<m.pricing.cache_write_12h_observed_at)delete p.cache_write_12h;
     const keys=["input","output","cached_input","cache_write","cache_write_5m","cache_write_1h","cache_write_12h"];
     for(const k of keys)if(Object.hasOwn(p,k))fields["short."+k]=p[k];
     if(!Object.hasOwn(p,"input")||!Object.hasOwn(p,"output")){result.status="unsupported";continue;}
     const lr=m.pricing.long_context;
-    if(Object.keys(row).some(k=>k.startsWith("long."))){
+    if(snapshot){
+      if(!parsed.longRule){result.status="context_policy_unconfirmed";continue;}
+      for(const k of keys)if(Object.hasOwn(bands[1],k))fields["long."+k]=bands[1][k];
+    }else if(Object.keys(row).some(k=>k.startsWith("long."))){
       if(!parsed.longRule||!lr||lr.threshold_input_tokens!==272000||lr.condition!=="total input tokens greater than 272000"||lr.applies_to_entire_request!==true){result.status="context_policy_unconfirmed";continue;}
       for(const k of keys)if(Object.hasOwn(p,k)){
         if(typeof lr.multipliers?.[k]!=="number"){result.status="context_policy_unconfirmed";break;}

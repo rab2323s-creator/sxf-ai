@@ -5,9 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_model_candidates import validate_queue, REGISTRY_PATH
+
 SOURCE = ROOT / "data/model-pricing.json"
 TARGET = ROOT / "api/v1/models.json"
 CANDIDATES = ROOT / "data/model-candidates/queue.json"
@@ -26,7 +30,8 @@ def expected_snapshot() -> bytes:
         raise ValueError("Public catalog has missing source evidence")
     candidate_ids = {
         candidate["observed_identity"]["provider_native_id"]
-        for candidate in json.loads(CANDIDATES.read_text(encoding="utf-8"))["candidates"]
+        for candidate in validate_queue(json.loads(CANDIDATES.read_text(encoding="utf-8")),
+                                        json.loads(REGISTRY_PATH.read_text(encoding="utf-8")))
         if candidate["change_type"] == "new_model" and candidate["review"]["status"] != "approved"
     }
     public_ids = {identifier for model in models for identifier in (model["model_id"], *model.get("aliases", []))}

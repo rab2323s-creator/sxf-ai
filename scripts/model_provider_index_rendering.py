@@ -39,7 +39,7 @@ def provider_index_html(items, context: ProviderIndexContext):
         cards.append(
             f'''<a class="tracked-model" href="/providers/{escape(provider_slug(provider), quote=True)}/">
               <span>{len(models):02d}</span><strong>{escape(provider)}</strong>
-              <small>{len(models)} tracked model{"s" if len(models) != 1 else ""} · {paid} calculator-priced · verified {escape(verified)}</small><b>↗</b>
+              <small>{len(models)} tracked model{"s" if len(models) != 1 else ""} · {paid} calculator-priced · latest model check {escape(verified)}</small><b>↗</b>
             </a>'''
         )
 
@@ -86,7 +86,7 @@ def provider_index_html(items, context: ProviderIndexContext):
         <div class="collection-stats">
           <div><strong>{len(providers)}</strong><span>providers</span></div>
           <div><strong>{len(MODEL_PRICING_CATALOG["models"])}</strong><span>tracked models</span></div>
-          <div><strong>{escape(MODEL_PRICING_CATALOG["source_verified"])}</strong><span>catalog verified</span></div>
+          <div><strong>{escape(MODEL_PRICING_CATALOG["source_verified"])}</strong><span>catalog snapshot</span></div>
         </div>
       </section>
       <section class="shell">

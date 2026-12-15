@@ -302,13 +302,19 @@
     if (!catalog) return;
     syncCompareOptions();
     const model = byId.get(modelSelect.value);
-    if (!model) return;
+    if (!model || !isTokenCalculatorModel(model)) {
+      resultModelName.textContent = modelSelect.value;
+      for (const item of [perRequestNode, perDayNode, perMonthNode, perThousandNode, inputCostNode, cachedCostNode, outputCostNode])
+        item.textContent = "—";
+      rateProfileNode.textContent = "This linked model is unavailable for Standard token billing. Choose another model to calculate.";
+      return;
+    }
 
     const input = tokenValue(inputTokens);
     const cached = tokenValue(cachedTokens);
     const output = tokenValue(outputTokens);
     const usage = volume();
-    const date = billingDate.value || utcToday();
+    const date = billingDate.value;
     const result = estimate(model, date, input, cached, output);
 
     resultModelName.textContent = model.model;
@@ -445,8 +451,11 @@
       appendModelGroups(compareSelect, true);
       if (byId.has("gpt-6-sol")) modelSelect.value = "gpt-6-sol";
       billingDate.value = utcToday();
-      const prefill = window.SXFWorkloadPrefill?.parse(location.search, id => isTokenCalculatorModel(byId.get(id)));
+      const prefill = window.SXFWorkloadPrefill?.parse(location.search, id => Boolean(id && id.length <= 160));
       if (prefill) {
+        if (!isTokenCalculatorModel(byId.get(prefill.model))) {
+          modelSelect.prepend(new Option(prefill.model + " · unavailable", prefill.model));
+        }
         modelSelect.value = prefill.model;
         billingDate.value = prefill.date;
         inputTokens.value = prefill.input;
@@ -457,8 +466,8 @@
       }
       modelCountNode.textContent = String(data.models.length);
       providerCountNode.textContent = String(new Set(data.models.map(model => model.provider)).size);
-      verifiedDateNode.textContent = data.source_verified || "Current";
-      statusNode.textContent = "Catalog verified " + (data.source_verified || "");
+      verifiedDateNode.textContent = data.source_verified || "Unavailable";
+      statusNode.textContent = "Catalog snapshot " + (data.source_verified || "");
       statusNode.classList.add("is-ready");
       render();
     })

@@ -2,7 +2,7 @@ import "../../assets/project-economics.js";
 import {localCapacityEvidence, localEstimate} from "./local.mjs";
 export {localEstimate, vramFinder} from "./local.mjs";
 import {makeNode, modelTypes, types, validate} from "./scenario.mjs";
-import {dimensions, endpointOptions, lifecycle, quote} from "./catalog.mjs";
+import {dimensions, discovery, endpointOptions, lifecycle, quote} from "./catalog.mjs";
 import {simulate} from "./graph.mjs";
 import {evaluationFingerprint, sampleApplicability} from "./measurements.mjs";
 
@@ -17,6 +17,7 @@ function nodeQuote(s, node, catalog, today, local) {
   const model = catalog.byId.get(node.modelId);
   if (!model || model.access?.official_api !== true) return {ok: false, message: "Select a model with documented official API access."};
   const contract = lifecycle(model, s.workload.date);
+  if (contract.shutdown) return {ok: false, message: "This endpoint has shut down. Select a different model explicitly."};
   if (contract.redirected) return {ok: false, message: "This identifier redirects to " + contract.redirected.target_id + ". Choose a documented billing contract for the target."};
   if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) return {ok: false, message: "Enable historical records to model this catalog entry."};
   if (!node.custom && !isSuitableNode(node.type, model, s))
@@ -29,7 +30,7 @@ function nodeQuote(s, node, catalog, today, local) {
 
 export function workloadForNode(s, node, model) {
   const w = {...(node.custom ? node : s.workload), date: s.workload.date};
-  if (node.custom) return w;
+  if (node.custom || w.dimension && model.media_billing?.dimensions?.some(item => item.id === w.dimension)) return w;
   if (node.type === "embedding" || model.capabilities?.includes("embeddings") && !model.pricing_basis?.dimensions?.includes("output")) {
     w.output = 0;
     w.cacheWrite = 0;
@@ -38,8 +39,6 @@ export function workloadForNode(s, node, model) {
     const sameMeter = s.meter === model.pricing_basis?.meter || s.meter === "catalog";
     w.dimension = sameMeter ? w.dimension : "";
     w.units = sameMeter ? w.units : 0;
-  } else {
-    w.dimension = "";
   }
   return w;
 }
@@ -95,6 +94,15 @@ export function compute(s, catalog, today, localCatalog, shortlist) {
   if (auto && s.deployment !== "local") {
     const selection = s.workload.modelId || shortlist.find(row => row.quote?.ok && row.autoEligible !== false)?.model.model_id;
     if (selection) using = single(s, selection, nodeTypeFor(catalog.byId.get(selection)));
+    // A reference can exceed budget, but a saved ID never overrides hard requirements.
+    // Recheck only that ID, retaining it in the scenario even when it cannot be quoted.
+    if (s.workload.modelId && catalog.byId.has(selection)) {
+      const explicit = discovery({models: [catalog.byId.get(selection)]}, {...s, budget: null}, today).rows[0];
+      if (explicit.excluded.length || explicit.uncertain.length) {
+        return {ok: false, error: selection + " · " + [...explicit.excluded, ...explicit.uncertain].join(" · "),
+          auto, local, scenario: using, evaluationFingerprint: () => null};
+      }
+    }
   }
   if (auto && s.deployment === "local" && local.feasible) using = single(s, "", "local");
   const e = s.economics;
@@ -172,8 +180,13 @@ export function alternative(s, kind, economy, premium, share, failure, overhead,
     edges: [...base.edges, connect("primary", "secondary", kind === "fallback" ? "failure" : "success")]};
 }
 
+export function routable(row, s) {
+  return row.quote?.ok && !row.quote.media && row.quote.meter === "tokens" &&
+    !row.excluded?.length && !row.uncertain?.length && isSuitableNode("model", row.model, s);
+}
+
 export function optimize(s, shortlist, catalog, today, localCatalog, settings) {
-  const candidates = shortlist.filter(row => row.quote?.ok && row.quote.meter === "tokens")
+  const candidates = shortlist.filter(row => routable(row, s))
     .sort((a, b) => a.quote.total - b.quote.total);
   const premium = candidates.find(row => row.model.model_id === settings.premium);
   if (!premium) return [];

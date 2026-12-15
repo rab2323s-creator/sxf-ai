@@ -76,7 +76,7 @@ def enrich_gpt6_astra_page(page, models_by_id):
             raise ValueError("Astra study needs a review of published token limits")
         pricing = m["pricing"]["long_context"]
         if pricing["threshold_input_tokens"] != 272000 or pricing["multipliers"] != {
-            "input":2, "cached_input":2, "cache_write":2, "output":1.5
+            "input":2, "cached_input":2, "cache_write":2, "cache_write_12h": 2, "output":1.5
         }:
             raise ValueError("Astra study needs a review of the long-context contract")
     original_schema = re.search(r'<script type="application/ld\+json">(.+?)</script>', page, re.S)

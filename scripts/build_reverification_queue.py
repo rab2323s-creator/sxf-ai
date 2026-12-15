@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,7 +85,9 @@ def source_urls(model: dict) -> list[str]:
 
 def build_queue(catalog: dict, as_of: date | None = None) -> dict:
     snapshot_date = parse_date(catalog["source_verified"], "catalog.source_verified")
-    anchor = snapshot_date if as_of is None else as_of
+    anchor = as_of or datetime.now(timezone.utc).date()
+    if anchor < snapshot_date:
+        raise FreshnessError("Review date cannot predate the catalog snapshot")
     items = []
     for model in catalog["models"]:
         verified = parse_date(model["provenance"]["verified_at"], f"{model['model_id']}.verified_at")
@@ -155,10 +157,18 @@ def rendered(queue: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Reproduce a specific UTC review day")
     args = parser.parse_args()
     try:
         catalog = load_json(CATALOG_PATH)
-        queue = build_queue(catalog)
+        # A committed artifact must be reproducible between scheduled refreshes.
+        # An explicit --as-of also checks that the stored day is the requested day.
+        anchor = args.as_of
+        if args.check and anchor is None:
+            anchor = parse_date(load_json(OUTPUT_PATH)["as_of"], "queue.as_of")
+            if anchor > datetime.now(timezone.utc).date():
+                raise FreshnessError("Future review queue date")
+        queue = build_queue(catalog, anchor)
         expected = rendered(queue)
         if args.check:
             actual = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else ""

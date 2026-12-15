@@ -124,3 +124,28 @@ assert all(candidate["review"]["status"] in module.REVIEW_STATUSES for candidate
 assert all(candidate["validation"]["status"] in module.VALIDATION_STATUSES for candidate in validated)
 
 print(f"Candidate/review contract regression tests OK: {len(validated)} queued candidates")
+
+# The API builder itself must reject pending native IDs hidden in aliases or
+# an approval flag without the validation and reviewer record.
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import build_pricing_api as api
+
+with TemporaryDirectory() as temp:
+    path = Path(temp)
+    for mutate in ("alias", "unvalidated approval"):
+        public = json.loads(api.SOURCE.read_text())
+        pending = json.loads(api.CANDIDATES.read_text())
+        addition = next(c for c in pending["candidates"] if c["change_type"] == "new_model" and c["review"]["status"] == "pending")
+        public["models"][0].setdefault("aliases", []).append(addition["observed_identity"]["provider_native_id"])
+        if mutate == "unvalidated approval":
+            addition["review"]["status"] = "approved"
+        (path / "public").write_text(json.dumps(public))
+        (path / "queue").write_text(json.dumps(pending))
+        with patch.object(api, "SOURCE", path / "public"), patch.object(api, "CANDIDATES", path / "queue"):
+            try:
+                api.expected_snapshot()
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("API accepted " + mutate)

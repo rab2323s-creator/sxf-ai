@@ -317,8 +317,9 @@ def validate_model_history():
     changed_catalog = copy.deepcopy(catalog)
     target = changed_catalog["models"][0]
     target["context_window"] += 1
-    target["provenance"]["verified_at"] = "2026-09-28"
-    changed_catalog["source_verified"] = "2026-09-28"
+    next_day = datetime.fromisoformat(catalog["source_verified"]) + timedelta(days=1)
+    target["provenance"]["verified_at"] = next_day.date().isoformat()
+    changed_catalog["source_verified"] = next_day.date().isoformat()
     updated, events = sync_history(changed_catalog, history)
     if len(events) != 1:
         fail(f"model history change regression created {len(events)} events instead of 1")
@@ -1152,8 +1153,10 @@ def validate_compare_contracts_and_model_histories():
     ):
         if marker_text not in hub_html:
             fail(f"compare hub missing v2 marker: {marker_text}")
-    if "effectiveRates" not in compare_js_text or "modelCost" not in compare_js_text:
-        fail("compare builder must apply catalog pricing rules")
+    engine_text = (ROOT / "compare/decision-engine.js").read_text(encoding="utf-8")
+    if (not all(f"engine.pricing({side}, task, utcToday())" in compare_js_text for side in ("left", "right"))
+            or "policy.tokenQuote(model," not in engine_text or "policy.endpointGroups(model, date)" not in engine_text):
+        fail("compare builder must apply the shared pricing policy to both models and resolve documented scopes")
     if "best model" in compare_js_text.lower():
         fail("compare builder must not manufacture a universal best-model claim")
 

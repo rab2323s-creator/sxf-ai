@@ -6,6 +6,19 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from validate_pricing_candidate_evidence import validate_observations
 queue=json.loads((ROOT/"data/model-candidates/queue.json").read_text())
 registry=json.loads((ROOT/"data/model-identity/registry.json").read_text())
+validate_observations(queue,registry)
+archive=json.loads((ROOT/"data/model-candidates/approved-2026-12-15.json").read_text())["approved_candidates"]
+published={m["model_id"]:m for m in json.loads((ROOT/"data/model-pricing.json").read_text())["models"]}
+added=set()
+for candidate in archive:
+    assert candidate["review"]["status"]=="approved"
+    record=candidate["proposed_record"]
+    if candidate["change_type"]=="new_model":
+        added.add(record["model_id"])
+        assert published[record["model_id"]]==record
+# Replay the evidence against the identities present before the batch was promoted.
+registry["models"]=[m for m in registry["models"] if m["canonical_model_id"] not in added]
+queue["candidates"].extend(archive)
 rows=validate_observations(queue,registry)
 byid={c["observed_identity"]["provider_native_id"]:c for c in rows}
 assert {"gpt-6.2-astra","gpt-6.2-sol","claude-fable-5-2","claude-mythos-5-2","gemini-4-carbon","gemini-4-argon","gemini-4-neon","gemini-4-hydrogen"}<=set(byid)
@@ -40,3 +53,19 @@ except ValueError:
 else:
     raise AssertionError("Invalid media rate accepted")
 print("PASS: verified candidate membership, effective dates, multimodal prices, nonfinite/negative amounts and overlap rejection")
+
+# A new Standard row cannot validate a missing or malformed long-context tier.
+for key in ("gpt-6.3-astra", "gpt-6.1-terra"):
+    bad = copy.deepcopy(queue)
+    item = next(c for c in bad["candidates"] if c["observed_identity"]["provider_native_id"] == key)
+    del item["diff"]["pricing"]["after"]["context_bands_by_service_tier"]["Fast"]["long_context"]["output"]
+    try:
+        validate_observations(bad, registry)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Incomplete context-specific Fast rates accepted")
+for key in ("gemini-transcribe-1", "gemini-transcribe-live-1", "gemini-4-live-translate"):
+    pricing = byid[key]["diff"]["pricing"]["after"]
+    assert pricing["effective_from"] is None and pricing["meter"] == "tokens"
+    assert "audio_input" in pricing["rates"] and "audio_input_per_minute" in pricing["reported_equivalents"]

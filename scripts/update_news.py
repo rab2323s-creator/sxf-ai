@@ -1418,7 +1418,7 @@ def catalog_owns_model_route(name):
     for model in MODEL_PRICING_CATALOG["models"]:
         if model.get("model", "").lower() != name.lower():
             continue
-        return model.get("sxf_url") == f"/models/{slugify(name)}/"
+        return model.get("page_template") != "family-reference" and model.get("sxf_url") == f"/models/{slugify(name)}/"
     return False
 
 
@@ -1826,6 +1826,9 @@ def catalog_period_for_date(model, on_date=None):
         start = datetime.fromisoformat(period["start"]).date()
         end = datetime.fromisoformat(period["end"]).date() if period.get("end") else None
         if target >= start and (end is None or target <= end):
+            observed = model["pricing"].get("cache_write_12h_observed_at")
+            if observed and target.isoformat() < observed:
+                period = {k: v for k, v in period.items() if k != "cache_write_12h"}
             return reviewed_standard_period(model, period, target)
     return None
 
@@ -1852,8 +1855,11 @@ def effective_standard_price(model_id, input_tokens=0, on_date=None):
     if long_context and (input_tokens > int(long_context["threshold_input_tokens"]) or (input_tokens == int(long_context["threshold_input_tokens"]) and "at or above" in long_context.get("condition", ""))):
         multipliers = long_context["multipliers"]
         for key in ("input", "cached_input", "cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h", "output"):
-            if key in rates and key in multipliers:
-                rates[key] = rates[key] * multipliers[key]
+            if key in rates:
+                if key in multipliers and rates[key] is not None:
+                    rates[key] *= multipliers[key]
+                else:
+                    rates.pop(key)
         rates["long_context_applied"] = True
     else:
         rates["long_context_applied"] = False
@@ -1932,10 +1938,16 @@ def catalog_tiered_detail_html(model):
                 f'{lower:,}–{upper:,} input tokens/request'
                 if upper is not None else f'{lower:,}+ input tokens/request (within model limits)'
             )
+            cache = "".join(
+                f' · {escape(catalog_price_label(tier[key]))} {label}'
+                for key, label in (("cached_input", "cache read"), ("cache_write", "30m write"),
+                                   ("cache_write_12h", "12h write"), ("cache_write_5m", "5m write"),
+                                   ("cache_write_1h", "1h write")) if key in tier
+            )
             rows.append(
                 f'<div><span>{escape(scope["scope"])} · {escape(regions)} · {escape(tokens)}</span>'
                 f'<p>{escape(catalog_price_label(tier["input"]))} input · '
-                f'{escape(catalog_price_label(tier["output"]))} output per 1 million tokens</p></div>'
+                f'{escape(catalog_price_label(tier["output"]))} output{cache} per 1 million tokens</p></div>'
             )
     return (
         '<section class="model-deep-section"><div class="model-section-head">'
@@ -2572,6 +2584,10 @@ def homepage_change_cards(limit=3, on_date=None):
             price_text = f'{catalog_price_label(input_price)} in · {catalog_price_label(output_price)} out / MTok'
         elif catalog_tiered_global(model):
             price_text = catalog_tiered_short_label(model)
+        elif model.get("media_billing") and not model.get("pricing", {}).get("standard"):
+            price_text = "By modality · see measured rates"
+        elif model.get("lifecycle", {}).get("status") == "deprecated" and not on_date:
+            price_text = "Historical · no current rate"
         elif model_id in ELEVENLABS_LIST_PRICE_IDS:
             price_text = elevenlabs_list_price(model, on_date)
         elif model.get("availability"):
@@ -4014,6 +4030,11 @@ def tracked_models_html(items):
     return "".join(cards)
 
 def model_explorer_html():
+    from build_model_index import build_index, rendered
+    day = datetime.now(timezone.utc).date()
+    # The full response digest also detects partial or mixed CDN deployments
+    # where a price or capability changed without changing the model count.
+    checksum = hashlib.sha256(rendered(build_index(MODEL_PRICING_CATALOG, day)).encode()).hexdigest()
     verified = MODEL_PRICING_CATALOG["source_verified"]
     models = MODEL_PRICING_CATALOG["models"]
     providers = sorted({model["provider"] for model in models})
@@ -4026,19 +4047,20 @@ def model_explorer_html():
         pricing_status = model_pricing_status(model)
         basis = model.get("pricing_basis", {})
         meter = basis.get("meter")
-        period = catalog_period_for_date(model)
+        period = catalog_period_for_date(model, day)
         capabilities = model.get("capabilities", [])
         search = " ".join([
-            model["model"], model["model_id"], model["provider"],
+            model["model"], model["model_id"], model["provider"], " ".join(model.get("aliases", [])),
             model.get("family", ""), model.get("positioning", ""),
             " ".join(modalities), " ".join(capabilities), pricing_status, str(meter or ""),
         ]).lower()
 
         input_value = float("inf")
         output_value = float("inf")
-        input_label = "Not published"
-        cached_label = "—"
-        output_label = "—"
+        blocked = {item["dimension"] for item in active_rate_reviews(model, day)}
+        input_label = "Review required" if blocked & {"input", *basis.get("dimensions", [])[:1]} else "Not published"
+        cached_label = "Review required" if "cached_input" in blocked else "—"
+        output_label = "Review required" if "output" in blocked else "—"
 
         if pricing_status == "official-paid" and period:
             if meter == "tokens":
@@ -4064,11 +4086,15 @@ def model_explorer_html():
             output_label = f'From {catalog_price_label(tier["output"])} {basis.get("display_unit", "")} (Global {qualifier}; tiered)'
             # Keep numeric sort as unavailable: a conditional tier rate is not a flat price.
 
+        elif model.get("media_billing") and not period:
+            input_label = output_label = "By modality"
         if regional := catalog_regional_summary(model):
             input_value = output_value = float("inf")
             input_label = regional
             cached_label = output_label = "—"
 
+        if meter != "tokens" or basis.get("quantity") != 1_000_000 or not model.get("calculator_eligible"):
+            input_value = output_value = float("inf")
         context = model.get("context_window")
         context_value = "" if context is None else str(int(context))
         context_label = "Not published" if context is None else f"{int(context):,}<small>tokens</small>"
@@ -4100,11 +4126,12 @@ def model_explorer_html():
         for provider in providers
     ]
 
-    return f'''<section class="model-explorer shell" data-model-explorer aria-labelledby="model-explorer-title">
+    return f'''<section class="model-explorer shell" data-model-explorer data-index-sha256="{checksum}" aria-labelledby="model-explorer-title">
       <div class="model-explorer-head">
         <div><p class="eyebrow">SXF MODEL DATABASE</p><h2 id="model-explorer-title">Compare verified model economics and limits.</h2><p>One normalized view of provider-published Standard pricing, native billing units, context windows and output limits.</p></div>
-        <div class="model-verification-badge"><span>PRIMARY-SOURCE VERIFIED</span><strong>{escape(verified)}</strong><small>{len(models)} models · {len(providers)} providers</small></div>
+        <div class="model-verification-badge"><span>CATALOG SNAPSHOT</span><strong>{escape(verified)}</strong><small>{len(models)} models · {len(providers)} providers</small></div>
       </div>
+      <p class="model-review-summary">PRIMARY-SOURCE VERIFIED · Each row shows its own verification date. <span id="modelReviewSummary" role="status"></span></p>
       <div class="model-explorer-toolbar">
         <label class="model-search"><span class="sr-only">Search model database</span><input id="modelExplorerSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
         <div class="model-provider-filters" aria-label="Filter models by provider">{"".join(provider_buttons)}</div>
@@ -5314,6 +5341,27 @@ def catalog_model_reference_html(model_id, items):
         display_unit = model["pricing"]["regional"].get("native_unit", {}).get("display_unit", display_unit)
         output_fact_label = "SCOPED RATES"
 
+    if not price and model["lifecycle"]["status"] == "deprecated" and model.get("pricing", {}).get("standard"):
+        primary_price = "Historical only"
+        pricing_summary = "Historical pricing only. See previously verified periods below."
+    media = model.get("media_billing")
+    if media:
+        if not price and not tiered_rates:
+            primary_label, primary_price = "MEDIA BILLING", "By modality"
+            pricing_summary = "Rates depend on measured input and output modalities"
+        rows = "".join(
+            f'<div><span>{escape(d["label"])}</span><p>{escape(catalog_price_label(d["rate"]))} '
+            f'per {d["quantity"]:,} {escape(d["unit"])}</p></div>'
+            for d in media["dimensions"]
+        )
+        tiered_details += (
+            '<section class="model-deep-section"><div class="model-section-head">'
+            '<p class="eyebrow">MEDIA BILLING</p><h2>Rates by measured unit</h2></div>'
+            f'<div class="model-caveat-list">{rows}</div><p class="reference-note">'
+            f'Observed {escape(media["observed_at"])} · '
+            f'<a href="{escape(media["source_url"], quote=True)}">Official rates ↗</a></p></section>'
+        )
+
     source_links = "".join(
         f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
         f'<span>{escape(urlparse(url).netloc + urlparse(url).path)}</span><b>↗</b></a>'
@@ -6098,13 +6146,8 @@ def generic_provider_page_html(provider, items):
         basis = model.get("pricing_basis", {})
         meter = basis.get("meter")
         display_unit = basis.get("display_unit", "")
-        schedule = model.get("pricing", {}).get("standard", [])
-        period = next((
-            candidate for candidate in schedule
-            if MODEL_PRICING_CATALOG["source_verified"] >= candidate["start"]
-            and (not candidate.get("end") or MODEL_PRICING_CATALOG["source_verified"] <= candidate["end"])
-        ), None)
-        pricing = pricing_status
+        period = catalog_period_for_date(model)
+        pricing = "Review required" if pricing_status == "official-paid" else pricing_status
         if pricing_status == "official-paid" and period:
             if meter == "tokens":
                 parts = []
@@ -6112,8 +6155,8 @@ def generic_provider_page_html(provider, items):
                     parts.append(f'{catalog_price_label(period["input"])} input')
                 if period.get("output") is not None:
                     parts.append(f'{catalog_price_label(period["output"])} output')
-                pricing = " · ".join(parts)
-                if pricing and display_unit:
+                pricing = " · ".join(parts) if parts else "Review required"
+                if parts and display_unit:
                     pricing += f" {display_unit}"
             else:
                 dimensions = basis.get("dimensions", [])
@@ -6122,6 +6165,8 @@ def generic_provider_page_html(provider, items):
                     pricing = f'{catalog_price_label(rates[dimensions[0]])} {display_unit}'.strip()
         elif catalog_tiered_global(model):
             pricing = catalog_tiered_short_label(model)
+        elif model.get("media_billing") and not period:
+            pricing = "By modality · see measured rates"
         if regional := catalog_regional_summary(model):
             pricing = regional
         context = model.get("context_window")
@@ -11277,6 +11322,8 @@ def model_pricing_page_html():
             notes.append("Calculator service tiers · " + escape(", ".join(model["service_tiers"])))
         if model.get("media_billing"):
             notes.append("Specialist billing dimensions available in the calculator.")
+            for dim in model["media_billing"]["dimensions"]:
+                notes.append(escape(f'{dim["label"]} · {catalog_price_label(dim["rate"])} per {dim["quantity"]:,} {dim["unit"]}'))
         for note in model.get("notes", [])[:0 if reviews else 1]:
             notes.append(escape(note))
 
@@ -11309,7 +11356,11 @@ def model_pricing_page_html():
             tier = catalog_tiered_global(model)[1]["tiers"][0]
             primary_label = f'From {catalog_price_label(tier["input"])}'
             output_label = f'From {catalog_price_label(tier["output"])}'
+            if "cached_input" in tier:
+                cached_label = f'From {catalog_price_label(tier["cached_input"])}'
 
+        if model.get("media_billing") and not period:
+            primary_label = output_label = "By modality"
         if regional:
             primary_label, cached_label, output_label = "Regional rates", "—", "—"
 
@@ -11327,7 +11378,7 @@ def model_pricing_page_html():
             state = "Rates under review"
         elif lifecycle == "deprecated":
             state = "Historical"
-        elif not period and not regional and not catalog_tiered_global(model):
+        elif not period and not regional and not catalog_tiered_global(model) and not model.get("media_billing"):
             state = "No active rate"
         verification = f'<span class="pricing-verification" data-checked="{checked}" data-due="{due}" data-from="{valid_from}" data-until="{valid_until}">{state} · {checked}</span>'
         search = " ".join([
@@ -11478,7 +11529,7 @@ def model_pricing_page_html():
           <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>Pricing</span></nav>
           <div class="pricing-hero-grid">
             <div>
-              <p class="eyebrow">MODEL ECONOMICS / PRIMARY-SOURCE VERIFIED {escape(verified)}</p>
+              <p class="eyebrow">CATALOG SNAPSHOT {escape(verified)} · PRIMARY-SOURCE VERIFIED DATES VARY BY MODEL</p>
               <h1>AI Model Pricing &amp; API Cost Comparison</h1>
             </div>
             <div class="pricing-hero-copy">
@@ -11795,6 +11846,8 @@ def build_discovery_pages(items, current_items):
         path.mkdir(parents=True, exist_ok=True)
         page = model_page_html(name, matched)
         history_ids = catalog_model_ids_for_name(name)
+        if slugify(name) == "claude-fable-5-2":
+            page = inject_before_main_end(page, catalog_tiered_detail_html(MODEL_PRICING_BY_ID["claude-fable-5-2"]))
         # LFM3 has an authored, source-cited family change log; do not append an empty catalog ledger.
         if history_ids or slugify(name) != "lfm3":
             page = inject_before_main_end(

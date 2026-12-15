@@ -3,7 +3,7 @@ import {targetPanel, comparisonPanel} from "./intelligence.mjs";
 import {overlappingPaths} from "./graph.mjs";
 import {screenMeasured} from "./evidence.mjs";
 import {edgeKinds, makeNode, modelTypes, types, maxNodes, maxEdges, maxRetries} from "./scenario.mjs";
-import {isSuitableNode, optimize, sensitivity, workloadForNode} from "./economics.mjs";
+import {isSuitableNode, optimize, routable, sensitivity, workloadForNode} from "./economics.mjs";
 import {lifecycle} from "./catalog.mjs";
 import {rateFields, modelOptions, modelLabel} from "./requirements.mjs";
 import {h, btn, p, title, section, details, fields, box, select, input, check, numeric, fraction, table, bars, usd, num, percent, link, notice} from "./dom.mjs";
@@ -80,8 +80,8 @@ function nodeEditor(ctx, node) {
   const {date: unusedDate, modelId: unusedModel, ...sharedWorkload} = defaultWorkload;
   const prefix = "node-" + node.id;
   const apiModels = catalog.models.filter(model => {
-    const status = lifecycle(model, ctx.today).status;
-    return (s.historical || !["deprecated", "redirected"].includes(status)) &&
+    const status = lifecycle(model, billingDate).status;
+    return (!["redirected", "shutdown"].includes(status) && (s.historical || status !== "deprecated")) &&
       (local ? model.access?.self_hostable : model.access?.official_api) &&
       (node.custom || isSuitableNode(node.type, model, s));
   });
@@ -154,7 +154,7 @@ function addComponent(ctx) {
 function documentRagStarter(ctx) {
   const {s, found} = ctx;
   const start = () => {
-    const generation = found.eligible.find(row => row.autoEligible)?.model.model_id || "";
+    const generation = s.workload.modelId || found.eligible.find(row => row.autoEligible)?.model.model_id || "";
     const stage = (id, type, label, values = {}) => ({...makeNode(id, type), label, ...values});
     const edge = (from, to, kind = "next", share = 1) => ({from, to, kind, share});
     const next = {...s, nodes: [
@@ -305,12 +305,18 @@ function alternativeTable(ctx, list) {
   ];
 }
 
-export function routingAlternatives(ctx) {
+export function routingOptions(ctx) {
   const settings = ctx.lab.routing;
   const eligible = ctx.routingCandidates();
-  const candidates = eligible.filter(row => row.quote?.ok && row.quote.meter === "tokens");
+  const candidates = eligible.filter(row => routable(row, ctx.s));
   const premium = settings.premium || ctx.s.workload.modelId || "";
   const list = optimize(ctx.s, eligible, ctx.catalog, ctx.today, ctx.localCatalog, {...settings, premium});
+  return {list, premium, candidates};
+}
+
+export function routingAlternatives(ctx) {
+  const {list, premium, candidates} = routingOptions(ctx);
+  const settings = ctx.lab.routing;
   const set = key => value => ctx.preference("routing", key, value);
   const terminal = settings.failure ** (settings.retries + 1);
   const reasons = premium ? [

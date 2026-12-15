@@ -58,3 +58,11 @@ assert.equal(shared.formatRate(0.075),"$0.075");
 assert.equal(shared.formatRate(0.0045),"$0.0045");
 assert.equal(shared.formatRate(1.5),"$1.50");
 assert.equal(shared.periodForDate(fixture,"2027-01-01").output,7.5);
+{
+  const model = structuredClone(catalog.models.find(m => m.model_id === "gpt-6-astra"));
+  const request = {date:"2026-12-04", input:272001, output:20, cached:0, cacheWrite:0};
+  assert.ok(shared.tokenQuote(model, request).ok);
+  delete model.pricing.long_context.multipliers.output;
+  assert.equal(shared.tokenQuote(model, request).ok, false);
+  assert.ok(shared.tokenQuote(model, {...request, input:272000}).ok);
+}

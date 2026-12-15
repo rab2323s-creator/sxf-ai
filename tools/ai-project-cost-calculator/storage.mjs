@@ -69,12 +69,17 @@ export function scenarioDisplayNames(scenarios) {
   });
 }
 
-export function importScenario(scenarios, scenario, deduplicate = false) {
+export function importScenario(scenarios, scenario, deduplicate = false, worksheetLink = deduplicate) {
   validate(scenario);
   if (deduplicate) {
+    // Only a pristine worksheet link may reopen an existing worksheet by identity.
+    // Shared or imported edits, selections and evidence must survive as distinct records.
     const canonical = JSON.stringify(sorted(scenario));
+    const pristine = worksheetLink && scenario.worksheet && JSON.stringify(sorted(worksheetFromQuery(
+      new URLSearchParams({v: "1", project: scenario.project, deployment: scenario.deployment, priority: scenario.priority}).toString(),
+      scenario.workload.date))) === canonical;
     const existing = scenarios.findIndex(item =>
-      (scenario.worksheet && (item.worksheet === scenario.worksheet ||
+      (pristine && (item.worksheet === scenario.worksheet ||
         (!item.worksheet && item.name === scenario.name && item.project === scenario.project &&
           item.deployment === scenario.deployment && item.priority === scenario.priority))) ||
       JSON.stringify(sorted(item)) === canonical);
