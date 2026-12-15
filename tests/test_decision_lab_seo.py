@@ -60,7 +60,12 @@ def main():
     assert page.index('id="workspace"') < page.index('id="model-selection"')
     image = meta(page, "property", "og:image")
     assert image == meta(page, "name", "twitter:image")
-    assert image == "https://sxf.si/assets/og/sxf-ai-social.webp"
+    assert image == "https://sxf.si/assets/og/ai-project-cost-calculator.webp"
+    assert meta(page, "property", "og:image:type") == "image/webp"
+    assert meta(page, "property", "og:image:width") == "1200"
+    assert meta(page, "property", "og:image:height") == "630"
+    assert meta(page, "property", "og:image:alt") == meta(page, "name", "twitter:image:alt")
+    assert meta(page, "property", "og:image:alt") == "SXF / AI Project Cost & ROI Calculator — AI model costs, agent workflows, cloud vs local deployment and budget planning"
     signature = (ROOT / urlsplit(image).path.lstrip("/")).read_bytes()
     assert signature.startswith(b"RIFF") and signature[8:12] == b"WEBP"
     schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])["@graph"]
