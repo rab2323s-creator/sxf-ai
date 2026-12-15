@@ -6,6 +6,19 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from validate_pricing_candidate_evidence import validate_observations
 queue=json.loads((ROOT/"data/model-candidates/queue.json").read_text())
 registry=json.loads((ROOT/"data/model-identity/registry.json").read_text())
+validate_observations(queue,registry)
+archive=json.loads((ROOT/"data/model-candidates/approved-2026-12-15.json").read_text())["approved_candidates"]
+published={m["model_id"]:m for m in json.loads((ROOT/"data/model-pricing.json").read_text())["models"]}
+added=set()
+for candidate in archive:
+    assert candidate["review"]["status"]=="approved"
+    record=candidate["proposed_record"]
+    if candidate["change_type"]=="new_model":
+        added.add(record["model_id"])
+        assert published[record["model_id"]]==record
+# Replay the evidence against the identities present before the batch was promoted.
+registry["models"]=[m for m in registry["models"] if m["canonical_model_id"] not in added]
+queue["candidates"].extend(archive)
 rows=validate_observations(queue,registry)
 byid={c["observed_identity"]["provider_native_id"]:c for c in rows}
 assert {"gpt-6.2-astra","gpt-6.2-sol","claude-fable-5-2","claude-mythos-5-2","gemini-4-carbon","gemini-4-argon","gemini-4-neon","gemini-4-hydrogen"}<=set(byid)

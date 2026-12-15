@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="Claude Sonnet 5.5 — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="Claude Sonnet 5.5 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Anthropic sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/claude-sonnet-5-5/#article","headline":"Claude Sonnet 5.5 — API Specs, Context & Pricing","description":"Claude Sonnet 5.5 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Anthropic sources.","url":"https://sxf.si/models/claude-sonnet-5-5/","dateModified":"2026-11-26","about":{"@type":"Thing","name":"Claude Sonnet 5.5"},"citation":["https://platform.claude.com/docs/en/models/sonnet-5-5/overview","https://platform.claude.com/docs/en/about-claude/pricing"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Claude Sonnet 5.5","item":"https://sxf.si/models/claude-sonnet-5-5/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/claude-sonnet-5-5/#article","headline":"Claude Sonnet 5.5 — API Specs, Context & Pricing","description":"Claude Sonnet 5.5 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Anthropic sources.","url":"https://sxf.si/models/claude-sonnet-5-5/","dateModified":"2026-12-15","about":{"@type":"Thing","name":"Claude Sonnet 5.5"},"citation":["https://platform.claude.com/docs/en/models/sonnet-5-5/overview","https://platform.claude.com/docs/en/about-claude/pricing","https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Claude Sonnet 5.5","item":"https://sxf.si/models/claude-sonnet-5-5/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -42,7 +42,7 @@
         <div class="collection-stats">
           <div><strong>1,000,000</strong><span>context tokens</span></div>
           <div><strong>128,000</strong><span>max output</span></div>
-          <div><strong>2026-11-10</strong><span>last verified</span></div>
+          <div><strong>2026-12-15</strong><span>last verified</span></div>
         </div>
       </section>
 <section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="claude-sonnet-5-5"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-11-26</p><h2>Sonnet 5.5: cache-read discount and deployment economics</h2><p>The model card lists 1M context and 128K maximum output. Standard input/output rates are $2/$10 per million; cached reads cost $0.10, versus $0.20 for Sonnet 5. Five-minute and one-hour cache writes cost $2.50/$4. Batch is $1/$5 per million input/output tokens. The full context window is available at the same Standard token rates; tool and regional charges remain separate. Use actual token counts and cache hit rates when comparing the two Sonnet versions.</p></div><p class="reference-note">Primary sources: <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer">Anthropic model reference</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic billing and cache rates</a></p></section>
@@ -52,7 +52,7 @@
           <div class="model-reference-copy">
             <p class="eyebrow">PRIMARY-SOURCE VERIFIED</p>
             <h2>Claude Sonnet 5.5 at a glance.</h2>
-            <p>Anthropic documents a 1,000,000-token context window. Input modalities: text + image. Output: text. Pricing status: Official paid API.</p>
+            <p>Anthropic documents a 1,000,000-token context window. Input modalities: text + image + PDF. Output: text. Pricing status: Official paid API.</p>
           </div>
           <div class="model-fact-grid">
             <div><span>MODEL ID</span><strong>claude-sonnet-5-5</strong></div>
@@ -68,7 +68,7 @@
           <div class="model-section-head"><p class="eyebrow">CAPABILITY CONTRACT</p><h2>Published model behavior.</h2></div>
           <div class="model-capability-grid">
             <article><span>REASONING</span><h3>effort controlled · default high</h3><p>Only provider-documented reasoning controls are shown; missing controls remain unpublished rather than inferred.</p></article>
-            <article><span>INPUT</span><h3>text + image</h3><p>Input modalities come from the cited official model documentation.</p></article>
+            <article><span>INPUT</span><h3>text + image + PDF</h3><p>Input modalities come from the cited official model documentation.</p></article>
             <article><span>OUTPUT</span><h3>text</h3><p>Output modality and output-limit claims remain separate so an undocumented token cap is not guessed.</p></article>
           </div>
         </section>
@@ -95,13 +95,20 @@
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">OFFICIAL SOURCES</p><h2>Verification links.</h2></div>
-          <div class="model-sources"><a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer"><span>platform.claude.com/docs/en/models/sonnet-5-5/overview</span><b>↗</b></a><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer"><span>platform.claude.com/docs/en/about-claude/pricing</span><b>↗</b></a></div>
+          <div class="model-sources"><a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer"><span>platform.claude.com/docs/en/models/sonnet-5-5/overview</span><b>↗</b></a><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer"><span>platform.claude.com/docs/en/about-claude/pricing</span><b>↗</b></a><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support.md" target="_blank" rel="noopener noreferrer"><span>platform.claude.com/docs/en/build-with-claude/pdf-support.md</span><b>↗</b></a></div>
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="claude-sonnet-5-5">
-      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Claude Sonnet 5.5: what changed.</h2></div><span>1 verified change since 2026-10-06</span></div>
-      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_5cb61a0bb057b9410366" data-model-id="claude-sonnet-5-5">
+      <section class="model-change-watch shell" data-what-changed data-change-count="2" data-change-models="claude-sonnet-5-5">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Claude Sonnet 5.5: what changed.</h2></div><span>2 verified changes since 2026-10-06</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_9f4850ff471fc42f5c2c" data-model-id="claude-sonnet-5-5">
+              <div class="change-watch-meta"><span>Claude Sonnet 5.5</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="modality_change">
+              <span>Modalities</span>
+              <div><del>input: text, image · output: text</del><b>→</b><ins>input: text, image, PDF · output: text</ins></div>
+            </div></div>
+              <a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support.md" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article><article class="change-watch-card" data-change-event="evt_5cb61a0bb057b9410366" data-model-id="claude-sonnet-5-5">
               <div class="change-watch-meta"><span>Claude Sonnet 5.5</span><time datetime="2026-11-10">2026-11-10</time></div>
               <div class="change-deltas"><div class="change-delta" data-change-type="pricing_change">
               <span>Cached input / MTok</span>
@@ -114,7 +121,11 @@
     </section>
       <section class="model-history shell" data-model-history data-history-models="claude-sonnet-5-5">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>Claude Sonnet 5.5 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_5cb61a0bb057b9410366" data-model-id="claude-sonnet-5-5">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_9f4850ff471fc42f5c2c" data-model-id="claude-sonnet-5-5">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <h3>Claude Sonnet 5.5</h3><p>Modalities: input: text, image · output: text → input: text, image, PDF · output: text</p>
+              <a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support.md" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_5cb61a0bb057b9410366" data-model-id="claude-sonnet-5-5">
               <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-11-10">2026-11-10</time></div>
               <h3>Claude Sonnet 5.5</h3><p>Cached input / MTok: $0.20 → $0.10 (−50%)</p>
               <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
@@ -123,7 +134,7 @@
               <h3>Claude Sonnet 5.5</h3><p>Baseline verified: 1,000,000 context · 128,000 max output · $2.00 input / $0.20 cached / $10.00 output per 1 million tokens</p>
               <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head ba251857e581…</p>
+      <p class="reference-note">Append-only SXF ledger · 3 verified events · chain head b8cbc60dd9a1…</p>
     </section>
       <section class="related-signals shell"><div class="intel-section-head"><div><p class="eyebrow">RELATED SIGNALS</p><h2>Recent Claude Sonnet 5.5 signals.</h2></div><a href="/signals/">All signals ↗</a></div><div class="signal-list"><a class="signal-row" href="/signals/claude-sonnet-5-5-in-github-copilot-c579283/">
       <div class="signal-row-meta"><span>GitHub</span><time datetime="2026-09-28T18:03:57Z">September 28, 2026</time></div>

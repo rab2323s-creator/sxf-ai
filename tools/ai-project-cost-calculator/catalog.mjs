@@ -112,6 +112,7 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
     const contract = lifecycle(model, s.workload.date);
     if (contract.shutdown || contract.redirected || (!s.historical && contract.status === "deprecated"))
       excluded.push("Historical or rerouted identifier unavailable on the billing date");
+    if (model.limited_access) uncertain.push("Provider approval is required for this restricted model");
     if (contract.status === "unknown") uncertain.push("Lifecycle status is undocumented");
     if (s.providers.length && !s.providers.includes(model.provider)) excluded.push("Outside selected providers");
     const selfHost = model.access?.self_hostable;

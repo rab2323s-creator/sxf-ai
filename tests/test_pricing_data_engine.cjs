@@ -10,7 +10,11 @@ const promotion=load("data/model-history.json").events.find(event=>event.model_i
   event.verified_at==="2026-11-10" && event.changes?.some(change=>change.field==="pricing"));
 const historicalSol={...currentSol,pricing:promotion.changes.find(change=>change.field==="pricing").after,
  provenance:{...currentSol.provenance,verified_at:promotion.verified_at}};
-const historicalCatalog={...catalog,models:[...catalog.models.filter(model=>model.provenance.verified_at<=now.slice(0,10)),historicalSol]};
+const astra=catalog.models.find(m=>m.model_id==="gpt-6-astra");
+const astraUpdate=load("data/model-history.json").events.find(e=>e.model_id===astra.model_id && e.verified_at==="2026-12-15");
+const historicalAstra={...astra,pricing:astraUpdate.changes.find(c=>c.field==="pricing").before,
+ provenance:{...astra.provenance,verified_at:"2026-11-10"}};
+const historicalCatalog={...catalog,models:[...catalog.models.filter(model=>model.provenance.verified_at<=now.slice(0,10)),historicalSol,historicalAstra]};
 const release=buildReport({catalog,registry,queue,now:catalog.source_verified+"T12:00:00.000Z"});
 assert.equal(release.summary.canonical_models,catalog.models.length);
 const index=identityIndex(registry);
@@ -38,7 +42,7 @@ assert.ok(report.review.some(r=>r.model_id==="gpt-6-astra"&&r.reasons.some(x=>x.
 assert.equal(buildReport({catalog:historicalCatalog,registry,queue,observations,now}).candidate_queue.candidates[0].candidate_id,report.candidate_queue.candidates[0].candidate_id);
 const after=buildReport({catalog:historicalCatalog,registry,queue,now:"2026-12-01T12:00:00.000Z"});
 assert.ok(after.review.some(r=>r.model_id==="gpt-5.6-sol"&&r.reasons.some(x=>x.reason==="no_active_rate")));
-const base=catalog.models[0],entry=registry.models[0],big={...catalog,models:[]},ident={models:[]},input=[];
+const base=historicalAstra,entry=registry.models[0],big={...catalog,models:[]},ident={models:[]},input=[];
 for(let i=0;i<10000;i++){const id="sxf-stress-"+i,name="SXF Stress "+i;big.models.push({...base,model_id:id,model:name});ident.models.push({...entry,canonical_model_id:id,display_name:name,provider_native_ids:[id],aliases:[],renamed_from:[]});input.push({provider:base.provider,id,name,kind:"official_api",host:base.provider,source:url});}
 const result=buildReport({catalog:big,registry:ident,queue:{candidates:[]},observations:input,now});
 assert.equal(result.summary.canonical_models,10000);assert.equal(result.summary.discovery_items,0);

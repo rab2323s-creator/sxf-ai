@@ -317,8 +317,9 @@ def validate_model_history():
     changed_catalog = copy.deepcopy(catalog)
     target = changed_catalog["models"][0]
     target["context_window"] += 1
-    target["provenance"]["verified_at"] = "2026-09-28"
-    changed_catalog["source_verified"] = "2026-09-28"
+    next_day = datetime.fromisoformat(catalog["source_verified"]) + timedelta(days=1)
+    target["provenance"]["verified_at"] = next_day.date().isoformat()
+    changed_catalog["source_verified"] = next_day.date().isoformat()
     updated, events = sync_history(changed_catalog, history)
     if len(events) != 1:
         fail(f"model history change regression created {len(events)} events instead of 1")

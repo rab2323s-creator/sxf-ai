@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="GLM-5.3 — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="GLM-5.3 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Z.ai sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/glm-5-3/#article","headline":"GLM-5.3 — API Specs, Context & Pricing","description":"GLM-5.3 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Z.ai sources.","url":"https://sxf.si/models/glm-5-3/","dateModified":"2026-10-07","about":{"@type":"Thing","name":"GLM-5.3"},"citation":["https://z.ai/blog/glm-5.3","https://huggingface.co/zai-org/GLM-5.3","https://z.ai/model-api"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"GLM-5.3","item":"https://sxf.si/models/glm-5-3/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/glm-5-3/#article","headline":"GLM-5.3 — API Specs, Context & Pricing","description":"GLM-5.3 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Z.ai sources.","url":"https://sxf.si/models/glm-5-3/","dateModified":"2026-12-15","about":{"@type":"Thing","name":"GLM-5.3"},"citation":["https://z.ai/blog/glm-5.3","https://huggingface.co/zai-org/GLM-5.3","https://z.ai/model-api","https://docs.z.ai/guides/overview/pricing.md"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"GLM-5.3","item":"https://sxf.si/models/glm-5-3/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -42,7 +42,7 @@
         <div class="collection-stats">
           <div><strong>Not published</strong><span>context not published</span></div>
           <div><strong>Not published</strong><span>max output</span></div>
-          <div><strong>2026-10-07</strong><span>last verified</span></div>
+          <div><strong>2026-12-15</strong><span>last verified</span></div>
         </div>
       </section>
 
@@ -51,15 +51,15 @@
           <div class="model-reference-copy">
             <p class="eyebrow">PRIMARY-SOURCE VERIFIED</p>
             <h2>GLM-5.3 at a glance.</h2>
-            <p>Z.ai does not publish a token context window for this service. Input modalities: text. Output: text. Pricing status: No direct Standard price published.</p>
+            <p>Z.ai does not publish a token context window for this service. Input modalities: text. Output: text. Pricing status: Official paid API.</p>
           </div>
           <div class="model-fact-grid">
             <div><span>MODEL ID</span><strong>glm-5.3</strong></div>
             <div><span>CONTEXT WINDOW</span><strong>Not published</strong></div>
             <div><span>MAX OUTPUT</span><strong>Not published</strong></div>
             <div><span>KNOWLEDGE CUTOFF</span><strong>Not published</strong></div>
-            <div><span>STANDARD RATE</span><strong>Not published</strong><small>per 1 million tokens</small></div>
-            <div><span>OUTPUT RATE</span><strong>—</strong><small>per 1 million tokens</small></div>
+            <div><span>GLOBAL all supported INPUT</span><strong>$1.40</strong><small>per 1 million tokens</small></div>
+            <div><span>GLOBAL all supported OUTPUT</span><strong>$4.40</strong><small>per 1 million tokens</small></div>
           </div>
         </div>
 
@@ -73,12 +73,14 @@
         </section>
 
         <section class="model-deep-section">
-          <div class="model-section-head"><p class="eyebrow">PRICING STATUS</p><h2>No direct Standard price published.</h2></div>
+          <div class="model-section-head"><p class="eyebrow">PRICING STATUS</p><h2>Official paid API.</h2></div>
           <div class="model-split">
-            <div><p>No direct Standard price published.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
+            <div><p>Tiered Global list rates for all supported input tokens/request: $1.40 input · $4.40 output per MTok. See the documented request-length tiers and geographic scopes below.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
             <aside class="model-side-note"><span>CALCULATOR</span><strong>Excluded</strong><p>This model is intentionally excluded from generative token-cost arithmetic.</p></aside>
           </div>
         </section>
+
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">REGIONAL TIERED PRICING</p><h2>Published list rates depend on request input length and region.</h2></div><div class="model-caveat-list"><div><span>Global · Global Standard API · 1+ input tokens/request (within model limits)</span><p>$1.40 input · $4.40 output · $0.26 cache read per 1 million tokens</p></div></div><p class="reference-note">Official list prices verified 2026-12-15; no historical effective-start date is claimed. Promotion prices are excluded. <a href="https://docs.z.ai/guides/overview/pricing.md" target="_blank" rel="noopener noreferrer">Official pricing evidence ↗</a></p></section>
 
         <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>The official release documents low, high and max reasoning effort with thinking always enabled.</p></div><div><span>02</span><p>Current publisher weights are available from Z.ai&#x27;s official Hugging Face organization for local serving.</p></div></div></section>
 
@@ -94,22 +96,35 @@
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">OFFICIAL SOURCES</p><h2>Verification links.</h2></div>
-          <div class="model-sources"><a href="https://z.ai/blog/glm-5.3" target="_blank" rel="noopener noreferrer"><span>z.ai/blog/glm-5.3</span><b>↗</b></a><a href="https://huggingface.co/zai-org/GLM-5.3" target="_blank" rel="noopener noreferrer"><span>huggingface.co/zai-org/GLM-5.3</span><b>↗</b></a><a href="https://z.ai/model-api" target="_blank" rel="noopener noreferrer"><span>z.ai/model-api</span><b>↗</b></a></div>
+          <div class="model-sources"><a href="https://z.ai/blog/glm-5.3" target="_blank" rel="noopener noreferrer"><span>z.ai/blog/glm-5.3</span><b>↗</b></a><a href="https://huggingface.co/zai-org/GLM-5.3" target="_blank" rel="noopener noreferrer"><span>huggingface.co/zai-org/GLM-5.3</span><b>↗</b></a><a href="https://z.ai/model-api" target="_blank" rel="noopener noreferrer"><span>z.ai/model-api</span><b>↗</b></a><a href="https://docs.z.ai/guides/overview/pricing.md" target="_blank" rel="noopener noreferrer"><span>docs.z.ai/guides/overview/pricing.md</span><b>↗</b></a></div>
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="0" data-change-models="glm-5.3">
-          <div class="change-watch-empty"><div><p class="eyebrow">WHAT CHANGED</p><h2>GLM-5.3: what changed.</h2><p>No post-baseline factual changes recorded for GLM-5.3 since 2026-10-07.</p></div>
-          <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div></div>
-        </section>
+      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="glm-5.3">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>GLM-5.3: what changed.</h2></div><span>1 verified change since 2026-10-07</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_ed6de3b700bcf8428d5a" data-model-id="glm-5.3">
+              <div class="change-watch-meta"><span>GLM-5.3</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="pricing_change">
+              <span>Pricing schedule</span>
+              <div><del>No recorded Standard period</del><b>→</b><ins>No recorded Standard period</ins></div>
+            </div></div>
+              <a href="https://docs.z.ai/guides/overview/pricing.md" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article></div>
+      <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div>
+      <div class="compare-live-foot"><span>Only source-backed factual changes enter this view.</span><a href="/data/model-history.json">Open full ledger ↗</a></div>
+    </section>
       <section class="model-history shell" data-model-history data-history-models="glm-5.3">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>GLM-5.3 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_3161cc63bb0c5f267f70" data-model-id="glm-5.3">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_ed6de3b700bcf8428d5a" data-model-id="glm-5.3">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-15">2026-12-15</time></div>
+              <h3>GLM-5.3</h3><p>Pricing schedule: No recorded Standard period → No recorded Standard period</p>
+              <a href="https://docs.z.ai/guides/overview/pricing.md" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_3161cc63bb0c5f267f70" data-model-id="glm-5.3">
               <div class="model-history-meta"><span>BASELINE</span><time datetime="2026-10-07">2026-10-07</time></div>
               <h3>GLM-5.3</h3><p>Baseline verified: context not published · Not published max output</p>
               <a href="https://z.ai/blog/glm-5.3" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 1 verified event · chain head ba251857e581…</p>
+      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head b8cbc60dd9a1…</p>
     </section>
       
     <section class="evaluation-model-bridge shell" data-model-evaluations="glm-5.3">

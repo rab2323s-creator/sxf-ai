@@ -20,9 +20,9 @@
   "immutability_policy": "Existing ledger events are never rewritten by the sync engine. Models must remain in the catalog; retirement is represented as a sourced status change.",
   "state": {
     "claude-fable-5-1": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_34c506eeef836fb553a9",
-      "snapshot_hash": "e1e8a590f6c08bc9be9775315190cf9cbce220839dd288536faaef4bff8b505e",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_58de56c5b67a801b988f",
+      "snapshot_hash": "71e7b0a45936dca3f77d52e6ddf073dcb0b91a4444f2ef9fbd43703d5eac200c",
       "snapshot": {
         "provider": "Anthropic",
         "family": "Claude 5",
@@ -41,7 +41,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "PDF"
           ],
           "output": [
             "text"
@@ -109,9 +110,9 @@
       }
     },
     "claude-opus-5-5": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_44e82bc9c664a31fca91",
-      "snapshot_hash": "c00c5727176aa27e60c5c5c0c847ea6b2df2d195a1e6157dd14e03efb885f0dc",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_c82890bdf952a02116a3",
+      "snapshot_hash": "e866ca8bd33022714a7270d5a96aa98cc46477c38e9f80bf62458180c53ae4aa",
       "snapshot": {
         "provider": "Anthropic",
         "family": "Claude 5",
@@ -130,7 +131,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "PDF"
           ],
           "output": [
             "text"
@@ -247,9 +249,9 @@
       }
     },
     "gpt-5.6-luna": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_2c7c5b7821a2b51c547e",
-      "snapshot_hash": "5672191599727270ab186468fb0b0698bdf08377b42fd989191537d09f8f7740",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_4423b10ae0d71de13a6b",
+      "snapshot_hash": "e990b25af8ebf876f479f782cc8768a741eb6142b31e910037d21ae20e2f5669",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-5.6",
@@ -286,7 +288,8 @@
               "input": 0.2,
               "cached_input": 0.02,
               "cache_write": 0.25,
-              "output": 1.2
+              "output": 1.2,
+              "cache_write_12h": 0.5
             }
           ],
           "long_context": {
@@ -297,9 +300,11 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
@@ -374,9 +379,9 @@
       }
     },
     "gpt-5.6-terra": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_d047a80369f9bbfe9a74",
-      "snapshot_hash": "5ecc5409ccb18e29a4108ec8c990bd814c76784d0313b6889652aa99405846f3",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_373239739d2f6c8b3c68",
+      "snapshot_hash": "bb83fb9a9ee3cbaab2decb805cc31f25da7226c088562f8592b4c40deb69b50a",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-5.6",
@@ -413,7 +418,8 @@
               "input": 2,
               "cached_input": 0.2,
               "cache_write": 2.5,
-              "output": 12
+              "output": 12,
+              "cache_write_12h": 5.0
             }
           ],
           "long_context": {
@@ -424,16 +430,18 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
     "gpt-6-astra": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_cd339bfc38a22ab47b70",
-      "snapshot_hash": "82b5fd658ffaacacf43bc02b7af2a5ba2c85d1e4751868f5a222cf3c37b05d27",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_b54a98d6b4686d982a80",
+      "snapshot_hash": "8ee87b1ad34a191e9e7c2d35b381012b042225315e53e3e5d6e4d2ea3a598dae",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-6",
@@ -469,7 +477,8 @@
               "input": 10,
               "cached_input": 1,
               "cache_write": 12.5,
-              "output": 50
+              "output": 50,
+              "cache_write_12h": 25.0
             }
           ],
           "long_context": {
@@ -480,16 +489,18 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
     "gpt-6-luna": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_feb56ee653729cbc2b74",
-      "snapshot_hash": "36c1796671d83a72bbea0e651b819cc6f370c6370da15cd6f908b28c5eb8968b",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_eeccd699250f247cf0b9",
+      "snapshot_hash": "316b36fac2e6e2f3d4dcb1fd227f95b985c2ef1fc24c3dea2a073cb6ed5c1bbd",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-6",
@@ -526,7 +537,8 @@
               "input": 0.1,
               "cached_input": 0.01,
               "cache_write": 0.125,
-              "output": 0.5
+              "output": 0.5,
+              "cache_write_12h": 0.25
             }
           ],
           "long_context": {
@@ -537,16 +549,18 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
     "gpt-6-sol": {
-      "last_event_verified_at": "2026-09-27",
-      "last_event_id": "evt_68d2a047223acf4b1353",
-      "snapshot_hash": "551cdeba498f78a01bf7efedf087885e94ce0708f5554fce5ead6c66f170e75c",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_ac76f9df2d3c91155a05",
+      "snapshot_hash": "30906fcee4382d31e41552eed53afe76d1954d73700013fbc34e43614e0fbd0d",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-6",
@@ -583,7 +597,8 @@
               "input": 2,
               "cached_input": 0.2,
               "cache_write": 2.5,
-              "output": 10
+              "output": 10,
+              "cache_write_12h": 5.0
             }
           ],
           "long_context": {
@@ -594,9 +609,11 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
@@ -1393,9 +1410,9 @@
       }
     },
     "claude-sonnet-5-5": {
-      "last_event_verified_at": "2026-11-10",
-      "last_event_id": "evt_5cb61a0bb057b9410366",
-      "snapshot_hash": "51145ee4f5b75c31283aee3ac0ab1bd13a51f3376c6a4348234666e7ca183db8",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_9f4850ff471fc42f5c2c",
+      "snapshot_hash": "a147e0dd7c3c27e39194d11bf03ce7304675079e862f6ecc1f5f5c6685957402",
       "snapshot": {
         "provider": "Anthropic",
         "family": "Claude 5",
@@ -1414,7 +1431,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "PDF"
           ],
           "output": [
             "text"
@@ -2231,9 +2249,9 @@
       }
     },
     "gpt-6.1-sol": {
-      "last_event_verified_at": "2026-10-07",
-      "last_event_id": "evt_ff5b5dc7ca29d0c60578",
-      "snapshot_hash": "03d7a118697448682757ac04166fa7914fe9048efa06b37253563d31f922975a",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_d3dec5bf8f288041afbd",
+      "snapshot_hash": "5a5d6cd51c6a9db12071686829b801c1d31198a76efeb88555d033d5a6f1cc11",
       "snapshot": {
         "provider": "OpenAI",
         "family": "GPT-6",
@@ -2269,7 +2287,8 @@
               "input": 2,
               "cached_input": 0.1,
               "cache_write": 2.5,
-              "output": 10
+              "output": 10,
+              "cache_write_12h": 5.0
             }
           ],
           "long_context": {
@@ -2280,9 +2299,11 @@
               "input": 2,
               "cached_input": 2,
               "cache_write": 2,
-              "output": 1.5
+              "output": 1.5,
+              "cache_write_12h": 2
             }
-          }
+          },
+          "cache_write_12h_observed_at": "2026-12-15"
         }
       }
     },
@@ -2646,9 +2667,9 @@
       }
     },
     "glm-5.3": {
-      "last_event_verified_at": "2026-10-07",
-      "last_event_id": "evt_3161cc63bb0c5f267f70",
-      "snapshot_hash": "53908623ab8aee68d51b0a6430f3bdae2de536fab430ed01b27db8a871ff3ce1",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_ed6de3b700bcf8428d5a",
+      "snapshot_hash": "03ff1da9ca486f357f0c8c21195c120ac7d8df1b883780bdf842042c303e3cda",
       "snapshot": {
         "provider": "Z.ai",
         "family": "GLM-5",
@@ -2674,7 +2695,30 @@
             "text"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "cached_input": 0.26,
+                    "output": 4.4
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "gpt-oss-120b": {
@@ -3910,9 +3954,9 @@
       }
     },
     "claude-haiku-5-5": {
-      "last_event_verified_at": "2026-10-12",
-      "last_event_id": "evt_46dbe8695c1114c8976b",
-      "snapshot_hash": "32104855fac193722c6ab8f0675b6fbd3b10b8313efd656987301b9adfc6cc1f",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_b68e776c34815441104b",
+      "snapshot_hash": "da7281608a2f12896efcf4b83ef7f3c62720d2e6bb4201b7a5dd031a46f9c427",
       "snapshot": {
         "provider": "Anthropic",
         "family": "Claude 5",
@@ -3931,7 +3975,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "PDF"
           ],
           "output": [
             "text"
@@ -3939,6 +3984,67 @@
         },
         "pricing": {
           "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 100000,
+                    "input": 0.1,
+                    "output": 0.5,
+                    "cached_input": 0.01,
+                    "cache_write_5m": 0.125,
+                    "cache_write_1h": 0.2
+                  },
+                  {
+                    "min_input_tokens": 100001,
+                    "max_input_tokens": null,
+                    "input": 0.5,
+                    "output": 2.5,
+                    "cached_input": 0.05,
+                    "cache_write_5m": 0.625,
+                    "cache_write_1h": 1
+                  }
+                ]
+              },
+              {
+                "scope": "US-only inference",
+                "regions": [
+                  "United States"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 100000,
+                    "input": 0.11,
+                    "output": 0.55,
+                    "cached_input": 0.011,
+                    "cache_write_5m": 0.1375,
+                    "cache_write_1h": 0.22
+                  },
+                  {
+                    "min_input_tokens": 100001,
+                    "max_input_tokens": null,
+                    "input": 0.55,
+                    "output": 2.75,
+                    "cached_input": 0.055,
+                    "cache_write_5m": 0.6875,
+                    "cache_write_1h": 1.1
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          },
+          "previous_tiered": {
             "basis": "input_tokens_per_request",
             "verified_at": "2026-10-12",
             "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
@@ -4010,9 +4116,9 @@
       }
     },
     "gemini-3.1-pro-preview": {
-      "last_event_verified_at": "2026-11-26",
-      "last_event_id": "evt_a7fe7c51d6d58e836c3d",
-      "snapshot_hash": "c9edca4eaeff3ea5974c2d6fbc0d51adf09eab1339b5e85f8e055da32e7eb41c",
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_2eee419ce6a934f9e89d",
+      "snapshot_hash": "be0ab5742369f95d5b121826476b9dc108de0c1de4ab9407ab6d2bf05a4bf76d",
       "snapshot": {
         "provider": "Google",
         "family": "Gemini 3",
@@ -4041,6 +4147,36 @@
         },
         "pricing": {
           "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 200000,
+                    "input": 2,
+                    "output": 12,
+                    "cached_input": 0.2
+                  },
+                  {
+                    "min_input_tokens": 200001,
+                    "max_input_tokens": null,
+                    "input": 4,
+                    "output": 18,
+                    "cached_input": 0.4
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          },
+          "previous_tiered": {
             "basis": "input_tokens_per_request",
             "verified_at": "2026-11-26",
             "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
@@ -5072,6 +5208,738 @@
                     "max_input_tokens": 1000000,
                     "input": 1.5,
                     "output": 4.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "claude-fable-5-2": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_fb29c1093ea5aea4a052",
+      "snapshot_hash": "03008b205ac13bbbc5bf27e1192cfec0062fe365b106014c6a8881d301c9346e",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude Fable 5.2",
+        "model": "Claude Fable 5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high",
+          "levels": [
+            "supported"
+          ]
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 8.0,
+                    "cached_input": 0.2,
+                    "output": 40.0,
+                    "cache_write_5m": 10.0,
+                    "cache_write_1h": 16.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-mythos-5-2": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_56e3f10180a9077163fa",
+      "snapshot_hash": "b3d2136f2a8a0d3c740bb7708531a494d0029e143d00dcbc3e997d0a93659b71",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Mythos 5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high",
+          "levels": [
+            "supported"
+          ]
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 8.0,
+                    "cached_input": 0.2,
+                    "output": 40.0,
+                    "cache_write_5m": 10.0,
+                    "cache_write_1h": 16.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "gemini-4-argon": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_92fc134d6538f653a3e7",
+      "snapshot_hash": "fbaf17e4a47599dd0718e8d7e2d68f5c8c80aaa184627e0edd19e1f7ab3ff3d3",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Argon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-01",
+              "end": "2026-12-14",
+              "input": 4.0,
+              "cached_input": 0.2,
+              "output": 20.0
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      }
+    },
+    "gemini-4-carbon": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_5b45d2d514e76359a865",
+      "snapshot_hash": "871af7bc3222032392dc4ee85e8077e5efdba875c1757c99d1da7e6fb819b790",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Carbon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-01",
+              "end": null,
+              "input": 4.0,
+              "cached_input": 0.2,
+              "output": 20.0
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      }
+    },
+    "gemini-4-hydrogen": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_44c63a86ac18c8418ec5",
+      "snapshot_hash": "90a4ccf5ceea58db2053d46f55092452aea0fc7d3ecb918b79b04fe08e79fe88",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Hydrogen",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.5,
+                    "cached_input": 0.075,
+                    "output": 7.5
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      }
+    },
+    "gemini-4-live": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_11f8e2f54239000b610a",
+      "snapshot_hash": "b976fdc1b9715f0874ede7282baf24912ccc344bf3eac3d1a6ad34084d02ffcc",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Live",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-4-live-translate": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_36cdb99dddd1811cd251",
+      "snapshot_hash": "3a3f6874acba0ff2470280d499631d070a7f0afd6d962cc443011308b37eb434",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Live Translate",
+        "context_window": 16384,
+        "max_output": 32768,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-4-neon": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_4a36cec04c552dec7299",
+      "snapshot_hash": "217b5ef0a5fb38d321a5f47ef8d345e135ad8a0a6905573cad2e54fc114deb04",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Neon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 3.0,
+                    "cached_input": 0.15,
+                    "output": 15.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      }
+    },
+    "gemini-nano-banana-3": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_9312cf0aa76466490e81",
+      "snapshot_hash": "fa76525fd389da489d397b7691161311c8e1452fdf2a351bd284a697f58f0184",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Nano Banana 3",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-transcribe-1": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_48cdbf0cb94ee6b8582a",
+      "snapshot_hash": "f1091447c054f29b2ba717aca21961a6823476b9f29a0f35b698fabac2b46753",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Transcribe 1",
+        "context_window": 1048576,
+        "max_output": 262144,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-transcribe-live-1": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_bb621d9756fd9c1888d3",
+      "snapshot_hash": "0259812e272833b1c07c886d7373aadb16da81e414e4b227527114190a169889",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Transcribe Live 1",
+        "context_window": 32768,
+        "max_output": 8192,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gpt-6.1-terra": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_a6e67f272edbd3dd0cb6",
+      "snapshot_hash": "51062615675266cd3c2a38c134716b7a3b850b7363800a94562086fa627a752c",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.1",
+        "model": "GPT-6.1 Terra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 1.0,
+                    "output": 5.0,
+                    "cached_input": 0.05,
+                    "cache_write": 1.25,
+                    "cache_write_12h": 2.5
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 2.0,
+                    "output": 7.5,
+                    "cached_input": 0.1,
+                    "cache_write": 2.5,
+                    "cache_write_12h": 5.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_520a94d370df9d485336",
+      "snapshot_hash": "b0494f7454f8bbba0cb01af5f345ed5915bc510f3d8d6b9c624921c18bf3bb02",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.2",
+        "model": "GPT-6.2 Astra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false,
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 8.0,
+                    "cached_input": 0.4,
+                    "output": 40.0,
+                    "cache_write": 10.0,
+                    "cache_write_12h": 20.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 16.0,
+                    "output": 60.0,
+                    "cached_input": 0.8,
+                    "cache_write": 20.0,
+                    "cache_write_12h": 40.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_a4c1f2527a35c2cc1aa7",
+      "snapshot_hash": "0b5a13810c03c8f596c5c134cc767a60518aa8733467105dbdbe8208b1d4b906",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.2",
+        "model": "GPT-6.2 Sol",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false,
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 2.0,
+                    "cached_input": 0.1,
+                    "output": 10.0,
+                    "cache_write": 2.5,
+                    "cache_write_12h": 5.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 4.0,
+                    "output": 15.0,
+                    "cached_input": 0.2,
+                    "cache_write": 5.0,
+                    "cache_write_12h": 10.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-6.3-astra": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_b8cbc60dd9a1cbe0ee67",
+      "snapshot_hash": "742ebe1de4efcc106ea2b1fd93a496cab31b488e22a2f910b7ddeee3d041260c",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.3",
+        "model": "GPT-6.3 Astra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 8.0,
+                    "output": 40.0,
+                    "cached_input": 0.4,
+                    "cache_write": 10.0,
+                    "cache_write_12h": 20.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 16.0,
+                    "output": 60.0,
+                    "cached_input": 0.8,
+                    "cache_write": 20.0,
+                    "cache_write_12h": 40.0
                   }
                 ]
               }
@@ -12954,7 +13822,1763 @@
       ],
       "event_id": "evt_8eaa5e27d0e7688762b4",
       "event_hash": "8eaa5e27d0e7688762b46568b33813d2e455dddb85d261bf7a6f142983679556"
+    },
+    {
+      "sequence": 140,
+      "type": "model_changed",
+      "model_id": "claude-fable-5-1",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "8eaa5e27d0e7688762b46568b33813d2e455dddb85d261bf7a6f142983679556",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
+        }
+      ],
+      "event_id": "evt_58de56c5b67a801b988f",
+      "event_hash": "58de56c5b67a801b988fad179e19c681f30566abb4a89fba46422b89b6c234f8"
+    },
+    {
+      "sequence": 141,
+      "type": "model_added",
+      "model_id": "claude-fable-5-2",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "58de56c5b67a801b988fad179e19c681f30566abb4a89fba46422b89b6c234f8",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude Fable 5.2",
+        "model": "Claude Fable 5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high",
+          "levels": [
+            "supported"
+          ]
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 8.0,
+                    "cached_input": 0.2,
+                    "output": 40.0,
+                    "cache_write_5m": 10.0,
+                    "cache_write_1h": 16.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_fb29c1093ea5aea4a052",
+      "event_hash": "fb29c1093ea5aea4a052fac4890d835dc0e5561e3c53426dcf001e30650fd83d"
+    },
+    {
+      "sequence": 142,
+      "type": "model_changed",
+      "model_id": "claude-haiku-5-5",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "fb29c1093ea5aea4a052fac4890d835dc0e5561e3c53426dcf001e30650fd83d",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
+        },
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-10-12",
+              "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.1,
+                      "output": 0.5
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.5,
+                      "output": 2.5
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-15",
+              "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.1,
+                      "output": 0.5,
+                      "cached_input": 0.01,
+                      "cache_write_5m": 0.125,
+                      "cache_write_1h": 0.2
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.5,
+                      "output": 2.5,
+                      "cached_input": 0.05,
+                      "cache_write_5m": 0.625,
+                      "cache_write_1h": 1
+                    }
+                  ]
+                },
+                {
+                  "scope": "US-only inference",
+                  "regions": [
+                    "United States"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.11,
+                      "output": 0.55,
+                      "cached_input": 0.011,
+                      "cache_write_5m": 0.1375,
+                      "cache_write_1h": 0.22
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.55,
+                      "output": 2.75,
+                      "cached_input": 0.055,
+                      "cache_write_5m": 0.6875,
+                      "cache_write_1h": 1.1
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 512,
+              "cache_min_basis": "charged_prefix"
+            },
+            "previous_tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-10-12",
+              "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 100000,
+                      "input": 0.1,
+                      "output": 0.5
+                    },
+                    {
+                      "min_input_tokens": 100001,
+                      "max_input_tokens": null,
+                      "input": 0.5,
+                      "output": 2.5
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      ],
+      "event_id": "evt_b68e776c34815441104b",
+      "event_hash": "b68e776c34815441104bd491e81aac2f097b01fe6f98854d80296dff28c4f751"
+    },
+    {
+      "sequence": 143,
+      "type": "model_added",
+      "model_id": "claude-mythos-5-2",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "b68e776c34815441104bd491e81aac2f097b01fe6f98854d80296dff28c4f751",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Mythos 5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "always_on": true,
+          "default": "high",
+          "levels": [
+            "supported"
+          ]
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 8.0,
+                    "cached_input": 0.2,
+                    "output": 40.0,
+                    "cache_write_5m": 10.0,
+                    "cache_write_1h": 16.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_56e3f10180a9077163fa",
+      "event_hash": "56e3f10180a9077163fa1b01b6d716664fff91de9d18f9251aaa9f6eff02d492"
+    },
+    {
+      "sequence": 144,
+      "type": "model_changed",
+      "model_id": "claude-opus-5-5",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "56e3f10180a9077163fa1b01b6d716664fff91de9d18f9251aaa9f6eff02d492",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
+        }
+      ],
+      "event_id": "evt_c82890bdf952a02116a3",
+      "event_hash": "c82890bdf952a02116a31260ff1122829772a8e948ed6fe74e3b0cc5c6b02ad2"
+    },
+    {
+      "sequence": 145,
+      "type": "model_changed",
+      "model_id": "claude-sonnet-5-5",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "c82890bdf952a02116a31260ff1122829772a8e948ed6fe74e3b0cc5c6b02ad2",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "text",
+              "image",
+              "PDF"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
+        }
+      ],
+      "event_id": "evt_9f4850ff471fc42f5c2c",
+      "event_hash": "9f4850ff471fc42f5c2cb08c7ab0eebb77794b483adb6ce556355d0d0a33acc6"
+    },
+    {
+      "sequence": 146,
+      "type": "model_changed",
+      "model_id": "gemini-3.1-pro-preview",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "9f4850ff471fc42f5c2cb08c7ab0eebb77794b483adb6ce556355d0d0a33acc6",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-11-26",
+              "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 200000,
+                      "input": 2,
+                      "output": 12
+                    },
+                    {
+                      "min_input_tokens": 200001,
+                      "max_input_tokens": null,
+                      "input": 4,
+                      "output": 18
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-15",
+              "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 200000,
+                      "input": 2,
+                      "output": 12,
+                      "cached_input": 0.2
+                    },
+                    {
+                      "min_input_tokens": 200001,
+                      "max_input_tokens": null,
+                      "input": 4,
+                      "output": 18,
+                      "cached_input": 0.4
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 4096
+            },
+            "previous_tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-11-26",
+              "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 200000,
+                      "input": 2,
+                      "output": 12
+                    },
+                    {
+                      "min_input_tokens": 200001,
+                      "max_input_tokens": null,
+                      "input": 4,
+                      "output": 18
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ],
+      "event_id": "evt_2eee419ce6a934f9e89d",
+      "event_hash": "2eee419ce6a934f9e89da2a26e902c87b8a8295dae4bbaf83f37fb797758612f"
+    },
+    {
+      "sequence": 147,
+      "type": "model_added",
+      "model_id": "gemini-4-argon",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "2eee419ce6a934f9e89da2a26e902c87b8a8295dae4bbaf83f37fb797758612f",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Argon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-01",
+              "end": "2026-12-14",
+              "input": 4.0,
+              "cached_input": 0.2,
+              "output": 20.0
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
+      },
+      "event_id": "evt_92fc134d6538f653a3e7",
+      "event_hash": "92fc134d6538f653a3e7660e8d86a257a2566b9cccfcec2c0412a057dc1cb968"
+    },
+    {
+      "sequence": 148,
+      "type": "model_added",
+      "model_id": "gemini-4-carbon",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "92fc134d6538f653a3e7660e8d86a257a2566b9cccfcec2c0412a057dc1cb968",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Carbon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-01",
+              "end": null,
+              "input": 4.0,
+              "cached_input": 0.2,
+              "output": 20.0
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
+      },
+      "event_id": "evt_5b45d2d514e76359a865",
+      "event_hash": "5b45d2d514e76359a865e3f43e2b322cb06e342e3cd910b920a9835e12d8518c"
+    },
+    {
+      "sequence": 149,
+      "type": "model_added",
+      "model_id": "gemini-4-hydrogen",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "5b45d2d514e76359a865e3f43e2b322cb06e342e3cd910b920a9835e12d8518c",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Hydrogen",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.5,
+                    "cached_input": 0.075,
+                    "output": 7.5
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen"
+      },
+      "event_id": "evt_44c63a86ac18c8418ec5",
+      "event_hash": "44c63a86ac18c8418ec51b27b0b8bf38d682e82119eda72dd53b168e3752befb"
+    },
+    {
+      "sequence": 150,
+      "type": "model_added",
+      "model_id": "gemini-4-live",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "44c63a86ac18c8418ec51b27b0b8bf38d682e82119eda72dd53b168e3752befb",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Live",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live"
+      },
+      "event_id": "evt_11f8e2f54239000b610a",
+      "event_hash": "11f8e2f54239000b610ae0dc22be2bbe2c601fc877436ce02c724e45be731592"
+    },
+    {
+      "sequence": 151,
+      "type": "model_added",
+      "model_id": "gemini-4-live-translate",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "11f8e2f54239000b610ae0dc22be2bbe2c601fc877436ce02c724e45be731592",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Live Translate",
+        "context_window": 16384,
+        "max_output": 32768,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate"
+      },
+      "event_id": "evt_36cdb99dddd1811cd251",
+      "event_hash": "36cdb99dddd1811cd25146ade754380bf160cff37057a2c7b888285f0d94e3e1"
+    },
+    {
+      "sequence": 152,
+      "type": "model_added",
+      "model_id": "gemini-4-neon",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "36cdb99dddd1811cd25146ade754380bf160cff37057a2c7b888285f0d94e3e1",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini 4 Neon",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 3.0,
+                    "cached_input": 0.15,
+                    "output": 15.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-neon"
+      },
+      "event_id": "evt_4a36cec04c552dec7299",
+      "event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c"
+    },
+    {
+      "sequence": 153,
+      "type": "model_added",
+      "model_id": "gemini-nano-banana-3",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Nano Banana 3",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+      },
+      "event_id": "evt_9312cf0aa76466490e81",
+      "event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28"
+    },
+    {
+      "sequence": 154,
+      "type": "model_added",
+      "model_id": "gemini-transcribe-1",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Transcribe 1",
+        "context_window": 1048576,
+        "max_output": 262144,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+      },
+      "event_id": "evt_48cdbf0cb94ee6b8582a",
+      "event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860"
+    },
+    {
+      "sequence": 155,
+      "type": "model_added",
+      "model_id": "gemini-transcribe-live-1",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini Transcribe Live 1",
+        "context_window": 32768,
+        "max_output": 8192,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+      },
+      "event_id": "evt_bb621d9756fd9c1888d3",
+      "event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b"
+    },
+    {
+      "sequence": 156,
+      "type": "model_changed",
+      "model_id": "glm-5.3",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-15",
+              "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 1.4,
+                      "cached_input": 0.26,
+                      "output": 4.4
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md"
+        }
+      ],
+      "event_id": "evt_ed6de3b700bcf8428d5a",
+      "event_hash": "ed6de3b700bcf8428d5aa04501de7f2d40ddd4481b78e88065f9a54baeea0d16"
+    },
+    {
+      "sequence": 157,
+      "type": "model_changed",
+      "model_id": "gpt-5.6-luna",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "ed6de3b700bcf8428d5aa04501de7f2d40ddd4481b78e88065f9a54baeea0d16",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-07-30",
+                "end": null,
+                "input": 0.2,
+                "cached_input": 0.02,
+                "cache_write": 0.25,
+                "output": 1.2
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-07-30",
+                "end": null,
+                "input": 0.2,
+                "cached_input": 0.02,
+                "cache_write": 0.25,
+                "output": 1.2,
+                "cache_write_12h": 0.5
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_4423b10ae0d71de13a6b",
+      "event_hash": "4423b10ae0d71de13a6b0ae2adc7d75f0f192c012ae2554b574e5f3493410f53"
+    },
+    {
+      "sequence": 158,
+      "type": "model_changed",
+      "model_id": "gpt-5.6-terra",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "4423b10ae0d71de13a6b0ae2adc7d75f0f192c012ae2554b574e5f3493410f53",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-07-30",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "output": 12
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-07-30",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "output": 12,
+                "cache_write_12h": 5.0
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_373239739d2f6c8b3c68",
+      "event_hash": "373239739d2f6c8b3c6823bf9fd87777172144b639394e0f6591ba81b317ee9f"
+    },
+    {
+      "sequence": 159,
+      "type": "model_changed",
+      "model_id": "gpt-6-astra",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "373239739d2f6c8b3c6823bf9fd87777172144b639394e0f6591ba81b317ee9f",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-09-03",
+                "end": null,
+                "input": 10,
+                "cached_input": 1,
+                "cache_write": 12.5,
+                "output": 50
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-09-03",
+                "end": null,
+                "input": 10,
+                "cached_input": 1,
+                "cache_write": 12.5,
+                "output": 50,
+                "cache_write_12h": 25.0
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_b54a98d6b4686d982a80",
+      "event_hash": "b54a98d6b4686d982a80a2c520701100d263a47eabad34d3a4e44cc5b9cec2e5"
+    },
+    {
+      "sequence": 160,
+      "type": "model_changed",
+      "model_id": "gpt-6-luna",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "b54a98d6b4686d982a80a2c520701100d263a47eabad34d3a4e44cc5b9cec2e5",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-09-22",
+                "end": null,
+                "input": 0.1,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "output": 0.5
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-09-22",
+                "end": null,
+                "input": 0.1,
+                "cached_input": 0.01,
+                "cache_write": 0.125,
+                "output": 0.5,
+                "cache_write_12h": 0.25
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_eeccd699250f247cf0b9",
+      "event_hash": "eeccd699250f247cf0b908bb03560ae0d629d7d2c5d749582e768edb72834a80"
+    },
+    {
+      "sequence": 161,
+      "type": "model_changed",
+      "model_id": "gpt-6-sol",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "eeccd699250f247cf0b908bb03560ae0d629d7d2c5d749582e768edb72834a80",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-09-22",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "output": 10
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-09-22",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.2,
+                "cache_write": 2.5,
+                "output": 10,
+                "cache_write_12h": 5.0
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_ac76f9df2d3c91155a05",
+      "event_hash": "ac76f9df2d3c91155a05c411deebc3ae20752796b44f6d80191de38054978eef"
+    },
+    {
+      "sequence": 162,
+      "type": "model_changed",
+      "model_id": "gpt-6.1-sol",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "ac76f9df2d3c91155a05c411deebc3ae20752796b44f6d80191de38054978eef",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {
+            "standard": [
+              {
+                "start": "2026-09-29",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.1,
+                "cache_write": 2.5,
+                "output": 10
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5
+              }
+            }
+          },
+          "after": {
+            "standard": [
+              {
+                "start": "2026-09-29",
+                "end": null,
+                "input": 2,
+                "cached_input": 0.1,
+                "cache_write": 2.5,
+                "output": 10,
+                "cache_write_12h": 5.0
+              }
+            ],
+            "long_context": {
+              "threshold_input_tokens": 272000,
+              "condition": "total input tokens greater than 272000",
+              "applies_to_entire_request": true,
+              "multipliers": {
+                "input": 2,
+                "cached_input": 2,
+                "cache_write": 2,
+                "output": 1.5,
+                "cache_write_12h": 2
+              }
+            },
+            "cache_write_12h_observed_at": "2026-12-15"
+          },
+          "source_url": "https://developers.openai.com/api/docs/pricing.md"
+        }
+      ],
+      "event_id": "evt_d3dec5bf8f288041afbd",
+      "event_hash": "d3dec5bf8f288041afbd79eade7b72618a43a541bfde07bceb231a18c1ec253c"
+    },
+    {
+      "sequence": 163,
+      "type": "model_added",
+      "model_id": "gpt-6.1-terra",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "d3dec5bf8f288041afbd79eade7b72618a43a541bfde07bceb231a18c1ec253c",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.1",
+        "model": "GPT-6.1 Terra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 1.0,
+                    "output": 5.0,
+                    "cached_input": 0.05,
+                    "cache_write": 1.25,
+                    "cache_write_12h": 2.5
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 2.0,
+                    "output": 7.5,
+                    "cached_input": 0.1,
+                    "cache_write": 2.5,
+                    "cache_write_12h": 5.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_a6e67f272edbd3dd0cb6",
+      "event_hash": "a6e67f272edbd3dd0cb6a715731ac30cdfec5cbc0c4d084e708ff9c15c3c6cf9"
+    },
+    {
+      "sequence": 164,
+      "type": "model_added",
+      "model_id": "gpt-6.2-astra",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "a6e67f272edbd3dd0cb6a715731ac30cdfec5cbc0c4d084e708ff9c15c3c6cf9",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.2",
+        "model": "GPT-6.2 Astra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false,
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 8.0,
+                    "cached_input": 0.4,
+                    "output": 40.0,
+                    "cache_write": 10.0,
+                    "cache_write_12h": 20.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 16.0,
+                    "output": 60.0,
+                    "cached_input": 0.8,
+                    "cache_write": 20.0,
+                    "cache_write_12h": 40.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_520a94d370df9d485336",
+      "event_hash": "520a94d370df9d485336711b48dca7109df781a888bdcc8eb2faddb016d2e97a"
+    },
+    {
+      "sequence": 165,
+      "type": "model_added",
+      "model_id": "gpt-6.2-sol",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "520a94d370df9d485336711b48dca7109df781a888bdcc8eb2faddb016d2e97a",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.2",
+        "model": "GPT-6.2 Sol",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-06-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "none_supported": false,
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 2.0,
+                    "cached_input": 0.1,
+                    "output": 10.0,
+                    "cache_write": 2.5,
+                    "cache_write_12h": 5.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 4.0,
+                    "output": 15.0,
+                    "cached_input": 0.2,
+                    "cache_write": 5.0,
+                    "cache_write_12h": 10.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_a4c1f2527a35c2cc1aa7",
+      "event_hash": "a4c1f2527a35c2cc1aa798110bae83927ed3066e014539671d42963cdea6f670"
+    },
+    {
+      "sequence": 166,
+      "type": "model_added",
+      "model_id": "gpt-6.3-astra",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "a4c1f2527a35c2cc1aa798110bae83927ed3066e014539671d42963cdea6f670",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-6.3",
+        "model": "GPT-6.3 Astra",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 8.0,
+                    "output": 40.0,
+                    "cached_input": 0.4,
+                    "cache_write": 10.0,
+                    "cache_write_12h": 20.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 16.0,
+                    "output": 60.0,
+                    "cached_input": 0.8,
+                    "cache_write": 20.0,
+                    "cache_write_12h": 40.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_b8cbc60dd9a1cbe0ee67",
+      "event_hash": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df"
     }
   ],
-  "chain_head": "8eaa5e27d0e7688762b46568b33813d2e455dddb85d261bf7a6f142983679556"
+  "chain_head": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df"
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
   "source_verified": "2026-12-15",
-  "model_count": 113,
+  "model_count": 128,
   "provider_count": 21,
   "models": [
     {
@@ -34,7 +34,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-11-10",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 10,
         "cached_input": 1,
@@ -71,7 +71,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-11-10",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 2,
         "cached_input": 0.2,
@@ -106,7 +106,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-09-27",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 0.1,
         "cached_input": 0.01,
@@ -178,7 +178,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-09-27",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 2,
         "cached_input": 0.2,
@@ -213,7 +213,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-09-27",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 0.2,
         "cached_input": 0.02,
@@ -249,7 +249,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-09-27",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 10,
         "cached_input": 0.25,
@@ -270,7 +270,8 @@
         "vision",
         "long-context",
         "coding",
-        "agents"
+        "agents",
+        "tool-use"
       ],
       "access": {
         "official_api": true,
@@ -286,7 +287,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-09-27",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 4,
         "cached_input": 0.2,
@@ -1221,7 +1222,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-11-10",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 2,
         "cached_input": 0.1,
@@ -1705,7 +1706,7 @@
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-10-07",
+      "verified_at": "2026-12-15",
       "standard_rate": {
         "input": 2,
         "cached_input": 0.1,
@@ -2082,13 +2083,13 @@
       "lifecycle": {
         "status": "current"
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "pricing_basis": {
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
       },
-      "verified_at": "2026-10-07",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {
@@ -3157,7 +3158,7 @@
         "meter": "tokens",
         "display_unit": "per million tokens, <=100K or >100K prompt tier"
       },
-      "verified_at": "2026-10-12",
+      "verified_at": "2026-12-15",
       "standard_rate": null
     },
     {
@@ -3709,6 +3710,489 @@
         "display_unit": "per minute"
       },
       "verified_at": "2026-12-02",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "model": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "family": "GPT-6.2",
+      "sxf_url": "/models/gpt-6-2-astra/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "model": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "family": "GPT-6.2",
+      "sxf_url": "/models/gpt-6-2-sol/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "model": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "family": "Claude Fable 5.2",
+      "sxf_url": "/models/claude-fable-5-2/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-mythos-5-2",
+      "model": "Claude Mythos 5.2",
+      "provider": "Anthropic",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-mythos-5-2/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-carbon/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": {
+        "input": 4.0,
+        "cached_input": 0.2,
+        "output": 20.0
+      }
+    },
+    {
+      "model_id": "gemini-4-argon",
+      "model": "Gemini 4 Argon",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-argon/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "deprecated"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-neon/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-hydrogen/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-4-live",
+      "model": "Gemini 4 Live",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-live/",
+      "context_window": 131072,
+      "max_output": 65536,
+      "capabilities": [
+        "tool-use",
+        "reasoning",
+        "speech-to-speech",
+        "vision",
+        "audio",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-nano-banana-3",
+      "model": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-nano-banana-3/",
+      "context_window": 131072,
+      "max_output": 65536,
+      "capabilities": [
+        "image-generation",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "model": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "family": "GPT-6.3",
+      "sxf_url": "/models/gpt-6-3-astra/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "audio",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-6.1-terra",
+      "model": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "family": "GPT-6.1",
+      "sxf_url": "/models/gpt-6-1-terra/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-4-live-translate",
+      "model": "Gemini 4 Live Translate",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-4-live-translate/",
+      "context_window": 16384,
+      "max_output": 32768,
+      "capabilities": [
+        "speech-to-speech",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-transcribe-1",
+      "model": "Gemini Transcribe 1",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-transcribe-1/",
+      "context_window": 1048576,
+      "max_output": 262144,
+      "capabilities": [
+        "transcription",
+        "audio",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-transcribe-live-1",
+      "model": "Gemini Transcribe Live 1",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-transcribe-live-1/",
+      "context_window": 32768,
+      "max_output": 8192,
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-15",
       "standard_rate": null
     }
   ]

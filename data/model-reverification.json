@@ -10,39 +10,14 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 113,
-    "fresh": 60,
+    "total": 128,
+    "fresh": 85,
     "due": 0,
-    "overdue": 53,
+    "overdue": 43,
     "critical": 0,
-    "high": 45
+    "high": 36
   },
   "items": [
-    {
-      "model_id": "claude-opus-5-5",
-      "provider": "Anthropic",
-      "model": "Claude Opus 5.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 79,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 49,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/opus-5-5/overview"
-      ]
-    },
     {
       "model_id": "gemini-3.8-flash",
       "provider": "Google",
@@ -66,81 +41,6 @@
       "source_urls": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
         "https://ai.google.dev/gemini-api/docs/pricing"
-      ]
-    },
-    {
-      "model_id": "gpt-5.6-luna",
-      "provider": "OpenAI",
-      "model": "GPT-5.6 Luna",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 79,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 49,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-        "https://developers.openai.com/api/docs/pricing"
-      ]
-    },
-    {
-      "model_id": "gpt-5.6-terra",
-      "provider": "OpenAI",
-      "model": "GPT-5.6 Terra",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 79,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 49,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-        "https://developers.openai.com/api/docs/pricing"
-      ]
-    },
-    {
-      "model_id": "gpt-6-luna",
-      "provider": "OpenAI",
-      "model": "GPT-6 Luna",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 79,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-10-27",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 49,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-6-luna",
-        "https://developers.openai.com/api/docs/pricing"
       ]
     },
     {
@@ -503,32 +403,6 @@
       ]
     },
     {
-      "model_id": "gpt-6.1-sol",
-      "provider": "OpenAI",
-      "model": "GPT-6.1 Sol",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-10-07",
-      "age_days": 69,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-11-06",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 39,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/changelog",
-        "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-        "https://developers.openai.com/api/docs/pricing"
-      ]
-    },
-    {
       "model_id": "gpt-realtime-whisper",
       "provider": "OpenAI",
       "model": "GPT-Realtime-Whisper",
@@ -628,31 +502,6 @@
       "source_urls": [
         "https://docs.x.ai/developers/rest-api-reference/inference/voice",
         "https://x.ai/news/grok-voice-think-fast-2"
-      ]
-    },
-    {
-      "model_id": "claude-haiku-5-5",
-      "provider": "Anthropic",
-      "model": "Claude Haiku 5.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-10-12",
-      "age_days": 64,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-11-11",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 34,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
       ]
     },
     {
@@ -1081,81 +930,6 @@
       ]
     },
     {
-      "model_id": "claude-sonnet-5-5",
-      "provider": "Anthropic",
-      "model": "Claude Sonnet 5.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-11-10",
-      "age_days": 35,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-12-10",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 5,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
-      ]
-    },
-    {
-      "model_id": "gpt-6-astra",
-      "provider": "OpenAI",
-      "model": "GPT-6 Astra",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-11-10",
-      "age_days": 35,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-12-10",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 5,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-6-astra",
-        "https://developers.openai.com/api/docs/pricing"
-      ]
-    },
-    {
-      "model_id": "gpt-6-sol",
-      "provider": "OpenAI",
-      "model": "GPT-6 Sol",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-11-10",
-      "age_days": 35,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-12-10",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 5,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-6-sol",
-        "https://developers.openai.com/api/docs/pricing"
-      ]
-    },
-    {
       "model_id": "llama-4-maverick",
       "provider": "Meta",
       "model": "Llama 4 Maverick",
@@ -1333,32 +1107,6 @@
       "source_urls": [
         "https://developers.openai.com/api/docs/models/gpt-oss-120b",
         "https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss"
-      ]
-    },
-    {
-      "model_id": "glm-5.3",
-      "provider": "Z.ai",
-      "model": "GLM-5.3",
-      "lifecycle_status": "current",
-      "pricing_status": "not-published",
-      "verified_at": "2026-10-07",
-      "age_days": 69,
-      "policy": "current_other",
-      "review_interval_days": 45,
-      "due_at": "2026-11-21",
-      "status": "overdue",
-      "priority": "medium",
-      "overdue_days": 24,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://huggingface.co/zai-org/GLM-5.3",
-        "https://z.ai/blog/glm-5.3",
-        "https://z.ai/model-api"
       ]
     },
     {
@@ -2408,6 +2156,131 @@
       ]
     },
     {
+      "model_id": "claude-fable-5-2",
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.2",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/models/fable-5-2/overview.md"
+      ]
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-mythos-5-2",
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5.2",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/models/mythos-5-2/overview.md"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+        "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+      ]
+    },
+    {
       "model_id": "deepseek-flash",
       "provider": "DeepSeek",
       "model": "DeepSeek V4.1 Flash",
@@ -2455,6 +2328,483 @@
       "source_urls": [
         "https://api-docs.deepseek.com/api/list-models/",
         "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "provider": "Google",
+      "model": "Gemini 4 Carbon",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
+      ]
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "provider": "Google",
+      "model": "Gemini 4 Hydrogen",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen"
+      ]
+    },
+    {
+      "model_id": "gemini-4-live",
+      "provider": "Google",
+      "model": "Gemini 4 Live",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live"
+      ]
+    },
+    {
+      "model_id": "gemini-4-live-translate",
+      "provider": "Google",
+      "model": "Gemini 4 Live Translate",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live-translate"
+      ]
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "provider": "Google",
+      "model": "Gemini 4 Neon",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-neon"
+      ]
+    },
+    {
+      "model_id": "gemini-nano-banana-3",
+      "provider": "Google",
+      "model": "Gemini Nano Banana 3",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+      ]
+    },
+    {
+      "model_id": "gemini-transcribe-1",
+      "provider": "Google",
+      "model": "Gemini Transcribe 1",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+      ]
+    },
+    {
+      "model_id": "gemini-transcribe-live-1",
+      "provider": "Google",
+      "model": "Gemini Transcribe Live 1",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+      ]
+    },
+    {
+      "model_id": "gpt-5.6-luna",
+      "provider": "OpenAI",
+      "model": "GPT-5.6 Luna",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-5.6-terra",
+      "provider": "OpenAI",
+      "model": "GPT-5.6 Terra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6-astra",
+      "provider": "OpenAI",
+      "model": "GPT-6 Astra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "provider": "OpenAI",
+      "model": "GPT-6 Luna",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6-sol",
+      "provider": "OpenAI",
+      "model": "GPT-6 Sol",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6-sol",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-sol",
+      "provider": "OpenAI",
+      "model": "GPT-6.1 Sol",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-terra",
+      "provider": "OpenAI",
+      "model": "GPT-6.1 Terra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "provider": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "https://developers.openai.com/api/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "glm-5.3",
+      "provider": "Z.ai",
+      "model": "GLM-5.3",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.z.ai/guides/overview/pricing.md",
+        "https://huggingface.co/zai-org/GLM-5.3",
+        "https://z.ai/blog/glm-5.3"
       ]
     },
     {
@@ -2632,31 +2982,6 @@
       ]
     },
     {
-      "model_id": "claude-fable-5-1",
-      "provider": "Anthropic",
-      "model": "Claude Fable 5.1",
-      "lifecycle_status": "legacy",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-09-27",
-      "age_days": 79,
-      "policy": "legacy",
-      "review_interval_days": 90,
-      "due_at": "2026-12-26",
-      "status": "fresh",
-      "priority": "low",
-      "overdue_days": 0,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/fable-5-1/overview"
-      ]
-    },
-    {
       "model_id": "claude-haiku-4-5-20251001",
       "provider": "Anthropic",
       "model": "Claude Haiku 4.5",
@@ -2704,6 +3029,31 @@
       "source_urls": [
         "https://platform.claude.com/docs/en/about-claude/pricing",
         "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5-1",
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.1",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-15",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/fable-5-1/overview"
       ]
     },
     {
@@ -2886,6 +3236,31 @@
         "https://ai.google.dev/gemini-api/docs/deprecations",
         "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash",
         "https://ai.google.dev/gemini-api/docs/pricing"
+      ]
+    },
+    {
+      "model_id": "gemini-4-argon",
+      "provider": "Google",
+      "model": "Gemini 4 Argon",
+      "lifecycle_status": "deprecated",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "deprecated",
+      "review_interval_days": 180,
+      "due_at": "2027-06-13",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-argon"
       ]
     }
   ]

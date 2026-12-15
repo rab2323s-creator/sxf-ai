@@ -102,7 +102,7 @@ def enrich_gpt6_sol_page(page, models_by_id):
             raise ValueError("Sol limits changed; editorial source review needed")
         lc = model["pricing"]["long_context"]
         if lc["threshold_input_tokens"] != 272000 or lc["multipliers"] != {
-            "input": 2, "cached_input": 2, "cache_write": 2, "output": 1.5
+            "input": 2, "cached_input": 2, "cache_write": 2, "cache_write_12h": 2, "output": 1.5
         }:
             raise ValueError("Sol long-context pricing changed; editorial source review needed")
     old, new = rate(original, date), rate(newer, date)

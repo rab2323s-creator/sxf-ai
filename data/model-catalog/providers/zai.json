@@ -32,15 +32,39 @@
       "official_sources": [
         "https://z.ai/blog/glm-5.3",
         "https://huggingface.co/zai-org/GLM-5.3",
-        "https://z.ai/model-api"
+        "https://z.ai/model-api",
+        "https://docs.z.ai/guides/overview/pricing.md"
       ],
       "notes": [
         "The official release documents low, high and max reasoning effort with thinking always enabled.",
         "Current publisher weights are available from Z.ai's official Hugging Face organization for local serving."
       ],
-      "pricing": {},
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 1.4,
+                  "cached_input": 0.26,
+                  "output": 4.4
+                }
+              ]
+            }
+          ]
+        }
+      },
       "provenance": {
-        "verified_at": "2026-10-07",
+        "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://z.ai/blog/glm-5.3",
@@ -49,13 +73,13 @@
           "knowledge_cutoff": "https://z.ai/blog/glm-5.3",
           "reasoning": "https://z.ai/blog/glm-5.3",
           "modalities": "https://huggingface.co/zai-org/GLM-5.3",
-          "pricing": "https://z.ai/model-api",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
           "access": "https://huggingface.co/zai-org/GLM-5.3",
           "lifecycle": "https://z.ai/blog/glm-5.3",
           "capabilities": "https://z.ai/blog/glm-5.3"
         }
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "access": {
         "official_api": true,
@@ -77,6 +101,7 @@
         "quantity": 1000000,
         "dimensions": [
           "input",
+          "cached_input",
           "output"
         ],
         "display_unit": "per 1 million tokens"

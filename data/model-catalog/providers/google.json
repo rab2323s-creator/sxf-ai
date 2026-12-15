@@ -1860,6 +1860,36 @@
       "pricing": {
         "tiered": {
           "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 200000,
+                  "input": 2,
+                  "output": 12,
+                  "cached_input": 0.2
+                },
+                {
+                  "min_input_tokens": 200001,
+                  "max_input_tokens": null,
+                  "input": 4,
+                  "output": 18,
+                  "cached_input": 0.4
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        },
+        "previous_tiered": {
+          "basis": "input_tokens_per_request",
           "verified_at": "2026-11-26",
           "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
           "scopes": [
@@ -2252,6 +2282,931 @@
             "unit": "image or video input tokens",
             "quantity": 1000000,
             "rate": 1,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon",
+      "family": "Gemini 4",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+        "Through 30 November 2026 the input, cached input and output rates were $2, $0.10 and $10 per million tokens. The start date is unconfirmed."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": true,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Multimodal reasoning with a shared context window and implicit prompt caching.",
+      "sxf_url": "/models/gemini-4-carbon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-01",
+            "end": null,
+            "input": 4.0,
+            "cached_input": 0.2,
+            "output": 20.0
+          }
+        ],
+        "cache_min_input_tokens": 4096
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-carbon.md"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-argon",
+      "model": "Gemini 4 Argon",
+      "family": "Gemini 4",
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+        "Historical only. Requests route to gemini-4-carbon at Carbon rates from 2026-12-15.",
+        "Through 30 November 2026 the input, cached input and output rates were $2, $0.10 and $10 per million tokens. The start date is unconfirmed."
+      ],
+      "lifecycle": {
+        "status": "deprecated"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Historical Gemini endpoint redirected to Carbon on 15 December 2026.",
+      "sxf_url": "/models/gemini-4-argon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-01",
+            "end": "2026-12-14",
+            "input": 4.0,
+            "cached_input": 0.2,
+            "output": 20.0
+          }
+        ],
+        "cache_min_input_tokens": 4096
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "lifecycle": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-argon.md"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "family": "Gemini 4",
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Multimodal model with configurable thinking up to xhigh and implicit caching.",
+      "sxf_url": "/models/gemini-4-neon/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 3.0,
+                  "cached_input": 0.15,
+                  "output": 15.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-neon.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-neon.md"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "family": "Gemini 4",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "notes": [
+        "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only."
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": null
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "vision",
+        "tool-use",
+        "long-context",
+        "audio",
+        "video"
+      ],
+      "knowledge_cutoff": null,
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Gemini model for long multimodal prompts and configurable thinking.",
+      "sxf_url": "/models/gemini-4-hydrogen/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+        "https://aistudio.google.com/docs/caching"
+      ],
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-15",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 1.5,
+                  "cached_input": 0.075,
+                  "output": 7.5
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        }
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-hydrogen.md"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-live",
+      "model": "Gemini 4 Live",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 131072,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "capabilities": [
+        "tool-use",
+        "reasoning",
+        "speech-to-speech",
+        "vision",
+        "audio",
+        "video"
+      ],
+      "notes": [
+        "The model page specifies an input token limit. Do not infer a combined context ceiling.",
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "family": "Gemini 4",
+      "knowledge_cutoff": null,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Real-time audio and visual conversations billed by input and output modality.",
+      "sxf_url": "/models/gemini-4-live/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-live.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-live.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-live.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live",
+        "dimensions": [
+          {
+            "id": "text_input",
+            "label": "Text Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.75,
+            "discrete": true
+          },
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 3.0,
+            "discrete": true
+          },
+          {
+            "id": "image_video_input",
+            "label": "Image Video Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 4.5,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 12.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-nano-banana-3",
+      "model": "Gemini Nano Banana 3",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 131072,
+      "max_output": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "image-generation",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "notes": [
+        "The model page specifies an input token limit. Do not infer a combined context ceiling.",
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+      "sxf_url": "/models/gemini-nano-banana-3/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+        "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "access": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+        "dimensions": [
+          {
+            "id": "text_image_video_input",
+            "label": "Text Image Video Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": true
+          },
+          {
+            "id": "text_thinking_output",
+            "label": "Text Thinking Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": true
+          },
+          {
+            "id": "image_output",
+            "label": "Image Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 30.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-4-live-translate",
+      "model": "Gemini 4 Live Translate",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 16384,
+      "max_output": 32768,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "speech-to-speech",
+        "audio"
+      ],
+      "family": "Gemini 4",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Live speech translation with distinct input and output audio token rates.",
+      "sxf_url": "/models/gemini-4-live-translate/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+        "https://aistudio.google.com/docs/pricing#gemini-4-live-translate"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+          "access": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-live-translate",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 3.5,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "Audio Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 21.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-transcribe-1",
+      "model": "Gemini Transcribe 1",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 1048576,
+      "max_output": 262144,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "transcription",
+        "audio",
+        "long-context"
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
+      "sxf_url": "/models/gemini-transcribe-1/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "access": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.25,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-transcribe-live-1",
+      "model": "Gemini Transcribe Live 1",
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "calculator_eligible": false,
+      "context_window": 32768,
+      "max_output": 8192,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "family": "Gemini",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "notes": [
+        "Use measured token counts for each modality. Duration and resolution alone do not establish the charge."
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
+      "sxf_url": "/models/gemini-transcribe-live-1/",
+      "page_template": "catalog-reference",
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+      ],
+      "pricing": {},
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "access": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 2.5,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 15.0,
             "discrete": true
           }
         ]

@@ -285,15 +285,18 @@ const haiku = suite.byId.get("claude-haiku-5-5");
 const haikuShape = input({input: 1300, output: 260});
 near(quote(haiku, haikuShape, today).total, 0.00026);
 assert.equal(quote(haiku, {...haikuShape, region: "United States"}, today).ok, false);
-const pendingHaiku = pending.find(x => x.candidate_id === "cand_decision_lab_claude_haiku_5_5_pricing");
-const pendingGemini = pending.find(x => x.candidate_id === "cand_decision_lab_gemini_3_1_pro_preview_pricing");
+const approved = json("data/model-candidates/approved-2026-12-15.json").approved_candidates;
+const checkedDay = "2026-12-15";
+const atCheck = (model, options) => quote(model, {...options, date: checkedDay}, checkedDay);
+const approvedHaiku = approved.find(x => x.candidate_id === "cand_decision_lab_claude_haiku_5_5_pricing");
+const approvedGemini = approved.find(x => x.candidate_id === "cand_decision_lab_gemini_3_1_pro_preview_pricing");
 const memo = input({input: 1000, cached: 512, cacheWrite: 512, cacheKind: "cache_write_5m", output: 200});
 const cost = (1000*.1 + 512*.01 + 512*.125 + 200*.5) / 1e6;
-near(quote(pendingHaiku.proposed_record, {...memo, scope: "Global"}, today).total, cost);
-near(quote(pendingHaiku.proposed_record, {...memo, scope: "US-only inference"}, today).total, cost * 1.1);
-assert.match(quote(pendingHaiku.proposed_record, {...memo, scope: "Global", input: 1, cached: 1, cacheWrite: 0}, today).message, /512/);
-near(quote(pendingGemini.proposed_record, input({input: 4000, cached: 500, output: 200}), today).total, (8000+100+2400)/1e6);
-assert.equal(pendingHaiku.review.status, "pending");
+near(atCheck(approvedHaiku.proposed_record, {...memo, scope: "Global"}).total, cost);
+near(atCheck(approvedHaiku.proposed_record, {...memo, scope: "US-only inference"}).total, cost * 1.1);
+assert.match(atCheck(approvedHaiku.proposed_record, {...memo, scope: "Global", input: 1, cached: 1, cacheWrite: 0}).message, /512/);
+near(atCheck(approvedGemini.proposed_record, input({input: 4000, cached: 500, output: 200})).total, (8000+100+2400)/1e6);
+assert.equal(approvedHaiku.review.status, "approved");
 assert.match(quote(haiku, {...memo, scope: "Global"}, today).message, /cached-input/);
 const flash = suite.byId.get("gemini-3.8-flash");
 const flex = input({tier: "Flex", date: "2026-12-20", input: 5000, output: 2000});
@@ -412,7 +415,9 @@ const pdf = usePreset(base, "pdf");
 assert.ok(!pdf.required.includes("ocr"));
 assert.deepEqual(pdf.inputMedia, ["PDF"]);
 const pdfRows = discovery(suite, {...pdf, budget: null}, today).rows;
-assert.ok(pdfRows.find(row => row.model.model_id === "claude-sonnet-5-5").uncertain.includes("PDF input support has not been verified in this catalog"));
+for (const id of ["claude-sonnet-5-5","claude-haiku-5-5","claude-opus-5-5","claude-fable-5-1"])
+  assert.ok(!pdfRows.find(row => row.model.model_id === id).uncertain.some(reason => reason.includes("PDF input")));
+assert.ok(pdfRows.find(row => row.model.model_id === "gpt-6-astra").uncertain.includes("PDF input support has not been verified in this catalog"));
 assert.ok(pdfRows.find(row => row.model.model_id === "mistral-ocr-4-1").excluded.some(reason => reason.includes("billing meter")));
 assert.deepEqual(fromShare(share(usePreset(base, "documents"))).required, ["ocr"]);
 assert.deepEqual(decode(JSON.stringify(usePreset(base, "document-rag"))).inputMedia, ["text"]);
@@ -641,7 +646,8 @@ const measuredLocalBefore = assess(localFixture).evaluationFingerprint();
 assert.notEqual(measuredLocalBefore, assess(changedLocal).evaluationFingerprint());
 assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "vision")), true);
 assert.equal(isSuitableNode("reasoning", suite.byId.get("grok-voice-think-fast-2.0"), base), false);
-assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "pdf")), false);
+assert.equal(isSuitableNode("reasoning", suite.byId.get(opus), usePreset(base, "pdf")), true);
+assert.equal(isSuitableNode("reasoning", suite.byId.get("gpt-6-astra"), usePreset(base, "pdf")), false);
 assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, {...hugeEstimate, monthly: 0}).crossover, "tie");
 assert.equal(equivalentComparison(base, {graph: {complete: true, variable: 0}}, hugeEstimate).crossover, "api-zero");
 assert.equal(equivalentComparison(base, cloud, {...hugeEstimate, monthly: 0}).crossover, "local-zero");
@@ -764,3 +770,43 @@ console.log("PASS: ten independent sensitivity axes, missing/illustrative point 
   assert.deepEqual(saved[0], worksheet);
 }
 console.log("PASS: dated catalog rollout, capability screening, routing, native profiles, exports and worksheet retention.");
+
+// The dated rollout must not leak newer cache contracts or redirects into saved workloads.
+const promotedQuote = (id, overrides = {}) => atCheck(suite.byId.get(id),
+  input({input: 1000, output: 100, cached: 0, cacheWrite: 0, ...overrides}));
+for (const [id, short, long] of [
+  ["gpt-6.2-astra", 8, 16], ["gpt-6.3-astra", 8, 16],
+  ["gpt-6.2-sol", 2, 4], ["gpt-6.1-terra", 1, 2]
+]) {
+  near(promotedQuote(id, {input: 272000, output: 0}).total, short * .272);
+  near(promotedQuote(id, {input: 272001, output: 0}).total, long * .272001);
+  assert.equal(promotedQuote(id, {input: 922001}).ok, false);
+  assert.equal(promotedQuote(id, {tier: "Unpublished"}).ok, false);
+}
+for (const [id, rate] of [["gpt-6-astra",25], ["gpt-6-sol",5], ["gpt-6.1-sol",5],
+  ["gpt-5.6-terra",5], ["gpt-6-luna",.25], ["gpt-5.6-luna",.5]]) {
+  const model = suite.byId.get(id);
+  assert.equal(pricing.periodForDate(model,"2026-12-14").cache_write_12h, undefined);
+  for (const [n, factor] of [[272000,1],[272001,2]]) {
+    near(promotedQuote(id, {input: 0, output: 0, cacheWrite: n, cacheKind: "cache_write_12h"}).total, n*rate*factor/1e6);
+  }
+}
+assert.equal(promotedQuote("gemini-4-argon").ok, false);
+near(promotedQuote("gemini-4-carbon").total, .006);
+assert.equal(promotedQuote("gemini-4-carbon", {cached: 50}).ok, false);
+near(promotedQuote("gemini-4-neon").total, .0045);
+near(promotedQuote("gemini-4-hydrogen").total, .00225);
+near(promotedQuote("claude-fable-5-2").total, .012);
+assert.equal(promotedQuote("claude-fable-5-2", {cached: 511}).ok, false);
+const rollout = discovery(suite, {...base, budget: null, workload: {...base.workload, date: checkedDay}}, checkedDay);
+assert.ok(!rollout.eligible.some(row=>row.model.model_id==="claude-mythos-5-2"));
+assert.ok(rollout.rows.find(row=>row.model.model_id==="claude-mythos-5-2").uncertain.some(s=>s.includes("approval")));
+for (const [id,dimension,rate] of [
+  ["gemini-4-live","audio_output",12], ["gemini-nano-banana-3","image_output",30],
+  ["gemini-4-live-translate","audio_input",3.5], ["gemini-transcribe-1","text_output",7.5],
+  ["gemini-transcribe-live-1","audio_input",2.5]
+]) {
+  assert.equal(promotedQuote(id).ok, false);
+  near(promotedQuote(id, {dimension, units: 1000}).total, rate/1000);
+}
+console.log("PASS: approved models, observed cache writes, restricted access, measured media and historical routing.");

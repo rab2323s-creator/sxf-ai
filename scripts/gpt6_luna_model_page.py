@@ -89,7 +89,7 @@ def enrich_gpt6_luna_page(page, models_by_id):
     for model in models.values():
         if model["pricing"]["long_context"]["threshold_input_tokens"] != 272_000:
             raise ValueError("GPT-6 long-context threshold changed: editorial review needed")
-        if model["pricing"]["long_context"]["multipliers"] != {"input": 2, "cached_input": 2, "cache_write": 2, "output": 1.5}:
+        if model["pricing"]["long_context"]["multipliers"] != {"input": 2, "cached_input": 2, "cache_write": 2, "cache_write_12h": 2, "output": 1.5}:
             raise ValueError("GPT-6 long-context multipliers changed: editorial review needed")
     date = max("2026-10-13", *(m["provenance"]["verified_at"] for m in models.values()))
     rates = {key: active_standard(model, date) for key, model in models.items()}

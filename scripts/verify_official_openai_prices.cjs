@@ -58,19 +58,28 @@ function compare(catalog,parsed,day) {
   for(const m of catalog.models.filter(m=>m.provider==="OpenAI")){
     const result={model_id:m.model_id,status:"unsupported",fields:[],additional_published_fields:[]};
     results.push(result);
-    if(m.pricing_status!=="official-paid"||m.pricing_basis?.meter!=="tokens"||m.pricing_basis.quantity!==1000000||m.pricing_basis.display_unit!=="per 1 million tokens"||m.pricing?.tiered||m.pricing?.variable||m.lifecycle?.status==="deprecated")continue;
-    if(!["https://developers.openai.com/api/docs/pricing", "https://developers.openai.com/api/docs/models/"+m.model_id].includes(m.provenance?.evidence?.pricing)){result.status="source_mismatch";continue;}
-    const active=(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
+    if(m.pricing_status!=="official-paid"||m.pricing_basis?.meter!=="tokens"||m.pricing_basis.quantity!==1000000||m.pricing_basis.display_unit!=="per 1 million tokens"||m.pricing?.variable||m.lifecycle?.status==="deprecated")continue;
+    if(![SOURCE,"https://developers.openai.com/api/docs/pricing", "https://developers.openai.com/api/docs/models/"+m.model_id].includes(m.provenance?.evidence?.pricing)){result.status="source_mismatch";continue;}
+    const snapshot=m.pricing?.tiered;
+    const bands=snapshot?.scopes?.find(s=>s.scope==="Global")?.tiers;
+    if(snapshot && (snapshot.verified_at>day || snapshot.source_url!==SOURCE || bands?.length!==2 ||
+       bands[0].min_input_tokens!==1 || bands[0].max_input_tokens!==272000 ||
+       bands[1].min_input_tokens!==272001 || bands[1].max_input_tokens!==null))continue;
+    const active=snapshot?[bands[0]]:(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
     if(active.length!==1){result.status="no_unique_active_period";continue;}
     const row=parsed.rows.get(m.model_id);
     if(!row){result.status="exact_row_missing";continue;}
     if(m.rate_reviews?.some(r=>r.observed_at<=day)){result.status="existing_rate_review";continue;}
-    const p=active[0],fields={};
+    const p={...active[0]},fields={};
+    if(day<m.pricing.cache_write_12h_observed_at)delete p.cache_write_12h;
     const keys=["input","output","cached_input","cache_write","cache_write_5m","cache_write_1h","cache_write_12h"];
     for(const k of keys)if(Object.hasOwn(p,k))fields["short."+k]=p[k];
     if(!Object.hasOwn(p,"input")||!Object.hasOwn(p,"output")){result.status="unsupported";continue;}
     const lr=m.pricing.long_context;
-    if(Object.keys(row).some(k=>k.startsWith("long."))){
+    if(snapshot){
+      if(!parsed.longRule){result.status="context_policy_unconfirmed";continue;}
+      for(const k of keys)if(Object.hasOwn(bands[1],k))fields["long."+k]=bands[1][k];
+    }else if(Object.keys(row).some(k=>k.startsWith("long."))){
       if(!parsed.longRule||!lr||lr.threshold_input_tokens!==272000||lr.condition!=="total input tokens greater than 272000"||lr.applies_to_entire_request!==true){result.status="context_policy_unconfirmed";continue;}
       for(const k of keys)if(Object.hasOwn(p,k)){
         if(typeof lr.multipliers?.[k]!=="number"){result.status="context_policy_unconfirmed";break;}
