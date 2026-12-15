@@ -22,3 +22,17 @@ const fast = fixture.replace("Batch\n### Batch pricing data",
   '<a id="background-completion-windows"></a>\nSee [eligible background requests].\nFast\n### Fast pricing data');
 assert.deepEqual(run(fast), run(fixture));
 assert.throws(() => parseStandard(fast.replace("See ", "| Unexpected | ")));
+
+const introduction="Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available. For [GPT‑6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), Long rates apply to the entire request.";
+const updated=fixture.replace("Short context: ≤272K input tokens. Long context: >272K input tokens.", "")
+  .replace("Flagship models","Flagship models\n"+introduction);
+assert.deepEqual(run(updated),run(fixture));
+for(const text of [updated.replace("272,000","128,000"),updated.replace("entire request","excess only"),
+                   updated+"\nShort context: ≤272K input tokens. Long context: >272K input tokens."]){
+  assert.equal(find(run(text),"gpt-6.1-sol").status,"context_policy_unconfirmed");
+}
+const current=compare(catalog,parseStandard(updated),"2026-12-15");
+assert.equal(find(current,"gpt-6.1-sol").fields.length,10);
+assert.equal(find(current,"gpt-6.1-sol").status,"stored_values_match");
+assert.equal(find(compare(catalog,parseStandard(updated.replace("$5.00","$6.00")),"2026-12-15"),
+  "gpt-6.1-sol").status,"review_required");

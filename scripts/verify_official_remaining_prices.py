@@ -423,6 +423,24 @@ def compare(catalog,provider,observed,day):
         if len(periods)==1:
             p=periods[0]
             row["catalog_reference"]={k:p.get("rates",{}).get(k,p.get(k)) for k in m["pricing_basis"]["dimensions"] if k in p or k in p.get("rates",{})}
+        # GLM-5.3 is a single observed global token band. Keep promotional storage
+        # and the raw observation separate from these three comparable dimensions.
+        if provider == "Z.ai" and mid == "glm-5.3":
+            snapshot = m["pricing"].get("tiered", {})
+            scopes = snapshot.get("scopes", [])
+            bands = scopes[0].get("tiers", []) if len(scopes)==1 and scopes[0]["scope"]=="Global" else []
+            basis = m["pricing_basis"]
+            if (m["pricing_status"]=="official-paid" and basis["meter"]=="tokens" and basis["quantity"]==1000000
+                    and snapshot.get("source_url")==SOURCES[provider]+".md" and snapshot["verified_at"]<=day
+                    and len(bands)==1 and bands[0]["min_input_tokens"]==1 and bands[0]["max_input_tokens"] is None
+                    and set(obs["fields"])=={"input","cached_input","output"} and all(k in bands[0] for k in obs["fields"])):
+                row["observed_fields"] = obs["fields"]
+                row["fields"] = [
+                    {"dimension": key, "catalog_amount": bands[0][key], "observed_usd": str(value),
+                     "status": "match" if Decimal(str(bands[0][key])) == value else "difference"}
+                    for key, value in obs["fields"].items()
+                ]
+                row["status"] = "stored_values_match" if all(f["status"]=="match" for f in row["fields"]) else "review_required"
         row["catalog_basis"]=m["pricing_basis"]
         row["catalog_status"]=m["pricing_status"]
         row["existing_rate_reviews"]=m.get("rate_reviews",[])

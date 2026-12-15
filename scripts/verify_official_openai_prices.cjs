@@ -49,7 +49,13 @@ function parseStandard(text) {
     rows.set(id,rates);
   }
   if(separator||!rows.size)throw Error("Empty Standard table");
-  const longRule=lines.filter(l=>l.trim()==="Short context: ≤272K input tokens. Long context: >272K input tokens.").length===1;
+  // The provider moved the boundary from a footer into the Flagship models introduction.
+  // An ambiguous or changed threshold must still block comparison.
+  const legacy="Short context: ≤272K input tokens. Long context: >272K input tokens.";
+  const intro="Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available. For [GPT‑6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), Long rates apply to the entire request.";
+  const statements=lines.map(l=>l.trim()).filter(l=>l.startsWith("Short context:")||l.startsWith("Use **Short**"));
+  const longRule=statements.length===1 && (statements[0]===legacy ||
+    statements[0]===intro && lines.slice(Math.max(0,start-25),start).some(l=>l.trim()===intro));
   return {rows,longRule};
 }
 function compare(catalog,parsed,day) {

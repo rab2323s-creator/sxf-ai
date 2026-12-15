@@ -31,6 +31,16 @@ class Test(unittest.TestCase):
         got=parse("Z.ai",Page(body))["glm-5.3"]
         self.assertEqual(got["fields"]["input"],Decimal("1.4"))
         self.assertEqual(got["status"],"new_observation_review_required")
+        def check(prices, day="2026-12-15"):
+            rows=compare(CATALOG,"Z.ai",parse("Z.ai",Page(prices)),day)
+            return next(m for m in rows if m["model_id"]=="glm-5.3")
+        self.assertEqual(check(body)["status"],"stored_values_match")
+        self.assertEqual(len(check(body)["fields"]),3)
+        self.assertEqual(check(body)["storage_note"],"Limited-time Free")
+        self.assertEqual(check(body,"2026-12-14")["status"],"new_observation_review_required")
+        changed=check(body.replace("$0.26","$0.27"))
+        self.assertEqual(changed["status"],"review_required")
+        self.assertEqual([x["dimension"] for x in changed["fields"] if x["status"]=="difference"],["cached_input"])
         for bad in (body.replace("USD","CNY"),body.replace("1M tokens","1K tokens"),body.replace("GLM-5.3","GLM-5.3-Flash"),body+body):
             with self.assertRaises(ValueError):parse("Z.ai",Page(bad))
     def test_ideogram_dated(self):
