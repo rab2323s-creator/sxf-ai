@@ -31,7 +31,7 @@ SOURCES={
     "Kling AI":"https://kling.ai/quickstart/klingai-video-3-model-user-guide",
     "ByteDance":"https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
     "Deepgram":"https://deepgram.com/pricing",
-    "Stability AI":"https://platform.stability.ai/pricing",
+    "Stability AI":"https://docs.stability.ai/pricing.md",
 }
 IDEOGRAM_GUIDE="https://ideogram.ai/blog/ideogram-api-pricing/"
 
@@ -88,7 +88,7 @@ def fetch_vendor(provider,url):
     if not allowed_url(provider,url):
         raise ValueError("Unapproved source URL")
     redirect=VendorRedirect(provider)
-    accept="text/markdown" if provider=="Deepgram" else "text/html"
+    accept="text/markdown" if provider in ("Deepgram","Stability AI") else "text/html"
     with build_opener(redirect).open(Request(url,headers={"User-Agent":"SXF-Price-Verification/1.0","Accept":accept}),timeout=25) as response:
         final=response.geturl()
         if not allowed_url(provider,final) or response.headers.get_content_type()!=accept:
@@ -194,6 +194,27 @@ def deepgram_markdown(text):
         out[mid]=evidence(mode+" "+label+" pay-as-you-go USD per audio minute. Promotion dates require review.",
                           fields,status="conditional_rates_review_required")
     return out
+
+
+def stability_markdown(text):
+    require(re.search(r"^# Pricing\s*$", text, re.M), "Stability pricing heading missing")
+    credit = only(re.findall(r"^> API usage is based on credits\. 1 credit = \\?\$(\d+(?:\.\d+)?)\.$", text, re.M),
+                  "Credit conversion missing or ambiguous")
+    tables = re.findall(r"^\| Service \| Description \| Price \(credits\) \|\s*\n((?:\|[^\n]*\|[^\S\n]*\n?)+)",
+                        text, re.M)
+    require(bool(tables), "Stability service price table missing")
+    entries = [[norm(cell) for cell in line.strip().strip("|").split("|")]
+               for table in tables for line in table.splitlines()]
+    model = "Stable Image Ultra"
+    matched = [row for row in entries if re.fullmatch(r"Stable Image Ultra|\[Stable Image Ultra\]\([^)]+\)", row[0])]
+    if not matched:
+        require(model not in text, "Stable Image Ultra appears without a recognized price")
+        return {"stable-image-ultra": evidence("Official pricing table omits Stable Image Ultra; current per-image charge requires review.")}
+    row = only(matched, "Stable Image Ultra row ambiguous")
+    require(len(row) == 3, "Unexpected Stable Image Ultra price columns")
+    value = decimal(row[2], r"(\d+(?:\.\d+)?)") * Decimal(credit)
+    return {"stable-image-ultra": evidence("Hosted generation credit price; successful-image charging policy requires independent confirmation",
+                                           {"image": value}, status="limited_scope_observation")}
 
 
 def deepgram_rates(page):
@@ -525,6 +546,8 @@ def observe(catalog,provider,url,now):
             report["redirect_chain"]=chain
             if provider=="Deepgram":
                 observed=deepgram_markdown(raw.decode("utf-8"))
+            elif provider=="Stability AI":
+                observed=stability_markdown(raw.decode("utf-8"))
             else:
                 page=Page(raw.decode("utf-8"))
                 observed=ideogram_guide(page) if provider=="Ideogram" else parse(provider,page)

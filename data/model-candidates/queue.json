@@ -19,19 +19,119 @@
         "possible_duplicates": []
       },
       "proposed_record": {
+        "provider": "Amazon",
         "model_id": "amazon.nova-2-sonic-v1:0",
         "model": "Amazon Nova 2 Sonic",
-        "provider": "Amazon",
-        "released_at": "2025-12-02",
+        "family": "Nova",
+        "positioning": "Amazon Bedrock speech and text conversations through the bidirectional runtime in supported regions.",
+        "sxf_url": "/models/amazon-nova-2-sonic/",
+        "page_template": "catalog-reference",
+        "knowledge_cutoff": null,
+        "calculator_eligible": false,
         "lifecycle": {
           "status": "current"
         },
-        "calculator_eligible": false,
         "access": {
-          "official_api": true
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
         },
-        "context_window": 1000000,
-        "max_output": 64000
+        "pricing_status": "official-paid",
+        "official_sources": [
+          "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-15",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "capabilities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+            "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "modalities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+            "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+            "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+            "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html"
+          }
+        },
+        "notes": [
+          "The model-specific Bedrock card distinguishes Speech from general Audio. The AWS Service Card confirms speech and text interaction via bidirectional streaming.",
+          "Only the four observed In-Region Standard meters in us-east-1 are included. They are individual charges, not the total of a speech session.",
+          "The general Nova inference guide lists cross-region identifiers which conflict with the model-specific card. Only the in-region identifier is proposed.",
+          "The model-specific card lists nominal 1M context and 64K output. Exact integer limits are not published in the evidence reviewed."
+        ],
+        "released_at": "2025-12-02",
+        "context_window": null,
+        "max_output": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "capabilities": [
+          "audio",
+          "speech-to-speech"
+        ],
+        "pricing": {},
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1,000 metered tokens, split by modality and direction"
+        },
+        "media_billing": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "region": "us-east-1",
+          "dimensions": [
+            {
+              "id": "audio_input",
+              "label": "US East (N. Virginia) · Speech Input",
+              "unit": "tokens",
+              "quantity": 1000,
+              "rate": 0.003,
+              "discrete": true
+            },
+            {
+              "id": "audio_output",
+              "label": "US East (N. Virginia) · Speech Output",
+              "unit": "tokens",
+              "quantity": 1000,
+              "rate": 0.012,
+              "discrete": true
+            },
+            {
+              "id": "text_input",
+              "label": "US East (N. Virginia) · Text Input",
+              "unit": "tokens",
+              "quantity": 1000,
+              "rate": 0.00033,
+              "discrete": true
+            },
+            {
+              "id": "text_output",
+              "label": "US East (N. Virginia) · Text Output",
+              "unit": "tokens",
+              "quantity": 1000,
+              "rate": 0.00275,
+              "discrete": true
+            }
+          ]
+        }
       },
       "diff": {
         "model_id": {
@@ -84,11 +184,36 @@
         },
         "context_window": {
           "before": null,
-          "after": 1000000
+          "after": null
         },
         "max_output": {
           "before": null,
-          "after": 64000
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio",
+              "text"
+            ],
+            "output": [
+              "audio",
+              "text"
+            ]
+          }
+        },
+        "native_meter_evidence": {
+          "before": null,
+          "after": {
+            "observation_date": "2026-12-15",
+            "offer_version": "20261211204013",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+            "term_effective_date_in_december_offer": "2026-12-01",
+            "same_four_skus_units_and_rates_as_november": true,
+            "api": "InvokeModelWithBidirectionalStream",
+            "modality_scope": "Speech and text in the bidirectional session"
+          }
         }
       },
       "evidence": [
@@ -116,14 +241,24 @@
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
           "source_type": "official_pricing",
           "retrieved_at": "2026-11-30T19:23:52Z"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "source_type": "official_model_card",
+          "retrieved_at": "2026-12-15T23:53:12Z"
+        },
+        {
+          "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T23:45:24.819005+00:00"
         }
       ],
       "validation": {
-        "status": "pending",
+        "status": "passed",
         "errors": [],
         "warnings": [
-          "The official AWS Price List provides these US East (N. Virginia) terms. The model remains pending separate modality, endpoint and meter normalization.",
-          "The AWS model card documents the in-region identifier. The earlier global.amazon.nova-2-sonic-v1:0 observation conflicts with the model card, which reports no global inference ID."
+          "Model-specific Bedrock card and AWS Service Card establish speech and text on the in-region runtime. General Audio and cross-region endpoints are excluded.",
+          "Four separate meter observations agree between archived November and December offers. Calculator eligibility stays off for full-session and automatic routing estimates."
         ]
       },
       "review": {
@@ -137,7 +272,7 @@
       "detected_at": "2026-12-02T15:59:16Z",
       "provider": "Alibaba Cloud",
       "canonical_model_id": "qwen3-coder-next",
-      "change_type": "source_issue",
+      "change_type": "lifecycle_change",
       "observed_identity": {
         "provider_native_id": "qwen3-coder-next",
         "display_name": "Qwen3-Coder-Next"
@@ -149,14 +284,124 @@
         "possible_duplicates": []
       },
       "proposed_record": {
-        "model_id": "qwen3-coder-next",
+        "provider": "Alibaba Cloud",
+        "family": "Qwen3 Coder",
         "model": "Qwen3-Coder-Next",
-        "provider": "Alibaba Cloud"
+        "model_id": "qwen3-coder-next",
+        "context_window": 262144,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Qwen code-generation model optimized for repository-level understanding, multi-turn tool interactions and agentic coding compatibility.",
+        "sxf_url": "/models/qwen3-coder-next/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+          "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+          "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+        ],
+        "notes": [
+          "Historical Alibaba Cloud Model Studio endpoint. The provider lists this exact hosted ID in its retired-model table dated October 10, 2026.",
+          "The downloadable Apache-2.0 checkpoint remains independently available. This record retains the historical hosted identity, route, and aliases.",
+          "No present hosted price is available for this retired endpoint."
+        ],
+        "pricing": {},
+        "provenance": {
+          "verified_at": "2026-10-07",
+          "verification_method": "Field-level lifecycle and hosted-access review; prior overall verification date retained",
+          "evidence": {
+            "model_identity": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "context_window": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "max_output": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "knowledge_cutoff": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "access": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+            "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+            "capabilities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
+          }
+        },
+        "pricing_status": "not-published",
+        "calculator_eligible": false,
+        "access": {
+          "official_api": false,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "deprecated"
+        },
+        "capabilities": [
+          "coding",
+          "agents"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        }
       },
       "diff": {
         "source_issue": {
           "before": null,
-          "after": "Model detail resolves to the directory; the current main price table does not list the exact ID."
+          "after": "The detailed page redirects to the directory. Alibaba lists the exact Model Studio ID as retired; the separate downloadable checkpoint is still available."
+        },
+        "lifecycle": {
+          "before": {
+            "status": "current"
+          },
+          "after": {
+            "status": "deprecated"
+          }
+        },
+        "access": {
+          "before": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          },
+          "after": {
+            "official_api": false,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "pricing_status": {
+          "before": "official-paid",
+          "after": "not-published"
+        },
+        "official_sources": {
+          "before": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
+          ],
+          "after": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+            "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+            "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+          ]
+        },
+        "hosted_retirement_notice": {
+          "before": null,
+          "after": {
+            "date": "2026-10-10",
+            "scope": "Alibaba Cloud Model Studio only",
+            "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+            "observation_date": "2026-12-15",
+            "replacement_model_id": null
+          }
         }
       },
       "evidence": [
@@ -179,14 +424,19 @@
           "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
           "source_type": "official_model_card",
           "retrieved_at": "2026-12-02T15:59:16Z"
+        },
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-15T23:45:24.192793+00:00"
         }
       ],
       "validation": {
-        "status": "pending",
+        "status": "passed",
         "errors": [],
         "warnings": [
-          "The official detail URL redirects to the general Model Studio directory. The exact ID appears in the historical provider changelog but not the current pricing table.",
-          "The downloadable Apache 2.0 checkpoint is confirmed. Ask Alibaba to verify present hosted availability, endpoint and prices before changing lifecycle or rates."
+          "The provider retirement list names the exact hosted ID. Preserve the existing route and identity for saved scenarios. No replacement endpoint is documented.",
+          "The event applies to Model Studio access only. Do not mark the separate Apache-2.0 downloadable checkpoint as retired."
         ]
       },
       "review": {
@@ -212,25 +462,92 @@
         "possible_duplicates": []
       },
       "proposed_record": {
+        "provider": "Z.ai",
         "model_id": "glm-5.4",
         "model": "GLM-5.4",
-        "provider": "Z.ai",
-        "access": {
-          "official_api": true
-        },
+        "family": "GLM-5",
+        "positioning": "Z.ai hosted multimodal GLM endpoint with thinking, tool use, and file input.",
+        "sxf_url": "/models/glm-5-4/",
+        "page_template": "catalog-reference",
+        "knowledge_cutoff": null,
         "calculator_eligible": false,
-        "context_window": 1000000,
-        "max_output": 128000,
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "official_sources": [
+          "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "https://docs.z.ai/guides/overview/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-15",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+            "capabilities": "https://docs.z.ai/guides/llm/glm-5.4.md",
+            "context_window": "https://docs.z.ai/guides/llm/glm-5.4.md",
+            "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.4.md",
+            "lifecycle": "https://docs.z.ai/guides/llm/glm-5.4.md",
+            "max_output": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+            "modalities": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+            "model_identity": "https://docs.z.ai/guides/llm/glm-5.4.md",
+            "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+            "reasoning": "https://docs.z.ai/guides/llm/glm-5.4.md"
+          }
+        },
+        "notes": [
+          "The API schema declares maximum max_tokens of 131,072. The model card gives a nominal 1M context without an exact integer boundary.",
+          "The API documents file, image and video input, including PDF file URLs, with restrictions on combining input types.",
+          "Published per-million USD input, cache-read and output observations are recorded separately. Storage is temporarily free; its permanent rate and the billing start date are unpublished."
+        ],
+        "context_window": null,
+        "max_output": 131072,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "always_on": true
+        },
         "modalities": {
           "input": [
             "text",
             "image",
             "video",
-            "file"
+            "file",
+            "PDF"
           ],
           "output": [
             "text"
           ]
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "coding",
+          "tool-use",
+          "vision",
+          "video"
+        ],
+        "pricing": {},
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
         }
       },
       "diff": {
@@ -240,11 +557,11 @@
         },
         "context_window": {
           "before": null,
-          "after": 1000000
+          "after": null
         },
         "max_output": {
           "before": null,
-          "after": 128000
+          "after": 131072
         },
         "modalities": {
           "before": null,
@@ -253,7 +570,8 @@
               "text",
               "image",
               "video",
-              "file"
+              "file",
+              "PDF"
             ],
             "output": [
               "text"
@@ -281,6 +599,17 @@
               }
             ]
           }
+        },
+        "file_contract": {
+          "before": null,
+          "after": {
+            "exact_context_tokens": null,
+            "nominal_context": "1M",
+            "api_max_output_tokens": 131072,
+            "supports_pdf_by_file_url": true,
+            "source_url": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+            "mixed_file_and_image_or_video_in_one_content_item": false
+          }
         }
       },
       "evidence": [
@@ -293,13 +622,181 @@
           "url": "https://docs.z.ai/guides/overview/pricing.md",
           "source_type": "official_pricing",
           "retrieved_at": "2026-12-15T16:00:32Z"
+        },
+        {
+          "url": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-15T23:45:25.675023+00:00"
         }
       ],
       "validation": {
-        "status": "pending",
+        "status": "passed",
         "errors": [],
         "warnings": [
-          "The model card states 1M and 128K. Check exact token boundaries and file support before enabling calculations. Temporary storage promotion is not a permanent zero rate."
+          "API schema establishes the maximum output and file contract. The exact context cutoff remains unknown.",
+          "Observed token rates are review evidence. No effective start or permanent cache-storage charge inferred. Keep calculator eligibility off."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_stability_stable_image_ultra_current_rate_review",
+      "detected_at": "2026-12-15T23:53:12Z",
+      "provider": "Stability AI",
+      "canonical_model_id": "stable-image-ultra",
+      "change_type": "source_issue",
+      "observed_identity": {
+        "provider_native_id": "stable-image-ultra",
+        "display_name": "Stable Image Ultra"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "stable-image-ultra",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Stability AI",
+        "family": "Stable Image",
+        "model": "Stable Image Ultra",
+        "model_id": "stable-image-ultra",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "positioning": "Stability AI hosted Ultra image creation endpoint for detailed commercial visual output.",
+        "notes": [
+          "Official service endpoint POST /v2beta/stable-image/generate/ultra. This is a hosted API service, not an independent open-weight model.",
+          "Historical price: $0.08 per image in the official April 17, 2025 release note. The current public rate card omits Ultra.",
+          "The latest official public pricing table confirms $0.01 per credit but does not publish an Ultra image charge. Do not substitute audio credit rates."
+        ],
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-10-12",
+              "end": null,
+              "rates": {
+                "image": 0.08
+              }
+            }
+          ]
+        },
+        "pricing_status": "official-paid",
+        "capabilities": [
+          "vision",
+          "image-generation"
+        ],
+        "pricing_basis": {
+          "meter": "images",
+          "quantity": 1,
+          "dimensions": [
+            "image"
+          ],
+          "display_unit": "per successful Ultra image, 8 credits"
+        },
+        "sxf_url": "/models/stable-image-ultra/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://platform.stability.ai/docs/api-reference",
+          "https://platform.stability.ai/pricing",
+          "https://docs.stability.ai/pricing.md",
+          "https://docs.stability.ai/release-notes.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-10-12",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.stability.ai/docs/api-reference",
+            "context_window": "https://platform.stability.ai/docs/api-reference",
+            "max_output": "https://platform.stability.ai/docs/api-reference",
+            "knowledge_cutoff": "https://platform.stability.ai/docs/api-reference",
+            "reasoning": "https://platform.stability.ai/docs/api-reference",
+            "modalities": "https://platform.stability.ai/docs/api-reference",
+            "access": "https://platform.stability.ai/docs/api-reference",
+            "lifecycle": "https://platform.stability.ai/docs/api-reference",
+            "capabilities": "https://platform.stability.ai/docs/api-reference",
+            "pricing": "https://platform.stability.ai/pricing"
+          }
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "rate_reviews": [
+          {
+            "dimension": "image",
+            "status": "unconfirmed",
+            "observed_at": "2026-12-15",
+            "source_url": "https://docs.stability.ai/pricing.md",
+            "note": "Current pricing table omits Ultra. Preserve the stored historical period and block current estimates until the exact Ultra image charge is confirmed."
+          }
+        ]
+      },
+      "diff": {
+        "source_issue": {
+          "before": null,
+          "after": "The latest official rate card lacks a named Stable Image Ultra price. An older release note cites $0.08 per image."
+        },
+        "rate_reviews": {
+          "before": [],
+          "after": [
+            {
+              "dimension": "image",
+              "status": "unconfirmed",
+              "observed_at": "2026-12-15",
+              "source_url": "https://docs.stability.ai/pricing.md",
+              "note": "Current pricing table omits Ultra. Preserve the stored historical period and block current estimates until the exact Ultra image charge is confirmed."
+            }
+          ]
+        },
+        "official_sources": {
+          "before": [
+            "https://platform.stability.ai/docs/api-reference",
+            "https://platform.stability.ai/pricing"
+          ],
+          "after": [
+            "https://platform.stability.ai/docs/api-reference",
+            "https://platform.stability.ai/pricing",
+            "https://docs.stability.ai/pricing.md",
+            "https://docs.stability.ai/release-notes.md"
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stability.ai/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-15T23:53:12Z"
+        },
+        {
+          "url": "https://docs.stability.ai/release-notes.md",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-15T23:53:12Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "The proposed source guard protects historical prices. No current price or unannounced retirement inferred."
         ]
       },
       "review": {
