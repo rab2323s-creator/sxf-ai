@@ -707,3 +707,60 @@ assert.equal(unconfirmedCapacity.applicability, "valid");
 assert.equal(unconfirmedCapacity.costsStatus, "Costs awaiting user confirmation");
 assert.equal(localCapacityEvidence(localEstimate({...huge, local: {...huge.local, devices: 1}}, artifacts)).state, "insufficient");
 console.log("PASS: ten independent sensitivity axes, missing/illustrative point suppression and local throughput provenance.");
+
+// A catalog rollout must update new estimates without rewriting a saved billing date or model.
+{
+  const {reportRows} = await import("../tools/ai-project-cost-calculator/review.mjs");
+  const {nativeProfile} = await import("../tools/ai-project-cost-calculator/native.mjs");
+  const introduced = synthetic("new-coder", 1, {pricing: {standard: [
+    {start: "2026-01-01", end: "2026-12-03", input: 4, output: 4},
+    {start: today, end: null, input: 1, output: 1}
+  ]}});
+  const fixture = {currency: "USD", models: [
+    introduced, synthetic("higher", 10), synthetic("unsupported", 0.01, {capabilities: []}),
+    synthetic("unpriced", null)
+  ]};
+  const catalog = indexCatalog(fixture);
+  const selected = (modelId, date = today) => ({...task, required: ["coding"], workload: input({modelId, date})});
+  const estimate = s => {
+    const found = discovery(catalog, s, today);
+    const result = compute(s, catalog, today, [], found.eligible);
+    return {s, found, result, catalog, today, lab: {routing: {}}, decisions: {},
+      routingCandidates: () => found.eligible, localCatalog: []};
+  };
+  const ctx = estimate(selected("new-coder"));
+  assert.deepEqual(ctx.found.eligible.map(row => row.model.model_id), ["new-coder", "higher"]);
+  near(ctx.result.total.monthly, 100);
+  near(estimate(selected("")).result.total.monthly, 100);
+  const past = selected("new-coder", "2026-12-03");
+  near(estimate(fromShare(share(past))).result.total.monthly, 400);
+  const report = reportRows(ctx);
+  near(report.candidates.find(([id]) => id === "new-coder")[4], 100);
+  near(report.components.find(([,id]) => id === "new-coder")[3], 100);
+  const options = optimize(ctx.s, ctx.found.rows, catalog, today, [],
+    {premium: "higher", share: .2, failure: .05, retries: 0, overhead: 0});
+  near(options.find(item => item.name === "Economy + premium").result.total.monthly, 280);
+  for (const id of ["unsupported", "unpriced", "removed"]) {
+    const blocked = estimate(selected(id));
+    assert.ok(blocked.result.total == null);
+    assert.equal(blocked.result.scenario.workload.modelId, id);
+    assert.equal(new Map(reportRows(blocked).requirements).get("Reference model"), id);
+  }
+  for (const kind of ["announced-shutdown", "redirected"]) {
+    const transition = {model_id: "new-coder", kind, effective_at: today};
+    const updated = indexCatalog(fixture, {transitions: [transition]}).byId.get("new-coder");
+    assert.ok(quote(updated, past.workload, today).ok);
+    assert.equal(quote(updated, ctx.s.workload, today).ok, false);
+    assert.throws(() => indexCatalog(fixture, {transitions: [{...transition, effective_at: "2026-02-31"}]}));
+  }
+  const speech = suite.byId.get("scribe_v2");
+  assert.ok(nativeProfile(speech));
+  assert.equal(nativeProfile({...speech, pricing_basis: introduced.pricing_basis}), null);
+  const saved = [structuredClone(worksheet)];
+  const changed = {...worksheet, workload: {...worksheet.workload, modelId: "new-coder"}};
+  assert.equal(importScenario(saved, changed, true), 1);
+  assert.equal(importScenario(saved, structuredClone(changed), true), 1);
+  assert.equal(importScenario([changed], worksheet, true, false), 1);
+  assert.deepEqual(saved[0], worksheet);
+}
+console.log("PASS: dated catalog rollout, capability screening, routing, native profiles, exports and worksheet retention.");

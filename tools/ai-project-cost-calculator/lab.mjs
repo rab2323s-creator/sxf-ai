@@ -14,7 +14,7 @@ import {h, num, usd} from "./dom.mjs";
 import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery, scenarioDisplayNames} from "./storage.mjs";
 
 let recoveryOriginal = null;
-const today = pricing.utcToday();
+let today = pricing.utcToday();
 const byId = id => document.getElementById(id);
 const views = {requirements, architecture, scenarios, deployment, evidence, report};
 const lab = {
@@ -488,7 +488,7 @@ function restoreReadable(raw) {
   for (const item of recovered.scenarios) {
     const before = lab.scenarios.length;
     try {
-      lab.active = importScenario(lab.scenarios, item, true);
+      lab.active = importScenario(lab.scenarios, item, true, false);
       added += lab.scenarios.length - before;
     } catch { capped++; }
   }
@@ -528,15 +528,15 @@ function restore() {
   try {
     const fragment = location.hash.startsWith("#scenario=") ? location.hash.slice(10) : "";
     const incoming = fragment ? fromShare(fragment) : worksheetFromQuery(location.search, today);
-    if (incoming) addScenario(incoming, true);
+    if (incoming) addScenario(incoming, true, !fragment);
   } catch (error) {
     warnings.push(error.message);
   }
   if (warnings.length) status(warnings.join(" "));
 }
 
-function addScenario(s, deduplicate = false) {
-  lab.active = importScenario(lab.scenarios, s, deduplicate);
+function addScenario(s, deduplicate = false, worksheetLink = false) {
+  lab.active = importScenario(lab.scenarios, s, deduplicate, worksheetLink);
   if (lab.scenarios.length === 2 && lab.pair.a === lab.pair.b) lab.pair.b = 1;
 }
 function namedScenario(kind, name) {
@@ -743,6 +743,17 @@ async function init() {
     data.catalog = indexCatalog(catalog, lifecycle);
     restore();
     wire();
+    // Refresh verification status without moving the saved scenario billing date.
+    const checkDay = () => {
+      const now = pricing.utcToday();
+      if (today === now) return;
+      today = now;
+      lab.diff = lab.outcomes = null;
+      render();
+    };
+    document.addEventListener("visibilitychange", checkDay);
+    window.addEventListener("pageshow", checkDay);
+    window.setInterval(checkDay, 60_000);
     render();
     byId("workspace").setAttribute("aria-busy", "false");
     document.querySelector(".rail").inert = false;

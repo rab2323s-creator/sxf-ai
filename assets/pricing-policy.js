@@ -46,9 +46,10 @@
     const long = Boolean(longRule && (totalInput > Number(longRule.threshold_input_tokens) || (totalInput === Number(longRule.threshold_input_tokens) && (longRule.condition || "").includes("at or above"))));
     if (long) {
       for (const field of ["input", "cached_input", ...cacheWriteKinds, "output"]) {
-        if (typeof rates[field] === "number" && typeof longRule.multipliers?.[field] === "number") {
-          rates[field] *= longRule.multipliers[field];
-        }
+        if (!Object.hasOwn(rates, field)) continue;
+        const multiplier = longRule.multipliers?.[field];
+        if (validRate(rates[field]) && validRate(multiplier)) rates[field] *= multiplier;
+        else delete rates[field];
       }
     }
     return {rates, long, longRule, reviewRequired: reviewDue(model)};
@@ -216,7 +217,7 @@
     if(cached>0 && !validRate(rates[readDimension])) return error("No published cached-input rate for this billing period. Use uncached input instead.");
     if(cacheWrite>0 && ((!useRegional && !cacheWriteKinds.includes(writeDimension)) || !validRate(rates[writeDimension])))
       return error("No published rate for the selected cache write.");
-    const inputCost=input/quantity*rates.input, cachedCost=cached/quantity*(rates[readDimension]??0), outputCost=output/quantity*rates.output;
+    const inputCost=input/quantity*rates.input, cachedCost=cached>0?cached/quantity*rates[readDimension]:0, outputCost=output/quantity*rates.output;
     const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[writeDimension]:0;
     const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");

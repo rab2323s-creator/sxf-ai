@@ -11,12 +11,21 @@ const normal = value => String(value).toLowerCase().replace(/^embeddings$/, "emb
 export function indexCatalog(data, lifecycle = {}) {
   if (data?.currency !== "USD" || !Array.isArray(data.models) || data.models.length === 0)
     throw Error("The generated USD model catalog is unavailable.");
+  if (data.schema_version && data.schema_version !== "1.6") throw Error("Unsupported model catalog.");
   const byId = new Map();
   for (const model of data.models) {
-    if (typeof model.model_id !== "string" || typeof model.provider !== "string" || byId.has(model.model_id))
+    if (typeof model.model_id !== "string" || !model.model_id.trim() ||
+        typeof model.provider !== "string" || !model.provider.trim() || byId.has(model.model_id))
       throw Error("The catalog contains invalid model identities.");
     const transitions = (lifecycle.transitions || []).filter(item => item.model_id === model.model_id);
     byId.set(model.model_id, {...model, transitions});
+  }
+  for (const transition of lifecycle.transitions || []) {
+    const dated = ["redirected", "announced-shutdown"].includes(transition.kind);
+    const date = transition.effective_at;
+    if (!byId.has(transition.model_id) || !["redirected", "announced-shutdown", "earliest-retirement", "successor"].includes(transition.kind) ||
+        ((dated || date != null) && (!Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)))
+      throw Error("Invalid lifecycle entry.");
   }
   return {byId, models: [...byId.values()], verified: data.source_verified};
 }
@@ -39,6 +48,8 @@ export function dimensions(model) {
 
 export function quote(model, w, today, priceFactor = 1) {
   if (!model) return unavailable("Select a model from the SXF catalog.");
+  const contract = lifecycle(model, w.date);
+  if (contract.redirected || contract.shutdown) return unavailable("This endpoint is no longer available on the billing date.");
   if (!(Number.isFinite(priceFactor) && priceFactor > 0)) return unavailable("Enter a positive price multiplier.");
   const endpoints = endpointOptions(model, w.date, w.tier);
   const matches = endpoints.filter(endpoint => (!w.scope || endpoint.scope === w.scope) &&
@@ -72,6 +83,8 @@ export function quote(model, w, today, priceFactor = 1) {
     result = pricing.nativeQuote(model, {...options, dimension});
   }
   if (!result.ok) return result;
+  if (!Number.isFinite(result.total) || result.total < 0 || !Number.isFinite(result.total * priceFactor))
+    return unavailable("No finite charge for the requested workload.");
   const label = result.label || (result.period ? "Standard · " + result.period.start +
     (result.period.end ? " through " + result.period.end : " onward") : w.tier);
   return {...result, label,
@@ -88,15 +101,18 @@ export function quote(model, w, today, priceFactor = 1) {
 export function lifecycle(model, date) {
   const transitions = model.transitions || [];
   const redirected = transitions.find(item => item.kind === "redirected" && item.effective_at <= date);
-  const status = redirected ? "redirected" : model.lifecycle?.status || "unknown";
-  return {status, redirected, transitions, source: model.provenance?.evidence?.lifecycle};
+  const shutdown = transitions.find(item => item.kind === "announced-shutdown" && item.effective_at <= date);
+  const status = shutdown ? "shutdown" : redirected ? "redirected" : model.lifecycle?.status || "unknown";
+  return {status, redirected, shutdown, transitions, source: model.provenance?.evidence?.lifecycle};
 }
 
 export function discovery(catalog, s, today, evidenceIndex = new Map()) {
   const rows = catalog.models.map(model => {
     const excluded = [], uncertain = [], warnings = [];
     const contract = lifecycle(model, s.workload.date);
-    if (!s.historical && ["deprecated", "redirected"].includes(contract.status)) excluded.push("Historical or rerouted identifier");
+    if (contract.shutdown || contract.redirected || (!s.historical && contract.status === "deprecated"))
+      excluded.push("Historical or rerouted identifier unavailable on the billing date");
+    if (contract.status === "unknown") uncertain.push("Lifecycle status is undocumented");
     if (s.providers.length && !s.providers.includes(model.provider)) excluded.push("Outside selected providers");
     const selfHost = model.access?.self_hostable;
     const api = model.access?.official_api;
@@ -140,12 +156,16 @@ export function discovery(catalog, s, today, evidenceIndex = new Map()) {
 
     let result = null;
     let monthly = null;
-    if (!excluded.length && api && s.deployment !== "local") {
+    if (!excluded.length && api === true && s.deployment !== "local") {
       const w = s.workload;
 
       result = quote(model, w, today, s.priceFactor);
       if (result.ok) {
         monthly = result.total * s.requests;
+        if (!Number.isFinite(monthly)) {
+          monthly = null;
+          uncertain.push("Monthly cost exceeds numeric limits");
+        }
         if (s.budget !== null && monthly > s.budget) {
           if (s.deployment === "either" && selfHost) uncertain.push("API exceeds budget. Local costs require separate inputs");
           else excluded.push("Single-stage API estimate exceeds the monthly budget");
