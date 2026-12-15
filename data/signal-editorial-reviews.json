@@ -12389,6 +12389,305 @@
         "alt": "SXF conceptual diagram separating compatible SynthID watermarks, signed C2PA provenance and Verify AI statistical image signals before human review.",
         "caption": "Original SXF evidence-flow illustration; not a screenshot or measured detector result."
       }
+    },
+    "chatgpt-skydive-mac": {
+      "reviewed_at": "2026-12-15",
+      "sxf_published_at": "2026-12-15",
+      "seo_title": "ChatGPT Skydive: Mac Setup, Plans & Usage Limits",
+      "h1": "ChatGPT Skydive on Mac: Setup, Plans, Usage Limits and Speed",
+      "meta_description": "Explore ChatGPT Skydive on Mac: eligible plans, regional restrictions, setup permissions, shared usage limits, speed benchmarks and privacy trade-offs.",
+      "source_name": "OpenAI",
+      "primary_source": "https://openai.com/index/meet-skydive",
+      "sources": [
+        "https://openai.com/index/meet-skydive",
+        "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac",
+        "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+        "https://osworld-v2.xlang.ai/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "OpenAI introduced ChatGPT Skydive on December 14, 2026, for eligible Mac accounts. The live desktop interface responds to speech or text while operating apps. SXF examines access, permissions, shared usage and the cost of choosing faster execution.",
+      "keywords": [
+        "ChatGPT Skydive",
+        "OpenAI Skydive",
+        "Skydive Mac",
+        "ChatGPT Skydive usage limits",
+        "ChatGPT computer use",
+        "GPT-6.1 Terra"
+      ],
+      "longtail_keywords": [
+        "how to set up ChatGPT Skydive on Mac",
+        "ChatGPT Skydive Pro 100 vs Pro 500",
+        "ChatGPT Skydive availability in Europe",
+        "ChatGPT Skydive Default vs Fastest usage limits",
+        "ChatGPT Skydive screen recording privacy"
+      ],
+      "search_intent": "Product-specific informational and commercial investigation: determine access, configure permissions, estimate shared usage, and compare modes.",
+      "search_questions": [
+        "Who can use Skydive on Mac?",
+        "Is Skydive available on Plus or Windows?",
+        "How much usage does Fastest consume?",
+        "Is Skydive available in Europe?",
+        "How do I stop a task?",
+        "Does Skydive retain screen video?"
+      ],
+      "editorial": {
+        "what_changed": "A continuous desktop interaction interface powered by GPT-6.1 Terra, rather than a new general-purpose model release.",
+        "why_it_matters": "Real-time feedback can reduce interaction delays, but the useful outcome is verified task completion within the shared allowance.",
+        "what_to_verify": "Check seat, region, permissions, usage balance, and the final state of a reversible task before expanding access."
+      },
+      "evidence": [
+        {
+          "label": "Launch",
+          "fact": "The macOS rollout was announced on December 14, 2026; Windows is not supported at launch.",
+          "source": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "Regional access",
+          "fact": "Personal Pro access initially excludes the EEA, UK and Switzerland. Business Premium is eligible in supported ChatGPT markets.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "Seat eligibility",
+          "fact": "Plus and Business Standard are excluded at launch.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "Usage estimate",
+          "fact": "With the entire shared allowance allocated to Skydive, OpenAI estimates weekly Default use of 5, 10 and 25 hours for Pro 100, 200 and 500; Business Premium is estimated at 5 hours.",
+          "source": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "Fastest",
+          "fact": "Pro 500 also offers a faster model mode with an estimated 2.7 hours per week under the same allocation assumption.",
+          "source": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "Shared budget",
+          "fact": "Work, Codex and Skydive use the same included budget. Listening without speaking still consumes usage.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "Action response",
+          "fact": "OpenAI reports 17-fold and 26-fold improvement for Default and Fastest relative to prior computer use with GPT-6.1 Terra Fast.",
+          "source": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "Task duration",
+          "fact": "OpenAI reports about 2 versus 11 minutes on its OSWorld 2.1 evaluation, with comparable accuracy; not an independent replication.",
+          "source": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "Permissions",
+          "fact": "Screen visibility, desktop control and optional microphone access are separately authorized in macOS.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "Interruption",
+          "fact": "Pointer intervention may only pause execution; use the explicit Stop control to end a task.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "Media retention",
+          "fact": "OpenAI states that Skydive audio and video are not retained, and app data is not used for training; separate ChatGPT and Codex chats follow their own settings.",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        }
+      ],
+      "limitations": "SXF has not tested the app. Speed and usage figures are provider-reported; calculations are illustrative, not measured throughput or prices. Availability may change. The OSWorld project page describes version 2.0; OpenAI identifies its own evaluation as 2.1, so results should not be pooled.",
+      "analysis": [
+        {
+          "heading": "What Skydive changes in computer use",
+          "source": "https://openai.com/index/meet-skydive",
+          "paragraphs": [
+            "The important architectural change is continuous desktop perception during execution. Earlier screenshot loops repeatedly stop to acquire fresh visual evidence; a streaming interface can respond to a changed window while the user is still giving instructions. That favors interactive editing rather than unattended batch automation.",
+            "Separate the interface from the reasoning model. Faster feedback can reduce time spent waiting between actions, but it does not demonstrate better judgment or task accuracy. The agentic AI architecture distinguishes perception, planning, execution and validation, each of which can fail independently."
+          ],
+          "inline_links": [
+            {
+              "text": "agentic AI architecture",
+              "url": "/guides/what-is-agentic-ai/"
+            }
+          ]
+        },
+        {
+          "heading": "Mac setup and regional eligibility",
+          "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac",
+          "paragraphs": [
+            "Check the account and seat first. A personal Pro account in Germany, the United Kingdom or Switzerland is excluded at launch; an eligible Business Premium seat can qualify there. An upgrade on Windows will not unlock this macOS feature. These are rollout conditions, not permanent promises.",
+            "Update the desktop app and reopen it. Start Skydive from the profile area and approve the permissions needed for the task. Screen access supports visual guidance; control permission enables clicking and typing. Leave the microphone disabled for text-only use. Test on a copy of a document before working with important originals."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: allowance economics of Default versus Fastest",
+          "source": "https://openai.com/index/meet-skydive",
+          "paragraphs": [
+            "The Pro 500 estimates imply an allowance-consumption ratio of 25 divided by 2.7, or about 9.26, assuming the same full weekly allowance. By comparison, the reported action-response multiplier rises from 17 to 26, a ratio of about 1.53. Those quantities describe different things: consumption per minute and response time, not the number of successfully completed tasks.",
+            "For equal accepted work and proportional consumption, Fastest would need to finish in less than 10.8% of Default's time to break even on allowance. That is a hypothetical threshold, not a measured result. For repeatable jobs, start with Default and compare real elapsed time, corrections and consumed usage. Use AI agent cost per accepted outcome rather than the number of clicks.",
+            "For example, reserving half of Pro 200's estimated Default allowance for Work or Codex leaves roughly five hours of equivalent Skydive use, if all other limits permit. Listening during idle time can eat into this budget. Model speed and pointer action speed are separate settings; slowing visible clicks does not necessarily lower the model's consumption."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent cost per accepted outcome",
+              "url": "/guides/ai-agent-cost/"
+            }
+          ]
+        },
+        {
+          "heading": "Action latency is not end-to-end task speed",
+          "source": "https://openai.com/index/meet-skydive",
+          "paragraphs": [
+            "OpenAI's two-minute versus eleven-minute task comparison implies approximately 5.5 times faster completion under the reported benchmark conditions. The 17-fold and 26-fold figures refer to reacting and clicking on fresh information, not total workflow time. App loading, file uploads, approvals and corrections can still dominate latency.",
+            "As an illustrative sensitivity calculation, if half of a task's original duration is unaffected by faster inference and the other half becomes 17 times faster, overall speed improves by only 1/(0.5 + 0.5/17), approximately 1.89 times. If 80% is accelerable, the same assumption yields about 4.05 times. This arithmetic explains why action latency cannot substitute for application-level measurements.",
+            "Compare identical inputs and success criteria across multiple runs. Record accepted outcomes, elapsed time, interventions and consumed allowance. Use the AI agent evaluation checklist to structure the pilot; no independent SXF benchmark is claimed."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent evaluation checklist",
+              "url": "/guides/ai-agent-evaluation-checklist/"
+            }
+          ]
+        },
+        {
+          "heading": "Privacy, human control and operational boundaries",
+          "source": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+          "paragraphs": [
+            "A live desktop is a broad information surface. Close unrelated sensitive windows and use a separate test account for pilots. The safety appendix describes monitoring and safeguards, but their existence does not guarantee every consequential mistake will be prevented. Review recipients and destinations before allowing external changes.",
+            "The explicit Stop control matters because pointer movement can pause rather than end an operation. For sensitive workflows, apply AI agent security principles and treat instructions encountered on a webpage or document as untrusted content, not authority to change external state.",
+            "Where a narrow auditable API can perform an operation, prefer testing that integration against GUI automation. For irregular visual edits, Skydive may be useful. Apply AI agent observability to capture verified results and exceptions without retaining unnecessary sensitive data."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent security",
+              "url": "/guides/ai-agent-security/"
+            },
+            {
+              "text": "AI agent observability",
+              "url": "/guides/ai-agent-observability/"
+            }
+          ]
+        },
+        {
+          "heading": "A reproducible workflow pilot",
+          "source": "https://osworld-v2.xlang.ai/",
+          "paragraphs": [
+            "Select a synthetic spreadsheet, slide deck or test directory. Define an observable end state, then test one straightforward edit, a correction mid-task and a deliberate stop. The OSWorld research illustrates the complexity of long-horizon desktop tasks; its public version 2.0 results are not directly comparable with OpenAI's stated 2.1 evaluation.",
+            "Record the number of correct outcomes over ten trials, median completion time, human review time and allowance consumed. Include a failed or ambiguous instruction and verify that the user can recover safely. This proposed protocol is not an experiment already performed by SXF."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "What is agentic AI?",
+          "url": "/guides/what-is-agentic-ai/",
+          "description": "Architecture and action boundaries."
+        },
+        {
+          "title": "AI agent cost",
+          "url": "/guides/ai-agent-cost/",
+          "description": "Estimate cost per accepted outcome."
+        },
+        {
+          "title": "AI agent evaluation checklist",
+          "url": "/guides/ai-agent-evaluation-checklist/",
+          "description": "Design reproducible evaluations."
+        },
+        {
+          "title": "AI agent security",
+          "url": "/guides/ai-agent-security/",
+          "description": "Control permissions and approvals."
+        },
+        {
+          "title": "AI agent observability",
+          "url": "/guides/ai-agent-observability/",
+          "description": "Measure outcomes and exceptions."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm platform, region and seat before upgrading.",
+        "Update and reopen the Mac app.",
+        "Grant only necessary permissions.",
+        "Test on reversible synthetic files.",
+        "Compare verified outcomes, time, corrections and shared allowance.",
+        "Use Stop and review destinations before consequential actions."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / PLAN AND ALLOWANCE COMPARISON",
+        "source": "https://openai.com/index/meet-skydive",
+        "heading": "ChatGPT Skydive plans, estimated weekly hours and availability",
+        "columns": [
+          "Plan or seat",
+          "Default hours",
+          "Fastest hours",
+          "Initial region"
+        ],
+        "rows": [
+          [
+            "Pro 100",
+            "5",
+            "Not included",
+            "Outside EEA, UK, Switzerland"
+          ],
+          [
+            "Pro 200",
+            "10",
+            "Not included",
+            "Outside EEA, UK, Switzerland"
+          ],
+          [
+            "Pro 500",
+            "25",
+            "2.7",
+            "Outside EEA, UK, Switzerland"
+          ],
+          [
+            "Business Premium",
+            "5",
+            "Not included",
+            "Supported ChatGPT markets"
+          ],
+          [
+            "Plus / Business Standard",
+            "Not included",
+            "Not included",
+            "Not eligible"
+          ]
+        ],
+        "intro": "Provider estimates assume all shared included usage goes to Skydive; macOS is required. Work and Codex reduce the remaining allowance.",
+        "note": "These are estimates, not separate guaranteed hours or independent measurements. Fastest is exclusive to Pro 500 at launch.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "ChatGPT Skydive FAQ",
+      "faq": [
+        {
+          "question": "Can I use Skydive on Windows?",
+          "answer": "No at launch; it requires the Mac desktop app."
+        },
+        {
+          "question": "Is Skydive included with Plus?",
+          "answer": "No. Eligible Pro or Business Premium access is required."
+        },
+        {
+          "question": "Is Skydive available in Germany?",
+          "answer": "Not on personal Pro at launch. Eligible Business Premium seats can access it."
+        },
+        {
+          "question": "Does idle listening count?",
+          "answer": "Yes; listening consumes the shared allowance even without speech."
+        },
+        {
+          "question": "Is Skydive a new model?",
+          "answer": "It is an interface using GPT-6.1 Terra rather than a new standalone general-purpose model."
+        },
+        {
+          "question": "Does Skydive retain screen video?",
+          "answer": "OpenAI states raw video and audio are not retained; separate ChatGPT or Codex chats follow their own settings."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/chatgpt-skydive-mac.svg",
+        "alt": "SXF comparison of Skydive Pro 500 Default and Fastest, with estimated weekly allowances of 25 and 2.7 hours and reported action response multipliers of 17 and 26.",
+        "caption": "SXF illustration of OpenAI launch estimates, not independent benchmark measurements."
+      }
     }
   }
 }
