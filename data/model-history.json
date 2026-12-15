@@ -5947,6 +5947,32 @@
           }
         }
       }
+    },
+    "amazon.nova-2-multimodal-embeddings-v1:0": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_bd25f0ecde1113dfd0ab",
+      "snapshot_hash": "b3d344d8d59c605449dcbb1b02e0b6ff79b339d72871f0eca5b9f07f51a22b4a",
+      "snapshot": {
+        "provider": "Amazon",
+        "family": "Nova",
+        "model": "Amazon Nova Multimodal Embeddings",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -15578,7 +15604,48 @@
       },
       "event_id": "evt_b8cbc60dd9a1cbe0ee67",
       "event_hash": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df"
+    },
+    {
+      "sequence": 167,
+      "type": "model_added",
+      "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df",
+      "snapshot": {
+        "provider": "Amazon",
+        "family": "Nova",
+        "model": "Amazon Nova Multimodal Embeddings",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "family": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "model": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "modalities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+      },
+      "event_id": "evt_bd25f0ecde1113dfd0ab",
+      "event_hash": "bd25f0ecde1113dfd0ab88c8ac020f61facad38f0aabeb219ecb0bc970f81f5a"
     }
   ],
-  "chain_head": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df"
+  "chain_head": "bd25f0ecde1113dfd0ab88c8ac020f61facad38f0aabeb219ecb0bc970f81f5a"
 }

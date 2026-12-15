@@ -10,8 +10,8 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 128,
-    "fresh": 85,
+    "total": 129,
+    "fresh": 86,
     "due": 0,
     "overdue": 43,
     "critical": 0,
@@ -2153,6 +2153,31 @@
         "https://docs.cohere.com/docs/rerank",
         "https://docs.cohere.com/docs/reranking-best-practices",
         "https://docs.cohere.com/reference/rerank"
+      ]
+    },
+    {
+      "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+      "provider": "Amazon",
+      "model": "Amazon Nova Multimodal Embeddings",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-15",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-14",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
       ]
     },
     {

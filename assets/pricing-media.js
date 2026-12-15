@@ -4,11 +4,16 @@
   const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 
-  const quote = (model, {date, dimension, units, today = new Date().toISOString().slice(0, 10)}) => {
+  const quote = (model, {date, dimension, units, scope, region, serviceTier = "Standard", today = new Date().toISOString().slice(0, 10)}) => {
     const billing = model?.media_billing;
     const component = billing?.dimensions?.find(row => row.id === dimension);
     if (!component || model.pricing_status !== "official-paid") {
       return {ok: false, message: "No published charge for this billing dimension."};
+    }
+    if (serviceTier !== "Standard" || (billing.region
+        ? region !== billing.region || scope !== "In-Region"
+        : scope || region)) {
+      return {ok: false, message: "No confirmed Standard media rate at this endpoint."};
     }
     const observed = billing.observed_at;
     if (!isDate(date) || !isDate(today) || !isDate(observed) || observed > today ||

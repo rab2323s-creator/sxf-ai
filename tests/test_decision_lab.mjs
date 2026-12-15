@@ -810,3 +810,15 @@ for (const [id,dimension,rate] of [
   near(promotedQuote(id, {dimension, units: 1000}).total, rate/1000);
 }
 console.log("PASS: approved models, observed cache writes, restricted access, measured media and historical routing.");
+const novaEmbeddings = "amazon.nova-2-multimodal-embeddings-v1:0";
+for (const [dimension, total] of [["audio_input", .14], ["video_input", .7],
+  ["standard_image_input", .06], ["document_image_input", .6], ["text_input", .000135]]) {
+  const part = {dimension, units: 1000};
+  const priced = promotedQuote(novaEmbeddings, part);
+  near(priced.total, total);
+  assert.deepEqual(priced.endpoint, {scope: "In-Region", region: "us-east-1"});
+  assert.equal(promotedQuote(novaEmbeddings, {...part, tier: "Batch"}).ok, false);
+  assert.equal(promotedQuote(novaEmbeddings, {...part, region: "us-west-2"}).ok, false);
+}
+assert.equal(promotedQuote(novaEmbeddings).ok, false);
+console.log("PASS: five in-region Standard embedding meters, native units and no inferred Batch or cross-region terms.");

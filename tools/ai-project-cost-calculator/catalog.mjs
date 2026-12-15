@@ -32,6 +32,7 @@ export function indexCatalog(data, lifecycle = {}) {
 
 export function endpointOptions(model, date, serviceTier = "Standard") {
   if (serviceTier !== "Standard") return [];
+  if (model.media_billing?.region) return [{scope: "In-Region", region: model.media_billing.region}];
   return pricing.endpointGroups(model, date).flatMap(group =>
     group.regions.map(region => ({scope: group.scope, region})));
 }
@@ -64,7 +65,8 @@ export function quote(model, w, today, priceFactor = 1) {
   let result;
   let dimension = w.dimension;
   if (media) {
-    if (w.tier !== "Standard" || w.scope || w.region) return unavailable("This media rate is documented for Standard only, without an endpoint-specific quote.");
+    if (w.tier !== "Standard" || (!model.media_billing.region && (w.scope || w.region)))
+      return unavailable("This media rate is documented for Standard only, without an endpoint-specific quote.");
     if (!w.units) return unavailable("Enter the number of provider-billed media units per invocation.");
     result = mediaPricing.quote(model, options);
     if (result.ok) result = {...result, checked: model.media_billing.observed_at, sourceUrl: model.media_billing.source_url};

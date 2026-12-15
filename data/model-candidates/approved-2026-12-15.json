@@ -5288,6 +5288,306 @@
         "reviewed_by": "Project owner via explicit instruction for PR #396",
         "reviewed_at": "2026-12-15T22:15:05Z"
       }
+    },
+    {
+      "candidate_id": "cand_amazon_nova_multimodal_embeddings",
+      "detected_at": "2026-10-06T12:30:00Z",
+      "provider": "Amazon",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+        "display_name": "Amazon Nova Multimodal Embeddings"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Amazon",
+        "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+        "model": "Amazon Nova Multimodal Embeddings",
+        "released_at": "2025-10-28",
+        "lifecycle": {
+          "status": "current"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "context_window": null,
+        "max_output": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "family": "Nova",
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "positioning": "Amazon Bedrock embeddings for retrieval across text, image, audio and video in US East (N. Virginia).",
+        "sxf_url": "/models/amazon-nova-multimodal-embeddings/",
+        "page_template": "catalog-reference",
+        "pricing_status": "official-paid",
+        "capabilities": [
+          "embeddings",
+          "vision",
+          "video",
+          "audio"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input"
+          ],
+          "display_unit": "per 1 million text tokens, with native charges itemized for us-east-1"
+        },
+        "official_sources": [
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+        ],
+        "notes": [
+          "Standard in-region Bedrock rate in us-east-1 only. Use StartAsyncInvoke with the bedrock-runtime endpoint. Batch and other regions are excluded.",
+          "Measure each input separately. Document images and standard images use different prices. No generative output charge is assumed."
+        ],
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-15",
+          "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "region": "us-east-1",
+          "dimensions": [
+            {
+              "id": "audio_input",
+              "label": "US East (N. Virginia) · Audio Input",
+              "unit": "seconds",
+              "quantity": 1,
+              "rate": 0.00014,
+              "discrete": false
+            },
+            {
+              "id": "document_image_input",
+              "label": "US East (N. Virginia) · Document Image Input",
+              "unit": "images",
+              "quantity": 1,
+              "rate": 0.0006,
+              "discrete": true
+            },
+            {
+              "id": "standard_image_input",
+              "label": "US East (N. Virginia) · Standard Image Input",
+              "unit": "images",
+              "quantity": 1,
+              "rate": 6e-05,
+              "discrete": true
+            },
+            {
+              "id": "text_input",
+              "label": "US East (N. Virginia) · Text Input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.135,
+              "discrete": true
+            },
+            {
+              "id": "video_input",
+              "label": "US East (N. Virginia) · Video Input",
+              "unit": "seconds",
+              "quantity": 1,
+              "rate": 0.0007,
+              "discrete": false
+            }
+          ]
+        },
+        "provenance": {
+          "verified_at": "2026-12-15",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "modalities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+            "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+            "capabilities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "amazon.nova-2-multimodal-embeddings-v1:0"
+        },
+        "regional_pricing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-11-30",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+            "offer_version": "20261129014822",
+            "region": "us-east-1",
+            "currency": "USD",
+            "rates": [
+              {
+                "sku": "FFSQ25BB2G4SVN5V",
+                "service_tier": "Standard",
+                "dimension": "audio_input",
+                "unit": "seconds",
+                "amount": "0.0001400000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "7FFQ5MTXNBD6JXMZ",
+                "service_tier": "Standard",
+                "dimension": "document_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0006000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "H5BQNXE3ZVY55V4Z",
+                "service_tier": "Standard",
+                "dimension": "standard_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0000600000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "J2D4JFVY35KCT3WP",
+                "service_tier": "Standard",
+                "dimension": "text_input",
+                "unit": "1K tokens",
+                "amount": "0.0001350000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "WKG9WAPN8KVCD5T9",
+                "service_tier": "Standard",
+                "dimension": "video_input",
+                "unit": "seconds",
+                "amount": "0.0007000000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "G9WUZ5DC5W4BQ28V",
+                "service_tier": "Batch",
+                "dimension": "audio_input",
+                "unit": "seconds",
+                "amount": "0.0001120000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "RUZEXZJXE796C2AT",
+                "service_tier": "Batch",
+                "dimension": "document_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0004800000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "W2V69MPZEVPESBR8",
+                "service_tier": "Batch",
+                "dimension": "standard_image_input",
+                "unit": "Images Processed",
+                "amount": "0.0000300000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "EDAD8VFU68ZB7NG8",
+                "service_tier": "Batch",
+                "dimension": "text_input",
+                "unit": "1K tokens",
+                "amount": "0.0000675000",
+                "effective_from": "2026-11-01"
+              },
+              {
+                "sku": "Z6N4YADC5W2V8S4A",
+                "service_tier": "Batch",
+                "dimension": "video_input",
+                "unit": "seconds",
+                "amount": "0.0005600000",
+                "effective_from": "2026-11-01"
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-10-06T12:30:00Z"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/core-inference.html",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-10-06T12:30:00Z"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-11-30T19:07:50Z"
+        },
+        {
+          "url": "https://aws.amazon.com/bedrock/pricing/",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T19:07:50Z"
+        },
+        {
+          "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-11-30T19:23:52Z"
+        },
+        {
+          "source_type": "official_pricing",
+          "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "retrieved_at": "2026-12-15T22:25:22Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "Only the five Standard dimensions in us-east-1 are promoted. Batch entries are retained as separate evidence."
+        ]
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "Project owner via explicit instruction for PR #396",
+        "reviewed_at": "2026-12-15T22:25:22Z"
+      },
+      "reverification": {
+        "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "version": "20261211204013",
+        "effective_from": "2026-12-01",
+        "region": "us-east-1",
+        "matched_skus": [
+          "FFSQ25BB2G4SVN5V",
+          "7FFQ5MTXNBD6JXMZ",
+          "H5BQNXE3ZVY55V4Z",
+          "J2D4JFVY35KCT3WP",
+          "WKG9WAPN8KVCD5T9",
+          "G9WUZ5DC5W4BQ28V",
+          "RUZEXZJXE796C2AT",
+          "W2V69MPZEVPESBR8",
+          "EDAD8VFU68ZB7NG8",
+          "Z6N4YADC5W2V8S4A"
+        ]
+      }
     }
   ],
   "additional_decisions": [

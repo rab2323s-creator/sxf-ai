@@ -102,6 +102,128 @@
         ],
         "display_unit": "per 1 million tokens"
       }
+    },
+    {
+      "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
+      "model": "Amazon Nova Multimodal Embeddings",
+      "released_at": "2025-10-28",
+      "lifecycle": {
+        "status": "current"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "context_window": null,
+      "max_output": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ]
+      },
+      "family": "Nova",
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "positioning": "Amazon Bedrock embeddings for retrieval across text, image, audio and video in US East (N. Virginia).",
+      "sxf_url": "/models/amazon-nova-multimodal-embeddings/",
+      "page_template": "catalog-reference",
+      "pricing_status": "official-paid",
+      "capabilities": [
+        "embeddings",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input"
+        ],
+        "display_unit": "per 1 million text tokens, with native charges itemized for us-east-1"
+      },
+      "official_sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+      ],
+      "notes": [
+        "Standard in-region Bedrock rate in us-east-1 only. Use StartAsyncInvoke with the bedrock-runtime endpoint. Batch and other regions are excluded.",
+        "Measure each input separately. Document images and standard images use different prices. No generative output charge is assumed."
+      ],
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "region": "us-east-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "US East (N. Virginia) · Audio Input",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.00014,
+            "discrete": false
+          },
+          {
+            "id": "document_image_input",
+            "label": "US East (N. Virginia) · Document Image Input",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.0006,
+            "discrete": true
+          },
+          {
+            "id": "standard_image_input",
+            "label": "US East (N. Virginia) · Standard Image Input",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 6e-05,
+            "discrete": true
+          },
+          {
+            "id": "text_input",
+            "label": "US East (N. Virginia) · Text Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.135,
+            "discrete": true
+          },
+          {
+            "id": "video_input",
+            "label": "US East (N. Virginia) · Video Input",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.0007,
+            "discrete": false
+          }
+        ]
+      },
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "modalities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+          "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+          "capabilities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
+        }
+      }
     }
   ]
 }
