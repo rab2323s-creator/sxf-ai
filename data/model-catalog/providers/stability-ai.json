@@ -21,8 +21,8 @@
       "positioning": "Stability AI hosted Ultra image creation endpoint for detailed commercial visual output.",
       "notes": [
         "Official service endpoint POST /v2beta/stable-image/generate/ultra. This is a hosted API service, not an independent open-weight model.",
-        "Official billing 8 credits per successful image. At the published 1 credit = $0.01 exchange rate, that equals $0.08 per successful generation.",
-        "Other editing and image APIs are billed differently; published token context/max-output limits are not provided."
+        "Historical price: $0.08 per image in the official April 17, 2025 release note. The current public rate card omits Ultra.",
+        "The latest official public pricing table confirms $0.01 per credit but does not publish an Ultra image charge. Do not substitute audio credit rates."
       ],
       "pricing": {
         "standard": [
@@ -46,13 +46,15 @@
         "dimensions": [
           "image"
         ],
-        "display_unit": "per successful Ultra image, 8 credits"
+        "display_unit": "per successful Ultra image"
       },
       "sxf_url": "/models/stable-image-ultra/",
       "page_template": "catalog-reference",
       "official_sources": [
         "https://platform.stability.ai/docs/api-reference",
-        "https://platform.stability.ai/pricing"
+        "https://platform.stability.ai/pricing",
+        "https://docs.stability.ai/pricing.md",
+        "https://docs.stability.ai/release-notes.md"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -78,7 +80,16 @@
       },
       "lifecycle": {
         "status": "current"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "image",
+          "status": "unconfirmed",
+          "observed_at": "2026-12-15",
+          "source_url": "https://docs.stability.ai/pricing.md",
+          "note": "Current pricing table omits Ultra. Preserve the stored historical period and block current estimates until the exact Ultra image charge is confirmed."
+        }
+      ]
     }
   ]
 }

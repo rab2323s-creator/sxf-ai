@@ -133,19 +133,29 @@ import build_pricing_api as api
 
 with TemporaryDirectory() as temp:
     path = Path(temp)
-    for mutate in ("alias", "unvalidated approval"):
+    expected_failures = {
+        "alias": "Unapproved candidates in public API",
+        "unvalidated approval": "approval requires passed validation",
+        "unattributed approval": "reviewed candidate requires reviewed_by"
+    }
+    for mutate, expected in expected_failures.items():
         public = json.loads(api.SOURCE.read_text())
-        pending = json.loads(api.CANDIDATES.read_text())
-        addition = next(c for c in pending["candidates"] if c["change_type"] == "new_model" and c["review"]["status"] == "pending")
+        addition = copy.deepcopy(candidate)
+        addition["validation"]["status"] = "pending"
+        addition["review"] = {"status": "pending", "reviewed_by": None, "reviewed_at": None}
+        pending = {**queue, "candidates": [addition]}
+        module.validate_queue(pending, registry)
         public["models"][0].setdefault("aliases", []).append(addition["observed_identity"]["provider_native_id"])
         if mutate == "unvalidated approval":
+            addition["review"] = copy.deepcopy(candidate["review"])
+        if mutate == "unattributed approval":
             addition["review"]["status"] = "approved"
         (path / "public").write_text(json.dumps(public))
         (path / "queue").write_text(json.dumps(pending))
         with patch.object(api, "SOURCE", path / "public"), patch.object(api, "CANDIDATES", path / "queue"):
             try:
                 api.expected_snapshot()
-            except ValueError:
-                pass
+            except ValueError as error:
+                assert expected in str(error), error
             else:
                 raise AssertionError("API accepted " + mutate)

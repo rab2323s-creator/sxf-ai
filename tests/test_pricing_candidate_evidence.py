@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
 import copy,json,sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate_pricing_candidate_evidence import validate_observations
+from probe_pricing_sources import observations_to_probe
 queue=json.loads((ROOT/"data/model-candidates/queue.json").read_text())
 registry=json.loads((ROOT/"data/model-identity/registry.json").read_text())
 validate_observations(queue,registry)
+with TemporaryDirectory() as temporary:
+    directory = Path(temporary)
+    approval = ROOT / "data/model-candidates/approved-2026-12-16-pr-398.json"
+    (directory / approval.name).write_bytes(approval.read_bytes())
+    selection, published_evidence = observations_to_probe({**queue, "candidates": []}, registry, directory)
+assert selection == "latest_approval"
+assert {"amazon.nova-2-sonic-v1:0", "glm-5.4"} <= {
+    item["observed_identity"]["provider_native_id"] for item in published_evidence
+}
 archive=json.loads((ROOT/"data/model-candidates/approved-2026-12-15.json").read_text())["approved_candidates"]
 published={m["model_id"]:m for m in json.loads((ROOT/"data/model-pricing.json").read_text())["models"]}
 added=set()

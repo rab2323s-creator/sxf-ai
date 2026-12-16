@@ -5154,7 +5154,7 @@
           "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
           "modalities": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
           "pricing": "https://developers.openai.com/api/docs/pricing",
-          "access": "https://developers.openai.com/api/docs/guides/daybreak",
+          "access": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
           "lifecycle": "https://developers.openai.com/api/docs/changelog",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber"
         }
@@ -5183,7 +5183,8 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "limited_access": true
     },
     {
       "provider": "Google",
@@ -6298,7 +6299,8 @@
             }
           ]
         }
-      }
+      },
+      "limited_access": true
     },
     {
       "provider": "Mistral AI",
@@ -7171,11 +7173,14 @@
       "sxf_url": "/models/qwen3-coder-next/",
       "page_template": "catalog-reference",
       "official_sources": [
-        "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
+        "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+        "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+        "https://huggingface.co/Qwen/Qwen3-Coder-Next"
       ],
       "notes": [
-        "Alibaba Cloud publishes three input-length pricing bands for EU and international endpoints.",
-        "Schema 1.6 cannot losslessly encode all three bands with the current long-context contract."
+        "Historical Alibaba Cloud Model Studio endpoint. The provider lists this exact hosted ID in its retired-model table dated October 10, 2026.",
+        "The downloadable Apache-2.0 checkpoint remains independently available. This record retains the historical hosted identity, route, and aliases.",
+        "No present hosted price is available for this retired endpoint."
       ],
       "pricing": {},
       "provenance": {
@@ -7189,20 +7194,20 @@
           "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
           "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
           "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
-          "access": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
-          "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+          "access": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+          "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
           "capabilities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
         }
       },
-      "pricing_status": "official-paid",
+      "pricing_status": "not-published",
       "calculator_eligible": false,
       "access": {
-        "official_api": true,
+        "official_api": false,
         "open_weight": false,
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "deprecated"
       },
       "capabilities": [
         "coding",
@@ -7250,7 +7255,8 @@
       "official_sources": [
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
         "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-cyber"
       ],
       "notes": [
         "Generally available behind an allowlist; access requires Google team or Fairwind approval.",
@@ -7278,7 +7284,7 @@
           "reasoning": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
           "modalities": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
           "pricing": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-          "access": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
+          "access": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-cyber",
           "lifecycle": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
           "capabilities": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber"
         }
@@ -7310,7 +7316,8 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "limited_access": true
     },
     {
       "provider": "OpenAI",
@@ -7398,7 +7405,8 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "limited_access": true
     },
     {
       "provider": "xAI",
@@ -10885,8 +10893,8 @@
       "positioning": "Stability AI hosted Ultra image creation endpoint for detailed commercial visual output.",
       "notes": [
         "Official service endpoint POST /v2beta/stable-image/generate/ultra. This is a hosted API service, not an independent open-weight model.",
-        "Official billing 8 credits per successful image. At the published 1 credit = $0.01 exchange rate, that equals $0.08 per successful generation.",
-        "Other editing and image APIs are billed differently; published token context/max-output limits are not provided."
+        "Historical price: $0.08 per image in the official April 17, 2025 release note. The current public rate card omits Ultra.",
+        "The latest official public pricing table confirms $0.01 per credit but does not publish an Ultra image charge. Do not substitute audio credit rates."
       ],
       "pricing": {
         "standard": [
@@ -10910,13 +10918,15 @@
         "dimensions": [
           "image"
         ],
-        "display_unit": "per successful Ultra image, 8 credits"
+        "display_unit": "per successful Ultra image"
       },
       "sxf_url": "/models/stable-image-ultra/",
       "page_template": "catalog-reference",
       "official_sources": [
         "https://platform.stability.ai/docs/api-reference",
-        "https://platform.stability.ai/pricing"
+        "https://platform.stability.ai/pricing",
+        "https://docs.stability.ai/pricing.md",
+        "https://docs.stability.ai/release-notes.md"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -10942,7 +10952,16 @@
       },
       "lifecycle": {
         "status": "current"
-      }
+      },
+      "rate_reviews": [
+        {
+          "dimension": "image",
+          "status": "unconfirmed",
+          "observed_at": "2026-12-15",
+          "source_url": "https://docs.stability.ai/pricing.md",
+          "note": "Current pricing table omits Ultra. Preserve the stored historical period and block current estimates until the exact Ultra image charge is confirmed."
+        }
+      ]
     },
     {
       "provider": "Alibaba Cloud",
@@ -14404,6 +14423,211 @@
           "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
           "capabilities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
         }
+      }
+    },
+    {
+      "provider": "Amazon",
+      "model_id": "amazon.nova-2-sonic-v1:0",
+      "model": "Amazon Nova 2 Sonic",
+      "family": "Nova",
+      "positioning": "Amazon Bedrock speech and text conversations through the bidirectional runtime in supported regions.",
+      "sxf_url": "/models/amazon-nova-2-sonic/",
+      "page_template": "catalog-reference",
+      "knowledge_cutoff": null,
+      "calculator_eligible": false,
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "official_sources": [
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "capabilities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "modalities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html"
+        }
+      },
+      "notes": [
+        "The model-specific Bedrock card distinguishes Speech from general Audio. The AWS Service Card confirms speech and text interaction via bidirectional streaming.",
+        "Only the four observed In-Region Standard meters in us-east-1 are included. They are individual charges, not the total of a speech session.",
+        "The general Nova inference guide lists cross-region identifiers which conflict with the model-specific card. Only the in-region identifier is proposed.",
+        "The model-specific card lists nominal 1M context and 64K output. Exact integer limits are not published in the evidence reviewed."
+      ],
+      "released_at": "2025-12-02",
+      "context_window": null,
+      "max_output": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "speech-to-speech"
+      ],
+      "pricing": {},
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens when applicable; native US East meters per 1,000 tokens"
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "region": "us-east-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "US East (N. Virginia) · Speech Input",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.003,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "US East (N. Virginia) · Speech Output",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.012,
+            "discrete": true
+          },
+          {
+            "id": "text_input",
+            "label": "US East (N. Virginia) · Text Input",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.00033,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "US East (N. Virginia) · Text Output",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.00275,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Z.ai",
+      "model_id": "glm-5.4",
+      "model": "GLM-5.4",
+      "family": "GLM-5",
+      "positioning": "Z.ai hosted multimodal GLM endpoint with thinking, tool use, and file input.",
+      "sxf_url": "/models/glm-5-4/",
+      "page_template": "catalog-reference",
+      "knowledge_cutoff": null,
+      "calculator_eligible": false,
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "official_sources": [
+        "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "https://docs.z.ai/api-reference/llm/chat-completion.md",
+        "https://docs.z.ai/guides/overview/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "capabilities": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "context_window": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "lifecycle": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "max_output": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "modalities": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "model_identity": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+          "reasoning": "https://docs.z.ai/guides/llm/glm-5.4.md"
+        }
+      },
+      "notes": [
+        "The API schema declares maximum max_tokens of 131,072. The model card gives a nominal 1M context without an exact integer boundary.",
+        "The API documents file, image and video input, including PDF file URLs, with restrictions on combining input types.",
+        "Published per-million USD input, cache-read and output observations are recorded separately. Storage is temporarily free; its permanent rate and the billing start date are unpublished.",
+        "Public observed USD per million tokens: $1.40 input, $0.26 cache read, $4.40 output. Displayed as source evidence only because the exact context ceiling and effective start are unverified."
+      ],
+      "context_window": null,
+      "max_output": 131072,
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "default": "max",
+        "always_on": true
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "vision",
+        "video"
+      ],
+      "pricing": {},
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
       }
     }
   ],

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card,deepgram_markdown
+from verify_official_remaining_prices import Page,parse,compare,ideogram_guide,SOURCES,allowed_url,qwen_card,kimi_card,deepgram_markdown,stability_markdown
 CATALOG=json.loads((Path(__file__).resolve().parents[1]/"data/model-pricing.json").read_text())
 def table(header,rows):
     return "<table>"+"".join("<tr>"+"".join("<td>"+v+"</td>" for v in r)+"</tr>" for r in [header]+rows)+"</table>"
@@ -56,6 +56,23 @@ class Test(unittest.TestCase):
         body="API usage is based on credits. 1 credit = $0.01."+table(["Service","Description","Price (credits)"],[["Stable Image Ultra","image","8"]])
         self.assertEqual(parse("Stability AI",Page(body))["stable-image-ultra"]["fields"]["image"],Decimal("0.08"))
         with self.assertRaises(ValueError):parse("Stability AI",Page(body.replace("Stable Image Ultra","Stable Image Core")))
+    def test_stability_markdown_does_not_infer_an_image_price_from_audio(self):
+        body = ("# Pricing\n\n> API usage is based on credits. 1 credit = \\$0.01.\n\n"
+                "## Audio\n\n| Service | Description | Price (credits) |\n"
+                "| - | - | - |\n| Stable Audio 3.0 | audio | 8 |\n")
+        observed = stability_markdown(body)
+        row = compare(CATALOG, "Stability AI", observed, "2026-12-15")[0]
+        self.assertEqual(row["status"], "review_required")
+        self.assertEqual(row["fields"], {})
+        self.assertEqual(row["catalog_reference"], {"image": 0.08})
+        image = "| [Stable Image Ultra](https://docs.stability.ai/ultra) | image | 9 |\n"
+        priced = stability_markdown(body + image)["stable-image-ultra"]
+        self.assertEqual(priced["fields"], {"image": Decimal("0.09")})
+        self.assertEqual(priced["status"], "limited_scope_observation")
+        for invalid in (body + image * 2, body + "Stable Image Ultra: 8 credits\n",
+                        body.replace("$0.01", "EUR 0.01"), body.split("## Audio")[0]):
+            with self.assertRaises(ValueError):
+                stability_markdown(invalid)
     def test_meta_and_moonshot(self):
         self.assertEqual(parse("Meta",Page("Llama 4 Scout Llama 4 Maverick"))["llama-4-scout"]["status"],"identity_only")
         self.assertEqual(parse("Moonshot AI",Page("K3 系列模型 1M = 1,000,000 5min 1h"))["kimi-k3"]["status"],"billing_policy_only")

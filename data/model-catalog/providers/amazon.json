@@ -224,6 +224,120 @@
           "capabilities": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html"
         }
       }
+    },
+    {
+      "model_id": "amazon.nova-2-sonic-v1:0",
+      "model": "Amazon Nova 2 Sonic",
+      "family": "Nova",
+      "positioning": "Amazon Bedrock speech and text conversations through the bidirectional runtime in supported regions.",
+      "sxf_url": "/models/amazon-nova-2-sonic/",
+      "page_template": "catalog-reference",
+      "knowledge_cutoff": null,
+      "calculator_eligible": false,
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "official_sources": [
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261129014822/us-east-1/index.json"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "capabilities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "lifecycle": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "modalities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+          "model_identity": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+          "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+          "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html"
+        }
+      },
+      "notes": [
+        "The model-specific Bedrock card distinguishes Speech from general Audio. The AWS Service Card confirms speech and text interaction via bidirectional streaming.",
+        "Only the four observed In-Region Standard meters in us-east-1 are included. They are individual charges, not the total of a speech session.",
+        "The general Nova inference guide lists cross-region identifiers which conflict with the model-specific card. Only the in-region identifier is proposed.",
+        "The model-specific card lists nominal 1M context and 64K output. Exact integer limits are not published in the evidence reviewed."
+      ],
+      "released_at": "2025-12-02",
+      "context_window": null,
+      "max_output": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "speech-to-speech"
+      ],
+      "pricing": {},
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens when applicable; native US East meters per 1,000 tokens"
+      },
+      "media_billing": {
+        "observed_at": "2026-12-15",
+        "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json",
+        "region": "us-east-1",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "US East (N. Virginia) · Speech Input",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.003,
+            "discrete": true
+          },
+          {
+            "id": "audio_output",
+            "label": "US East (N. Virginia) · Speech Output",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.012,
+            "discrete": true
+          },
+          {
+            "id": "text_input",
+            "label": "US East (N. Virginia) · Text Input",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.00033,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "US East (N. Virginia) · Text Output",
+            "unit": "tokens",
+            "quantity": 1000,
+            "rate": 0.00275,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

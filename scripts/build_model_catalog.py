@@ -519,6 +519,9 @@ def validate_model(model: dict, provider: str, seen_ids: set[str], seen_aliases:
     status = model.get("pricing_status")
     require(status in ALLOWED_PRICING_STATUSES, f"{label}.pricing_status is unsupported: {status!r}")
     require(isinstance(model.get("calculator_eligible"), bool), f"{label}.calculator_eligible must be boolean")
+    if "limited_access" in model:
+        require(isinstance(model["limited_access"], bool) and (not model["limited_access"] or access["official_api"]),
+                f"{label}.limited_access must be a boolean official API restriction")
 
     provenance = model.get("provenance")
     require(isinstance(provenance, dict), f"{label}.provenance must be an object")

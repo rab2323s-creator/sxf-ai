@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
   "source_verified": "2026-12-15",
-  "model_count": 129,
+  "model_count": 131,
   "provider_count": 21,
   "models": [
     {
@@ -2140,14 +2140,14 @@
         "agents"
       ],
       "access": {
-        "official_api": true,
+        "official_api": false,
         "open_weight": false,
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "deprecated"
       },
-      "pricing_status": "official-paid",
+      "pricing_status": "not-published",
       "calculator_eligible": false,
       "pricing_basis": {
         "meter": "tokens",
@@ -3292,12 +3292,10 @@
       "calculator_eligible": false,
       "pricing_basis": {
         "meter": "images",
-        "display_unit": "per successful Ultra image, 8 credits"
+        "display_unit": "per successful Ultra image"
       },
       "verified_at": "2026-10-12",
-      "standard_rate": {
-        "image": 0.08
-      }
+      "standard_rate": null
     },
     {
       "model_id": "qwen4-max",
@@ -4222,6 +4220,68 @@
       "pricing_basis": {
         "meter": "tokens",
         "display_unit": "per 1 million text tokens, with native charges itemized for us-east-1"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "amazon.nova-2-sonic-v1:0",
+      "model": "Amazon Nova 2 Sonic",
+      "provider": "Amazon",
+      "family": "Nova",
+      "sxf_url": "/models/amazon-nova-2-sonic/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "audio",
+        "speech-to-speech"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens when applicable; native US East meters per 1,000 tokens"
+      },
+      "verified_at": "2026-12-15",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5.4",
+      "model": "GLM-5.4",
+      "provider": "Z.ai",
+      "family": "GLM-5",
+      "sxf_url": "/models/glm-5-4/",
+      "context_window": null,
+      "max_output": 131072,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "vision",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
       },
       "verified_at": "2026-12-15",
       "standard_rate": null

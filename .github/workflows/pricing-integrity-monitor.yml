@@ -33,6 +33,11 @@ on:
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
+    inputs:
+      pricing_only:
+        description: "Observe official pricing and lifecycle without external benchmark sources"
+        type: boolean
+        default: true
 permissions:
   actions: read
   contents: read
@@ -105,9 +110,11 @@ jobs:
                   browser.close()
           PY
       - name: Observe official pricing and lifecycle documentation
+        env:
+          SXF_PRICING_ONLY: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pricing_only) }}
         run: |
           scope=()
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+          if [[ "$SXF_PRICING_ONLY" == "true" ]]; then
             scope+=(--pricing-and-lifecycle-only)
           fi
           python scripts/pricing_integrity_monitor.py --previous .pricing-monitor/report.json --output .pricing-monitor/next.json "${scope[@]}"
@@ -143,10 +150,10 @@ jobs:
           python scripts/pricing_source_audit.py --output .pricing-monitor/audit.json
       - name: Build discovery and verification queue
         env:
-          OPENAI_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.OPENAI_API_KEY || '' }}
-          ANTHROPIC_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
-          GEMINI_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
-          MISTRAL_API_KEY: ${{ github.event.repository.private && github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ github.event.repository.private && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pricing_only)) && secrets.OPENAI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ github.event.repository.private && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pricing_only)) && secrets.ANTHROPIC_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ github.event.repository.private && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pricing_only)) && secrets.GEMINI_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event.repository.private && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pricing_only)) && secrets.MISTRAL_API_KEY || '' }}
         run: |
           node tests/test_pricing_data_engine.cjs
           node scripts/run_pricing_data_engine.cjs .pricing-monitor/data-engine.json .pricing-monitor/report.json .pricing-monitor/audit.json

@@ -822,3 +822,38 @@ for (const [dimension, total] of [["audio_input", .14], ["video_input", .7],
 }
 assert.equal(promotedQuote(novaEmbeddings).ok, false);
 console.log("PASS: five in-region Standard embedding meters, native units and no inferred Batch or cross-region terms.");
+
+const accessRestricted = ["claude-mythos-5-1", "gpt-5.6-cyber", "gpt-rosalind-research", "gemini-3.8-flash-cyber"];
+for (const id of accessRestricted) {
+  const model = suite.byId.get(id);
+  const work = {...baseline(checkedDay), budget: null, providers: [model.provider]};
+  const screened = discovery(suite, work, checkedDay);
+  assert.ok(screened.rows.find(row => row.model.model_id === id).uncertain.some(reason => reason.includes("approval")));
+  assert.ok(!screened.eligible.some(row => row.model.model_id === id));
+  assert.equal(compare.pricing(model, compare.workload({input: 1000, cached: 0, output: 100, requests: 1}), checkedDay).available, false);
+}
+const restrictedSelection = {...baseline(checkedDay), workload: {...baseline(checkedDay).workload, modelId: "claude-mythos-5-1"}};
+const restoredRestricted = fromShare(share(restrictedSelection));
+const restrictedResult = compute(restoredRestricted, suite, checkedDay, artifacts,
+  discovery(suite, restoredRestricted, checkedDay).eligible);
+assert.equal(restrictedResult.ok, false);
+assert.match(restrictedResult.error, /approval/);
+assert.equal(restrictedResult.scenario.nodes[1].modelId, "claude-mythos-5-1");
+
+const sonic = "amazon.nova-2-sonic-v1:0";
+for (const [dimension, total] of [["audio_input", .003], ["audio_output", .012], ["text_input", .00033], ["text_output", .00275]]) {
+  const measuredCharge = {dimension, units: 1000, scope: "In-Region", region: "us-east-1"};
+  near(promotedQuote(sonic, measuredCharge).total, total);
+  assert.equal(promotedQuote(sonic, {...measuredCharge, region: "us-west-2"}).ok, false);
+  assert.equal(promotedQuote(sonic, {...measuredCharge, tier: "Batch"}).ok, false);
+}
+assert.equal(promotedQuote(sonic).ok, false);
+assert.equal(promotedQuote("glm-5.4").ok, false);
+assert.equal(lifecycle(suite.byId.get("qwen3-coder-next"), "2026-10-10").status, "shutdown");
+const ultra = suite.byId.get("stable-image-ultra");
+const oneImage = {dimension: "image", units: 1};
+near(quote(ultra, input({...oneImage, date: "2026-12-14"}), checkedDay).total, .08);
+const unconfirmed = quote(ultra, input({...oneImage, date: checkedDay}), checkedDay);
+assert.equal(unconfirmed.ok, false);
+assert.equal(unconfirmed.sourceUrl, "https://docs.stability.ai/pricing.md");
+console.log("PASS: restricted access, retained shared selection, approved native units, retired endpoint and historical Ultra pricing.");

@@ -102,7 +102,7 @@
     comparison.replaceChildren();
     const ranked=[];
     for(const model of catalog.models||[]){
-      if(model.lifecycle?.status!=="current"||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
+      if(model.limited_access||model.lifecycle?.status!=="current"||!Number.isFinite(model.context_window)||!Number.isFinite(model.max_output))continue;
       if((scopesFor(model).length || regionalFor(model)) && scopeSelect?.value && scopeSelect.value!=="Global")continue;
       const global=endpointGroups(model,workload.date).find(group=>group.scope==="Global");
       const region=regionalFor(model)?global?.regions[0]:undefined;
@@ -233,6 +233,7 @@
       ...(cacheWrite>0?["Cache write "+rateMoney(rates[quote.writeDimension])+" "+pricingDisplayUnit(model)]:[]),
       "Output "+rateMoney(rates.output)+" "+pricingDisplayUnit(model)].join(" · ");
     const warnings=[];
+    if(model.limited_access)warnings.push("Provider approval is required for this model.");
     if(quote.reviewRequired)warnings.push("Last recorded verification: "+quote.checked+". "+reviewWarning);
     if(model.lifecycle?.status==="deprecated")warnings.push("Historical model; verify routing and billing before use.");
     if(snapshot)warnings.push("Observed list-price snapshot. An effective pricing interval is unavailable.");

@@ -264,7 +264,8 @@
     if(serviceTier!=="Standard") return {ok:false,message:"No cataloged rate for the selected service tier."};
     if(!isoDate(date) || model?.pricing_status!=="official-paid" || !model?.pricing_basis || model.pricing_basis.meter==="tokens" ||
        !Number.isFinite(units)||units<0) return {ok:false,message:"No compatible native-unit quote."};
-    if (rateReview(model, dimension, date)) return {ok:false,message:"The requested rate is unconfirmed or conflicting."};
+    const review=rateReview(model,dimension,date);
+    if(review) return {ok:false,message:"The requested rate is unconfirmed or conflicting.",sourceUrl:review.source_url};
     const regional=regionalUnit(model);
     if (regional) {
       if(!validCount(units) || dimension!==regional.dimension) return error("Enter whole provider-billed units for the documented dimension.");
