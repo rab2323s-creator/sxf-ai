@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "26371f002a4a629e1a300fb28278ea4b02bd67e5866c4d3c4031e1962580df4b",
-  "candidate_count": 5,
+  "snapshot_hash": "9323d33ca154523a12c92d9c88a5995b135ae9a7dfb17264792714d12f7b9890",
+  "candidate_count": 6,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -90,6 +90,80 @@
     },
     {
       "rank": 2,
+      "signal_slug": "diffusers-js-webgpu-browser-ai",
+      "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "source": "Hugging Face",
+      "category": "Tools",
+      "published": "2026-12-15T00:00:00Z",
+      "priority_score": 136,
+      "evidence_hash": "275454c18b9d24ceed90d67200bb9334f2bceb2a6c157e96a0e95d17eda5ffdd",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
+          "source": "Hugging Face",
+          "published": "2026-12-15T00:00:00Z",
+          "category": "Tools",
+          "tags": [
+            "Multimodal AI"
+          ],
+          "summary": "Hugging Face released the first Diffusers.js preview on December 15, 2026. Developers can run selected image, video and music diffusion pipelines on a WebGPU-capable browser using local graphics hardware. SXF examines model downloads, licensing, reported performance and deployment economics before treating it as an alternative to hosted generation.",
+          "signal_score": 46,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://huggingface.co/blog/diffusersjs"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 3,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -160,7 +234,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -234,7 +308,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "nano-banana-3-google-search",
       "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -308,7 +382,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",
