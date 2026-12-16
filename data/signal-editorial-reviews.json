@@ -13346,6 +13346,283 @@
         "alt": "SXF comparison of a sixty-second Omni Flash 1.2 video at 720p: six ten-second shots cost 180 Flow credits, four fifteen-second shots cost 240 credits before revisions and other charges.",
         "caption": "Original SXF credit model using Google's published Omni Flash 1.2 clip rates; not a measured Flow Agent invoice."
       }
+    },
+    "gemini-titanium-cyber-defense-access-pricing": {
+      "reviewed_at": "2026-12-16",
+      "sxf_published_at": "2026-12-16",
+      "seo_title": "Gemini Titanium: Cyber Defense, Access & API Pricing",
+      "h1": "Gemini Titanium: Google’s Cybersecurity Model, Access and Pricing",
+      "meta_description": "Gemini Titanium costs $6/$30 per million input/output tokens for approved partners. Compare access, security evidence and SXF’s defensive cost model.",
+      "source_name": "Google AI",
+      "primary_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+        "https://deepmind.google/fairwind-program/",
+        "https://openai.com/index/introducing-gpt-6-cyber/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "Google introduced Gemini Titanium on December 16, 2026 for approved cybersecurity partners. The specialized model costs $6 per million input tokens and $30 per million output tokens. SXF examines Fairwind Beacon eligibility, defensive evaluation evidence, and the economics of producing independently verified security fixes.",
+      "keywords": [
+        "Gemini Titanium",
+        "Gemini Titanium pricing",
+        "Gemini Titanium API",
+        "Fairwind Beacon",
+        "Google cybersecurity AI model"
+      ],
+      "longtail_keywords": [
+        "Gemini Titanium API pricing per million tokens",
+        "Gemini Titanium Fairwind Beacon access requirements",
+        "Gemini Titanium vs GPT-6 Cyber access",
+        "Gemini Titanium security operations benchmark",
+        "Gemini Titanium cost per verified remediation"
+      ],
+      "search_intent": "Technical informational and procurement investigation: understand the new model, eligibility, token charges, defensive evidence, and limits before evaluating a restricted enterprise deployment.",
+      "search_questions": [
+        "What is Gemini Titanium?",
+        "Who can access Gemini Titanium?",
+        "How much does Gemini Titanium cost?",
+        "Is Gemini Titanium available in the Gemini app?",
+        "How does Fairwind Beacon differ from Daybreak Red?"
+      ],
+      "editorial": {
+        "what_changed": "Google introduced a specialized security model and a stricter tier of its verified-defender program. Titanium is distinct from general consumer Gemini releases.",
+        "why_it_matters": "A more capable security assistant may reduce investigation effort, but organizations need to compare validated remediation outcomes, authorization controls and total review costs rather than model scores alone.",
+        "what_to_verify": "Confirm program approval, applicable rates, contractual data handling, approved scope, human review capacity and evidence of successful fixes before committing to a deployment."
+      },
+      "evidence": [
+        {
+          "label": "Launch and eligibility",
+          "fact": "The December 16 announcement limits initial Titanium access to selected approved Fairwind Beacon partners.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "Token rates",
+          "fact": "Google lists $6 per million input tokens and $30 per million output tokens.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "Defensive operations",
+          "fact": "Google reports 85.2% accuracy in its customer-alert evaluation and 79.9% in its simulated root-cause analysis evaluation.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "Prompt-injection resistance",
+          "fact": "Google reports a 0.3% attack success rate at 15 attempts on Gray Swan’s Indirect Prompt Injection Benchmark 2.0; this is a bounded evaluation result.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "Partner collaboration",
+          "fact": "Wiz participated in model training and evaluation and announced limited availability in its Red Agent product for launch partners.",
+          "source": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        },
+        {
+          "label": "Alternative program",
+          "fact": "OpenAI announced GPT-6 Cyber on November 5, with advanced access through Daybreak Red.",
+          "source": "https://openai.com/index/introducing-gpt-6-cyber/"
+        }
+      ],
+      "limitations": "SXF has not accessed or tested Titanium. Google’s results and Wiz’s partner evidence are not independent SXF measurements. The published token tariff is not a complete enterprise invoice. Individual eligibility, contractual terms, regional availability, context limits, model ID and deployment costs must be confirmed with the provider. No cross-vendor benchmark ranking is inferred.",
+      "analysis": [
+        {
+          "heading": "What is Gemini Titanium, and what changed on December 16?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "paragraphs": [
+            "Titanium is a specialist system intended for approved security teams rather than a replacement for the Gemini app. Its release matters because the model and the access program arrive together: Google is offering stronger capabilities while narrowing who can directly use them. A procurement decision therefore starts with the program’s governance, not a consumer subscription.",
+            "The distinction between model and product is important. A model supplies reasoning; a security product supplies its own workflow, permissions, logs and review controls. A team using CodeMender or a managed partner service should not assume it has the same access, billing model or configuration as an organization approved to call the model directly."
+          ]
+        },
+        {
+          "heading": "Fairwind Beacon access: what is available now?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "paragraphs": [
+            "The new Beacon tier adds screening beyond the existing Fairwind program, aimed at approved infrastructure operators, allied governments and authorized security research organizations. Google says additional eligible organizations will be onboarded through its business API and that CodeMender availability for Beacon partners is planned for the coming weeks.",
+            "The original Fairwind program remains relevant for broader enterprise application security and security operations. A team unable to obtain Titanium can evaluate available defensive products and general models under its existing controls. The Fairwind information page is a starting point for eligibility, not proof that an application will be accepted.",
+            "The important distinction is between availability to a selected organization and a public self-service release. A published token price is not evidence that an ordinary Gemini API key can call Titanium."
+          ]
+        },
+        {
+          "heading": "Gemini Titanium API pricing: a model charge, not the cost of a security fix",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "paragraphs": [
+            "The input and output rates differ by a factor of five. For an eligible organization, the direct token-charge estimate in dollars is 6 × input tokens in millions + 30 × output tokens in millions. Count all billed calls, including unsuccessful investigations and repeated reviews, rather than only the final report.",
+            "In an illustrative workload of one million input tokens and 200,000 output tokens, the model charge is $12. If ten independently accepted remediations result, the allocated model charge is $1.20 per remediation; if only two are accepted, it becomes $6. This is hypothetical arithmetic, not an observed Titanium workload or a quote.",
+            "The complete budget includes reviewer time, authorized test infrastructure, storage, platform fees and regression checks. SXF’s AI agent cost guide explains why unit prices are not sufficient for choosing an agent workflow."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent cost guide",
+              "url": "/guides/ai-agent-cost/"
+            }
+          ]
+        },
+        {
+          "heading": "How should defenders interpret the reported evaluation results?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "paragraphs": [
+            "The alert-triage and incident-analysis scores measure distinct problems. An alert classification can be correct even if the explanation of the underlying incident is incomplete. Google’s reported results therefore should not be combined into a single security-accuracy percentage. Ask for the grading criteria, sample composition, error categories, and evaluation conditions.",
+            "Prompt-injection resistance is similarly bounded by the chosen evaluation. A low observed attack-success rate does not establish that an agent is safe under arbitrary untrusted inputs. Security teams still need access controls, isolation, separation of approval authority and audit records. The SXF AI agent security guide covers these layers.",
+            "Google and Wiz describe early real-world research and deployments. Their reports establish that work has occurred, not that every reported weakness is fixed, that all fixes are safe, or that performance generalizes across organizations. Publication of an independent advisory and a confirmed remediation is a different evidence milestone."
+          ],
+          "inline_links": [
+            {
+              "text": "SXF AI agent security guide",
+              "url": "/guides/ai-agent-security/"
+            }
+          ]
+        },
+        {
+          "heading": "Gemini Titanium vs GPT-6 Cyber: compare authorization and evidence",
+          "source": "https://openai.com/index/introducing-gpt-6-cyber/",
+          "paragraphs": [
+            "Both companies have separate programs for trusted defenders. Titanium is associated with Fairwind Beacon; OpenAI’s GPT-6 Cyber is associated with Daybreak Red. The differences that matter to an enterprise are who qualifies, which product surfaces are authorized, what data handling applies and how findings are reviewed.",
+            "Their public announcements use different security evaluations and deployment configurations. A score from one vendor’s security task cannot establish superiority over a score from a different evaluation. For details on the alternative, consult SXF’s GPT-6 Cyber access and safety analysis. A fair procurement evaluation should use a common authorized defensive workload and the same acceptance rubric.",
+            "A managed security product may be a more practical choice than direct model access if the organization lacks the review, isolation and evidence-handling capacity needed for its own agent deployment. That decision is about operating conditions, not simply model capability."
+          ],
+          "inline_links": [
+            {
+              "text": "GPT-6 Cyber access and safety analysis",
+              "url": "/signals/gpt-6-cyber-security-benchmarks-access/"
+            }
+          ]
+        },
+        {
+          "heading": "SXF Analysis: measure the cost of independently accepted remediation",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "paragraphs": [
+            "SXF proposes a defensive value metric: total pilot expenditure divided by the number of unique remediations that pass an independent regression and security review. The numerator includes model charges, reviewer labor and platform or infrastructure charges. The denominator excludes duplicate alerts, rejected proposals and unresolved findings. A pilot with zero accepted remediations has no finite cost per successful remediation.",
+            "For illustration, suppose two authorized teams each incur $12 in model charges and $120 in labor and infrastructure. Team A delivers six accepted remediations, or $22 each; Team B delivers two, or $66 each. The same token expenditure can yield a threefold difference in cost per accepted remediation. These figures are constructed scenarios, not measurements of Titanium or competing models.",
+            "A complementary metric is time from a validated finding to a reviewed fix. Record severity bands and reviewer workload separately so that a large number of trivial fixes cannot obscure unresolved high-impact risks. The AI agent evaluation checklist offers a framework for defining and logging acceptance criteria."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent evaluation checklist",
+              "url": "/guides/ai-agent-evaluation-checklist/"
+            }
+          ]
+        },
+        {
+          "heading": "What remains unknown and who should evaluate Titanium?",
+          "source": "https://deepmind.google/fairwind-program/",
+          "paragraphs": [
+            "The strongest initial fit is an eligible organization with a mature security program, a clear need for difficult investigations, established review responsibilities and authority over the systems in question. A smaller organization may benefit more from improving its vulnerability inventory, patching process and ordinary monitoring before adopting a restricted frontier system.",
+            "Before a purchase, obtain written clarification of model access, data retention and processing location, billing, supported product interfaces, incident response obligations and human approval requirements. For the product roadmap, distinguish announced rollout from access actually granted to your account. No independent SXF test has established a production service-level target or a cost advantage."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "GPT-6 Cyber: access and safety",
+          "url": "/signals/gpt-6-cyber-security-benchmarks-access/",
+          "description": "Compare a separate restricted security model and its access program."
+        },
+        {
+          "title": "AI agent security guide",
+          "url": "/guides/ai-agent-security/",
+          "description": "Review layered permission controls and agent safety."
+        },
+        {
+          "title": "AI agent cost guide",
+          "url": "/guides/ai-agent-cost/",
+          "description": "Evaluate total workflow cost rather than isolated token charges."
+        },
+        {
+          "title": "AI agent evaluation checklist",
+          "url": "/guides/ai-agent-evaluation-checklist/",
+          "description": "Define repeatable defensive acceptance criteria."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm Fairwind Beacon eligibility and the specific approved product interface.",
+        "Obtain written scope and authorization from system owners.",
+        "Confirm applicable token rates, additional fees and contractual data handling.",
+        "Define independent acceptance criteria for fixes and record reviewer time.",
+        "Require human approval for changes and independent regression checks.",
+        "Report unresolved findings and costs as well as successful remediations."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / TOKEN ECONOMICS",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "heading": "Gemini Titanium API cost examples for approved accounts",
+        "columns": [
+          "Input tokens",
+          "Output tokens",
+          "Model charge",
+          "If 5 fixes accepted"
+        ],
+        "rows": [
+          [
+            "100,000",
+            "20,000",
+            "$1.20",
+            "$0.24 per fix"
+          ],
+          [
+            "500,000",
+            "100,000",
+            "$6.00",
+            "$1.20 per fix"
+          ],
+          [
+            "1,000,000",
+            "200,000",
+            "$12.00",
+            "$2.40 per fix"
+          ],
+          [
+            "1,000,000",
+            "1,000,000",
+            "$36.00",
+            "$7.20 per fix"
+          ],
+          [
+            "5,000,000",
+            "1,000,000",
+            "$60.00",
+            "$12.00 per fix"
+          ]
+        ],
+        "intro": "Original SXF arithmetic from Google’s announced rates: $6 per million input tokens and $30 per million output tokens. Each row is a hypothetical cumulative workload, with five accepted remediations assumed only for the final column.",
+        "note": "Not a measured workload or a provider invoice. The final column excludes labor, infrastructure, product fees, unsuccessful work outside the listed token totals, and taxes. Five accepted fixes are an assumption, not a performance claim.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Gemini Titanium FAQ",
+      "faq": [
+        {
+          "question": "What is Gemini Titanium?",
+          "answer": "A Google DeepMind cybersecurity-focused model announced December 16, 2026 for approved defenders."
+        },
+        {
+          "question": "Can anyone use Gemini Titanium?",
+          "answer": "No. Initial direct access is limited to selected Fairwind Beacon partners subject to additional screening."
+        },
+        {
+          "question": "What is the Gemini Titanium API price?",
+          "answer": "Google announced $6 per million input tokens and $30 per million output tokens for eligible access. Separate platform and operational charges may apply."
+        },
+        {
+          "question": "Is Gemini Titanium available in the normal Gemini app?",
+          "answer": "The release describes restricted partner and business access, not an ordinary consumer Gemini subscription entitlement."
+        },
+        {
+          "question": "When will CodeMender support Titanium?",
+          "answer": "Google says it plans availability for approved Fairwind Beacon partners in the coming weeks following the December 16 announcement."
+        },
+        {
+          "question": "Is Gemini Titanium better than GPT-6 Cyber?",
+          "answer": "There is no independent SXF head-to-head result. Compare common authorized defensive tasks, accepted remediations, governance and total costs."
+        },
+        {
+          "question": "Does the prompt-injection result guarantee safety?",
+          "answer": "No. The reported rate applies to a defined benchmark and cannot establish safety across all real-world deployments."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/gemini-titanium-cyber-defense-access-pricing.svg",
+        "alt": "SXF chart showing illustrative Gemini Titanium token charges: 100,000 input and 20,000 output tokens cost $1.20; 1 million input and 200,000 output tokens cost $12.",
+        "caption": "Original SXF calculation from Google’s December 16 token rates; excludes all non-model charges."
+      }
     }
   }
 }
