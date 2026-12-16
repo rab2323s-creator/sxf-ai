@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "ad506d3562645b0e0cd6034b73ecdddf4500a92b38087d9b363d36879917637e",
-  "candidate_count": 7,
+  "snapshot_hash": "1a5d74a5232bd7b0c2df8d9554fd30702b1804d5456ada1c31c489ff728540a6",
+  "candidate_count": 8,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -15,6 +15,311 @@
   "candidates": [
     {
       "rank": 1,
+      "signal_slug": "gemini-titanium-cyber-defense-access-pricing",
+      "signal_url": "https://sxf.si/signals/gemini-titanium-cyber-defense-access-pricing/",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "source": "Google AI",
+      "category": "Models",
+      "published": "2026-12-16T16:00:00Z",
+      "priority_score": 192,
+      "evidence_hash": "c38e1bacb55c31e2b1c9db7512c47f03092b864510ea67a5c1ad07bda63df9ac",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "per 1 million tokens",
+          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
+          "source_urls": [
+            "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+          ]
+        },
+        "signal": {
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "signal_url": "https://sxf.si/signals/gemini-titanium-cyber-defense-access-pricing/",
+          "source": "Google AI",
+          "published": "2026-12-16T16:00:00Z",
+          "category": "Models",
+          "tags": [
+            "Security",
+            "Google AI"
+          ],
+          "summary": "Google introduced Gemini Titanium on December 16, 2026 for approved cybersecurity partners. The specialized model costs $6 per million input tokens and $30 per million output tokens. SXF examines Fairwind Beacon eligibility, defensive evaluation evidence, and the economics of producing independently verified security fixes.",
+          "signal_score": 56,
+          "seo_quality_score": 81,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "named-model",
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [
+          {
+            "model_id": "gemini-nano-banana-3",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Nano Banana 3",
+            "context_window": 131072,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "video"
+              ],
+              "output": [
+                "image",
+                "text"
+              ]
+            },
+            "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+              "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+            ],
+            "history": [
+              {
+                "sequence": 153,
+                "type": "model_added",
+                "model_id": "gemini-nano-banana-3",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Nano Banana 3",
+                  "context_window": 131072,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "video"
+                    ],
+                    "output": [
+                      "image",
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+                },
+                "event_id": "evt_9312cf0aa76466490e81",
+                "event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe 1",
+            "context_window": 1048576,
+            "max_output": 262144,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+            ],
+            "history": [
+              {
+                "sequence": 154,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe 1",
+                  "context_window": 1048576,
+                  "max_output": 262144,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+                },
+                "event_id": "evt_48cdbf0cb94ee6b8582a",
+                "event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-live-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe Live 1",
+            "context_window": 32768,
+            "max_output": 8192,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+            ],
+            "history": [
+              {
+                "sequence": 155,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-live-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe Live 1",
+                  "context_window": 32768,
+                  "max_output": 8192,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+                },
+                "event_id": "evt_bb621d9756fd9c1888d3",
+                "event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b"
+              }
+            ]
+          }
+        ],
+        "source_urls": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "pricing_or_capability_impact",
+          "before_vs_after",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 2,
       "signal_slug": "recall-eval-coding-agent-memory-benchmark",
       "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
       "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
@@ -89,7 +394,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -163,7 +468,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -234,7 +539,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -308,7 +613,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "nano-banana-3-google-search",
       "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -382,7 +687,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "google-flow-ai-agent-60-second-video",
       "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
       "title": "A more helpful creative agent in Google Flow",
@@ -456,7 +761,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",

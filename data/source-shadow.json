@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T17:20:17.318570Z",
+  "updated_at": "2026-12-16T21:14:52.455592Z",
   "retention_days": 14,
   "max_items_per_source": 50,
   "max_rejected_items_per_source": 20,
@@ -11,7 +11,7 @@
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
       "OpenAI": 186,
-      "Google AI": 33,
+      "Google AI": 34,
       "Hugging Face": 76,
       "GitHub": 114,
       "Google Research": 19,
@@ -22,7 +22,7 @@
     },
     "current_counts": {
       "OpenAI": 1,
-      "Google AI": 3,
+      "Google AI": 4,
       "Hugging Face": 5,
       "GitHub": 2,
       "Google Research": 0,
@@ -52,7 +52,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "Google AI": {
@@ -68,14 +68,14 @@
         "age_rejection_count": 0,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 3,
+        "publish_count": 4,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "Hugging Face": {
@@ -98,7 +98,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "GitHub": {
@@ -121,7 +121,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "Google Research": {
@@ -144,7 +144,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "Anthropic": {
@@ -167,7 +167,7 @@
         "adapter_invalid_count": 10,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -192,7 +192,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "xAI": {
@@ -215,7 +215,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       },
       "Microsoft": {
@@ -238,7 +238,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T17:19:29.831527Z",
+        "last_successful_fetch": "2026-12-16T21:14:15.260054Z",
         "errors": []
       }
     },
