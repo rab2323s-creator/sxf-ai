@@ -12969,6 +12969,383 @@
         "alt": "SXF illustration comparing ideal initial model download times for 3.6 GB and 13.1 GB checkpoints on 100 Mbps and 25 Mbps connections.",
         "caption": "Original SXF calculation: ideal transfer times, excluding overhead and inference; checkpoint sizes are from Hugging Face."
       }
+    },
+    "google-flow-ai-agent-60-second-video": {
+      "reviewed_at": "2026-12-16",
+      "sxf_published_at": "2026-12-16",
+      "seo_title": "Google Flow AI Agent: 60-Second Videos, Pricing & Credits",
+      "h1": "Google Flow AI Agent: 60-Second Videos, Pricing, Credits and How to Use It",
+      "meta_description": "Google Flow AI Agent builds multi-shot videos up to 60 seconds. Explore Ultra access, credit costs, shot planning, Runway comparison and SXF's budget model.",
+      "source_name": "Google AI",
+      "primary_source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "https://support.google.com/flow/answer/17093911?co=GENIE.Platform%3DDesktop&hl=en",
+        "https://support.google.com/flow/answer/16526234?hl=en",
+        "https://one.google.com/about/google-ai-plans/",
+        "https://support.google.com/flow/answer/16352836?hl=en-0-3",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+        "https://help.runwayml.com/hc/en-us/articles/51601639579667-Creating-with-Runway-Agent",
+        "https://help.runwayml.com/hc/en-us/articles/58142446997779-Credit-costs-for-Runway-Agent",
+        "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "Google introduced a redesigned Flow AI Agent on December 15, 2026 for planning, generating and editing multi-shot videos up to 60 seconds. Early access is limited to eligible adult Google AI Ultra subscribers on desktop web. This SXF guide explains the difference between finished-video length and native clip length, models Flow credit costs, and compares the workflow with Runway Agent.",
+      "keywords": [
+        "Google Flow AI Agent",
+        "Google Flow pricing",
+        "Google Flow credits",
+        "AI video generator",
+        "Google Flow vs Runway",
+        "Google AI Ultra"
+      ],
+      "longtail_keywords": [
+        "how to use Google Flow AI Agent",
+        "how many credits does a 60-second Google Flow video cost",
+        "Google Flow Agent vs Runway Agent",
+        "Google Flow 60 second video generation",
+        "Google Flow AI Ultra access",
+        "Google Flow video credit cost per second"
+      ],
+      "search_intent": "Product-specific informational and commercial investigation: understand the new agent, eligibility, workflow, credit economics, and alternatives before starting a project.",
+      "search_questions": [
+        "What is Google Flow AI Agent?",
+        "Can Google Flow generate a 60-second video?",
+        "How much does Google Flow cost?",
+        "How many credits does a finished video consume?",
+        "Is Google Flow Agent available on mobile?",
+        "How does Flow compare with Runway Agent?"
+      ],
+      "editorial": {
+        "what_changed": "Flow's redesigned agent coordinates a complete multi-shot production in a conversation, rather than merely returning isolated generated clips. Google describes a finished edit of up to 60 seconds.",
+        "why_it_matters": "The unit of value shifts from a generated second to an accepted, publishable video. Shot segmentation, revision budgets and brand checks determine whether automation saves money.",
+        "what_to_verify": "Confirm preview eligibility, selected generation model, current credits, asset rights and final export quality. Do not equate the agent's finished-video limit with a native model's continuous clip duration."
+      },
+      "evidence": [
+        {
+          "label": "Preview scope",
+          "fact": "The December 15 rollout targets eligible Ultra subscribers aged 18 or older on desktop web; broader access is planned for early 2027, not guaranteed on a specific date.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        },
+        {
+          "label": "Finished duration",
+          "fact": "The redesigned agent supports projects assembled from multiple shots up to 60 seconds in a single conversation.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        },
+        {
+          "label": "Production controls",
+          "fact": "Google describes reference assets, narration, Lyria soundtracks, precise graphic overlays, selective revisions and three export aspect ratios.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        },
+        {
+          "label": "Access and charges",
+          "fact": "Agent planning and code execution carry no additional charge during the preview. Media generation remains subject to Flow credit charges.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        },
+        {
+          "label": "Agent query limits",
+          "fact": "Google's help documentation distinguishes daily Agent interactions from credits consumed by generated media.",
+          "source": "https://support.google.com/flow/answer/17093911?co=GENIE.Platform%3DDesktop&hl=en"
+        },
+        {
+          "label": "Clip cost schedule",
+          "fact": "For Omni Flash 1.2 at 720p, seconds 1–10 cost three Flow credits each; seconds 11–15 cost six each. This is a model-specific schedule, not an all-inclusive Agent price.",
+          "source": "https://support.google.com/flow/answer/16526234?hl=en"
+        },
+        {
+          "label": "Credit allowances",
+          "fact": "Google lists additional monthly Flow credits of 10,000 and 25,000 for its $100 and $200 Ultra subscriptions respectively, alongside daily credits. Local offers and eligibility can differ.",
+          "source": "https://support.google.com/flow/answer/16526234?hl=en"
+        },
+        {
+          "label": "Competing workflow",
+          "fact": "Runway Agent also supports conversational multi-shot projects and assembles clips and audio into a Final Cut workspace.",
+          "source": "https://help.runwayml.com/hc/en-us/articles/51601639579667-Creating-with-Runway-Agent"
+        },
+        {
+          "label": "Model duration",
+          "fact": "Google's separate Omni 1.2 Flash announcement specifies native clips up to 15 seconds. The Flow Agent's 60-second project is a different product-level measure.",
+          "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+        }
+      ],
+      "limitations": "SXF has not used the early-access Agent or independently measured output quality, render latency, credit debits or commercial success. Google has not published a fixed all-inclusive rate for an arbitrary 60-second Agent project or guaranteed a particular model for every shot. The SXF examples are reproducible arithmetic using published model rates, not observed invoices. Access and rates can change. Runway and Flow credits are different units and must not be compared as currency.",
+      "analysis": [
+        {
+          "heading": "What is Google Flow AI Agent, and what actually changed?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "paragraphs": [
+            "The useful way to understand the update is as a production coordinator placed above media generators. A creator defines the audience, intended message, references and constraints; the coordinator organizes those requirements into shots and supporting assets. The output is no longer necessarily a single standalone clip. A finished sequence can combine scenes, narration and graphics into a coherent edit.",
+            "This matters because a campaign is not judged by whether one clip looks impressive. It must communicate an accurate message, preserve a product's visual identity and deliver the required format. In a conventional workflow the creator has to connect those decisions across separate tools. Flow attempts to keep them in a shared working context. The launch materials establish the existence of the preview, not a measured reduction in production hours.",
+            "Treat the agent as an orchestration layer rather than a new foundation model. The same distinction appears elsewhere in agentic AI: planning, execution and validation are separable tasks. A workflow can become easier to direct even if the individual image or video generator has unchanged limitations."
+          ]
+        },
+        {
+          "heading": "Is a 60-second Google Flow video generated in one shot?",
+          "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+          "paragraphs": [
+            "No. The announced maximum describes an assembled multi-shot edit. The underlying Omni 1.2 Flash model supports native video clips of up to 15 seconds, as described in the separate model release. The product-level duration should not be read as a 60-second uninterrupted native generation capability.",
+            "A 60-second film may contain four long scenes, six medium scenes, a mixture of short inserts, still graphics and transitions, or other editorial combinations. The optimum structure depends on the story and on the cost of each revision. A continuous camera movement and a sequence of short product details place different demands on temporal consistency.",
+            "Continuity also has two layers: consistency inside a shot and consistency between shots. Product shape, lighting, typography and visual identity must agree across the cut. A longer edit can disguise some discontinuities with transitions, but editing does not make every generated frame factually accurate. Read the Gemini Omni 1.2 Flash video pricing reference for the distinction between the underlying model and its commercial delivery channels."
+          ],
+          "inline_links": [
+            {
+              "text": "Gemini Omni 1.2 Flash video pricing",
+              "url": "/signals/gemini-omni-1-2-flash-video-pricing/"
+            }
+          ]
+        },
+        {
+          "heading": "How to use the redesigned Flow Agent",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "paragraphs": [
+            "Start at flow.google.com on a desktop browser, sign in with the intended Ultra account, and check whether the redesigned experience has reached that account. The existing Flow service and its earlier agent features are not the same as access to this particular experimental redesign. If you have the new experience, Google says classic Flow remains available through Settings.",
+            "Before spending generation credits, describe the deliverable in terms that can be checked: total duration, aspect ratio, target audience, approved product claims, number of scenes, narration language, and final call to action. Supply only assets that you have permission to use. Ask for a written shot list and a rough timing plan first. Reject or correct ambiguous scenes before approving expensive media.",
+            "Next ask for draft references and an agreed visual style. Once the storyboard is accepted, generate the shots that require motion, assemble the narration and music, and evaluate the first complete edit. Specify revisions by shot and time range. Check whether a targeted change actually preserves the other material. Export the accepted master and check every derivative aspect ratio independently.",
+            "The project is not finished merely when a file can be downloaded. Play it from beginning to end, read every caption and price, confirm the destination URL and call to action, inspect brand marks, and ensure the audio is intelligible at normal playback volume. Archive the source brief, final asset and generation log so the next revision is reproducible."
+          ]
+        },
+        {
+          "heading": "Google Flow pricing: what is included and what costs credits?",
+          "source": "https://support.google.com/flow/answer/16526234?hl=en",
+          "paragraphs": [
+            "During early access, the new planning and code-execution features do not add a separate fee. That is not equivalent to free video production. Generated media draws from the user's account allowance, with the amount depending on the model and selected operation. The agent's separate daily interaction quota can also restrict the number of planning turns.",
+            "Google's credit help lists extra monthly allowances of 200 for Plus, 1,000 for Pro, 10,000 for the $100 Ultra tier and 25,000 for the $200 Ultra tier; it also describes 50 daily credits. These are account-level entitlements as documented on the review date, not a promise that every plan receives access to the redesigned agent. Verify regional pricing, eligibility and remaining balance in your own account.",
+            "For Omni Flash 1.2, the published 720p rate increases after ten seconds. An eight-second generation costs 24 credits, a ten-second generation costs 30, and a fifteen-second generation costs 60. At 360p, the corresponding values are 8, 10 and 20 credits. These calculations are for individual generated or edited clips at the specified resolution, not for Lyria, speech, image references, export or other operations.",
+            "Do not mix Flow credits with Gemini API dollar rates. They are separate billing systems. A subscription may serve multiple purposes, and the total economic cost depends on whether the user already needs the other benefits. Check the current plan page and the in-product cost before any large production."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: why shot length can change a 60-second video's credit budget by 33%",
+          "source": "https://support.google.com/flow/answer/16526234?hl=en",
+          "paragraphs": [
+            "Here is an original SXF scenario that readers can reproduce without an account. For an Omni Flash 1.2 720p generation of d seconds, for 3 through 15 seconds, define C(d) = 3 × min(d,10) + 6 × max(d−10,0). A project consisting only of newly generated footage has baseline video credits equal to the sum of C(d) across its shots.",
+            "Four fifteen-second shots cost 4 × 60 = 240 credits; six ten-second shots cost 6 × 30 = 180. The longer-shot arrangement therefore costs one third more than the shorter one, or the shorter arrangement saves 25% relative to the longer. This is not a quality ranking: six cuts can be inappropriate for a continuous performance, and every new shot brings another potential continuity problem.",
+            "If every planned shot is generated twice, the respective totals are 480 and 360 credits. If only one of the ten-second shots must be redone, the six-shot total becomes 210. This makes revision frequency a second budget lever after shot length. The comparison assumes identical resolution, no reused footage, no failed requests billed differently, no extra transitions, and no additional asset charges.",
+            "The important finding is not that every Flow video should use ten-second shots. It is that the cost curve creates a decision boundary at ten seconds for this model and resolution. A team should reserve long shots for scenes where the extra continuity is valuable, and choose shorter shots where separate inspection and replacement are advantageous. The table and chart illustrate this specific rate schedule, not an Agent quote."
+          ]
+        },
+        {
+          "heading": "From cost per generated second to cost per approved video",
+          "source": "https://support.google.com/flow/answer/16526234?hl=en",
+          "paragraphs": [
+            "A useful procurement metric is credit cost per accepted deliverable. For each project log credits spent on all attempts, including rejected shots and revisions, plus any image, audio and enhancement costs. Divide total credits by the number of master videos accepted by the reviewer. Report both the total and the denominator; a project with no accepted result has no finite cost per successful output.",
+            "A second metric is human review minutes per accepted video. The agent can reduce manual assembly without necessarily reducing approval effort. For example, an attractive AI scene that shows the wrong product feature is a failure for an advertising team. A cheaper generation pipeline that doubles review and correction work may be the more expensive production process.",
+            "As an illustrative allocation rather than a claim about real output, a 10,000-credit monthly allowance could cover at most 55 six-shot 180-credit baselines, or 27 projects if every shot is generated twice at 360 credits. A 25,000-credit allowance would cover 138 or 69 respectively. These are integer upper bounds before other credit usage and omit daily bonuses, audio, images, enhancements and labor. Never describe these counts as included finished videos.",
+            "Teams should calculate the marginal cost of using a spare allowance separately from the cost of maintaining a subscription just for production. The AI agent cost guide explains why unit prices alone can be misleading. Maintain a ledger for each experiment rather than converting credits from competing platforms at an assumed common exchange rate."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent cost guide",
+              "url": "/guides/ai-agent-cost/"
+            }
+          ]
+        },
+        {
+          "heading": "Google Flow vs Runway Agent: compare workflows, not isolated clips",
+          "source": "https://help.runwayml.com/hc/en-us/articles/51601639579667-Creating-with-Runway-Agent",
+          "paragraphs": [
+            "Runway is a meaningful alternative because its Agent already supports conversational multi-shot production and assembly. A buyer evaluating Google Flow should therefore compare two project workflows, not a 60-second finished Flow project against a short Runway model clip. Both products have human direction and revision requirements; their interface conventions, supported models and pricing are distinct.",
+            "Flow's announcement emphasizes its integration of Google research context, Lyria music, graphics and targeted edits. Runway's documentation describes its Final Cut workspace for arranging generated or imported assets. A production team should compare the same script, brand references, required durations, and revision instructions on both products; the model selection, export settings and approval rules should be recorded.",
+            "Runway's credit documentation lists 12 credits per second for Gen-4.5; its Agent has its own cost rules. Neither that number nor the Flow rate is an apples-to-apples price comparison because credits belong to different systems. The appropriate comparison is the actual amount invoiced or allowance consumed in each platform, divided by accepted outputs meeting the same rubric.",
+            "See SXF's Runway pricing and API reference for platform-specific cost details, and Runway Gen-4.5 vs Kling 3.0 for a model-level comparison. A buyer may use one tool for generation and another for editing; the winning workflow is the one that meets the brief and review budget, not necessarily the one with the most features."
+          ],
+          "inline_links": [
+            {
+              "text": "Runway pricing and API reference",
+              "url": "/providers/runway/"
+            },
+            {
+              "text": "Runway Gen-4.5 vs Kling 3.0",
+              "url": "/compare/runway-gen-4-5-vs-kling-3-0/"
+            }
+          ]
+        },
+        {
+          "heading": "Google Flow for marketers: a reusable 60-second launch storyboard",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "paragraphs": [
+            "Consider a fictional product launch with six ten-second slots. The first establishes the customer problem; the second introduces the product; the third demonstrates one verified capability; the fourth shows a practical use case; the fifth presents an approved benefit or customer quotation; the sixth closes with the brand and action. This is a proposed SXF storyboard, not a reproduction of Google's demonstration.",
+            "The timing plan should identify which elements require generated moving images and which can be accurately rendered with supplied assets or deterministic graphics. For example, a legal disclaimer and price are better treated as approved text overlays than as incidental text in a generated scene. Ask the agent to keep those exact strings and inspect the resulting frames.",
+            "For a vertical social version, keep crucial subjects and copy inside an appropriate safe area; for a square version, rebalance the visual hierarchy rather than simply cropping away information. Do not infer that every automatic resize is acceptable. The master timeline is a source of reusable editorial decisions, not proof that every downstream format retains them.",
+            "For each shot write the required visual, reference asset, duration, narration segment and rejection condition. That structure enables selective revision: if the demonstration scene fails, request a replacement of that scene while retaining the approved introduction and ending. Whether the software preserves every other frame needs to be tested."
+          ]
+        },
+        {
+          "heading": "SXF evaluation protocol: continuity, accuracy and revision reliability",
+          "source": "https://support.google.com/flow/answer/17093911?co=GENIE.Platform%3DDesktop&hl=en",
+          "paragraphs": [
+            "An independent test should use a fixed, licensed fictional brand kit and at least three briefs: a product demonstration, a short educational explainer, and a social ad. Run each brief several times with the same duration, input files and acceptance rubric. Log plan tier, date, model and resolution whenever exposed; retain unsuccessful attempts as well as successful outputs.",
+            "Evaluate five separate dimensions: factual and textual accuracy; visual consistency across shots; audio intelligibility and timing; adherence to duration and format; and preservation of approved assets during a revision. Mark each dimension pass or fail against predefined observable conditions. A project passes only when every mandatory condition is met. Do not average away a wrong price or a false product claim.",
+            "Then ask for a change limited to one scene, measure the additional credit debit and review time, and compare the supposedly unchanged sections with the approved version. A human reviewer should check both variants without being told which is the more expensive one when feasible. Publish the acceptance rate, sample size and limitations, not a single attractive example.",
+            "This is a proposed evaluation design; SXF is not claiming to have executed it. The AI agent evaluation checklist provides a broader framework for repeatable testing. By reporting a protocol and the cost equations separately, readers can reproduce the reasoning even before they receive preview access."
+          ],
+          "inline_links": [
+            {
+              "text": "AI agent evaluation checklist",
+              "url": "/guides/ai-agent-evaluation-checklist/"
+            }
+          ]
+        },
+        {
+          "heading": "Commercial use, brand safety and the limits of automated grounding",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "paragraphs": [
+            "A video tool that can incorporate web or map context may improve reference gathering, but retrieved information is not automatically suitable for a commercial claim. A location can be outdated, a product photo may lack reuse rights, and an external page can contain incorrect statements. Separate factual research from rights clearance and verify statements with the organization responsible for them.",
+            "Use assets you are authorized to upload, including logos, music and voice references. Obtain consent for any person's identifiable voice or likeness, and review the service terms for your intended jurisdiction and use case. Avoid assuming that a paid account makes every generated or referenced asset commercially cleared.",
+            "Check brand identity, product dimensions, prices and text in the exported file, rather than trusting a statement that the agent used the supplied reference. For provenance, consult the Google SynthID Detector guide; a watermark or detection result does not by itself establish the rights to an asset or the truth of its contents. For regulated campaigns, keep an auditable human sign-off before public release."
+          ],
+          "inline_links": [
+            {
+              "text": "Google SynthID Detector guide",
+              "url": "/signals/google-synthid-detector-c2pa-verify-ai-api/"
+            }
+          ]
+        },
+        {
+          "heading": "Who should try the preview, and who should wait?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "paragraphs": [
+            "Flow is a reasonable pilot for an eligible creator whose work is already organized as short scenes, particularly when repetitive assembly and alternate aspect ratios consume editing time. It may also suit a team that has a reusable brand kit and a well-defined approval procedure.",
+            "It is a less certain choice for jobs requiring unbroken long performances, exact physical demonstrations, legally approved frame-by-frame content, or a predictable unattended production SLA. For these projects, the launch announcement does not establish reliability. Traditional editing and controlled generation may remain necessary for precise output.",
+            "The wider rollout is planned for early 2027. Do not upgrade a subscription on the assumption that access will be immediate in every country or that an experimental feature will remain free of additional planning charges. Verify eligibility and test a small reversible project first."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Gemini Omni 1.2 Flash video pricing",
+          "url": "/signals/gemini-omni-1-2-flash-video-pricing/",
+          "description": "Separate native clip generation and API pricing from Flow credits."
+        },
+        {
+          "title": "Runway pricing and API reference",
+          "url": "/providers/runway/",
+          "description": "Check model-specific credit rates and API costs."
+        },
+        {
+          "title": "Runway Gen-4.5 vs Kling 3.0",
+          "url": "/compare/runway-gen-4-5-vs-kling-3-0/",
+          "description": "Compare individual model capabilities rather than agent interfaces."
+        },
+        {
+          "title": "AI agent cost",
+          "url": "/guides/ai-agent-cost/",
+          "description": "Calculate cost per accepted task rather than per request."
+        },
+        {
+          "title": "AI agent evaluation checklist",
+          "url": "/guides/ai-agent-evaluation-checklist/",
+          "description": "Design reproducible quality and reliability evaluations."
+        },
+        {
+          "title": "Google SynthID Detector",
+          "url": "/signals/google-synthid-detector-c2pa-verify-ai-api/",
+          "description": "Understand the limits of provenance and detection."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm that the redesigned preview is enabled for your desktop Ultra account.",
+        "Record the current model, resolution, clip duration and credit rate before generating.",
+        "Approve a storyboard and licensed brand assets before paying for media.",
+        "Budget rejected generations and reserve credits for targeted revisions.",
+        "Measure accepted deliverables and human review time, not just generated seconds.",
+        "Check the finished master, each aspect ratio and every commercial claim before export."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / 60-SECOND CREDIT MODEL",
+        "source": "https://support.google.com/flow/answer/16526234?hl=en",
+        "heading": "Google Flow 60-second video credit estimates: shot length and retries",
+        "columns": [
+          "Shot plan (60s)",
+          "720p one attempt",
+          "720p two attempts each",
+          "360p one attempt"
+        ],
+        "rows": [
+          [
+            "12 × 5 seconds",
+            "180 credits",
+            "360 credits",
+            "60 credits"
+          ],
+          [
+            "10 × 6 seconds",
+            "180 credits",
+            "360 credits",
+            "60 credits"
+          ],
+          [
+            "6 × 10 seconds",
+            "180 credits",
+            "360 credits",
+            "60 credits"
+          ],
+          [
+            "5 × 12 seconds",
+            "210 credits",
+            "420 credits",
+            "70 credits"
+          ],
+          [
+            "4 × 15 seconds",
+            "240 credits",
+            "480 credits",
+            "80 credits"
+          ]
+        ],
+        "intro": "Original SXF arithmetic from Omni Flash 1.2's published per-second Flow credit schedule. Each scenario assumes every second of the final 60-second sequence is newly generated, without overlaps, reused footage or additional charges.",
+        "note": "The model is illustrative: the redesigned Agent has no published universal per-project tariff. Image generation, narration, music, upscaling, repeated edits, account entitlements and model selection may change the actual debit. These are not test results.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Google Flow AI Agent FAQ",
+      "faq": [
+        {
+          "question": "Can Google Flow AI Agent make a 60-second video?",
+          "answer": "Yes, Google announced a multi-shot finished edit of up to 60 seconds. That is not a single 60-second native model generation."
+        },
+        {
+          "question": "Is Google Flow AI Agent free?",
+          "answer": "Planning and code execution have no additional charge during the redesigned preview; generated media still uses Flow credits, and access requires an eligible Ultra account."
+        },
+        {
+          "question": "Who can use the new Google Flow Agent?",
+          "answer": "Early access began December 15, 2026 for eligible Google AI Ultra subscribers aged 18 or older on desktop web. Availability varies by region and account."
+        },
+        {
+          "question": "Can Google AI Pro subscribers use the 60-second redesign?",
+          "answer": "The initial announcement specifies eligible Ultra subscribers, not Pro. Other Flow features can have different eligibility."
+        },
+        {
+          "question": "How many credits does a 60-second Google Flow video cost?",
+          "answer": "There is no fixed Agent-wide price. Under the published Omni Flash 1.2 720p clip schedule, six ten-second clips cost 180 credits before revisions and extras; four fifteen-second clips cost 240."
+        },
+        {
+          "question": "Does Google Flow support vertical video?",
+          "answer": "Google describes export resizing to widescreen, vertical and square formats. Check whether the content remains readable and correctly framed."
+        },
+        {
+          "question": "Can I make changes without regenerating the whole video?",
+          "answer": "Selective revisions are part of the announced workflow. Verify the actual credit debit and check whether unchanged shots are preserved."
+        },
+        {
+          "question": "Is Google Flow better than Runway Agent?",
+          "answer": "No independent SXF head-to-head result establishes a winner. Compare the same brief, approved assets, resolution, quality rubric, revision reliability and actual cost per accepted video."
+        },
+        {
+          "question": "When will Google Flow Agent be released more widely?",
+          "answer": "Google says it plans a wider rollout in early 2027. The date and eligibility for individual accounts are not guaranteed."
+        },
+        {
+          "question": "Can I use the generated video commercially?",
+          "answer": "Check current service terms, rights to input assets, consent for likenesses and voices, and the accuracy of the final content. Subscription access alone does not establish legal clearance."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/google-flow-ai-agent-60-second-video.svg",
+        "alt": "SXF comparison of a sixty-second Omni Flash 1.2 video at 720p: six ten-second shots cost 180 Flow credits, four fifteen-second shots cost 240 credits before revisions and other charges.",
+        "caption": "Original SXF credit model using Google's published Omni Flash 1.2 clip rates; not a measured Flow Agent invoice."
+      }
     }
   }
 }
