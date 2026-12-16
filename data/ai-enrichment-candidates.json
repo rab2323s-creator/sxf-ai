@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "9323d33ca154523a12c92d9c88a5995b135ae9a7dfb17264792714d12f7b9890",
-  "candidate_count": 6,
+  "snapshot_hash": "ad506d3562645b0e0cd6034b73ecdddf4500a92b38087d9b363d36879917637e",
+  "candidate_count": 7,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -383,6 +383,80 @@
     },
     {
       "rank": 6,
+      "signal_slug": "google-flow-ai-agent-60-second-video",
+      "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
+      "title": "A more helpful creative agent in Google Flow",
+      "source": "Google AI",
+      "category": "Tools",
+      "published": "2026-12-15T18:00:00Z",
+      "priority_score": 108,
+      "evidence_hash": "1d47a80dbc8150afa7648e4c9a3b56c64ff3d2eb5c7d47b2261229ef7b20db64",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "A more helpful creative agent in Google Flow",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
+          "source": "Google AI",
+          "published": "2026-12-15T18:00:00Z",
+          "category": "Tools",
+          "tags": [
+            "AI Agents",
+            "Google AI"
+          ],
+          "summary": "Google introduced a redesigned Flow AI Agent on December 15, 2026 for planning, generating and editing multi-shot videos up to 60 seconds. Early access is limited to eligible adult Google AI Ultra subscribers on desktop web. This SXF guide explains the difference between finished-video length and native clip length, models Flow credit costs, and compares the workflow with Runway Agent.",
+          "signal_score": 38,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 7,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",

@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-16T14:55:24.239000Z",
+  "updated_at": "2026-12-16T15:18:06.807516Z",
   "items": [
+    {
+      "title": "A more helpful creative agent in Google Flow",
+      "summary": "Google introduced a redesigned Flow AI Agent on December 15, 2026 for planning, generating and editing multi-shot videos up to 60 seconds. Early access is limited to eligible adult Google AI Ultra subscribers on desktop web. This SXF guide explains the difference between finished-video length and native clip length, models Flow credit costs, and compares the workflow with Runway Agent.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
+      "source": "Google AI",
+      "published": "2026-12-15T18:00:00Z",
+      "category": "Tools",
+      "tags": [
+        "AI Agents",
+        "Google AI"
+      ],
+      "signal_score": 38
+    },
     {
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
       "summary": "Hugging Face released the first Diffusers.js preview on December 15, 2026. Developers can run selected image, video and music diffusion pipelines on a WebGPU-capable browser using local graphics hardware. SXF examines model downloads, licensing, reported performance and deployment economics before treating it as an alternative to hosted generation.",
@@ -178,7 +192,7 @@
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
       "OpenAI": 186,
-      "Google AI": 32,
+      "Google AI": 33,
       "Hugging Face": 76,
       "GitHub": 114,
       "Google Research": 19,
@@ -189,7 +203,7 @@
     },
     "current_counts": {
       "OpenAI": 1,
-      "Google AI": 2,
+      "Google AI": 3,
       "Hugging Face": 5,
       "GitHub": 2,
       "Google Research": 1,
@@ -219,7 +233,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "Google AI": {
@@ -235,14 +249,14 @@
         "age_rejection_count": 0,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 2,
+        "publish_count": 3,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "Hugging Face": {
@@ -265,7 +279,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "GitHub": {
@@ -288,7 +302,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "Google Research": {
@@ -311,7 +325,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "Anthropic": {
@@ -334,7 +348,7 @@
         "adapter_invalid_count": 10,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": [
           "Anthropic article missing required fields ['published']: https://www.anthropic.com/claude-fable-and-mythos-5-1"
         ]
@@ -359,7 +373,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "xAI": {
@@ -382,7 +396,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       },
       "Microsoft": {
@@ -405,7 +419,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-16T14:54:36.674547Z",
+        "last_successful_fetch": "2026-12-16T15:17:18.730506Z",
         "errors": []
       }
     },
