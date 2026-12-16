@@ -244,8 +244,9 @@
     const rows = (catalog.models || []).map(model => {
       const quote = estimate(model, date, input, cached, output);
       return {
-        model, result: quote.ok ? quote : null, eligible: quote.ok && !quote.reviewRequired,
-        status: !quote.ok ? quote.message : quote.reviewRequired ? reviewWarning : quote.long ? "Long-context rate" : "Comparable"
+        model, result: quote.ok ? quote : null, eligible: quote.ok && !quote.reviewRequired && !model.limited_access,
+        status: model.limited_access ? "Provider approval required" :
+          !quote.ok ? quote.message : quote.reviewRequired ? reviewWarning : quote.long ? "Long-context rate" : "Comparable"
       };
     });
 
@@ -362,6 +363,7 @@
     ].join(" · ");
 
     const warnings = warningsFor(model, result, input, cached, output);
+    if (model.limited_access) warnings.push("Provider approval is required for this model.");
     warningNode.hidden = warnings.length === 0;
     warningNode.textContent = warnings.join(" ");
     renderComparison(model, result, date, input, cached, output, usage.monthly);

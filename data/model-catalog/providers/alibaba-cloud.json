@@ -220,11 +220,14 @@
       "sxf_url": "/models/qwen3-coder-next/",
       "page_template": "catalog-reference",
       "official_sources": [
-        "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
+        "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+        "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+        "https://huggingface.co/Qwen/Qwen3-Coder-Next"
       ],
       "notes": [
-        "Alibaba Cloud publishes three input-length pricing bands for EU and international endpoints.",
-        "Schema 1.6 cannot losslessly encode all three bands with the current long-context contract."
+        "Historical Alibaba Cloud Model Studio endpoint. The provider lists this exact hosted ID in its retired-model table dated October 10, 2026.",
+        "The downloadable Apache-2.0 checkpoint remains independently available. This record retains the historical hosted identity, route, and aliases.",
+        "No present hosted price is available for this retired endpoint."
       ],
       "pricing": {},
       "provenance": {
@@ -238,20 +241,20 @@
           "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
           "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
           "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
-          "access": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
-          "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next",
+          "access": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
+          "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models",
           "capabilities": "https://www.alibabacloud.com/help/en/model-studio/qwen3-coder-next"
         }
       },
-      "pricing_status": "official-paid",
+      "pricing_status": "not-published",
       "calculator_eligible": false,
       "access": {
-        "official_api": true,
+        "official_api": false,
         "open_weight": false,
         "self_hostable": false
       },
       "lifecycle": {
-        "status": "current"
+        "status": "deprecated"
       },
       "capabilities": [
         "coding",

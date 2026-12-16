@@ -1118,7 +1118,8 @@
       "official_sources": [
         "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
         "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-cyber"
       ],
       "notes": [
         "Generally available behind an allowlist; access requires Google team or Fairwind approval.",
@@ -1146,7 +1147,7 @@
           "reasoning": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
           "modalities": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
           "pricing": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-          "access": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber",
+          "access": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-cyber",
           "lifecycle": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
           "capabilities": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-cyber"
         }
@@ -1178,7 +1179,8 @@
           "output"
         ],
         "display_unit": "per 1 million tokens"
-      }
+      },
+      "limited_access": true
     },
     {
       "family": "Gemini 3.8",

@@ -5973,6 +5973,67 @@
         },
         "pricing": {}
       }
+    },
+    "amazon.nova-2-sonic-v1:0": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_8c7f01a28334a6bcb85a",
+      "snapshot_hash": "e48c76a83bfa8b9d698143328b48c4a1eaf6f0c53f6cf508da6c1761b7ddbd97",
+      "snapshot": {
+        "provider": "Amazon",
+        "family": "Nova",
+        "model": "Amazon Nova 2 Sonic",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "glm-5.4": {
+      "last_event_verified_at": "2026-12-15",
+      "last_event_id": "evt_924334ee85c83a68d76a",
+      "snapshot_hash": "852f966da707970818e89c6bb5bd0f820002db3078b0aaf26c650b56a6e4d0ea",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.4",
+        "context_window": null,
+        "max_output": 131072,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -15645,7 +15706,98 @@
       },
       "event_id": "evt_bd25f0ecde1113dfd0ab",
       "event_hash": "bd25f0ecde1113dfd0ab88c8ac020f61facad38f0aabeb219ecb0bc970f81f5a"
+    },
+    {
+      "sequence": 168,
+      "type": "model_added",
+      "model_id": "amazon.nova-2-sonic-v1:0",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "bd25f0ecde1113dfd0ab88c8ac020f61facad38f0aabeb219ecb0bc970f81f5a",
+      "snapshot": {
+        "provider": "Amazon",
+        "family": "Nova",
+        "model": "Amazon Nova 2 Sonic",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "family": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "model": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "context_window": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "max_output": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "knowledge_cutoff": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "reasoning": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+        "modalities": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+        "pricing": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/us-east-1/index.json"
+      },
+      "event_id": "evt_8c7f01a28334a6bcb85a",
+      "event_hash": "8c7f01a28334a6bcb85ad9f2b494d1a875d54da0383c6cc8f858c2d33befc6ad"
+    },
+    {
+      "sequence": 169,
+      "type": "model_added",
+      "model_id": "glm-5.4",
+      "verified_at": "2026-12-15",
+      "previous_event_hash": "8c7f01a28334a6bcb85ad9f2b494d1a875d54da0383c6cc8f858c2d33befc6ad",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.4",
+        "context_window": null,
+        "max_output": 131072,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "family": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "model": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "context_window": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "max_output": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+        "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "reasoning": "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "modalities": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_924334ee85c83a68d76a",
+      "event_hash": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
     }
   ],
-  "chain_head": "bd25f0ecde1113dfd0ab88c8ac020f61facad38f0aabeb219ecb0bc970f81f5a"
+  "chain_head": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
 }

@@ -245,6 +245,10 @@
           "calculator_eligible": {
             "type": "boolean"
           },
+          "limited_access": {
+            "type": "boolean",
+            "description": "Provider approval is required before using the documented official API."
+          },
           "access": {
             "type": "object",
             "additionalProperties": false,

@@ -9,7 +9,9 @@ const contracts = {
   redirected: "Automatic redirection", "announced-shutdown": "Announced shutdown",
   "earliest-retirement": "Earliest possible retirement", successor: "Published successor"
 };
-export const modelLabel = model => model ? model.model + " · " + model.provider : "Select a model";
+export const modelLabel = model => model ?
+  [model.model, model.provider, model.limited_access ? "Provider approval required" : null].filter(Boolean).join(" · ") :
+  "Select a model";
 export const modelOptions = (models, placeholder = "Select a model") =>
   [["", placeholder], ...models.map(model => [model.model_id, modelLabel(model)])];
 

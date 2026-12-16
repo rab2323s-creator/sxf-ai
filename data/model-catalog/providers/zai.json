@@ -106,6 +106,95 @@
         ],
         "display_unit": "per 1 million tokens"
       }
+    },
+    {
+      "model_id": "glm-5.4",
+      "model": "GLM-5.4",
+      "family": "GLM-5",
+      "positioning": "Z.ai hosted multimodal GLM endpoint with thinking, tool use, and file input.",
+      "sxf_url": "/models/glm-5-4/",
+      "page_template": "catalog-reference",
+      "knowledge_cutoff": null,
+      "calculator_eligible": false,
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "official_sources": [
+        "https://docs.z.ai/guides/llm/glm-5.4.md",
+        "https://docs.z.ai/api-reference/llm/chat-completion.md",
+        "https://docs.z.ai/guides/overview/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-15",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "capabilities": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "context_window": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "lifecycle": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "max_output": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "modalities": "https://docs.z.ai/api-reference/llm/chat-completion.md",
+          "model_identity": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+          "reasoning": "https://docs.z.ai/guides/llm/glm-5.4.md"
+        }
+      },
+      "notes": [
+        "The API schema declares maximum max_tokens of 131,072. The model card gives a nominal 1M context without an exact integer boundary.",
+        "The API documents file, image and video input, including PDF file URLs, with restrictions on combining input types.",
+        "Published per-million USD input, cache-read and output observations are recorded separately. Storage is temporarily free; its permanent rate and the billing start date are unpublished.",
+        "Public observed USD per million tokens: $1.40 input, $0.26 cache read, $4.40 output. Displayed as source evidence only because the exact context ceiling and effective start are unverified."
+      ],
+      "context_window": null,
+      "max_output": 131072,
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "default": "max",
+        "always_on": true
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "PDF"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "vision",
+        "video"
+      ],
+      "pricing": {},
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      }
     }
   ]
 }
