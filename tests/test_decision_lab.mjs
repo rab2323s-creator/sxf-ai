@@ -792,6 +792,13 @@ for (const [id, rate] of [["gpt-6-astra",25], ["gpt-6-sol",5], ["gpt-6.1-sol",5]
   }
 }
 assert.equal(promotedQuote("gemini-4-argon").ok, false);
+const parse50 = suite.byId.get("parse-v5.0");
+const pages = input({date: "2026-12-17", input: 0, output: 0, dimension: "billed_pages", units: 2000});
+near(quote(parse50, pages, "2026-12-17").total, 3);
+assert.equal(quote(parse50, {...pages, date: "2026-12-16"}, "2026-12-17").ok, false);
+assert.equal(lifecycle(parse50, "2027-02-14").status, "current");
+assert.equal(lifecycle(parse50, "2027-02-15").status, "shutdown");
+assert.match(quote(parse50, {...pages, date: "2027-02-15"}, "2027-02-15").message, /endpoint is no longer available/);
 near(promotedQuote("gemini-4-carbon").total, .006);
 assert.equal(promotedQuote("gemini-4-carbon", {cached: 50}).ok, false);
 near(promotedQuote("gemini-4-neon").total, .0045);

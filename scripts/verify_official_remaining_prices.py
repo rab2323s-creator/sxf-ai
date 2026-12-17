@@ -248,8 +248,9 @@ def byteplus_card(page):
     text=clean_cell(" ".join(page.text))
     require("Input without video" in text and "Input with video" in text and "Video pricing is determined by both the token rate and token consumption." in text,"Video input billing scope missing")
     require(re.search(r"\b(?:USD\s*/\s*M tokens|Token prices are USD per million tokens\.)",text,re.I) is not None,"USD per million unit not established")
-    values=set()
-    expected=["Model","Online inference","Online inference","Online inference","Offline inference"]
+    values=[]
+    combined=["480p and 720p","1080p","4K"]
+    separated=["480p","720p","1080p","4K"]
     for raw_table in page.tables:
         table=[[clean_cell(c) for c in r] for r in raw_table]
         if len(table)<2:
@@ -258,21 +259,27 @@ def byteplus_card(page):
         # hidden placeholders. Remove only those exact header placeholders;
         # never remove a price-cell placeholder or shift a data row.
         header=[x for x in table[0] if x!="[unavailable cell]"]
-        if header!=expected:
-            continue
         sub=[x for x in table[1] if x not in ("","[unavailable cell]")]
         if sub and sub[0]=="Model":
             sub=sub[1:]
         if sub and sub[-1]=="Offline inference":
             sub=sub[:-1]
-        if sub!=["480p and 720p","1080p","4K"]:
+        if sub not in (combined,separated) or header!=["Model"]+["Online inference"]*len(sub)+["Offline inference"]:
             continue
         for row in table[2:]:
-            if len(row)==5 and row[0]=="dreamina-seedance-2-0-260128":
-                require(row[4]=="Not supported","Seedance offline billing scope changed")
-                values.add(tuple(decimal(v) for v in row[1:4]))
+            if len(row)==len(header) and row[0]=="dreamina-seedance-2-0-260128":
+                require(row[-1]=="Not supported","Seedance offline billing scope changed")
+                rates=tuple(decimal(v) for v in row[1:-1])
+                if sub==combined:
+                    rates=(rates[0],*rates)
+                values.append(rates)
     require(bool(values),"Exact Seedance resolution table missing")
-    return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online USD per million tokens by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(("480p_720p","1080p","4K"),v)) for v in sorted(values)]},status="conditional_rates_review_required")}
+    if all(rates[0]==rates[1] for rates in values):
+        keys=("480p_720p","1080p","4K")
+        values=[rates[1:] for rates in values]
+    else:
+        keys=("480p","720p","1080p","4K")
+    return {"dreamina-seedance-2-0-260128":evidence("Exact model, displayed online USD per million tokens by resolution; video-input tab association requires review",{"resolution_rate_sets":[dict(zip(keys,v)) for v in sorted(set(values))]},status="conditional_rates_review_required")}
 
 
 def minimax_observed_table(page):

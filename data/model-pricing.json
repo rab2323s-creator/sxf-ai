@@ -6513,6 +6513,8 @@
         "https://docs.cohere.com/docs/parse",
         "https://docs.cohere.com/v2/reference/parse",
         "https://docs.cohere.com/changelog/parse",
+        "https://docs.cohere.com/changelog/parse-v5-1",
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
         "https://docs.cohere.com/docs/model-vault/standard/pricing",
         "https://docs.cohere.com/v2/changelog",
         "https://docs.cohere.com/docs/models",
@@ -6520,7 +6522,8 @@
       ],
       "notes": [
         "Released August 27, 2026.",
-        "The API reports billed pages, but no public numeric PAYG per-page rate was verified; Model Vault instance pricing is not reused.",
+        "Cohere documents $1.50 per 1,000 pages for Parse 5.0 on its API. The initial effective date is unconfirmed.",
+        "The Cohere API returns a deprecation notice from December 16, 2026 and lists February 15, 2027 for deprecation. Requests continue until that date. Cohere recommends parse-v5.1. Foundry, SageMaker and Model Vault have deployment-specific terms.",
         "Parse 5 produces structured page content, tables and location metadata; API billed pages are distinct from managed instance-hour charges."
       ],
       "pricing": {},
@@ -6534,13 +6537,13 @@
           "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
           "reasoning": "https://docs.cohere.com/docs/parse",
           "modalities": "https://docs.cohere.com/docs/parse",
-          "pricing": "https://docs.cohere.com/docs/model-vault/standard/pricing",
+          "pricing": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "access": "https://docs.cohere.com/v2/reference/parse",
-          "lifecycle": "https://docs.cohere.com/changelog/parse",
+          "lifecycle": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "capabilities": "https://docs.cohere.com/docs/parse"
         }
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "access": {
         "official_api": true,
@@ -6561,6 +6564,20 @@
           "page"
         ],
         "display_unit": "per page"
+      },
+      "media_billing": {
+        "observed_at": "2026-12-17",
+        "source_url": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "dimensions": [
+          {
+            "id": "billed_pages",
+            "label": "Cohere API billed pages",
+            "unit": "pages",
+            "quantity": 1000,
+            "rate": 1.5,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -8161,7 +8178,8 @@
         "AUDIO is billed at $3.00 input and $12.00 output per 1M audio tokens (Google also publishes approximate per-minute equivalents). IMAGE/VIDEO inputs cost $1.00 per 1M tokens.",
         "A free tier is listed by Google, but the catalog displays the paid-tier Standard text rates; mixed-modality voice costs are not comparable to text-only estimates.",
         "Google documents no supported context caching or Batch API for this model. Its interleaved reasoning is designed to avoid reasoning-induced delay.",
-        "Google lists 3.1 Flash Live preview for retirement November 17; grounding beyond the shared allowance is billed per query."
+        "Google lists 3.1 Flash Live preview for retirement November 17; grounding beyond the shared allowance is billed per query.",
+        "Google recommends gemini-live-1 for migration and lists no shutdown date for this model."
       ],
       "pricing": {
         "standard": [
@@ -8197,7 +8215,8 @@
       "official_sources": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
         "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/deprecations"
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -8211,7 +8230,7 @@
           "modalities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
           "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
           "access": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
-          "lifecycle": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations#live-api-models",
           "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live"
         }
       },
@@ -10777,7 +10796,8 @@
         "Standard TEXT input/output $0.75/$4.50 per million text tokens; AUDIO input/output $3/$12 per million audio tokens; image/video input $1 per million tokens.",
         "Audio sessions use multiple native meters; text calculator disabled.",
         "Only non-blocking async function calls supported. Clients must use interaction_status to detect a truly idle session.",
-        "Use interaction_status to detect idle state. MINIMAL thinking and disabling proactive audio are unsupported."
+        "Use interaction_status to detect idle state. MINIMAL thinking and disabling proactive audio are unsupported.",
+        "Google recommends gemini-live-1 for migration and lists no shutdown date for this model."
       ],
       "pricing": {
         "standard": [
@@ -10814,7 +10834,8 @@
       "official_sources": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
         "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/deprecations"
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ],
       "provenance": {
         "verified_at": "2026-11-24",
@@ -10827,7 +10848,7 @@
           "reasoning": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "modalities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "access": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
-          "lifecycle": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations#live-api-models",
           "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "pricing": "https://ai.google.dev/gemini-api/docs/pricing"
         }

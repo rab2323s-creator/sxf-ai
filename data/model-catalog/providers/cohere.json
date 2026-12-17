@@ -489,6 +489,8 @@
         "https://docs.cohere.com/docs/parse",
         "https://docs.cohere.com/v2/reference/parse",
         "https://docs.cohere.com/changelog/parse",
+        "https://docs.cohere.com/changelog/parse-v5-1",
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
         "https://docs.cohere.com/docs/model-vault/standard/pricing",
         "https://docs.cohere.com/v2/changelog",
         "https://docs.cohere.com/docs/models",
@@ -496,7 +498,8 @@
       ],
       "notes": [
         "Released August 27, 2026.",
-        "The API reports billed pages, but no public numeric PAYG per-page rate was verified; Model Vault instance pricing is not reused.",
+        "Cohere documents $1.50 per 1,000 pages for Parse 5.0 on its API. The initial effective date is unconfirmed.",
+        "The Cohere API returns a deprecation notice from December 16, 2026 and lists February 15, 2027 for deprecation. Requests continue until that date. Cohere recommends parse-v5.1. Foundry, SageMaker and Model Vault have deployment-specific terms.",
         "Parse 5 produces structured page content, tables and location metadata; API billed pages are distinct from managed instance-hour charges."
       ],
       "pricing": {},
@@ -510,13 +513,13 @@
           "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
           "reasoning": "https://docs.cohere.com/docs/parse",
           "modalities": "https://docs.cohere.com/docs/parse",
-          "pricing": "https://docs.cohere.com/docs/model-vault/standard/pricing",
+          "pricing": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "access": "https://docs.cohere.com/v2/reference/parse",
-          "lifecycle": "https://docs.cohere.com/changelog/parse",
+          "lifecycle": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "capabilities": "https://docs.cohere.com/docs/parse"
         }
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "access": {
         "official_api": true,
@@ -537,6 +540,20 @@
           "page"
         ],
         "display_unit": "per page"
+      },
+      "media_billing": {
+        "observed_at": "2026-12-17",
+        "source_url": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "dimensions": [
+          {
+            "id": "billed_pages",
+            "label": "Cohere API billed pages",
+            "unit": "pages",
+            "quantity": 1000,
+            "rate": 1.5,
+            "discrete": true
+          }
+        ]
       }
     },
     {

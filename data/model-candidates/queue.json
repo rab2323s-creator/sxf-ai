@@ -1,5 +1,783 @@
 {
   "schema_version": "1.0",
   "policy": "Candidates never publish directly; approval produces a canonical source patch that must pass normal catalog validation.",
-  "candidates": []
+  "candidates": [
+    {
+      "candidate_id": "cand_gemini_live_1",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-live-1",
+        "display_name": "Gemini Live 1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-live-1",
+        "model": "Gemini Live 1",
+        "family": "Gemini Live",
+        "sxf_url": "/models/gemini-live-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Live audiovisual conversations via Google Live Interactions or BidiGenerateContent.",
+        "released_at": "2026-12-16",
+        "notes": [
+          "Generally available via Live Interactions and BidiGenerateContent.",
+          "Paid rates are per billed modality. Implicit caching only. Audio minute equivalents are estimates.",
+          "Each listed rate is one charge; a complete live session may use several meters."
+        ],
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "minimal"
+        },
+        "capabilities": [
+          "reasoning",
+          "audio",
+          "video",
+          "speech-to-speech",
+          "tool-use",
+          "vision"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million billed tokens where applicable"
+        },
+        "calculator_eligible": false,
+        "pricing": {},
+        "official_sources": [
+          "https://aistudio.google.com/docs/models/gemini-live-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-live-1",
+          "https://aistudio.google.com/docs/changelog#12-16-2026"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-17",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "capabilities": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "context_window": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "lifecycle": "https://aistudio.google.com/docs/changelog#12-16-2026",
+            "max_output": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "modalities": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "model_identity": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+            "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-1",
+            "reasoning": "https://aistudio.google.com/docs/models/gemini-live-1.md"
+          }
+        },
+        "media_billing": {
+          "observed_at": "2026-12-17",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-live-1",
+          "dimensions": [
+            {
+              "id": "text_input",
+              "label": "Text input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.75,
+              "discrete": true
+            },
+            {
+              "id": "text_output",
+              "label": "Text output including thinking",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 4.5,
+              "discrete": true
+            },
+            {
+              "id": "text_cached_input",
+              "label": "Text cached input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.0375,
+              "discrete": true
+            },
+            {
+              "id": "audio_input",
+              "label": "Audio input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 3,
+              "discrete": true
+            },
+            {
+              "id": "audio_output",
+              "label": "Audio output",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 12,
+              "discrete": true
+            },
+            {
+              "id": "audio_cached_input",
+              "label": "Audio cached input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.15,
+              "discrete": true
+            },
+            {
+              "id": "visual_input",
+              "label": "Image or video input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 1,
+              "discrete": true
+            },
+            {
+              "id": "visual_cached_input",
+              "label": "Image or video cached input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.05,
+              "discrete": true
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-live-1"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "usd_per_million_billed_tokens": {
+              "text_input": 0.75,
+              "text_output": 4.5,
+              "text_cached_input": 0.0375,
+              "audio_input": 3,
+              "audio_output": 12,
+              "audio_cached_input": 0.15,
+              "visual_input": 1,
+              "visual_cached_input": 0.05
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-live-1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/changelog#12-16-2026",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "Each listed rate is one charge; a complete live session may use several meters."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_gemini_live_duplex_1",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-live-duplex-1",
+        "display_name": "Gemini Live Duplex 1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-live-duplex-1",
+        "model": "Gemini Live Duplex 1",
+        "family": "Gemini Live",
+        "sxf_url": "/models/gemini-live-duplex-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Full-duplex audiovisual conversation with concurrent listening and speaking.",
+        "released_at": "2026-12-16",
+        "notes": [
+          "Live Interactions v1beta only, using WebRTC or WebSocket, with tiered concurrent-session caps.",
+          "Connected time is billed per second, with different charges for active video. Background thinking and tool calls add token charges. Standby pricing is marked coming soon.",
+          "No complete session quote is proposed. Discrete text turns and static input files are unsupported."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "capabilities": [
+          "reasoning",
+          "audio",
+          "video",
+          "speech-to-speech",
+          "tool-use"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million billed tokens where applicable"
+        },
+        "calculator_eligible": false,
+        "pricing": {},
+        "official_sources": [
+          "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+          "https://aistudio.google.com/docs/changelog#12-16-2026"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-17",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "capabilities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "context_window": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "lifecycle": "https://aistudio.google.com/docs/changelog#12-16-2026",
+            "max_output": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "modalities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "model_identity": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+            "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-live-duplex-1"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "usd_per_connected_minute": {
+              "audio": 0.09,
+              "audio_with_video": 0.105
+            },
+            "usd_per_million_thinking_tokens": {
+              "input": 1.5,
+              "cached_input": 0.075,
+              "output": 7.5
+            },
+            "standby": "coming soon"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/changelog#12-16-2026",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "No complete session quote is proposed. Discrete text turns and static input files are unsupported."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_parse_v5_1",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "Cohere",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "parse-v5.1",
+        "display_name": "Parse 5.1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Cohere",
+        "model_id": "parse-v5.1",
+        "model": "Parse 5.1",
+        "family": "Parse 5",
+        "sxf_url": "/models/parse-v5-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Cohere document parser producing structured Markdown from page images.",
+        "released_at": "2026-12-16",
+        "notes": [
+          "Official Cohere API price is $1.00 per 1,000 billed pages. Model Vault and marketplace terms are separate.",
+          "PDF and PPT inputs require preprocessing to supported page images for the documented Parse endpoint."
+        ],
+        "context_window": 8192,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": null,
+        "capabilities": [
+          "ocr",
+          "vision"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "pages",
+          "quantity": 1,
+          "dimensions": [
+            "page"
+          ],
+          "display_unit": "per billed page"
+        },
+        "calculator_eligible": false,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-16",
+              "end": null,
+              "rates": {
+                "page": 0.001
+              }
+            }
+          ]
+        },
+        "official_sources": [
+          "https://docs.cohere.com/docs/parse",
+          "https://docs.cohere.com/changelog/parse-v5-1"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-17",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.cohere.com/docs/parse",
+            "capabilities": "https://docs.cohere.com/docs/parse",
+            "context_window": "https://docs.cohere.com/docs/parse",
+            "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
+            "lifecycle": "https://docs.cohere.com/changelog/parse-v5-1",
+            "max_output": "https://docs.cohere.com/docs/parse",
+            "modalities": "https://docs.cohere.com/docs/parse",
+            "model_identity": "https://docs.cohere.com/docs/parse",
+            "pricing": "https://docs.cohere.com/changelog/parse-v5-1",
+            "reasoning": "https://docs.cohere.com/docs/parse"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "parse-v5.1"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "scope": "Cohere API",
+            "usd_per_1000_pages": 1,
+            "published_at": "2026-12-16"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.cohere.com/docs/parse",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://docs.cohere.com/changelog/parse-v5-1",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        },
+        {
+          "url": "https://docs.cohere.com/v2/reference/parse",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_dreamina_seedance_2_6_261215",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "ByteDance",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "dreamina-seedance-2-6-261215",
+        "display_name": "Seedance 2.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "dreamina-seedance-2-6-261215"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "scope": "BytePlus ModelArk online inference USD per million metered service tokens",
+            "without_video_input": {
+              "720p": 11.3,
+              "1080p": 12.4,
+              "4K": 5
+            },
+            "with_video_input": {
+              "720p": 6.8,
+              "1080p": 7.4,
+              "4K": 3.1
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Confirm the model card and access scope before preparing a canonical record. Unsupported table entries have no rate."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_dreamina_seedance_2_6_flash_261215",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "ByteDance",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "dreamina-seedance-2-6-flash-261215",
+        "display_name": "Seedance 2.6 Flash"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "dreamina-seedance-2-6-flash-261215"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "scope": "BytePlus ModelArk online inference USD per million metered service tokens",
+            "without_video_input": {
+              "720p": 4.5,
+              "1080p": 4
+            },
+            "with_video_input": {
+              "720p": 2.7,
+              "1080p": 2.4
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "Confirm the model card and access scope before preparing a canonical record. Unsupported table entries have no rate."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_gemini_4_argon_redirect_scope",
+      "detected_at": "2026-12-17T14:33:38Z",
+      "provider": "Google",
+      "canonical_model_id": "gemini-4-argon",
+      "change_type": "lifecycle_change",
+      "observed_identity": {
+        "provider_native_id": "gemini-4-argon",
+        "display_name": "Gemini 4 Argon"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "gemini-4-argon",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-4-argon",
+        "model": "Gemini 4 Argon",
+        "family": "Gemini 4",
+        "notes": [
+          "Default synchronous limit. Long decode allows up to 1,048,576 within the unified window. Implicit caching only.",
+          "Historical only. From 2026-12-15, existing projects' API requests route to gemini-4-carbon at Carbon rates. New projects cannot call gemini-4-argon.",
+          "Through 30 November 2026 the input, cached input and output rates were $2, $0.10 and $10 per million tokens. The start date is unconfirmed."
+        ],
+        "lifecycle": {
+          "status": "deprecated"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "calculator_eligible": false,
+        "context_window": 1048576,
+        "max_output": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "tool-use",
+          "long-context",
+          "audio",
+          "video"
+        ],
+        "knowledge_cutoff": null,
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "positioning": "Historical Gemini endpoint redirected to Carbon on 15 December 2026.",
+        "sxf_url": "/models/gemini-4-argon/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+          "https://aistudio.google.com/docs/deprecations#gemini-4-deprecated-models",
+          "https://aistudio.google.com/docs/caching"
+        ],
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-01",
+              "end": "2026-12-14",
+              "input": 4.0,
+              "cached_input": 0.2,
+              "output": 20.0
+            }
+          ],
+          "cache_min_input_tokens": 4096
+        },
+        "provenance": {
+          "verified_at": "2026-12-15",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "context_window": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "max_output": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "reasoning": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "modalities": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "pricing": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+            "access": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+            "lifecycle": "https://aistudio.google.com/docs/deprecations#gemini-4-deprecated-models",
+            "capabilities": "https://aistudio.google.com/docs/models/gemini-4-argon.md"
+          }
+        }
+      },
+      "diff": {
+        "lifecycle": {
+          "before": {
+            "redirect": "gemini-4-carbon"
+          },
+          "after": {
+            "redirect": "gemini-4-carbon",
+            "scope": "existing projects",
+            "new_projects": "unavailable",
+            "effective_at": "2026-12-15"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/deprecations#gemini-4-deprecated-models",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-17T14:33:38Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    }
+  ]
 }

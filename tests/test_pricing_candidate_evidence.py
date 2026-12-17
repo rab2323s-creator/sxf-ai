@@ -29,7 +29,7 @@ for candidate in archive:
         assert published[record["model_id"]]==record
 # Replay the evidence against the identities present before the batch was promoted.
 registry["models"]=[m for m in registry["models"] if m["canonical_model_id"] not in added]
-queue["candidates"].extend(archive)
+queue={**queue,"candidates":archive}
 rows=validate_observations(queue,registry)
 byid={c["observed_identity"]["provider_native_id"]:c for c in rows}
 assert {"gpt-6.2-astra","gpt-6.2-sol","claude-fable-5-2","claude-mythos-5-2","gemini-4-carbon","gemini-4-argon","gemini-4-neon","gemini-4-hydrogen"}<=set(byid)

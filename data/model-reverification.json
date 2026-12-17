@@ -15,7 +15,7 @@
     "due": 0,
     "overdue": 42,
     "critical": 0,
-    "high": 35
+    "high": 36
   },
   "items": [
     {
@@ -296,6 +296,32 @@
       ],
       "source_urls": [
         "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
+      ]
+    },
+    {
+      "model_id": "parse-v5.0",
+      "provider": "Cohere",
+      "model": "Parse 5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-10-07",
+      "age_days": 71,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2026-11-06",
+      "status": "overdue",
+      "priority": "high",
+      "overdue_days": 41,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "https://docs.cohere.com/docs/parse",
+        "https://docs.cohere.com/v2/reference/parse"
       ]
     },
     {
@@ -652,7 +678,8 @@
       ],
       "source_urls": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ]
     },
     {
@@ -1006,33 +1033,6 @@
       ]
     },
     {
-      "model_id": "parse-v5.0",
-      "provider": "Cohere",
-      "model": "Parse 5",
-      "lifecycle_status": "current",
-      "pricing_status": "not-published",
-      "verified_at": "2026-10-07",
-      "age_days": 71,
-      "policy": "current_other",
-      "review_interval_days": 45,
-      "due_at": "2026-11-21",
-      "status": "overdue",
-      "priority": "medium",
-      "overdue_days": 26,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://docs.cohere.com/changelog/parse",
-        "https://docs.cohere.com/docs/model-vault/standard/pricing",
-        "https://docs.cohere.com/docs/parse",
-        "https://docs.cohere.com/v2/reference/parse"
-      ]
-    },
-    {
       "model_id": "gemma-4-31b-it",
       "provider": "Google",
       "model": "Gemma 4 31B IT",
@@ -1159,7 +1159,8 @@
       ],
       "source_urls": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ]
     },
     {

@@ -1214,7 +1214,8 @@
         "AUDIO is billed at $3.00 input and $12.00 output per 1M audio tokens (Google also publishes approximate per-minute equivalents). IMAGE/VIDEO inputs cost $1.00 per 1M tokens.",
         "A free tier is listed by Google, but the catalog displays the paid-tier Standard text rates; mixed-modality voice costs are not comparable to text-only estimates.",
         "Google documents no supported context caching or Batch API for this model. Its interleaved reasoning is designed to avoid reasoning-induced delay.",
-        "Google lists 3.1 Flash Live preview for retirement November 17; grounding beyond the shared allowance is billed per query."
+        "Google lists 3.1 Flash Live preview for retirement November 17; grounding beyond the shared allowance is billed per query.",
+        "Google recommends gemini-live-1 for migration and lists no shutdown date for this model."
       ],
       "pricing": {
         "standard": [
@@ -1250,7 +1251,8 @@
       "official_sources": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
         "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/deprecations"
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ],
       "provenance": {
         "verified_at": "2026-10-12",
@@ -1264,7 +1266,7 @@
           "modalities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
           "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
           "access": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
-          "lifecycle": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations#live-api-models",
           "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live"
         }
       },
@@ -2194,7 +2196,8 @@
         "Standard TEXT input/output $0.75/$4.50 per million text tokens; AUDIO input/output $3/$12 per million audio tokens; image/video input $1 per million tokens.",
         "Audio sessions use multiple native meters; text calculator disabled.",
         "Only non-blocking async function calls supported. Clients must use interaction_status to detect a truly idle session.",
-        "Use interaction_status to detect idle state. MINIMAL thinking and disabling proactive audio are unsupported."
+        "Use interaction_status to detect idle state. MINIMAL thinking and disabling proactive audio are unsupported.",
+        "Google recommends gemini-live-1 for migration and lists no shutdown date for this model."
       ],
       "pricing": {
         "standard": [
@@ -2231,7 +2234,8 @@
       "official_sources": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
         "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/deprecations"
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ],
       "provenance": {
         "verified_at": "2026-11-24",
@@ -2244,7 +2248,7 @@
           "reasoning": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "modalities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "access": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
-          "lifecycle": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations#live-api-models",
           "capabilities": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
           "pricing": "https://ai.google.dev/gemini-api/docs/pricing"
         }
