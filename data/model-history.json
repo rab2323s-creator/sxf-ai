@@ -2490,9 +2490,9 @@
       }
     },
     "parse-v5.0": {
-      "last_event_verified_at": "2026-10-07",
-      "last_event_id": "evt_be53ceaef62b7befbf35",
-      "snapshot_hash": "9793a26b1b8733bd17b8422105614f8549631b53bef30a9b0ac832e642aeef3e",
+      "last_event_verified_at": "2026-12-17",
+      "last_event_id": "evt_18e76a68b40d8bef3d79",
+      "snapshot_hash": "c3f0675cd0a5840243b8b2d0c9a9b2c2e1bac8e7a800a744d06b7c02cbf23227",
       "snapshot": {
         "provider": "Cohere",
         "family": "Parse 5",
@@ -2503,9 +2503,7 @@
         "reasoning": null,
         "modalities": {
           "input": [
-            "image",
-            "PDF",
-            "PPT"
+            "image"
           ],
           "output": [
             "text"
@@ -15797,7 +15795,41 @@
       },
       "event_id": "evt_924334ee85c83a68d76a",
       "event_hash": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
+    },
+    {
+      "sequence": 170,
+      "type": "model_changed",
+      "model_id": "parse-v5.0",
+      "verified_at": "2026-12-17",
+      "previous_event_hash": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "image",
+              "PDF",
+              "PPT"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://docs.cohere.com/v2/reference/parse"
+        }
+      ],
+      "event_id": "evt_18e76a68b40d8bef3d79",
+      "event_hash": "18e76a68b40d8bef3d795c95aac8b3fac44c19c276c4c7bb64515d1ae4246846"
     }
   ],
-  "chain_head": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
+  "chain_head": "18e76a68b40d8bef3d795c95aac8b3fac44c19c276c4c7bb64515d1ae4246846"
 }

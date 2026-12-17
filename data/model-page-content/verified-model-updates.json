@@ -1047,7 +1047,7 @@
     "parse-v5-0": {
       "date": "2026-12-17",
       "title": "Parse 5: layout-aware output and deployment options",
-      "text": "Cohere's release identifies Parse as a 2.3B-parameter multimodal parser. Its output can represent reading order, tables, page boundaries and visual locations, including Markdown/HTML and bounding boxes. The API reference describes a blocks output with ordered page regions. Use the Parse API rather than a chat completion; production systems should validate table structure, page ordering and missing regions. Cohere lists Microsoft Foundry, SageMaker and Model Vault options. The model card is available and lists 2.3B parameters, 8,192 context tokens and approximately 4.6 GB of model weights. Cohere lists Parse 5.0 at $1.50 per 1,000 pages through its API and says requests continue until its February 15, 2027 deprecation. It recommends Parse 5.1, at $1.00 per 1,000 pages through the Cohere API. Model Vault and marketplace deployments have their own terms.",
+      "text": "Cohere's release identifies Parse as a 2.3B-parameter multimodal parser. Its output can represent reading order, tables, page boundaries and visual locations, including Markdown/HTML and bounding boxes. The API accepts document images as a URL or Base64 data URI and can return blocks with ordered page regions. PDF and PPT files must be rendered to page images before they are submitted to the Cohere API. Use the Parse API rather than a chat completion; production systems should validate table structure, page ordering and missing regions. Cohere lists Microsoft Foundry, SageMaker and Model Vault options. The model card is available and lists 2.3B parameters, 8,192 context tokens and approximately 4.6 GB of model weights. Cohere lists Parse 5.0 at $1.50 per 1,000 pages through its API and says requests continue until its February 15, 2027 deprecation. It recommends Parse 5.1, at $1.00 per 1,000 pages through the Cohere API. Model Vault and marketplace deployments have their own terms.",
       "sources": [
         [
           "https://docs.cohere.com/v2/changelog",
@@ -1104,8 +1104,8 @@
           "Cohere documents $1.50 per 1,000 pages for Parse 5.0 on its API. The initial effective date is unconfirmed."
         ],
         [
-          "No post-baseline factual changes recorded for Parse 5 since 2026-10-07.",
-          "The ledger shows the historical baseline. The December 2026 API price and lifecycle notice are documented above."
+          "image + PDF + PPT",
+          "image"
         ]
       ]
     },

@@ -42,17 +42,17 @@
         <div class="collection-stats">
           <div><strong>8,192</strong><span>context tokens</span></div>
           <div><strong>Not published</strong><span>max output</span></div>
-          <div><strong>2026-10-07</strong><span>last verified</span></div>
+          <div><strong>2026-12-17</strong><span>last verified</span></div>
         </div>
       </section>
-<section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="parse-v5-0"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-12-17</p><h2>Parse 5: layout-aware output and deployment options</h2><p>Cohere&#x27;s release identifies Parse as a 2.3B-parameter multimodal parser. Its output can represent reading order, tables, page boundaries and visual locations, including Markdown/HTML and bounding boxes. The API reference describes a blocks output with ordered page regions. Use the Parse API rather than a chat completion; production systems should validate table structure, page ordering and missing regions. Cohere lists Microsoft Foundry, SageMaker and Model Vault options. The model card is available and lists 2.3B parameters, 8,192 context tokens and approximately 4.6 GB of model weights. Cohere lists Parse 5.0 at $1.50 per 1,000 pages through its API and says requests continue until its February 15, 2027 deprecation. It recommends Parse 5.1, at $1.00 per 1,000 pages through the Cohere API. Model Vault and marketplace deployments have their own terms.</p></div><p class="reference-note">Primary sources: <a href="https://docs.cohere.com/v2/changelog" target="_blank" rel="noopener noreferrer">Provider release notes</a> · <a href="https://docs.cohere.com/v2/reference/parse" target="_blank" rel="noopener noreferrer">Provider documentation</a> · <a href="https://docs.cohere.com/docs/models" target="_blank" rel="noopener noreferrer">Provider documentation</a> · <a href="https://cohere.com/pricing" target="_blank" rel="noopener noreferrer">Provider pricing</a> · <a href="https://docs.cohere.com/docs/parse" target="_blank" rel="noopener noreferrer">Parse model documentation</a> · <a href="https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50" target="_blank" rel="noopener noreferrer">Parse 5.0 API price and lifecycle</a> · <a href="https://docs.cohere.com/changelog/parse-v5-1" target="_blank" rel="noopener noreferrer">Parse 5.1 release and API pricing</a></p></section>
+<section class="shell model-deep-section" id="sxf-verified-model-update" data-verified-model-update="parse-v5-0"><div class="model-section-head"><p class="eyebrow">SOURCE-VERIFIED EDITORIAL UPDATE · 2026-12-17</p><h2>Parse 5: layout-aware output and deployment options</h2><p>Cohere&#x27;s release identifies Parse as a 2.3B-parameter multimodal parser. Its output can represent reading order, tables, page boundaries and visual locations, including Markdown/HTML and bounding boxes. The API accepts document images as a URL or Base64 data URI and can return blocks with ordered page regions. PDF and PPT files must be rendered to page images before they are submitted to the Cohere API. Use the Parse API rather than a chat completion; production systems should validate table structure, page ordering and missing regions. Cohere lists Microsoft Foundry, SageMaker and Model Vault options. The model card is available and lists 2.3B parameters, 8,192 context tokens and approximately 4.6 GB of model weights. Cohere lists Parse 5.0 at $1.50 per 1,000 pages through its API and says requests continue until its February 15, 2027 deprecation. It recommends Parse 5.1, at $1.00 per 1,000 pages through the Cohere API. Model Vault and marketplace deployments have their own terms.</p></div><p class="reference-note">Primary sources: <a href="https://docs.cohere.com/v2/changelog" target="_blank" rel="noopener noreferrer">Provider release notes</a> · <a href="https://docs.cohere.com/v2/reference/parse" target="_blank" rel="noopener noreferrer">Provider documentation</a> · <a href="https://docs.cohere.com/docs/models" target="_blank" rel="noopener noreferrer">Provider documentation</a> · <a href="https://cohere.com/pricing" target="_blank" rel="noopener noreferrer">Provider pricing</a> · <a href="https://docs.cohere.com/docs/parse" target="_blank" rel="noopener noreferrer">Parse model documentation</a> · <a href="https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50" target="_blank" rel="noopener noreferrer">Parse 5.0 API price and lifecycle</a> · <a href="https://docs.cohere.com/changelog/parse-v5-1" target="_blank" rel="noopener noreferrer">Parse 5.1 release and API pricing</a></p></section>
 
       <section class="model-reference model-reference-deep shell">
         <div class="model-reference-intro">
           <div class="model-reference-copy">
             <p class="eyebrow">PRIMARY-SOURCE VERIFIED</p>
             <h2>Parse 5 at a glance.</h2>
-            <p>Cohere documents a 8,192-token context window. Input modalities: image + PDF + PPT. Output: text. Pricing status: $1.50 per 1,000 billed pages through the Cohere API.</p>
+            <p>Cohere documents a 8,192-token context window. Input modalities: image. Output: text. Pricing status: $1.50 per 1,000 billed pages through the Cohere API.</p>
           </div>
           <div class="model-fact-grid">
             <div><span>MODEL ID</span><strong>parse-v5.0</strong></div>
@@ -68,7 +68,7 @@
           <div class="model-section-head"><p class="eyebrow">CAPABILITY CONTRACT</p><h2>Published model behavior.</h2></div>
           <div class="model-capability-grid">
             <article><span>REASONING</span><h3>Not published</h3><p>Only provider-documented reasoning controls are shown; missing controls remain unpublished rather than inferred.</p></article>
-            <article><span>INPUT</span><h3>image + PDF + PPT</h3><p>Input modalities come from the cited official model documentation.</p></article>
+            <article><span>INPUT</span><h3>image</h3><p>Input modalities come from the cited official model documentation.</p></article>
             <article><span>OUTPUT</span><h3>text</h3><p>Output modality and output-limit claims remain separate so an undocumented token cap is not guessed.</p></article>
           </div>
         </section>
@@ -99,18 +99,31 @@
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="0" data-change-models="parse-v5.0">
-          <div class="change-watch-empty"><div><p class="eyebrow">WHAT CHANGED</p><h2>Parse 5: what changed.</h2><p>The ledger shows the historical baseline. The December 2026 API price and lifecycle notice are documented above.</p></div>
-          <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div></div>
-        </section>
+      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="parse-v5.0">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>Parse 5: what changed.</h2></div><span>1 verified change since 2026-10-07</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_18e76a68b40d8bef3d79" data-model-id="parse-v5.0">
+              <div class="change-watch-meta"><span>Parse 5</span><time datetime="2026-12-17">2026-12-17</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="modality_change">
+              <span>Modalities</span>
+              <div><del>input: image, PDF, PPT · output: text</del><b>→</b><ins>input: image · output: text</ins></div>
+            </div></div>
+              <a href="https://docs.cohere.com/v2/reference/parse" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article></div>
+      <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div>
+      <div class="compare-live-foot"><span>Only source-backed factual changes enter this view.</span><a href="/data/model-history.json">Open full ledger ↗</a></div>
+    </section>
       <section class="model-history shell" data-model-history data-history-models="parse-v5.0">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>Parse 5 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_be53ceaef62b7befbf35" data-model-id="parse-v5.0">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_18e76a68b40d8bef3d79" data-model-id="parse-v5.0">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-17">2026-12-17</time></div>
+              <h3>Parse 5</h3><p>Modalities: input: image, PDF, PPT · output: text → input: image · output: text</p>
+              <a href="https://docs.cohere.com/v2/reference/parse" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_be53ceaef62b7befbf35" data-model-id="parse-v5.0">
               <div class="model-history-meta"><span>BASELINE</span><time datetime="2026-10-07">2026-10-07</time></div>
               <h3>Parse 5</h3><p>Baseline verified: 8,192 context · Not published max output</p>
               <a href="https://docs.cohere.com/docs/parse" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 1 verified event · chain head ba251857e581…</p>
+      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head 18e76a68b40d…</p>
     </section>
       
     </main><footer class="footer shell">

@@ -799,6 +799,11 @@ assert.equal(quote(parse50, {...pages, date: "2026-12-16"}, "2026-12-17").ok, fa
 assert.equal(lifecycle(parse50, "2027-02-14").status, "current");
 assert.equal(lifecycle(parse50, "2027-02-15").status, "shutdown");
 assert.match(quote(parse50, {...pages, date: "2027-02-15"}, "2027-02-15").message, /endpoint is no longer available/);
+const parseRequirements = {...base, budget: null, meter: "pages", required: ["ocr"], outputMedia: ["text"], workload: pages};
+const imageParse = discovery(suite, {...parseRequirements, inputMedia: ["image"]}, pages.date);
+assert.ok(imageParse.eligible.some(row => row.model.model_id === "parse-v5.0"));
+const pdfParse = discovery(suite, {...parseRequirements, inputMedia: ["PDF"]}, pages.date);
+assert.ok(!pdfParse.eligible.some(row => row.model.model_id === "parse-v5.0"));
 near(promotedQuote("gemini-4-carbon").total, .006);
 assert.equal(promotedQuote("gemini-4-carbon", {cached: 50}).ok, false);
 near(promotedQuote("gemini-4-neon").total, .0045);

@@ -11,11 +11,11 @@
   },
   "summary": {
     "total": 131,
-    "fresh": 89,
+    "fresh": 90,
     "due": 0,
-    "overdue": 42,
+    "overdue": 41,
     "critical": 0,
-    "high": 36
+    "high": 35
   },
   "items": [
     {
@@ -296,32 +296,6 @@
       ],
       "source_urls": [
         "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
-      ]
-    },
-    {
-      "model_id": "parse-v5.0",
-      "provider": "Cohere",
-      "model": "Parse 5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-10-07",
-      "age_days": 71,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2026-11-06",
-      "status": "overdue",
-      "priority": "high",
-      "overdue_days": 41,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
-        "https://docs.cohere.com/docs/parse",
-        "https://docs.cohere.com/v2/reference/parse"
       ]
     },
     {
@@ -2957,6 +2931,32 @@
       ],
       "source_urls": [
         "https://huggingface.co/Qwen/Qwen3.5-9B"
+      ]
+    },
+    {
+      "model_id": "parse-v5.0",
+      "provider": "Cohere",
+      "model": "Parse 5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-17",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-16",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "https://docs.cohere.com/docs/parse",
+        "https://docs.cohere.com/v2/reference/parse"
       ]
     },
     {
