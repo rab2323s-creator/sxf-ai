@@ -13623,6 +13623,296 @@
         "alt": "SXF chart showing illustrative Gemini Titanium token charges: 100,000 input and 20,000 output tokens cost $1.20; 1 million input and 200,000 output tokens cost $12.",
         "caption": "Original SXF calculation from Google’s December 16 token rates; excludes all non-model charges."
       }
+    },
+    "github-copilot-mcp-apps": {
+      "reviewed_at": "2026-12-17",
+      "sxf_published_at": "2026-12-17",
+      "seo_title": "GitHub Copilot MCP Apps: Setup, Examples & Security | SXF",
+      "h1": "GitHub Copilot MCP Apps: How Interactive Tools Work, Setup and Security",
+      "meta_description": "GitHub Copilot MCP Apps are in public preview. Learn how to enable interactive dashboards and pull request forms, compare MCP tools, and assess security risks.",
+      "source_name": "GitHub",
+      "primary_source": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app",
+        "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx",
+        "https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/overview.md",
+        "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/interactive-mcp-apps-now-in-the-github-copilot-app/4582202"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "GitHub introduced MCP Apps in the GitHub Copilot app on December 16, 2026, as a public preview. Compatible servers can present interactive charts, diagrams and editable forms within a session. SXF explains setup, the UI-to-tool boundary, supported examples, security checks and when an interactive view is worth the extra engineering.",
+      "keywords": [
+        "GitHub Copilot MCP Apps",
+        "MCP Apps in GitHub Copilot",
+        "GitHub Copilot interactive tools",
+        "MCP Apps setup",
+        "MCP Apps security"
+      ],
+      "longtail_keywords": [
+        "how to use MCP Apps in GitHub Copilot",
+        "GitHub Copilot MCP Apps not showing",
+        "GitHub Copilot MCP Apps vs MCP tools",
+        "GitHub Copilot interactive pull request form",
+        "GitHub Copilot MCP Apps side panel"
+      ],
+      "search_intent": "Product-specific informational and implementation intent: configure and evaluate the December 2026 GitHub Copilot app preview, distinguish it from ordinary MCP and diagnose unavailable views.",
+      "search_questions": [
+        "How do I enable MCP Apps in GitHub Copilot?",
+        "Which MCP servers provide interactive views?",
+        "What is the difference between MCP Apps and ordinary MCP tools?",
+        "Can I disable MCP Apps?",
+        "Why is my MCP App not showing?"
+      ],
+      "editorial": {
+        "what_changed": "A December 16 public preview adds server-provided interactive views to the GitHub Copilot app. It is an adoption of the optional MCP UI extension, not a new language model or a replacement for existing MCP servers.",
+        "why_it_matters": "Reviewers can inspect and refine structured work without switching to a separate interface. The convenience is useful only when the view faithfully represents data and preserves authorization and human review.",
+        "what_to_verify": "Confirm the actual Copilot surface, connected server, experimental setting, organization policy, scope of tool permissions, and behavior when a view fails to load."
+      },
+      "evidence": [
+        {
+          "label": "Release status",
+          "fact": "The GitHub changelog identifies the December 16 release as a public preview.",
+          "source": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
+        },
+        {
+          "label": "Configuration",
+          "fact": "The feature needs a compatible connected MCP server and the MCP Apps setting enabled; GitHub documents no separate installation of the UI extension.",
+          "source": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app"
+        },
+        {
+          "label": "Examples",
+          "fact": "GitHub identifies Datadog latency visualizations, Excalidraw diagrams and, in documentation, an editable pull request view as examples.",
+          "source": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app"
+        },
+        {
+          "label": "Protocol",
+          "fact": "MCP Apps is an optional UI extension with declared HTML resources, tool metadata and a sandboxed frame communication boundary.",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+        },
+        {
+          "label": "Implementation",
+          "fact": "Microsoft's developer walkthrough demonstrates an image gallery and dashboards rendered inside the app.",
+          "source": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/interactive-mcp-apps-now-in-the-github-copilot-app/4582202"
+        },
+        {
+          "label": "Compatibility",
+          "fact": "The extension overview describes capability negotiation and graceful degradation to non-UI responses.",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/overview.md"
+        }
+      ],
+      "limitations": "SXF has not installed or executed this preview, independently tested individual servers, or measured speed, adoption, or security. The announcement applies to the GitHub Copilot app, not automatically to every IDE, CLI or Copilot-branded product. Pricing, plan-specific access and feature parity across hosts should be verified before rollout. The general MCP specification is not proof of every Copilot implementation detail.",
+      "analysis": [
+        {
+          "heading": "What changed on December 16?",
+          "source": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+          "paragraphs": [
+            "The update concerns how developers interact with the output of a tool. A conventional integration can retrieve monitoring data and return a textual explanation. A UI-enabled integration can instead supply a view through which the developer examines the data. A compatible view may remain alongside the conversation while the developer asks follow-up questions. The underlying data source and the operation it exposes remain separate from that interface.",
+            "GitHub describes this as a preview of its Copilot app. It is not the first release of the MCP Apps extension itself: the extension specification was already published in January 2026. Treat those dates as different milestones. One established a protocol; the other added support for a particular host."
+          ]
+        },
+        {
+          "heading": "How to use MCP Apps in GitHub Copilot",
+          "source": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app",
+          "paragraphs": [
+            "Start in the GitHub Copilot app. In the sidebar, open Customize, select MCP, and choose a server from the available catalog or add your own. Complete its installation and authentication flow. If the server is already installed, inspect it under Installed rather than adding a second copy.",
+            "Check the MCP Apps switch in Settings under Experimental, within Sessions. Run a relevant task against the connected integration; an interactive view appears only when the selected tool supplies one. A server providing ordinary textual tools is still useful, so the absence of a view is not by itself a connection failure.",
+            "When a supported view offers a side-panel control, use it for tasks that need several rounds of questions while keeping the result in sight. To turn the feature off, disable its experimental switch and restart the app. In an organization-managed environment, review the applicable service and connection policies before adding any new server."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: MCP Apps vs ordinary MCP tools",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/overview.md",
+          "paragraphs": [
+            "The comparison below separates three layers that are easy to conflate: a tool's access to a service, the representation of its result, and the authority to perform a subsequent operation. Adding a chart changes the second layer. It does not by itself widen the first or third. A form should not be treated as permission to execute a write.",
+            "For a single answer, text is often the lowest-maintenance interface. A dashboard is preferable when the same result must be inspected along several dimensions. An editable form is preferable when a person needs to verify multiple fields before a consequential operation. If interaction adds no decision value, the team inherits another front end to maintain without a corresponding benefit.",
+            "This distinction is also different from Copilot programmatic tool calling, which changes orchestration of tool invocations. A UI extension changes presentation and human interaction. The two approaches solve different problems and should be assessed independently."
+          ],
+          "inline_links": [
+            {
+              "text": "Copilot programmatic tool calling",
+              "url": "/signals/github-copilot-programmatic-tool-calling/"
+            }
+          ]
+        },
+        {
+          "heading": "What happens between a tool and an interactive view?",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx",
+          "paragraphs": [
+            "At the protocol level, the developer associates a tool with a declared UI resource. A supporting host can obtain the resource and display it in an isolated frame. Data and interaction messages cross the host boundary through the extension's messaging protocol. The conventional text response remains important because it gives the model a usable representation even when the richer view is unavailable.",
+            "Keep the resource template and the result data separate. For example, a latency dashboard needs labels, time ranges, units and data values, not a new HTML template for each observation. The stable presentation layer can be reviewed and versioned separately from the service response. Use a meaningful textual summary so that users on unsupported clients do not lose the ability to investigate an incident.",
+            "The protocol documents ui:// resources and tool metadata linking the view; it also defines the host communication contract. These are useful implementation concepts, but the exact capabilities exposed by a particular Copilot build still require verification. The broader SXF MCP guide explains discovery, transports and authorization beyond the scope of this product-specific release."
+          ],
+          "inline_links": [
+            {
+              "text": "broader SXF MCP guide",
+              "url": "/guides/model-context-protocol-mcp/"
+            }
+          ]
+        },
+        {
+          "heading": "Three practical workflows and how to review them",
+          "source": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app",
+          "paragraphs": [
+            "For monitoring, start with a read-only query on a non-sensitive service. A latency graph is most useful when the developer can inspect a particular interval or compare two series. Verify the environment, measurement units, aggregation interval and timestamp against the monitoring system before diagnosing a regression.",
+            "For architecture reviews, a diagram can preserve the visual structure of dependencies while the conversation explores individual components. Treat a generated diagram as a hypothesis until its nodes and edges are compared with repository evidence; a polished drawing can still contain an incorrect dependency.",
+            "For pull requests, GitHub documents a view that permits editing fields before creation. The important control is the final review: check the repository, base and head branches, title, description and requested reviewers, then confirm the intended operation. Avoid giving an integration access to production repositories simply to demonstrate a form."
+          ]
+        },
+        {
+          "heading": "SXF Analysis: measure decision quality, not just fewer clicks",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/overview.md",
+          "paragraphs": [
+            "A useful evaluation compares a textual workflow with the same task presented through an interactive view. Choose a fixed set of ten representative read-only investigations or test-repository reviews. Keep the underlying tool and its permissions unchanged. Alternate the order of the two presentations to reduce the learning effect.",
+            "Measure time to a correct decision, task completion, the number of manual corrections, and the rate at which reviewers identify an intentionally missing or inconsistent field in benign test data. Record failures separately: a view that renders but misrepresents data is a different failure from a tool that cannot authenticate.",
+            "For illustration, if a team runs 40 reviews per week and an interactive view reduces median completion time by 30 seconds, the modeled savings are 20 minutes per week. This is hypothetical arithmetic, not an observed Copilot performance result. The team should compare its measured benefit with UI development, security review, maintenance and accessibility costs before committing to a broader rollout."
+          ]
+        },
+        {
+          "heading": "Security: what the sandbox does and does not guarantee",
+          "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx",
+          "paragraphs": [
+            "The extension requires isolation of rendered UI content and describes a declarative policy for external resources and network destinations. That is a useful boundary between an application view and its host, but it does not prove that the server, data or business operation is trustworthy. A connected server still needs appropriate authorization.",
+            "Use least-privilege accounts and separate read operations from state-changing ones. Validate action arguments on the server and show the actual destination and intended change before a consequential operation. Do not rely on the color of a button or a visual success message as evidence of authorization or completion. Confirm the result against the underlying system.",
+            "Review template dependencies and external destinations, minimize the sensitive data returned to the view, and document who can approve new servers. Treat data and messages supplied by tools as untrusted input. Test a read-only integration before allowing write actions in a controlled environment. No claim is made here that Copilot has passed an independent security audit."
+          ]
+        },
+        {
+          "heading": "Why an MCP App may not appear in Copilot",
+          "source": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app",
+          "paragraphs": [
+            "First identify the product surface: this announcement is about the GitHub Copilot app. Check that the experimental feature is enabled, that the server is connected and that authentication has completed. Then verify that the specific operation, not merely the server, offers a compatible view. An ordinary text result can be expected behavior.",
+            "If the view still does not appear, test an example server that GitHub documents, using a safe test account. Compare the same operation as a conventional tool response. For custom integrations, inspect resource discovery, tool-to-resource linkage and host compatibility; review the extension documentation and your own server logs before attributing the failure to Copilot. Do not bypass organization controls to make a demonstration work."
+          ]
+        },
+        {
+          "heading": "Should teams build a Copilot MCP App now?",
+          "source": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/interactive-mcp-apps-now-in-the-github-copilot-app/4582202",
+          "paragraphs": [
+            "The strongest initial candidates are repeatable workflows with several related data fields, a visualization or a human review step. Microsoft demonstrates both custom views and generated dashboard experiences, suggesting that a developer can choose between manually authored interfaces and higher-level frameworks. That does not remove the need to validate output, data access and dependency behavior.",
+            "For a first deployment, choose one low-risk operation, define success criteria, implement a text fallback and document the expected permission boundary. Compare its results against existing tools rather than replacing them wholesale. If the workflow is already quick and accurate through text, the rational decision may be not to build an app. If the team's broader objective is choosing a coding assistant, SXF's alternatives guide compares that separate decision."
+          ],
+          "inline_links": [
+            {
+              "text": "SXF's alternatives guide",
+              "url": "/guides/github-copilot-alternatives/"
+            }
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "Model Context Protocol explained",
+          "url": "/guides/model-context-protocol-mcp/",
+          "description": "The underlying protocol, discovery, authorization and security architecture."
+        },
+        {
+          "title": "GitHub Copilot programmatic tool calling",
+          "url": "/signals/github-copilot-programmatic-tool-calling/",
+          "description": "A separate tool-orchestration improvement rather than a UI extension."
+        },
+        {
+          "title": "GitHub Copilot alternatives",
+          "url": "/guides/github-copilot-alternatives/",
+          "description": "A broader comparison of coding assistant workflows and controls."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm that you are using the GitHub Copilot app and the preview is enabled.",
+        "Connect a server offering a compatible UI-enabled operation.",
+        "Begin with read-only data or a disposable repository.",
+        "Verify the displayed data against the source system.",
+        "Keep a text fallback and review accessibility and permission boundaries.",
+        "Measure decision accuracy and time before expanding deployment."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / WORKFLOW COMPARISON",
+        "source": "https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/overview.md",
+        "heading": "GitHub Copilot MCP Apps vs ordinary MCP tool responses",
+        "columns": [
+          "Workflow",
+          "Ordinary MCP tool",
+          "MCP App view",
+          "Decision check"
+        ],
+        "rows": [
+          [
+            "Simple lookup",
+            "Text or structured result",
+            "Optional view",
+            "Prefer text if sufficient"
+          ],
+          [
+            "Latency investigation",
+            "Summarized metrics",
+            "Explore chart",
+            "Verify units and time window"
+          ],
+          [
+            "Architecture review",
+            "Dependency list or link",
+            "Interactive diagram",
+            "Compare edges with actual code"
+          ],
+          [
+            "Pull request preparation",
+            "Tool arguments and result",
+            "Editable form",
+            "Verify repository and branches"
+          ],
+          [
+            "Host without UI support",
+            "Normal text result",
+            "Unavailable",
+            "Preserve text fallback"
+          ],
+          [
+            "Security boundary",
+            "Server authorization",
+            "Same authorization plus UI isolation",
+            "Review permissions and network policy"
+          ]
+        ],
+        "intro": "SXF compares the representation and decision workflow, not model intelligence or measured performance. Interactive presentation does not grant additional permission.",
+        "note": "Examples reflect GitHub's announcement and documentation; the decision checks are SXF recommendations. Individual server and host capabilities may differ.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "GitHub Copilot MCP Apps FAQ",
+      "faq": [
+        {
+          "question": "What are MCP Apps in GitHub Copilot?",
+          "answer": "They are interactive interfaces supplied by compatible MCP servers and displayed within the GitHub Copilot app. GitHub introduced host support in public preview on December 16, 2026."
+        },
+        {
+          "question": "How do I enable MCP Apps in GitHub Copilot?",
+          "answer": "Connect a compatible MCP server through Customize and MCP, ensure the MCP Apps experimental setting is enabled, and invoke a tool that provides a view."
+        },
+        {
+          "question": "Why is an MCP App not showing?",
+          "answer": "Verify the Copilot surface, experimental setting, server connection, authentication and whether the particular tool offers a compatible interface. Many tools provide text only."
+        },
+        {
+          "question": "Are MCP Apps the same as ordinary MCP tools?",
+          "answer": "No. MCP Apps are an optional UI extension. Ordinary MCP tools can return text or structured data without an interactive interface."
+        },
+        {
+          "question": "Does the preview work in every Copilot IDE?",
+          "answer": "The December 16 announcement concerns the GitHub Copilot app. Verify support for other clients separately."
+        },
+        {
+          "question": "Can I disable MCP Apps?",
+          "answer": "Yes. GitHub documents the Experimental settings switch under Sessions; disable it and restart the app."
+        },
+        {
+          "question": "Are MCP Apps automatically safe or free?",
+          "answer": "No universal security or cost conclusion follows from the feature. Review server access, subscription terms, external services and organizational policies."
+        }
+      ],
+      "hero_image": {
+        "path": "/assets/signals/github-copilot-mcp-apps.svg",
+        "alt": "SXF diagram contrasting ordinary text MCP tool results with a sandboxed interactive Copilot MCP App view, both using the same server authorization boundary.",
+        "caption": "Original SXF conceptual diagram: UI presentation changes, while tool authorization and independent verification remain necessary."
+      }
     }
   }
 }
