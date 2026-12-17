@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FRAGMENT=ROOT/"data/provider-page-content/cohere-seo.html"
 URL="https://sxf.si/providers/cohere/"
 TITLE="Cohere AI Models (2026): Command, Embed, Rerank & Pricing | SXF"
-DESCRIPTION="Compare 10 Cohere AI models: Command A+, Embed 5 Pro/Fast, Rerank 4, Parse 5 and North. Explore pricing units, API examples, model specs and RAG workflows."
+DESCRIPTION="Compare 11 Cohere AI models, including Command A+, Embed 5, Rerank 4, Parse 5.1 and North. Explore pricing, API examples, specs and RAG workflows."
 FAMILIES={
     "command-a-plus-05-2026":("Command","Enterprise chat, reasoning and agents","Text"),
     "command-a-reasoning-08-2025":("Command","Long-context reasoning and agents","Text"),
@@ -18,6 +18,7 @@ FAMILIES={
     "rerank-v4.0-pro":("Rerank","Higher-quality document reranking","Ranked items"),
     "rerank-v4.0-fast":("Rerank","Lower-latency document reranking","Ranked items"),
     "parse-v5.0":("Parse","Document extraction and layout","Structured text"),
+    "parse-v5.1":("Parse","Page-image extraction and layout","Structured text"),
     "north-mini-code-1-0":("North","Coding agents and repo analysis","Text"),
     "north-small-translate-1-0":("North","Multilingual translation","Text"),
 }
@@ -27,12 +28,14 @@ SOURCES=[
 "https://docs.cohere.com/docs/cohere-embed",
 "https://docs.cohere.com/docs/rerank",
 "https://docs.cohere.com/docs/parse",
+"https://docs.cohere.com/changelog/parse-v5-1",
+"https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
 "https://cohere.com/pricing",
 "https://docs.cohere.com/docs/model-vault/standard/pricing",
 "https://docs.cohere.com/v2/docs/rag-complete-example",
 ]
 FAQ=[
-("What AI models does Cohere offer?","Cohere offers Command models for generation and agents, Embed for vector search, Rerank for ordering search results, Parse for document extraction, and North models for specialized coding and translation tasks. This SXF directory tracks 10 Cohere model pages as of October 2026."),
+("What AI models does Cohere offer?","Cohere offers Command models for generation and agents, Embed for vector search, Rerank for ordering search results, Parse for document extraction, and North models for specialized coding and translation tasks. This SXF directory tracks 11 Cohere model pages as of December 2026."),
 ("Which Cohere model should I use for a chatbot?","Use a Command chat model such as Command A+ if it meets your language, tool, latency and deployment requirements. Embed and Rerank serve supporting retrieval tasks rather than replacing the answer-generation model."),
 ("What is the difference between Cohere Embed and Rerank?","Embed creates vectors so a search system can retrieve semantically similar items. Rerank takes a query and an existing set of candidate documents and orders those candidates by relevance. They are often used together."),
 ("What is Cohere Command A+?","Command A+ is a Cohere multimodal enterprise chat and agent model. The official model card lists 128K context, 64K maximum output, tool use, multilingual support, citations and structured outputs. Its API ID is command-a-plus-05-2026."),
@@ -40,7 +43,7 @@ FAQ=[
 ("How does Cohere Rerank pricing work?","Hosted reranking is measured in search units: one query with up to 100 ranked documents is one search, while long documents may be split into additional chunks. The exact current per-search price depends on the plan; Model Vault uses a separate per-instance rate."),
 ("How much does Cohere Model Vault cost?","Published examples include $3 per hour for Embed 5 Pro Small, $5 per hour for Rerank 4 Pro Medium and $4 per hour for Parse 5 Medium, per dedicated instance. These are not per-token API rates; confirm current commitment and region terms."),
 ("Which model is better, Embed 5 Pro or Embed 5 Fast?","Cohere positions Embed 5 Pro for retrieval quality and Embed 5 Fast for lower latency and higher throughput. Cohere documents a shared embedding space between Pro and Fast. The best choice depends on your evaluation set and operating requirements."),
-("When should I use Cohere Parse 5?","Use Parse 5 to extract text, tables, forms and layout information from PDFs, slides and images before indexing enterprise documents. It produces document representations and does not replace a chat model or vector search system."),
+("When should I use Cohere Parse 5?","Use Parse 5.1 to extract text, tables, forms and layout information from page images before indexing enterprise documents. Render PDFs and slides to images before uploading them to the Cohere Parse API."),
 ("Can I use Cohere models with Python?","Yes. Install the cohere package, authenticate with an API key and use cohere.ClientV2 with the Chat, Embed, Rerank or Parse endpoints. Models and supported API features can differ by endpoint and deployment."),
 ("Can Cohere models run privately?","Cohere offers dedicated Model Vault and private deployment options for supported models. Availability, capacity, terms and whether open weights can be self-hosted must be verified for the specific model and deployment region."),
 ]
@@ -71,7 +74,7 @@ def enrich_cohere_provider(page, models):
     graph=[
         {"@type":"CollectionPage","@id":URL+"#webpage","url":URL,"name":TITLE,"description":DESCRIPTION,"inLanguage":"en","isPartOf":{"@id":"https://sxf.si/#website"},"about":{"@type":"Organization","name":"Cohere","url":"https://cohere.com/"},"breadcrumb":{"@id":URL+"#breadcrumb"},"mainEntity":{"@id":URL+"#model-list"}},
         {"@type":"ItemList","@id":URL+"#model-list","name":"Cohere AI models tracked by SXF","numberOfItems":len(models),"itemListElement":[{"@type":"ListItem","position":i+1,"name":m["model"],"url":"https://sxf.si"+m["sxf_url"]} for i,m in enumerate(models)]},
-        {"@type":"TechArticle","@id":URL+"#guide","headline":"Cohere AI Models: Command, Embed, Rerank, Parse and North","url":URL,"mainEntityOfPage":{"@id":URL+"#webpage"},"description":DESCRIPTION,"dateModified":"2026-10-15","author":{"@type":"Organization","name":"SXF / AI","url":"https://sxf.si/"},"citation":SOURCES,"inLanguage":"en"},
+        {"@type":"TechArticle","@id":URL+"#guide","headline":"Cohere AI Models: Command, Embed, Rerank, Parse and North","url":URL,"mainEntityOfPage":{"@id":URL+"#webpage"},"description":DESCRIPTION,"dateModified":"2026-12-17","author":{"@type":"Organization","name":"SXF / AI","url":"https://sxf.si/"},"citation":SOURCES,"inLanguage":"en"},
         breadcrumb,
         {"@type":"FAQPage","@id":URL+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
     ]

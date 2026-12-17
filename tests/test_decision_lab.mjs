@@ -792,6 +792,34 @@ for (const [id, rate] of [["gpt-6-astra",25], ["gpt-6-sol",5], ["gpt-6.1-sol",5]
   }
 }
 assert.equal(promotedQuote("gemini-4-argon").ok, false);
+const parse50 = suite.byId.get("parse-v5.0");
+const pages = input({date: "2026-12-17", input: 0, output: 0, dimension: "billed_pages", units: 2000});
+near(quote(parse50, pages, "2026-12-17").total, 3);
+assert.equal(quote(parse50, {...pages, date: "2026-12-16"}, "2026-12-17").ok, false);
+assert.equal(lifecycle(parse50, "2027-02-14").status, "current");
+assert.equal(lifecycle(parse50, "2027-02-15").status, "shutdown");
+assert.match(quote(parse50, {...pages, date: "2027-02-15"}, "2027-02-15").message, /endpoint is no longer available/);
+const parseRequirements = {...base, budget: null, meter: "pages", required: ["ocr"], outputMedia: ["text"], workload: pages};
+const imageParse = discovery(suite, {...parseRequirements, inputMedia: ["image"]}, pages.date);
+assert.ok(imageParse.eligible.some(row => row.model.model_id === "parse-v5.0"));
+const pdfParse = discovery(suite, {...parseRequirements, inputMedia: ["PDF"]}, pages.date);
+assert.ok(!pdfParse.eligible.some(row => row.model.model_id === "parse-v5.0"));
+const parse51 = suite.byId.get("parse-v5.1");
+const parse51Workload = {...pages, dimension: "page"};
+near(quote(parse51, parse51Workload, pages.date).total, 2);
+assert.equal(quote(parse51, {...parse51Workload, date: "2026-12-15"}, pages.date).ok, false);
+const parse51Requirements = {...parseRequirements, workload: parse51Workload};
+assert.ok(discovery(suite, {...parse51Requirements, inputMedia: ["image"]}, pages.date)
+  .eligible.some(row => row.model.model_id === "parse-v5.1"));
+assert.ok(!discovery(suite, {...parse51Requirements, inputMedia: ["PDF"]}, pages.date)
+  .eligible.some(row => row.model.model_id === "parse-v5.1"));
+const live1 = suite.byId.get("gemini-live-1");
+const liveWorkload = input({date: pages.date, input: 0, output: 0, dimension: "audio_output", units: 1000});
+near(quote(live1, liveWorkload, pages.date).total, .012);
+assert.equal(quote(live1, {...liveWorkload, dimension: "audio_minutes"}, pages.date).ok, false);
+assert.equal(quote(suite.byId.get("gemini-live-duplex-1"), liveWorkload, pages.date).ok, false);
+assert.equal(suite.byId.has("dreamina-seedance-2-6-261215"), false);
+assert.equal(suite.byId.has("dreamina-seedance-2-6-flash-261215"), false);
 near(promotedQuote("gemini-4-carbon").total, .006);
 assert.equal(promotedQuote("gemini-4-carbon", {cached: 50}).ok, false);
 near(promotedQuote("gemini-4-neon").total, .0045);

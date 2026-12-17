@@ -1063,7 +1063,7 @@
       "version": null,
       "display_name": "Parse 5",
       "predecessor": null,
-      "successor": null,
+      "successor": "parse-v5.1",
       "renamed_from": [],
       "lifecycle_status": "current",
       "identity_sources": [
@@ -2404,6 +2404,60 @@
       "lifecycle_status": "current",
       "identity_sources": [
         "https://docs.z.ai/guides/llm/glm-5.4.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-live-1",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-live-1"
+      ],
+      "aliases": [],
+      "family": "Gemini Live",
+      "version": null,
+      "display_name": "Gemini Live 1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-live-1.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-live-duplex-1",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-live-duplex-1"
+      ],
+      "aliases": [],
+      "family": "Gemini Live",
+      "version": null,
+      "display_name": "Gemini Live Duplex 1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
+      ]
+    },
+    {
+      "canonical_model_id": "parse-v5.1",
+      "provider": "Cohere",
+      "provider_native_ids": [
+        "parse-v5.1"
+      ],
+      "aliases": [],
+      "family": "Parse 5",
+      "version": null,
+      "display_name": "Parse 5.1",
+      "predecessor": "parse-v5.0",
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.cohere.com/docs/parse"
       ]
     }
   ],

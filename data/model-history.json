@@ -2490,9 +2490,9 @@
       }
     },
     "parse-v5.0": {
-      "last_event_verified_at": "2026-10-07",
-      "last_event_id": "evt_be53ceaef62b7befbf35",
-      "snapshot_hash": "9793a26b1b8733bd17b8422105614f8549631b53bef30a9b0ac832e642aeef3e",
+      "last_event_verified_at": "2026-12-17",
+      "last_event_id": "evt_18e76a68b40d8bef3d79",
+      "snapshot_hash": "c3f0675cd0a5840243b8b2d0c9a9b2c2e1bac8e7a800a744d06b7c02cbf23227",
       "snapshot": {
         "provider": "Cohere",
         "family": "Parse 5",
@@ -2503,9 +2503,7 @@
         "reasoning": null,
         "modalities": {
           "input": [
-            "image",
-            "PDF",
-            "PPT"
+            "image"
           ],
           "output": [
             "text"
@@ -6033,6 +6031,108 @@
           ]
         },
         "pricing": {}
+      }
+    },
+    "gemini-live-1": {
+      "last_event_verified_at": "2026-12-17",
+      "last_event_id": "evt_fd90f2cdb9d16e1ddcf1",
+      "snapshot_hash": "77897ce2106b8fb316a7b3ab9db6eff3264cb661adc8bf6a3dc6689f46106b2b",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Live",
+        "model": "Gemini Live 1",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "minimal"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-live-duplex-1": {
+      "last_event_verified_at": "2026-12-17",
+      "last_event_id": "evt_b87297ad2bb69b801383",
+      "snapshot_hash": "52b4cb327ab1f886c48918ef87595a48037e575b826ad69dee735a2403fc40f0",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Live",
+        "model": "Gemini Live Duplex 1",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "parse-v5.1": {
+      "last_event_verified_at": "2026-12-17",
+      "last_event_id": "evt_158d8f9cdcf27eb5861d",
+      "snapshot_hash": "d2784bedf096ced861ae0f030c501c73246e0644bbd2e955a5eb3f1672b134e4",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Parse 5",
+        "model": "Parse 5.1",
+        "context_window": 8192,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-16",
+              "end": null,
+              "rates": {
+                "page": 0.001
+              }
+            }
+          ]
+        }
       }
     }
   },
@@ -15797,7 +15897,188 @@
       },
       "event_id": "evt_924334ee85c83a68d76a",
       "event_hash": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
+    },
+    {
+      "sequence": 170,
+      "type": "model_changed",
+      "model_id": "parse-v5.0",
+      "verified_at": "2026-12-17",
+      "previous_event_hash": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1",
+      "changes": [
+        {
+          "field": "modalities",
+          "change_type": "modality_change",
+          "before": {
+            "input": [
+              "image",
+              "PDF",
+              "PPT"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "after": {
+            "input": [
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "source_url": "https://docs.cohere.com/v2/reference/parse"
+        }
+      ],
+      "event_id": "evt_18e76a68b40d8bef3d79",
+      "event_hash": "18e76a68b40d8bef3d795c95aac8b3fac44c19c276c4c7bb64515d1ae4246846"
+    },
+    {
+      "sequence": 171,
+      "type": "model_added",
+      "model_id": "gemini-live-1",
+      "verified_at": "2026-12-17",
+      "previous_event_hash": "18e76a68b40d8bef3d795c95aac8b3fac44c19c276c4c7bb64515d1ae4246846",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Live",
+        "model": "Gemini Live 1",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "minimal"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-1"
+      },
+      "event_id": "evt_fd90f2cdb9d16e1ddcf1",
+      "event_hash": "fd90f2cdb9d16e1ddcf19b77106cc07c7675647ea81776818148254bdb5e0e38"
+    },
+    {
+      "sequence": 172,
+      "type": "model_added",
+      "model_id": "gemini-live-duplex-1",
+      "verified_at": "2026-12-17",
+      "previous_event_hash": "fd90f2cdb9d16e1ddcf19b77106cc07c7675647ea81776818148254bdb5e0e38",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Live",
+        "model": "Gemini Live Duplex 1",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+      },
+      "event_id": "evt_b87297ad2bb69b801383",
+      "event_hash": "b87297ad2bb69b801383c3057a060fb0dc7f3e9d5f602f4d51a58c1fa614407c"
+    },
+    {
+      "sequence": 173,
+      "type": "model_added",
+      "model_id": "parse-v5.1",
+      "verified_at": "2026-12-17",
+      "previous_event_hash": "b87297ad2bb69b801383c3057a060fb0dc7f3e9d5f602f4d51a58c1fa614407c",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Parse 5",
+        "model": "Parse 5.1",
+        "context_window": 8192,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-16",
+              "end": null,
+              "rates": {
+                "page": 0.001
+              }
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.cohere.com/docs/parse",
+        "family": "https://docs.cohere.com/docs/parse",
+        "model": "https://docs.cohere.com/docs/parse",
+        "context_window": "https://docs.cohere.com/docs/parse",
+        "max_output": "https://docs.cohere.com/docs/parse",
+        "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
+        "reasoning": "https://docs.cohere.com/docs/parse",
+        "modalities": "https://docs.cohere.com/v2/reference/parse",
+        "pricing": "https://docs.cohere.com/changelog/parse-v5-1"
+      },
+      "event_id": "evt_158d8f9cdcf27eb5861d",
+      "event_hash": "158d8f9cdcf27eb5861d1500aab2b01cc7f2b8d7580db25b379d5d708e5c3b16"
     }
   ],
-  "chain_head": "924334ee85c83a68d76a3b8cebb3c4166a81933fb1d77319f23840fce644e7f1"
+  "chain_head": "158d8f9cdcf27eb5861d1500aab2b01cc7f2b8d7580db25b379d5d708e5c3b16"
 }

@@ -194,6 +194,21 @@ class Test(unittest.TestCase):
             with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text],tables=[bad]))
         bad=copy.deepcopy(table);bad[1][2]="720p"
         with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text],tables=[bad]))
+        split=[
+            ["Model", "Online inference", "Online inference", "Online inference", "Online inference",
+             "[unavailable cell]", "[unavailable cell]", "[unavailable cell]", "Offline inference"],
+            ["", "480p", "720p", "1080p", "4K", ""],
+            ["dreamina-seedance-2-0-260128", "$7.0", "$7.0", "$7.7", "$4.0", "Not supported"],
+        ]
+        self.assertEqual(byteplus_card(SimpleNamespace(text=[text],tables=[split]))["dreamina-seedance-2-0-260128"],row)
+        split[2][2]="$7.1"
+        distinct=byteplus_card(SimpleNamespace(text=[text],tables=[split]))["dreamina-seedance-2-0-260128"]
+        self.assertEqual(distinct["fields"]["resolution_rate_sets"], [
+            {"480p":Decimal("7.0"), "720p":Decimal("7.1"), "1080p":Decimal("7.7"), "4K":Decimal("4.0")}
+        ])
+        self.assertEqual(distinct["status"],"conditional_rates_review_required")
+        split[1][1:3]=["720p","480p"]
+        with self.assertRaises(ValueError):byteplus_card(SimpleNamespace(text=[text],tables=[split]))
     def test_alibaba_transient_recovery(self):
         from verify_official_remaining_prices import fetch_with_recovery,ALIBABA_FALLBACK
         from urllib.error import HTTPError

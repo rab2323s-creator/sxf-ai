@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURED_RESEARCH_ROUTES = (
+    "/research/invoice-ocr-benchmark/",
     "/research/voice-agent-benchmark-analysis/",
     "/research/gemini-transcribe-benchmark/",
     "/research/speech-to-text-benchmark/",

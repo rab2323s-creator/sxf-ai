@@ -1,5 +1,122 @@
 {
   "schema_version": "1.0",
   "policy": "Candidates never publish directly; approval produces a canonical source patch that must pass normal catalog validation.",
-  "candidates": []
+  "candidates": [
+    {
+      "candidate_id": "cand_dreamina_seedance_2_6_261215",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "ByteDance",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "dreamina-seedance-2-6-261215",
+        "display_name": "Seedance 2.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "dreamina-seedance-2-6-261215"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "scope": "BytePlus ModelArk online inference USD per million metered service tokens",
+            "without_video_input": {
+              "720p": 11.3,
+              "1080p": 12.4,
+              "4K": 5
+            },
+            "with_video_input": {
+              "720p": 6.8,
+              "1080p": 7.4,
+              "4K": 3.1
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "The official ModelArk pricing table confirms this exact ID and conditional resolution rates. A model card confirming its capabilities and availability scope could not be verified."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "candidate_id": "cand_dreamina_seedance_2_6_flash_261215",
+      "detected_at": "2026-12-17T14:32:01Z",
+      "provider": "ByteDance",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "dreamina-seedance-2-6-flash-261215",
+        "display_name": "Seedance 2.6 Flash"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": null,
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "dreamina-seedance-2-6-flash-261215"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "scope": "BytePlus ModelArk online inference USD per million metered service tokens",
+            "without_video_input": {
+              "720p": 4.5,
+              "1080p": 4
+            },
+            "with_video_input": {
+              "720p": 2.7,
+              "1080p": 2.4
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.byteplus.com/en/docs/modelark/model-pricing?redirect=1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-17T14:32:01Z"
+        }
+      ],
+      "validation": {
+        "status": "pending",
+        "errors": [],
+        "warnings": [
+          "The official ModelArk pricing table confirms this exact ID and conditional resolution rates. A model card confirming its capabilities and availability scope could not be verified."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null
+      }
+    }
+  ]
 }

@@ -10,10 +10,10 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 131,
-    "fresh": 89,
+    "total": 134,
+    "fresh": 93,
     "due": 0,
-    "overdue": 42,
+    "overdue": 41,
     "critical": 0,
     "high": 35
   },
@@ -652,7 +652,8 @@
       ],
       "source_urls": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ]
     },
     {
@@ -1006,33 +1007,6 @@
       ]
     },
     {
-      "model_id": "parse-v5.0",
-      "provider": "Cohere",
-      "model": "Parse 5",
-      "lifecycle_status": "current",
-      "pricing_status": "not-published",
-      "verified_at": "2026-10-07",
-      "age_days": 71,
-      "policy": "current_other",
-      "review_interval_days": 45,
-      "due_at": "2026-11-21",
-      "status": "overdue",
-      "priority": "medium",
-      "overdue_days": 26,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://docs.cohere.com/changelog/parse",
-        "https://docs.cohere.com/docs/model-vault/standard/pricing",
-        "https://docs.cohere.com/docs/parse",
-        "https://docs.cohere.com/v2/reference/parse"
-      ]
-    },
-    {
       "model_id": "gemma-4-31b-it",
       "provider": "Google",
       "model": "Gemma 4 31B IT",
@@ -1159,7 +1133,8 @@
       ],
       "source_urls": [
         "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://aistudio.google.com/docs/deprecations#live-api-models"
       ]
     },
     {
@@ -2959,6 +2934,84 @@
       ]
     },
     {
+      "model_id": "parse-v5.0",
+      "provider": "Cohere",
+      "model": "Parse 5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-17",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-16",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "https://docs.cohere.com/docs/parse",
+        "https://docs.cohere.com/v2/reference/parse"
+      ]
+    },
+    {
+      "model_id": "parse-v5.1",
+      "provider": "Cohere",
+      "model": "Parse 5.1",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-17",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-16",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/changelog/parse-v5-1",
+        "https://docs.cohere.com/docs/parse",
+        "https://docs.cohere.com/v2/reference/parse"
+      ]
+    },
+    {
+      "model_id": "gemini-live-1",
+      "provider": "Google",
+      "model": "Gemini Live 1",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-17",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-16",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/changelog#12-16-2026",
+        "https://aistudio.google.com/docs/models/gemini-live-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-live-1"
+      ]
+    },
+    {
       "model_id": "kling-3.0",
       "provider": "Kling AI",
       "model": "Kling VIDEO 3.0",
@@ -3032,6 +3085,32 @@
       "source_urls": [
         "https://docs.mistral.ai/inference/pricing",
         "https://docs.mistral.ai/models/shieldstral-1-0"
+      ]
+    },
+    {
+      "model_id": "gemini-live-duplex-1",
+      "provider": "Google",
+      "model": "Gemini Live Duplex 1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-17",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-24",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/changelog#12-16-2026",
+        "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
       ]
     },
     {
@@ -3322,11 +3401,11 @@
       "model": "Gemini 4 Argon",
       "lifecycle_status": "deprecated",
       "pricing_status": "official-paid",
-      "verified_at": "2026-12-15",
-      "age_days": 2,
+      "verified_at": "2026-12-17",
+      "age_days": 0,
       "policy": "deprecated",
       "review_interval_days": 180,
-      "due_at": "2027-06-13",
+      "due_at": "2027-06-15",
       "status": "fresh",
       "priority": "low",
       "overdue_days": 0,
@@ -3337,6 +3416,7 @@
         "lifecycle"
       ],
       "source_urls": [
+        "https://aistudio.google.com/docs/deprecations#gemini-4-deprecated-models",
         "https://aistudio.google.com/docs/models/gemini-4-argon.md",
         "https://aistudio.google.com/docs/pricing#gemini-4-argon"
       ]

@@ -474,9 +474,7 @@
       "reasoning": null,
       "modalities": {
         "input": [
-          "image",
-          "PDF",
-          "PPT"
+          "image"
         ],
         "output": [
           "text"
@@ -489,6 +487,8 @@
         "https://docs.cohere.com/docs/parse",
         "https://docs.cohere.com/v2/reference/parse",
         "https://docs.cohere.com/changelog/parse",
+        "https://docs.cohere.com/changelog/parse-v5-1",
+        "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
         "https://docs.cohere.com/docs/model-vault/standard/pricing",
         "https://docs.cohere.com/v2/changelog",
         "https://docs.cohere.com/docs/models",
@@ -496,12 +496,14 @@
       ],
       "notes": [
         "Released August 27, 2026.",
-        "The API reports billed pages, but no public numeric PAYG per-page rate was verified; Model Vault instance pricing is not reused.",
+        "Cohere documents $1.50 per 1,000 pages for Parse 5.0 on its API. The initial effective date is unconfirmed.",
+        "The Cohere Parse API accepts images via image_url or a Base64 data URI. For PDF or PPT documents, submit rendered page images.",
+        "The Cohere API returns a deprecation notice from December 16, 2026 and lists February 15, 2027 for deprecation. Requests continue until that date. Cohere recommends parse-v5.1. Foundry, SageMaker and Model Vault have deployment-specific terms.",
         "Parse 5 produces structured page content, tables and location metadata; API billed pages are distinct from managed instance-hour charges."
       ],
       "pricing": {},
       "provenance": {
-        "verified_at": "2026-10-07",
+        "verified_at": "2026-12-17",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://docs.cohere.com/docs/parse",
@@ -509,14 +511,14 @@
           "max_output": "https://docs.cohere.com/v2/reference/parse",
           "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
           "reasoning": "https://docs.cohere.com/docs/parse",
-          "modalities": "https://docs.cohere.com/docs/parse",
-          "pricing": "https://docs.cohere.com/docs/model-vault/standard/pricing",
+          "modalities": "https://docs.cohere.com/v2/reference/parse",
+          "pricing": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "access": "https://docs.cohere.com/v2/reference/parse",
-          "lifecycle": "https://docs.cohere.com/changelog/parse",
+          "lifecycle": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
           "capabilities": "https://docs.cohere.com/docs/parse"
         }
       },
-      "pricing_status": "not-published",
+      "pricing_status": "official-paid",
       "calculator_eligible": false,
       "access": {
         "official_api": true,
@@ -537,6 +539,20 @@
           "page"
         ],
         "display_unit": "per page"
+      },
+      "media_billing": {
+        "observed_at": "2026-12-17",
+        "source_url": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50",
+        "dimensions": [
+          {
+            "id": "billed_pages",
+            "label": "Cohere API billed pages",
+            "unit": "pages",
+            "quantity": 1000,
+            "rate": 1.5,
+            "discrete": true
+          }
+        ]
       }
     },
     {
@@ -762,6 +778,85 @@
           "search_unit"
         ],
         "display_unit": "per search unit"
+      }
+    },
+    {
+      "model_id": "parse-v5.1",
+      "model": "Parse 5.1",
+      "family": "Parse 5",
+      "sxf_url": "/models/parse-v5-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Cohere document parser producing structured Markdown from page images.",
+      "released_at": "2026-12-16",
+      "notes": [
+        "Official Cohere API price is $1.00 per 1,000 billed pages. Model Vault and marketplace terms are separate.",
+        "PDF and PPT inputs require preprocessing to supported page images for the documented Parse endpoint."
+      ],
+      "context_window": 8192,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "capabilities": [
+        "ocr",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "pages",
+        "quantity": 1,
+        "dimensions": [
+          "page"
+        ],
+        "display_unit": "per billed page"
+      },
+      "calculator_eligible": false,
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-16",
+            "end": null,
+            "rates": {
+              "page": 0.001
+            }
+          }
+        ]
+      },
+      "official_sources": [
+        "https://docs.cohere.com/docs/parse",
+        "https://docs.cohere.com/changelog/parse-v5-1",
+        "https://docs.cohere.com/v2/reference/parse"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-17",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.cohere.com/v2/reference/parse",
+          "capabilities": "https://docs.cohere.com/docs/parse",
+          "context_window": "https://docs.cohere.com/docs/parse",
+          "knowledge_cutoff": "https://docs.cohere.com/docs/parse",
+          "lifecycle": "https://docs.cohere.com/changelog/parse-v5-1",
+          "max_output": "https://docs.cohere.com/docs/parse",
+          "modalities": "https://docs.cohere.com/v2/reference/parse",
+          "model_identity": "https://docs.cohere.com/docs/parse",
+          "pricing": "https://docs.cohere.com/changelog/parse-v5-1",
+          "reasoning": "https://docs.cohere.com/docs/parse"
+        }
       }
     }
   ]

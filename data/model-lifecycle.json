@@ -46,8 +46,8 @@
       "kind": "redirected",
       "target_id": "gemini-4-carbon",
       "effective_at": "2026-12-15",
-      "verified_at": "2026-12-15",
-      "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
+      "verified_at": "2026-12-17",
+      "source_url": "https://aistudio.google.com/docs/deprecations#gemini-4-deprecated-models"
     },
     {
       "model_id": "qwen3-coder-next",
@@ -56,6 +56,30 @@
       "effective_at": "2026-10-10",
       "verified_at": "2026-12-15",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation#retired-models"
+    },
+    {
+      "model_id": "parse-v5.0",
+      "kind": "announced-shutdown",
+      "target_id": "parse-v5.1",
+      "effective_at": "2027-02-15",
+      "verified_at": "2026-12-17",
+      "source_url": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50"
+    },
+    {
+      "model_id": "gemini-3.8-live",
+      "kind": "successor",
+      "target_id": "gemini-live-1",
+      "effective_at": null,
+      "verified_at": "2026-12-17",
+      "source_url": "https://aistudio.google.com/docs/deprecations#live-api-models"
+    },
+    {
+      "model_id": "gemini-3.8-live-extended-thinking",
+      "kind": "successor",
+      "target_id": "gemini-live-1",
+      "effective_at": null,
+      "verified_at": "2026-12-17",
+      "source_url": "https://aistudio.google.com/docs/deprecations#live-api-models"
     }
   ]
 }
