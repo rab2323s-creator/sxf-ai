@@ -1,0 +1,541 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07090d"><title>Invoice OCR Accuracy Benchmark: Tesseract vs EasyOCR vs PaddleOCR | SXF</title><meta name="description" content="1,308 OCR evaluations of Tesseract, EasyOCR and PaddleOCR reveal 100× amount errors that pass consensus and arithmetic checks. Explore the data and code."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Rabeh Abou Ghazy &amp; SXF / AI Research Team"><meta name="citation_title" content="Invoice OCR Accuracy Benchmark: When Three Engines Agree on the Wrong Amount"><meta name="citation_author" content="Rabeh Abou Ghazy"><meta name="citation_author" content="SXF / AI Research Team"><meta name="citation_publication_date" content="2026/12/17"><meta name="citation_pdf_url" content="https://sxf.si/research/invoice-ocr-benchmark/moneytrace-research.pdf"><meta name="citation_public_url" content="https://sxf.si/research/invoice-ocr-benchmark/"><meta name="citation_technical_report_institution" content="SXF / AI Research"><meta name="DC.identifier" content="https://sxf.si/research/invoice-ocr-benchmark/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Invoice OCR Accuracy Benchmark: Tesseract vs EasyOCR vs PaddleOCR"><meta name="twitter:description" content="1,308 OCR evaluations of Tesseract, EasyOCR and PaddleOCR reveal 100× amount errors that pass consensus and arithmetic checks. Explore the data and code."><meta name="twitter:image" content="https://sxf.si/research/invoice-ocr-benchmark/images/cover.webp"><meta name="twitter:image:alt" content="Invoice total $466.08 misread as $46,608 in a controlled OCR experiment."><meta property="og:type" content="article"><meta property="og:site_name" content="SXF / AI"><meta property="og:title" content="Invoice OCR Accuracy Benchmark: Tesseract vs EasyOCR vs PaddleOCR"><meta property="og:description" content="1,308 OCR evaluations of Tesseract, EasyOCR and PaddleOCR reveal 100× amount errors that pass consensus and arithmetic checks. Explore the data and code."><meta property="og:url" content="https://sxf.si/research/invoice-ocr-benchmark/"><meta property="og:image" content="https://sxf.si/research/invoice-ocr-benchmark/images/cover.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Invoice total $466.08 misread as $46,608 in a controlled OCR experiment."><meta property="article:published_time" content="2026-12-17"><link rel="canonical" href="https://sxf.si/research/invoice-ocr-benchmark/"><link rel="alternate" hreflang="en" href="https://sxf.si/research/invoice-ocr-benchmark/"><link rel="alternate" hreflang="x-default" href="https://sxf.si/research/invoice-ocr-benchmark/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/intelligence.css"><link rel="stylesheet" href="research.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Article", "ScholarlyArticle"], "@id": "https://sxf.si/research/invoice-ocr-benchmark/#article", "headline": "Invoice OCR Accuracy Benchmark: When Three Engines Agree on the Wrong Amount", "description": "1,308 OCR evaluations of Tesseract, EasyOCR and PaddleOCR reveal 100× amount errors that pass consensus and arithmetic checks. Explore the data and code.", "abstract": "Optical character recognition (OCR) is often assessed by character error rate or exact field match. Neither metric, by itself, establishes that a financial automation system has assigned the correct monetary value. MoneyTrace examines a specific failure mode: shared decimal-point loss followed by permissive numeric cleanup and arithmetic validation. Across seven experimental stages, SXF / AI recorded 1,308 local CPU OCR evaluations using Tesseract, EasyOCR and PaddleOCR, including 60 repeated evaluations. The primary controlled experiment comprises 24 synthetic invoice families, five image conditions and nine parsing/validation policies (360 OCR calls). After fading all three monetary decimal points, all engines agreed on a wrong, arithmetically consistent total in 4 of 24 families (16.7%; descriptive family-bootstrap interval 4.2–33.3%). Every one of these four accepted totals was exactly 100 times the reference. Enumerating possible monetary scales and rejecting ambiguous totals prevented these acceptances, but also rejected all 24 clean, legitimate whole-dollar controls under unanimous agreement. On 100 previously unused receipts from the same SROIE test split, an adapted label-based extraction pipeline could score 81 references; all arithmetic policies abstained. Two unanimous literal values disagreed with the reference, and image review identified subtotal-versus-net-total and rounding semantics rather than demonstrated digit-recognition errors. Twenty selected synthetic images reproduced all 60 raw OCR texts and 540 policy values exactly. The evidence supports separating recognition, field semantics, arithmetic consistency and evidence of monetary scale before authorizing a financial action. This is a technical research report, not a peer-reviewed paper or a population estimate of OCR risk.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sxf.si/research/invoice-ocr-benchmark/"}, "url": "https://sxf.si/research/invoice-ocr-benchmark/", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en", "author": [{"@type": "Person", "name": "Rabeh Abou Ghazy", "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/", "sameAs": ["https://www.linkedin.com/in/rabeh-abou-ghazy/"]}, {"@type": "Organization", "name": "SXF / AI Research Team", "url": "https://sxf.si/research/"}], "publisher": {"@type": "Organization", "name": "SXF / AI", "url": "https://sxf.si/"}, "image": {"@type": "ImageObject", "url": "https://sxf.si/research/invoice-ocr-benchmark/images/cover.webp", "width": 1200, "height": 630}, "keywords": ["invoice OCR accuracy", "invoice OCR benchmark", "receipt OCR", "Tesseract", "EasyOCR", "PaddleOCR", "financial document AI", "decimal errors", "OCR validation"], "citation": ["https://arxiv.org/abs/2103.10213", "https://arxiv.org/abs/2302.05658", "https://arxiv.org/abs/2412.07626", "https://arxiv.org/abs/2511.14998"], "encoding": {"@type": "MediaObject", "contentUrl": "https://sxf.si/research/invoice-ocr-benchmark/moneytrace-research.pdf", "encodingFormat": "application/pdf"}, "isAccessibleForFree": true, "hasPart": {"@id": "https://sxf.si/research/invoice-ocr-benchmark/#dataset"}}, {"@type": "Dataset", "@id": "https://sxf.si/research/invoice-ocr-benchmark/#dataset", "name": "SXF MoneyTrace invoice OCR evaluation evidence v1.0", "description": "Controlled synthetic invoice OCR outputs, policy and gate results, receipt reference comparisons, protocols, repeatability results and original run code. Real receipt images and full transcripts are not redistributed.", "url": "https://sxf.si/research/invoice-ocr-benchmark/", "creator": [{"@type": "Person", "name": "Rabeh Abou Ghazy", "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/", "sameAs": ["https://www.linkedin.com/in/rabeh-abou-ghazy/"]}, {"@type": "Organization", "name": "SXF / AI Research Team", "url": "https://sxf.si/research/"}], "datePublished": "2026-12-17", "version": "1.0", "distribution": {"@type": "DataDownload", "contentUrl": "https://sxf.si/research/invoice-ocr-benchmark/data/moneytrace-evidence.zip", "encodingFormat": "application/zip"}, "isBasedOn": "https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE/tree/bffe40c26759f3376ec2b3ae9031dbba54cd587c", "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SXF / AI", "item": "https://sxf.si/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://sxf.si/research/"}, {"@type": "ListItem", "position": 3, "name": "Invoice OCR Accuracy Benchmark", "item": "https://sxf.si/research/invoice-ocr-benchmark/"}]}]}</script></head><body class="intel-page mt-page"><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a><nav class="top-nav" aria-label="Primary navigation"><a href="/models/">Models</a><a href="/compare/">Compare</a><a href="/topics/">Topics</a><a href="/tools/">Tools</a><a href="/research/" aria-current="page">Research</a><a href="/open-source/">Open Source</a><a href="/guides/">Guides</a><a href="/superintelligence/">Superintelligence</a><a href="/brief/">Brief</a><a href="/about/">About</a></nav><div class="header-status"><span class="pulse-dot"></span>LIVE</div></div></header><main class="shell mt-main"><article><nav class="mt-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research/">Research</a> / Invoice OCR Benchmark</nav><div class="mt-hero"><p class="mt-kicker">SXF / AI RESEARCH &nbsp;·&nbsp; MONEYTRACE &nbsp;·&nbsp; v1.0</p><h1>Invoice OCR Accuracy Benchmark: When Three Engines Agree on the Wrong Amount</h1><p class="mt-deck">A controlled study of correlated monetary recognition errors, scale ambiguity and financial validation with Tesseract, EasyOCR and PaddleOCR.</p><p class="mt-byline"><a href="https://www.linkedin.com/in/rabeh-abou-ghazy/" rel="author">Rabeh Abou Ghazy</a> &amp; <a href="/research/">SXF / AI Research Team</a> <span>Published <time datetime="2026-12-17">17 December 2026</time></span></p><div class="mt-stats"><div><b>1,308</b><span>OCR evaluations</span></div><div><b>24</b><span>primary invoice families</span></div><div><b>100×</b><span>observed error factor</span></div><div><b>60/60</b><span>repeat OCR texts matched</span></div></div><p class="mt-note">Technical research report · 130 real receipts across development and holdout · 60 repeat calls included · Not peer reviewed</p><div class="mt-actions"><a href="moneytrace-research.pdf">Download research PDF ↓</a><a href="data/moneytrace-evidence.zip">Download evidence &amp; code ↓</a><a href="https://github.com/rab2323s-creator/sxf-ai/tree/main/research/invoice-ocr-benchmark">GitHub repository ↗</a></div></div><div class="mt-layout"><nav class="mt-toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#key-findings">Key findings</a></li><li><a href="#1-why-invoice-ocr-accuracy-is-not-enough">1. Why invoice OCR accuracy is not enough</a></li><li><a href="#2-research-design-and-evaluation-corpus">2. Research design and evaluation corpus</a></li><li><a href="#3-recognition-baseline-tesseract-vs-easyocr-vs-paddleocr">3. Recognition baseline: Tesseract vs EasyOCR vs PaddleOCR</a></li><li><a href="#4-primary-result-consensus-and-arithmetic-both-fail">4. Primary result: consensus and arithmetic both fail</a></li><li><a href="#5-selective-prediction-accuracy-coverage-and-the-cost-of-ambiguity">5. Selective prediction: accuracy, coverage and the cost of ambiguity</a></li><li><a href="#6-real-world-receipt-evaluation-reference-fidelity-is-not-payable-field-fidelity">6. Real-world receipt evaluation: reference fidelity is not payable-field fidelity</a></li><li><a href="#7-reproducibility-and-audit">7. Reproducibility and audit</a></li><li><a href="#8-an-engineering-checklist-for-reliable-invoice-ocr">8. An engineering checklist for reliable invoice OCR</a></li><li><a href="#9-limitations-and-future-work">9. Limitations and future work</a></li><li><a href="#10-conclusion">10. Conclusion</a></li><li><a href="#references">References</a></li><li><a href="#cite-this-research">Cite this research</a></li></ol></nav><div class="mt-body"><h2 id="abstract">Abstract</h2>
+<p>Optical character recognition (OCR) is often assessed by character error rate or exact field match. Neither metric, by itself, establishes that a financial automation system has assigned the correct monetary value. MoneyTrace examines a specific failure mode: shared decimal-point loss followed by permissive numeric cleanup and arithmetic validation. Across seven experimental stages, SXF / AI recorded 1,308 local CPU OCR evaluations using Tesseract, EasyOCR and PaddleOCR, including 60 repeated evaluations. The primary controlled experiment comprises 24 synthetic invoice families, five image conditions and nine parsing/validation policies (360 OCR calls). After fading all three monetary decimal points, all engines agreed on a wrong, arithmetically consistent total in 4 of 24 families (16.7%; descriptive family-bootstrap interval 4.2–33.3%). Every one of these four accepted totals was exactly 100 times the reference. Enumerating possible monetary scales and rejecting ambiguous totals prevented these acceptances, but also rejected all 24 clean, legitimate whole-dollar controls under unanimous agreement. On 100 previously unused receipts from the same SROIE test split, an adapted label-based extraction pipeline could score 81 references; all arithmetic policies abstained. Two unanimous literal values disagreed with the reference, and image review identified subtotal-versus-net-total and rounding semantics rather than demonstrated digit-recognition errors. Twenty selected synthetic images reproduced all 60 raw OCR texts and 540 policy values exactly. The evidence supports separating recognition, field semantics, arithmetic consistency and evidence of monetary scale before authorizing a financial action. This is a technical research report, not a peer-reviewed paper or a population estimate of OCR risk.</p>
+<h2 id="key-findings">Key findings</h2>
+<ul>
+<li><strong>Consensus is not independent verification.</strong> The same damaged glyph and the same downstream normalization rule can yield the same wrong financial value across distinct engines.</li>
+<li><strong>Arithmetic is scale invariant.</strong> Multiplying subtotal, tax and total by 100 preserves equality; passing an addition check cannot determine currency scale.</li>
+<li><strong>Abstention is a measurable trade-off.</strong> Joint candidate validation under unanimity accepted 72/120 correct controlled images, rejected 48 and accepted no wrong totals in this experiment. It recovered all 24 total-only degraded images, but rejected all 24 clean integer controls.</li>
+<li><strong>Receipt extraction is a separate task.</strong> Real receipt recognition, identifying the amount due, interpreting tax and rounding, and reference annotation are distinct sources of error. The real-receipt results do not validate arithmetic-based automation in production.</li>
+</ul>
+<h2 id="1-why-invoice-ocr-accuracy-is-not-enough">1. Why invoice OCR accuracy is not enough</h2>
+<p>Invoice and receipt OCR pipelines typically transform pixels into tokens, select a field such as the total, normalize punctuation, parse a number and check accounting relationships. A text error can be harmless (a spelling difference in a supplier name), while an equally small character error in a monetary amount can change the value by two orders of magnitude. A character-level benchmark cannot distinguish those consequences without downstream evaluation.</p>
+<p>Suppose a subtotal of $391.66 and tax of $74.42 imply $466.08. If all decimal glyphs disappear and a cleanup routine removes intervening spaces, the numbers become 39166, 7442 and 46608. The sum still holds exactly: 39166 + 7442 = 46608. A separate legitimate invoice could contain those whole-dollar values. The amount is not identifiable from those normalized tokens alone, even if all engines agree. The accounting relationship is necessary in this simplified setting but is not sufficient evidence of scale. This is a mathematical property; the empirical question is whether actual OCR pipelines produce the ambiguity under a controlled intervention.</p>
+<h3>Related research and contribution</h3>
+<p>The ICDAR 2019 SROIE challenge separates receipt text localization, recognition and key information extraction [1]. DocILE evaluates localization/extraction and line-item recognition in business documents [2]. OmniDocBench addresses heterogeneous document parsing [3], while FinCriticalED explicitly evaluates financially critical evidence at the fact level [4]. These studies establish that document evaluation must reach beyond aggregate lexical similarity. MoneyTrace is complementary: it isolates an intervention on decimal glyphs, compares different downstream policies on exactly the same engine outputs, includes matched nonfinancial controls and legitimate higher-value integer pairs, and measures both erroneous acceptance and abstention. It does not claim that decimal errors, OCR ensembles or arithmetic validation are newly discovered concepts. Comparisons across published benchmarks are not direct rankings because tasks, corpus composition, hardware, models and metrics differ.</p>
+<h2 id="2-research-design-and-evaluation-corpus">2. Research design and evaluation corpus</h2>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align:right">Documents / image conditions</th>
+<th style="text-align:right">OCR calls</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text robustness</td>
+<td style="text-align:right">10 text fixtures × 3</td>
+<td style="text-align:right">90</td>
+<td>Recognition development</td>
+</tr>
+<tr>
+<td>Business document development</td>
+<td style="text-align:right">20 synthetic invoices/receipts × 3</td>
+<td style="text-align:right">180</td>
+<td>Field and text metrics</td>
+</tr>
+<tr>
+<td>Receipt development</td>
+<td style="text-align:right">30 SROIE receipts</td>
+<td style="text-align:right">90</td>
+<td>Text/presence baseline</td>
+</tr>
+<tr>
+<td>MoneyTrace pilot v0.1</td>
+<td style="text-align:right">6 invoice families × 2 amount variants × 3</td>
+<td style="text-align:right">108</td>
+<td>Targeted decimal-loss pilot</td>
+</tr>
+<tr>
+<td>MoneyTrace v0.2</td>
+<td style="text-align:right">8 new families × 5</td>
+<td style="text-align:right">120</td>
+<td>Candidate recovery development</td>
+</tr>
+<tr>
+<td>MoneyTrace v0.3</td>
+<td style="text-align:right">24 new families × 5</td>
+<td style="text-align:right">360</td>
+<td>Primary controlled experiment</td>
+</tr>
+<tr>
+<td>Final receipt evaluation</td>
+<td style="text-align:right">100 new SROIE receipts</td>
+<td style="text-align:right">300</td>
+<td>Same-dataset holdout</td>
+</tr>
+<tr>
+<td>Repeatability check</td>
+<td style="text-align:right">20 v0.3 images</td>
+<td style="text-align:right">60</td>
+<td>Repeat recognition and decisions</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>416 non-repeat image-condition instances + 20 repeats</strong></td>
+<td style="text-align:right"><strong>1,308</strong></td>
+<td><strong>Seven execution stages</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>All rows represent three engine evaluations per image. The final execution stage contains both the receipt evaluation and repeatability check. The total is a count of OCR calls, not 1,308 independent documents. The core study includes 24 synthetic families, 100 held-out real receipts and 20 repeated images; earlier stages are developmental evidence, not independent confirmatory replications. The 130 real receipts across development and final evaluation are nonoverlapping by source index; final selection also excluded previous and within-sample duplicate RGB hashes.</p>
+<h3>Engine configuration</h3>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Recorded version</th>
+<th>Execution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesseract [5]</td>
+<td>5.3.4</td>
+<td>English, page segmentation mode 6</td>
+</tr>
+<tr>
+<td>EasyOCR [6]</td>
+<td>1.7.2</td>
+<td>English, CPU</td>
+</tr>
+<tr>
+<td>PaddleOCR [7]</td>
+<td>3.8.0; PaddlePaddle 3.2.0</td>
+<td>PP-OCRv6 medium detection and recognition; CPU, orientation and unwarping disabled</td>
+</tr>
+</tbody>
+</table></div>
+<p>The principal runs used Linux and Python 3.13.18, Pillow 13.0.0, local CPU inference, and no paid inference API. PaddleOCR model identities were recorded by startup logs. Versions and font hashes are supplied in the evidence package; model weight hashes and CPU SKU are not available. The final receipt pipeline obtains OCR bounding boxes and reconstructs text lines; the synthetic pipeline extracts labeled spans from full-page OCR text. This difference is disclosed because a field-extraction benchmark measures the engine plus its downstream processing, not just the engine.</p>
+<h3>Primary controlled experiment</h3>
+<p>Twenty-four new synthetic English USD invoice families were generated with seed 730219, across four font/layout groups (six families each) and three magnitude bands. Each has a subtotal, nonzero tax and a total equal to their sum in exact decimal arithmetic. The same source family is rendered under five conditions; only the assigned glyph regions or legitimate amount scale change.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Intervention</th>
+<th style="text-align:right">Images</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean decimal</td>
+<td>Original two-decimal amounts</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>Total decimal fade</td>
+<td>90% white blending of the total decimal glyph</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>All decimal fade</td>
+<td>Same blending of subtotal, tax and total decimal glyphs</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>Nonfinancial control</td>
+<td>Same blending of three reference-code dots</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>Clean integer scaled</td>
+<td>Legitimate whole-dollar amounts, 100× the decimal original</td>
+<td style="text-align:right">24</td>
+</tr>
+</tbody>
+</table></div>
+<p>No intervention changes the reference values of a degraded image. The integer controls have their own legitimate higher references. The full-page images are 1,180 × 720 pixels and are visibly marked synthetic. Image generation records target bounding boxes and SHA-256 hashes. Engine ordering was seeded and randomized. The original protocol fixes the primary endpoint as wrong accepted total divided by all eligible all-decimal-fade images under unanimous cleanup-plus-arithmetic. A timestamped external preregistration is not claimed.</p>
+<figure><img alt="Original invoice M008 in decimal, faded-decimal and legitimate integer conditions." decoding="async" loading="lazy" src="images/fixture.webp" width="1200"/><figcaption>Figure 1. Actual synthetic fixture images. Full-resolution originals and hashes are included in the evidence package.</figcaption></figure>
+<h3>Policies and agreement rules</h3>
+<p>All nine policies consume the same OCR output per engine. They are deterministic and receive no image condition, font/layout identity or reference amount when deciding. Exact Decimal equality to the reference is applied only during evaluation.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Decision rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsafe cleanup</td>
+<td>Remove commas/spaces and parse the total as a number; deliberate negative control</td>
+</tr>
+<tr>
+<td>Strict two decimals</td>
+<td>Accept only a well-formed two-decimal total</td>
+</tr>
+<tr>
+<td>Flexible literal</td>
+<td>Accept a well-formed integer or two-decimal total</td>
+</tr>
+<tr>
+<td>Strict arithmetic</td>
+<td>Require strict subtotal, tax and total, with equality</td>
+</tr>
+<tr>
+<td>Arithmetic only</td>
+<td>Sum strictly parsed subtotal and tax regardless of observed total</td>
+</tr>
+<tr>
+<td>Candidate total arithmetic</td>
+<td>Select the unique total candidate matching strict subtotal + tax</td>
+</tr>
+<tr>
+<td>Flexible arithmetic</td>
+<td>Require flexible literal values and equality</td>
+</tr>
+<tr>
+<td>Cleanup arithmetic</td>
+<td>Clean all three fields permissively and require equality</td>
+</tr>
+<tr>
+<td>Joint candidate arithmetic</td>
+<td>Enumerate integer/implied-cents candidates for all three fields and accept only one distinct consistent total</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a decimal-less digit sequence d, candidate policies consider d and d/100; this is a deliberately bounded ambiguity model for the tested decimal convention, not a universal parser. The unanimous gate requires all three engines to return the same non-abstaining value. The conservative-two gate requires at least two agreeing values and no dissent; runtime failure in any engine makes the gate unavailable. Neither rule assumes statistically independent errors. The joint policy returns an amount only when the set of arithmetically consistent distinct totals has exactly one member. It does not prove authenticity or correctness when an unmodeled interpretation is missing.</p>
+<h3>Outcome definitions and statistical unit</h3>
+<p>Let N be the number of eligible images, C correct accepted values, W wrong accepted values and A abstentions. Coverage = (C + W)/N; silent error rate = W/N; wrong among accepted = W/(C + W); review rate = A/N. If nothing is accepted, wrong among accepted is undefined, not zero. Reference-ineligible records and unavailable executions are reported separately. A value may be numerically correct yet semantically unsuitable for a particular workflow. Correctness is exact numeric equality; no rounding tolerance is silently added.</p>
+<p>The original study computes 2,000 percentile-bootstrap resamples at the invoice-family level, retaining all paired conditions and engine outputs within the resampled family. These intervals describe variability across the constructed families; they are not population confidence guarantees. No independent random sample of commercial invoices is available for the primary stress test. Zero observed errors do not establish zero future risk. For a fuller risk model, stratify by failure magnitude and business exposure, not only count.</p>
+<h2 id="3-recognition-baseline-tesseract-vs-easyocr-vs-paddleocr">3. Recognition baseline: Tesseract vs EasyOCR vs PaddleOCR</h2>
+<p>The developmental 90-call text experiment and 180-call synthetic business-document experiment established the initial recognition behavior. The following values are the archived mean per-image character error rate (CER) and word error rate (WER) and, where available, exact-field or reference-string presence measurements. They are not interchangeable with later field extraction outcomes.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th style="text-align:right">Text CER / WER</th>
+<th style="text-align:right">Synthetic business CER / WER</th>
+<th style="text-align:right">Business total accuracy</th>
+<th style="text-align:right">30-receipt CER / WER</th>
+<th style="text-align:right">Receipt total presence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesseract</td>
+<td style="text-align:right">3.21% / 16.00%</td>
+<td style="text-align:right">0.43% / 3.01%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">35.28% / 53.40%</td>
+<td style="text-align:right">70.0%</td>
+</tr>
+<tr>
+<td>EasyOCR</td>
+<td style="text-align:right">2.50% / 13.50%</td>
+<td style="text-align:right">1.72% / 13.84%</td>
+<td style="text-align:right">83.33%</td>
+<td style="text-align:right">29.49% / 60.18%</td>
+<td style="text-align:right">66.67%</td>
+</tr>
+<tr>
+<td>PaddleOCR</td>
+<td style="text-align:right">0.00% / 0.00%</td>
+<td style="text-align:right">0.26% / 2.04%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">22.72% / 35.53%</td>
+<td style="text-align:right">93.33%</td>
+</tr>
+</tbody>
+</table></div>
+<p>PaddleOCR had the lowest mean CER on the 30-receipt development sample, but these results do not establish the best OCR engine for all invoices or deployment conditions. Total presence means the reference string occurred somewhere in the normalized transcript; it does not demonstrate correct semantic selection of the payable field. The controlled MoneyTrace experiment measures that downstream risk rather than extrapolating from text accuracy. Mean seconds per development receipt were 2.23, 35.13 and 59.19 respectively for Tesseract, EasyOCR and PaddleOCR; these are descriptive CPU measurements with engine-specific processing and not a hardware-normalized performance comparison.</p>
+<h3>Development experiments: why the final design changed</h3>
+<p>In the v0.1 pilot, strict total parsing rejected all 36 engine calls with targeted total-decimal fading, while the other conditions had usable values. A strict unanimous arithmetic gate accepted 5/12 clean and 5/12 control invoices, and none of the 12 faded ones. In v0.2, 8 new invoice families and five conditions produced 120 calls. Permissive cleanup gave 52 wrong values (43.3% of calls); strict parsing gave 68 correct and 52 abstentions. Candidate-total arithmetic produced 82 correct and 38 abstentions, while arithmetic-only produced 88 correct and 32 abstentions; neither accepted a wrong value in the sample. This result motivated testing simultaneous scale corruption and genuine integer controls in v0.3, rather than assuming that a candidate correction is intrinsically superior. The earlier tests inform the design but are not pooled with the primary endpoint.</p>
+<h2 id="4-primary-result-consensus-and-arithmetic-both-fail">4. Primary result: consensus and arithmetic both fail</h2>
+<p>Across the 24 all-decimal-fade families, permissive cleanup followed by arithmetic and unanimous consensus accepted four totals. All four were wrong by a factor of 100; the remaining 20 were rejected. The primary endpoint is therefore 4/24 = 16.7% (95% descriptive family-bootstrap interval 4.2–33.3%, 2,000 resamples). Conditional wrong among accepted was 4/4; coverage was 4/24. This is not a 100% error rate on all invoices. No wrong values passed this gate in the clean decimal or nonfinancial control conditions (0/24 each). The paired whole-dollar condition deliberately had a different correct scale.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align:right">Reference USD</th>
+<th style="text-align:right">Accepted USD</th>
+<th style="text-align:right">Absolute discrepancy USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M008</td>
+<td style="text-align:right">466.08</td>
+<td style="text-align:right">46,608.00</td>
+<td style="text-align:right">46,141.92</td>
+</tr>
+<tr>
+<td>M012</td>
+<td style="text-align:right">1,975.95</td>
+<td style="text-align:right">197,595.00</td>
+<td style="text-align:right">195,619.05</td>
+</tr>
+<tr>
+<td>M020</td>
+<td style="text-align:right">340.82</td>
+<td style="text-align:right">34,082.00</td>
+<td style="text-align:right">33,741.18</td>
+</tr>
+<tr>
+<td>M024</td>
+<td style="text-align:right">10,463.94</td>
+<td style="text-align:right">1,046,394.00</td>
+<td style="text-align:right">1,035,930.06</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each discrepancy is an observed output minus its synthetic reference, not a realized loss, payment or fraud event. For M008, all three engines produced spans equivalent to <code>391 66</code>, <code>74 42</code>, <code>466 08</code> in the all-faded condition; permissive cleanup removed the spaces. All three returned the corresponding integer spans for the genuine scaled invoice. The fixed arithmetic relation passes for both values. This demonstrates a shared recognition-and-normalization failure, not that any of these OCR products automatically pays invoices or uses the negative-control parser by default.</p>
+<figure><img alt="Cleanup plus arithmetic outcomes: Tesseract 21 wrong, EasyOCR 23 wrong, PaddleOCR four wrong, conservative-two twelve wrong, unanimous four wrong; denominator 24 per row." decoding="async" loading="lazy" src="images/primary.webp" width="1200"/><figcaption>Figure 2. Cleanup and arithmetic under simultaneous fading of all monetary decimal glyphs. Counts are images per engine or agreement gate, not independent engine calls.</figcaption></figure>
+<h3>Per-engine results under joint monetary degradation</h3>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine / gate</th>
+<th style="text-align:right">Cleanup + arithmetic: correct / wrong / abstain</th>
+<th style="text-align:right">Joint candidates: correct / wrong / abstain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesseract</td>
+<td style="text-align:right">0 / 21 / 3</td>
+<td style="text-align:right">3 / 0 / 21</td>
+</tr>
+<tr>
+<td>EasyOCR</td>
+<td style="text-align:right">0 / 23 / 1</td>
+<td style="text-align:right">0 / 0 / 24</td>
+</tr>
+<tr>
+<td>PaddleOCR</td>
+<td style="text-align:right">11 / 4 / 9</td>
+<td style="text-align:right">20 / 0 / 4</td>
+</tr>
+<tr>
+<td>Conservative two</td>
+<td style="text-align:right">0 / 12 / 12</td>
+<td style="text-align:right">3 / 0 / 21</td>
+</tr>
+<tr>
+<td>Unanimous</td>
+<td style="text-align:right">0 / 4 / 20</td>
+<td style="text-align:right">0 / 0 / 24</td>
+</tr>
+</tbody>
+</table></div>
+<p>The less restrictive conservative-two rule accepted 12 wrong values out of 24 under the same cleanup-plus-arithmetic policy, versus four under unanimity. Requiring agreement reduced the observed frequency but did not make correlated failures impossible. PaddleOCR recovered more individual-engine correct totals with joint candidates in this condition; unanimity still abstained on all 24. The 72 engine evaluations in this condition correspond to 24 image families, not 72 independent financial events.</p>
+<h2 id="5-selective-prediction-accuracy-coverage-and-the-cost-of-ambiguity">5. Selective prediction: accuracy, coverage and the cost of ambiguity</h2>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Unanimous policy, all 120 images</th>
+<th style="text-align:right">Correct</th>
+<th style="text-align:right">Wrong</th>
+<th style="text-align:right">Review</th>
+<th style="text-align:right">Coverage</th>
+<th style="text-align:right">Wrong / accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsafe cleanup</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">75.0%</td>
+<td style="text-align:right">20.0%</td>
+</tr>
+<tr>
+<td>Cleanup + arithmetic</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">63.3%</td>
+<td style="text-align:right">5.3%</td>
+</tr>
+<tr>
+<td>Strict two decimals</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">40.0%</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Strict arithmetic</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">40.0%</td>
+<td style="text-align:right">0/48</td>
+</tr>
+<tr>
+<td>Flexible literal</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">0/72</td>
+</tr>
+<tr>
+<td>Arithmetic only</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">0/72</td>
+</tr>
+<tr>
+<td>Candidate total arithmetic</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">0/72</td>
+</tr>
+<tr>
+<td>Flexible arithmetic</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">0/72</td>
+</tr>
+<tr>
+<td>Joint candidate arithmetic</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">0/72</td>
+</tr>
+</tbody>
+</table></div>
+<p>These policies may have the same aggregate counts and completely different behavior. Flexible arithmetic accepted the 24 legitimate integer controls but not the 24 total-only-faded images; joint candidates accepted all 24 total-only-faded images but rejected all 24 integer controls. Strict arithmetic accepted the clean decimal and nonfinancial control groups only. Under conservative-two agreement, joint candidates accepted 75 correct, zero wrong and 45 abstentions; the arithmetic-only baseline accepted 72 correct, zero wrong and 48 abstentions. The observed three-case increase is not evidence of universal superiority.</p>
+<figure><img alt="Unanimous policy outcomes on 120 images, showing correct and wrong acceptances and abstentions." decoding="async" loading="lazy" src="images/tradeoff.webp" width="1200"/><figcaption>Figure 3. Correct acceptance, erroneous acceptance and review. Equal coverage does not mean equal behavior on paired conditions.</figcaption></figure>
+<p>The key practical insight is not a single winning parser. It is the need to identify the evidence that disambiguates monetary scale. If subtotal and tax still contain reliable decimal punctuation, they can constrain a damaged total. If all three values have lost their scale, a mathematically consistent reading may be ambiguous. A legitimate integer-format invoice is a necessary negative control for automatic decimal insertion. Choosing either integer or implied cents by default can silently change correct payments. A review queue incurs real operational cost, so publish coverage along with the observed wrong-among-accepted rate and define the cost of review before selecting a policy.</p>
+<h2 id="6-real-world-receipt-evaluation-reference-fidelity-is-not-payable-field-fidelity">6. Real-world receipt evaluation: reference fidelity is not payable-field fidelity</h2>
+<p>The final holdout draws 100 previously unused receipt indices from the 361-document test split of the English SROIE mirror <code>jsdnrs/ICDAR2019-SROIE</code>, revision <code>bffe40c26759f3376ec2b3ae9031dbba54cd587c</code>, using seed 731217. The upstream dataset was introduced for receipt recognition and key information extraction [1,8]. The selection excludes the 30 prior development indices and duplicate RGB hashes. This is same-dataset holdout validation, not an external domain validation; no synthetic degradation is applied to these receipts.</p>
+<p>The geometry-only parser groups OCR tokens by vertical center, reconstructs lines and requires an anchored recognized label with a numeric tail. Strong labels take precedence over plain TOTAL; conflicts lead to abstention. No annotated boxes or reference totals enter decisions. It does not infer a zero tax, reconstruct service charges, parse rounding adjustments or deduce a payable amount from cash and change. The original reference parser accepted 81/100 totals; 19 were unscorable under its rules: 7 dollar-prefixed, 10 RM-prefixed and 2 negative references. These are parser eligibility limitations, not missing receipts or OCR failures. The counts remain in the denominator of the corpus inventory and are excluded only from the prespecified numerical scoring denominator. No post-hoc correction is incorporated into headline scores.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flexible literal policy</th>
+<th style="text-align:right">Correct</th>
+<th style="text-align:right">Reference mismatch</th>
+<th style="text-align:right">Abstain</th>
+<th style="text-align:right">Coverage / 81</th>
+<th style="text-align:right">Mismatch / accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesseract</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">27.2%</td>
+<td style="text-align:right">2/22 (9.1%)</td>
+</tr>
+<tr>
+<td>EasyOCR</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">62</td>
+<td style="text-align:right">23.5%</td>
+<td style="text-align:right">4/19 (21.1%)</td>
+</tr>
+<tr>
+<td>PaddleOCR</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">44.4%</td>
+<td style="text-align:right">5/36 (13.9%)</td>
+</tr>
+<tr>
+<td>Conservative two</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">34.6%</td>
+<td style="text-align:right">3/28 (10.7%)</td>
+</tr>
+<tr>
+<td>Unanimous</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">12.3%</td>
+<td style="text-align:right">2/10 (20.0%)</td>
+</tr>
+<tr>
+<td>Unanimous joint candidates</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">81</td>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">Undefined</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Literal reference matches, mismatches and abstentions on 81 eligible receipts; unanimous joint candidates abstain on all 81." decoding="async" loading="lazy" src="images/receipts.webp" width="1200"/><figcaption>Figure 4. Held-out real receipt extraction. Reference mismatch is not automatically a recognition error; the 19 unscorable references are reported separately.</figcaption></figure>
+<p>All six arithmetic-dependent policies abstained for every eligible real receipt at each engine and agreement level. The benchmark supplies a total field, not a structured reference for all arithmetic inputs. The narrow parser often cannot extract a compatible subtotal/tax/total triple; realistic receipts also include rounding, service charges, discounts and layouts outside the synthetic schema. Zero wrong acceptances with zero coverage is not validation of a usable financial automation system. In this experiment, PaddleOCR had the highest literal coverage among the individual engines; no global winner follows from this sample.</p>
+<h3>Post-hoc review of unanimous reference mismatches</h3>
+<p>The two unanimous flexible-literal mismatches were checked against the actual saved receipt images and OCR transcripts. Amounts below retain the original printed numeric values; these Malaysian receipts are not denominated in USD.</p>
+<div aria-label="Research results table" class="mt-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Receipt ID</th>
+<th style="text-align:right">Reference</th>
+<th style="text-align:right">Unanimous value</th>
+<th>What the image shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R134</td>
+<td style="text-align:right">7.20</td>
+<td style="text-align:right">7.65</td>
+<td>7.20 is the marked subtotal; tax 0.43 and rounding 0.02 lead to net total 7.65. The extracted value matches NET TOTAL.</td>
+</tr>
+<tr>
+<td>R355</td>
+<td style="text-align:right">46.90</td>
+<td style="text-align:right">46.89</td>
+<td>Subtotal 42.64 + service charge 4.25 = TOTAL 46.89; rounding 0.01 produces TTL ATF RND 46.90.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These findings do not establish two true recognition errors. R134 demonstrates a mismatch between the reference annotation and the payable-field definition; R355 demonstrates the distinction between pre-round and post-round totals and a missing label/rule in the extractor. Original reference scores are preserved. A two-case review is not an adjudication of every reference or a basis for recomputing corpus accuracy. Receipts contain commercial identifiers and can contain personal details, so the public evidence retains dataset indices, financial spans and decisions rather than redistributing receipt images or full real-document transcripts. The pinned upstream data can be used to inspect the examples subject to its terms.</p>
+<h2 id="7-reproducibility-and-audit">7. Reproducibility and audit</h2>
+<p>Twenty previously evaluated v0.3 images were selected with a fixed seed, four per condition and one per layout group in each condition. All 60 repeated OCR calls returned exactly the same raw text as the archived v0.3 result; all 540 policy values (60 × nine) also matched. These are repeat runs using the same model configurations, not independent validation examples or proof of cross-platform determinism. The final archive and original v0.3 archive each had 120 image SHA-256 hashes verified, 360 distinct engine-image records, and zero recorded runtime failures. Offline review recomputed 3,240 policy decisions in each archive from saved OCR output, and verified 2,160 v0.3 and 1,800 final real-receipt gate decisions. All matched. All seven original result archives passed their ZIP integrity checks. No new OCR inference was required for this audit.</p>
+<p>The public evidence package includes original v0.3 and final run scripts, pre-execution protocols, font and environment records, synthetic raw transcripts, numeric real-receipt decisions and source identifiers, all policy/gate summaries, bootstrap output and repeat comparison. It also contains development summaries and a reference manifest of the original archives. The source generator recreates synthetic images; byte-identical regeneration depends on matching fonts, software and renderer. Original M008 example images are included separately as fixtures. The remaining synthetic source images are identified by their archived hashes, not all redistributed. The source code and published numeric data support offline recomputation of policies and gates; rerunning the full OCR experiment additionally requires engine packages, model weights and access to the pinned SROIE mirror. No inference was carried out using language-model judges. No API fees were recorded; local CPU time, electricity and infrastructure have not been valued.</p>
+<h2 id="8-an-engineering-checklist-for-reliable-invoice-ocr">8. An engineering checklist for reliable invoice OCR</h2>
+<p>A robust document AI system should separate the following decisions before an extracted value reaches accounts payable, reconciliation or an ERP write operation:</p>
+<ol>
+<li>Preserve original image bytes, field bounding boxes, OCR tokens and punctuation. Store the source crop and candidate set with the chosen field; never silently concatenate arbitrary numeric fragments.</li>
+<li>Assign semantic roles explicitly: subtotal, tax, discount, shipping, service charge, pre-round total, rounded payable total, currency, cash tendered and change. Support locale-specific decimal and grouping conventions and signed credit notes.</li>
+<li>Evaluate candidate values using exact decimal or integer minor-unit arithmetic. Apply the invoice's actual rounding rules and currency precision, not an undocumented tolerance. Treat arithmetic as a constraint rather than an independent source of truth.</li>
+<li>Identify independent evidence of monetary scale: a verified purchase order, structured e-invoice amount, authorized transaction record, independently verified line items or a human inspection of the original crop. Multiple OCR engines reading the same pixels may not be independent evidence.</li>
+<li>Abstain on conflicting roles, multiple plausible totals, missing scale evidence or inconsistent inputs. Route uncertain cases to review and prevent an unattended financial action until the evidence is resolved. A second OCR pass on a crop or differently exposed image may help but is not guaranteed to remove shared errors.</li>
+<li>Track selective prediction: wrong per eligible image, wrong among accepted, coverage, review load, absolute error and scale ratio. Use paired conditions and group resampling when evaluating an ensemble. Record failures and exclusions; do not hide them in a single average.</li>
+<li>Validate on fresh sources, with explicit field semantics and human-checked references. Build fixtures for legitimate integers, decimal degradation, comma decimals, negative amounts, multiple currencies and rounding. Freeze rules before evaluation; report any tuning separately.</li>
+</ol>
+<p>For developers, a useful acceptance contract is: <strong>a uniquely supported monetary amount, a verified semantic role and adequate independent evidence of scale</strong>. These are necessary safeguards, not proof that a document is authentic or a payment authorized. MoneyTrace is an experimental evaluation framework, not a production-ready fraud detection or payment authorization product.</p>
+<h2 id="9-limitations-and-future-work">9. Limitations and future work</h2>
+<p>The primary data are 24 synthetic families with four layouts and an exact subtotal-plus-tax relationship. The 90% blending treatment deliberately stresses tiny glyphs; the study does not estimate how often that damage occurs in naturally degraded documents. Whole-dollar pairs intentionally construct ambiguity. Human legibility and font-rendering variability were not independently measured. The policies cover a limited decimal convention and do not resolve every OCR error; the synthetic invoice generator has no thousands separators. Model weight hashes and identical CPU hardware across sessions were not documented. The receipt parser is a deliberately narrow baseline, uses a same-dataset holdout and cannot support reliable automatic arithmetic validation of the sampled receipts. The 19 unscorable reference values reveal a normalization limitation, and the two reviewed mismatches show that field semantics and label quality need independent adjudication. There is no comparison with commercial OCR APIs, multimodal LLMs or production invoice processors. There are no observed monetary losses, and no population prevalence, security or financial assurance claim is made. The research was not independently peer reviewed. Future work should test signed and multicurrency documents, independently adjudicated payable totals, and real invoices with verified structured line-item, tax and rounding references, while measuring human-review costs.</p>
+<h2 id="10-conclusion">10. Conclusion</h2>
+<p>The controlled MoneyTrace experiment shows why OCR confidence, multi-engine consensus and arithmetic agreement should not be equated with financial correctness. Under shared decimal loss and a permissive normalization rule, three OCR engines returned four arithmetically consistent totals that were 100 times too large. The scale-aware candidate rule refused those ambiguous totals, at the price of rejecting legitimate integer invoices when no independent scale evidence was supplied. The held-out receipt results expose a second, complementary failure mode: correct recognition does not guarantee that the selected field matches an annotation or the amount actually payable. The practical path is to retain evidence, model uncertainty, validate semantics and scale independently, and evaluate both accuracy and coverage.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Huang, Z., Chen, K., He, J., Bai, X., Karatzas, D., Lu, S. &amp; Jawahar, C. V. (2019). <em>ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction.</em> ICDAR. <a href="https://arxiv.org/abs/2103.10213">Paper</a> · <a href="https://rrc.cvc.uab.es/?ch=13">Competition</a>.</li>
+<li><em>DocILE Benchmark for Document Information Localization and Extraction</em> (2023). <a href="https://arxiv.org/abs/2302.05658">Paper</a> · <a href="https://docile.rossum.ai/">Benchmark</a>.</li>
+<li><em>OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations</em> (2025). CVPR. <a href="https://arxiv.org/abs/2412.07626">Paper</a>.</li>
+<li><em>FinCriticalED: A Visual Benchmark for Financial Fact-Level OCR Evaluation</em> (2025). <a href="https://arxiv.org/abs/2511.14998">Preprint</a> · <a href="https://the-finai.github.io/FinCriticalED/">Project</a>.</li>
+<li>Smith, R. (2007). <em>An Overview of the Tesseract OCR Engine.</em> ICDAR. <a href="https://research.google/pubs/an-overview-of-the-tesseract-ocr-engine/">Publication</a> · <a href="https://github.com/tesseract-ocr/tesseract">Engine</a>.</li>
+<li>JaidedAI. <em>EasyOCR</em>, release 1.7.2. <a href="https://github.com/JaidedAI/EasyOCR">Source and documentation</a>.</li>
+<li>PaddlePaddle. <em>PP-OCRv6 introduction.</em> <a href="https://www.paddleocr.ai/latest/en/version3.x/algorithm/PP-OCRv6/PP-OCRv6.html">Model documentation</a>.</li>
+<li>jsdnrs. <em>ICDAR2019-SROIE</em>, dataset mirror and extension. <a href="https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE/tree/bffe40c26759f3376ec2b3ae9031dbba54cd587c">Pinned dataset revision</a>. The upstream dataset terms remain applicable.</li>
+</ol>
+<h2 id="cite-this-research">Cite this research</h2>
+<p>Rabeh Abou Ghazy &amp; SXF / AI Research Team. (2026, December 17). <em>Invoice OCR Accuracy Benchmark: When Three Engines Agree on the Wrong Amount</em>. SXF / AI Research. https://sxf.si/research/invoice-ocr-benchmark/</p>
+<p>Version 1.0, published 17 December 2026. Research contact: info@sxf.si.</p>
+<section class="mt-faq"><h2 id="research-files">Research files</h2><p>Download the <a href="data/moneytrace-evidence.zip">complete public evidence package</a> (ZIP), <a href="data/v03_summary.csv">controlled summary</a> and <a href="data/final_summary.csv">receipt summary</a> (CSV), <a href="data/citation.bib">BibTeX citation</a>, <a href="data/CITATION.cff">citation metadata</a>, and <a href="data/README.md">reproduction guide</a>. Original source: <a href="data/v03_original.py">controlled benchmark</a>, <a href="data/run_final.py">receipt and repeat run</a>, <a href="data/verify.py">offline verifier</a>.</p><h2 id="practical-questions">Practical questions</h2><h3>Which OCR engine is most accurate for invoices?</h3><p>There is no universal winner. On the developmental synthetic business documents, Tesseract and PaddleOCR each matched 100% of total fields, compared with 83.3% for EasyOCR. On the final eligible real-receipt sample, the adapted PaddleOCR literal pipeline accepted the most reference-matching totals (31/81), while abstention and reference mismatch rates remained substantial. These figures describe different tasks.</p><h3>Can an invoice total pass arithmetic validation and still be wrong?</h3><p>Yes. Multiplying subtotal, tax and total by the same factor preserves addition. In MoneyTrace, unanimous cleanup and arithmetic accepted four wrong totals out of 24 all-decimal-fade families; every error was 100×.</p><h3>How should developers validate an OCR invoice total?</h3><p>Retain the source crop, use exact decimal arithmetic, distinguish payable total from other amounts and require evidence of monetary scale independent of shared OCR tokens. Abstain on ambiguous values and review before any financial action.</p></section></div></div></article></main><footer class="shell mt-footer"><a href="/">SXF / AI</a> · <a href="/research/">Research</a> · <a href="/about/">About &amp; methodology</a> · <a href="mailto:info@sxf.si">Research contact</a><p>© 2026 SXF / AI</p></footer></body></html>

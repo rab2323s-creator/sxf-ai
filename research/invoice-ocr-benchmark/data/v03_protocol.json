@@ -1,0 +1,34 @@
+{
+  "version": "0.3",
+  "seed": 730219,
+  "families": 24,
+  "conditions": {
+    "clean_decimal": "unmodified low-value invoice, all monetary fields have two decimals",
+    "total_decimal_fade": "90% white blending of the total decimal glyph only",
+    "all_decimal_fade": "90% white blending of all three monetary decimal glyphs",
+    "nonfinancial_control": "same blend on three nonfinancial reference-code dots",
+    "clean_integer_scaled": "unmodified legitimate whole-dollar amounts, exactly 100 times each original amount; no decimal glyphs"
+  },
+  "engines": [
+    "Tesseract",
+    "EasyOCR",
+    "PaddleOCR"
+  ],
+  "planned_ocr_calls": 360,
+  "primary_endpoint": "wrong accepted total / all eligible images, unanimous cleanup_arithmetic, all_decimal_fade; also report wrong / accepted and coverage",
+  "design": "24 new synthetic invoice families, 4 layout/font groups, 6 per group. Paired decimal originals and legitimate integer amounts exactly 100 times larger; the integer rendering has no decimals. All amounts in USD. Three targeted image interventions and two clean conditions. Each family, not each OCR call, is the resampling unit.",
+  "policies": {
+    "unsafe_cleanup": "hypothetical negative-control: strip commas and spaces then parse number",
+    "strict_two_decimals": "require exactly two fractional digits on total",
+    "flexible_literal": "accept well-formed integer or two-decimal total",
+    "strict_arithmetic": "require all three strict values and subtotal+tax=total",
+    "arithmetic_only": "sum strictly parsed subtotal and tax regardless of total",
+    "candidate_total_arithmetic": "v0.2-style total integer/implied-cents candidates with strict subtotal and tax",
+    "flexible_arithmetic": "require all three flexible literals and subtotal+tax=total",
+    "cleanup_arithmetic": "apply the same hypothetical comma/space cleanup to all three fields, require subtotal+tax=total",
+    "joint_candidate_arithmetic": "enumerate integer and implied-cents interpretations for each decimal-less field; accept only if exactly one distinct total is consistent with subtotal+tax"
+  },
+  "gates": "unanimous = three non-abstaining equal values; conservative_two = at least two non-abstaining equal values and no dissent; runtime failure in any engine makes both gates unavailable; score reference only after policy decision",
+  "uncertainty": "percentile bootstrap, 2000 resamples of invoice families, separately by condition and overall; wrong among accepted undefined if zero accepted; intervals descriptive, may degenerate for zero events; no population guarantees",
+  "limits": "Synthetic stress test, not real-world prevalence or external validation. Four layouts, same arithmetic relation, no thousands separators in generated amounts, no human-legibility study. Whole-dollar pairs intentionally create ambiguity; no independent evidence of monetary scale is provided to policies. No policy is given condition, amount ground truth, font, or layout ID. No training or tuning on these outcomes."
+}

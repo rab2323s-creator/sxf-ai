@@ -1,0 +1,16 @@
+{
+  "version": "final-1.0",
+  "dataset": "jsdnrs/ICDAR2019-SROIE",
+  "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+  "split": "test",
+  "seed": 731217,
+  "real_documents": 100,
+  "repeat_images": 20,
+  "planned_calls": 360,
+  "primary_real": "unanimous flexible_literal vs joint_candidate_arithmetic, wrong/all eligible, wrong/accepted, coverage; also compare all other policies",
+  "real_design": "New document indices from same public SROIE test split, exclude earlier 30 indices and duplicate RGB pixel hashes; original unmodified images. No reference labels, annotated words or boxes used by extraction. Same-dataset holdout, not cross-dataset validation. No tuning on these 100 outcomes. Invalid reference totals are explicitly unscorable, not dropped from manifest.",
+  "real_extraction": "OCR geometry only; group tokens by vertical center, join left to right. Exact anchored total/subtotal/tax labels; label tail must consist of a numeric run (spaces retained for parser comparison). Strong total labels take priority over plain TOTAL. Conflicting candidates abstain. No tax assumed zero, no rounding correction, no cash/change inference. Arithmetic policies use extracted subtotal, tax and total where available. Adaptation for real receipts, not identical extractor to v0.3.",
+  "repeat_design": "20 existing v0.3 images, 4 per condition, spanning four layouts per condition, fixed random seed; 3 engines, identical original image bytes and recognition configuration, compare raw text and nine decisions. A repeat is not independent new evidence.",
+  "gate": "unanimous or conservative_two (at least two agree and no dissent); any engine error makes gate unavailable.",
+  "limits": "SROIE supplies total but not structured subtotal/tax references; arithmetic input accuracy not independently validated. Original receipts only; no estimate of real-world scale-error prevalence beyond this sample. Selection before recognition. No API calls to paid inference services."
+}
