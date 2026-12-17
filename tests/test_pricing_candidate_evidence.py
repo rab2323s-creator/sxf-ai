@@ -20,13 +20,27 @@ assert {"amazon.nova-2-sonic-v1:0", "glm-5.4"} <= {
 }
 archive=json.loads((ROOT/"data/model-candidates/approved-2026-12-15.json").read_text())["approved_candidates"]
 published={m["model_id"]:m for m in json.loads((ROOT/"data/model-pricing.json").read_text())["models"]}
+follow_up=json.loads((ROOT/"data/model-candidates/approved-2026-12-17-pr-406.json").read_text())["approved_candidates"]
+assert {c["candidate_id"] for c in follow_up} == {
+    "cand_gemini_live_1", "cand_gemini_live_duplex_1", "cand_parse_v5_1", "cand_gemini_4_argon_redirect_scope"
+}
+for candidate in follow_up:
+    record=candidate["proposed_record"]
+    assert candidate["review"]["status"]=="approved"
+    assert published[record["model_id"]]==record
+argon_update=next(c["proposed_record"] for c in follow_up if c["canonical_model_id"]=="gemini-4-argon")
 added=set()
 for candidate in archive:
     assert candidate["review"]["status"]=="approved"
     record=candidate["proposed_record"]
     if candidate["change_type"]=="new_model":
         added.add(record["model_id"])
-        assert published[record["model_id"]]==record
+        if record["model_id"]=="gemini-4-argon":
+            assert argon_update["pricing"]==record["pricing"]
+            assert argon_update["lifecycle"]==record["lifecycle"]
+            assert set(record["official_sources"])<=set(argon_update["official_sources"])
+        else:
+            assert published[record["model_id"]]==record
 # Replay the evidence against the identities present before the batch was promoted.
 registry["models"]=[m for m in registry["models"] if m["canonical_model_id"] not in added]
 queue={**queue,"candidates":archive}

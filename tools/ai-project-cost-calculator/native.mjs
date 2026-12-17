@@ -10,7 +10,7 @@ const modelProfiles = new Map([
   ["nova-3", "recorded-en"], ["gpt-transcribe", "recorded-en"], ["scribe_v2", "recorded-en"],
   ["flux-general-en", "live-en"], ["gpt-live-transcribe", "live-en"],
   ["gpt-realtime-whisper", "live-en"], ["scribe_v2_realtime", "live-en"],
-  ["mistral-ocr-4-1", "ocr-pages"], ["parse-v5.0", "ocr-pages"],
+  ["mistral-ocr-4-1", "ocr-pages"], ["parse-v5.0", "ocr-pages"], ["parse-v5.1", "ocr-pages"],
   ["ideogram-v3", "ideogram-turbo"], ["ideogram-v4", "ideogram-turbo"]
 ]);
 

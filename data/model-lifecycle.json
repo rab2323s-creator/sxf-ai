@@ -60,10 +60,26 @@
     {
       "model_id": "parse-v5.0",
       "kind": "announced-shutdown",
-      "target_id": null,
+      "target_id": "parse-v5.1",
       "effective_at": "2027-02-15",
       "verified_at": "2026-12-17",
       "source_url": "https://docs.cohere.com/docs/deprecations#2026-12-16-parse-50"
+    },
+    {
+      "model_id": "gemini-3.8-live",
+      "kind": "successor",
+      "target_id": "gemini-live-1",
+      "effective_at": null,
+      "verified_at": "2026-12-17",
+      "source_url": "https://aistudio.google.com/docs/deprecations#live-api-models"
+    },
+    {
+      "model_id": "gemini-3.8-live-extended-thinking",
+      "kind": "successor",
+      "target_id": "gemini-live-1",
+      "effective_at": null,
+      "verified_at": "2026-12-17",
+      "source_url": "https://aistudio.google.com/docs/deprecations#live-api-models"
     }
   ]
 }
