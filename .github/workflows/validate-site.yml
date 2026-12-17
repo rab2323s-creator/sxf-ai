@@ -356,6 +356,8 @@ jobs:
             echo "::warning::Chromium installation failed or timed out. Retrying once."
             timeout --kill-after=30s 5m python -m playwright install --with-deps chromium
           fi
+      - name: Daily Brief and latest archive mobile and desktop Chromium verification
+        run: python tests/test_brief_browser.py
       - name: Browser agent comparison responsive Chromium and synthetic task lab
         run: |
           python tests/test_browser_agents_browser.py
