@@ -1,0 +1,32 @@
+name: Archive original autonomy data
+on:
+  push:
+    branches: [research/autonomy-v3-archive]
+    paths: ['.github/workflows/archive-autonomy-v32.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/autonomy-v3-archive
+      - name: Download original artifact and verify checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50322977989 -n autonomy-v32-candidate -D /tmp/autonomy
+          cd /tmp/autonomy
+          sha256sum -c SHA256SUMS
+      - name: Preserve original data
+        run: |
+          dest=research/autonomous-ai-agent-benchmark/v3.2/raw
+          mkdir -p "$dest"
+          cp /tmp/autonomy/* "$dest/"
+          git add "$dest"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive original v3.2 simulation artifact and verified checksums"
+          git push origin HEAD:research/autonomy-v3-archive
