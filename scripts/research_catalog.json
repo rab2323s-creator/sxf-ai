@@ -1,5 +1,304 @@
 [
   {
+    "id": "strawberry-photon",
+    "slug": "strawberry-photon",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–4 December 2026",
+    "title": "From AI Browsers to Verifiable Work: Inside Strawberry 1.1 and Photon",
+    "subtitle": "An independent technical evaluation of browser performance, agent autonomy, enterprise decision quality, and security boundaries.",
+    "abstract": "An independent evaluation of Strawberry 1.1.3 and Photon across browser benchmarks, real public-data workflows, financial reconciliation, security challenges, and a controlled enterprise procurement benchmark. Strawberry matched the exact SEAB v1.0 optimum and passed 242 of 242 reference-output checks; the study also documents memory overhead, audit findings and limitations.",
+    "type": "Technical Case Study",
+    "category": "agents",
+    "secondary_categories": [
+      "architecture",
+      "benchmarks",
+      "applications"
+    ],
+    "tags": [
+      "Strawberry Browser",
+      "Photon",
+      "AI browsers",
+      "Enterprise AI agents",
+      "SEAB",
+      "Agent security",
+      "Research automation"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-18",
+    "revised": "2026-12-18",
+    "social": {
+      "src": "/assets/research/strawberry/study-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "From AI Browsers to Verifiable Work: Inside Strawberry 1.1 and Photon — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/strawberry/study-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "From AI Browsers to Verifiable Work: Inside Strawberry 1.1 and Photon — SXF / AI Research, December 2026"
+    },
+    "seo_title": "Strawberry 1.1 & Photon Review: AI Browser and Enterprise Agent Study | SXF / AI",
+    "description": "Independent Strawberry Browser 1.1 and Photon evaluation: performance versus Chrome, autonomous enterprise workflows, security and a reproducible SEAB benchmark.",
+    "canonical": "/research/case-studies/strawberry-photon/",
+    "methodology": "Hands-on browser measurements, source-based and synthetic enterprise tasks, an adversarial audit, and independent recalculation of SEAB v1.0, financial reconciliation, and retained Eurostat data.",
+    "primary_sources": [
+      {
+        "label": "Strawberry — Photon engineering announcement",
+        "href": "https://strawberrybrowser.com/blog/strawberry-1-1-photon"
+      },
+      {
+        "label": "Strawberry 1.1 release notes",
+        "href": "https://strawberrybrowser.com/updates/strawberry-1-1"
+      },
+      {
+        "label": "BrowserBench — Speedometer 3.1",
+        "href": "https://browserbench.org/Speedometer3.1/"
+      },
+      {
+        "label": "BrowserBench — JetStream 3.0",
+        "href": "https://browserbench.org/JetStream3.0/"
+      },
+      {
+        "label": "Eurostat — non-household electricity prices",
+        "href": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en"
+      },
+      {
+        "label": "Evidence and reproducibility note",
+        "href": "/research/case-studies/strawberry-photon/evidence/"
+      },
+      {
+        "label": "SEAB mathematical replay (ZIP)",
+        "href": "/research/case-studies/strawberry-photon/assets/seab-replay.zip"
+      },
+      {
+        "label": "Normalized eligible routes (CSV)",
+        "href": "/research/case-studies/strawberry-photon/assets/seab-normalized-options.csv"
+      },
+      {
+        "label": "Vendor constraints (CSV)",
+        "href": "/research/case-studies/strawberry-photon/assets/seab-vendor-constraints.csv"
+      },
+      {
+        "label": "Browser measures (CSV)",
+        "href": "/research/case-studies/strawberry-photon/assets/browser-measurements.csv"
+      },
+      {
+        "label": "Verified results (JSON)",
+        "href": "/research/case-studies/strawberry-photon/assets/verified-results.json"
+      },
+      {
+        "label": "Evidence checksums (TXT)",
+        "href": "/research/case-studies/strawberry-photon/assets/evidence-checksums.txt"
+      }
+    ],
+    "disclosures": [
+      "Strawberry provided 7,000 complimentary test credits; SXF / AI retained editorial control. No interview response is incorporated."
+    ],
+    "limitations": [
+      "Single exploratory evaluation and one controlled synthetic enterprise case; no representative multi-run agent success rate, security certification or measured return on investment. Browser process sums and benchmarks do not isolate Photon."
+    ],
+    "reading_minutes": 43,
+    "related": [
+      "strawberry-photon-analysis",
+      "strawberry-photon-evidence",
+      "emagi-digital-employees",
+      "hermoso-agentic-marketing",
+      "sxf-agent-lab-2026",
+      "sxf-coding-agent-architecture-2026"
+    ],
+    "pdf": "/research/case-studies/strawberry-photon/assets/strawberry-photon-research.pdf",
+    "breadcrumb": "Strawberry 1.1 & Photon",
+    "featured": 1,
+    "schema_type": "ScholarlyArticle",
+    "cover": {
+      "src": "/assets/research/strawberry/workflow.webp",
+      "width": 1200,
+      "height": 650,
+      "alt": "Conceptual workflow linking mandate, evidence, execution and verification through browser and Companion layers.",
+      "caption": "SXF / AI’s functional model of delegated browser work, inferred from observed tasks."
+    },
+    "method_url": "/research/case-studies/strawberry-photon/#research-design",
+    "evidence": [
+      {
+        "label": "Editorial analysis",
+        "href": "/research/case-studies/strawberry-photon/analysis/"
+      },
+      {
+        "label": "Evidence note",
+        "href": "/research/case-studies/strawberry-photon/evidence/"
+      }
+    ]
+  },
+  {
+    "id": "strawberry-photon-analysis",
+    "slug": "strawberry-photon-analysis",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–4 December 2026",
+    "title": "The AI Browser’s Next Competitive Frontier Is the Verified Deliverable",
+    "subtitle": "What the Strawberry evaluation reveals about the enterprise value of delegated work, evidence and governed execution.",
+    "abstract": "What the Strawberry evaluation reveals about the enterprise value of delegated work, evidence and governed execution.",
+    "type": "Editorial Analysis",
+    "category": "architecture",
+    "secondary_categories": [
+      "agents",
+      "applications"
+    ],
+    "tags": [
+      "Strawberry Browser",
+      "Photon",
+      "AI browsers",
+      "Enterprise AI agents",
+      "SEAB",
+      "Agent security",
+      "Research automation"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-18",
+    "revised": "2026-12-18",
+    "social": {
+      "src": "/assets/research/strawberry/analysis-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "The AI Browser’s Next Competitive Frontier Is the Verified Deliverable — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/strawberry/analysis-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "The AI Browser’s Next Competitive Frontier Is the Verified Deliverable — SXF / AI Research, December 2026"
+    },
+    "seo_title": "Strawberry and the Verified Deliverable | SXF / AI Research",
+    "description": "SXF / AI analyzes the commercial implications of Strawberry’s agentic browser, enterprise workflows, governance and the economics of verified deliverables.",
+    "canonical": "/research/case-studies/strawberry-photon/analysis/",
+    "methodology": "Hands-on browser measurements, source-based and synthetic enterprise tasks, an adversarial audit, and independent recalculation of SEAB v1.0, financial reconciliation, and retained Eurostat data.",
+    "primary_sources": [
+      {
+        "label": "Full research study",
+        "href": "/research/case-studies/strawberry-photon/"
+      }
+    ],
+    "disclosures": [
+      "Strawberry provided 7,000 complimentary test credits; SXF / AI retained editorial control. No interview response is incorporated."
+    ],
+    "limitations": [
+      "Single exploratory evaluation and one controlled synthetic enterprise case; no representative multi-run agent success rate, security certification or measured return on investment. Browser process sums and benchmarks do not isolate Photon."
+    ],
+    "reading_minutes": 6,
+    "related": [
+      "strawberry-photon"
+    ],
+    "pdf": "/research/case-studies/strawberry-photon/assets/strawberry-photon-editorial-analysis.pdf",
+    "parent": "strawberry-photon",
+    "breadcrumb": "Editorial Analysis"
+  },
+  {
+    "id": "strawberry-photon-evidence",
+    "slug": "strawberry-photon-evidence",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "3–4 December 2026",
+    "title": "Strawberry 1.1 and Photon: Evidence and Reproducibility Note",
+    "subtitle": "Evidence boundaries, independent recalculation, browser measurements and the public SEAB mathematical replay.",
+    "abstract": "Evidence boundaries, independent recalculation, browser measurements and the public SEAB mathematical replay.",
+    "type": "Evidence Note",
+    "category": "agents",
+    "secondary_categories": [
+      "benchmarks"
+    ],
+    "tags": [
+      "Strawberry Browser",
+      "Photon",
+      "AI browsers",
+      "Enterprise AI agents",
+      "SEAB",
+      "Agent security",
+      "Research automation"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-18",
+    "revised": "2026-12-18",
+    "social": {
+      "src": "/assets/research/strawberry/evidence-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Strawberry 1.1 and Photon: Evidence and Reproducibility Note — SXF / AI Research, December 2026"
+    },
+    "card_cover": {
+      "src": "/assets/research/strawberry/evidence-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Strawberry 1.1 and Photon: Evidence and Reproducibility Note — SXF / AI Research, December 2026"
+    },
+    "seo_title": "Strawberry Photon Research Evidence & SEAB Reproducibility | SXF / AI",
+    "description": "Access the evidence register, verified outputs, benchmark readings, checksums and reproducible enterprise allocation calculation for SXF / AI’s Strawberry study.",
+    "canonical": "/research/case-studies/strawberry-photon/evidence/",
+    "methodology": "Hands-on browser measurements, source-based and synthetic enterprise tasks, an adversarial audit, and independent recalculation of SEAB v1.0, financial reconciliation, and retained Eurostat data.",
+    "primary_sources": [
+      {
+        "label": "Full research study",
+        "href": "/research/case-studies/strawberry-photon/"
+      }
+    ],
+    "disclosures": [
+      "Strawberry provided 7,000 complimentary test credits; SXF / AI retained editorial control. No interview response is incorporated."
+    ],
+    "limitations": [
+      "Single exploratory evaluation and one controlled synthetic enterprise case; no representative multi-run agent success rate, security certification or measured return on investment. Browser process sums and benchmarks do not isolate Photon."
+    ],
+    "reading_minutes": 8,
+    "related": [
+      "strawberry-photon"
+    ],
+    "pdf": "/research/case-studies/strawberry-photon/assets/strawberry-photon-evidence-note.pdf",
+    "parent": "strawberry-photon",
+    "breadcrumb": "Evidence Note"
+  },
+  {
     "id": "emagi-digital-employees",
     "slug": "emagi-digital-employees",
     "status": "published",

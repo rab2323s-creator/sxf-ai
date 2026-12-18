@@ -1,0 +1,141 @@
+{
+  "seab": {
+    "source_hash_matches": 11,
+    "raw_meter_rows": 146,
+    "unique_meter_rows": 144,
+    "applied_adjustments": 3,
+    "usage_matches": 48,
+    "eligibility_matches": 96,
+    "eligible_routes": 38,
+    "space": 230400,
+    "feasible": 29,
+    "frozen_csv_checks_passed": 242,
+    "frozen_csv_checks_total": 242,
+    "optimum": [
+      "624618.87344",
+      "806076.7806000",
+      [
+        "B-P",
+        "B-P",
+        "D-P",
+        "A-P",
+        "C-P",
+        "D-P",
+        "B-S",
+        "B-P",
+        "A-S",
+        "D-S",
+        "A-S",
+        "C-S"
+      ],
+      "363436.93672",
+      "454165.8903000"
+    ],
+    "runner_up": [
+      "624625.20704",
+      "805946.0046000",
+      [
+        "B-P",
+        "B-P",
+        "D-P",
+        "A-P",
+        "C-P",
+        "D-P",
+        "B-S",
+        "B-P",
+        "C-P",
+        "D-S",
+        "A-S",
+        "C-S"
+      ],
+      "363440.10352",
+      "454100.5023000"
+    ]
+  },
+  "finance": {
+    "raw_rows": 66,
+    "posted_count": 21,
+    "settled_count": 18,
+    "posted": 130350,
+    "matched": 81150,
+    "outstanding": 49400,
+    "overpaid": 200,
+    "overdue": 22000,
+    "overdue_count": 7,
+    "unauthorized": 6950,
+    "unauthorized_paid": 3750,
+    "mismatch": 7200,
+    "over_limit": 1300,
+    "unmatched": 1400
+  },
+  "eurostat": {
+    "explicit_cells": 5076,
+    "zero_cells": 81,
+    "blank_cells": 216,
+    "usable_cells": 4779,
+    "expected_cells": 5103,
+    "data_gaps": 324,
+    "country_count_1mw": 27,
+    "median_price": "0.1453",
+    "annual_mwh": "7971.60",
+    "minimum": [
+      "FI",
+      "0.0852"
+    ],
+    "maximum": [
+      "IE",
+      "0.2284"
+    ],
+    "median_bill": "1158273.4800"
+  },
+  "browser": {
+    "Speedometer 3.1": {
+      "strawberry": [
+        62,
+        61.8,
+        61.8
+      ],
+      "chrome": [
+        64.8,
+        64.5,
+        64.4
+      ],
+      "strawberry_mean": 61.86666666666667,
+      "chrome_mean": 64.56666666666666,
+      "strawberry_sd": 0.1154700538379268,
+      "chrome_sd": 0.2081665999466094
+    },
+    "JetStream 3.0": {
+      "strawberry": [
+        479.46,
+        473.92,
+        464.98
+      ],
+      "chrome": [
+        467.07,
+        475.53,
+        475.5
+      ],
+      "strawberry_mean": 472.7866666666667,
+      "chrome_mean": 472.7,
+      "strawberry_sd": 7.3062256557906196,
+      "chrome_sd": 4.8757460967527795
+    },
+    "Idle process memory MB": {
+      "strawberry": [
+        858.8,
+        963.4,
+        882.4
+      ],
+      "chrome": [
+        448.1,
+        430.6,
+        447.9
+      ],
+      "strawberry_mean": 901.5333333333333,
+      "chrome_mean": 442.2,
+      "strawberry_sd": 54.862130229634126,
+      "chrome_sd": 10.046392387319925
+    }
+  }
+}

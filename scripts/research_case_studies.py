@@ -60,6 +60,9 @@ INDEXABLE_RESEARCH_PDFS = {
     "/research/case-studies/emagi-digital-employees/assets/emagi-founder-interview.pdf",
     "/research/case-studies/emagi-digital-employees/assets/emagi-evidence-note.pdf",
     "/research/case-studies/hermoso-agentic-marketing/assets/hermoso-agentic-marketing-research.pdf",
+    "/research/case-studies/strawberry-photon/assets/strawberry-photon-research.pdf",
+    "/research/case-studies/strawberry-photon/assets/strawberry-photon-editorial-analysis.pdf",
+    "/research/case-studies/strawberry-photon/assets/strawberry-photon-evidence-note.pdf",
 }
 
 

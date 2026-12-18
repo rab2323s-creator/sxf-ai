@@ -154,7 +154,7 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
                 **({"sameAs": a["sameAs"]} if a.get("sameAs") else {})} for a in pub["authors"]]
     publisher = {"@type": "Organization", "@id": BASE + "/research/#publisher",
                  "name": "SXF / AI Research", "url": BASE + "/research/"}
-    schema = {"@type": "Article", "@id": url + "#article", "url": url, "mainEntityOfPage": url,
+    schema = {"@type": pub.get("schema_type", "Article"), "@id": url + "#article", "url": url, "mainEntityOfPage": url,
               "headline": pub["title"], "description": pub["description"], "abstract": pub["abstract"],
               "datePublished": pub["published"], "dateModified": pub["revised"], "inLanguage": "en",
               "author": authors, "publisher": publisher, "image": image,
@@ -186,7 +186,7 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
     respondent = (f'<p class="paper-respondent">Interview respondent <strong>{escape(pub["respondent"])}</strong></p>'
                   if "respondent" in pub else "")
     abstract = (f'<section class="paper-abstract"><h2>Abstract</h2><p>{escape(pub["abstract"])}</p></section>'
-                if pub["abstract"] != pub["subtitle"] else "")
+                if pub["abstract"] != pub["subtitle"] and pub.get("schema_type") != "ScholarlyArticle" else "")
     period = pub.get("research_period")
     research_period = f'<p class="paper-period">Research period <span>{escape(period)}</span></p>' if period else ""
     if cover_art := pub.get("cover"):
@@ -232,5 +232,15 @@ def render_monograph(root: Path, pub: Publication, records: dict[str, Publicatio
 <form method="dialog"><button class="paper-control">Close figure</button></form>
 <figure><figcaption></figcaption></figure>
 </dialog>'''
-    return document(pub["seo_title"], pub["description"], path, [schema, trail], main,
+    html = document(pub["seo_title"], pub["description"], path, [schema, trail], main,
                     social=art, article=True, monograph=pub)
+    if pub.get("schema_type") == "ScholarlyArticle":
+        fields = [("citation_title", pub["title"]),
+                  *[("citation_author", a["name"]) for a in pub["authors"]],
+                  ("citation_publication_date", pub["published"].replace("-", "/")),
+                  ("citation_technical_report_institution", "SXF / AI Research")]
+        if pub.get("pdf"):
+            fields.append(("citation_pdf_url", absolute(pub["pdf"])))
+        meta = "".join(f'<meta name="{key}" content="{escape(value, quote=True)}">\n' for key, value in fields)
+        html = html.replace("</head>", meta + "</head>", 1)
+    return html
