@@ -1,0 +1,44 @@
+name: Autonomy research candidate
+on:
+  push:
+    branches: [research/autonomy-v3-archive]
+    paths:
+      - '.github/workflows/autonomy-research.yml'
+      - 'research/autonomous-ai-agent-benchmark/v3.2/**'
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Run simulation
+        working-directory: research/autonomous-ai-agent-benchmark/v3.2
+        run: python simulator.py
+      - name: Check baseline invariants
+        working-directory: research/autonomous-ai-agent-benchmark/v3.2
+        run: |
+          python - <<'PY'
+          import numpy as np, json
+          with np.load('baseline.npz') as d:
+              a=d['raw']
+              assert a.shape==(8,12500,17)
+              assert np.isfinite(a).all()
+              assert (a[:,:,2]==(a[:,:,0]*(1-a[:,:,1]))).all()
+              assert (a[:,:,5]<=a[:,:,4]).all()
+              assert (a[:,:,10]<=30).all()
+              result={str(n):dict(zip(d['fields'].tolist(),row.tolist())) for n,row in zip(d['architectures'],a.mean(axis=1))}
+              print(json.dumps(result,indent=2))
+              open('summary.json','w').write(json.dumps(result,indent=2))
+          PY
+          sha256sum *.npz *.json simulator.py > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autonomy-v32-candidate
+          path: research/autonomous-ai-agent-benchmark/v3.2/
+          retention-days: 30
