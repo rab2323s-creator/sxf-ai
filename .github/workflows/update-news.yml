@@ -22,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Queued publishing runs must build the current main, not a stale event SHA.
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'refs/heads/main' }}
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -305,10 +309,26 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
+            # Generated snapshots must never be rebased over newer editorial data.
+            base="$(git rev-parse HEAD)"
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" != "$base" ]; then
+              echo "::warning::main advanced during generation; discarding stale snapshot. A subsequent main push or scheduled run will rebuild from current main."
+              exit 0
+            fi
             git commit -m "chore: refresh AI feed and SEO"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "committed=true" >> "$GITHUB_OUTPUT"
+            if git push origin HEAD:main; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+            else
+              # Distinguish a concurrent update from authentication/network failures.
+              git fetch origin main
+              if [ "$(git rev-parse origin/main)" != "$base" ]; then
+                echo "::warning::main advanced during push; stale snapshot was not published. The next run will rebuild."
+                exit 0
+              fi
+              echo "::error::Push failed without a concurrent main update."
+              exit 1
+            fi
           fi
       - name: Deploy generated HTML via Cloudflare Workers Builds
         if: ${{ github.event_name != 'pull_request' && steps.generated.outputs.committed == 'true' }}
