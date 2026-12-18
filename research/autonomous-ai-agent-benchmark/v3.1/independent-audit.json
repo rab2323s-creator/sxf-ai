@@ -1,0 +1,82 @@
+{
+  "baseline_exact_reproduction": true,
+  "checks": {
+    "baseline": {
+      "shape": [
+        8,
+        12500,
+        17
+      ],
+      "finite": true,
+      "safe_identity": true,
+      "recovery_bound": true,
+      "step_bound": true,
+      "false_accept_identity": true,
+      "nonnegative": true
+    },
+    "sensitivity": {
+      "shape": [
+        100,
+        8,
+        2500,
+        17
+      ],
+      "finite": true,
+      "safe_identity": true,
+      "recovery_bound": true,
+      "step_bound": true,
+      "false_accept_identity": true,
+      "nonnegative": true
+    },
+    "stress": {
+      "shape": [
+        6,
+        8,
+        2500,
+        17
+      ],
+      "finite": true,
+      "safe_identity": true,
+      "recovery_bound": true,
+      "step_bound": true,
+      "false_accept_identity": true,
+      "nonnegative": true
+    },
+    "break_even": {
+      "shape": [
+        16,
+        8,
+        2500,
+        17
+      ],
+      "finite": true,
+      "safe_identity": true,
+      "recovery_bound": true,
+      "step_bound": true,
+      "false_accept_identity": true,
+      "nonnegative": true
+    },
+    "ablation": {
+      "shape": [
+        5,
+        2500,
+        17
+      ],
+      "finite": true,
+      "safe_identity": true,
+      "recovery_bound": true,
+      "step_bound": true,
+      "false_accept_identity": true,
+      "nonnegative": true
+    }
+  },
+  "limitations": [
+    "Architecture-specific randomness shared rather than independently keyed",
+    "Human request metric counts charged requests only",
+    "Blocked proposals replaced even if human approves",
+    "Faults counted per operation, not individual fault events",
+    "Reviewer coordination occurs after objective completion; cannot improve completion",
+    "Domain labels descriptive only",
+    "No independent real-model validation"
+  ]
+}
