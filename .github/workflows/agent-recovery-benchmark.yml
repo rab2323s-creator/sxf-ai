@@ -1,0 +1,30 @@
+name: Agent recovery benchmark
+on:
+  push:
+    branches:
+      - research/ai-agent-recovery-benchmark
+    paths:
+      - 'research/ai-agent-rollback-benchmark/**'
+      - '.github/workflows/agent-recovery-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research/ai-agent-rollback-benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-recovery-results
+          path: research/ai-agent-rollback-benchmark/data/
+          if-no-files-found: error
