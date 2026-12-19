@@ -13913,6 +13913,244 @@
         "alt": "SXF diagram contrasting ordinary text MCP tool results with a sandboxed interactive Copilot MCP App view, both using the same server authorization boundary.",
         "caption": "Original SXF conceptual diagram: UI presentation changes, while tool authorization and independent verification remain necessary."
       }
+    },
+    "gpt-live-1-2-video-pricing": {
+      "reviewed_at": "2026-12-19",
+      "sxf_published_at": "2026-12-19",
+      "seo_title": "GPT-Live-1.2: Video, API Pricing & How It Works | SXF",
+      "h1": "GPT-Live-1.2: Full-Duplex Video, API Pricing and Availability",
+      "meta_description": "GPT-Live-1.2 adds simultaneous voice and live video. Compare ChatGPT access, API pricing, 10-minute session costs, setup and safety limits.",
+      "source_name": "OpenAI",
+      "primary_source": "https://openai.com/index/introducing-gpt-live-1-2",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-live-1-2/",
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "https://developers.openai.com/api/docs/guides/live",
+        "https://developers.openai.com/api/docs/pricing#live-session-duration",
+        "https://deploymentsafety.openai.com/gpt-live-1-2/harmful-validation"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "OpenAI launched GPT-Live-1.2 on December 18, 2026, adding live video input to a voice model that can listen and speak simultaneously. The model is available for eligible ChatGPT plans and via the OpenAI API. SXF examines pricing by session duration, WebRTC setup, delegation architecture, video limitations and what product teams should test before deployment.",
+      "keywords": [
+        "GPT-Live-1.2",
+        "GPT Live 1.2 pricing",
+        "GPT-Live-1.2 API",
+        "ChatGPT live video",
+        "full-duplex video AI",
+        "real-time voice agent"
+      ],
+      "longtail_keywords": [
+        "GPT Live 1.2 API price per minute",
+        "how to use GPT Live 1.2 video in ChatGPT",
+        "GPT Live 1.2 WebRTC setup",
+        "GPT Live 1.2 vs GPT Live 1.1",
+        "how much does a 10 minute GPT Live video session cost"
+      ],
+      "search_intent": "News plus technical/commercial investigation: what GPT-Live-1.2 changes, how to access it, documented session pricing and integration caveats.",
+      "search_questions": [
+        "What is GPT-Live-1.2?",
+        "What does full-duplex video mean?",
+        "Who can use live video in ChatGPT?",
+        "What does the GPT-Live-1.2 API cost?",
+        "How do developers connect live video?",
+        "Can GPT-Live-1.2 take actions directly?"
+      ],
+      "editorial": {
+        "what_changed": "OpenAI released GPT-Live-1.2 on December 18, 2026. A full-duplex voice model can now process live camera or screen video while listening and speaking. This is a new video input capability, not a claim that the model generates video output.",
+        "why_it_matters": "Real-time assistants can guide users through visible tasks while they speak. Developers must budget active video minutes, test interruption handling and maintain explicit delegation boundaries for tool actions.",
+        "what_to_verify": "Check plan and rollout eligibility, session type, live model ID, active-versus-standby billing, separate backend charges, video permissions and accuracy on fast movements or small text."
+      },
+      "evidence": [
+        {
+          "label": "Release and scope",
+          "fact": "The December 18 announcement introduces GPT-Live-1.2 with simultaneous live video, listening and speaking.",
+          "source": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "Consumer availability",
+          "fact": "GPT-Live-1.2 is default on Plus, Pro, Business and Enterprise; Free and Go use GPT-Live-1.2 Quip. Live video and screen sharing are announced for eligible paid users on iOS and Android.",
+          "source": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "API model and modalities",
+          "fact": "The documented model ID is gpt-live-1.2. The Live API takes audio, text and video input, but video is input-only.",
+          "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+        },
+        {
+          "label": "Published session rates",
+          "fact": "The model documentation lists active audio sessions at $0.05/min, active with video at $0.07/min and standby at $0.02/min; backend model and tools bill separately.",
+          "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+        },
+        {
+          "label": "Connection requirements",
+          "fact": "Developer guidance requires a trusted server with an OpenAI project key and supports connecting microphone and video over WebRTC.",
+          "source": "https://developers.openai.com/api/docs/guides/live"
+        },
+        {
+          "label": "Safety architecture",
+          "fact": "The system card describes a front-end listener/speaker that delegates complex tool or reasoning work to a separate backend instead of directly calling tools.",
+          "source": "https://deploymentsafety.openai.com/gpt-live-1-2/harmful-validation"
+        }
+      ],
+      "limitations": "Rates and eligibility are documented as of December 19, 2026 and can change. SXF has not conducted an independent live-session benchmark or measured end-to-end video latency, speech quality or tool success rates. Vendor benchmark wins and customer testimonials are not independent SXF results. A live visual assistant may miss quick movements, misread small text or mistakenly assert that a step was completed. Billing examples exclude standby changes, backend inference, tool charges, taxes and other integration costs.",
+      "analysis": [
+        {
+          "heading": "What is GPT-Live-1.2, and what does full-duplex video mean?",
+          "source": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "paragraphs": [
+            "GPT-Live-1.2 is OpenAI's December 18 real-time model for spoken conversation with live visual input. Full duplex means the assistant can listen while speaking rather than forcing each participant into isolated turns. With this release, video frames from a camera or shared screen can be interpreted during that same conversation.",
+            "Video is an input modality, not video generation. A customer pointing a camera at a router can describe a connection problem, hear guidance and show each cable without repeatedly taking still pictures. The relevant improvement is the interaction loop; reliable task completion still has to be tested on real devices.",
+            "The model can hand complex work to a separate backend model. A natural voice interface alone is not evidence that an action took place or that a user granted permission."
+          ]
+        },
+        {
+          "heading": "Where is GPT-Live-1.2 available in ChatGPT?",
+          "source": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "paragraphs": [
+            "OpenAI lists GPT-Live-1.2 as the default for Plus, Pro, Business and Enterprise voice, and a distinct Quip variant for Free and Go. It says live camera video and screen sharing are available on ChatGPT iOS and Android to eligible Plus, Pro, Business and Enterprise users; feature access still depends on supported devices and rollout.",
+            "To use video, start a voice conversation and enable the camera using the video icon. To explain a mobile screen, open the plus menu and select Share screen. Users control when the camera or screen is shared, and should stop sharing before showing sensitive information.",
+            "Do not infer that a voice plan includes API usage credits. ChatGPT access and the developer API have separate product and billing rules."
+          ]
+        },
+        {
+          "heading": "How much does the GPT-Live-1.2 API cost?",
+          "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "paragraphs": [
+            "OpenAI's model documentation lists $0.05 per active audio minute, $0.07 per active minute with video and $0.02 per standby minute. The video-on rate is 40% higher than the audio-only active rate: ($0.07 - $0.05) / $0.05. These are session-duration rates, not a quoted all-in cost for a finished service interaction.",
+            "For an illustrative 10-minute continuously active call, audio-only base cost is 10 × $0.05 = $0.50; with live video throughout it is 10 × $0.07 = $0.70. A mixed call with six active audio-only minutes and four active video minutes costs 6 × $0.05 + 4 × $0.07 = $0.58. Ten minutes entirely in standby would be $0.20. Each calculation uses the documented per-minute rates, not a measured invoice.",
+            "Real deployment budgets need separate allowances for backend models, tool execution, telephony or transport, observability and retries. Track billed active-video minutes explicitly; a seemingly short support call can have different costs depending on when the camera is enabled."
+          ]
+        },
+        {
+          "heading": "How do developers build a live video agent?",
+          "source": "https://developers.openai.com/api/docs/guides/live",
+          "paragraphs": [
+            "Use the documented model ID gpt-live-1.2 and a trusted server to handle project credentials. A supported client can capture microphone audio and opt-in camera video, then establish a WebRTC connection. Do not place a project API key in browser code or expose camera access without clear user consent.",
+            "Define what the front-end can say, what must be verified by a backend agent and which operations require user confirmation. OpenAI documents speech_eagerness to adjust how promptly the assistant responds during pauses; tuning it changes conversational pacing, not the authority of an action.",
+            "Before production, test network interruptions, background conversation, overlapping speech, tiny on-screen text, camera on/off transitions, screen-share redaction, and backend timeout recovery. Record user-visible confirmations separately from an agent's spoken assertion."
+          ]
+        },
+        {
+          "heading": "GPT-Live-1.2 vs earlier voice and video workflows",
+          "source": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "paragraphs": [
+            "The previous GPT-Live-1 architecture already supported simultaneous listening and speaking. The new distinction is adding continuous video inputs to that interaction. Compared with workflows that require a screenshot or separate visual question, the live feed provides more timely context but also adds video-specific privacy, accuracy and cost considerations.",
+            "OpenAI reports better results on most of its audio safety evaluations than GPT-Live-1.1 and says the new model matched or beat the alternatives it tested on four of five video benchmarks. These are OpenAI-reported evaluations with specific protocols, not a universal accuracy or latency guarantee.",
+            "The operational choice depends on the task. Audio-only is cheaper for intent collection and status updates; live video becomes useful when the assistant genuinely needs to observe physical objects or evolving on-screen state. Neither mode should replace a confirmation step for irreversible actions."
+          ]
+        },
+        {
+          "heading": "What are the safety and accessibility trade-offs?",
+          "source": "https://deploymentsafety.openai.com/gpt-live-1-2/harmful-validation",
+          "paragraphs": [
+            "The release describes uses such as accessible real-time guidance, sign translation, troubleshooting and step-by-step feedback. Those uses demand careful calibration: a model might overlook fast movement, interpret a small label incorrectly or say a step is complete when it is not.",
+            "Treat camera permission, recording policy and backend delegation as separate security boundaries. Ask the user before sharing a sensitive screen; minimize retained material; log tool actions without storing unnecessary visual content. For physical or consequential instructions, require a human or trusted sensor to confirm the state.",
+            "OpenAI's deployment safety documentation adds live-video evaluations and describes frontend/backend separation. A successful demonstration is not a substitute for application-specific testing or an audit of operational safeguards."
+          ]
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "GPT-Live Transcribe model reference",
+          "url": "/models/gpt-live-transcribe/",
+          "description": "Distinguish a streaming transcription model from a full-duplex audiovisual conversation model."
+        },
+        {
+          "title": "AI voice agent platforms",
+          "url": "/guides/best-ai-voice-agent-platforms/",
+          "description": "Compare voice-agent system design and operational requirements."
+        },
+        {
+          "title": "AI agent security",
+          "url": "/guides/ai-agent-security/",
+          "description": "Assess tool authorization, prompt injection and human verification in agent workflows."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm whether the desired ChatGPT plan and device support live video.",
+        "Use gpt-live-1.2 in the developer API and keep credentials on a trusted server.",
+        "Ask permission for camera and screen sharing; expose a clear stop-sharing control.",
+        "Estimate active audio, active video and standby minutes separately.",
+        "Add the cost of backend models and tools beyond base session charges.",
+        "Test interruptions, small text, quick movements and falsely claimed step completion.",
+        "Require independent confirmation before consequential tool or physical actions."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF ANALYSIS / SESSION COST",
+        "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "heading": "GPT-Live-1.2 API pricing: 10-minute call scenarios",
+        "columns": [
+          "Call configuration",
+          "Minutes",
+          "Rate or calculation",
+          "Base cost"
+        ],
+        "rows": [
+          [
+            "Active audio only",
+            "10 audio",
+            "10 × $0.05/min",
+            "$0.50"
+          ],
+          [
+            "Active video throughout",
+            "10 video",
+            "10 × $0.07/min",
+            "$0.70"
+          ],
+          [
+            "Mixed active session",
+            "6 audio + 4 video",
+            "6 × $0.05 + 4 × $0.07",
+            "$0.58"
+          ],
+          [
+            "Standby only",
+            "10 standby",
+            "10 × $0.02/min",
+            "$0.20"
+          ]
+        ],
+        "intro": "Original SXF arithmetic from OpenAI's published session-duration charges; the scenario assumes the specified state for the whole 10-minute interval.",
+        "note": "Illustrative base session costs, not invoices. Backend model use, tools, taxes and other costs are excluded; switching between states changes the total.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "GPT-Live-1.2 FAQ",
+      "faq": [
+        {
+          "question": "What is GPT-Live-1.2?",
+          "answer": "A real-time OpenAI voice model released December 18, 2026, with simultaneous speaking, listening and live video input."
+        },
+        {
+          "question": "Does GPT-Live-1.2 generate video?",
+          "answer": "No. Its documented video modality is input-only: the model interprets what users share while responding in audio or text."
+        },
+        {
+          "question": "How much does GPT-Live-1.2 cost per minute?",
+          "answer": "The documented API base rate is $0.05 for active audio, $0.07 for active video and $0.02 for standby per minute. Backend and tool charges are additional."
+        },
+        {
+          "question": "How much is a 10-minute GPT-Live-1.2 video call?",
+          "answer": "Ten continuously active video minutes have an illustrative base session charge of $0.70, excluding separately billed backend models, tools and other costs."
+        },
+        {
+          "question": "Is GPT-Live-1.2 available on ChatGPT Free?",
+          "answer": "Free and Go use a separate GPT-Live-1.2 Quip voice variant. The December 18 announcement limits the described mobile live-video/screen-sharing availability to Plus, Pro, Business and Enterprise."
+        },
+        {
+          "question": "How can I connect GPT-Live-1.2 to a website?",
+          "answer": "Use a trusted backend and the documented Live API. WebRTC connects microphone audio and optional camera video; protect project credentials and require camera consent."
+        },
+        {
+          "question": "Can GPT-Live-1.2 call tools directly?",
+          "answer": "The published architecture routes complex work to a separate backend agent or model; validate delegated actions and obtain user approval where needed."
+        },
+        {
+          "question": "Is GPT-Live-1.2 better than GPT-Live-1.1?",
+          "answer": "OpenAI reports improvements in evaluated voice and safety tasks, with live video as the central new capability. SXF has not independently replicated those tests."
+        }
+      ]
     }
   }
 }
