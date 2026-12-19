@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "c62cc098ba84a68bca5a68eef9030011e0bed0008728407018ac97ded3d3f81b",
-  "candidate_count": 9,
+  "snapshot_hash": "6653035e1fdeaf31c15b3c44c369036dcf9f04f4ed43c0aa2e548b8388185801",
+  "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -395,6 +395,174 @@
     },
     {
       "rank": 3,
+      "signal_slug": "gpt-live-1-2-video-pricing",
+      "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "source": "OpenAI",
+      "category": "Tools",
+      "published": "2026-12-18T08:00:00Z",
+      "priority_score": 136,
+      "evidence_hash": "fe3a5e118e08d16f50f0f458fc2186425005d4f17cd8317d0692d84ff1776991",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": [
+            "https://developers.openai.com/api/docs/pricing"
+          ]
+        },
+        "signal": {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
+          "source": "OpenAI",
+          "published": "2026-12-18T08:00:00Z",
+          "category": "Tools",
+          "tags": [
+            "Multimodal AI",
+            "OpenAI"
+          ],
+          "summary": "OpenAI launched GPT-Live-1.2 on December 18, 2026, adding live video input to a voice model that can listen and speak simultaneously. The model is available for eligible ChatGPT plans and via the OpenAI API. SXF examines pricing by session duration, WebRTC setup, delegation architecture, video limitations and what product teams should test before deployment.",
+          "signal_score": 46,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [
+          {
+            "model_id": "gpt-live-1",
+            "provider": "OpenAI",
+            "family": "GPT-Live",
+            "model": "GPT-Live 1",
+            "context_window": null,
+            "max_output": null,
+            "knowledge_cutoff": "2025-07-31",
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "text",
+                "audio"
+              ],
+              "output": [
+                "text",
+                "audio"
+              ]
+            },
+            "positioning": "Full-duplex voice model for natural real-time conversations with simultaneous listening and speaking plus backend-agent delegation.",
+            "pricing_standard": {
+              "start": "2026-10-06",
+              "end": null,
+              "rates": {
+                "minute": 0.05
+              }
+            },
+            "pricing_long_context": null,
+            "verified_at": "2026-10-06",
+            "official_sources": [
+              "https://developers.openai.com/api/docs/models/gpt-live-1",
+              "https://developers.openai.com/api/docs/pricing"
+            ],
+            "history": [
+              {
+                "sequence": 30,
+                "type": "model_added",
+                "model_id": "gpt-live-1",
+                "verified_at": "2026-10-06",
+                "previous_event_hash": "4dfd60fb6593193adad5d7ffd8664215e4d1b9b8724c3367d053b3836c60e400",
+                "snapshot": {
+                  "provider": "OpenAI",
+                  "family": "GPT-Live",
+                  "model": "GPT-Live 1",
+                  "context_window": null,
+                  "max_output": null,
+                  "knowledge_cutoff": "2025-07-31",
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "audio"
+                    ],
+                    "output": [
+                      "text",
+                      "audio"
+                    ]
+                  },
+                  "pricing": {
+                    "standard": [
+                      {
+                        "start": "2026-10-06",
+                        "end": null,
+                        "rates": {
+                          "minute": 0.05
+                        }
+                      }
+                    ]
+                  }
+                },
+                "evidence": {
+                  "provider": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "family": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "model": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "context_window": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "max_output": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "reasoning": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "modalities": "https://developers.openai.com/api/docs/models/gpt-live-1",
+                  "pricing": "https://developers.openai.com/api/docs/pricing"
+                },
+                "event_id": "evt_109e8760884c7dbaca2e",
+                "event_hash": "109e8760884c7dbaca2e49786a482952ef012ed03aaaf2c106aabc850c2f6526"
+              }
+            ]
+          }
+        ],
+        "source_urls": [
+          "https://developers.openai.com/api/docs/models/gpt-live-1",
+          "https://developers.openai.com/api/docs/pricing",
+          "https://openai.com/index/introducing-gpt-live-1-2"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "pricing_or_capability_impact",
+          "before_vs_after",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 4,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -468,7 +636,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -539,7 +707,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -613,7 +781,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "nano-banana-3-google-search",
       "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -687,7 +855,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "github-copilot-mcp-apps",
       "signal_url": "https://sxf.si/signals/github-copilot-mcp-apps/",
       "title": "MCP Apps in the GitHub Copilot app",
@@ -760,7 +928,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "google-flow-ai-agent-60-second-video",
       "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
       "title": "A more helpful creative agent in Google Flow",
@@ -834,7 +1002,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "github-copilot-programmatic-tool-calling",
       "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
       "title": "Programmatic tool calling in GitHub Copilot",

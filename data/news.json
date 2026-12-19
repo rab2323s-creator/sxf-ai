@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-19T05:21:54.650092Z",
+  "updated_at": "2026-12-19T10:51:09.351979Z",
   "items": [
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "summary": "OpenAI launched GPT-Live-1.2 on December 18, 2026, adding live video input to a voice model that can listen and speak simultaneously. The model is available for eligible ChatGPT plans and via the OpenAI API. SXF examines pricing by session duration, WebRTC setup, delegation architecture, video limitations and what product teams should test before deployment.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
+      "source": "OpenAI",
+      "published": "2026-12-18T08:00:00Z",
+      "category": "Tools",
+      "tags": [
+        "Multimodal AI",
+        "OpenAI"
+      ],
+      "signal_score": 46
+    },
     {
       "title": "MCP Apps in the GitHub Copilot app",
       "summary": "GitHub introduced MCP Apps in the GitHub Copilot app on December 16, 2026, as a public preview. Compatible servers can present interactive charts, diagrams and editable forms within a session. SXF explains setup, the UI-to-tool boundary, supported examples, security checks and when an interactive view is worth the extra engineering.",
@@ -193,7 +207,7 @@
     "publishing_configured": 9,
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
-      "OpenAI": 186,
+      "OpenAI": 187,
       "Google AI": 34,
       "Hugging Face": 76,
       "GitHub": 115,
@@ -204,7 +218,7 @@
       "Microsoft": 3
     },
     "current_counts": {
-      "OpenAI": 1,
+      "OpenAI": 2,
       "Google AI": 4,
       "Hugging Face": 5,
       "GitHub": 2,
@@ -228,14 +242,14 @@
         "age_rejection_count": 1387,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 1,
+        "publish_count": 2,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Google AI": {
@@ -258,7 +272,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Hugging Face": {
@@ -281,7 +295,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "GitHub": {
@@ -304,7 +318,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Google Research": {
@@ -327,7 +341,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Anthropic": {
@@ -350,7 +364,7 @@
         "adapter_invalid_count": 8,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Meta": {
@@ -373,7 +387,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "xAI": {
@@ -396,7 +410,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       },
       "Microsoft": {
@@ -419,7 +433,7 @@
         "adapter_invalid_count": 0,
         "adapter_fetch_failure_count": 0,
         "schema_drift": false,
-        "last_successful_fetch": "2026-12-19T05:21:14.296309Z",
+        "last_successful_fetch": "2026-12-19T10:50:36.713737Z",
         "errors": []
       }
     },
