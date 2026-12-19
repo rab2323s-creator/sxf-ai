@@ -14151,6 +14151,206 @@
           "answer": "OpenAI reports improvements in evaluated voice and safety tasks, with live video as the central new capability. SXF has not independently replicated those tests."
         }
       ]
+    },
+    "gemini-helium-github-copilot": {
+      "reviewed_at": "2026-12-19",
+      "sxf_published_at": "2026-12-19",
+      "seo_title": "Gemini Helium in GitHub Copilot: Plans, Pricing & Access | SXF",
+      "h1": "Gemini Helium in GitHub Copilot: Availability, Pricing and Benchmarks",
+      "meta_description": "Gemini Helium is now in GitHub Copilot. See eligible plans, usage-based pricing, rollout, benchmark results and how it compares with Google's API.",
+      "source_name": "GitHub",
+      "primary_source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+        "https://blog.github.com/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "GitHub made Google's Gemini Helium generally available in Copilot on December 18, 2026, for eligible usage-billed Pro, Pro+, Max, Business and Enterprise customers. Legacy annual premium-request subscriptions do not include it. This report explains eligibility, provider-list token pricing, rollout, technical benchmarks and the choice between Copilot and the direct Gemini API.",
+      "keywords": [
+        "Gemini Helium GitHub Copilot",
+        "Gemini Helium pricing",
+        "GitHub Copilot Gemini Helium availability",
+        "Gemini Helium vs Hydrogen",
+        "Gemini Helium API"
+      ],
+      "search_intent": "News and practical research: is Gemini Helium available in Copilot, who can select it, what does it cost and how should developers evaluate it?",
+      "editorial": {
+        "what_changed": "On December 18, 2026, GitHub announced general availability of Google Gemini Helium in GitHub Copilot under usage-based billing; rollout remains gradual.",
+        "why_it_matters": "Developers get a new agentic coding model choice, but plan and billing eligibility determine access. Token costs and task success should be assessed together.",
+        "what_to_verify": "Check plan and billing migration, model picker, organizational model policy, vendor list pricing, model-task evaluations and any additional charges."
+      },
+      "evidence": [
+        {
+          "label": "Release and eligibility",
+          "fact": "GitHub announced Helium availability December 18 for usage-billed Copilot Pro, Pro+, Max, Business and Enterprise; rollout is gradual.",
+          "source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+        },
+        {
+          "label": "Annual-plan exception",
+          "fact": "Annual subscriptions still on premium requests do not include Gemini Helium.",
+          "source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+        },
+        {
+          "label": "Price reference",
+          "fact": "Google lists $1.50 per million input tokens and $7.50 per million output tokens; GitHub describes provider list pricing for Copilot usage.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "label": "Context and model ID",
+          "fact": "Google documents model ID gemini-helium and a context window of one million tokens.",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium"
+        },
+        {
+          "label": "Vendor benchmark context",
+          "fact": "Google reports AA Intelligence Index v5.1 scores of 55 for Helium and 50 for Hydrogen at xhigh thinking.",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "label": "Billing system transition",
+          "fact": "GitHub documented its transition from premium requests to usage-based Copilot billing.",
+          "source": "https://blog.github.com/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/"
+        }
+      ],
+      "limitations": "Prices and entitlement are a December 19, 2026 snapshot and may change. The price example excludes cached token categories, tool/hosting costs, taxes, and account-specific terms. The benchmark figures come from Google or cited evaluation configurations; SXF has not independently replicated developer productivity or quality gains, nor verified each Copilot client during gradual rollout.",
+      "analysis": [
+        {
+          "heading": "What changed on December 18, 2026?",
+          "source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+          "paragraphs": [
+            "GitHub announced general availability of Google's Gemini Helium inside GitHub Copilot on December 18, 2026. The release is particularly relevant to agentic coding: a developer can ask an assistant to investigate a repository, make scoped changes and sequence tool calls. General availability describes the product announcement; an individual account may still be waiting for gradual rollout.",
+            "The practical news is not that GitHub has released its own new model. Helium is a Google model surfaced through Copilot. Google also launched Helium directly through the Gemini API and AI Studio on the same day. Which interface you choose affects tools, permissions and billing controls."
+          ]
+        },
+        {
+          "heading": "Who can use Gemini Helium in GitHub Copilot?",
+          "source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+          "paragraphs": [
+            "GitHub lists Copilot Pro, Pro+, Max, Business and Enterprise subscriptions on usage-based billing. Annual subscriptions still using the older premium-request system do not include Helium. Check both the plan and the account's billing model before assuming the model picker should expose it.",
+            "The rollout is gradual. If Helium is missing, verify your organization's approved-model policy and billing eligibility, then revisit the model picker after rollout reaches your account. Do not treat the absence of the option as proof that the announcement was reversed."
+          ]
+        },
+        {
+          "heading": "What does Gemini Helium cost in Copilot versus the Gemini API?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "paragraphs": [
+            "Google's December 18 public list price is $1.50 per million input tokens and $7.50 per million output tokens. GitHub says Helium usage is billed at provider list pricing under its usage-based system. That is a model-rate reference, not a guarantee of zero ancillary charges or the same invoice structure across providers.",
+            "For a simple illustrative uncached workload of two million input tokens and half a million output tokens, the model-token arithmetic is 2 × $1.50 + 0.5 × $7.50 = $6.75. This is a calculation, not an observed Copilot bill; caching, tooling, account allowances, applicable billing terms and changing rates can alter real totals. The free Gemini app experience is not a free Copilot API quota."
+          ]
+        },
+        {
+          "heading": "Gemini Helium vs Gemini Hydrogen: what do the benchmarks establish?",
+          "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "paragraphs": [
+            "Google reports an Artificial Analysis Intelligence Index v5.1 score of 55 for Helium at xhigh thinking versus 50 for Hydrogen, AutomationBench v1.5 scores of 52.0% versus 44.0%, and a SWE-sweep mini-SWE result of 9.1% versus 5.3%. These figures describe named tests and evaluation configurations, not every codebase or Copilot workflow.",
+            "Google also reports using more than 40% fewer output tokens at its default thinking configuration and internal live-coding cost reductions of 20% to 30% at medium thinking. These are provider-reported results; SXF has not replicated them independently. A smaller output can lower spend even where the per-token rate is unchanged, but only if success and retry rates remain acceptable."
+          ]
+        },
+        {
+          "heading": "How should teams evaluate Helium for real agentic coding?",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+          "paragraphs": [
+            "Start with a fixed set of representative repositories and tasks: multi-file bug fixes, code explanation, test writing, pull-request review and tool-heavy debugging. Compare accepted patches, test-pass rates, false claims about completed changes, total consumed input/output tokens and actual developer intervention. Include at least one baseline model using the same environment.",
+            "For sensitive repositories, enforce organization policies, sandbox tools where supported, require review before merges, and audit calls that could disclose secrets or modify production systems. Faster code generation does not establish correctness or permission to deploy."
+          ]
+        },
+        {
+          "heading": "When should developers use Copilot or the direct Gemini API?",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+          "paragraphs": [
+            "Copilot is a natural starting point when developers work inside supported IDEs, Copilot CLI or GitHub workflows and need integrated coding assistance. The Gemini API or AI Studio is more appropriate for teams building bespoke applications that require direct request controls and their own orchestration.",
+            "A model's one-million-token context limit describes maximum supported context, not a recommendation to send an entire repository into every request. Retrieval quality, latency, context selection, cache eligibility and privacy requirements may matter more than the headline limit."
+          ]
+        }
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "ELIGIBILITY AND COST",
+        "heading": "Copilot vs direct Gemini API: the important differences",
+        "intro": "The same underlying model can be reached through different commercial and development interfaces.",
+        "columns": [
+          "Question",
+          "GitHub Copilot",
+          "Google Gemini API"
+        ],
+        "rows": [
+          [
+            "Availability",
+            "Pro, Pro+, Max, Business and Enterprise with usage-based billing; gradual rollout",
+            "Gemini API and Google AI Studio from December 18"
+          ],
+          [
+            "Annual legacy billing",
+            "Not included while still on premium requests",
+            "Independent of Copilot subscription"
+          ],
+          [
+            "Model cost reference",
+            "Provider list pricing via GitHub usage-based billing",
+            "Google list rates: $1.50/M input, $7.50/M output tokens"
+          ],
+          [
+            "Best fit",
+            "Integrated coding and agent workflow",
+            "Custom applications and direct API orchestration"
+          ],
+          [
+            "Verify before use",
+            "Plan, model picker, org policy and account billing",
+            "Model ID, quotas, current rates and API permissions"
+          ]
+        ],
+        "note": "This table distinguishes documented eligibility from an inferred per-user entitlement; do not assume immediate access during rollout.",
+        "source": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Gemini Helium in GitHub Copilot: frequently asked questions",
+      "faq": [
+        {
+          "question": "Is Gemini Helium available in GitHub Copilot now?",
+          "answer": "GitHub announced general availability on December 18, 2026, with a gradual rollout to eligible usage-billed subscriptions."
+        },
+        {
+          "question": "Is Gemini Helium included in annual Copilot subscriptions?",
+          "answer": "Not if the annual subscription still uses the older premium-request billing model, according to GitHub's announcement."
+        },
+        {
+          "question": "How much does Gemini Helium cost?",
+          "answer": "Google's listed API price on December 18 was $1.50 per million input tokens and $7.50 per million output tokens. GitHub describes provider-list pricing under usage-based Copilot billing; verify your account's actual charges."
+        },
+        {
+          "question": "Is Gemini Helium better than Hydrogen?",
+          "answer": "Google reports higher scores on several named benchmarks, but that does not prove that every team's agent workflows will improve. Compare success rate, retries, runtime and billed tokens on your own tasks."
+        },
+        {
+          "question": "What is the Gemini Helium model ID?",
+          "answer": "Google's developer documentation identifies it as gemini-helium."
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "AI agent reliability research",
+          "url": "/research/ai-agent-reliability/",
+          "description": "How to evaluate multi-step agent tasks and failure modes."
+        },
+        {
+          "title": "Understanding AI model benchmarks",
+          "url": "/guides/ai-model-benchmarks-explained/",
+          "description": "Read benchmark scores with context."
+        },
+        {
+          "title": "AI model cost calculator",
+          "url": "/tools/ai-model-cost-calculator/",
+          "description": "Explore model-token budgeting."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm that your Copilot subscription is on usage-based billing.",
+        "Check the model picker and organization model policies.",
+        "Compare fixed coding tasks with baseline models and record accepted changes, total tokens and retries.",
+        "Review sensitive code changes before approving or merging."
+      ]
     }
   }
 }
