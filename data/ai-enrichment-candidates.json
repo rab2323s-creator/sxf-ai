@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "6653035e1fdeaf31c15b3c44c369036dcf9f04f4ed43c0aa2e548b8388185801",
+  "snapshot_hash": "a03401727bdd07e7f0036876ff814ca54035218637801a7b95a72e5352d0fa59",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -395,6 +395,308 @@
     },
     {
       "rank": 3,
+      "signal_slug": "gemini-helium-in-github-copilot-35e2631",
+      "signal_url": "https://sxf.si/signals/gemini-helium-in-github-copilot-35e2631/",
+      "title": "Gemini Helium in GitHub Copilot",
+      "source": "GitHub",
+      "category": "Tools",
+      "published": "2026-12-18T18:58:43Z",
+      "priority_score": 142,
+      "evidence_hash": "c41586e2b6deb313d6dda4b8ee01c3f217e42a97c89bd71066120f8dd70074d8",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "per 1 million tokens",
+          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
+          "source_urls": [
+            "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+          ]
+        },
+        "signal": {
+          "title": "Gemini Helium in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+          "signal_url": "https://sxf.si/signals/gemini-helium-in-github-copilot-35e2631/",
+          "source": "GitHub",
+          "published": "2026-12-18T18:58:43Z",
+          "category": "Tools",
+          "tags": [
+            "GitHub Copilot"
+          ],
+          "summary": "Google's Gemini Helium is now generally available in GitHub Copilot. Its intended use includes agentic coding, working through a task using a sequence of tool calls. Try it for tool-assisted, multist…",
+          "signal_score": 52,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "named-model",
+            "high-value-topic"
+          ]
+        },
+        "models": [
+          {
+            "model_id": "gemini-nano-banana-3",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Nano Banana 3",
+            "context_window": 131072,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "video"
+              ],
+              "output": [
+                "image",
+                "text"
+              ]
+            },
+            "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+              "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+            ],
+            "history": [
+              {
+                "sequence": 153,
+                "type": "model_added",
+                "model_id": "gemini-nano-banana-3",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Nano Banana 3",
+                  "context_window": 131072,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "video"
+                    ],
+                    "output": [
+                      "image",
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+                },
+                "event_id": "evt_9312cf0aa76466490e81",
+                "event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe 1",
+            "context_window": 1048576,
+            "max_output": 262144,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+            ],
+            "history": [
+              {
+                "sequence": 154,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe 1",
+                  "context_window": 1048576,
+                  "max_output": 262144,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+                },
+                "event_id": "evt_48cdbf0cb94ee6b8582a",
+                "event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-live-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe Live 1",
+            "context_window": 32768,
+            "max_output": 8192,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+            ],
+            "history": [
+              {
+                "sequence": 155,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-live-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe Live 1",
+                  "context_window": 32768,
+                  "max_output": 8192,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+                },
+                "event_id": "evt_bb621d9756fd9c1888d3",
+                "event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b"
+              }
+            ]
+          }
+        ],
+        "source_urls": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "pricing_or_capability_impact",
+          "before_vs_after",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 4,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -562,7 +864,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -636,7 +938,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -707,7 +1009,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -781,7 +1083,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "nano-banana-3-google-search",
       "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -855,7 +1157,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "github-copilot-mcp-apps",
       "signal_url": "https://sxf.si/signals/github-copilot-mcp-apps/",
       "title": "MCP Apps in the GitHub Copilot app",
@@ -928,7 +1230,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "google-flow-ai-agent-60-second-video",
       "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
       "title": "A more helpful creative agent in Google Flow",
@@ -967,79 +1269,6 @@
         "models": [],
         "source_urls": [
           "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 10,
-      "signal_slug": "github-copilot-programmatic-tool-calling",
-      "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
-      "title": "Programmatic tool calling in GitHub Copilot",
-      "source": "GitHub",
-      "category": "Tools",
-      "published": "2026-12-10T19:34:24Z",
-      "priority_score": 108,
-      "evidence_hash": "dd4ca8590002ac7c3a35f270a1640364d644b8bf189779967247bc48a4de7eff",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Programmatic tool calling in GitHub Copilot",
-          "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
-          "signal_url": "https://sxf.si/signals/github-copilot-programmatic-tool-calling/",
-          "source": "GitHub",
-          "published": "2026-12-10T19:34:24Z",
-          "category": "Tools",
-          "tags": [
-            "GitHub Copilot"
-          ],
-          "summary": "GitHub introduced opt-in programmatic tool calling across Copilot CLI, the Copilot app, VS Code and the Copilot SDK on December 10, 2026. A restricted local JavaScript runtime lets the model orchestrate multiple approved tools through run_program and return a compact result instead of requesting a separate model decision after every call. The public preview is off by default and existing organizational policies and tool permissions still apply.",
-          "signal_score": 38,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
         ]
       },
       "requested_output": {
