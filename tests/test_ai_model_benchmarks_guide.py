@@ -51,7 +51,7 @@ def assert_benchmark_body(html):
         assert f'href="#{anchor}"' in html, f"Missing TOC link: {anchor}"
     assert '/guides/how-to-choose-ai-model/' in html
     assert "Historical Artificial Analysis Intelligence Index v4.3.2" in html
-    assert "Intelligence Index v5.0.2" in html
+    assert "Intelligence Index v5.1" in html
     for image in ("intelligence-index-weights.svg", "benchmark-scoring-metrics.svg"):
         assert f'images/{image}"' in html
         assert (PAGE.parent / "images" / image).is_file()
@@ -86,7 +86,7 @@ def assert_benchmark_meta(html):
     assert page["description"] == article["description"] == DESCRIPTION
     assert page["url"] == article["url"] == URL
     assert article["datePublished"] == "2026-10-15"
-    assert article["dateModified"] == "2026-12-08"
+    assert article["dateModified"] == "2026-12-20"
     visible = capture(r'<section id="faq">(.*?)</section>', html)
     questions = [(text(q), text(a)) for q, a in
                  re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', visible, re.S)]
