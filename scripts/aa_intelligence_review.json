@@ -1,18 +1,17 @@
 {
-  "reviewed_at": "2026-12-10",
-  "content_modified": "2026-12-10",
+  "reviewed_at": "2026-12-20",
+  "content_modified": "2026-12-20",
   "methodology_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
   "leaderboard_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-  "announcement_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+  "announcement_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
   "terms_url": "https://artificialanalysis.ai/terms-of-use",
   "current": {
-    "version": "5.0.2",
-    "period": "November 2026–present",
-    "leaderboard_entries": 176,
+    "version": "5.1",
+    "period": "December 2026–present",
     "reported_leader": {
       "name": "Claude Fable 5.2",
       "configuration": "Max, Default Fallback",
-      "score": 65
+      "score": 62
     },
     "categories": [
       {
@@ -24,11 +23,11 @@
             15
           ],
           [
-            "AutomationBench-AA",
+            "AutomationBench-AA 1.5",
             5
           ],
           [
-            "GDP.pdf",
+            "GDP.pdf v1.1",
             5
           ]
         ]
@@ -52,11 +51,11 @@
         "weight": 25,
         "components": [
           [
-            "Terminal-Bench-Science 0.1.0",
+            "Terminal-Bench-Science 0.1",
             15
           ],
           [
-            "CritPt v2 (Hard Subset)",
+            "FrontierPhysics",
             10
           ]
         ]
@@ -75,7 +74,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "leaderboard_models": 96
   },
   "historical": {
     "version": "4.3.2",
@@ -157,13 +157,13 @@
         "AutomationBench-AA",
         5,
         5,
-        "Same benchmark and weight"
+        "Upgraded to 1.5; 100 tasks, three runs each"
       ],
       [
         "GDP.pdf",
         10,
         5,
-        "Moved from General to Knowledge Work"
+        "Moved to Knowledge Work in v5.0; agentic generation and grading in v1.1"
       ],
       [
         "GDPval-AA v2.1",
@@ -196,10 +196,10 @@
         "Replaced and moved to General"
       ],
       [
-        "CritPt",
+        "CritPt → FrontierPhysics",
         10,
         10,
-        "Replaced with v2 hard subset and regraded"
+        "CritPt v2 hard subset in v5.0; replaced by FrontierPhysics in v5.1"
       ],
       [
         "Terminal-Bench-Science",
@@ -334,8 +334,13 @@
     ],
     [
       "5.0.2",
-      "November 2026",
+      "November–December 2026",
       "Terminal-Bench 4.1 updated the verifiers for the same 66 tasks. FrontierCode-AA 2.0 regraded existing attempts with an updated scanner and judge review."
+    ],
+    [
+      "5.1",
+      "December 18, 2026",
+      "FrontierPhysics replaced CritPt v2 (Hard Subset). AutomationBench-AA advanced to 1.5 and GDP.pdf to v1.1. All category and component weights stayed unchanged."
     ]
   ]
 }

@@ -50,7 +50,7 @@ def anchor(href, label, cls=""):
 def evidence_status(source, checks, availability):
     check = checks.get(source)
     if check and check.get("displayed_version"):
-        # The reviewed destinations display v5.0.2. A successful response
+        # The historically reviewed destinations displayed a newer version. A successful response
         # establishes availability only, even when the displayed score agrees.
         return "source-changed"
     if (check and check["http_status"] in (404, 410)) or availability.get(source) == "unavailable":
@@ -105,7 +105,7 @@ def schema_graph(base, canonical, title, description, review, historical, h1):
         {"@type": "CreativeWork", "name": label, "url": review[key], "publisher": {"@id": evaluator_id}}
         for label, key in (
             ("Intelligence Benchmarking Methodology", "methodology_url"),
-            ("Intelligence Index v5 announcement", "announcement_url"),
+            (f'Intelligence Index v{review["current"]["version"]} announcement', "announcement_url"),
             ("Artificial Analysis Intelligence Index leaderboard", "leaderboard_url"),
         )
     ]
@@ -171,7 +171,7 @@ def hero(review, dataset, historical, rows, h1):
         f'{date_label(dataset["source_checked_at"])}</span>'
         if historical else
         f'<strong>Leaderboard checked</strong><span>{date_label(review["reviewed_at"])} · '
-        f'{current["leaderboard_entries"]} entries reported by the evaluator</span>'
+        f'{current["leaderboard_models"]} models in the evaluator’s chart</span>'
     )
     return f'''<section class="aa-hero" aria-labelledby="intelligence-answer-title">
       <div class="aa-hero-copy">
@@ -203,7 +203,7 @@ def ranking(review, dataset, historical, rows):
         leader = dataset["reported_leader"]
         return f'''<section class="aa-panel" aria-labelledby="intelligence-rankings-title">
           {section_head("Official leaderboard", "AI model intelligence rankings", "intelligence-rankings-title",
-                        f'Artificial Analysis reported {dataset["leaderboard_entries"]} leaderboard entries on {date_label(review["reviewed_at"])}. Entries can represent multiple configurations of one model.')}
+                        f'The official score chart reported {dataset["leaderboard_models"]} models on {date_label(review["reviewed_at"])}. Its displayed selection may be smaller; results refer to the tested model configurations.')}
           <div class="aa-current-lead"><div><span class="aa-label">Reported leader at review</span>
             <strong>{escape(leader["name"])}</strong><small>{escape(leader["configuration"])} · v{escape(dataset["version"])}</small></div>
             <div class="aa-current-score"><strong>{leader["score"]}</strong><span>index points</span></div></div>
@@ -268,7 +268,7 @@ def composition(review, dataset, historical):
 def jump_cards(historical):
     cards = (
         ("#leaderboard" if historical else HISTORICAL_PATH + "#leaderboard", "Compare results", "Inspect archived scores and configurations.", "M4 5h16M4 12h12M4 19h8"),
-        ("#version-history", "Version history", "Trace changes from v4.3.2 through v5.", "M12 3v18M6 7h12M6 17h12"),
+        ("#version-history", "Version history", "Trace changes from v4.3.2 to the current version.", "M12 3v18M6 7h12M6 17h12"),
         ("#cost", "Cost vs. intelligence", "Check pricing and evidence requirements.", "M4 3v17h17M8 15l4-4 3 2 5-6"),
         ("#intelligence-sources-title", "Data & sources", "Review coverage, citations and reuse terms.", "M6 3h8l4 4v14H6zM9 11h6M9 15h6"),
     )
@@ -390,12 +390,12 @@ def research(review, historical, rows, counts):
         <article class="aa-panel" aria-labelledby="intelligence-gaps-title">
           <h3 id="intelligence-gaps-title">What can score gaps tell you?</h3>
           <p>{analysis}</p>
-          <p>Scores describe the tested settings. A gap in index points has no direct interpretation as a percentage difference in ability. Check the component benchmarks that resemble your workload.</p>
+          <p>Scores describe the tested settings. A gap in index points has no direct interpretation as a percentage difference in ability. The evaluator reports that v5.1 scores fell by about three points on average at launch, largely due to the new physics benchmark; v5.0.2 and v5.1 scores are not directly comparable. Check the component benchmarks that resemble your workload.</p>
         </article>
         <article class="aa-panel" aria-labelledby="intelligence-useful-title">
           <h3 id="intelligence-useful-title">Why keep the configuration?</h3>
           <p>Reasoning effort, evaluator tools and server-side fallback can change a result. An unspecified fallback means SXF lacks evidence about the setting. Weight availability comes from the SXF model catalog and may differ from availability at the time of the run.</p>
-          <p>For v{current_version}, consult the methodology for tools by task. GDP.pdf and AA-Omniscience are tool-free in that suite, while FrontierCode-AA uses an agent harness. Provider-specific reasoning settings can represent different compute budgets.</p>
+          <p>For v{current_version}, consult the methodology for tools by task. GDP.pdf v1.1 now lets agents inspect the original PDF with sandbox tools; FrontierPhysics and FrontierCode-AA also use agent environments. AA-Omniscience and HLE-Diamond remain tool-free. Provider-specific reasoning settings can represent different compute budgets.</p>
         </article>
         <article class="aa-panel" aria-labelledby="intelligence-limits-title">
           <h3 id="intelligence-limits-title">Where does the composite fall short?</h3>
@@ -416,7 +416,7 @@ def research(review, historical, rows, counts):
           <tbody>{differences}</tbody>
         </table>
       </div>
-      <p class="aa-note">Read the {anchor(review["announcement_url"], "v5 launch announcement")} and the
+      <p class="aa-note">Read the {anchor(review["announcement_url"], f"v{current_version} launch announcement")} and the
         {anchor(review["methodology_url"], "official version history")}. Use the
         {anchor("https://artificialanalysis.ai/methodology/progress-index", "Artificial Analysis Progress Index")}
         for capability trends measured on one scale.</p>
@@ -438,7 +438,7 @@ def research(review, historical, rows, counts):
           <ul><li>{anchor(review["methodology_url"], "Intelligence Benchmarking Methodology ↗")}</li>
           <li>{anchor(review["leaderboard_url"], "Official Intelligence Index leaderboard ↗")}</li>
           <li>{anchor(review["terms_url"], "Terms of Use, section 2 ↗")}</li></ul></div>
-        <div><h3>SXF editorial review</h3><p>Observation dates show when SXF recorded the measurements. The historical table labels missing or changed evidence at the original citation. A live v{current_version} result cannot validate a v4.3.2 observation.</p>
+        <div><h3>SXF editorial review</h3><p>Observation dates show when SXF recorded the measurements. The historical source checks remain dated {date_label(review["historical"]["source_checked_at"])}; they were not repeated during this methodology update. A live v{current_version} result cannot validate a v4.3.2 observation.</p>
           <p>Redistribution permission for the evaluator’s leaderboard data was not confirmed. For citations, include the evaluator, version, tested configuration, observation date and original source.</p></div>
       </div>
       <p class="aa-note">Content revised {date_label(review["content_modified"])} · Primary sources reviewed {date_label(review["reviewed_at"])}.</p>
