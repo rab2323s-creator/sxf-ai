@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "13c4d1f93e3f23f245d17c73c4876e576da607d0a3f2a18955331a9545818c43",
+  "snapshot_hash": "889d5ac08180525e035b359863ce67fe16f96e6f49222c43e9212704525a450f",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -698,6 +698,82 @@
     },
     {
       "rank": 4,
+      "signal_slug": "codex-ai-research-human-oversight",
+      "signal_url": "https://sxf.si/signals/codex-ai-research-human-oversight/",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "source": "OpenAI",
+      "category": "Research",
+      "published": "2026-12-18T11:30:00Z",
+      "priority_score": 138,
+      "evidence_hash": "4c4cc9a6390466a471413ad83ab862c09b3eb883fba770ba9dd64de64cdedd49",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "signal_url": "https://sxf.si/signals/codex-ai-research-human-oversight/",
+          "source": "OpenAI",
+          "published": "2026-12-18T11:30:00Z",
+          "category": "Research",
+          "tags": [
+            "AI Agents",
+            "Research",
+            "OpenAI"
+          ],
+          "summary": "OpenAI's December 18, 2026 study of Codex-assisted research found that researchers answered just 51% of attempted questions correctly about the most consequential agent design decisions. Across more than 150,000 internal context windows, Codex research-design decisions rose 16-fold from April to November. SXF examines the denominators, missing disclosures and a practical oversight workflow rather than treating these findings as proof that AI agents are unsafe or autonomous researchers.",
+          "signal_score": 53,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://openai.com/index/human-oversight-of-ai-research"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 5,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -865,7 +941,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -939,7 +1015,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -1010,7 +1086,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -1084,7 +1160,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "nano-banana-3-google-search",
       "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -1158,7 +1234,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "github-copilot-mcp-apps",
       "signal_url": "https://sxf.si/signals/github-copilot-mcp-apps/",
       "title": "MCP Apps in the GitHub Copilot app",
@@ -1196,80 +1272,6 @@
         "models": [],
         "source_urls": [
           "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 10,
-      "signal_slug": "google-flow-ai-agent-60-second-video",
-      "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
-      "title": "A more helpful creative agent in Google Flow",
-      "source": "Google AI",
-      "category": "Tools",
-      "published": "2026-12-15T18:00:00Z",
-      "priority_score": 108,
-      "evidence_hash": "1d47a80dbc8150afa7648e4c9a3b56c64ff3d2eb5c7d47b2261229ef7b20db64",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "A more helpful creative agent in Google Flow",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-          "signal_url": "https://sxf.si/signals/google-flow-ai-agent-60-second-video/",
-          "source": "Google AI",
-          "published": "2026-12-15T18:00:00Z",
-          "category": "Tools",
-          "tags": [
-            "AI Agents",
-            "Google AI"
-          ],
-          "summary": "Google introduced a redesigned Flow AI Agent on December 15, 2026 for planning, generating and editing multi-shot videos up to 60 seconds. Early access is limited to eligible adult Google AI Ultra subscribers on desktop web. This SXF guide explains the difference between finished-video length and native clip length, models Flow credit costs, and compares the workflow with Runway Agent.",
-          "signal_score": 38,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
         ]
       },
       "requested_output": {
