@@ -14814,6 +14814,21 @@
           "label": "Known limitations",
           "fact": "Resource exhaustion, side channels, foreign code assumptions and known checker issues limit the assurance claim.",
           "source": "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md"
+        },
+        {
+          "label": "AnTT and Mathlib",
+          "fact": "Anthropic reports 230,852 of 230,940 eligible Mathlib theorems translated and checked; semantic equivalence to Lean is not established.",
+          "source": "https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md"
+        },
+        {
+          "label": "Verified ray tracer",
+          "fact": "Two implementations refine a real-number sampling specification linked to the rendering equation; the optimized version uses SIMD, BVH and threads.",
+          "source": "https://github.com/anthropics/rattle/blob/main/rattle/examples/ray_tracer/README.md"
+        },
+        {
+          "label": "Project status",
+          "fact": "Research preview, unmaintained, not accepting contributions and explicitly unsuitable for production or verification of hostile code.",
+          "source": "https://github.com/anthropics/rattle"
         }
       ],
       "limitations": "SXF performed a source-level documentation analysis, not a compiler build, benchmark replication, security audit or independent proof validation. Search intent is inferred from public results; keyword volumes and SXF Search Console data were not verified.",
@@ -14824,7 +14839,10 @@
         "https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md",
         "https://verus-lang.github.io/verus/guide/overview.html",
         "https://github.com/anthropics/rattle/blob/main/antt/README.md",
-        "https://github.com/anthropics/rattle/blob/main/rattle/README.md"
+        "https://github.com/anthropics/rattle/blob/main/rattle/README.md",
+        "https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md",
+        "https://github.com/anthropics/rattle/blob/main/antt/mathlib/TRUST.md",
+        "https://github.com/anthropics/rattle/blob/main/rattle/examples/ray_tracer/README.md"
       ],
       "analysis": [
         {
@@ -14832,6 +14850,7 @@
           "source": "https://github.com/anthropics/rattle",
           "paragraphs": [
             "The bottleneck in agentic programming is shifting from producing code to establishing that it does what its owner intended. A passing test suite can coexist with a defect outside the tested inputs. Rattle instead asks developers to express properties as contracts and supply mechanically checked evidence that the program satisfies them. Anthropic published the project as an Apache-2.0 research preview, not a supported product.",
+            "Project status (December 2026): Rattle is a research preview, is not maintained and does not accept contributions. Anthropic explicitly warns that it has not been security audited and should not be used for deployment or for verifying untrusted or malicious code. Open-source availability is not a commitment to maintenance, security fixes or production support.",
             "SXF's interpretation is that the important output of a coding agent could become a pair: an implementation and a proof. This changes the acceptance criterion from whether a reviewer finds the code plausible to whether the checker accepts a specific mathematical claim. It does not eliminate the need for a human to decide which claim matters."
           ]
         },
@@ -14841,6 +14860,15 @@
           "paragraphs": [
             "The assurance chain has five stages. First, a developer specifies preconditions and postconditions. Second, the frontend translates the source into MIR, the intermediate representation. Third, contracts become obligations over MIR semantics, checked by AnTT. Fourth, verified backend transformations preserve the modeled behavior. Fifth, the executable is interpreted against a formal model of the processor and Linux process.",
             "The crucial asymmetry is that the frontend is trusted, whereas backend transformations are subject to proofs. A source-level misunderstanding or frontend bug can therefore survive successful verification. AnTT's kernel, elaborator and caches, the build driver, bootstrap, libraries and machine model are also trusted. The phrase end-to-end must be read with these boundaries, not as a proof of the entire toolchain or physical hardware."
+          ]
+        },
+        {
+          "heading": "AnTT and Mathlib: more than 230,000 checked mathematical theorems",
+          "source": "https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md",
+          "paragraphs": [
+            "AnTT is the dependent-type proof assistant behind Rattle's contracts and proof obligations. Its role is to check mathematical evidence rather than trust the reasoning of the agent that generated it. Anthropic reports translating and checking nearly all of Lean's Mathlib: 230,852 of 230,940 eligible theorems, excluding tactics and deprecated names, with 88 omitted.",
+            "The scale is evidence of proof-checking capacity, not a count of verified Rattle programs or new mathematical discoveries. The translated statements are not formally proven equivalent to their Lean originals; the project documents known differences. AnTT's trusted implementation and assumptions remain relevant.",
+            "SXF analysis: a substantial mathematical library could reduce the need to reconstruct foundational lemmas when proving software properties. However, the relevant measure for coding agents is whether those lemmas can be located, instantiated and maintained efficiently for real software contracts. The Mathlib count alone does not establish that productivity benefit."
           ]
         },
         {
@@ -14870,11 +14898,23 @@
           ]
         },
         {
+          "heading": "Verified ray tracer: from the rendering equation to floating-point code",
+          "source": "https://github.com/anthropics/rattle/blob/main/rattle/examples/ray_tracer/README.md",
+          "paragraphs": [
+            "The ray tracer connects three distinct layers: a real-number model of light transport, an idealized sampling specification of roughly 170 lines of AnTT, and floating-point implementations. The documented theorems establish convergence of the specification under stated conditions and refinement of that specification by the implementations.",
+            "The optimized version uses SIMD, a bounding volume hierarchy and threads. The specification permits bounded geometric error and rounding rather than demanding impossible exact real-number arithmetic from floating-point hardware. This makes the example useful for understanding how verification can accommodate numerical approximation.",
+            "Anthropic describes preliminary performance in the range of Intel Embree, not a universal performance win. The demo driver itself lacks a functional contract; a separate whole-program target carries the image-output contract. SXF has not reproduced the benchmark or rendered the example.",
+            "SXF analysis: numerical workloads need contracts that specify acceptable error, not merely exact equality. An agent could optimize traversal or vectorization against a stable tolerance-aware specification, while independent tests still measure image quality, performance and integration behavior."
+          ]
+        },
+        {
           "heading": "Rattle vs Rust vs Verus: compare the proof boundary, not the syntax",
           "source": "https://verus-lang.github.io/verus/guide/overview.html",
           "paragraphs": [
             "Rust's safe subset provides important memory-safety guarantees through its type and ownership system, but does not automatically establish arbitrary functional contracts. Verus extends Rust with specifications and solver-assisted static verification of opted-in code. Rattle takes a different research route, combining a Rust-like language with AnTT proof terms and a verified backend targeting modeled executables.",
-            "For existing Rust projects, compatibility and migration effort matter as much as proof depth. Verus is actively developed and works with a supported Rust subset; Rattle is an unmaintained preview with a narrower platform and incomplete libraries. The appropriate comparison is not which language is universally safer, but which property is established, what is trusted and how much engineering work is needed to maintain the evidence."
+            "For existing Rust projects, compatibility and migration effort matter as much as proof depth. Verus is actively developed and works with a supported Rust subset; Rattle is an unmaintained preview with a narrower platform and incomplete libraries. The appropriate comparison is not which language is universally safer, but which property is established, what is trusted and how much engineering work is needed to maintain the evidence.",
+            "Adoption cost is qualitative, not a measured dollar estimate. Rust has the lowest incremental verification overhead for teams already using its safe subset, although stronger functional assurance requires additional tools. Verus requires learning specifications, invariants and solver-oriented proof techniques, but can preserve more of a Rust-centered workflow where its supported subset fits. Rattle adds AnTT, a source-built compiler, Bazel-oriented workflows and a narrower runtime target; the documented bootstrap alone takes four to six hours on 12 cores with 32 GiB of RAM.",
+            "Operationally, Rust supports many targets and established package tooling; Verus verifies supported Rust code with a specialized toolchain and does not itself supply Rattle's machine-code proof chain. Rattle currently targets x86-64 Linux without glibc, lacks a package registry and has incomplete standard-library coverage. Teams should compare migration effort, proof maintenance, CI resource consumption and deployment compatibility before selecting a tool."
           ]
         },
         {
@@ -14916,18 +14956,18 @@
         "rows": [
           [
             "Rattle",
-            "Specified MIR properties and verified backend for supported programs",
-            "Frontend, checker, machine assumptions, resource exhaustion"
+            "Specified MIR properties and verified backend; higher adoption effort",
+            "x86-64 Linux, AnTT/Bazel, trusted frontend and machine model"
           ],
           [
             "Safe Rust",
-            "Type and ownership-based memory safety",
-            "Arbitrary functional correctness; unsafe dependencies"
+            "Ownership-based memory safety; established ecosystem",
+            "Broad target support; arbitrary functional correctness needs extra tools"
           ],
           [
             "Verus",
-            "Static functional verification of opted-in Rust code",
-            "Unverified code and compiler/toolchain assumptions"
+            "Functional proofs for supported Rust code; incremental adoption possible",
+            "Specialized verification toolchain; compiler and unverified code assumptions"
           ],
           [
             "Unit tests",
@@ -14973,6 +15013,14 @@
         {
           "question": "Does Rattle support Windows or ARM?",
           "answer": "The documented target is x86-64 Linux without glibc."
+        },
+        {
+          "question": "How many Mathlib theorems does AnTT check?",
+          "answer": "Anthropic reports 230,852 of 230,940 eligible theorems, with 88 omitted. These are translated statements, not new mathematical results."
+        },
+        {
+          "question": "What does Rattle's verified ray tracer demonstrate?",
+          "answer": "It connects a mathematical light-transport model to a sampling specification and floating-point implementations, including an optimized SIMD and threaded variant."
         }
       ],
       "reader_checklist": [
