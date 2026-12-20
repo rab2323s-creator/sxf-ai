@@ -14768,6 +14768,159 @@
           "description": "Architecture, security boundaries and release checks for agentic applications."
         }
       ]
+    },
+    "anthropic-rattle": {
+      "reviewed_at": "2026-12-20",
+      "h1": "Anthropic Rattle: The Programming Language for Verifying AI-Generated Code",
+      "seo_title": "Anthropic Rattle: AI Code Verification Explained | SXF",
+      "meta_description": "What is Anthropic Rattle? Explore its Rust-like language, formal verification, AnTT proofs, performance claims and limitations for AI coding agents.",
+      "source_name": "Anthropic",
+      "primary_source": "https://github.com/anthropics/rattle",
+      "summary": "Anthropic's Rattle is an experimental Rust-like programming language for formally verifying software, including AI-generated code. Its proof pipeline targets x86-64 Linux executables under explicit assumptions. The Apache-2.0 research preview is not maintained or security audited and is unsuitable for production.",
+      "keywords": [
+        "Anthropic Rattle",
+        "Rattle programming language",
+        "Rattle vs Rust",
+        "formal verification AI code",
+        "AnTT proof assistant"
+      ],
+      "editorial": {
+        "what_changed": "Anthropic's Rattle is an experimental Rust-like programming language for formally verifying software, including AI-generated code. Its proof pipeline targets x86-64 Linux executables under explicit assumptions. The Apache-2.0 research preview is not maintained or security audited and is unsuitable for production.",
+        "why_it_matters": "AI coding agents can generate implementations faster than teams can establish correctness. Explicit specifications and checked proofs offer a complementary assurance mechanism.",
+        "what_to_verify": "Review the trusted computing base, proof coverage, target assumptions and experimental status before drawing security conclusions."
+      },
+      "evidence": [
+        {
+          "label": "Research status",
+          "fact": "Public research preview; no ongoing maintenance or security audit is promised.",
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "label": "Proof boundary",
+          "fact": "MIR semantics and verified backends target executable bytes; the frontend is trusted.",
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "label": "Platform",
+          "fact": "Current target is x86-64 Linux without glibc.",
+          "source": "https://github.com/anthropics/rattle"
+        }
+      ],
+      "limitations": "SXF has not built the compiler, reproduced benchmarks or audited its proof checker. The project is not suitable for production.",
+      "sources": [
+        "https://github.com/anthropics/rattle"
+      ],
+      "analysis": [
+        {
+          "heading": "What is Anthropic Rattle?",
+          "paragraphs": [
+            "Rattle combines systems programming with mathematical specifications. Instead of asking a coding agent only to produce a plausible implementation, developers can require evidence that the implementation satisfies a stated property. The project is a research language, not a new Claude model or an automatic security scanner."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "How does Rattle verify AI-generated code?",
+          "paragraphs": [
+            "A function declares preconditions and postconditions using AnTT, a proof assistant. These become obligations over the compiler's intermediate representation (MIR). Verified backend transformations connect that representation to executable machine code. The source-to-MIR frontend remains trusted, so the guarantee is conditional rather than a proof of every component."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "Rattle vs Rust: what changes for developers?",
+          "paragraphs": [
+            "Rust's ownership and borrowing rules address important memory-safety problems in safe Rust. Rattle additionally targets functional properties expressed in contracts. For example, a search routine could be specified to return a matching element or establish that no match exists. A proof of a weak specification, however, cannot establish a stronger intended behavior."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "Can Rattle replace unit tests or AI code review?",
+          "paragraphs": [
+            "No. Tests observe selected executions; proofs establish specified properties within a mathematical model. Human review still matters for specification quality, integration assumptions, usability and operational risks. A useful research workflow separates agent-written implementation, independently reviewed requirements and proof checking."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "Performance and platform support",
+          "paragraphs": [
+            "Anthropic describes tenfold faster debug compilation than Rust and sub-100-millisecond incremental builds as design goals, not universal measured results. Its preliminary decompression demonstration reports roughly 1.5 times the speed of libdeflate in the selected workload. Neither figure is an independent SXF benchmark."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "Is Rattle safe for production?",
+          "paragraphs": [
+            "The project explicitly warns against production deployment and hostile inputs. Its proof checker and bootstrap chain have trusted components and known gaps. Current support is limited to x86-64 Linux without glibc; timing side channels, resource exhaustion and distributed-system guarantees remain open problems. The hardware and operating-system model is not a proof of the physical machine."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        },
+        {
+          "heading": "What Rattle means for AI coding agents",
+          "paragraphs": [
+            "The strategic opportunity is to make correctness evidence a deliverable rather than rely entirely on generated code and review. Better agents could reduce proof-authoring effort, but the cost of writing specifications and maintaining proofs remains workload dependent. Rattle demonstrates a research direction, not evidence that autonomous software engineering is solved."
+          ],
+          "source": "https://github.com/anthropics/rattle"
+        }
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "TECHNICAL COMPARISON",
+        "heading": "Rattle vs Rust vs conventional testing",
+        "intro": "These approaches address different assurance questions.",
+        "columns": [
+          "Approach",
+          "Assurance",
+          "Boundary"
+        ],
+        "rows": [
+          [
+            "Rattle",
+            "Proofs of stated functional contracts",
+            "Trusted frontend and model assumptions"
+          ],
+          [
+            "Safe Rust",
+            "Ownership-based memory safety",
+            "Does not automatically prove business logic"
+          ],
+          [
+            "Unit tests",
+            "Observed behavior on test inputs",
+            "Coverage limited to exercised cases"
+          ],
+          [
+            "AI code review",
+            "Heuristic issue detection",
+            "Not a mathematical guarantee"
+          ]
+        ],
+        "note": "Conceptual comparison, not a performance benchmark.",
+        "source": "https://github.com/anthropics/rattle",
+        "mobile_stacked": true
+      },
+      "faq_heading": "Frequently asked questions about Rattle",
+      "faq": [
+        {
+          "question": "Is Anthropic Rattle open source?",
+          "answer": "Yes. The repository uses Apache 2.0 with exceptions identified in its notices and license files."
+        },
+        {
+          "question": "Is Rattle a replacement for Rust?",
+          "answer": "No. It is an experimental Rust-like language with additional proof machinery and a narrower supported environment."
+        },
+        {
+          "question": "Does Rattle guarantee AI-generated code is correct?",
+          "answer": "Only specified properties with valid proofs under the documented assumptions; unproved code has no such guarantee."
+        },
+        {
+          "question": "Can I use Rattle in production?",
+          "answer": "Anthropic explicitly advises against production use."
+        }
+      ],
+      "reader_checklist": [
+        "Review the specification independently of generated code.",
+        "Identify trusted components and environmental assumptions.",
+        "Keep testing and security review alongside proof checking."
+      ]
     }
   }
 }
