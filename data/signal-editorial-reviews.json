@@ -14599,28 +14599,29 @@
         {
           "label": "Embedding and context",
           "fact": "The common vector space is 768-dimensional, with an 8,192-token context window; Matryoshka truncation supports 512- or 256-dimensional vectors.",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card"
         },
         {
           "label": "Local memory estimates",
           "fact": "Google cites about 550 MB weights for text only and 880 MB for text-plus-images, with compressed on-device versions starting under 200 MB; these are not measured SXF peak RAM figures.",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card"
         },
         {
           "label": "Biomedical benchmarks",
           "fact": "Google reports beating its selected baselines on 32 of 33 primary biomedical benchmarks, including 26 of 27 imaging/text comparisons versus MedSigLIP; test definitions matter.",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card"
         },
         {
           "label": "RAG example",
           "fact": "On a synthetic longitudinal record task, Google reports MedGemma 2 at 95.0% with five retrieved records, versus 97.4% when all relevant records were directly provided.",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card"
         }
       ],
       "limitations": "This article analyzes Google's December 17 release and disclosed model-card results. SXF has not downloaded or independently benchmarked the weights, tested patient data, verified clinical generalizability or established regulatory approval. Results on synthetic and curated datasets must not be interpreted as diagnostic accuracy. Underlying access and use are subject to the model's HAI-DEF terms, not an assumed unrestricted open-source license.",
       "sources": [
         "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-        "https://developers.google.com/health-ai-developer-foundations"
+        "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
+        "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed"
       ],
       "analysis": [
         {
@@ -14655,7 +14656,7 @@
         },
         {
           "heading": "What do Google's published benchmark numbers actually prove?",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
           "paragraphs": [
             "Google reports an advantage over selected comparison systems in 32 of 33 primary biomedical benchmarks. For text-plus-image tasks it cites wins over MedSigLIP in 26 of 27 comparisons, and it reports stronger scores across six single-cell linear-probe tasks. These are publisher-run evaluations with task-specific datasets, baseline choices and protocols; they are not a guarantee of higher retrieval quality in every hospital.",
             "In Google's synthetic longitudinal health-record question-answering scenario, a MedGemma 2 system reached 95.0% accuracy when supplied the top five records fetched by EmbeddingGemma for Biomedicine. The 97.4% figure is an upper-bound condition with all relevant records directly supplied, not a competing production system. Google reports retrieval helped across ten RAG benchmarks. Neither statistic establishes prospective patient-care outcomes."
@@ -14663,7 +14664,7 @@
         },
         {
           "heading": "What are the adoption limits and legal constraints?",
-          "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
           "paragraphs": [
             "Google says the checkpoint is available through Hugging Face and its health AI developer resources, with support mentioned for Transformers, Sentence Transformers, LiteRT-LM, vLLM, SGLang, MLX, llama.cpp and Ollama. Support in a list is not proof every backend has equivalent features, memory demand or clinical performance.",
             "The release points developers to HAI-DEF Terms of Use. Organizations must review the applicable model terms, data processing constraints and local medical-device rules before using any clinical workflow. The illustrative demos cited by Google are not finished or approved medical products. A source-backed retrieval prototype is not a clinically validated diagnostic service."
@@ -14713,7 +14714,7 @@
           ]
         ],
         "note": "Specifications and evaluations from Google's release; test the intended deployment and original model card before production.",
-        "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "source": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
         "mobile_stacked": true
       },
       "faq_heading": "EmbeddingGemma for Biomedicine: common questions",
