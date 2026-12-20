@@ -7636,6 +7636,7 @@ def best_ai_agents_guide_html(items):
                 <div><span>Cross-app knowledge work</span><strong>Start with ChatGPT Work</strong><p>Broad general-work scope, connected context, browser workflows, finished artifacts and scheduled execution.</p></div>
                 <div><span>File-heavy desktop work</span><strong>Start with Claude Cowork</strong><p>Strong fit when the working set is local documents, folders and selected tools.</p></div>
                 <div><span>Cloud research and parallel tasks</span><strong>Start with Manus</strong><p>Research, reports, slides, websites, browser operator and concurrent cloud execution.</p></div>
+                <div><span>Customer support</span><strong>Start with the support queue</strong><p>Compare <a href="/guides/best-ai-customer-service-agents/">AI customer service agents</a> by billable outcome, system access and human handoff.</p></div>
                 <div><span>Repeatable SaaS automation</span><strong>Start with Zapier Agents</strong><p>Built around app actions and recurring agent behaviors with explicit activity metering.</p></div>
                 <div><span>Software engineering</span><strong>Start with Devin Desktop, then compare coding agents</strong><p>Specialized development environment; evaluate against Claude Code, Codex, Cursor and Copilot for your repository.</p></div>
                 <div><span>High-risk operations</span><strong>Start with governance, not a product</strong><p>Define permissions, approval gates, auditability and failure recovery before selecting the agent.</p></div>
@@ -8515,6 +8516,17 @@ def guides_index_html(items, current_items):
             "meta": "ChatGPT Wallet · Agentic commerce · Apple Pay · Google Pay · Merchant readiness",
             "updated": "Nov 15, 2026",
             "read_time": "39 min",
+        },
+        {
+            "href": "/guides/best-ai-customer-service-agents/",
+            "category": "Agents · Customer service",
+            "categories": ["agents", "tools", "research"],
+            "kicker": "CUSTOMER SERVICE · BUYER’S GUIDE",
+            "title": "Best AI Customer Service Agents in 2027: Pricing, Features & Comparison",
+            "description": "Compare 25 platforms by workflow, handoff, security and billing rules. See the SXF evidence index and monthly costs at three request volumes.",
+            "meta": "Support · Helpdesks · Ecommerce · Pricing",
+            "updated": "Dec 20, 2026",
+            "read_time": "23 min",
         },
         {
             "href": "/guides/best-ai-voice-agent-platforms/",
