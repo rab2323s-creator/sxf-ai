@@ -11,9 +11,9 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = "/tools/ai-project-cost-calculator/"
 CANONICAL = "https://sxf.si" + ROUTE
-TITLE = "AI Project Cost Calculator – Workflows & ROI | SXF AI"
-H1 = "AI Project Cost & ROI Calculator"
-DESCRIPTION = "Calculate AI project costs, compare models and workflows, optimize budgets, evaluate cloud vs local deployment, and estimate ROI. Free, no signup."
+TITLE = "AI Project Cost Estimation & ROI Calculator | SXF AI"
+H1 = "AI Project Cost Estimation & ROI Calculator"
+DESCRIPTION = "Estimate AI project costs, compare models and workflows, calculate infrastructure and operating expenses, and evaluate TCO and ROI. Free, no signup."
 SUBTITLE = "Plan AI projects, choose models, simulate workflows, optimize budgets and compare deployment costs before you build."
 HEADINGS = (
     "How Much Does an AI Project Cost?",
@@ -120,7 +120,10 @@ def main():
         assert old_route not in html(route), route
     assert meta(page, "property", "og:title") == TITLE
     assert meta(page, "name", "twitter:title") == TITLE
-    assert app["name"] == "SXF AI Project Cost Calculator"
+    assert app["name"] == "SXF " + H1
+    assert webpage["name"] == H1 and webpage["description"] == DESCRIPTION
+    assert meta(page, "property", "og:description") == DESCRIPTION
+    assert meta(page, "name", "twitter:description") == DESCRIPTION
     assert date(2026, 12, 4) <= date.fromisoformat(entries[0].findtext("{*}lastmod")) <= date.today()
     print("PASS: AI Project Cost Calculator metadata, static sections, social asset, free app schema, inbound links and sitemap")
 
