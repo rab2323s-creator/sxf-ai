@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "e49c318ec76ca8e89ae673d19bae503cc25e58db5e21f4ff1eacf0fb77336d4b",
+  "snapshot_hash": "77647057e897717c88a54bedaa8e34bbe0673067d7008c3bfe85f598557c5777",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -774,6 +774,79 @@
     },
     {
       "rank": 5,
+      "signal_slug": "openai-voyager-gpt-ada",
+      "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
+      "title": "Introducing OpenAI Voyager",
+      "source": "OpenAI",
+      "category": "Tools",
+      "published": "2026-12-21T14:00:00Z",
+      "priority_score": 136,
+      "evidence_hash": "ce80edbe77a579f2879cfc58b07a1ac7c9718dc0ca2ed128999e089b9a678f53",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager",
+          "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
+          "source": "OpenAI",
+          "published": "2026-12-21T14:00:00Z",
+          "category": "Tools",
+          "tags": [
+            "OpenAI"
+          ],
+          "summary": "OpenAI announced Voyager on December 21, 2026, a selective partnership program providing companies and researchers early access to emerging AI capabilities, starting with GPT-Ada. OpenAI reports a 90% pass rate and 5.0× estimated throughput versus a reference RISC-V core for passing designs in a simulation-based test; these results are not an independent hardware deployment benchmark. OpenAI says selected customers can use GPT-Ada through Codex, the OpenAI API and partner platforms, but has not published standard pricing or general self-service access.",
+          "signal_score": 46,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://openai.com/index/voyager"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 6,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -941,7 +1014,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "embeddinggemma-biomedicine",
       "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
       "title": "Introducing EmbeddingGemma for Biomedicine",
@@ -1014,7 +1087,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -1088,7 +1161,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -1159,7 +1232,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "microsoft-ai-safety-neuralese-warning",
       "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
       "title": "AI safety can’t wait—We need bold action now to protect the public",
@@ -1198,80 +1271,6 @@
         "models": [],
         "source_urls": [
           "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 10,
-      "signal_slug": "nano-banana-3-google-search",
-      "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
-      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-      "source": "Google AI",
-      "category": "Tools",
-      "published": "2026-12-08T17:00:00Z",
-      "priority_score": 112,
-      "evidence_hash": "ffa3968b0c4341d772e56f2ebb36d98337a24b54861ae0a39150915116a46ebb",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-          "signal_url": "https://sxf.si/signals/nano-banana-3-google-search/",
-          "source": "Google AI",
-          "published": "2026-12-08T17:00:00Z",
-          "category": "Tools",
-          "tags": [
-            "Multimodal AI",
-            "Google AI"
-          ],
-          "summary": "On December 8, 2026, Google began rolling Nano Banana 3 out in Search for eligible signed-in adults. It lets people generate images from a request or revise a photo through Search, AI Mode or Lens. This guide focuses on the Search workflow, eligibility, quota checks and published model comparisons, rather than repeating the general model launch.",
-          "signal_score": 42,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
         ]
       },
       "requested_output": {
