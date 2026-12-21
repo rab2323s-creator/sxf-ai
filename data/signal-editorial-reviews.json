@@ -15028,6 +15028,204 @@
         "Identify trusted components and environmental assumptions.",
         "Keep testing and security review alongside proof checking."
       ]
+    },
+    "openai-voyager-gpt-ada": {
+      "reviewed_at": "2026-12-21",
+      "seo_title": "OpenAI Voyager & GPT-Ada: Access, Benchmarks, Pricing | SXF",
+      "h1": "OpenAI Voyager and GPT-Ada: How to Get Access, Benchmarks and Limits",
+      "meta_description": "OpenAI Voyager launches with GPT-Ada. See who can apply, chip-design and GPU results, benchmark comparisons, API availability and pricing limits.",
+      "source_name": "OpenAI",
+      "primary_source": "https://openai.com/index/voyager",
+      "summary": "OpenAI announced Voyager on December 21, 2026, a selective partnership program providing companies and researchers early access to emerging AI capabilities, starting with GPT-Ada. OpenAI reports a 90% pass rate and 5.0× estimated throughput versus a reference RISC-V core for passing designs in a simulation-based test; these results are not an independent hardware deployment benchmark. OpenAI has not published a general GPT-Ada API price or public sign-up.",
+      "editorial": {
+        "what_changed": "On December 21, 2026, OpenAI introduced Voyager, a partner-access program for organizations working with emerging AI capabilities. GPT-Ada is the first model available through that program, not a generally released ChatGPT or self-service API model. The announcement includes developer, semiconductor, robotics and research demonstrations.",
+        "why_it_matters": "Enterprises and research groups can seek early collaborative access to a model OpenAI says can design CPUs, optimize inference software and orchestrate longer engineering projects. The commercial case remains conditional on partner eligibility, independent evaluation, integration cost, human verification and undisclosed access terms.",
+        "what_to_verify": "Request eligibility and commercial terms from OpenAI; do not assume public ChatGPT/API access or a per-token GPT-Ada price. Repeat benchmarks on your own PPA constraints, GPU hardware, software stack and holdout tasks. The 5.0× RISC-V number is simulated estimated throughput averaged over passing designs, not measured manufactured-chip speed."
+      },
+      "evidence": [
+        {
+          "label": "Launch and availability",
+          "fact": "December 21, 2026: Voyager offers partner organizations access to experimental AI capabilities. GPT-Ada is the program's first model; the announcement directs interested organizations to contact OpenAI rather than a public model endpoint.",
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "label": "RISC-V qualification",
+          "fact": "At maximum reasoning effort, 90% of tested designs met three reported criteria for an RV64GC out-of-order core in simulation; designs were checked against Spike and EDA estimates.",
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "label": "Throughput comparison",
+          "fact": "Across passing designs, OpenAI reports estimated throughput versus the reference core of GPT-Ada 5.0×, GPT-6.3 Astra 2.1×, and GPT-6.2 Astra 1.6×; these are not silicon measurements.",
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "label": "GPU kernel optimization",
+          "fact": "OpenAI reports that agents using GPT-Ada improved GPT-6.3 Astra throughput in Codex by more than 30% at comparable latency; the result is workload-specific.",
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "label": "GDPx engineering benchmark",
+          "fact": "OpenAI reports a GDPx chip-design score of 37.1 for GPT-Ada in persistent mode versus 15.6 for Claude Fable 5.2 in Max reasoning mode; differing test modes limit head-to-head inference.",
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "label": "Science follow-up",
+          "fact": "OpenAI separately describes GPT-Ada-assisted physics work in two preprints published on December 21, 2026; these are research proposals, not established experimental proof.",
+          "source": "https://openai.com/index/gpt-ada-physics/"
+        }
+      ],
+      "limitations": "Most performance figures come from OpenAI and its collaborators. Even where a named third party validates a specific result, that does not make all outcomes independently reproduced. The announcement does not publish GPT-Ada token pricing, default context limits, model weights, a public API endpoint, a rollout schedule or universal eligibility criteria. A simulation-derived CPU throughput ratio is not measured silicon performance.",
+      "sources": [
+        "https://openai.com/index/voyager",
+        "https://openai.com/index/gpt-ada-physics/"
+      ],
+      "keywords": [
+        "OpenAI Voyager",
+        "GPT-Ada",
+        "GPT-Ada access",
+        "GPT-Ada pricing",
+        "GPT-Ada benchmarks",
+        "Voyager program",
+        "RISC-V AI chip design",
+        "GPU inference optimization"
+      ],
+      "analysis": [
+        {
+          "heading": "What is OpenAI Voyager, and how do you apply?",
+          "paragraphs": [
+            "OpenAI Voyager is a collaboration program for companies and research organizations, not a new consumer subscription. OpenAI says selected partners can work with emerging frontier capabilities, including developments tailored to a partnership. The first named model is GPT-Ada.",
+            "The announcement invites interested organizations to contact OpenAI. It does not disclose approval thresholds, an application deadline, public API documentation, context-window specifications or standard per-token charges. Budget planning should treat all such values as undisclosed rather than assume they match an existing GPT model."
+          ],
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "heading": "How does GPT-Ada perform on RISC-V CPU design?",
+          "paragraphs": [
+            "OpenAI gave GPT-Ada a written specification for a 64-bit out-of-order RV64GC CPU core, allowed it to choose the microarchitecture and required an area limit plus correct execution. RTL implementations were tested in simulation against the Spike reference model while EDA tools estimated performance.",
+            "The reported 90% success rate applies to the specific evaluation at maximum reasoning effort. The 5.0× throughput claim is an estimated instructions-per-second comparison averaged over designs that passed, calculated from simulated instructions per cycle and estimated maximum frequency. It does not imply a fivefold speed-up for production CPUs or comparable cost and power."
+          ],
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "heading": "What do the GDPx and GPU-optimization results measure?",
+          "paragraphs": [
+            "On the chip-design portion of SemiAnalysis GDPx, OpenAI reports GPT-Ada at 37.1 in persistent mode and Claude Fable 5.2 at 15.6 in Max reasoning mode. These modes differ, so the numbers describe the reported configurations rather than a controlled same-mode model ranking.",
+            "In GPU kernel optimization, OpenAI says a GPT-Ada agent workflow increased GPT-6.3 Astra throughput in Codex by more than 30% while maintaining comparable latency. OpenAI also describes more ambitious cost-efficiency comparisons for Kimi K3.1-Pro hardware configurations; readers should not treat those modeled comparisons as an across-the-board cloud price reduction."
+          ],
+          "source": "https://openai.com/index/voyager"
+        },
+        {
+          "heading": "What changes for software developers and AI research teams?",
+          "paragraphs": [
+            "OpenAI describes a custom JavaScript engine built by one engineer with GPT-Ada in two days, along with partner work on editable game assets, robotics and physical engineering. These are demonstrations of possible workflows rather than evidence that every user can replicate the results without specialist supervision.",
+            "A production assessment should separate generation speed from integration reliability: track engineering review time, regression-test coverage, deployment constraints, safety requirements and total compute use. Scientific results described in associated preprints require ordinary peer scrutiny."
+          ],
+          "source": "https://openai.com/index/gpt-ada-physics/"
+        },
+        {
+          "heading": "Is GPT-Ada available through ChatGPT or the OpenAI API?",
+          "paragraphs": [
+            "OpenAI's Voyager announcement establishes partner access to GPT-Ada. It does not announce a general ChatGPT model selection option or standard public API endpoint for GPT-Ada. Avoid equating this program with broad availability of other OpenAI GPT models.",
+            "For procurement, obtain written confirmation of access scope, data handling, rate limits, price schedule and support commitments before setting deployment budgets. No published GPT-Ada price can be responsibly inferred from benchmarks or from other models' token prices."
+          ],
+          "source": "https://openai.com/index/voyager"
+        }
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "BENCHMARK INTERPRETATION",
+        "heading": "GPT-Ada versus earlier models: what is actually comparable?",
+        "intro": "Figures below are explicitly reported by OpenAI for particular tasks and settings. They are not a general model leaderboard or independently reproduced silicon results.",
+        "columns": [
+          "Reported evaluation",
+          "GPT-Ada",
+          "Comparator / interpretation"
+        ],
+        "rows": [
+          [
+            "RV64GC passing designs",
+            "90% at maximum reasoning effort",
+            "Pass means simulation, area and performance conditions were met; not a silicon yield."
+          ],
+          [
+            "RISC-V estimated throughput",
+            "5.0× versus reference",
+            "GPT-6.3 Astra: 2.1×; GPT-6.2 Astra: 1.6×. Averages over passing designs."
+          ],
+          [
+            "GDPx chip design",
+            "37.1, persistent mode",
+            "Claude Fable 5.2: 15.6, Max reasoning; evaluation modes differ."
+          ],
+          [
+            "Codex inference throughput",
+            "More than 30% increase",
+            "Compared at similar latency; workload-specific GPU kernel outcome."
+          ],
+          [
+            "GPT-Ada public API price",
+            "Not disclosed",
+            "No sound basis for input/output token price comparison."
+          ]
+        ],
+        "note": "Do not extrapolate simulation or single-workload results to universal speed, price or independent ranking.",
+        "source": "https://openai.com/index/voyager",
+        "mobile_stacked": true
+      },
+      "faq_heading": "OpenAI Voyager and GPT-Ada: frequently asked questions",
+      "faq": [
+        {
+          "question": "What is OpenAI Voyager?",
+          "answer": "An OpenAI program for company and research partners to explore emerging AI capabilities, starting with GPT-Ada."
+        },
+        {
+          "question": "How can I get access to GPT-Ada?",
+          "answer": "The announcement invites interested organizations to contact OpenAI about Voyager. It does not provide a public self-service sign-up or published eligibility checklist."
+        },
+        {
+          "question": "Is GPT-Ada available to everyone in ChatGPT?",
+          "answer": "No general ChatGPT availability was announced as part of Voyager's December 21 launch."
+        },
+        {
+          "question": "What is the GPT-Ada API price?",
+          "answer": "OpenAI did not publish standard public per-token GPT-Ada pricing in the Voyager announcement."
+        },
+        {
+          "question": "Is GPT-Ada open source?",
+          "answer": "The announcement does not provide public model weights or an open-source release."
+        },
+        {
+          "question": "Does GPT-Ada really make CPUs five times faster?",
+          "answer": "Not as a universal claim. OpenAI reported a 5.0× estimated throughput ratio against a reference RISC-V core for designs passing a specific simulation-based evaluation, not measured mass-produced CPUs."
+        },
+        {
+          "question": "Are the GPT-Ada benchmark results independently verified?",
+          "answer": "Some individual analyses involve external collaborators, but the launch's overall benchmark portfolio is not an independently reproduced general comparison."
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "AI model benchmarks explained",
+          "url": "/guides/ai-model-benchmarks-explained/",
+          "description": "How benchmark settings and metrics affect model comparisons."
+        },
+        {
+          "title": "Autonomous AI agents",
+          "url": "/guides/autonomous-ai-agents/",
+          "description": "How agent orchestration changes complex software tasks."
+        },
+        {
+          "title": "AI agent cost",
+          "url": "/ai-agent-cost/",
+          "description": "Understand end-to-end cost rather than token fees alone."
+        }
+      ],
+      "reader_checklist": [
+        "Ask OpenAI for written Voyager availability and pricing terms.",
+        "Reproduce reported tasks with a fixed budget and a blind holdout suite.",
+        "Distinguish estimated chip performance from measured hardware.",
+        "Check human review, code licensing, safety and deployment costs."
+      ]
     }
   }
 }
