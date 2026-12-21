@@ -15036,16 +15036,16 @@
       "meta_description": "OpenAI Voyager launches with GPT-Ada. See who can apply, chip-design and GPU results, benchmark comparisons, API availability and pricing limits.",
       "source_name": "OpenAI",
       "primary_source": "https://openai.com/index/voyager",
-      "summary": "OpenAI announced Voyager on December 21, 2026, a selective partnership program providing companies and researchers early access to emerging AI capabilities, starting with GPT-Ada. OpenAI reports a 90% pass rate and 5.0× estimated throughput versus a reference RISC-V core for passing designs in a simulation-based test; these results are not an independent hardware deployment benchmark. OpenAI has not published a general GPT-Ada API price or public sign-up.",
+      "summary": "OpenAI announced Voyager on December 21, 2026, a selective partnership program providing companies and researchers early access to emerging AI capabilities, starting with GPT-Ada. OpenAI reports a 90% pass rate and 5.0× estimated throughput versus a reference RISC-V core for passing designs in a simulation-based test; these results are not an independent hardware deployment benchmark. OpenAI says selected customers can use GPT-Ada through Codex, the OpenAI API and partner platforms, but has not published standard pricing or general self-service access.",
       "editorial": {
-        "what_changed": "On December 21, 2026, OpenAI introduced Voyager, a partner-access program for organizations working with emerging AI capabilities. GPT-Ada is the first model available through that program, not a generally released ChatGPT or self-service API model. The announcement includes developer, semiconductor, robotics and research demonstrations.",
+        "what_changed": "On December 21, 2026, OpenAI introduced Voyager, a partner-access program for organizations working with emerging AI capabilities. GPT-Ada is the first model available through that program, with access through Codex, the OpenAI API and partner platforms for selected customers rather than a general self-service rollout. The announcement includes developer, semiconductor, robotics and research demonstrations.",
         "why_it_matters": "Enterprises and research groups can seek early collaborative access to a model OpenAI says can design CPUs, optimize inference software and orchestrate longer engineering projects. The commercial case remains conditional on partner eligibility, independent evaluation, integration cost, human verification and undisclosed access terms.",
-        "what_to_verify": "Request eligibility and commercial terms from OpenAI; do not assume public ChatGPT/API access or a per-token GPT-Ada price. Repeat benchmarks on your own PPA constraints, GPU hardware, software stack and holdout tasks. The 5.0× RISC-V number is simulated estimated throughput averaged over passing designs, not measured manufactured-chip speed."
+        "what_to_verify": "Request eligibility and commercial terms from OpenAI; partner-specific API access is announced, but do not assume public self-service API availability or a per-token GPT-Ada price. Repeat benchmarks on your own PPA constraints, GPU hardware, software stack and holdout tasks. The 5.0× RISC-V number is simulated estimated throughput averaged over passing designs, not measured manufactured-chip speed."
       },
       "evidence": [
         {
           "label": "Launch and availability",
-          "fact": "December 21, 2026: Voyager offers partner organizations access to experimental AI capabilities. GPT-Ada is the program's first model; the announcement directs interested organizations to contact OpenAI rather than a public model endpoint.",
+          "fact": "December 21, 2026: Voyager offers partner organizations access to experimental AI capabilities. GPT-Ada is the first model; selected customers will be able to use it through Codex, the OpenAI API and partner platforms.",
           "source": "https://openai.com/index/voyager"
         },
         {
@@ -15094,7 +15094,7 @@
           "heading": "What is OpenAI Voyager, and how do you apply?",
           "paragraphs": [
             "OpenAI Voyager is a collaboration program for companies and research organizations, not a new consumer subscription. OpenAI says selected partners can work with emerging frontier capabilities, including developments tailored to a partnership. The first named model is GPT-Ada.",
-            "The announcement invites interested organizations to contact OpenAI. It does not disclose approval thresholds, an application deadline, public API documentation, context-window specifications or standard per-token charges. Budget planning should treat all such values as undisclosed rather than assume they match an existing GPT model."
+            "The announcement invites interested organizations to contact OpenAI. It does not disclose approval thresholds, an application deadline, general-access API documentation, context-window specifications or standard per-token charges. Budget planning should treat all such values as undisclosed rather than assume they match an existing GPT model."
           ],
           "source": "https://openai.com/index/voyager"
         },
@@ -15123,9 +15123,9 @@
           "source": "https://openai.com/index/gpt-ada-physics/"
         },
         {
-          "heading": "Is GPT-Ada available through ChatGPT or the OpenAI API?",
+          "heading": "Can you use GPT-Ada in Codex, ChatGPT or the OpenAI API?",
           "paragraphs": [
-            "OpenAI's Voyager announcement establishes partner access to GPT-Ada. It does not announce a general ChatGPT model selection option or standard public API endpoint for GPT-Ada. Avoid equating this program with broad availability of other OpenAI GPT models.",
+            "OpenAI says Voyager customers will be able to use GPT-Ada in Codex, through the OpenAI API and through partner platforms. That is a partner-scoped announcement, not confirmation of a generally available model in ChatGPT or unrestricted self-service API access.",
             "For procurement, obtain written confirmation of access scope, data handling, rate limits, price schedule and support commitments before setting deployment budgets. No published GPT-Ada price can be responsibly inferred from benchmarks or from other models' token prices."
           ],
           "source": "https://openai.com/index/voyager"
@@ -15184,7 +15184,11 @@
         },
         {
           "question": "Is GPT-Ada available to everyone in ChatGPT?",
-          "answer": "No general ChatGPT availability was announced as part of Voyager's December 21 launch."
+          "answer": "No general ChatGPT rollout was announced. OpenAI says selected Voyager customers will be able to use GPT-Ada in Codex, through the OpenAI API and partner platforms."
+        },
+        {
+          "question": "Does GPT-Ada have an API?",
+          "answer": "Yes for selected Voyager customers, according to OpenAI's announcement. Standard public API pricing and unrestricted self-service access have not been announced."
         },
         {
           "question": "What is the GPT-Ada API price?",
