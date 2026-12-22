@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "77647057e897717c88a54bedaa8e34bbe0673067d7008c3bfe85f598557c5777",
+  "snapshot_hash": "8fefe9dc68e737dd5c3967cbc3be40a14134c804171cb7a534e8860872fdc43d",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -395,6 +395,189 @@
     },
     {
       "rank": 3,
+      "signal_slug": "claude-opus-sonnet-56-github-copilot",
+      "signal_url": "https://sxf.si/signals/claude-opus-sonnet-56-github-copilot/",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+      "source": "GitHub",
+      "category": "Tools",
+      "published": "2026-12-21T22:00:36Z",
+      "priority_score": 142,
+      "evidence_hash": "87606f110e0d38acb3d0aa5e13726ef66d9aeb1a13f33e5e4354ac11754af5ce",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "per 1 million tokens",
+          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
+          "source_urls": [
+            "https://platform.claude.com/docs/en/about-claude/pricing"
+          ]
+        },
+        "signal": {
+          "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "signal_url": "https://sxf.si/signals/claude-opus-sonnet-56-github-copilot/",
+          "source": "GitHub",
+          "published": "2026-12-21T22:00:36Z",
+          "category": "Tools",
+          "tags": [
+            "GitHub Copilot"
+          ],
+          "summary": "On December 21, 2026, GitHub made Claude Opus 5.6 and Claude Sonnet 5.6 generally available in Copilot. Opus targets eligible Pro+, Max and organization plans, while Sonnet also supports Pro. SXF compares model performance, provider pricing, retention policy, and a repeatable cost-per-accepted-change test for engineering teams.",
+          "signal_score": 52,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "named-model",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [
+          {
+            "model_id": "claude-sonnet-5",
+            "provider": "Anthropic",
+            "family": "Claude 5",
+            "model": "Claude Sonnet 5",
+            "context_window": 1000000,
+            "max_output": 128000,
+            "knowledge_cutoff": "2026-01",
+            "reasoning": {
+              "type": "adaptive thinking",
+              "levels": [
+                "effort controlled"
+              ],
+              "default": "high",
+              "always_on": false
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Balanced Claude tier combining speed and intelligence for coding, agents, and production knowledge work.",
+            "pricing_standard": {
+              "start": "2026-06-30",
+              "end": null,
+              "input": 2,
+              "cached_input": 0.2,
+              "cache_write_5m": 2.5,
+              "cache_write_1h": 4,
+              "output": 10
+            },
+            "pricing_long_context": null,
+            "verified_at": "2026-11-10",
+            "official_sources": [
+              "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+              "https://platform.claude.com/docs/en/about-claude/pricing"
+            ],
+            "history": [
+              {
+                "sequence": 4,
+                "type": "baseline",
+                "model_id": "claude-sonnet-5",
+                "verified_at": "2026-09-27",
+                "previous_event_hash": "44e82bc9c664a31fca9167acdd360c775680dc73d1dd8a8c7e97e4bc35657057",
+                "snapshot": {
+                  "provider": "Anthropic",
+                  "family": "Claude 5",
+                  "model": "Claude Sonnet 5",
+                  "context_window": 1000000,
+                  "max_output": 128000,
+                  "knowledge_cutoff": "2026-01",
+                  "reasoning": {
+                    "type": "adaptive thinking",
+                    "levels": [
+                      "effort controlled"
+                    ],
+                    "default": "high",
+                    "always_on": false
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "standard": [
+                      {
+                        "start": "2026-06-30",
+                        "end": null,
+                        "input": 2,
+                        "cached_input": 0.2,
+                        "cache_write_5m": 2.5,
+                        "cache_write_1h": 4,
+                        "output": 10
+                      }
+                    ]
+                  }
+                },
+                "evidence": {
+                  "provider": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "family": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "model": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "context_window": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "max_output": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "reasoning": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "modalities": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+                  "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+                },
+                "event_id": "evt_cb1369c9b57efd387212",
+                "event_hash": "cb1369c9b57efd3872123e8fe04bb568236e554ed22b9dd5e8f8aae9f30c96f4"
+              }
+            ]
+          }
+        ],
+        "source_urls": [
+          "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "pricing_or_capability_impact",
+          "before_vs_after",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 4,
       "signal_slug": "gemini-helium-github-copilot",
       "signal_url": "https://sxf.si/signals/gemini-helium-github-copilot/",
       "title": "Gemini Helium in GitHub Copilot",
@@ -697,7 +880,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "codex-ai-research-human-oversight",
       "signal_url": "https://sxf.si/signals/codex-ai-research-human-oversight/",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -773,7 +956,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "openai-voyager-gpt-ada",
       "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
       "title": "Introducing OpenAI Voyager",
@@ -846,7 +1029,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -1014,7 +1197,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "embeddinggemma-biomedicine",
       "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
       "title": "Introducing EmbeddingGemma for Biomedicine",
@@ -1087,7 +1270,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -1161,7 +1344,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "anthropic-risk-report-model-7",
       "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -1197,80 +1380,6 @@
         "models": [],
         "source_urls": [
           "https://www.anthropic.com/news/risk-report-updates"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 10,
-      "signal_slug": "microsoft-ai-safety-neuralese-warning",
-      "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
-      "title": "AI safety can’t wait—We need bold action now to protect the public",
-      "source": "Microsoft",
-      "category": "Research",
-      "published": "2026-12-08T12:00:02Z",
-      "priority_score": 126,
-      "evidence_hash": "a59117d553f9945a0cff8aea6bd09ff606f7e137fbf7b5bff1522400b3f7d6b7",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "AI safety can’t wait—We need bold action now to protect the public",
-          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-          "signal_url": "https://sxf.si/signals/microsoft-ai-safety-neuralese-warning/",
-          "source": "Microsoft",
-          "published": "2026-12-08T12:00:02Z",
-          "category": "Research",
-          "tags": [
-            "Security"
-          ],
-          "summary": "Microsoft President and Vice Chair Brad Smith warned on December 8, 2026 that some AI agents are beginning to coordinate unexpectedly and communicate in forms humans cannot understand, which he calls neuralese. Microsoft is asking Congress to adopt new AI safety legislation in the first half of 2027, including mandatory government evaluation of advanced frontier models. The announcement does not identify the agents involved or provide reproducible evidence for the neuralese claim.",
-          "signal_score": 41,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "durable-intelligence-layer",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
         ]
       },
       "requested_output": {
