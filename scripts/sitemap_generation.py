@@ -370,7 +370,7 @@ def write_sitemap(items, context: SitemapContext):
         expected = BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/"
         if metadata.canonical != expected or any("noindex" in value for value in metadata.robots):
             raise ValueError("SXF financial benchmark must be indexable and self-canonical")
-        rows.append(sitemap_image_entry(expected, "2026-12-22", BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/assets/study-social.webp"))
+        rows.append(sitemap_image_entry(expected, "2026-12-22", BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/assets/extension-summary.webp", BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/assets/study-social.webp"))
     append_indexable_brief_issue_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
 
     from research_case_studies import sitemap_routes
