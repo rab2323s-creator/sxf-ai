@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "8fefe9dc68e737dd5c3967cbc3be40a14134c804171cb7a534e8860872fdc43d",
+  "snapshot_hash": "8d8b8606bcaff9e046efd2303d2ccfe6b10e13727a3552e035326b7e3676befe",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -15,6 +15,548 @@
   "candidates": [
     {
       "rank": 1,
+      "signal_slug": "gpt-6-2-cyber-benchmarks-access",
+      "signal_url": "https://sxf.si/signals/gpt-6-2-cyber-benchmarks-access/",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "source": "OpenAI",
+      "category": "Models",
+      "published": "2026-12-21T00:00:00Z",
+      "priority_score": 214,
+      "evidence_hash": "ea8e89b568feb854794b5bfc958e0784615b827fc327594870612ff97b991e6b",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "per 1 million tokens",
+          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
+          "source_urls": [
+            "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+            "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+            "https://developers.openai.com/api/docs/pricing.md"
+          ]
+        },
+        "signal": {
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "signal_url": "https://sxf.si/signals/gpt-6-2-cyber-benchmarks-access/",
+          "source": "OpenAI",
+          "published": "2026-12-21T00:00:00Z",
+          "category": "Models",
+          "tags": [
+            "Security",
+            "OpenAI"
+          ],
+          "summary": "OpenAI introduced GPT-6.2 Cyber on December 21, 2026 for approved Daybreak Red security teams. It reports 82.7% on ExploitBench Plus against 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, but those are controlled evaluation results, not real-world exploit success rates. SXF explains independent approval requirements, benchmark limits, binary patch verification and how to measure cost per validated defensive fix.",
+          "signal_score": 60,
+          "seo_quality_score": 99,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "search-worthy-event",
+            "named-model",
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [
+          {
+            "model_id": "gpt-6.2-astra",
+            "provider": "OpenAI",
+            "family": "GPT-6.2",
+            "model": "GPT-6.2 Astra",
+            "context_window": 1050000,
+            "max_output": 128000,
+            "knowledge_cutoff": "2026-05-18",
+            "reasoning": {
+              "type": "reasoning effort",
+              "none_supported": false,
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Astra reasoning model for text and image inputs with a separate rate above 272,000 input tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+              "https://developers.openai.com/api/docs/pricing.md"
+            ],
+            "history": [
+              {
+                "sequence": 164,
+                "type": "model_added",
+                "model_id": "gpt-6.2-astra",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "a6e67f272edbd3dd0cb6a715731ac30cdfec5cbc0c4d084e708ff9c15c3c6cf9",
+                "snapshot": {
+                  "provider": "OpenAI",
+                  "family": "GPT-6.2",
+                  "model": "GPT-6.2 Astra",
+                  "context_window": 1050000,
+                  "max_output": 128000,
+                  "knowledge_cutoff": "2026-05-18",
+                  "reasoning": {
+                    "type": "reasoning effort",
+                    "none_supported": false,
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-15",
+                      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": 272000,
+                              "input": 8.0,
+                              "cached_input": 0.4,
+                              "output": 40.0,
+                              "cache_write": 10.0,
+                              "cache_write_12h": 20.0
+                            },
+                            {
+                              "min_input_tokens": 272001,
+                              "max_input_tokens": null,
+                              "input": 16.0,
+                              "output": 60.0,
+                              "cached_input": 0.8,
+                              "cache_write": 20.0,
+                              "cache_write_12h": 40.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "family": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "model": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+                  "pricing": "https://developers.openai.com/api/docs/pricing.md"
+                },
+                "event_id": "evt_520a94d370df9d485336",
+                "event_hash": "520a94d370df9d485336711b48dca7109df781a888bdcc8eb2faddb016d2e97a"
+              }
+            ]
+          },
+          {
+            "model_id": "gpt-6.2-sol",
+            "provider": "OpenAI",
+            "family": "GPT-6.2",
+            "model": "GPT-6.2 Sol",
+            "context_window": 1050000,
+            "max_output": 128000,
+            "knowledge_cutoff": "2026-06-01",
+            "reasoning": {
+              "type": "reasoning effort",
+              "none_supported": false,
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Sol model for text and image requests with configurable reasoning effort.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+              "https://developers.openai.com/api/docs/pricing.md"
+            ],
+            "history": [
+              {
+                "sequence": 165,
+                "type": "model_added",
+                "model_id": "gpt-6.2-sol",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "520a94d370df9d485336711b48dca7109df781a888bdcc8eb2faddb016d2e97a",
+                "snapshot": {
+                  "provider": "OpenAI",
+                  "family": "GPT-6.2",
+                  "model": "GPT-6.2 Sol",
+                  "context_window": 1050000,
+                  "max_output": 128000,
+                  "knowledge_cutoff": "2026-06-01",
+                  "reasoning": {
+                    "type": "reasoning effort",
+                    "none_supported": false,
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-15",
+                      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": 272000,
+                              "input": 2.0,
+                              "cached_input": 0.1,
+                              "output": 10.0,
+                              "cache_write": 2.5,
+                              "cache_write_12h": 5.0
+                            },
+                            {
+                              "min_input_tokens": 272001,
+                              "max_input_tokens": null,
+                              "input": 4.0,
+                              "output": 15.0,
+                              "cached_input": 0.2,
+                              "cache_write": 5.0,
+                              "cache_write_12h": 10.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "family": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "model": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "context_window": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "max_output": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "modalities": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+                  "pricing": "https://developers.openai.com/api/docs/pricing.md"
+                },
+                "event_id": "evt_a4c1f2527a35c2cc1aa7",
+                "event_hash": "a4c1f2527a35c2cc1aa798110bae83927ed3066e014539671d42963cdea6f670"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-nano-banana-3",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Nano Banana 3",
+            "context_window": 131072,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "video"
+              ],
+              "output": [
+                "image",
+                "text"
+              ]
+            },
+            "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+              "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+            ],
+            "history": [
+              {
+                "sequence": 153,
+                "type": "model_added",
+                "model_id": "gemini-nano-banana-3",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Nano Banana 3",
+                  "context_window": 131072,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "video"
+                    ],
+                    "output": [
+                      "image",
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+                },
+                "event_id": "evt_9312cf0aa76466490e81",
+                "event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe 1",
+            "context_window": 1048576,
+            "max_output": 262144,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+            ],
+            "history": [
+              {
+                "sequence": 154,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe 1",
+                  "context_window": 1048576,
+                  "max_output": 262144,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+                },
+                "event_id": "evt_48cdbf0cb94ee6b8582a",
+                "event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-transcribe-live-1",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini Transcribe Live 1",
+            "context_window": 32768,
+            "max_output": 8192,
+            "knowledge_cutoff": null,
+            "reasoning": null,
+            "modalities": {
+              "input": [
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-15",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+              "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+            ],
+            "history": [
+              {
+                "sequence": 155,
+                "type": "model_added",
+                "model_id": "gemini-transcribe-live-1",
+                "verified_at": "2026-12-15",
+                "previous_event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini Transcribe Live 1",
+                  "context_window": 32768,
+                  "max_output": 8192,
+                  "knowledge_cutoff": null,
+                  "reasoning": null,
+                  "modalities": {
+                    "input": [
+                      "audio"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {}
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+                },
+                "event_id": "evt_bb621d9756fd9c1888d3",
+                "event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b"
+              }
+            ]
+          }
+        ],
+        "source_urls": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+          "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
+          "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://openai.com/index/introducing-gpt-6-2-cyber"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "pricing_or_capability_impact",
+          "before_vs_after",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 2,
       "signal_slug": "gemini-titanium-cyber-defense-access-pricing",
       "signal_url": "https://sxf.si/signals/gemini-titanium-cyber-defense-access-pricing/",
       "title": "Advancing frontier cyber defense with Gemini Titanium",
@@ -319,7 +861,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "signal_slug": "recall-eval-coding-agent-memory-benchmark",
       "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
       "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
@@ -394,7 +936,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "signal_slug": "claude-opus-sonnet-56-github-copilot",
       "signal_url": "https://sxf.si/signals/claude-opus-sonnet-56-github-copilot/",
       "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
@@ -577,7 +1119,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "signal_slug": "gemini-helium-github-copilot",
       "signal_url": "https://sxf.si/signals/gemini-helium-github-copilot/",
       "title": "Gemini Helium in GitHub Copilot",
@@ -880,7 +1422,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "signal_slug": "codex-ai-research-human-oversight",
       "signal_url": "https://sxf.si/signals/codex-ai-research-human-oversight/",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -956,7 +1498,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "signal_slug": "openai-voyager-gpt-ada",
       "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
       "title": "Introducing OpenAI Voyager",
@@ -1029,7 +1571,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -1197,7 +1739,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "signal_slug": "embeddinggemma-biomedicine",
       "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
       "title": "Introducing EmbeddingGemma for Biomedicine",
@@ -1270,7 +1812,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -1309,77 +1851,6 @@
         "models": [],
         "source_urls": [
           "https://huggingface.co/blog/diffusersjs"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 10,
-      "signal_slug": "anthropic-risk-report-model-7",
-      "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
-      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-      "source": "Anthropic",
-      "category": "Research",
-      "published": "2026-12-10T00:00:00Z",
-      "priority_score": 126,
-      "evidence_hash": "02a04c3354ec9ed8a60869e937744061088915a9766b3e2b7487f493db516ada",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-          "url": "https://www.anthropic.com/news/risk-report-updates",
-          "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
-          "source": "Anthropic",
-          "published": "2026-12-10T00:00:00Z",
-          "category": "Research",
-          "tags": [],
-          "summary": "Anthropic released two updates to its August risk report on December 10, 2026, following assessments of an internally deployed system called Model 7. Catastrophic alignment risk remains rated low, with weaker confidence than in August; automated AI research and development risk is now classified as uncertain rather than low. The company has postponed its next major frontier pretraining run until January 2027, subject to security and alignment progress.",
-          "signal_score": 41,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "durable-intelligence-layer",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://www.anthropic.com/news/risk-report-updates"
         ]
       },
       "requested_output": {
