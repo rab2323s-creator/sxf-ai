@@ -15230,6 +15230,239 @@
         "Distinguish estimated chip performance from measured hardware.",
         "Check human review, code licensing, safety and deployment costs."
       ]
+    },
+    "claude-opus-sonnet-56-github-copilot": {
+      "reviewed_at": "2026-12-22",
+      "sxf_published_at": "2026-12-22",
+      "schema_type": "NewsArticle",
+      "seo_title": "Claude Opus 5.6 vs Sonnet 5.6 in Copilot: Pricing & Access",
+      "h1": "Claude Opus 5.6 vs Sonnet 5.6 in GitHub Copilot: Pricing and Benchmarks",
+      "meta_description": "Claude Opus 5.6 and Sonnet 5.6 arrive in GitHub Copilot. Compare plans, pricing, coding benchmarks, privacy and the better model for your workflow.",
+      "source_name": "GitHub",
+      "primary_source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "summary": "On December 21, 2026, GitHub made Claude Opus 5.6 and Claude Sonnet 5.6 generally available in Copilot. Opus targets eligible Pro+, Max and organization plans, while Sonnet also supports Pro. SXF compares model performance, provider pricing, retention policy, and a repeatable cost-per-accepted-change test for engineering teams.",
+      "editorial": {
+        "what_changed": "GitHub released Claude Opus 5.6 and Sonnet 5.6 in Copilot on December 21, 2026, with a gradual rollout, distinct eligible plans and an Opus-specific retention policy.",
+        "why_it_matters": "Developers can compare two current coding models, but the performance benchmark winner may not produce the lowest real-world cost per accepted code change. Access and enterprise data handling must be checked first.",
+        "what_to_verify": "Verify the Copilot plan, actual model-picker availability, billing, administrator model policy, retention obligations, ZDR eligibility and validated outcomes from representative repository tasks."
+      },
+      "keywords": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Claude Opus 5.6 vs Sonnet 5.6",
+        "Claude 5.6 Copilot pricing",
+        "Claude 5.6 benchmarks",
+        "Copilot Claude 5.6 access",
+        "Claude Opus 5.6 data retention"
+      ],
+      "search_intent": "News, informational and commercial comparison: plans, model picker, rates, retention, coding results.",
+      "evidence": [
+        {
+          "label": "Copilot model launch",
+          "fact": "GitHub announced generally available Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, with a gradual rollout.",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "label": "Plan eligibility",
+          "fact": "Opus supports Pro+, Max, Business and Enterprise; Sonnet also supports Pro.",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "label": "Organization retention policy",
+          "fact": "Opus is off by default without eligible ZDR and normally requires retention for safety classification; GitHub says retained content is not used for model training.",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "label": "Claude Platform prices",
+          "fact": "Opus is listed at $4 input and $20 output per million tokens; Sonnet is listed at $2 and $10.",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Coding benchmarks",
+          "fact": "Anthropic publishes FrontierCode 2.0 Main results of 57.6% for Opus and 52.1% for Sonnet and Terminal-Bench 4.1 results of 73.0% and 67.9%.",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Benchmark limits",
+          "fact": "Anthropic states Sonnet 5.6 may cost about 10% more at default Claude Code tool usage than Sonnet 5.5 despite unchanged token prices.",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      ],
+      "limitations": "Model benchmarks are vendor-published, not independently reproduced. Worked prices are calculations using Claude Platform rates and are not confirmed Copilot bills. Account rollout and ZDR eligibility vary; no Google ranking or keyword search volume is guaranteed.",
+      "analysis": [
+        {
+          "heading": "What changed when Claude 5.6 arrived in GitHub Copilot?",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "paragraphs": [
+            "On December 21, 2026, GitHub announced the general availability of Claude Opus 5.6 and Sonnet 5.6 in Copilot. Anthropic announced the models separately. General availability does not mean every account receives both models immediately: GitHub describes a gradual rollout.",
+            "GitHub names VS Code, Visual Studio, Copilot CLI, cloud agent, its Copilot app, github.com, mobile, JetBrains IDEs, Xcode and Eclipse among supported surfaces. Access depends on plan, enabled policies and model picker availability."
+          ]
+        },
+        {
+          "heading": "Which Copilot plans support Opus 5.6 and Sonnet 5.6?",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "paragraphs": [
+            "Opus 5.6 is available to Copilot Pro+, Max, Business and Enterprise. Standard Copilot Pro is not on GitHub's published eligibility list for Opus. Sonnet 5.6 supports Pro, Pro+, Max, Business and Enterprise.",
+            "Organization administrators may need to enable Opus 5.6 explicitly, especially when data retention terms apply. Sonnet follows the standard model-policy defaults. A missing model should be checked against the exact plan and organization's settings, rather than assuming a product outage."
+          ]
+        },
+        {
+          "heading": "Claude Opus 5.6 vs Sonnet 5.6: which coding model is stronger?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "Anthropic reports Opus 5.6 at 57.6% and Sonnet 5.6 at 52.1% on FrontierCode 2.0 Main, and 73.0% versus 67.9% on Terminal-Bench 4.1. On Artificial Analysis Intelligence Index v5.1 the published numbers are 65 and 59; on BenchCAD 2.1 with tools they are 91.4% and 82.0%. These are vendor-published figures, not independent SXF measurements.",
+            "The benchmark gap is not a prediction of success on your own repository. Effort level, tool access, retry budget, codebase complexity and human review all matter. Opus looks most relevant to complex multistep debugging, architecture and visual or 3D tasks, while Sonnet is an attractive candidate for frequent routine coding."
+          ]
+        },
+        {
+          "heading": "How much do Claude 5.6 models cost in GitHub Copilot and the Claude API?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "Anthropic's standard Claude Platform list prices are $4 per million input tokens and $20 per million output tokens for Opus 5.6; Sonnet 5.6 lists $2 input and $10 output. GitHub says Copilot uses provider list pricing under usage-based billing. The direct Claude API rate should not be mistaken for an all-inclusive Copilot subscription quote; check your actual billing agreement.",
+            "SXF arithmetic: at these Claude Platform token rates a 10,000-input, 2,000-output request costs $0.08 with Opus and $0.04 with Sonnet. A larger 100,000-input, 20,000-output request costs $0.80 and $0.40 respectively. One thousand identical small tasks imply $80 or $40 in raw model tokens, excluding any discounts, caching, integrations and taxes.",
+            "The more useful metric is cost per accepted change: divide total billed inference by the number of fixes a maintainer accepts after tests pass. Compare both models on 30–50 representative issues using the same tooling, effort budget and reviewer protocol, and separately record reviewer minutes, failed tests and retries. A lower price per token does not guarantee a lower cost per usable result."
+          ]
+        },
+        {
+          "heading": "What data retention and ZDR conditions apply to Claude Opus 5.6?",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "paragraphs": [
+            "GitHub says Opus 5.6 normally requires retaining prompts and outputs for Anthropic's safety classifiers. For organizations without eligible zero data retention (ZDR), Opus is off by default until an administrator accepts retention terms and enables its policy. GitHub states retained content is not used to train Anthropic's models.",
+            "Enterprise ZDR eligibility is not universal; GitHub directs prospective customers to their account team, not GitHub Support, for eligibility. Before enabling Opus for confidential repositories, verify contracts, data classification and model policies. Sonnet follows the usual policy rather than the same Opus-specific retention condition."
+          ]
+        },
+        {
+          "heading": "How do I enable Claude 5.6 and fix a missing model in the picker?",
+          "source": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "paragraphs": [
+            "Check your subscription tier and usage-based billing. In the model picker of a supported Copilot surface, look for the specific model. If Sonnet is missing, verify rollout status and normal organization policy. If Opus is missing, verify Pro+ or higher eligibility, the dedicated admin enablement and the retention acknowledgement.",
+            "For ZDR-sensitive enterprises, request eligibility through the GitHub account team and obtain administrative approval before testing. Start with a synthetic or non-sensitive project, check usage reporting and avoid transferring private code to a model not approved by your organization."
+          ]
+        },
+        {
+          "heading": "Do Anthropic's benchmarks prove Claude 5.6 will save engineering costs?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "No. Anthropic's reported benchmark outcomes do not establish productivity gains, reliability or deployment savings for arbitrary repositories. The company also notes that Sonnet 5.6 at default settings may use more tools and cost around 10% more than Sonnet 5.5 in Claude Code even with unchanged token rates.",
+            "A fair trial needs a pinned repository snapshot, identical task descriptions, an equal budget ceiling, the same authorized tools, automated tests and blind human review. Keep unsuccessful attempts in the denominator. Security routing also matters: Anthropic describes safeguards redirecting some high-risk requests to an earlier model, and its published cyber rediscovery benchmark was run with some safeguards disabled."
+          ]
+        },
+        {
+          "heading": "Should a team choose Opus 5.6, Sonnet 5.6 or its current coding model?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "Start with Sonnet for routine changes and evaluate Opus on difficult, multi-step problems where a measured success lift may justify the higher cost and additional retention governance. Keep the current model when neither new option improves accepted results, total latency, code review labor or risk.",
+            "The SXF decision framework is to compare risk-adjusted cost per verified outcome rather than rankings or launch-day enthusiasm. GitHub Copilot offers familiar development-tool integration and administrator control, while the direct Claude API supports custom orchestration and independent instrumentation; verify the different billing contracts before choosing."
+          ]
+        }
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "CLAUDE 5.6 / PRICE AND ACCESS",
+        "heading": "Claude Opus 5.6 vs Sonnet 5.6: verified comparison",
+        "intro": "Provider list prices and published Copilot plan eligibility and coding benchmarks, checked on December 22, 2026.",
+        "columns": [
+          "Dimension",
+          "Opus 5.6",
+          "Sonnet 5.6"
+        ],
+        "mobile_stacked": true,
+        "rows": [
+          [
+            "API input / million tokens",
+            "$4",
+            "$2"
+          ],
+          [
+            "API output / million tokens",
+            "$20",
+            "$10"
+          ],
+          [
+            "Copilot eligible plans",
+            "Pro+, Max, Business, Enterprise",
+            "Pro, Pro+, Max, Business, Enterprise"
+          ],
+          [
+            "Organization default",
+            "Off without eligible ZDR",
+            "Normal model policy"
+          ],
+          [
+            "FrontierCode 2.0 Main",
+            "57.6%",
+            "52.1%"
+          ],
+          [
+            "Terminal-Bench 4.1",
+            "73.0%",
+            "67.9%"
+          ],
+          [
+            "10K input + 2K output (API list math)",
+            "$0.08",
+            "$0.04"
+          ],
+          [
+            "100K input + 20K output (API list math)",
+            "$0.80",
+            "$0.40"
+          ]
+        ],
+        "note": "Vendor benchmarks; dollar scenarios are original SXF calculations using direct API list prices, not actual Copilot invoices.",
+        "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      "faq_heading": "Claude 5.6 in GitHub Copilot: frequently asked questions",
+      "faq": [
+        {
+          "question": "Is Claude Opus 5.6 on GitHub Copilot Pro?",
+          "answer": "No. GitHub lists Pro+, Max, Business and Enterprise for Opus 5.6; standard Pro is eligible for Sonnet 5.6."
+        },
+        {
+          "question": "How much does Opus 5.6 cost compared with Sonnet 5.6?",
+          "answer": "Standard Claude Platform rates are $4 input/$20 output per million tokens for Opus versus $2 input/$10 output for Sonnet. Copilot is billed under provider-list usage terms; check actual charges."
+        },
+        {
+          "question": "Why isn't Claude Opus 5.6 in my model picker?",
+          "answer": "Check subscription, rollout, organization policy and the Opus-specific administrator enablement and retention acknowledgement."
+        },
+        {
+          "question": "Does Claude Opus 5.6 store prompts and code?",
+          "answer": "GitHub says Opus normally retains prompts and outputs to run safety classifiers, with ZDR available to eligible enterprises. The data is not used to train Anthropic models."
+        },
+        {
+          "question": "Which Claude 5.6 model is better for coding?",
+          "answer": "Opus performs better on several Anthropic-reported benchmarks but Sonnet is cheaper per token. Test both on the same repository and measure human-accepted fixes and risk."
+        }
+      ],
+      "reader_checklist": [
+        "Check plan eligibility and gradual rollout.",
+        "Confirm billing contract and per-model policies.",
+        "Approve Opus retention conditions or ZDR before sensitive use.",
+        "Test both models on pinned repository tasks.",
+        "Measure cost per accepted code change and review time."
+      ],
+      "internal_links": [
+        {
+          "title": "Gemini Helium in GitHub Copilot",
+          "url": "/signals/gemini-helium-github-copilot/",
+          "description": "Compare a second recently launched Copilot model."
+        },
+        {
+          "title": "GitHub Copilot alternatives",
+          "url": "/guides/github-copilot-alternatives/",
+          "description": "Review alternative development assistants."
+        },
+        {
+          "title": "AI model cost calculator",
+          "url": "/tools/ai-model-cost-calculator/",
+          "description": "Estimate token costs for different workloads."
+        }
+      ]
     }
   }
 }
