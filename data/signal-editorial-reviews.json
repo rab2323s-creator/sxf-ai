@@ -15518,6 +15518,288 @@
           "description": "Estimate token costs for different workloads."
         }
       ]
+    },
+    "gpt-6-2-cyber-benchmarks-access": {
+      "reviewed_at": "2026-12-22",
+      "sxf_published_at": "2026-12-22",
+      "schema_type": "NewsArticle",
+      "seo_title": "GPT-6.2 Cyber: Benchmarks, Daybreak Access & Comparison",
+      "h1": "GPT-6.2 Cyber: Benchmarks, Daybreak Red Access and Comparison",
+      "meta_description": "OpenAI GPT-6.2 Cyber explained: 82.7% ExploitBench Plus, Daybreak Red requirements, comparison with Gemini Titanium, pricing limits and verified use cases.",
+      "source_name": "OpenAI",
+      "primary_source": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/",
+        "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+        "https://developers.openai.com/api/docs/guides/daybreak",
+        "https://openai.com/daybreak/access/",
+        "https://openai.com/index/introducing-gpt-6-cyber/"
+      ],
+      "summary": "OpenAI introduced GPT-6.2 Cyber on December 21, 2026 for approved Daybreak Red security teams. It reports 82.7% on ExploitBench Plus against 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, but those are controlled evaluation results, not real-world exploit success rates. SXF explains independent approval requirements, benchmark limits, binary patch verification and how to measure cost per validated defensive fix.",
+      "keywords": [
+        "GPT-6.2 Cyber",
+        "GPT-6.2 Cyber benchmarks",
+        "GPT-6.2 Cyber access",
+        "GPT-6.2 Cyber pricing",
+        "GPT-6.2 Cyber vs Gemini Titanium",
+        "GPT-6.2 Cyber vs GPT-6 Cyber",
+        "Daybreak Red GPT-6.2 Cyber",
+        "ExploitBench Plus 82.7%",
+        "GPT-6.2 Cyber system card",
+        "GPT-6.2 Cyber API"
+      ],
+      "search_intent": "Direct product-news and high-intent technical research: access, benchmarks, comparisons, deployment safeguards and cost disclosures.",
+      "editorial": {
+        "what_changed": "On December 21, 2026, OpenAI announced GPT-6.2 Cyber, a cyber-specialized model for authorized vulnerability research, binary analysis and patch testing. Access is limited to specially approved Daybreak Red organizations; it is not a general ChatGPT model release.",
+        "why_it_matters": "The model can investigate a shipped binary without source code and check whether a proposed fix survives retesting. That could change firmware and legacy-software security workflows, but independently reviewed patches and scoped authorization—not exploit counts alone—determine value.",
+        "what_to_verify": "ExploitBench Plus comparisons reflect specific known-vulnerability tasks; separate model approvals are required even for existing Daybreak Red customers. OpenAI has not published an unrestricted consumer rollout or a verified universal price for GPT-6.2 Cyber."
+      },
+      "evidence": [
+        {
+          "label": "Release and scope",
+          "fact": "OpenAI announced the model on December 21, 2026, emphasizing controlled vulnerability research and tests of defensive patches.",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        },
+        {
+          "label": "ExploitBench Plus",
+          "fact": "OpenAI reports 82.7% arbitrary-code-execution success for GPT-6.2 Cyber, 63.5% for Gemini Titanium and 36.5% for Mythos 5.2 on this Chrome renderer benchmark.",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        },
+        {
+          "label": "Hardened conditions",
+          "fact": "OpenAI reports 78.3% on standard ExploitGym and 75.4% on the hardened setting, a 2.9-percentage-point decline under that test setup.",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        },
+        {
+          "label": "Access restrictions",
+          "fact": "The system card limits API and Codex availability to vetted Daybreak Red members, with strong organizational identity and network controls.",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        },
+        {
+          "label": "Additional approval",
+          "fact": "The Daybreak API guide requires Red access plus separate GPT-6.2 Cyber model approval; the model ID is gpt-6.2-cyber.",
+          "source": "https://developers.openai.com/api/docs/guides/daybreak"
+        },
+        {
+          "label": "Preparedness",
+          "fact": "OpenAI labels the model Critical for cybersecurity and High for biological/chemical capability and AI self-improvement within its Preparedness Framework.",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        },
+        {
+          "label": "External evaluation",
+          "fact": "In the Irregular assessment documented in the system card, GPT-6.2 Cyber solved 2 of 18 FrontierCyber Elite challenges versus 0 of 18 for GPT-6.2 Astra.",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        }
+      ],
+      "limitations": "The results are OpenAI-reported controlled evaluations and a separately documented third-party evaluation, not independent SXF reproducibility measurements. ExploitBench Plus, ExploitGym and FrontierCyber have different task sets and denominators and must not be mixed into one ranking. Published examples of patch creation do not establish that fixes are independently audited or deployed. Enterprise agreements and provider-specific commercial terms may differ; no GPT-6.2 Cyber public list rate is inferred.",
+      "analysis": [
+        {
+          "heading": "What is GPT-6.2 Cyber and what changed on December 21, 2026?",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "paragraphs": [
+            "GPT-6.2 Cyber is OpenAI's specialized variant of GPT-6.2 Astra trained for authorized security research. It can analyze code and compiled software, search for exploitable flaws in a permitted test environment, propose fixes and test whether a patch closes the original issue. OpenAI launched it on December 21, 2026, rather than as an unrestricted general-purpose ChatGPT model.",
+            "The new distinction is the end-to-end defensive workflow. Security teams may need to analyze the binary customers actually install—not just their source repository—and to understand which legacy firmware releases remain exposed. OpenAI describes models building emulators or working with actual test devices, but these examples remain provider-reported case studies rather than independently reproduced SXF results.",
+            "Security-critical tasks require written authorization, a clearly defined target, isolated tooling and human release approval. A model's ability to develop an exploit inside an authorized laboratory is not permission to probe third-party production systems."
+          ]
+        },
+        {
+          "heading": "GPT-6.2 Cyber benchmarks: what does 82.7% actually measure?",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "paragraphs": [
+            "On ExploitBench Plus, OpenAI reports arbitrary code execution (ACE) in 82.7% of tested cases for GPT-6.2 Cyber, versus 63.5% for Gemini Titanium and 36.5% for Mythos 5.2. The benchmark tests known vulnerabilities involving the Chrome renderer. These percentages are not probabilities of compromising an arbitrary website, browser or enterprise system.",
+            "The 19.2-percentage-point gap between GPT-6.2 Cyber and Gemini Titanium is a difference within this reported benchmark, not an independently measured cross-vendor advantage in all security workloads. OpenAI also says the Cyber model used over five times fewer output tokens than Gemini Titanium in that comparison; output-token efficiency does not alone establish lower total cost, latency or a like-for-like deployment price.",
+            "For ExploitGym, OpenAI reports 78.3% under its standard setup and 75.4% when hardening controls such as address space layout randomization and stack canaries are enabled where supported. The 2.9-point drop is narrower than its reported 13.7-point drop for GPT-6 Cyber under that same test framework. Do not compare the 82.7% ExploitBench Plus number directly with 75.4% ExploitGym Hardened: they have different targets and protocols."
+          ]
+        },
+        {
+          "heading": "GPT-6.2 Cyber vs GPT-6 Cyber vs Gemini Titanium: which comparison is fair?",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "paragraphs": [
+            "GPT-6 Cyber is the preceding OpenAI cyber-specialist model. Its November announcement reported 48.5% on ExploitGym, but the latest GPT-6.2 Cyber announcement provides different configurations and evaluation details. A clean comparison requires matching the benchmark version, target set, reasoning budget, tool permissions and number of attempts instead of treating numbers from separate launch tables as a single longitudinal leaderboard.",
+            "Gemini Titanium is Google's restricted security-focused model; OpenAI's ExploitBench Plus comparison gives a directly reported head-to-head on one test, but the underlying experiment is still a provider publication. Anthropic Mythos 5.2 appears in the same reported comparison. Neither comparison proves that the OpenAI model generates better defensive patches, respects company policy more consistently or is more cost-effective for every organization.",
+            "A practical selection test should use the same authorized, isolated set of 20–50 known-vulnerability repair cases; measure reproducible findings, regression tests that pass, false positives, reviewer minutes, tool/runtime cost and successful patch deployment. The best business metric is cost per verified remediation, not exploits per headline."
+          ]
+        },
+        {
+          "heading": "Who can use GPT-6.2 Cyber? Daybreak Red, Codex and API access",
+          "source": "https://developers.openai.com/api/docs/guides/daybreak",
+          "paragraphs": [
+            "GPT-6.2 Cyber is not generally selectable by every ChatGPT subscriber. OpenAI's developer documentation states that organizations need Daybreak Red enrollment and separate approval for this specific model. Existing access to gpt-6-cyber does not automatically grant gpt-6.2-cyber. The announcement also mentions selected availability through Amazon Bedrock; the applicable provider and contract must be checked separately.",
+            "For API access, approved teams use a named, non-default project with the correct program enabled, select model gpt-6.2-cyber and set access_programs.cyber to daybreak_red in the Responses API. OpenAI requires qualified enterprise sign-in and organizational security controls; the system card additionally specifies IP allowlisting or workload identity federation for API use.",
+            "Daybreak Blue alone does not grant access to GPT-6.2 Cyber. Separately, reduced-refusal access to approved general-purpose models follows different model and program settings. Security staff should confirm each model's actual account eligibility rather than assuming access from its name or another team's approval."
+          ]
+        },
+        {
+          "heading": "What does binary scanning and firmware patch verification change?",
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "paragraphs": [
+            "Source-only audits can miss compiler changes, linked third-party components, dependencies added during packaging and outdated firmware shipped to customers. OpenAI describes scanning compiled artifacts to inspect the same software version an attacker can download. This is most relevant to routers, appliances, embedded devices and proprietary products for which source code is unavailable to the auditing team.",
+            "For a defensive rollout, first hash and inventory the release binaries; next reproduce the reported finding in an isolated laboratory, record a minimal corrective change, run regression and compatibility tests, and submit the fix to a human reviewer. A hotfix that blocks one demonstrated exploit may still introduce instability or leave an alternative route open. Product-owner sign-off and rollback plans are therefore essential.",
+            "OpenAI has described a router firmware patch tested on a device and other sensitive findings undergoing coordinated disclosure. Such examples show potential workflows, not evidence that every affected device has already received a safe production patch."
+          ]
+        },
+        {
+          "heading": "How much does GPT-6.2 Cyber cost? Published and unpublished terms",
+          "source": "https://openai.com/daybreak/access/",
+          "paragraphs": [
+            "OpenAI's December 21 release and Daybreak access documentation emphasize restricted enrollment; they do not establish one verified, unrestricted public GPT-6.2 Cyber per-token rate for all users. Existing GPT-6 Cyber prices, a standard GPT-6.2 Astra rate and third-party cloud prices should not be silently substituted for this new specialist model. Eligible customers should obtain their actual OpenAI or cloud-provider contract price.",
+            "Total cost includes input and output tokens if applicable, reasoning and tool iterations, isolated execution infrastructure, triage time, human verification and remediation. A faster model may save analyst hours yet still increase billed usage if it runs more experiments. Record the full denominator, including failed attempts.",
+            "Example only: if a validated security fix costs $30 in model and tool usage plus $70 of reviewer time, the cost per accepted remediation is $100. If two out of ten attempts are accepted, divide the total cost of all ten attempts by two; do not report the per-attempt price as cost per successful fix."
+          ]
+        },
+        {
+          "heading": "What security and authorization safeguards should teams demand?",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "paragraphs": [
+            "The GPT-6.2 Cyber system card categorizes the model as Critical in cybersecurity under OpenAI's internal preparedness framework. Access controls include vetting, strong sign-in, project-level entitlement, network restrictions, misuse monitoring and boundaries on high-risk activity. Those product measures reduce risk but do not replace an organization's own governance.",
+            "OpenAI reports no prohibited actions completed in 390 graded Auto-Review continuation trials. That is a bounded test result, not a claim that the system can never bypass an instruction or produce an unsafe tool action. The same system card reports a tradeoff between persistence and stopping at warnings, which makes independent execution controls important.",
+            "Adopt explicit asset allowlists, time-limited test credentials, sandboxed networks, read-only default permissions, tool-level audit logs, human review for invasive actions and documented disclosure procedures. Verify the legal authorization for each target before running any experimental security workflow."
+          ]
+        },
+        {
+          "heading": "How SXF would evaluate GPT-6.2 Cyber for a real defensive team",
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "paragraphs": [
+            "Build an evaluation set containing published bugs with reproducible tests, compiled releases and a held-out set of no-bug controls. Keep the known answers separate from agent prompts. Define an identical test budget and permit only pre-approved lab targets; do not test against live third-party services. Measure validity, fix success, regression rate, false-positive burden, runtime and analyst review minutes.",
+            "Report both the model's best-of-N potential and first-attempt success, with N disclosed. Add a human confirmation stage for each proposed repair and a follow-up check against the actual shipped binary. For comparisons with general-purpose Astra or other restricted models, keep access programs and safeguards visible, since refusal behavior can materially change task completion.",
+            "SXF has not independently run GPT-6.2 Cyber or these cross-vendor security benchmarks. This article is a source-based technical explainer; measured deployments and audited model-cost evidence are still required before any operational recommendation."
+          ]
+        }
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "BENCHMARKS / ACCESS / LIMITATIONS",
+        "heading": "GPT-6.2 Cyber vs Gemini Titanium and other models",
+        "intro": "Published results and access requirements, verified against official OpenAI sources on December 22, 2026. A dash means not established for that row, not a zero score.",
+        "columns": [
+          "Dimension",
+          "GPT-6.2 Cyber",
+          "Comparison / interpretation"
+        ],
+        "mobile_stacked": true,
+        "rows": [
+          [
+            "ExploitBench Plus ACE",
+            "82.7%",
+            "Gemini Titanium 63.5%; Mythos 5.2 36.5% — OpenAI-reported"
+          ],
+          [
+            "Gap to Gemini Titanium",
+            "+19.2 percentage points",
+            "Only on ExploitBench Plus, not cross-workload win rate"
+          ],
+          [
+            "ExploitGym standard vs hardened",
+            "78.3% → 75.4%",
+            "2.9 pp decline under reported hardening"
+          ],
+          [
+            "GPT-6 Cyber hardened gap",
+            "13.7 pp decline",
+            "Reported within ExploitGym; do not conflate benchmark versions"
+          ],
+          [
+            "FrontierCyber Elite",
+            "2 / 18",
+            "GPT-6.2 Astra 0 / 18; Irregular third-party evaluation cited in system card"
+          ],
+          [
+            "Availability",
+            "Daybreak Red + separate model approval",
+            "Blue/consumer ChatGPT not sufficient"
+          ],
+          [
+            "API model ID",
+            "gpt-6.2-cyber",
+            "Set access_programs.cyber to daybreak_red"
+          ],
+          [
+            "Consumer rollout",
+            "Not generally available",
+            "Limited vetted users through Codex/API"
+          ],
+          [
+            "Universal public price",
+            "Not established in cited release",
+            "Request contractual quote; never reuse older model rate"
+          ],
+          [
+            "SXF independent retest",
+            "Not performed",
+            "Source-grounded analysis; not a new experiment"
+          ]
+        ],
+        "note": "ExploitBench Plus and ExploitGym measure different controlled targets. Percentages are provider-reported except the separately described Irregular evaluation. No general production success rate or price is implied.",
+        "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      },
+      "faq_heading": "GPT-6.2 Cyber: common questions answered",
+      "faq": [
+        {
+          "question": "What is GPT-6.2 Cyber?",
+          "answer": "A cyber-specialized GPT-6.2 Astra variant launched by OpenAI on December 21, 2026 for authorized vulnerability research, binary analysis and testing security fixes."
+        },
+        {
+          "question": "Is GPT-6.2 Cyber available in ChatGPT Plus or Pro?",
+          "answer": "Not as a generally available model. OpenAI limits access to vetted Daybreak Red organizations with separate approval for GPT-6.2 Cyber."
+        },
+        {
+          "question": "How can my organization get GPT-6.2 Cyber?",
+          "answer": "Apply to Daybreak Red, secure organizational approval, request specific GPT-6.2 Cyber entitlement, and use an eligible Codex or API project with required identity and network safeguards."
+        },
+        {
+          "question": "What is the GPT-6.2 Cyber model ID?",
+          "answer": "The developer guide lists gpt-6.2-cyber. For approved API projects, set access_programs.cyber to daybreak_red."
+        },
+        {
+          "question": "Is GPT-6.2 Cyber better than Gemini Titanium?",
+          "answer": "OpenAI reports 82.7% versus 63.5% on the controlled ExploitBench Plus benchmark. That does not prove a universal advantage on unrelated tasks, patch quality or cost."
+        },
+        {
+          "question": "How much does GPT-6.2 Cyber cost?",
+          "answer": "The cited launch and program documents do not establish one universal unrestricted rate. Check the actual Daybreak or cloud-provider commercial agreement before estimating costs."
+        },
+        {
+          "question": "Can GPT-6.2 Cyber inspect compiled binaries without source code?",
+          "answer": "OpenAI reports that it can analyze compiled software and firmware, propose direct binary patches and test a reported router fix. These are provider-reported examples and require independent validation before release."
+        },
+        {
+          "question": "What is ExploitBench Plus?",
+          "answer": "An evaluation of whether models can achieve arbitrary code execution using known vulnerabilities in Chrome's renderer. Its scores should not be treated as real-world system compromise probabilities."
+        },
+        {
+          "question": "Does Daybreak Blue include GPT-6.2 Cyber?",
+          "answer": "No. OpenAI lists GPT-6.2 Cyber under Daybreak Red with additional model-specific approval."
+        }
+      ],
+      "reader_checklist": [
+        "Confirm vetted Daybreak Red enrollment and explicit GPT-6.2 Cyber entitlement.",
+        "Keep authorized target lists, network isolation and identity controls enforced outside the model.",
+        "Run independent regression and compatibility tests on each suggested fix.",
+        "Compare common benchmark tasks, tool budgets and failed attempts before selecting a model.",
+        "Use the negotiated rate and reviewer time to report cost per verified remediation."
+      ],
+      "internal_links": [
+        {
+          "title": "GPT-6 Cyber: previous specialized model",
+          "url": "/signals/gpt-6-cyber-security-benchmarks-access/",
+          "description": "Earlier security model, ExploitGym figures and scope boundaries."
+        },
+        {
+          "title": "Gemini Titanium security model",
+          "url": "/signals/gemini-titanium-cyber-defense-access-pricing/",
+          "description": "Restricted Google security model with separate pricing and access."
+        },
+        {
+          "title": "AI agent security guide",
+          "url": "/guides/ai-agent-security/",
+          "description": "Authorization, network restrictions and permissions."
+        },
+        {
+          "title": "AI model evaluation checklist",
+          "url": "/guides/ai-agent-evaluation-checklist/",
+          "description": "How to evaluate agents on verified outcomes."
+        }
+      ]
     }
   }
 }
