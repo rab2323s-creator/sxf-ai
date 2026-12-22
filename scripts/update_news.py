@@ -8458,6 +8458,22 @@ def guides_index_html(items, current_items):
     description = "In-depth AI guides covering models, coding tools, agents, open-source AI, research and superintelligence, built from primary sources and SXF intelligence."
     published = [
         {
+            "href": "/guides/claude-opus-5-6-sonnet-5-6/",
+            "category": "Models · Coding · Research",
+            "categories": [
+                "models",
+                "coding",
+                "agents",
+                "research"
+            ],
+            "kicker": "CLAUDE 5.6 · SXF MODEL INTELLIGENCE",
+            "title": "Claude Opus 5.6 and Sonnet 5.6: Release Date, Pricing, Features & Benchmarks",
+            "description": "Release date, API prices, free access, coding evidence, migration changes and an original 24-run Sonnet financial reliability benchmark.",
+            "meta": "Claude Opus 5.6 · Sonnet 5.6 · Pricing · Original research",
+            "updated": "Dec 22, 2026",
+            "read_time": "12 min"
+        },
+        {
             "href": "/guides/gpt-6-3-astra/",
             "category": "Models · Agents · Research",
             "categories": [

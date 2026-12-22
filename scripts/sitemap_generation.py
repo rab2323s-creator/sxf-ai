@@ -362,6 +362,15 @@ def write_sitemap(items, context: SitemapContext):
             raise ValueError("Manual release tracker needs a dated editorial update")
         rows.append(sitemap_entry(expected, release_date.group(1)))
     append_missing_guide_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
+    # Standalone SXF research publication, separate from the case-studies library.
+    financial_benchmark = SITEMAP.parent / "research/claude-sonnet-5-6-vs-5-5-benchmark/index.html"
+    if financial_benchmark.is_file():
+        metadata = GuideHeadParser()
+        metadata.feed(financial_benchmark.read_text(encoding="utf-8").split("</head>", 1)[0])
+        expected = BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/"
+        if metadata.canonical != expected or any("noindex" in value for value in metadata.robots):
+            raise ValueError("SXF financial benchmark must be indexable and self-canonical")
+        rows.append(sitemap_image_entry(expected, "2026-12-22", BASE_URL + "/research/claude-sonnet-5-6-vs-5-5-benchmark/assets/study-social.webp"))
     append_indexable_brief_issue_rows(rows, SITEMAP.parent, BASE_URL, generated_today)
 
     from research_case_studies import sitemap_routes
