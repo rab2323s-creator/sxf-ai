@@ -15257,7 +15257,11 @@
         "Claude 5.6 Copilot pricing",
         "Claude 5.6 benchmarks",
         "Copilot Claude 5.6 access",
-        "Claude Opus 5.6 data retention"
+        "Claude Opus 5.6 data retention",
+        "Claude 5.6 vs 5.5",
+        "Claude Opus 5.6 vs 5.5",
+        "Claude Sonnet 5.6 vs 5.5",
+        "Claude Opus 5.6 disadvantages"
       ],
       "search_intent": "News, informational and commercial comparison: plans, model picker, rates, retention, coding results.",
       "evidence": [
@@ -15290,6 +15294,11 @@
           "label": "Benchmark limits",
           "fact": "Anthropic states Sonnet 5.6 may cost about 10% more at default Claude Code tool usage than Sonnet 5.5 despite unchanged token prices.",
           "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Generation comparison and upgrade caveats",
+          "fact": "Anthropic reports improved FrontierCode and BenchCAD results for both 5.6 models, but Sonnet's Terminal-Bench 4.1 result falls from 68.8% to 67.9%. Standard per-token prices are unchanged from 5.5.",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
         }
       ],
       "limitations": "Model benchmarks are vendor-published, not independently reproduced. Worked prices are calculations using Claude Platform rates and are not confirmed Copilot bills. Account rollout and ZDR eligibility vary; no Google ranking or keyword search volume is guaranteed.",
@@ -15316,6 +15325,15 @@
           "paragraphs": [
             "Anthropic reports Opus 5.6 at 57.6% and Sonnet 5.6 at 52.1% on FrontierCode 2.0 Main, and 73.0% versus 67.9% on Terminal-Bench 4.1. On Artificial Analysis Intelligence Index v5.1 the published numbers are 65 and 59; on BenchCAD 2.1 with tools they are 91.4% and 82.0%. These are vendor-published figures, not independent SXF measurements.",
             "The benchmark gap is not a prediction of success on your own repository. Effort level, tool access, retry budget, codebase complexity and human review all matter. Opus looks most relevant to complex multistep debugging, architecture and visual or 3D tasks, while Sonnet is an attractive candidate for frequent routine coding."
+          ]
+        },
+        {
+          "heading": "Claude 5.6 vs 5.5: what changed and is the upgrade worth it?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "The upgrade is not uniform across workloads. Anthropic reports that Opus improves from 47.3% to 57.6% on FrontierCode 2.0 Main (+10.3 percentage points), while Sonnet moves from 42.2% to 52.1% (+9.9 points). On BenchCAD 2.1 with tools, Opus rises from 65.3% to 91.4% and Sonnet from 60.9% to 82.0%. These gains make visual engineering and complex coding promising upgrade targets.",
+            "There is an important exception: Sonnet 5.6 scores 67.9% on Terminal-Bench 4.1 versus 68.8% for Sonnet 5.5, a decline of 0.9 percentage points. Opus rises from 69.2% to 73.0% on the same benchmark. The published results generally use the highest reported effort settings; they do not establish equivalent latency or token consumption.",
+            "Both families retain their predecessor's per-token list rates. Anthropic reports that Opus 5.6 can achieve better results at similar or lower task cost at default effort, whereas Sonnet 5.6 can cost around 10% more in Claude Code because of increased tool usage. These findings are not measured Copilot bills. SXF recommends testing the upgrade against a pinned 5.5 baseline before changing production defaults. Keep 5.5 where it remains available and meets your acceptance, latency and budget targets."
           ]
         },
         {
@@ -15349,6 +15367,15 @@
           "paragraphs": [
             "No. Anthropic's reported benchmark outcomes do not establish productivity gains, reliability or deployment savings for arbitrary repositories. The company also notes that Sonnet 5.6 at default settings may use more tools and cost around 10% more than Sonnet 5.5 in Claude Code even with unchanged token rates.",
             "A fair trial needs a pinned repository snapshot, identical task descriptions, an equal budget ceiling, the same authorized tools, automated tests and blind human review. Keep unsuccessful attempts in the denominator. Security routing also matters: Anthropic describes safeguards redirecting some high-risk requests to an earlier model, and its published cyber rediscovery benchmark was run with some safeguards disabled."
+          ]
+        },
+        {
+          "heading": "Claude Opus 5.6 disadvantages: when is the extra cost not worth it?",
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "paragraphs": [
+            "Opus is not automatically the best choice for boilerplate, documentation, small isolated fixes, repetitive transformations or high-volume tasks with reliable automated checks. Sonnet is the more economical starting candidate when both models meet the same acceptance criteria. For sensitive repositories, the Opus-specific retention policy described above may rule it out regardless of benchmark performance.",
+            "SXF break-even analysis: at identical token mixes and token counts, Opus costs twice as much as Sonnet at the listed API rates. If Sonnet accepts 60 of 100 equal-cost attempts, even 100 accepted Opus attempts cannot beat Sonnet on inference cost per accepted change alone. At a 40% Sonnet acceptance rate, Opus must exceed 80% to be cheaper on that metric. These are hypothetical thresholds, not observed model success rates. Fewer tokens, retries or reviewer minutes can change the outcome.",
+            "For latency-sensitive workflows, measure median and 95th-percentile completion time rather than assuming either model is faster. Use a capped Sonnet-first trial with escalation to Opus only for failed acceptance tests or complex tasks. Include human review and regression costs in the final decision. Both models have risk-specific safeguards that can redirect certain requests; do not assume benchmark access or model behavior is identical across integrations."
           ]
         },
         {
@@ -15411,9 +15438,29 @@
             "100K input + 20K output (API list math)",
             "$0.80",
             "$0.40"
+          ],
+          [
+            "Opus FrontierCode 2.0 Main: 5.5 → 5.6",
+            "47.3% → 57.6% (+10.3 pp)",
+            "Not applicable"
+          ],
+          [
+            "Sonnet FrontierCode 2.0 Main: 5.5 → 5.6",
+            "Not applicable",
+            "42.2% → 52.1% (+9.9 pp)"
+          ],
+          [
+            "Terminal-Bench 4.1: 5.5 → 5.6",
+            "69.2% → 73.0% (+3.8 pp)",
+            "68.8% → 67.9% (−0.9 pp)"
+          ],
+          [
+            "BenchCAD 2.1 with tools: 5.5 → 5.6",
+            "65.3% → 91.4% (+26.1 pp)",
+            "60.9% → 82.0% (+21.1 pp)"
           ]
         ],
-        "note": "Vendor benchmarks; dollar scenarios are original SXF calculations using direct API list prices, not actual Copilot invoices.",
+        "note": "Vendor benchmarks; dollar scenarios are original SXF calculations using direct API list prices, not actual Copilot invoices. Generation deltas are percentage points (pp), not relative percentages; reported effort settings may differ.",
         "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
       },
       "faq_heading": "Claude 5.6 in GitHub Copilot: frequently asked questions",
@@ -15437,6 +15484,14 @@
         {
           "question": "Which Claude 5.6 model is better for coding?",
           "answer": "Opus performs better on several Anthropic-reported benchmarks but Sonnet is cheaper per token. Test both on the same repository and measure human-accepted fixes and risk."
+        },
+        {
+          "question": "Is Claude 5.6 worth upgrading from Claude 5.5?",
+          "answer": "Test the upgrade on your own workload. Published coding and visual reasoning results generally improve, but Sonnet 5.6 is slightly behind Sonnet 5.5 on Terminal-Bench 4.1. Per-token prices are unchanged, while actual task costs may differ."
+        },
+        {
+          "question": "When is Claude Opus 5.6 not worth the extra cost?",
+          "answer": "When Sonnet meets the same acceptance criteria for routine tasks, or when Opus retention requirements conflict with organizational policy. Compare actual cost per accepted change and reviewer time before escalating."
         }
       ],
       "reader_checklist": [
