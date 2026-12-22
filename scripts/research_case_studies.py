@@ -89,6 +89,7 @@ class Artwork(TypedDict):
 class Section(TypedDict):
     heading: str
     paragraphs: list[str]
+    table: NotRequired[dict[str, list]]
 
 
 class Revision(TypedDict):
@@ -602,6 +603,26 @@ def load_manuscript(root: Path, slug: str) -> list[Section]:
     return sections
 
 
+def section_table(section: Section) -> str:
+    """Optional accessible comparison table for a manuscript section."""
+    table = section.get("table")
+    if table is None:
+        return ""
+    headers, rows = table["headers"], table["rows"]
+    if not headers or not rows or any(len(row) != len(headers) for row in rows):
+        raise ValueError(f"Invalid manuscript table: {section['heading']}")
+    if any(not isinstance(cell, str) for row in [headers, *rows] for cell in row):
+        raise ValueError("Manuscript table cells must be strings")
+    cell_style = ' style="padding:.65rem;text-align:left;border-bottom:1px solid #769286;vertical-align:top"'
+    head = "".join(f'<th scope="col"{cell_style}>{escape(cell)}</th>' for cell in headers)
+    body = "".join("<tr>" + "".join(
+        (f'<th scope="row"{cell_style}>{escape(cell)}</th>' if index == 0
+         else f'<td{cell_style}>{escape(cell)}</td>') for index, cell in enumerate(row)) + "</tr>" for row in rows)
+    return (f'<div style="overflow-x:auto;margin-block:1.25rem"><table style="width:100%;border-collapse:collapse">'
+            f'<caption style="text-align:left;padding:.6rem 0">{escape(section["heading"])}</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
 def render_article(pub: Publication, sections: list[Section], record_map: dict[str, Publication]) -> str:
     canonical = pub["canonical"]
     url = absolute(canonical)
@@ -622,7 +643,7 @@ def render_article(pub: Publication, sections: list[Section], record_map: dict[s
     }
     subtitle = f'<p class="case-subtitle">{escape(pub["subtitle"])}</p>' if "subtitle" in pub else ""
     cover = artwork_html(pub["cover"]) if "cover" in pub else ""
-    paper = "".join(f'<section><h2>{escape(s["heading"])}</h2>' + paragraphs(s["paragraphs"]) + '</section>'
+    paper = "".join(f'<section><h2>{escape(s["heading"])}</h2>' + paragraphs(s["paragraphs"]) + section_table(s) + '</section>'
                     for s in sections)
     links = [("Primary sources", pub["primary_sources"]),
              ("Supporting evidence", pub.get("evidence", [])), ("Technical interviews", pub.get("interviews", [])),
@@ -746,3 +767,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
