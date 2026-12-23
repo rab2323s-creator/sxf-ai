@@ -117,6 +117,7 @@
     "related": [
       "enterprise-ai-agents",
       "strawberry-photon-analysis",
+      "strawberry-photon-interview",
       "strawberry-photon-evidence",
       "emagi-digital-employees",
       "hermoso-agentic-marketing",
@@ -143,6 +144,12 @@
       {
         "label": "Evidence note",
         "href": "/research/case-studies/strawberry-photon/evidence/"
+      }
+    ],
+    "interviews": [
+      {
+        "label": "Technical interview: Inside Photon",
+        "href": "/research/case-studies/strawberry-photon/interview/"
       }
     ]
   },
@@ -298,6 +305,99 @@
     "pdf": "/research/case-studies/strawberry-photon/assets/strawberry-photon-evidence-note.pdf",
     "parent": "strawberry-photon",
     "breadcrumb": "Evidence Note"
+  },
+  {
+    "id": "strawberry-photon-interview",
+    "slug": "strawberry-photon-interview",
+    "status": "published",
+    "layout": "monograph",
+    "research_period": "Written responses received 21 December 2026",
+    "title": "Inside Photon: Strawberry on the Architecture and Trust of Agentic Browsers",
+    "subtitle": "Six technical topics on browser-native execution, agent orchestration, verifiable work, security, and the future of AI browsers.",
+    "abstract": "Strawberry explains its Photon fork of Electron, native Chromium input, agent-specific tabs, WebMCP orchestration, permission boundaries and verifiable work in six written technical responses. SXF / AI separately analyzes the claims against its independent browser and SEAB evaluation.",
+    "type": "Research Interview",
+    "category": "interviews",
+    "secondary_categories": [
+      "agents",
+      "architecture"
+    ],
+    "tags": [
+      "Strawberry Browser",
+      "Photon",
+      "AI browsers",
+      "Browser agents",
+      "WebMCP",
+      "Agent security",
+      "SEAB",
+      "Verifiable execution"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-23",
+    "revised": "2026-12-23",
+    "social": {
+      "src": "/assets/research/strawberry/interview-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Inside Photon: Strawberry on the Architecture and Trust of Agentic Browsers — technical interview, SXF / AI Research"
+    },
+    "card_cover": {
+      "src": "/assets/research/strawberry/interview-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Inside Photon: Strawberry on the Architecture and Trust of Agentic Browsers — technical interview, SXF / AI Research"
+    },
+    "seo_title": "Strawberry Photon Technical Interview: AI Browser Architecture & Security | SXF / AI",
+    "description": "Strawberry explains Photon’s Electron fork, native Chromium input, AI agent orchestration, WebMCP, permissions and verifiable work. An independent SXF / AI technical interview.",
+    "canonical": "/research/case-studies/strawberry-photon/interview/",
+    "methodology": "Six written technical responses received from Strawberry, reproduced without changing their wording, with a separate SXF / AI assessment against the independent case study.",
+    "primary_sources": [
+      {
+        "label": "Full technical case study",
+        "href": "/research/case-studies/strawberry-photon/"
+      },
+      {
+        "label": "Strawberry Photon engineering announcement",
+        "href": "https://strawberrybrowser.com/blog/strawberry-1-1-photon"
+      },
+      {
+        "label": "Strawberry AI permissions documentation",
+        "href": "https://docs.strawberrybrowser.com/ai/permissions"
+      },
+      {
+        "label": "Evidence and reproducibility note",
+        "href": "/research/case-studies/strawberry-photon/evidence/"
+      }
+    ],
+    "disclosures": [
+      "Strawberry provided 7,000 complimentary test credits; SXF / AI retained editorial control."
+    ],
+    "limitations": [
+      "Written company responses are not independent validation of proprietary implementation, security or resource claims. Original results and scoring remain the responsibility of SXF / AI."
+    ],
+    "reading_minutes": 8,
+    "related": [
+      "strawberry-photon",
+      "strawberry-photon-analysis",
+      "strawberry-photon-evidence"
+    ],
+    "pdf": "/research/case-studies/strawberry-photon/assets/strawberry-photon-technical-interview.pdf",
+    "parent": "strawberry-photon",
+    "respondent": "Laurits, on behalf of Strawberry",
+    "breadcrumb": "Technical interview"
   },
   {
     "id": "emagi-digital-employees",

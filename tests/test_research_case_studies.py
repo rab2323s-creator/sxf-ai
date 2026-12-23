@@ -132,6 +132,60 @@ class ResearchCaseStudiesTest(unittest.TestCase):
             self.assertIn(hashlib.sha256((assets / name).read_bytes()).hexdigest() + "  " + name,
                           (assets / "evidence-checksums.txt").read_text())
 
+    def test_strawberry_technical_interview(self):
+        catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
+        key = "strawberry-photon"
+        primary = catalog[key]
+        interview = catalog[key + "-interview"]
+        canonical = primary["canonical"]
+        self.assertEqual(interview["canonical"], canonical + "interview/")
+        self.assertEqual(interview["authors"], primary["authors"])
+        self.assertEqual(interview["respondent"], "Laurits, on behalf of Strawberry")
+        self.assertEqual(interview["type"], "Research Interview")
+        self.assertIn(interview["canonical"], [link["href"] for link in primary["interviews"]])
+        series = [catalog[key + suffix]["canonical"] for suffix in ("", "-analysis", "-evidence", "-interview")]
+        for route in series:
+            path = ROOT / route.strip("/") / "index.html"
+            doc = Document(path)
+            links = doc.values("a", "href")
+            self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + route])
+            self.assertEqual(sum(name == "h1" for name, _ in doc.tags), 1)
+            for companion in series:
+                self.assertIn(companion, links)
+            for link in links:
+                target = urlsplit(link)
+                if target.scheme or target.netloc or not target.path.startswith(canonical):
+                    continue
+                dest = ROOT / target.path.lstrip("/")
+                if target.path.endswith("/"):
+                    dest /= "index.html"
+                self.assertTrue(dest.is_file(), link)
+                if target.fragment:
+                    self.assertTrue(any(attrs.get("id") == target.fragment for _, attrs in Document(dest).tags), link)
+        route = interview["canonical"]
+        article = ROOT / route.strip("/") / "index.html"
+        content = article.read_text(encoding="utf-8")
+        self.assertEqual(content.count("<strong>Strawberry:</strong>"), 6)
+        self.assertIn("Editorial assessment: architecture, evidence and trust", content)
+        self.assertIn("absolute company claim", content)
+        self.assertIn("has not reproduced the 230,400-configuration result", content)
+        for page in ("research/index.html", "research/case-studies/index.html",
+                     "guides/ai-browser-agents-comparison/index.html"):
+            self.assertIn(route, Document(ROOT / page).values("a", "href"))
+        index = json.loads((ROOT / HUB.strip("/") / "publication-index.json").read_text())
+        self.assertEqual(sum(row["path"] == route for row in index), 1)
+        self.assertEqual(sum(r == route for r, _, _ in sitemap_routes(ROOT)), 1)
+        tree = ElementTree.parse(ROOT / "sitemap.xml")
+        locations = [loc.text for loc in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        self.assertEqual(locations.count(BASE + route), 1)
+        pdf = ROOT / interview["pdf"].lstrip("/")
+        source = ROOT / "scripts/research_assets" / interview["slug"] / pdf.name
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+        self.assertEqual(pdf.read_bytes(), source.read_bytes())
+        self.assertIn(interview["pdf"], Document(article).values("a", "href"))
+        self.assertIn(f'{interview["pdf"]}\n  Link: <{BASE}{interview["pdf"]}>; rel="canonical"\n  X-Robots-Tag: index, follow',
+                      (ROOT / "_headers").read_text())
+
     def test_hermoso_publications(self):
         catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
         key = "hermoso-agentic-marketing"
