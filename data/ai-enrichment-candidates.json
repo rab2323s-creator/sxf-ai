@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "8d8b8606bcaff9e046efd2303d2ccfe6b10e13727a3552e035326b7e3676befe",
+  "snapshot_hash": "65f5dc744b668844e0c32b1ea56e1380096001b696d0650c33a125d18d1e78f9",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -862,81 +862,6 @@
     },
     {
       "rank": 3,
-      "signal_slug": "recall-eval-coding-agent-memory-benchmark",
-      "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
-      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-      "source": "Hugging Face",
-      "category": "Research",
-      "published": "2026-12-09T00:00:00Z",
-      "priority_score": 175,
-      "evidence_hash": "f803f006373256d6200c87d6cd525eb2a6ad1c7816f915620057151f1c44c7e0",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-          "url": "https://huggingface.co/blog/recall-eval",
-          "signal_url": "https://sxf.si/signals/recall-eval-coding-agent-memory-benchmark/",
-          "source": "Hugging Face",
-          "published": "2026-12-09T00:00:00Z",
-          "category": "Research",
-          "tags": [
-            "AI Agents"
-          ],
-          "summary": "Hugging Face introduced recall-eval on December 9, 2026, a benchmark of 676 questions testing whether agent memory retrieves the original supporting messages. SXF examines its coding-session baselines, candidate-recall ceiling and practical evaluation implications.",
-          "signal_score": 59,
-          "seo_quality_score": 81,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "search-worthy-event",
-            "durable-intelligence-layer",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://huggingface.co/blog/recall-eval"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 4,
       "signal_slug": "claude-opus-sonnet-56-github-copilot",
       "signal_url": "https://sxf.si/signals/claude-opus-sonnet-56-github-copilot/",
       "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
@@ -1119,7 +1044,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 4,
       "signal_slug": "gemini-helium-github-copilot",
       "signal_url": "https://sxf.si/signals/gemini-helium-github-copilot/",
       "title": "Gemini Helium in GitHub Copilot",
@@ -1422,7 +1347,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 5,
       "signal_slug": "codex-ai-research-human-oversight",
       "signal_url": "https://sxf.si/signals/codex-ai-research-human-oversight/",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -1498,7 +1423,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "signal_slug": "openai-voyager-gpt-ada",
       "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
       "title": "Introducing OpenAI Voyager",
@@ -1571,7 +1496,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 8,
+      "rank": 7,
       "signal_slug": "gpt-live-1-2-video-pricing",
       "signal_url": "https://sxf.si/signals/gpt-live-1-2-video-pricing/",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
@@ -1739,7 +1664,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 8,
       "signal_slug": "embeddinggemma-biomedicine",
       "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
       "title": "Introducing EmbeddingGemma for Biomedicine",
@@ -1812,7 +1737,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 10,
+      "rank": 9,
       "signal_slug": "diffusers-js-webgpu-browser-ai",
       "signal_url": "https://sxf.si/signals/diffusers-js-webgpu-browser-ai/",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
@@ -1851,6 +1776,77 @@
         "models": [],
         "source_urls": [
           "https://huggingface.co/blog/diffusersjs"
+        ]
+      },
+      "requested_output": {
+        "route_policy": "preserve-existing-signal-route",
+        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
+        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
+        "meta_description_policy": "105-160 chars, summarize change plus user value",
+        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
+        "required_sections": [
+          "intro",
+          "what_changed",
+          "why_it_matters",
+          "key_facts",
+          "who_should_care",
+          "what_to_verify",
+          "faq",
+          "sources",
+          "primary_search_query",
+          "secondary_search_queries",
+          "comparison_points",
+          "technical_details",
+          "practical_takeaways"
+        ],
+        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
+        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
+        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
+        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
+        "fact_policy": "evidence-only",
+        "unknown_policy": "use unknown or omit; never infer unsupported facts",
+        "internal_link_policy": "links must come from existing SXF routes only"
+      },
+      "generation_status": "not-called",
+      "index_decision": "unchanged"
+    },
+    {
+      "rank": 10,
+      "signal_slug": "anthropic-risk-report-model-7",
+      "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "source": "Anthropic",
+      "category": "Research",
+      "published": "2026-12-10T00:00:00Z",
+      "priority_score": 126,
+      "evidence_hash": "02a04c3354ec9ed8a60869e937744061088915a9766b3e2b7487f493db516ada",
+      "evidence": {
+        "pricing_basis": {
+          "currency": "USD",
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
+        },
+        "signal": {
+          "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "signal_url": "https://sxf.si/signals/anthropic-risk-report-model-7/",
+          "source": "Anthropic",
+          "published": "2026-12-10T00:00:00Z",
+          "category": "Research",
+          "tags": [],
+          "summary": "Anthropic released two updates to its August risk report on December 10, 2026, following assessments of an internally deployed system called Model 7. Catastrophic alignment risk remains rated low, with weaker confidence than in August; automated AI research and development risk is now classified as uncertain rather than low. The company has postponed its next major frontier pretraining run until January 2027, subject to security and alignment progress.",
+          "signal_score": 41,
+          "seo_quality_score": 70,
+          "seo_quality_factors": [
+            "substantive-source-summary",
+            "durable-intelligence-layer",
+            "verified-editorial-evidence"
+          ]
+        },
+        "models": [],
+        "source_urls": [
+          "https://www.anthropic.com/news/risk-report-updates"
         ]
       },
       "requested_output": {
