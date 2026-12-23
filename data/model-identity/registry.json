@@ -145,7 +145,7 @@
       "version": null,
       "display_name": "Claude Opus 5.5",
       "predecessor": null,
-      "successor": null,
+      "successor": "claude-opus-5-6",
       "renamed_from": [],
       "lifecycle_status": "current",
       "identity_sources": [
@@ -679,7 +679,7 @@
       "version": null,
       "display_name": "Claude Sonnet 5.5",
       "predecessor": null,
-      "successor": null,
+      "successor": "claude-sonnet-5-6",
       "renamed_from": [],
       "lifecycle_status": "current",
       "identity_sources": [
@@ -2458,6 +2458,132 @@
       "lifecycle_status": "current",
       "identity_sources": [
         "https://docs.cohere.com/docs/parse"
+      ]
+    },
+    {
+      "canonical_model_id": "claude-opus-5-6",
+      "provider": "Anthropic",
+      "provider_native_ids": [
+        "claude-opus-5-6"
+      ],
+      "aliases": [],
+      "family": "Claude 5",
+      "version": "5.6",
+      "display_name": "Claude Opus 5.6",
+      "predecessor": "claude-opus-5-5",
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+      ]
+    },
+    {
+      "canonical_model_id": "claude-sonnet-5-6",
+      "provider": "Anthropic",
+      "provider_native_ids": [
+        "claude-sonnet-5-6"
+      ],
+      "aliases": [],
+      "family": "Claude 5",
+      "version": "5.6",
+      "display_name": "Claude Sonnet 5.6",
+      "predecessor": "claude-sonnet-5-5",
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+      ]
+    },
+    {
+      "canonical_model_id": "voxtral-mini-transcribe-3-1",
+      "provider": "Mistral AI",
+      "provider_native_ids": [
+        "voxtral-mini-transcribe-3-1"
+      ],
+      "aliases": [],
+      "family": "Voxtral",
+      "version": "3.1",
+      "display_name": "Voxtral Mini Transcribe 3.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1"
+      ]
+    },
+    {
+      "canonical_model_id": "voxtral-mini-transcribe-realtime-3-1",
+      "provider": "Mistral AI",
+      "provider_native_ids": [
+        "voxtral-mini-transcribe-realtime-3-1"
+      ],
+      "aliases": [],
+      "family": "Voxtral",
+      "version": "3.1",
+      "display_name": "Voxtral Mini Transcribe Realtime 3.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1"
+      ]
+    },
+    {
+      "canonical_model_id": "voxtral-small-transcribe-3-1",
+      "provider": "Mistral AI",
+      "provider_native_ids": [
+        "voxtral-small-transcribe-3-1"
+      ],
+      "aliases": [],
+      "family": "Voxtral",
+      "version": "3.1",
+      "display_name": "Voxtral Small Transcribe 3.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1"
+      ]
+    },
+    {
+      "canonical_model_id": "voxtral-mini-tts-3-1",
+      "provider": "Mistral AI",
+      "provider_native_ids": [
+        "voxtral-mini-tts-3-1"
+      ],
+      "aliases": [],
+      "family": "Voxtral",
+      "version": "3.1",
+      "display_name": "Voxtral Mini TTS 3.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-tts-3-1"
+      ]
+    },
+    {
+      "canonical_model_id": "gpt-live-1.2",
+      "provider": "OpenAI",
+      "provider_native_ids": [
+        "gpt-live-1.2"
+      ],
+      "aliases": [],
+      "family": "GPT-Live",
+      "version": "1.2",
+      "display_name": "GPT-Live-1.2",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2"
       ]
     }
   ],

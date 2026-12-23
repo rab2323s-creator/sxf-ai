@@ -10,8 +10,8 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 134,
-    "fresh": 91,
+    "total": 141,
+    "fresh": 98,
     "due": 0,
     "overdue": 43,
     "critical": 2,
@@ -2283,57 +2283,6 @@
       ]
     },
     {
-      "model_id": "claude-opus-5-5",
-      "provider": "Anthropic",
-      "model": "Claude Opus 5.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-12-15",
-      "age_days": 8,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2027-01-14",
-      "status": "fresh",
-      "priority": "medium",
-      "overdue_days": 0,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-        "https://platform.claude.com/docs/en/models/opus-5-5/overview"
-      ]
-    },
-    {
-      "model_id": "claude-sonnet-5-5",
-      "provider": "Anthropic",
-      "model": "Claude Sonnet 5.5",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-12-15",
-      "age_days": 8,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2027-01-14",
-      "status": "fresh",
-      "priority": "medium",
-      "overdue_days": 0,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing",
-        "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
-      ]
-    },
-    {
       "model_id": "deepseek-flash",
       "provider": "DeepSeek",
       "model": "DeepSeek V4.1 Flash",
@@ -2810,31 +2759,6 @@
       ]
     },
     {
-      "model_id": "gpt-6.3-astra",
-      "provider": "OpenAI",
-      "model": "GPT-6.3 Astra",
-      "lifecycle_status": "current",
-      "pricing_status": "official-paid",
-      "verified_at": "2026-12-15",
-      "age_days": 8,
-      "policy": "current_official_paid",
-      "review_interval_days": 30,
-      "due_at": "2027-01-14",
-      "status": "fresh",
-      "priority": "medium",
-      "overdue_days": 0,
-      "review_scope": [
-        "identity",
-        "pricing",
-        "specs",
-        "lifecycle"
-      ],
-      "source_urls": [
-        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-        "https://developers.openai.com/api/docs/pricing.md"
-      ]
-    },
-    {
       "model_id": "glm-5.3",
       "provider": "Z.ai",
       "model": "GLM-5.3",
@@ -3088,18 +3012,18 @@
       ]
     },
     {
-      "model_id": "gemini-live-duplex-1",
-      "provider": "Google",
-      "model": "Gemini Live Duplex 1",
-      "lifecycle_status": "preview",
+      "model_id": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "lifecycle_status": "current",
       "pricing_status": "official-paid",
-      "verified_at": "2026-12-17",
-      "age_days": 6,
-      "policy": "preview",
-      "review_interval_days": 7,
-      "due_at": "2026-12-24",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
       "status": "fresh",
-      "priority": "low",
+      "priority": "medium",
       "overdue_days": 0,
       "review_scope": [
         "identity",
@@ -3108,9 +3032,138 @@
         "lifecycle"
       ],
       "source_urls": [
-        "https://aistudio.google.com/docs/changelog#12-16-2026",
-        "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
-        "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+        "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5-6",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5-6",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "provider": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "https://developers.openai.com/api/docs/pricing.md",
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
+      ]
+    },
+    {
+      "model_id": "gpt-live-1.2",
+      "provider": "OpenAI",
+      "model": "GPT-Live-1.2",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-22",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://deploymentsafety.openai.com/gpt-live-1-2",
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "https://developers.openai.com/api/docs/pricing#live-session-duration"
       ]
     },
     {
@@ -3136,6 +3189,136 @@
       "source_urls": [
         "https://platform.claude.com/docs/en/about-claude/pricing",
         "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
+      ]
+    },
+    {
+      "model_id": "gemini-live-duplex-1",
+      "provider": "Google",
+      "model": "Gemini Live Duplex 1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/changelog#12-16-2026",
+        "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+        "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1"
+      ]
+    },
+    {
+      "model_id": "voxtral-mini-transcribe-3-1",
+      "provider": "Mistral AI",
+      "model": "Voxtral Mini Transcribe 3.1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ]
+    },
+    {
+      "model_id": "voxtral-mini-transcribe-realtime-3-1",
+      "provider": "Mistral AI",
+      "model": "Voxtral Mini Transcribe Realtime 3.1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ]
+    },
+    {
+      "model_id": "voxtral-mini-tts-3-1",
+      "provider": "Mistral AI",
+      "model": "Voxtral Mini TTS 3.1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ]
+    },
+    {
+      "model_id": "voxtral-small-transcribe-3-1",
+      "provider": "Mistral AI",
+      "model": "Voxtral Small Transcribe 3.1",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-23",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2026-12-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
       ]
     },
     {

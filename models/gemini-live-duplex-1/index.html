@@ -25,7 +25,7 @@
       <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
       <meta name="twitter:title" content="Gemini Live Duplex 1 — API Specs, Context &amp; Pricing | SXF / AI" />
       <meta name="twitter:description" content="Gemini Live Duplex 1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources." />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-live-duplex-1/#article","headline":"Gemini Live Duplex 1 — API Specs, Context & Pricing","description":"Gemini Live Duplex 1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-live-duplex-1/","dateModified":"2026-12-17","about":{"@type":"Thing","name":"Gemini Live Duplex 1"},"citation":["https://aistudio.google.com/docs/models/gemini-live-duplex-1.md","https://aistudio.google.com/docs/pricing#gemini-live-duplex-1","https://aistudio.google.com/docs/changelog#12-16-2026"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini Live Duplex 1","item":"https://sxf.si/models/gemini-live-duplex-1/"}]}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sxf.si/models/gemini-live-duplex-1/#article","headline":"Gemini Live Duplex 1 — API Specs, Context & Pricing","description":"Gemini Live Duplex 1 reference: verified context window, output policy, modalities, reasoning controls, knowledge cutoff and pricing availability from official Google sources.","url":"https://sxf.si/models/gemini-live-duplex-1/","dateModified":"2026-12-23","about":{"@type":"Thing","name":"Gemini Live Duplex 1"},"citation":["https://aistudio.google.com/docs/models/gemini-live-duplex-1.md","https://aistudio.google.com/docs/pricing#gemini-live-duplex-1","https://aistudio.google.com/docs/changelog#12-16-2026","https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SXF / AI","item":"https://sxf.si/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://sxf.si/models/"},{"@type":"ListItem","position":3,"name":"Gemini Live Duplex 1","item":"https://sxf.si/models/gemini-live-duplex-1/"}]}]}</script>
       <link rel="stylesheet" href="/styles.css" />
       <link rel="stylesheet" href="/intelligence.css" />
     </head>
@@ -42,7 +42,7 @@
         <div class="collection-stats">
           <div><strong>Not published</strong><span>context not published</span></div>
           <div><strong>Not published</strong><span>max output</span></div>
-          <div><strong>2026-12-17</strong><span>last verified</span></div>
+          <div><strong>2026-12-23</strong><span>last verified</span></div>
         </div>
       </section>
 
@@ -58,7 +58,7 @@
             <div><span>CONTEXT WINDOW</span><strong>Not published</strong></div>
             <div><span>MAX OUTPUT</span><strong>Not published</strong></div>
             <div><span>KNOWLEDGE CUTOFF</span><strong>Not published</strong></div>
-            <div><span>STANDARD RATE</span><strong>Not published</strong><small>per 1 million billed tokens where applicable</small></div>
+            <div><span>MEDIA BILLING</span><strong>By modality</strong><small>per 1 million billed tokens where applicable</small></div>
             <div><span>OUTPUT RATE</span><strong>—</strong><small>per 1 million billed tokens where applicable</small></div>
           </div>
         </div>
@@ -75,12 +75,14 @@
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">PRICING STATUS</p><h2>Official paid API.</h2></div>
           <div class="model-split">
-            <div><p>Official paid API.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
+            <div><p>Rates depend on measured input and output modalities.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
             <aside class="model-side-note"><span>CALCULATOR</span><strong>Excluded</strong><p>This model is intentionally excluded from generative token-cost arithmetic.</p></aside>
           </div>
         </section>
 
-        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Live Interactions v1beta only, using WebRTC or WebSocket, with tiered concurrent-session caps.</p></div><div><span>02</span><p>Connected time is billed per second, with different charges for active video. Background thinking and tool calls add token charges. Standby pricing is marked coming soon.</p></div><div><span>03</span><p>No complete session quote is proposed. Discrete text turns and static input files are unsupported.</p></div><div><span>04</span><p>Connected audio costs $0.09 per minute. Connected audio with video costs $0.105 per minute. Google bills connected time by the second and applies a 15-second minimum to a WebRTC session that ends without conversation.</p></div><div><span>05</span><p>Background thinking costs $1.50 for input, $0.075 for implicitly cached input, and $7.50 for output per million tokens. Google charges separately for connected time and thinking.</p></div><div><span>06</span><p>Google lists standby at $0.02 per minute and marks it as coming soon.</p></div></div></section>
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">MEDIA BILLING</p><h2>Rates by measured unit</h2></div><div class="model-caveat-list"><div><span>Connected audio</span><p>$0.09 per 1 active audio minutes</p></div><div><span>Connected audio and video</span><p>$0.105 per 1 active audio and video minutes</p></div><div><span>Opt-in WebRTC standby</span><p>$0.02 per 1 standby minutes</p></div><div><span>Background thinking input</span><p>$1.50 per 1,000,000 tokens</p></div><div><span>Background thinking cached input</span><p>$0.075 per 1,000,000 tokens</p></div><div><span>Background thinking output</span><p>$7.50 per 1,000,000 tokens</p></div></div><p class="reference-note">Observed 2026-12-23 · <a href="https://aistudio.google.com/docs/pricing#gemini-live-duplex-1">Official rates ↗</a></p></section>
+
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>Live Interactions v1beta on the Free and Paid tiers over WebRTC or WebSocket, with tiered concurrent-session caps.</p></div><div><span>02</span><p>Paid connected time is billed per second: $0.09/min for audio and $0.105/min when video is active. A WebRTC session that ends without conversation has a 15-second minimum.</p></div><div><span>03</span><p>Opt-in WebRTC standby is billed at $0.02/min. Google lists WebSocket standby as forthcoming. The pricing docs do not specify a standby effective date.</p></div><div><span>04</span><p>Background thinking costs $1.50 input, $0.075 implicitly cached input and $7.50 output per million tokens. Session time, thinking and any tool charges are separate.</p></div><div><span>05</span><p>Each quote covers one billing dimension. Discrete text turns and static input files are unsupported.</p></div></div></section>
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">EXPLORE</p><h2>Keep the model in context.</h2></div>
@@ -94,7 +96,7 @@
 
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">OFFICIAL SOURCES</p><h2>Verification links.</h2></div>
-          <div class="model-sources"><a href="https://aistudio.google.com/docs/models/gemini-live-duplex-1.md" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/models/gemini-live-duplex-1.md</span><b>↗</b></a><a href="https://aistudio.google.com/docs/pricing#gemini-live-duplex-1" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/pricing</span><b>↗</b></a><a href="https://aistudio.google.com/docs/changelog#12-16-2026" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/changelog</span><b>↗</b></a></div>
+          <div class="model-sources"><a href="https://aistudio.google.com/docs/models/gemini-live-duplex-1.md" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/models/gemini-live-duplex-1.md</span><b>↗</b></a><a href="https://aistudio.google.com/docs/pricing#gemini-live-duplex-1" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/pricing</span><b>↗</b></a><a href="https://aistudio.google.com/docs/changelog#12-16-2026" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/changelog</span><b>↗</b></a><a href="https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing" target="_blank" rel="noopener noreferrer"><span>aistudio.google.com/docs/models/gemini-live-duplex-1</span><b>↗</b></a></div>
         </section>
       </section>
 

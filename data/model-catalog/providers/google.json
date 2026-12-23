@@ -3386,12 +3386,11 @@
       "positioning": "Full-duplex audiovisual conversation with concurrent listening and speaking.",
       "released_at": "2026-12-16",
       "notes": [
-        "Live Interactions v1beta only, using WebRTC or WebSocket, with tiered concurrent-session caps.",
-        "Connected time is billed per second, with different charges for active video. Background thinking and tool calls add token charges. Standby pricing is marked coming soon.",
-        "No complete session quote is proposed. Discrete text turns and static input files are unsupported.",
-        "Connected audio costs $0.09 per minute. Connected audio with video costs $0.105 per minute. Google bills connected time by the second and applies a 15-second minimum to a WebRTC session that ends without conversation.",
-        "Background thinking costs $1.50 for input, $0.075 for implicitly cached input, and $7.50 for output per million tokens. Google charges separately for connected time and thinking.",
-        "Google lists standby at $0.02 per minute and marks it as coming soon."
+        "Live Interactions v1beta on the Free and Paid tiers over WebRTC or WebSocket, with tiered concurrent-session caps.",
+        "Paid connected time is billed per second: $0.09/min for audio and $0.105/min when video is active. A WebRTC session that ends without conversation has a 15-second minimum.",
+        "Opt-in WebRTC standby is billed at $0.02/min. Google lists WebSocket standby as forthcoming. The pricing docs do not specify a standby effective date.",
+        "Background thinking costs $1.50 input, $0.075 implicitly cached input and $7.50 output per million tokens. Session time, thinking and any tool charges are separate.",
+        "Each quote covers one billing dimension. Discrete text turns and static input files are unsupported."
       ],
       "context_window": null,
       "max_output": null,
@@ -3445,10 +3444,11 @@
       "official_sources": [
         "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
         "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
-        "https://aistudio.google.com/docs/changelog#12-16-2026"
+        "https://aistudio.google.com/docs/changelog#12-16-2026",
+        "https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing"
       ],
       "provenance": {
-        "verified_at": "2026-12-17",
+        "verified_at": "2026-12-23",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "access": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
@@ -3462,6 +3462,60 @@
           "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
           "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
         }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-23",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+        "dimensions": [
+          {
+            "id": "active_audio_minutes",
+            "label": "Connected audio",
+            "unit": "active audio minutes",
+            "quantity": 1,
+            "rate": 0.09,
+            "discrete": false
+          },
+          {
+            "id": "active_audio_video_minutes",
+            "label": "Connected audio and video",
+            "unit": "active audio and video minutes",
+            "quantity": 1,
+            "rate": 0.105,
+            "discrete": false
+          },
+          {
+            "id": "standby_audio_minutes",
+            "label": "Opt-in WebRTC standby",
+            "unit": "standby minutes",
+            "quantity": 1,
+            "rate": 0.02,
+            "discrete": false
+          },
+          {
+            "id": "thinking_input",
+            "label": "Background thinking input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": false
+          },
+          {
+            "id": "thinking_cached_input",
+            "label": "Background thinking cached input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.075,
+            "discrete": false
+          },
+          {
+            "id": "thinking_output",
+            "label": "Background thinking output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 7.5,
+            "discrete": false
+          }
+        ]
       }
     }
   ]

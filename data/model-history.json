@@ -6134,6 +6134,250 @@
           ]
         }
       }
+    },
+    "claude-opus-5-6": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_e07b8bbaf48b222f77e8",
+      "snapshot_hash": "df51d456cd542a39cf824b944f71fde5f58cb4dfa391c79b4ee51f86ed6b8998",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Opus 5.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 4,
+              "output": 20,
+              "cached_input": 0.2,
+              "cache_write_5m": 5,
+              "cache_write_1h": 8
+            }
+          ]
+        }
+      }
+    },
+    "claude-sonnet-5-6": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_9d88b6001bdd31860ecc",
+      "snapshot_hash": "ad47924efbcbb7d449d1bc7085927661358af06918a768d1a19d98fc4edfee3a",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Sonnet 5.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 2,
+              "output": 10,
+              "cached_input": 0.1,
+              "cache_write_5m": 2.5,
+              "cache_write_1h": 4
+            }
+          ]
+        }
+      }
+    },
+    "gpt-live-1.2": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_caae5afe93b41bb29648",
+      "snapshot_hash": "bf0f4b917ef5efdc1dd0eb88a7fcd27a487047ca73173bac6786c758a8d8f215",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Live",
+        "model": "GPT-Live-1.2",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "voxtral-mini-transcribe-3-1": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_0b11569702ed2053fd7a",
+      "snapshot_hash": "649f2752c2957d6080f9f9717193e357bcbae2e8484cf1d54be01171dd27a839",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini Transcribe 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.0035
+              }
+            }
+          ]
+        }
+      }
+    },
+    "voxtral-mini-transcribe-realtime-3-1": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_2fb92250d9b15a6610fd",
+      "snapshot_hash": "8e1a7e7ef135219457dc7a015f00ce6b0acdacfe7d5b5ce8dae9a77c7e11e87d",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini Transcribe Realtime 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.008
+              }
+            }
+          ]
+        }
+      }
+    },
+    "voxtral-mini-tts-3-1": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_62efd14497a290b523ec",
+      "snapshot_hash": "306955d04a734d4b2306e9e2bb07b314ba60a1a264bdb9836b2cec5dac706e94",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini TTS 3.1",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "character": 13
+              }
+            }
+          ]
+        }
+      }
+    },
+    "voxtral-small-transcribe-3-1": {
+      "last_event_verified_at": "2026-12-23",
+      "last_event_id": "evt_16e8247a6d7c06d8506d",
+      "snapshot_hash": "4bd9c934c37f3fa4058456fbce724114871980ddaadf99ba992aaa5e75b61e76",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Small Transcribe 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.004
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "events": [
@@ -16078,7 +16322,356 @@
       },
       "event_id": "evt_158d8f9cdcf27eb5861d",
       "event_hash": "158d8f9cdcf27eb5861d1500aab2b01cc7f2b8d7580db25b379d5d708e5c3b16"
+    },
+    {
+      "sequence": 174,
+      "type": "model_added",
+      "model_id": "claude-opus-5-6",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "158d8f9cdcf27eb5861d1500aab2b01cc7f2b8d7580db25b379d5d708e5c3b16",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Opus 5.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 4,
+              "output": 20,
+              "cached_input": 0.2,
+              "cache_write_5m": 5,
+              "cache_write_1h": 8
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "family": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "model": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "context_window": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "max_output": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "reasoning": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "modalities": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "event_id": "evt_e07b8bbaf48b222f77e8",
+      "event_hash": "e07b8bbaf48b222f77e80930211add40ca46e978231189be1ca396765840b4e0"
+    },
+    {
+      "sequence": 175,
+      "type": "model_added",
+      "model_id": "claude-sonnet-5-6",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "e07b8bbaf48b222f77e80930211add40ca46e978231189be1ca396765840b4e0",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Sonnet 5.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 2,
+              "output": 10,
+              "cached_input": 0.1,
+              "cache_write_5m": 2.5,
+              "cache_write_1h": 4
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "family": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "model": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "context_window": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "max_output": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "reasoning": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "modalities": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "event_id": "evt_9d88b6001bdd31860ecc",
+      "event_hash": "9d88b6001bdd31860ecc8d51b9641a36cd48e1ec3a6b379e632b8c9e39279719"
+    },
+    {
+      "sequence": 176,
+      "type": "model_added",
+      "model_id": "gpt-live-1.2",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "9d88b6001bdd31860ecc8d51b9641a36cd48e1ec3a6b379e632b8c9e39279719",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Live",
+        "model": "GPT-Live-1.2",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "family": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "model": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "pricing": "https://developers.openai.com/api/docs/pricing#live-session-duration"
+      },
+      "event_id": "evt_caae5afe93b41bb29648",
+      "event_hash": "caae5afe93b41bb296482d3a05f97624546f4dc87350037f9e665147fda7be29"
+    },
+    {
+      "sequence": 177,
+      "type": "model_added",
+      "model_id": "voxtral-mini-transcribe-3-1",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "caae5afe93b41bb296482d3a05f97624546f4dc87350037f9e665147fda7be29",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini Transcribe 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.0035
+              }
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "family": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "model": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_0b11569702ed2053fd7a",
+      "event_hash": "0b11569702ed2053fd7ad77f79d8547161a7196c4c42321df455a9641b3a2b8d"
+    },
+    {
+      "sequence": 178,
+      "type": "model_added",
+      "model_id": "voxtral-mini-transcribe-realtime-3-1",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "0b11569702ed2053fd7ad77f79d8547161a7196c4c42321df455a9641b3a2b8d",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini Transcribe Realtime 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.008
+              }
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "family": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "model": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_2fb92250d9b15a6610fd",
+      "event_hash": "2fb92250d9b15a6610fd0d95b51bc52361b56aecd7c2f6d4bba9a4b71cdd3032"
+    },
+    {
+      "sequence": 179,
+      "type": "model_added",
+      "model_id": "voxtral-mini-tts-3-1",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "2fb92250d9b15a6610fd0d95b51bc52361b56aecd7c2f6d4bba9a4b71cdd3032",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Mini TTS 3.1",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "character": 13
+              }
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "family": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "model": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "context_window": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "max_output": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "reasoning": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "modalities": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_62efd14497a290b523ec",
+      "event_hash": "62efd14497a290b523ec1cd2b7e3dd21b7bc215177055df7e783a14a17303702"
+    },
+    {
+      "sequence": 180,
+      "type": "model_added",
+      "model_id": "voxtral-small-transcribe-3-1",
+      "verified_at": "2026-12-23",
+      "previous_event_hash": "62efd14497a290b523ec1cd2b7e3dd21b7bc215177055df7e783a14a17303702",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Voxtral",
+        "model": "Voxtral Small Transcribe 3.1",
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.004
+              }
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "family": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "model": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "context_window": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "max_output": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "reasoning": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "modalities": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_16e8247a6d7c06d8506d",
+      "event_hash": "16e8247a6d7c06d8506da77d84b9c11c86deecf9793e7409d467f5b2ec227532"
     }
   ],
-  "chain_head": "158d8f9cdcf27eb5861d1500aab2b01cc7f2b8d7580db25b379d5d708e5c3b16"
+  "chain_head": "16e8247a6d7c06d8506da77d84b9c11c86deecf9793e7409d467f5b2ec227532"
 }

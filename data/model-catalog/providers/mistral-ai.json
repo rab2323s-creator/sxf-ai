@@ -1342,6 +1342,317 @@
         ],
         "display_unit": "per 1 million tokens"
       }
+    },
+    {
+      "model_id": "voxtral-mini-transcribe-3-1",
+      "model": "Voxtral Mini Transcribe 3.1",
+      "family": "Voxtral",
+      "sxf_url": "/models/voxtral-mini-transcribe-3-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Recorded-audio transcription in 54 languages, with diarization, speaker references and context biasing.",
+      "released_at": "2026-12-21",
+      "notes": [
+        "Public Preview on the hosted Mistral API and AI Studio."
+      ],
+      "context_window": 64000,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "transcription"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per audio minute"
+      },
+      "calculator_eligible": false,
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-21",
+            "end": null,
+            "rates": {
+              "minute": 0.0035
+            }
+          }
+        ]
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-23",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "capabilities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "model_identity": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1"
+        }
+      }
+    },
+    {
+      "model_id": "voxtral-mini-transcribe-realtime-3-1",
+      "model": "Voxtral Mini Transcribe Realtime 3.1",
+      "family": "Voxtral",
+      "sxf_url": "/models/voxtral-mini-transcribe-realtime-3-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Streaming transcription across 46 languages and dialects, with end-of-turn detection and on-demand flush.",
+      "released_at": "2026-12-21",
+      "notes": [
+        "Public Preview on the hosted Mistral API and AI Studio."
+      ],
+      "context_window": 64000,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "transcription"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per audio minute"
+      },
+      "calculator_eligible": false,
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-21",
+            "end": null,
+            "rates": {
+              "minute": 0.008
+            }
+          }
+        ]
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-23",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "capabilities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "model_identity": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1"
+        }
+      }
+    },
+    {
+      "model_id": "voxtral-small-transcribe-3-1",
+      "model": "Voxtral Small Transcribe 3.1",
+      "family": "Voxtral",
+      "sxf_url": "/models/voxtral-small-transcribe-3-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Recorded-audio transcription in 54 languages, with diarization, speaker references and long-audio support.",
+      "released_at": "2026-12-21",
+      "notes": [
+        "Public Preview on the hosted Mistral API and AI Studio."
+      ],
+      "context_window": 64000,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "transcription"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per audio minute"
+      },
+      "calculator_eligible": false,
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-21",
+            "end": null,
+            "rates": {
+              "minute": 0.004
+            }
+          }
+        ]
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-23",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "capabilities": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "context_window": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "max_output": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "modalities": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "model_identity": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "reasoning": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1"
+        }
+      }
+    },
+    {
+      "model_id": "voxtral-mini-tts-3-1",
+      "model": "Voxtral Mini TTS 3.1",
+      "family": "Voxtral",
+      "sxf_url": "/models/voxtral-mini-tts-3-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Text-to-speech in 39 languages and over 50 dialects, with 43 preset voices and streaming support.",
+      "released_at": "2026-12-21",
+      "notes": [
+        "Public Preview on the hosted Mistral API and AI Studio."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "capabilities": [
+        "tts"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "characters",
+        "quantity": 1000000,
+        "dimensions": [
+          "character"
+        ],
+        "display_unit": "per 1 million characters"
+      },
+      "calculator_eligible": false,
+      "pricing": {
+        "standard": [
+          {
+            "start": "2026-12-21",
+            "end": null,
+            "rates": {
+              "character": 13
+            }
+          }
+        ]
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-23",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "capabilities": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "context_window": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "max_output": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "modalities": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "model_identity": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "reasoning": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1"
+        }
+      }
     }
   ]
 }
