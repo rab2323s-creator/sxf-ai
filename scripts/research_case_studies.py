@@ -55,6 +55,9 @@ CATEGORIES = {
 }
 HEADERS_MARKER = "# SXF research PDF canonical headers"
 INDEXABLE_RESEARCH_PDFS = {
+    "/research/case-studies/enterprise-ai-agents/assets/enterprise-ai-agents-research.pdf",
+    "/research/case-studies/enterprise-ai-agents/assets/enterprise-ai-agents-editorial-analysis.pdf",
+    "/research/case-studies/enterprise-ai-agents/assets/enterprise-ai-agents-evidence-note.pdf",
     "/research/case-studies/emagi-digital-employees/assets/emagi-digital-employees-research.pdf",
     "/research/case-studies/emagi-digital-employees/assets/emagi-editorial-analysis.pdf",
     "/research/case-studies/emagi-digital-employees/assets/emagi-founder-interview.pdf",

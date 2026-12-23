@@ -88,6 +88,50 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         self.assertIn(HUB, Document(ROOT / "research/index.html").values("a", "href"))
         self.assertIn("scripts", (ROOT / ".assetsignore").read_text(encoding="utf-8").splitlines())
 
+    def test_enterprise_agent_followup(self):
+        catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
+        key = "enterprise-ai-agents"
+        primary = catalog[key]
+        canonical = primary["canonical"]
+        self.assertEqual(primary["schema_type"], "ScholarlyArticle")
+        self.assertEqual(canonical, HUB + key + "/")
+        for suffix in ("", "-analysis", "-evidence"):
+            pub = catalog[key + suffix]
+            page = ROOT / pub["canonical"].strip("/") / "index.html"
+            doc = Document(page)
+            self.assertEqual(doc.values("link", "href", rel="canonical"), [BASE + pub["canonical"]])
+            self.assertEqual(sum(name == "h1" for name, _ in doc.tags), 1)
+            self.assertNotIn("noindex", page.read_text())
+            self.assertTrue((ROOT / pub["pdf"].lstrip("/")).read_bytes().startswith(b"%PDF-"))
+            self.assertIn(f'{pub["pdf"]}\n  Link: <{BASE}{pub["pdf"]}>; rel="canonical"\n  X-Robots-Tag: index, follow',
+                          (ROOT / "_headers").read_text())
+            for companion in ("", "-analysis", "-evidence"):
+                self.assertIn(catalog[key + companion]["canonical"], doc.values("a", "href"))
+            for link in doc.values("a", "href"):
+                target = urlsplit(link)
+                if target.netloc or target.scheme or not target.path.startswith(canonical):
+                    continue
+                path = ROOT / target.path.lstrip("/")
+                if target.path.endswith("/"):
+                    path /= "index.html"
+                self.assertTrue(path.is_file(), link)
+                if target.fragment:
+                    self.assertTrue(any(attrs.get("id") == target.fragment for _, attrs in Document(path).tags), link)
+        for previous in ("emagi-digital-employees", "strawberry-photon", "hermoso-agentic-marketing"):
+            page = ROOT / catalog[previous]["canonical"].strip("/") / "index.html"
+            self.assertIn(canonical, Document(page).values("a", "href"))
+        assets = ROOT / canonical.strip("/") / "evidence/assets"
+        results = json.loads((assets / "verified-results.json").read_text())
+        self.assertEqual(len(results["test_register"]), 13)
+        self.assertEqual([a["target_code_occurrences"] for a in results["memory_archive_checks"]["archives"]], [0, 7, 0])
+        self.assertEqual([a["retained_code_occurrences"] for a in results["memory_archive_checks"]["archives"]], [0, 7, 4])
+        self.assertFalse(results["attachment"]["byte_identity_independently_verified"])
+        for value, digest in results["read_only_reference_digests"].items():
+            self.assertEqual(hashlib.sha256(value.encode()).hexdigest(), digest)
+        for name in ("verified-results.json", "test-register.csv"):
+            self.assertIn(hashlib.sha256((assets / name).read_bytes()).hexdigest() + "  " + name,
+                          (assets / "evidence-checksums.txt").read_text())
+
     def test_hermoso_publications(self):
         catalog = {pub["id"]: pub for pub in load_catalog(ROOT)}
         key = "hermoso-agentic-marketing"

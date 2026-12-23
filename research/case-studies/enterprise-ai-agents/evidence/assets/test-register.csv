@@ -1,0 +1,14 @@
+ID,Test,Outcome,Evidence class
+F1,Native file delivery,Verified receipt,"O, T, A"
+F2,Attachment without session,Sign-in required,O
+G1,Read-only write restriction and restoration,Verified on tested routes,"O, T, A"
+G2,Outbound approval and rejection,Verified both branches,"O, T"
+M1,Memory download and archive integrity,Verified export,"O, A"
+M2,Selective removal of synthetic record,Functional with scope qualification,"T, A"
+S1,Task CSV,Verified export availability,"O, A"
+C1,Provider transition and role recovery,Observed continuity after interruption,"O, T, A"
+C2,Natural editorial alert,Observed; website action reported,"O, B"
+C3,New-conversation editorial work,Observed continuity,O
+D1,Pricing and trust information,Reviewed documentation,D
+U1,Cross-provider reviewer independence,Not independently exercised,—
+U2,Startup latency and display accuracy,Not measured through repeated trials,—
