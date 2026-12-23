@@ -2885,7 +2885,9 @@
         "audio",
         "long-context"
       ],
-      "notes": [],
+      "notes": [
+        "OpenAI lists gpt-6.3-astra-law separately as a legal model configuration. Its published promotional rates run through March 31, 2027. Access and migration from earlier legal configurations are not established by the public pricing table."
+      ],
       "lifecycle": {
         "status": "current"
       },
@@ -2900,12 +2902,13 @@
         ],
         "display_unit": "per 1 million tokens"
       },
-      "positioning": "Astra model accepting audio, image and text with a per-request context threshold.",
+      "positioning": "OpenAI's flagship for complex reasoning, coding, visual design and research, with text, image and audio input.",
       "sxf_url": "/models/gpt-6-3-astra/",
       "page_template": "catalog-reference",
       "official_sources": [
         "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-        "https://developers.openai.com/api/docs/pricing.md"
+        "https://developers.openai.com/api/docs/pricing.md",
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
       ],
       "pricing": {
         "tiered": {
@@ -2943,7 +2946,7 @@
         }
       },
       "provenance": {
-        "verified_at": "2026-12-15",
+        "verified_at": "2026-12-23",
         "verification_method": "manual primary-source verification",
         "evidence": {
           "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
@@ -2954,7 +2957,7 @@
           "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
           "pricing": "https://developers.openai.com/api/docs/pricing.md",
           "access": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-          "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "lifecycle": "https://openai.com/index/introducing-gpt-6-3-astra/",
           "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
         }
       },
@@ -3015,7 +3018,8 @@
             }
           ]
         }
-      }
+      },
+      "released_at": "2026-12-11"
     },
     {
       "model_id": "gpt-6.1-terra",
@@ -3217,6 +3221,111 @@
             }
           ]
         }
+      }
+    },
+    {
+      "model_id": "gpt-live-1.2",
+      "model": "GPT-Live-1.2",
+      "family": "GPT-Live",
+      "sxf_url": "/models/gpt-live-1-2/",
+      "page_template": "catalog-reference",
+      "positioning": "Full-duplex voice model with live video input over WebRTC.",
+      "released_at": "2026-12-18",
+      "notes": [
+        "Available via the OpenAI Live API and on eligible ChatGPT plans. The audio-only GPT-Live-1.2 Quip is offered through ChatGPT and has no public API.",
+        "OpenAI bills session time by the second. The $0.07/min audio-and-video rate includes the $0.05/min audio charge.",
+        "Backend model and tool usage is billed separately. A specialist quote covers the selected session dimension."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "reasoning": null,
+      "modalities": {
+        "input": [
+          "audio",
+          "text",
+          "video"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "capabilities": [
+        "audio",
+        "video",
+        "speech-to-speech",
+        "tool-use"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per minute of the selected session state"
+      },
+      "calculator_eligible": false,
+      "pricing": {},
+      "official_sources": [
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+        "https://developers.openai.com/api/docs/pricing#live-session-duration",
+        "https://deploymentsafety.openai.com/gpt-live-1-2"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-23",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "access": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "capabilities": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "context_window": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "lifecycle": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "max_output": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "modalities": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "model_identity": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "pricing": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+          "reasoning": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-23",
+        "source_url": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+        "dimensions": [
+          {
+            "id": "active_audio_minutes",
+            "label": "Active audio session",
+            "unit": "active audio minutes",
+            "quantity": 1,
+            "rate": 0.05,
+            "discrete": false
+          },
+          {
+            "id": "active_audio_video_minutes",
+            "label": "Active audio and video session",
+            "unit": "active audio and video minutes",
+            "quantity": 1,
+            "rate": 0.07,
+            "discrete": false
+          },
+          {
+            "id": "standby_audio_minutes",
+            "label": "Standby session",
+            "unit": "standby minutes",
+            "quantity": 1,
+            "rate": 0.02,
+            "discrete": false
+          }
+        ]
       }
     }
   ]

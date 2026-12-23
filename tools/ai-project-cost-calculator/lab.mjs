@@ -8,7 +8,6 @@ import {evidenceIndex} from "./evidence.mjs";
 import {compute, nodeTypeFor, vramFinder, single, routed, isSuitableNode} from "./economics.mjs";
 import {requirements, workflowPricing} from "./requirements.mjs";
 import {architecture, scenarios, routingAlternatives} from "./workflows.mjs";
-import {deployment, evidence, report} from "./review.mjs?v=20261209-launch";
 import {h, num, usd} from "./dom.mjs";
 
 import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, worksheetFromQuery, scenarioDisplayNames} from "./storage.mjs";
@@ -16,7 +15,8 @@ import {storageKey, backupKey, restoreRecords, saveRecords, importScenario, work
 let recoveryOriginal = null;
 let today = pricing.utcToday();
 const byId = id => document.getElementById(id);
-const views = {requirements, architecture, scenarios, deployment, evidence, report};
+const views = {requirements, architecture, scenarios, deployment: null, evidence: null, report: null};
+let viewRequest = 0;
 const lab = {
   view: "requirements", mode: "quick", allModels: false, scenarios: [baseline(today, "My project")], active: 0,
   pair: {a: 0, b: 1}, diff: null, outcomes: null,
@@ -53,8 +53,9 @@ function showInvalidEdits(restoreFields = false) {
   notice.hidden = !invalid.size;
   if (invalid.size) {
     notice.replaceChildren(h("strong", {}, staleMessage), h("ul", {class: "stat-list"}, [...invalid].map(([id, field]) =>
-      h("li", {}, field.label + " · " + field.message + " ", h("button", {type: "button", class: "quiet", onclick: () => {
-        if (lab.view !== field.view) navigate(field.view);
+      h("li", {}, field.label + " · " + field.message + " ", h("button", {type: "button", class: "quiet", onclick: async () => {
+        if (lab.view !== field.view) await navigate(field.view);
+        if (lab.view !== field.view) return;
         const control = byId(id);
         if (!control) return;
         for (let parent = control.parentElement; parent; parent = parent.parentElement) {
@@ -180,8 +181,20 @@ function focusHeading(block = "nearest") {
   byId("view-heading")?.focus({preventScroll: true});
   byId("active-view").scrollIntoView({block});
 }
-function navigate(view, scrollBlock) {
+async function navigate(view, scrollBlock) {
   if (!Object.hasOwn(views, view)) return;
+  const request = ++viewRequest;
+  if (!views[view]) {
+    try {
+      const {deployment, evidence, report} = await import("./review.mjs?v=20261209-launch");
+      Object.assign(views, {deployment, evidence, report});
+    } catch (error) {
+      if (request === viewRequest) status("This workspace view could not load. Select it again to retry.");
+      console.error(error);
+      return;
+    }
+    if (request !== viewRequest) return;
+  }
   lab.view = view;
   for (const control of document.querySelectorAll(".workspace-nav [data-view]")) {
     if (control.dataset.view === view) control.setAttribute("aria-current", "page");

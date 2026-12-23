@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate_pricing_candidate_evidence import validate_observations
+from validate_model_candidates import validate_candidate
 from probe_pricing_sources import observations_to_probe
 queue=json.loads((ROOT/"data/model-candidates/queue.json").read_text())
 registry=json.loads((ROOT/"data/model-identity/registry.json").read_text())
@@ -21,13 +22,53 @@ assert {"amazon.nova-2-sonic-v1:0", "glm-5.4"} <= {
 archive=json.loads((ROOT/"data/model-candidates/approved-2026-12-15.json").read_text())["approved_candidates"]
 published={m["model_id"]:m for m in json.loads((ROOT/"data/model-pricing.json").read_text())["models"]}
 follow_up=json.loads((ROOT/"data/model-candidates/approved-2026-12-17-pr-406.json").read_text())["approved_candidates"]
+priority_approval = ROOT / "data/model-candidates/approved-2026-12-23-priority-models.json"
+priority_candidates = json.loads(priority_approval.read_text())["approved_candidates"]
+priority_new_ids = {
+    candidate["observed_identity"]["provider_native_id"]
+    for candidate in priority_candidates if candidate["change_type"] == "new_model"
+}
+assert priority_new_ids == {
+    "claude-opus-5-6", "claude-sonnet-5-6", "gpt-live-1.2",
+    "voxtral-mini-transcribe-3-1", "voxtral-mini-transcribe-realtime-3-1",
+    "voxtral-small-transcribe-3-1", "voxtral-mini-tts-3-1",
+}
+before_priority = {
+    **registry,
+    "models": [row for row in registry["models"] if row["canonical_model_id"] not in priority_new_ids],
+}
+before_priority_ids = {row["canonical_model_id"] for row in before_priority["models"]}
+priority_corrections = {}
+for candidate in priority_candidates:
+    validate_candidate(candidate, before_priority_ids, before_priority)
+    record = candidate["proposed_record"]
+    assert candidate["review"]["status"] == "approved"
+    assert published[record["model_id"]] == record
+    if candidate["canonical_model_id"] is not None:
+        priority_corrections[candidate["canonical_model_id"]] = candidate
+assert set(priority_corrections) == {"gemini-live-duplex-1", "gpt-6.3-astra"}
+
+def assert_published_record(original):
+    model_id = original["model_id"]
+    current = published[model_id]
+    correction = priority_corrections.get(model_id)
+    if correction is None:
+        assert current == original
+        return
+    expected_diff = {
+        key: {"before": original.get(key), "after": current.get(key)}
+        for key in original.keys() | current.keys()
+        if original.get(key) != current.get(key)
+    }
+    assert correction["diff"] == expected_diff
+
 assert {c["candidate_id"] for c in follow_up} == {
     "cand_gemini_live_1", "cand_gemini_live_duplex_1", "cand_parse_v5_1", "cand_gemini_4_argon_redirect_scope"
 }
 for candidate in follow_up:
     record=candidate["proposed_record"]
     assert candidate["review"]["status"]=="approved"
-    assert published[record["model_id"]]==record
+    assert_published_record(record)
 argon_update=next(c["proposed_record"] for c in follow_up if c["canonical_model_id"]=="gemini-4-argon")
 added=set()
 for candidate in archive:
@@ -40,7 +81,7 @@ for candidate in archive:
             assert argon_update["lifecycle"]==record["lifecycle"]
             assert set(record["official_sources"])<=set(argon_update["official_sources"])
         else:
-            assert published[record["model_id"]]==record
+            assert_published_record(record)
 # Replay the evidence against the identities present before the batch was promoted.
 registry["models"]=[m for m in registry["models"] if m["canonical_model_id"] not in added]
 queue={**queue,"candidates":archive}

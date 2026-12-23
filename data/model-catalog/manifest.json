@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-17",
+  "source_verified": "2026-12-23",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -172,7 +172,14 @@
       "glm-5.4",
       "gemini-live-1",
       "gemini-live-duplex-1",
-      "parse-v5.1"
+      "parse-v5.1",
+      "claude-opus-5-6",
+      "claude-sonnet-5-6",
+      "voxtral-mini-transcribe-3-1",
+      "voxtral-mini-transcribe-realtime-3-1",
+      "voxtral-small-transcribe-3-1",
+      "voxtral-mini-tts-3-1",
+      "gpt-live-1.2"
     ]
   },
   "verification_policy": {

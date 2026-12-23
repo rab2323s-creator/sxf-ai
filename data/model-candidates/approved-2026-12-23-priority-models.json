@@ -1,0 +1,2087 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-12-23T01:01:52Z",
+  "decision": "The SXF owner explicitly approved the seven primary-source verified models in Codex on December 23, 2026. The two existing-record corrections document the same request without changing the prior approval snapshots.",
+  "approved_candidates": [
+    {
+      "candidate_id": "cand_claude_opus_5_6",
+      "detected_at": "2026-12-23T00:55:33Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-5-6",
+        "display_name": "Claude Opus 5.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-opus-5-6",
+        "model": "Claude Opus 5.6",
+        "family": "Claude 5",
+        "sxf_url": "/models/claude-opus-5-6/",
+        "page_template": "catalog-reference",
+        "positioning": "Long-running agentic coding and complex knowledge work.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Claude API Standard rates are USD per million tokens; cloud platform prices can differ.",
+          "Claude Opus 5.6 requires 30-day data retention unless the organization is eligible for zero data retention on this model."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "long-context",
+          "coding",
+          "agents",
+          "tool-use"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "calculator_eligible": true,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 4,
+              "output": 20,
+              "cached_input": 0.2,
+              "cache_write_5m": 5,
+              "cache_write_1h": 8
+            }
+          ]
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "capabilities": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "lifecycle": "https://platform.claude.com/docs/en/release-notes/overview",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+          }
+        },
+        "retirement_not_before": "2027-12-21",
+        "service_tiers": {
+          "Batch": {
+            "observed_at": "2026-12-23",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 2.0,
+                  "output": 10.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-opus-5-6"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": 1000000
+        },
+        "max_output": {
+          "before": null,
+          "after": 128000
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "input": 4,
+                "output": 20,
+                "cached_input": 0.2,
+                "cache_write_5m": 5,
+                "cache_write_1h": 8
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "tokens",
+            "quantity": 1000000,
+            "dimensions": [
+              "input",
+              "cached_input",
+              "output"
+            ],
+            "display_unit": "per 1 million tokens"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "current"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "retrieved_at": "2026-12-23T00:55:33Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_sonnet_5_6",
+      "detected_at": "2026-12-23T00:56:07Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-sonnet-5-6",
+        "display_name": "Claude Sonnet 5.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-sonnet-5-6",
+        "model": "Claude Sonnet 5.6",
+        "family": "Claude 5",
+        "sxf_url": "/models/claude-sonnet-5-6/",
+        "page_template": "catalog-reference",
+        "positioning": "Well-scoped coding, agent and enterprise workloads with a faster latency profile.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Claude API Standard rates are USD per million tokens; cloud platform prices can differ."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-10",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "effort controlled"
+          ],
+          "default": "medium",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "long-context",
+          "coding",
+          "agents",
+          "tool-use"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "calculator_eligible": true,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "input": 2,
+              "output": 10,
+              "cached_input": 0.1,
+              "cache_write_5m": 2.5,
+              "cache_write_1h": 4
+            }
+          ]
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "capabilities": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "context_window": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "lifecycle": "https://platform.claude.com/docs/en/release-notes/overview",
+            "max_output": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "modalities": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "model_identity": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "reasoning": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          }
+        },
+        "retirement_not_before": "2027-12-21",
+        "service_tiers": {
+          "Batch": {
+            "observed_at": "2026-12-23",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 1.0,
+                  "output": 5.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-sonnet-5-6"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": 1000000
+        },
+        "max_output": {
+          "before": null,
+          "after": 128000
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "input": 2,
+                "output": 10,
+                "cached_input": 0.1,
+                "cache_write_5m": 2.5,
+                "cache_write_1h": 4
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "tokens",
+            "quantity": 1000000,
+            "dimensions": [
+              "input",
+              "cached_input",
+              "output"
+            ],
+            "display_unit": "per 1 million tokens"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "current"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_voxtral_mini_transcribe_3_1",
+      "detected_at": "2026-12-23T00:56:08Z",
+      "provider": "Mistral AI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "voxtral-mini-transcribe-3-1",
+        "display_name": "Voxtral Mini Transcribe 3.1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Mistral AI",
+        "model_id": "voxtral-mini-transcribe-3-1",
+        "model": "Voxtral Mini Transcribe 3.1",
+        "family": "Voxtral",
+        "sxf_url": "/models/voxtral-mini-transcribe-3-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Recorded-audio transcription in 54 languages, with diarization, speaker references and context biasing.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Public Preview on the hosted Mistral API and AI Studio."
+        ],
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "audio",
+          "transcription"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 1,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per audio minute"
+        },
+        "calculator_eligible": false,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.0035
+              }
+            }
+          ]
+        },
+        "official_sources": [
+          "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "capabilities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+            "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "model_identity": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+            "pricing": "https://docs.mistral.ai/inference/pricing",
+            "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "voxtral-mini-transcribe-3-1"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": 64000
+        },
+        "max_output": {
+          "before": null,
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "rates": {
+                  "minute": 0.0035
+                }
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "minutes",
+            "quantity": 1,
+            "dimensions": [
+              "minute"
+            ],
+            "display_unit": "per audio minute"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "preview"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+          "retrieved_at": "2026-12-23T00:56:08Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://docs.mistral.ai/inference/pricing",
+          "retrieved_at": "2026-12-23T00:57:14Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "retrieved_at": "2026-12-23T00:58:01Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_voxtral_mini_transcribe_realtime_3_1",
+      "detected_at": "2026-12-23T00:56:08Z",
+      "provider": "Mistral AI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "voxtral-mini-transcribe-realtime-3-1",
+        "display_name": "Voxtral Mini Transcribe Realtime 3.1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Mistral AI",
+        "model_id": "voxtral-mini-transcribe-realtime-3-1",
+        "model": "Voxtral Mini Transcribe Realtime 3.1",
+        "family": "Voxtral",
+        "sxf_url": "/models/voxtral-mini-transcribe-realtime-3-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Streaming transcription across 46 languages and dialects, with end-of-turn detection and on-demand flush.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Public Preview on the hosted Mistral API and AI Studio."
+        ],
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "audio",
+          "transcription"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 1,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per audio minute"
+        },
+        "calculator_eligible": false,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.008
+              }
+            }
+          ]
+        },
+        "official_sources": [
+          "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "capabilities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "context_window": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+            "max_output": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "modalities": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "model_identity": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+            "pricing": "https://docs.mistral.ai/inference/pricing",
+            "reasoning": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "voxtral-mini-transcribe-realtime-3-1"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": 64000
+        },
+        "max_output": {
+          "before": null,
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "rates": {
+                  "minute": 0.008
+                }
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "minutes",
+            "quantity": 1,
+            "dimensions": [
+              "minute"
+            ],
+            "display_unit": "per audio minute"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "preview"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+          "retrieved_at": "2026-12-23T00:56:08Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://docs.mistral.ai/inference/pricing",
+          "retrieved_at": "2026-12-23T00:57:14Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "retrieved_at": "2026-12-23T00:58:01Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_voxtral_small_transcribe_3_1",
+      "detected_at": "2026-12-23T00:56:08Z",
+      "provider": "Mistral AI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "voxtral-small-transcribe-3-1",
+        "display_name": "Voxtral Small Transcribe 3.1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Mistral AI",
+        "model_id": "voxtral-small-transcribe-3-1",
+        "model": "Voxtral Small Transcribe 3.1",
+        "family": "Voxtral",
+        "sxf_url": "/models/voxtral-small-transcribe-3-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Recorded-audio transcription in 54 languages, with diarization, speaker references and long-audio support.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Public Preview on the hosted Mistral API and AI Studio."
+        ],
+        "context_window": 64000,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": [
+          "audio",
+          "transcription"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 1,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per audio minute"
+        },
+        "calculator_eligible": false,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "minute": 0.004
+              }
+            }
+          ]
+        },
+        "official_sources": [
+          "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "capabilities": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "context_window": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+            "max_output": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "modalities": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "model_identity": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+            "pricing": "https://docs.mistral.ai/inference/pricing",
+            "reasoning": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "voxtral-small-transcribe-3-1"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": 64000
+        },
+        "max_output": {
+          "before": null,
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "rates": {
+                  "minute": 0.004
+                }
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "minutes",
+            "quantity": 1,
+            "dimensions": [
+              "minute"
+            ],
+            "display_unit": "per audio minute"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "preview"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+          "retrieved_at": "2026-12-23T00:56:08Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://docs.mistral.ai/inference/pricing",
+          "retrieved_at": "2026-12-23T00:57:14Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "retrieved_at": "2026-12-23T00:58:01Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_voxtral_mini_tts_3_1",
+      "detected_at": "2026-12-23T00:56:08Z",
+      "provider": "Mistral AI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "voxtral-mini-tts-3-1",
+        "display_name": "Voxtral Mini TTS 3.1"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Mistral AI",
+        "model_id": "voxtral-mini-tts-3-1",
+        "model": "Voxtral Mini TTS 3.1",
+        "family": "Voxtral",
+        "sxf_url": "/models/voxtral-mini-tts-3-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Text-to-speech in 39 languages and over 50 dialects, with 43 preset voices and streaming support.",
+        "released_at": "2026-12-21",
+        "notes": [
+          "Public Preview on the hosted Mistral API and AI Studio."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": [
+          "tts"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "characters",
+          "quantity": 1000000,
+          "dimensions": [
+            "character"
+          ],
+          "display_unit": "per 1 million characters"
+        },
+        "calculator_eligible": false,
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-21",
+              "end": null,
+              "rates": {
+                "character": 13
+              }
+            }
+          ]
+        },
+        "official_sources": [
+          "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "capabilities": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "context_window": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "knowledge_cutoff": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "lifecycle": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+            "max_output": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "modalities": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "model_identity": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+            "pricing": "https://docs.mistral.ai/inference/pricing",
+            "reasoning": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "voxtral-mini-tts-3-1"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-21"
+        },
+        "context_window": {
+          "before": null,
+          "after": null
+        },
+        "max_output": {
+          "before": null,
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "audio"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "standard": [
+              {
+                "start": "2026-12-21",
+                "end": null,
+                "rates": {
+                  "character": 13
+                }
+              }
+            ]
+          }
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "characters",
+            "quantity": 1000000,
+            "dimensions": [
+              "character"
+            ],
+            "display_unit": "per 1 million characters"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "preview"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+          "retrieved_at": "2026-12-23T00:56:08Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://docs.mistral.ai/inference/pricing",
+          "retrieved_at": "2026-12-23T00:57:14Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+          "retrieved_at": "2026-12-23T00:58:01Z",
+          "source_type": "official_changelog"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_live_1_2",
+      "detected_at": "2026-12-23T00:56:07Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-live-1.2",
+        "display_name": "GPT-Live-1.2"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-live-1.2",
+        "model": "GPT-Live-1.2",
+        "family": "GPT-Live",
+        "sxf_url": "/models/gpt-live-1-2/",
+        "page_template": "catalog-reference",
+        "positioning": "Full-duplex voice model with live video input over WebRTC.",
+        "released_at": "2026-12-18",
+        "notes": [
+          "Available via the OpenAI Live API and on eligible ChatGPT plans. The audio-only GPT-Live-1.2 Quip is offered through ChatGPT and has no public API.",
+          "OpenAI bills session time by the second. The $0.07/min audio-and-video rate includes the $0.05/min audio charge.",
+          "Backend model and tool usage is billed separately. A specialist quote covers the selected session dimension."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "capabilities": [
+          "audio",
+          "video",
+          "speech-to-speech",
+          "tool-use"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 1,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per minute of the selected session state"
+        },
+        "calculator_eligible": false,
+        "pricing": {},
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "https://developers.openai.com/api/docs/pricing#live-session-duration",
+          "https://deploymentsafety.openai.com/gpt-live-1-2"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "lifecycle": "https://deploymentsafety.openai.com/gpt-live-1-2",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "pricing": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+          }
+        },
+        "media_billing": {
+          "observed_at": "2026-12-23",
+          "source_url": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+          "dimensions": [
+            {
+              "id": "active_audio_minutes",
+              "label": "Active audio session",
+              "unit": "active audio minutes",
+              "quantity": 1,
+              "rate": 0.05,
+              "discrete": false
+            },
+            {
+              "id": "active_audio_video_minutes",
+              "label": "Active audio and video session",
+              "unit": "active audio and video minutes",
+              "quantity": 1,
+              "rate": 0.07,
+              "discrete": false
+            },
+            {
+              "id": "standby_audio_minutes",
+              "label": "Standby session",
+              "unit": "standby minutes",
+              "quantity": 1,
+              "rate": 0.02,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-live-1.2"
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-18"
+        },
+        "context_window": {
+          "before": null,
+          "after": null
+        },
+        "max_output": {
+          "before": null,
+          "after": null
+        },
+        "modalities": {
+          "before": null,
+          "after": {
+            "input": [
+              "audio",
+              "text",
+              "video"
+            ],
+            "output": [
+              "audio",
+              "text"
+            ]
+          }
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        },
+        "pricing_basis": {
+          "before": null,
+          "after": {
+            "meter": "minutes",
+            "quantity": 1,
+            "dimensions": [
+              "minute"
+            ],
+            "display_unit": "per minute of the selected session state"
+          }
+        },
+        "pricing_status": {
+          "before": null,
+          "after": "official-paid"
+        },
+        "access": {
+          "before": null,
+          "after": {
+            "official_api": true,
+            "open_weight": false,
+            "self_hostable": false
+          }
+        },
+        "lifecycle": {
+          "before": null,
+          "after": {
+            "status": "current"
+          }
+        },
+        "media_billing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-23",
+            "source_url": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+            "dimensions": [
+              {
+                "id": "active_audio_minutes",
+                "label": "Active audio session",
+                "unit": "active audio minutes",
+                "quantity": 1,
+                "rate": 0.05,
+                "discrete": false
+              },
+              {
+                "id": "active_audio_video_minutes",
+                "label": "Active audio and video session",
+                "unit": "active audio and video minutes",
+                "quantity": 1,
+                "rate": 0.07,
+                "discrete": false
+              },
+              {
+                "id": "standby_audio_minutes",
+                "label": "Standby session",
+                "unit": "standby minutes",
+                "quantity": 1,
+                "rate": 0.02,
+                "discrete": false
+              }
+            ]
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "retrieved_at": "2026-12-23T00:56:07Z",
+          "source_type": "official_model_doc"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing#live-session-duration",
+          "retrieved_at": "2026-12-23T00:57:14Z",
+          "source_type": "official_pricing"
+        },
+        {
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "retrieved_at": "2026-12-23T00:58:01Z",
+          "source_type": "other_official"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval of seven models in Codex",
+        "reviewed_at": "2026-12-23T01:01:52Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gemini_live_duplex_1_dec23_follow_up",
+      "detected_at": "2026-12-23T00:55:33Z",
+      "provider": "Google",
+      "canonical_model_id": "gemini-live-duplex-1",
+      "change_type": "source_issue",
+      "observed_identity": {
+        "provider_native_id": "gemini-live-duplex-1",
+        "display_name": "Gemini Live Duplex 1"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "gemini-live-duplex-1",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-live-duplex-1",
+        "model": "Gemini Live Duplex 1",
+        "family": "Gemini Live",
+        "sxf_url": "/models/gemini-live-duplex-1/",
+        "page_template": "catalog-reference",
+        "positioning": "Full-duplex audiovisual conversation with concurrent listening and speaking.",
+        "released_at": "2026-12-16",
+        "notes": [
+          "Live Interactions v1beta on the Free and Paid tiers over WebRTC or WebSocket, with tiered concurrent-session caps.",
+          "Paid connected time is billed per second: $0.09/min for audio and $0.105/min when video is active. A WebRTC session that ends without conversation has a 15-second minimum.",
+          "Opt-in WebRTC standby is billed at $0.02/min. Google lists WebSocket standby as forthcoming. The pricing docs do not specify a standby effective date.",
+          "Background thinking costs $1.50 input, $0.075 implicitly cached input and $7.50 output per million tokens. Session time, thinking and any tool charges are separate.",
+          "Each quote covers one billing dimension. Discrete text turns and static input files are unsupported."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "background reasoning",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": null
+        },
+        "capabilities": [
+          "reasoning",
+          "audio",
+          "video",
+          "speech-to-speech",
+          "tool-use"
+        ],
+        "lifecycle": {
+          "status": "preview"
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million billed tokens where applicable"
+        },
+        "calculator_eligible": false,
+        "pricing": {},
+        "official_sources": [
+          "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+          "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+          "https://aistudio.google.com/docs/changelog#12-16-2026",
+          "https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "access": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "capabilities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "context_window": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "lifecycle": "https://aistudio.google.com/docs/changelog#12-16-2026",
+            "max_output": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "modalities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "model_identity": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+            "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
+          }
+        },
+        "media_billing": {
+          "observed_at": "2026-12-23",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+          "dimensions": [
+            {
+              "id": "active_audio_minutes",
+              "label": "Connected audio",
+              "unit": "active audio minutes",
+              "quantity": 1,
+              "rate": 0.09,
+              "discrete": false
+            },
+            {
+              "id": "active_audio_video_minutes",
+              "label": "Connected audio and video",
+              "unit": "active audio and video minutes",
+              "quantity": 1,
+              "rate": 0.105,
+              "discrete": false
+            },
+            {
+              "id": "standby_audio_minutes",
+              "label": "Opt-in WebRTC standby",
+              "unit": "standby minutes",
+              "quantity": 1,
+              "rate": 0.02,
+              "discrete": false
+            },
+            {
+              "id": "thinking_input",
+              "label": "Background thinking input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 1.5,
+              "discrete": false
+            },
+            {
+              "id": "thinking_cached_input",
+              "label": "Background thinking cached input",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 0.075,
+              "discrete": false
+            },
+            {
+              "id": "thinking_output",
+              "label": "Background thinking output",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 7.5,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "media_billing": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-23",
+            "source_url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+            "dimensions": [
+              {
+                "id": "active_audio_minutes",
+                "label": "Connected audio",
+                "unit": "active audio minutes",
+                "quantity": 1,
+                "rate": 0.09,
+                "discrete": false
+              },
+              {
+                "id": "active_audio_video_minutes",
+                "label": "Connected audio and video",
+                "unit": "active audio and video minutes",
+                "quantity": 1,
+                "rate": 0.105,
+                "discrete": false
+              },
+              {
+                "id": "standby_audio_minutes",
+                "label": "Opt-in WebRTC standby",
+                "unit": "standby minutes",
+                "quantity": 1,
+                "rate": 0.02,
+                "discrete": false
+              },
+              {
+                "id": "thinking_input",
+                "label": "Background thinking input",
+                "unit": "tokens",
+                "quantity": 1000000,
+                "rate": 1.5,
+                "discrete": false
+              },
+              {
+                "id": "thinking_cached_input",
+                "label": "Background thinking cached input",
+                "unit": "tokens",
+                "quantity": 1000000,
+                "rate": 0.075,
+                "discrete": false
+              },
+              {
+                "id": "thinking_output",
+                "label": "Background thinking output",
+                "unit": "tokens",
+                "quantity": 1000000,
+                "rate": 7.5,
+                "discrete": false
+              }
+            ]
+          }
+        },
+        "notes": {
+          "before": [
+            "Live Interactions v1beta only, using WebRTC or WebSocket, with tiered concurrent-session caps.",
+            "Connected time is billed per second, with different charges for active video. Background thinking and tool calls add token charges. Standby pricing is marked coming soon.",
+            "No complete session quote is proposed. Discrete text turns and static input files are unsupported.",
+            "Connected audio costs $0.09 per minute. Connected audio with video costs $0.105 per minute. Google bills connected time by the second and applies a 15-second minimum to a WebRTC session that ends without conversation.",
+            "Background thinking costs $1.50 for input, $0.075 for implicitly cached input, and $7.50 for output per million tokens. Google charges separately for connected time and thinking.",
+            "Google lists standby at $0.02 per minute and marks it as coming soon."
+          ],
+          "after": [
+            "Live Interactions v1beta on the Free and Paid tiers over WebRTC or WebSocket, with tiered concurrent-session caps.",
+            "Paid connected time is billed per second: $0.09/min for audio and $0.105/min when video is active. A WebRTC session that ends without conversation has a 15-second minimum.",
+            "Opt-in WebRTC standby is billed at $0.02/min. Google lists WebSocket standby as forthcoming. The pricing docs do not specify a standby effective date.",
+            "Background thinking costs $1.50 input, $0.075 implicitly cached input and $7.50 output per million tokens. Session time, thinking and any tool charges are separate.",
+            "Each quote covers one billing dimension. Discrete text turns and static input files are unsupported."
+          ]
+        },
+        "official_sources": {
+          "before": [
+            "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+            "https://aistudio.google.com/docs/changelog#12-16-2026"
+          ],
+          "after": [
+            "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+            "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+            "https://aistudio.google.com/docs/changelog#12-16-2026",
+            "https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing"
+          ]
+        },
+        "provenance": {
+          "before": {
+            "verified_at": "2026-12-17",
+            "verification_method": "manual primary-source verification",
+            "evidence": {
+              "access": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "capabilities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "context_window": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "lifecycle": "https://aistudio.google.com/docs/changelog#12-16-2026",
+              "max_output": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "modalities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "model_identity": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+              "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
+            }
+          },
+          "after": {
+            "verified_at": "2026-12-23",
+            "verification_method": "manual primary-source verification",
+            "evidence": {
+              "access": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "capabilities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "context_window": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "lifecycle": "https://aistudio.google.com/docs/changelog#12-16-2026",
+              "max_output": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "modalities": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "model_identity": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+              "pricing": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+              "reasoning": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1#standby-billing",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-23T00:56:07Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing#gemini-live-duplex-1",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-23T00:55:33Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, source-verified corrections requested in Codex",
+        "reviewed_at": "2026-12-23T01:08:44Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_6_3_astra_dec23_follow_up",
+      "detected_at": "2026-12-23T00:56:07Z",
+      "provider": "OpenAI",
+      "canonical_model_id": "gpt-6.3-astra",
+      "change_type": "source_issue",
+      "observed_identity": {
+        "provider_native_id": "gpt-6.3-astra",
+        "display_name": "GPT-6.3 Astra"
+      },
+      "identity_resolution": {
+        "status": "exact",
+        "matched_model_id": "gpt-6.3-astra",
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-6.3-astra",
+        "model": "GPT-6.3 Astra",
+        "family": "GPT-6.3",
+        "context_window": 1050000,
+        "max_input_tokens": 922000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": null
+        },
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "calculator_eligible": false,
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "tool-use",
+          "audio",
+          "long-context"
+        ],
+        "notes": [
+          "OpenAI lists gpt-6.3-astra-law separately as a legal model configuration. Its published promotional rates run through March 31, 2027. Access and migration from earlier legal configurations are not established by the public pricing table."
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "positioning": "OpenAI's flagship for complex reasoning, coding, visual design and research, with text, image and audio input.",
+        "sxf_url": "/models/gpt-6-3-astra/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://openai.com/index/introducing-gpt-6-3-astra/"
+        ],
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 8.0,
+                    "output": 40.0,
+                    "cached_input": 0.4,
+                    "cache_write": 10.0,
+                    "cache_write_12h": 20.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 16.0,
+                    "output": 60.0,
+                    "cached_input": 0.8,
+                    "cache_write": 20.0,
+                    "cache_write_12h": 40.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "verified_at": "2026-12-23",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "lifecycle": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+          }
+        },
+        "service_tiers": {
+          "Fast": {
+            "observed_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 272000,
+                "rates": {
+                  "input": 16.0,
+                  "output": 80.0,
+                  "cached_input": 0.8,
+                  "cache_write": 20.0,
+                  "cache_write_12h": 40.0
+                }
+              },
+              {
+                "min_input_tokens": 272001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 32.0,
+                  "output": 120.0,
+                  "cached_input": 1.6,
+                  "cache_write": 40.0,
+                  "cache_write_12h": 80.0
+                }
+              }
+            ]
+          },
+          "Batch": {
+            "observed_at": "2026-12-15",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "bands": [
+              {
+                "min_input_tokens": 0,
+                "max_input_tokens": 272000,
+                "rates": {
+                  "input": 4.0,
+                  "output": 20.0,
+                  "cached_input": 0.2,
+                  "cache_write": 5.0,
+                  "cache_write_12h": 10.0
+                }
+              },
+              {
+                "min_input_tokens": 272001,
+                "max_input_tokens": null,
+                "rates": {
+                  "input": 8.0,
+                  "output": 30.0,
+                  "cached_input": 0.4,
+                  "cache_write": 10.0,
+                  "cache_write_12h": 20.0
+                }
+              }
+            ]
+          }
+        },
+        "released_at": "2026-12-11"
+      },
+      "diff": {
+        "notes": {
+          "before": [],
+          "after": [
+            "OpenAI lists gpt-6.3-astra-law separately as a legal model configuration. Its published promotional rates run through March 31, 2027. Access and migration from earlier legal configurations are not established by the public pricing table."
+          ]
+        },
+        "official_sources": {
+          "before": [
+            "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "after": [
+            "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+            "https://developers.openai.com/api/docs/pricing.md",
+            "https://openai.com/index/introducing-gpt-6-3-astra/"
+          ]
+        },
+        "positioning": {
+          "before": "Astra model accepting audio, image and text with a per-request context threshold.",
+          "after": "OpenAI's flagship for complex reasoning, coding, visual design and research, with text, image and audio input."
+        },
+        "provenance": {
+          "before": {
+            "verified_at": "2026-12-15",
+            "verification_method": "manual primary-source verification",
+            "evidence": {
+              "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "pricing": "https://developers.openai.com/api/docs/pricing.md",
+              "access": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "lifecycle": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+            }
+          },
+          "after": {
+            "verified_at": "2026-12-23",
+            "verification_method": "manual primary-source verification",
+            "evidence": {
+              "model_identity": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "pricing": "https://developers.openai.com/api/docs/pricing.md",
+              "access": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+              "lifecycle": "https://openai.com/index/introducing-gpt-6-3-astra/",
+              "capabilities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+            }
+          }
+        },
+        "released_at": {
+          "before": null,
+          "after": "2026-12-11"
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-23T00:56:07Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-23T00:57:14Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, source-verified corrections requested in Codex",
+        "reviewed_at": "2026-12-23T01:08:44Z"
+      }
+    }
+  ]
+}
