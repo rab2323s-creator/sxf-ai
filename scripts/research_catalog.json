@@ -1456,5 +1456,77 @@
         "href": "/research/gemini-transcribe-benchmark/data/analyze.py"
       }
     ]
+  },
+  {
+    "id": "sxf-scientific-discovery-2026",
+    "slug": "ai-scientific-discovery",
+    "status": "published",
+    "title": "Can AI Generate Novel Scientific Discoveries?",
+    "abstract": "AI can help produce genuinely novel scientific knowledge when a specific claim survives a check capable of proving it wrong. A planet identified in archival telescope data, a compound recovered from a robot’s furnace and a proof generated in software each require a different check. The decisive questions are what was new, who tested it and which alternative explanations remain.",
+    "type": "Editorial Analysis",
+    "category": "applications",
+    "secondary_categories": [
+      "agents",
+      "benchmarks"
+    ],
+    "tags": [
+      "Scientific discovery",
+      "Autonomous laboratories",
+      "Research economics"
+    ],
+    "authors": [
+      {
+        "name": "Rabeh Abou Ghazy",
+        "type": "Person",
+        "url": "https://www.linkedin.com/in/rabeh-abou-ghazy/",
+        "sameAs": [
+          "https://www.linkedin.com/in/rabeh-abou-ghazy/"
+        ]
+      },
+      {
+        "name": "SXF / AI Research Team",
+        "type": "Organization",
+        "url": "/research/"
+      }
+    ],
+    "published": "2026-12-23",
+    "revised": "2026-12-23",
+    "cover": {
+      "src": "/research/ai-scientific-discovery/images/discovery-social.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "SXF research on the path from candidate claims to independent checks"
+    },
+    "seo_title": "Can AI Make Scientific Discoveries? Evidence and Costs | SXF",
+    "description": "Can AI discover new knowledge? Compare evidence from planets, proteins, materials and drug trials, and see what it costs to validate an AI-generated hypothesis.",
+    "canonical": "/research/ai-scientific-discovery/",
+    "methodology": "Cross-disciplinary narrative review, claim-level evidence comparison and illustrative economic modelling.",
+    "primary_sources": [
+      {
+        "label": "Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials",
+        "href": "https://www.nature.com/articles/s41586-025-09992-y"
+      },
+      {
+        "label": "Identifying Exoplanets with Deep Learning: A Five-planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90",
+        "href": "https://iopscience.iop.org/article/10.3847/1538-3881/aa9e09"
+      },
+      {
+        "label": "Accelerating scientific discovery with Co-Scientist",
+        "href": "https://www.nature.com/articles/s41586-026-10644-y"
+      },
+      {
+        "label": "Scaling agentic discovery reveals anomalous biological phenomena",
+        "href": "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1"
+      }
+    ],
+    "disclosures": [
+      "AI-assisted editorial analysis. No original laboratory experiments or independent replications."
+    ],
+    "method_url": "/research/ai-scientific-discovery/#methodology",
+    "related": [
+      "sxf-mai-dxo-analysis-2026",
+      "sxf-coding-agent-architecture-2026"
+    ],
+    "reading_minutes": 27
   }
 ]
