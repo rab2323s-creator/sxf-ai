@@ -166,9 +166,15 @@ class ResearchCaseStudiesTest(unittest.TestCase):
         article = ROOT / route.strip("/") / "index.html"
         content = article.read_text(encoding="utf-8")
         self.assertEqual(content.count("<strong>Strawberry:</strong>"), 6)
-        self.assertIn("Editorial assessment: architecture, evidence and trust", content)
-        self.assertIn("absolute company claim", content)
-        self.assertIn("has not reproduced the 230,400-configuration result", content)
+        self.assertEqual(content.count("<strong>SXF / AI:"), 6)
+        questions_and_answers = content.split("<strong>SXF / AI:")[1:]
+        for section in questions_and_answers:
+            self.assertEqual(section.count("<strong>Strawberry:</strong>"), 1)
+            self.assertIn("</strong></p>\n<p><strong>Strawberry:</strong></p>", section)
+        self.assertIn("Laurits, on behalf of Strawberry", content)
+        self.assertIn("We don't publish internal reliability metrics, and we haven't reproduced the 230,400-configuration result.", content)
+        self.assertIn("Strawberry provided 7,000 complimentary credits", content)
+        self.assertIn("SXF / AI retained editorial control", content)
         for page in ("research/index.html", "research/case-studies/index.html",
                      "guides/ai-browser-agents-comparison/index.html"):
             self.assertIn(route, Document(ROOT / page).values("a", "href"))
