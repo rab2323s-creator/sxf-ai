@@ -164,7 +164,7 @@ def signals_index_html(items, context: SignalPageContext, legacy_items=None):
         <p class="eyebrow">SXF AI SIGNAL INDEX</p>
         <h1>AI Signals:<br><span>Models, Agents & Research Updates</span></h1>
         <p>Track verified AI model releases, agent developments, research, benchmarks, developer tools and open-source changes. Every signal keeps the primary source attached so you can move from what changed to the evidence behind it.</p>
-        <div class="collection-stats"><div><strong id="signalsCount">{len(items)}</strong><span>tracked signals</span></div><div><strong>Models · Agents · Research</strong><span>core intelligence</span></div><div><strong>3h</strong><span>refresh cycle</span></div></div>
+        <div class="collection-stats"><div><strong id="signalsCount">{len(items)}</strong><span>editorially selected archive signals</span></div><div><strong>Models · Agents · Research</strong><span>core intelligence</span></div><div><strong>3h</strong><span>refresh cycle</span></div></div>
       </section>
 
       <section class="signals-snapshot shell" aria-labelledby="signals-snapshot-title">

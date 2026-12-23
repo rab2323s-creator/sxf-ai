@@ -2641,6 +2641,9 @@ def update_index(items):
     issued = brief_issue_date()
     brief_title = brief_featured_title(issued)
     page = INDEX.read_text(encoding="utf-8")
+    page, count = re.subn(r'(<strong id="storyCount">)\d+(</strong>)', lambda m: m.group(1) + str(len(items)) + m.group(2), page, count=1)
+    if count != 1:
+        raise RuntimeError("Missing homepage signal count")
     # Replace only the radar Hero link, keeping its existing surrounding layout.
     hero_pattern = re.compile(
         r'<a class="hero-live-signal" id="heroSignalLink"[^>]*>.*?</a>', re.S
@@ -11749,6 +11752,12 @@ def superintelligence_hub_with_explosion_link(items, current_items):
     return page.replace("</main>", block + "\n</main>", 1)
 
 
+def outage_coverage_label(today=None):
+    """The November 2026 incident spotlight expires after its reported end date."""
+    today = today or datetime.now(timezone.utc).date()
+    return "BREAKING SERVICE COVERAGE" if today <= date(2026, 11, 13) else "SERVICE INCIDENT COVERAGE"
+
+
 def build_discovery_pages(items, current_items):
     # Keep historic URLs for deindexing; only owner-approved pages remain
     # crawlable with index,follow or linked from the public directory.
@@ -11994,7 +12003,7 @@ def build_discovery_pages(items, current_items):
             if outage_route not in index_html:
                 outage_spotlight = (
                     '<section class="shell signals-snapshot" aria-label="Featured Microsoft 365 outage report">'
-                    '<div class="intel-section-head"><div><p class="eyebrow">BREAKING SERVICE COVERAGE</p>'
+                    f'<div class="intel-section-head"><div><p class="eyebrow">{outage_coverage_label()}</p>'
                     '<h2>Microsoft 365 outage: verified global disruption</h2>'
                     '<p>Outlook, Exchange Online, Teams features and Copilot were affected'
                     ' November 12–13, 2026. Read the verified incident timeline and'
