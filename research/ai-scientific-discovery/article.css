@@ -1,0 +1,29 @@
+.discovery .skip { position: absolute; left: 1rem; top: -8rem; z-index: 20; padding: 1rem; background: #e9f8cf; color: #17241d; }
+.discovery .skip:focus { top: 1rem; }
+.discovery .byline a, .discovery .guide-toc a { color: #c4decb; }
+.discovery .guide-toc a { font-size: .79rem; padding: .38rem 0; }
+.discovery .dates, .discovery figcaption, .discovery .sources small { color: #bac9c1; }
+.discovery .dates { margin-top: .5rem; }
+.discovery .guide-answer { padding: clamp(1.3rem, 3vw, 2.5rem); }
+.discovery .guide-answer ul { padding-left: 1.3rem; line-height: 1.65; }
+.discovery .guide-prose h3 { margin-top: 2rem; }
+.discovery figure { margin: 1.75rem 0; }
+.discovery figure img { width: 100%; max-width: 720px; height: auto; display: block; }
+.discovery figcaption, .discovery .sources { font-size: .93rem; line-height: 1.65; }
+.discovery figcaption { margin-top: .6rem; }
+.discovery .table-wrap { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+.discovery table { width: 100%; border-collapse: collapse; }
+.discovery caption { text-align: left; font-size: 1.2rem; font-weight: 700; padding-bottom: .8rem; }
+.discovery th, .discovery td { text-align: left; vertical-align: top; border-bottom: 1px solid #52665a; padding: .7rem; font-size: .9rem; line-height: 1.5; }
+.discovery thead { background: #15291f; }
+.discovery .sources { padding-left: 2rem; }
+.discovery .sources li { padding: .55rem 0; scroll-margin-top: 6rem; }
+.discovery .sources small { display: block; }
+.discovery .citations { font-size: .83em; }
+.discovery .guide-prose a, .discovery .byline a { color: #c8ed9c; text-decoration: underline; text-underline-offset: .15em; }
+.discovery :focus-visible { outline: 3px solid #d5f693; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .discovery th, .discovery td { padding: .45rem .3rem; font-size: .85rem; }
+  .discovery .guide-toc { grid-template-columns: 1fr; }
+  .discovery .guide-toc a { padding: .55rem 0; }
+}
