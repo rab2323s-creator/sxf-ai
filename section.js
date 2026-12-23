@@ -2,6 +2,10 @@ const body=document.body;
 const category=body.dataset.category||'';
 const isOpenSource=category==='Open Source';
 const isResearch=category==='Research';
+if(isResearch){
+  const featuredCount=document.getElementById('featuredResearchCount');
+  if(featuredCount)featuredCount.textContent=document.querySelectorAll('section[aria-labelledby="featured-research-title"] .research-featured-card').length;
+}
 const resultsStatus=document.getElementById('researchResultsCount');
 const openResultsStatus=document.getElementById('openSourceResultsStatus');
 let feedReady=false;
