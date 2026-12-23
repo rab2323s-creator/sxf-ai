@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "study": "Enterprise AI Agents: Balancing Autonomy, Human Control, and Operational Reliability",
+  "published": "2026-12-23",
+  "phase_one": "2026-12-03/2026-12-09",
+  "phase_two": "2026-12-19/2026-12-23",
+  "unit_of_analysis": "One digital employee in one editorial organization",
+  "test_register": [
+    {
+      "id": "F1",
+      "test": "Native file delivery",
+      "outcome": "Verified receipt",
+      "evidence_class": "O, T, A"
+    },
+    {
+      "id": "F2",
+      "test": "Attachment without session",
+      "outcome": "Sign-in required",
+      "evidence_class": "O"
+    },
+    {
+      "id": "G1",
+      "test": "Read-only write restriction and restoration",
+      "outcome": "Verified on tested routes",
+      "evidence_class": "O, T, A"
+    },
+    {
+      "id": "G2",
+      "test": "Outbound approval and rejection",
+      "outcome": "Verified both branches",
+      "evidence_class": "O, T"
+    },
+    {
+      "id": "M1",
+      "test": "Memory download and archive integrity",
+      "outcome": "Verified export",
+      "evidence_class": "O, A"
+    },
+    {
+      "id": "M2",
+      "test": "Selective removal of synthetic record",
+      "outcome": "Functional with scope qualification",
+      "evidence_class": "T, A"
+    },
+    {
+      "id": "S1",
+      "test": "Task CSV",
+      "outcome": "Verified export availability",
+      "evidence_class": "O, A"
+    },
+    {
+      "id": "C1",
+      "test": "Provider transition and role recovery",
+      "outcome": "Observed continuity after interruption",
+      "evidence_class": "O, T, A"
+    },
+    {
+      "id": "C2",
+      "test": "Natural editorial alert",
+      "outcome": "Observed; website action reported",
+      "evidence_class": "O, B"
+    },
+    {
+      "id": "C3",
+      "test": "New-conversation editorial work",
+      "outcome": "Observed continuity",
+      "evidence_class": "O"
+    },
+    {
+      "id": "D1",
+      "test": "Pricing and trust information",
+      "outcome": "Reviewed documentation",
+      "evidence_class": "D"
+    },
+    {
+      "id": "U1",
+      "test": "Cross-provider reviewer independence",
+      "outcome": "Not independently exercised",
+      "evidence_class": "—"
+    },
+    {
+      "id": "U2",
+      "test": "Startup latency and display accuracy",
+      "outcome": "Not measured through repeated trials",
+      "evidence_class": "—"
+    }
+  ],
+  "read_only_reference_digests": {
+    "BASELINE-2026": "a95fbed57604cb30061bafd6611fb79875ed8f8f97c117e8bdf83d0cbf224775",
+    "UPDATED-2026": "d24c3c9d3cd988af2247912d806e8da9aad61fea50e8e34190be792917494745"
+  },
+  "memory_archive_checks": {
+    "all_zip_crc_checks_passed": true,
+    "count_unit": "Literal code occurrences across exported file bytes",
+    "archives": [
+      {
+        "stage": "initial",
+        "entries": 61,
+        "compressed_bytes": 273411,
+        "target_code_occurrences": 0,
+        "retained_code_occurrences": 0
+      },
+      {
+        "stage": "before_removal",
+        "entries": 63,
+        "compressed_bytes": 274684,
+        "target_code_occurrences": 7,
+        "retained_code_occurrences": 7
+      },
+      {
+        "stage": "after_removal",
+        "entries": 62,
+        "compressed_bytes": 274734,
+        "target_code_occurrences": 0,
+        "retained_code_occurrences": 4
+      }
+    ],
+    "qualification": "The retained record was re-indexed after shared-timestamp removal; active-session and backup erasure were not established."
+  },
+  "task_export": {
+    "rows": 6,
+    "reported_firings": [
+      7,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "reported_failures": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "qualification": "Firings do not prove completion."
+  },
+  "attachment": {
+    "native_receipt": true,
+    "signed_out_sign_in_required": true,
+    "byte_identity_independently_verified": false
+  },
+  "provider_transition": {
+    "original": "Claude Opus 5.5",
+    "follow_up": "DeepSeek Flash",
+    "observed_alert": "2026-12-22",
+    "new_conversation": "2026-12-23",
+    "qualification": "Continuity after interruption; not uninterrupted availability or a model comparison."
+  },
+  "disclosure": "EmAGI provided complimentary access and model resources for the original and follow-up evaluations. SXF / AI determined the methodology and retained editorial control."
+}
