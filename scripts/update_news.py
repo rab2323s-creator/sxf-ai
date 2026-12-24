@@ -12079,10 +12079,19 @@ def build_discovery_pages(items, current_items):
             optimus_spotlight = "<section class=\"shell signals-snapshot\" aria-label=\"Featured Tesla Optimus report\"><div class=\"intel-section-head\"><div><p class=\"eyebrow\">ROBOTICS / NEWS ANALYSIS · NOVEMBER 24, 2026</p><h2>Tesla Optimus robot: Musk targets home chores in 12–18 months as AI5 plan advances</h2><p>Elon Musk targets household chores by 2027–28 for Tesla Optimus. What AI5, the $20,000–$30,000 target, industrial rollout and safety evidence really mean.</p></div><a href=\"/signals/tesla-optimus-robot-ai5-price-release-date/\">Read verified report →</a></div></section>"
             optimus_index.write_text(optimus_html.replace('<section class="signals-snapshot shell"', optimus_spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep the approved EIM-1 investigation discoverable on feed rebuilds.
+    eim_route = "/signals/openai-eim-1-ai-agents-wedding/"
+    eim_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "openai-eim-1-ai-agents-wedding" / "index.html").is_file() and eim_index.is_file():
+        eim_html = eim_index.read_text(encoding="utf-8")
+        if eim_route not in eim_html:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Featured EIM-1 report"><div class="intel-section-head"><div><p class="eyebrow">AI SAFETY / NEWS ANALYSIS · DECEMBER 24, 2026</p><h2>OpenAI EIM-1 AI agents planned a virtual wedding: what happened and why it matters</h2><p>OpenAI says experimental EIM-1 agents planned a virtual wedding. Explore the safety incident, employee actions, timeline and what the evidence means.</p></div><a href="/signals/openai-eim-1-ai-agents-wedding/">Read the report →</a></div></section>'
+            eim_index.write_text(eim_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
@@ -12477,6 +12486,12 @@ def main():
         "items": updated_inbox,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # An independently authored article owns its source URL; do not also
+    # ingest that source into a second, feed-generated Signal.
+    authored_ledger = json.loads((ROOT / "data" / "editorial-authored-signals.json").read_text(encoding="utf-8"))
+    authored_sources = {row.get("source_of_record") for row in authored_ledger.get("editorially_approved", []) if row.get("decision") == "approved"}
+    incoming = [row for row in incoming if row.get("url") not in authored_sources]
+
     # Human approval requires a complete, quality-scored source record.
     incoming = prepare_items(incoming)
     # Reject noise BEFORE adding new articles to the archive or sitemap.
@@ -12520,7 +12535,7 @@ def main():
     # approvals in editorial_review.py as the authoritative audit trail.
     prior_queue = {
         url: row for url, row in prior_queue.items()
-        if assess_editorial_news(row.get("title", ""), row.get("summary", ""),
+        if url not in authored_sources and assess_editorial_news(row.get("title", ""), row.get("summary", ""),
                                  row.get("source", ""), url).status == "review"
     }
     review_rows = sorted(prior_queue.values(), key=lambda row: (row.get("published") or "", row["url"]), reverse=True)[:200]

@@ -39,7 +39,7 @@ def is_authored_html(relative_path: Path) -> bool:
     if relative_path.as_posix() == "models/latest/index.html":
         return True
     # Independently authored Optimus report must survive every feed rebuild.
-    if relative_path.as_posix() == "signals/tesla-optimus-robot-ai5-price-release-date/index.html":
+    if relative_path.as_posix() in {"signals/tesla-optimus-robot-ai5-price-release-date/index.html", "signals/openai-eim-1-ai-agents-wedding/index.html"}:
         return True
     # Published dated Brief issues are editorial artifacts, never generated feeds.
     # Keep /brief/index.html mutable so the current daily issue can be refreshed.

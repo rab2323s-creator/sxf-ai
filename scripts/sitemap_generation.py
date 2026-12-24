@@ -176,6 +176,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/open-source/", category_lastmod["Open Source"]),
         sitemap_entry(f"{BASE_URL}/signals/", global_lastmod),
         sitemap_image_entry(f"{BASE_URL}/signals/tesla-optimus-robot-ai5-price-release-date/", "2026-11-24", f"{BASE_URL}/assets/signals/tesla-optimus-robot-ai5-price-release-date.svg"),
+        sitemap_entry(f"{BASE_URL}/signals/openai-eim-1-ai-agents-wedding/", "2026-12-24"),
         # Permanently approved, independently authored service-incident report.
         sitemap_image_entry(
             f"{BASE_URL}/signals/microsoft-365-outage-outlook-teams-copilot-2026/",
