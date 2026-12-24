@@ -763,16 +763,19 @@ def validate_model_pricing_catalog():
     calculator_page = ROOT / "tools" / "ai-model-cost-calculator" / "index.html"
     calculator_html = calculator_page.read_text(encoding="utf-8")
     calculator_js = (ROOT / "tools" / "ai-model-cost-calculator" / "calculator.js").read_text(encoding="utf-8")
-    if "<h1>AI Model Cost Calculator</h1>" not in calculator_html:
+    calculator_h1 = "<h1>AI API Cost Calculator: Compare Model Pricing</h1>"
+    if calculator_h1 not in calculator_html:
         fail("AI model cost calculator must use the agreed direct H1")
-    if calculator_html.find('id="calculator"') < calculator_html.find("<h1>AI Model Cost Calculator</h1>"):
+    if calculator_html.find('id="calculator"') < calculator_html.find(calculator_h1):
         fail("AI model cost calculator must appear after the H1")
     if 'fetch("/data/model-pricing.json"' not in calculator_js:
         fail("AI model cost calculator must load the canonical model-pricing.json dataset")
     if "window.SXFPricing" not in calculator_js or "tokenQuote(model," not in calculator_js:
         fail("AI model cost calculator must apply catalog pricing rules")
-    if "<title>AI Model Cost Calculator — GPT, Claude &amp; Gemini API Pricing | SXF / AI</title>" not in calculator_html:
-        fail("AI model cost calculator title must remain unchanged")
+    if "<title>AI API Cost Calculator: Claude, Gemini &amp; GPT | SXF / AI</title>" not in calculator_html:
+        fail("AI model cost calculator must use the agreed title")
+    if '<meta name="description" content="Calculate Claude, Gemini and GPT API costs. Compare input, output and cached token pricing per request, day or month." />' not in calculator_html:
+        fail("AI model cost calculator must use the agreed meta description")
     if 'id="requestsPerMonth"' not in calculator_html or 'id="volumeMonthly"' not in calculator_html:
         fail("AI model cost calculator is missing monthly workload mode")
     if calculator_html.count("data-workload-preset") < 7:

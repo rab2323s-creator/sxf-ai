@@ -218,7 +218,22 @@ def exercise(browser, url):
     static.goto(url)
     assert static.locator("#examples a").count() == 3 and static.locator("main noscript").is_visible()
     graph = json.loads(static.locator('script[type="application/ld+json"]').text_content())["@graph"]
-    faq = next(item for item in graph if item["@type"] == "FAQPage")["mainEntity"]
+    title = "AI API Cost Calculator: Claude, Gemini & GPT | SXF / AI"
+    description = ("Calculate Claude, Gemini and GPT API costs. Compare input, output "
+                   "and cached token pricing per request, day or month.")
+    h1 = "AI API Cost Calculator: Compare Model Pricing"
+    assert static.locator("h1").all_text_contents() == [h1]
+    assert static.title() == title
+    assert static.locator('meta[name="description"]').get_attribute("content") == description
+    for attribute, prefix in (("property", "og"), ("name", "twitter")):
+        assert static.locator(f'meta[{attribute}="{prefix}:title"]').get_attribute("content") == title
+        assert static.locator(f'meta[{attribute}="{prefix}:description"]').get_attribute("content") == description
+    by_type = {node["@type"]: node for node in graph}
+    assert by_type["WebPage"]["name"] == h1
+    assert by_type["WebApplication"]["name"] == "AI API Cost Calculator"
+    for node_type in ("WebPage", "WebApplication"):
+        assert by_type[node_type]["description"] == description
+    faq = by_type["FAQPage"]["mainEntity"]
     assert [q["name"] for q in faq] == static.locator("details summary").all_text_contents()
     assert [q["acceptedAnswer"]["text"] for q in faq] == static.locator("details p").all_text_contents()
     static.close()
