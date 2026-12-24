@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,10 @@ assert '<title>Artificial Superintelligence (ASI): AGI vs ASI Explained | SXF / 
 assert '<meta name="description" content="What is artificial superintelligence (ASI)?' in page
 assert 'rel="canonical" href="https://sxf.si/superintelligence/"' in page
 assert 'https://sxf.si/assets/og/superintelligence-asi.webp' in page
-assert 'Last verified <strong>Nov 10, 2026</strong>' in page
+assert 'Primary sources reviewed <strong><time datetime="2026-12-24">Dec 24, 2026</time>' in page
+assert "Historical model results were not retested" in page
+assert "it has not been demonstrated" in page
+assert "Measured result." in page and "Open hypothesis." in page
 assert '<h1>' in page and page.count('<h1') == 1
 assert 'Research directly relevant to artificial superintelligence.' in page
 assert 'github-copilot-slack' not in page and 'amazon-hope-moe' not in page
@@ -57,8 +61,13 @@ assert ld, "Missing JSON-LD"
 graph = json.loads(ld.group(1))["@graph"]
 collection = next(x for x in graph if x["@type"] == "CollectionPage")
 faq = next(x for x in graph if x["@type"] == "FAQPage")["mainEntity"]
-assert collection["dateModified"] == "2026-11-10"
+assert f'<time datetime="{collection["dateModified"]}">' in page
+cards = set(re.findall(r'<a class="si-research-card" href="([^"]+)"', page))
+assert "https://www.meta.com/superintelligence/" in cards
+assert cards <= set(collection["citation"])
+assert all(f'href="{url}"' in page for url in collection["citation"])
 assert len(faq) == len(re.findall(r"<details><summary>", page)) == 10
 for question in faq:
-    assert f'<summary>{question["name"]}</summary>' in page
+    answer = question["acceptedAnswer"]["text"]
+    assert f'<summary>{question["name"]}</summary><p>{answer}</p>' in unescape(page)
 print("PASS: authored ASI SEO, sources, schema, table, responsive CSS and generator ownership")

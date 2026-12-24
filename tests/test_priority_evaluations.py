@@ -30,7 +30,7 @@ print("PASS: evaluation evidence schema, source URLs, IDs and priority coverage"
 
 # The static archive must preserve the evidence in the versioned registry.
 sys.path.insert(0, str(root / "scripts"))
-from aa_intelligence_dashboard import HISTORICAL_ID, HISTORICAL_PATH, REFERENCE_PATH, archive_rows, load_review
+from aa_intelligence_dashboard import HISTORICAL_ID, HISTORICAL_PATH, REFERENCE_PATH, archive_rows, date_label, load_review
 
 
 class Dashboard(HTMLParser):
@@ -75,6 +75,21 @@ class Dashboard(HTMLParser):
 review = load_review()
 model_by_id = {model["model_id"]: model for model in catalog["models"]}
 historical = [row for row in d["observations"] if row["benchmark_id"] == HISTORICAL_ID]
+hub = Dashboard("/evaluations/")
+html = (root / "evaluations/index.html").read_text()
+dataset = next(node for node in hub.schemas[0]["@graph"] if node["@type"] == "Dataset")
+assert dataset["dateModified"] == d["source_verified"] == "2026-10-08"
+assert f'<strong>{d["source_verified"]}</strong><span>snapshot verified</span>' in html
+assert f'Historical results · v{review["historical"]["version"]}' in html
+assert f'Methodology reference · v{review["current"]["version"]}' in html
+assert date_label(review["reviewed_at"]) in html and date_label(review["historical"]["source_checked_at"]) in html
+assert all(date_label(row["observed_at"]) in html for row in historical)
+assert {row["model_configuration"]["tools"] for row in historical} == {"benchmark-defined"}
+unknown = sum(row["model_configuration"]["fallback"] is None for row in historical)
+assert f"Fallback was reported for {len(historical) - unknown} runs and unknown for {unknown}." in html
+assert "Version unreported" in html
+assert {HISTORICAL_PATH, REFERENCE_PATH, review["methodology_url"], "/evaluations/explorer/"} <= set(hub.links)
+assert all(f"/evaluations/{identifier}/" in hub.links for identifier in bench)
 archive = Dashboard(HISTORICAL_PATH)
 reference = Dashboard(REFERENCE_PATH)
 for path, page in ((HISTORICAL_PATH, archive), (REFERENCE_PATH, reference)):

@@ -9915,21 +9915,35 @@ def evaluation_explorer_html():
 
 
 def evaluations_index_html():
+    from aa_intelligence_dashboard import HISTORICAL_ID, HISTORICAL_PATH, REFERENCE_PATH, date_label, load_review
+
     canonical = BASE_URL + "/evaluations/"
     benchmarks = MODEL_EVALUATION_CATALOG["benchmarks"]
     observations = MODEL_EVALUATION_OBSERVATIONS
     independent_count = sum(1 for row in observations if row["evidence_type"] == "independent")
     vendor_count = sum(1 for row in observations if row["evidence_type"] == "vendor-reported")
+    review = load_review()
+    archive, reference = review["historical"], review["current"]
+    index_rows = [row for row in observations if row["benchmark_id"] == HISTORICAL_ID]
+    index_dates = " and ".join(date_label(day) for day in sorted({row["observed_at"] for row in index_rows}))
+    fallback_unknown = sum(row["model_configuration"]["fallback"] is None for row in index_rows)
+    component_count = sum(len(category["components"]) for category in reference["categories"])
     benchmark_cards = []
     for benchmark in benchmarks:
-        count = sum(1 for row in observations if row["benchmark_id"] == benchmark["benchmark_id"])
+        rows = [row for row in observations if row["benchmark_id"] == benchmark["benchmark_id"]]
+        dates = sorted({row["observed_at"] for row in rows})
+        observed = " and ".join(date_label(day) for day in dates)
+        version = f'v{escape(str(benchmark["version"]))}' if benchmark.get("version") else "Version unreported"
+        status = "Historical" if benchmark["status"] == "active" else escape(benchmark["status"])
         benchmark_cards.append(
             f'''<article>
-              <div><span>{escape(benchmark["evidence_type"])}</span><small>{escape(benchmark["status"])}</small></div>
-              <h3>{escape(benchmark["name"])}{f' {escape(str(benchmark["version"]))}' if benchmark.get("version") else ''}</h3>
+              <div><span>{escape(benchmark["evidence_type"])}</span><small>{status}</small></div>
+              <h3>{escape(benchmark["name"])}</h3>
+              <p>{escape(benchmark["evaluator"])} · {version}</p>
               <p>{escape(benchmark["category"].replace("-", " "))} · {escape(benchmark["metric"])} · {escape(benchmark["direction"])}</p>
-              <strong>{count} observations</strong>
-              <a href="/evaluations/{escape(benchmark["benchmark_id"], quote=True)}/">Open benchmark evidence ↗</a>
+              <strong>{len(rows)} observation{"s" if len(rows) != 1 else ""}</strong>
+              <p>{f"Observed {observed}" if dates else "No recorded date"}</p>
+              <a href="/evaluations/{escape(benchmark["benchmark_id"], quote=True)}/">Results and configurations</a>
             </article>'''
         )
     model_cards = []
@@ -9961,25 +9975,46 @@ def evaluations_index_html():
         canonical,
         schema,
     )}
-    <body class="intel-page evaluation-hub-page">{page_header("compare")}<main>
+    <body class="intel-page evaluation-hub-page">{page_header()}<main>
       <section class="collection-hero shell">
         <nav class="intel-breadcrumb"><a href="/">SXF</a><span>/</span><span>Evaluations</span></nav>
         <p class="eyebrow">EVALUATION INTELLIGENCE</p>
         <h1>AI benchmarks.<br><span>Configuration attached.</span></h1>
-        <p>Benchmark scores are evidence, not universal truth. SXF stores who ran the evaluation, which version, which model configuration and which results are actually comparable.</p>
-        <div class="collection-stats"><div><strong>{len(benchmarks)}</strong><span>benchmark definitions</span></div><div><strong>{independent_count}</strong><span>independent observations</span></div><div><strong>{vendor_count}</strong><span>vendor-reported</span></div><div><strong>{escape(MODEL_EVALUATION_CATALOG["source_verified"])}</strong><span>verified</span></div></div>
+        <p>These are historical observations. Each result records the evaluator, observation date and available settings. A later methodology review does not update an earlier score.</p>
+        <div class="collection-stats"><div><strong>{len(benchmarks)}</strong><span>benchmark definitions</span></div><div><strong>{independent_count}</strong><span>independent observations</span></div><div><strong>{vendor_count}</strong><span>vendor-reported</span></div><div><strong>{escape(MODEL_EVALUATION_CATALOG["source_verified"])}</strong><span>snapshot verified</span></div></div>
+      </section>
+      <section class="index-editions shell" aria-labelledby="index-editions-title">
+        <h2 id="index-editions-title">Artificial Analysis Intelligence Index</h2>
+        <div class="edition-pair">
+          <div>
+            <h3>Historical results · v{escape(archive["version"])}</h3>
+            <p>SXF recorded {len(index_rows)} results on {index_dates}. The benchmark defined tool use. Reasoning settings varied. Fallback was reported for {len(index_rows) - fallback_unknown} runs and unknown for {fallback_unknown}.</p>
+            <p>On {date_label(archive["source_checked_at"])}, sources were unavailable or showed another version. SXF could not reconfirm these scores.</p>
+            <a href="{HISTORICAL_PATH}">View archived scores and configurations</a>
+          </div>
+          <div>
+            <h3>Methodology reference · v{escape(reference["version"])}</h3>
+            <p>SXF reviewed the methodology on {date_label(review["reviewed_at"])}. It combines {component_count} evaluations across {len(reference["categories"])} categories. This review added no new scores.</p>
+            <p>The tests and weights changed. A difference between versions alone cannot show whether a model improved.</p>
+            <a href="{REFERENCE_PATH}">Compare versions and weights</a>
+            <a href="{escape(review["methodology_url"], quote=True)}">Official methodology</a>
+          </div>
+        </div>
       </section>
       <section class="evaluation-explorer-cta shell">
-        <a href="/evaluations/explorer/"><div><span>INTERACTIVE EXPLORER</span><strong>Cost vs score. Context vs score. Comparable groups only.</strong><small>Analyze the current evidence without collapsing benchmarks into one universal ranking.</small></div><b>Open Explorer ↗</b></a>
-      </section>
-      <section class="evaluation-explorer-cta shell">
-        <a href="/evaluations/artificial-analysis-intelligence-index/"><div><span>BENCHMARK REFERENCE</span><strong>Artificial Analysis Intelligence Index</strong><small>Official model rankings, benchmark weights and methodology changes across versions.</small></div><b>Read the reference ↗</b></a>
+        <a href="/evaluations/explorer/"><div><span>INTERACTIVE EXPLORER</span><strong>Cost vs score. Context vs score. Comparable groups only.</strong><small>Explore stored results within one benchmark and comparable group.</small></div><b>Open Explorer ↗</b></a>
       </section>
       <section class="evaluation-method shell">
-        <div class="compare-method-head"><p class="eyebrow">COMPARABILITY RULE</p><h2>Same name does not mean same measurement.</h2><p>SXF only treats results as numerically comparable when benchmark identity, version, evaluator methodology and comparable group line up. Tool use, fallback behavior and reasoning effort remain part of the observation.</p></div>
-        <div class="compare-method-grid"><article><span>01</span><h3>Independent first</h3><p>Third-party evaluator results are separated from provider launch claims.</p></article><article><span>02</span><h3>Version pinned</h3><p>Live leaderboards can change methodology. Every snapshot stores its observed date and benchmark version.</p></article><article><span>03</span><h3>Configuration pinned</h3><p>Reasoning effort, tools and fallback behavior stay attached to the score.</p></article><article><span>04</span><h3>No synthetic IQ</h3><p>Different benchmarks are not collapsed into a homemade universal intelligence score.</p></article></div>
+        <div class="compare-method-head"><div><p class="eyebrow">COMPARABILITY RULE</p><h2>Same name does not mean same measurement.</h2></div><p>SXF only treats results as numerically comparable when benchmark identity, version, evaluator methodology and comparable group line up. Tool use, fallback behavior and reasoning effort remain part of the observation.</p></div>
+        <div class="compare-method-grid"><article><span>01</span><h3>Independent first</h3><p>Third-party evaluator results are separated from provider launch claims.</p></article><article><span>02</span><h3>Version pinned</h3><p>Check the observation date and recorded version. An unreported version cannot be inferred from a live leaderboard.</p></article><article><span>03</span><h3>Configuration pinned</h3><p>Check reasoning effort, tools and fallback for each run. A missing setting is unknown. A missing result is never zero.</p></article><article><span>04</span><h3>No synthetic IQ</h3><p>Different benchmarks are not collapsed into a homemade universal intelligence score.</p></article></div>
       </section>
-      <section class="evaluation-library shell"><div class="intel-section-head"><div><p class="eyebrow">BENCHMARK REGISTRY</p><h2>What SXF tracks.</h2></div><a href="/data/model-evaluations.json">Open dataset ↗</a></div><div class="evaluation-card-grid">{"".join(benchmark_cards)}</div></section>
+      <nav class="evaluation-reading shell" aria-label="Benchmark guides and research">
+        <a href="/guides/ai-model-benchmarks-explained/">How to read benchmarks</a>
+        <a href="/guides/ai-leaderboards-compared/">Compare leaderboards</a>
+        <a href="/compare/">Compare models</a>
+        <a href="/research/gemini-transcribe-benchmark/">SXF research · Speech recognition benchmark</a>
+      </nav>
+      <section class="evaluation-library shell"><div class="intel-section-head"><div><p class="eyebrow">BENCHMARK REGISTRY</p><h2>Historical benchmark observations.</h2></div><a href="/data/model-evaluations.json">Open dataset ↗</a></div><div class="evaluation-card-grid">{"".join(benchmark_cards)}</div></section>
       <section class="evaluation-models shell"><div class="intel-section-head"><div><p class="eyebrow">MODEL COVERAGE</p><h2>Models with evaluation evidence.</h2></div><a href="/models/">Model database ↗</a></div><div class="model-related-links">{"".join(model_cards)}</div></section>
     </main>{page_footer()}</body></html>'''
 
