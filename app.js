@@ -78,7 +78,10 @@ function render(){
   document.getElementById('storyCount').textContent=state.totalCount||state.items.length||'0';
 }
 filters.forEach(btn=>btn.addEventListener('click',()=>{
-  filters.forEach(b=>b.classList.remove('active'));
+  filters.forEach(b=>{
+    b.classList.remove('active');
+    b.ariaPressed=String(b===btn);
+  });
   btn.classList.add('active');
   state.filter=btn.dataset.filter;
   render();
@@ -105,6 +108,7 @@ fetch('./data/news.json',{cache:'no-cache'})
     document.getElementById('lastUpdated').textContent=data.updated_at?relativeTime(data.updated_at):'automatic';
     // Leave the published SXF Brief hero unchanged.
     feedLoaded=true;
+    filters.forEach(btn=>btn.disabled=false);
     render();
   })
   .catch(()=>{

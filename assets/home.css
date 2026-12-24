@@ -1,0 +1,483 @@
+/* Homepage only. Keep the shell, header, radar hero and footer on the shared theme. */
+.atlas {
+  --ink: #f4f7fb;
+  --secondary: #a5b0bf;
+  --rule: #29313a;
+  --ice: #a4d5ff;
+  --mono: 500 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  --space: clamp(72px, 8vw, 124px);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M3 2h11v11' stroke='black' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.atlas [hidden] {display: none}
+.atlas :is(section, [id], a, button, select, summary, input) {scroll-margin-top: 114px}
+.atlas :is(a, button, summary, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.atlas :is(p, h2, h3, figure) {margin: 0}
+.atlas h2 {
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -.062em;
+  text-wrap: balance;
+}
+.atlas em {color: var(--secondary); font-style: normal}
+.atlas :is(a, button) {transition: color .2s}
+.atlas a:hover {color: var(--accent)}
+.atlas :is(.chapter a, .action, .ledger-heading a, .dispatch-foot a, .open-label, .featured-resource-card, .pathways a)::after,
+.atlas .story-arrow::after, .atlas .change-card-foot a::after, .atlas .collections a::after, .atlas .featured-source-links a::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  mask: var(--arrow) center / contain no-repeat;
+  background: currentColor;
+  transition: transform .24s;
+}
+.atlas a:hover::after, .atlas a:hover .action::after, .atlas a:hover .open-label::after {transform: translate(2px,-2px)}
+.atlas :is(.chapter, .ledger-heading, .radar-heading, .dispatch-foot) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.atlas .chapter {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-bottom: clamp(34px, 4vw, 62px);
+}
+.atlas .chapter p, .atlas .kicker, .atlas .legend, .atlas .total span,
+.atlas .library h3 {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+.atlas .chapter span {margin-right: 12px}
+.atlas .chapter span::after {content: '/'; color: #788392; margin-left: 17px}
+.atlas :is(.chapter a, .action, .ledger-heading a, .dispatch-foot a, .open-label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 32px;
+}
+.atlas .chapter .back::after {transform: rotate(-45deg)}
+.atlas .action {color: var(--accent); font-size: 15px; gap: 16px}
+.atlas .action:hover, .atlas .audit:hover .action {color: white}
+
+/* Inference estimate */
+.atlas .economics {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  min-height: min(48vw, 630px);
+  margin-bottom: 56px;
+}
+.atlas .estimate h2 {font-size: clamp(54px, 6vw, 88px)}
+.atlas .economics:has(.workload[hidden]) {display: block; min-height: 0}
+.atlas .economics:has(.workload[hidden]) em {display: inline}
+.atlas .estimate p {max-width: 44ch}
+.atlas .estimate em {display: block; color: var(--accent)}
+.atlas .estimate p, .atlas .audit h2 + p, .atlas .method p {
+  margin: 24px 0 28px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  color: var(--secondary);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.atlas .picker {display: block; position: relative; margin-bottom: 24px}
+.atlas .picker::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 39%;
+  width: 8px;
+  height: 8px;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.atlas select {
+  width: 100%;
+  appearance: none;
+  color: inherit;
+  background: #10151c;
+  border: 1px solid #36404b;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  padding: 13px 44px 13px 16px;
+  cursor: pointer;
+}
+.atlas .workload label[for] {display: flex; justify-content: space-between; font-size: 14px}
+.atlas .workload label span {font: var(--mono); font-size: 15px}
+.atlas input[type=range] {
+  --track: var(--accent);
+  width: 100%;
+  margin: 0 0 12px;
+  display: block;
+  appearance: none;
+  background: linear-gradient(to right, var(--track) var(--fill), #343d46 var(--fill)) center / 100% 3px no-repeat;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--track);
+}
+.atlas #cost-input {--track: var(--ice)}
+.atlas input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--track);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.atlas input::-moz-range-thumb {background: var(--track); border: 3px solid var(--bg)}
+.atlas .cost-plot {position: relative; container-type: inline-size}
+.atlas .cost-plot svg {display: block; width: 100%; fill: none; overflow: visible}
+.atlas .axes {stroke: #34404e; stroke-dasharray: 2 6}
+.atlas .scale {stroke: #566271; stroke-width: 5; stroke-dasharray: 1 7}
+.atlas #strands {stroke: var(--accent); stroke-width: 1.1; opacity: .94}
+.atlas #strands ellipse {transition: stroke .25s ease}
+.atlas #strands .incoming {stroke: var(--ice)}
+.atlas .total {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  white-space: nowrap;
+  background: #080b10;
+  border-radius: 50%;
+  width: 26%;
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 1cqw;
+}
+.atlas .total strong {font-size: 5.4cqw; line-height: 1.12; font-weight: 600; letter-spacing: -.06em}
+.atlas .total .long-price {font-size: 4.55cqw}
+.atlas .total span {color: var(--secondary); font-size: clamp(8px, 1.45cqw, 12px)}
+.atlas .legend {position: absolute; color: var(--accent)}
+.atlas .legend::before {
+  content: "";
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  background: currentColor;
+  margin-right: 8px;
+}
+.atlas .legend b {display: block; color: var(--ink); letter-spacing: -.04em; font: 550 clamp(16px,3.4cqw,26px)/1.4 system-ui}
+.atlas .input-share {top: 2%; left: 3%; color: var(--ice)}
+.atlas .output-share {bottom: 2%; right: 3%; text-align: right}
+.atlas figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 16px;
+  font: var(--mono);
+  font-size: 12px;
+  color: var(--secondary);
+}
+.atlas figcaption a {color: var(--ink); text-decoration: underline; text-underline-offset: 4px}
+.atlas .pathways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-block: 1px solid var(--rule);
+  padding: 20px 0;
+  gap: 8px;
+}
+.atlas .pathways a, .atlas .featured-resource-card, .atlas .change-card,
+.atlas .featured-story, .atlas .story-card, .atlas .featured-source-proof {
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  overflow: visible;
+}
+.atlas .pathways a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(13px,1.15vw,17px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  min-height: 44px;
+}
+.atlas .pathways svg {fill: none; stroke: var(--accent); stroke-width: 1.45; width: 24px; flex: none}
+.atlas .pathways a::after {color: var(--secondary); width: 11px}
+
+/* Server-rendered change ledger */
+.atlas .what-changed {padding: 68px 0 var(--space)}
+.atlas .ledger-heading {margin-bottom: 20px}
+.atlas .ledger-heading h2 {font-size: clamp(28px,3vw,42px); letter-spacing: -.045em}
+.atlas .change-card {
+  display: grid;
+  grid-template-columns: 15fr 32fr 39fr 15fr;
+  align-items: center;
+  gap: 4px 22px;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+}
+.atlas .change-card::before {content: none}
+.atlas .change-card-top, .atlas .change-card-foot {
+  grid-row: 1/3;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--secondary);
+  font: var(--mono);
+  margin: 0;
+  padding: 0;
+}
+.atlas .change-card-top small {color: inherit; font: inherit; font-size: 13px}
+.atlas .change-card h3 {font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; line-height: 1.2}
+.atlas .change-summary {grid-column: 2; font-size: 12px; color: var(--secondary)}
+.atlas .change-facts {grid-column: 3; grid-row: 1/3; grid-template-columns: 1fr 1.6fr; margin: 0}
+.atlas .change-facts div {border: none; padding: 0}
+.atlas .change-facts dt {color: var(--secondary); font-size: 10px}
+.atlas .change-facts dd {font: 13px/1.5 system-ui}
+.atlas .change-card-foot {grid-column: 4; align-items: flex-end; text-align: right}
+.atlas .change-card-foot a {color: var(--ink); font-size: 0}
+.atlas .change-card-foot a::before {content: "Source"; font: 600 13px/1.6 system-ui}
+.atlas .change-card-foot a::after {width: 10px; height: 10px; margin-left: 7px; color: var(--accent)}
+
+/* The first signal and the remaining stories share one editorial spread. */
+.atlas #latest {padding-bottom: var(--space)}
+.atlas .filters {gap: 4px; flex-wrap: wrap; overflow: visible}
+.atlas .filter {
+  padding: 10px 12px;
+  min-height: 42px;
+  background: none;
+  color: var(--secondary);
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.atlas .filter:is(:hover, .active) {color: var(--accent)}
+.atlas .filter.active {box-shadow: inset 0 -2px var(--accent)}
+.atlas .filter:disabled {display: none}
+.atlas .coverage {color: var(--secondary); margin-top: 16px; font-size: 15px}
+.atlas .dispatch {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  column-gap: 7%;
+  align-items: start;
+  margin: 48px 0 32px;
+}
+.atlas .featured-story {display: flex; flex-direction: column-reverse; gap: 30px}
+.atlas .featured-main {padding: 0}
+.atlas .featured-title {
+  font-size: clamp(32px,3.35vw,50px);
+  font-weight: 600;
+  line-height: 1.06;
+  margin: 16px 0 28px;
+  text-wrap: pretty;
+}
+.atlas .featured-topline {font: var(--mono); color: var(--secondary)}
+.atlas .featured-topline strong {color: var(--accent)}
+.atlas .featured-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  height: clamp(150px, 16vw, 226px);
+  padding: 0;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  background: none;
+}
+.atlas .featured-visual::before {
+  inset: 0;
+  border-radius: 0;
+  border: none;
+  background: repeating-radial-gradient(circle at 0% 50%, var(--accent) 0 1px, transparent 1.5px 8px);
+  mask-image: linear-gradient(90deg, transparent 22%, black 70%, transparent);
+  box-shadow: none;
+  transition: transform .6s ease;
+}
+.atlas .featured-story:hover .featured-visual::before {transform: translateX(16px)}
+.atlas .signal-cross {display: none}
+.atlas .signal-number {
+  color: var(--accent);
+  font: 500 clamp(114px, 12vw, 176px)/1 system-ui;
+  letter-spacing: -.09em;
+  margin-left: -.05em;
+}
+.atlas .featured-footer {align-items: center; flex-wrap: wrap; gap: 10px}
+.atlas .category-pill {
+  font: var(--mono);
+  color: var(--secondary);
+  letter-spacing: .06em;
+  padding: 0;
+  border: 0;
+}
+.atlas .open-label {color: var(--ink)}
+.atlas .open-label b, .atlas .collections a span, .atlas .featured-source-links span {display: none}
+.atlas .story-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  padding: 19px 0 22px;
+  border-top: 1px solid var(--rule);
+}
+.atlas .story-card-top {justify-content: start; gap: 14px; font: var(--mono)}
+.atlas .story-source {color: var(--secondary); font-weight: 500}
+.atlas .story-time {color: var(--secondary)}
+.atlas .story-title {grid-row: 2; grid-column: 1; font-size: clamp(18px,1.55vw,24px); font-weight: 550; line-height: 1.25}
+.atlas .story-card-bottom {display: contents}
+.atlas .story-card .category-pill {grid-column: 2; grid-row: 1; text-align: right; justify-self: end; color: var(--accent)}
+.atlas .story-arrow {grid-area: 2/2; justify-self: end; border: 0; font-size: 0; width: 18px; height: auto}
+.atlas .story-card:hover .story-arrow {transform: translate(2px,-2px)}
+.atlas .dispatch-foot {border-block: 1px solid var(--rule); padding: 16px 0; gap: 8px}
+.atlas .dispatch-foot a:first-child {color: var(--accent)}
+@media (min-width: 901px) {
+  .atlas .dispatch:has(#feed:empty) {display: block}
+  .atlas #featured:has(+ #feed:empty) .featured-story {display: grid; grid-template-columns: 1.4fr 1fr}
+}
+@media (min-width: 901px) and (min-height: 800px) {
+  .atlas #featured {position: sticky; top: 110px}
+}
+
+/* Research plate and reading index */
+.atlas .audit, .atlas .library, .atlas .method {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+  align-items: center;
+  gap: 7%;
+  margin-bottom: clamp(54px, 6vw, 92px);
+}
+.atlas .audit img {display: block; width: 100%; height: auto}
+.atlas .audit h2 {font-size: clamp(38px, 4.3vw, 64px); margin-top: 22px; text-wrap: pretty}
+.atlas .audit h2 + p {color: #bbc6d4}
+.atlas .audit em {font-weight: 400}
+.atlas .library {align-items: start; grid-template-columns: 1.9fr 1fr; margin-bottom: var(--space)}
+.atlas .library h3 {margin-bottom: 22px}
+.atlas .featured-resource-card {
+  display: grid;
+  grid-template-columns: 1fr 30px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  gap: 4px 12px;
+}
+.atlas .featured-resource-card strong {font-size: clamp(20px, 2vw, 29px); font-weight: 550; letter-spacing: -.04em}
+.atlas .featured-resource-card span {grid-column: 1; color: var(--secondary); font-size: 14px}
+.atlas .featured-resource-card::after {grid-area: 1/2/3/3; justify-self: end; width: 17px; height: 17px}
+.atlas .collections {padding-left: 9%; border-left: 1px solid var(--rule)}
+.atlas .collections a, .atlas .featured-source-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 13px 0;
+  gap: 18px;
+}
+.atlas .collections a::after, .atlas .featured-source-links a::after {color: var(--secondary); width: 11px}
+.atlas #about {padding-bottom: var(--space)}
+.atlas .method h2 {font-size: clamp(38px,4.4vw,68px)}
+.atlas .method p {margin-top: 0}
+.atlas .method .action {margin-right: 22px; font-size: 14px}
+.atlas .featured-source-proof {border-block: 1px solid var(--rule)}
+.atlas .featured-source-proof summary {padding: 20px 0; font-weight: 550}
+.atlas .featured-source-proof[open] summary span {transform: rotate(45deg)}
+.atlas .featured-source-links {gap: 0 6%; margin-bottom: 16px}
+.atlas .featured-source-links a {font: var(--mono); font-size: 12px}
+
+@media (max-width: 1050px) {
+  .atlas .economics {grid-template-columns: 39% minmax(0,1fr); gap: 3%}
+  .atlas .pathways a {gap: 7px}
+  .atlas .change-card {gap: 6px 14px; grid-template-columns: 15fr 29fr 38fr 18fr}
+  .atlas .change-facts {gap: 12px}
+  .atlas .radar-heading {align-items: flex-start; flex-direction: column}
+}
+@media (max-width: 900px) {
+  .atlas .economics {grid-template-columns: 42% minmax(0,1fr)}
+  .atlas .estimate h2 {font-size: 48px}
+  .atlas .pathways a {width: 48%; gap: 10px; font-size: 15px}
+  .atlas .change-card {grid-template-columns: 1fr 1fr; padding: 24px 0; gap: 6px 24px}
+  .atlas .change-card-top, .atlas .change-card-foot {
+    grid-area: 1/1;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .atlas .change-card-foot {grid-column: 2; justify-content: flex-end}
+  .atlas .change-card h3 {grid-area: 2/1; font-size: 23px}
+  .atlas .change-summary {grid-area: 3/1}
+  .atlas .change-facts {grid-area: 2/2/4/3}
+  .atlas .dispatch {display: block; margin-top: 26px}
+  .atlas .featured-story {display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding-bottom: 28px}
+  .atlas .audit, .atlas .library, .atlas .method {gap: 5%}
+  .atlas .audit {grid-template-columns: 1fr 1fr}
+  .atlas .audit img {height: 100%; object-fit: cover}
+  .atlas .library {grid-template-columns: 1.55fr 1fr}
+}
+@media (max-width: 720px) {
+  .atlas .chapter {padding-top: 12px; margin-bottom: 32px; gap: 8px}
+  .atlas .chapter p, .atlas .kicker {letter-spacing: .06em; font-size: 10px}
+  .atlas .chapter span {margin-right: 3px}
+  .atlas .chapter span::after {margin-left: 8px}
+  .atlas .chapter a, .atlas .ledger-heading a {font-size: 12px; gap: 6px}
+  .atlas .economics, .atlas .audit, .atlas .library, .atlas .method {display: flex; flex-direction: column; align-items: stretch; gap: 34px}
+  .atlas .economics {margin-bottom: 34px}
+  .atlas .estimate h2 {font-size: clamp(42px, 11vw, 60px)}
+  .atlas .estimate em {display: block}
+  .atlas .estimate p, .atlas .method p, .atlas .audit h2 + p {margin: 16px 0 20px}
+  .atlas .cost-plot {max-width: 470px; margin: auto}
+  .atlas .legend {font-size: 10px}
+  .atlas .input-share {top: 0; left: 0}
+  .atlas .output-share {bottom: 0; right: 0}
+  .atlas .total span {letter-spacing: .02em}
+  .atlas .coverage {display: none}
+  .atlas figcaption {font-size: 11px}
+  .atlas .pathways {padding: 12px 0}
+  .atlas .pathways a {font-size: 13px; gap: 8px; line-height: 1.3}
+  .atlas .pathways svg {width: 19px}
+  .atlas .pathways a::after {display: none}
+  .atlas .what-changed {padding-top: 44px}
+  .atlas .ledger-heading {gap: 6px; margin-bottom: 12px}
+  .atlas .change-card {display: flex; flex-direction: column; align-items: stretch; gap: 8px}
+  .atlas .change-card-top, .atlas .change-card-foot {justify-content: space-between}
+  .atlas .change-facts {margin: 8px 0}
+  .atlas .filter {font-size: 12px; padding: 8px 0}
+  .atlas .filters {width: 100%; justify-content: space-between; gap: 6px}
+  .atlas .featured-story {display: flex; align-items: stretch; gap: 18px}
+  .atlas .featured-visual {height: 108px}
+  .atlas .featured-title {margin: 12px 0 18px}
+  .atlas .story-card {gap: 7px 8px}
+  .atlas .story-title {grid-column: 1/3; padding-right: 26px}
+  .atlas .story-card-top {gap: 8px; flex-wrap: wrap}
+  .atlas .dispatch-foot a {font-size: 12px; gap: 6px}
+  .atlas .audit img {height: auto; aspect-ratio: 1.8; object-fit: cover}
+  .atlas .audit h2 {margin-top: 14px; font-size: clamp(38px,10.5vw,54px)}
+  .atlas .collections {border: none; padding: 0}
+  .atlas .collections h3 {margin-bottom: 8px}
+  .atlas .collections a {padding: 10px 0; font-size: 14px}
+  .atlas .method {gap: 6px; margin-bottom: 36px}
+  .atlas .featured-source-links {grid-template-columns: 1fr 1fr}
+  .atlas .featured-source-links a {font-size: 11px; gap: 5px}
+}
+@media (max-width: 380px) {
+  .atlas .total span:first-child {white-space: normal; max-width: 8ch; margin-inline: auto}
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas *, .atlas *::before, .atlas *::after {transition: none !important}
+}
