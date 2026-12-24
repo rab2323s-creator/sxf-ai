@@ -542,11 +542,8 @@ def validate_model(model: dict, provider: str, seen_ids: set[str], seen_aliases:
     validate_service_tiers(model, label)
 
 
-def validate_standard_token_review(model, snapshot):
+def validate_standard_token_review(model, review, snapshot):
     """A price-only check cannot extend an unrelated model or endpoint review."""
-    review = model["provenance"].get("standard_token_review")
-    if review is None:
-        return
     label = model["model_id"] + ".standard_token_review"
     require(isinstance(review, dict) and review.get("scope") == "Global"
             and model["pricing_status"] == "official-paid" and model["pricing_basis"]["meter"] == "tokens"
@@ -593,13 +590,19 @@ def build_catalog() -> dict:
             require("provider" not in source_model, f"{relative}: model entries must inherit provider from the provider file")
             model = {"provider": provider, **source_model}
             validate_model(model, provider, seen_ids, seen_aliases)
-            validate_standard_token_review(model, manifest["source_verified"])
             indexed[model["model_id"]] = model
 
     missing = [model_id for model_id in model_order if model_id not in indexed]
     extras = sorted(set(indexed) - set(model_order))
     require(not missing, f"manifest model_order references missing models: {', '.join(missing)}")
     require(not extras, f"Provider files contain models absent from manifest model_order: {', '.join(extras)}")
+
+    # Price-only reviews live outside the immutable approved model records.
+    reviews = manifest.get("provenance", {}).get("standard_token_reviews", {})
+    require(isinstance(reviews, dict), "Standard token reviews must be keyed by model ID")
+    for model_id, review in reviews.items():
+        require(model_id in indexed, f"Standard token review references unknown model: {model_id}")
+        validate_standard_token_review(indexed[model_id], review, manifest["source_verified"])
 
     output = {}
     for key, value in manifest.items():

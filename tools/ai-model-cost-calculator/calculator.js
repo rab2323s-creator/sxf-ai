@@ -73,7 +73,7 @@
   // A review of Global Standard reads and output does not renew the whole model.
   // Never apply it to another snapshot, region, service tier or cache write.
   const priceReview = model => {
-    const review = model?.provenance?.standard_token_review;
+    const review = catalog.provenance?.standard_token_reviews?.[model?.model_id];
     if (review?.scope !== "Global" || review.verified_at > utcToday() ||
         review.tier_snapshot_at !== model.pricing.tiered?.verified_at) return null;
     return review;

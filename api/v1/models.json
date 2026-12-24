@@ -14,6 +14,101 @@
     "Regional or data-residency uplifts not represented by explicit Standard tiered pricing scopes; non-Standard service tiers are Global only",
     "Enterprise, volume, committed-use, or negotiated discounts"
   ],
+  "provenance": {
+    "standard_token_reviews": {
+      "claude-haiku-5-5": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-fable-5-2": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "gemini-3.8-flash": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+        "min_cache_input": 4096
+      },
+      "gemini-3.6-flash": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+        "min_cache_input": 4096
+      },
+      "gemini-3.1-pro-preview": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+      },
+      "gemini-4-neon": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+      },
+      "gemini-4-hydrogen": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+      },
+      "gpt-6.2-astra": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "min_cached_prefix": 1024
+      },
+      "gpt-6.2-sol": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "min_cached_prefix": 1024
+      },
+      "gpt-6.3-astra": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "min_cached_prefix": 1024
+      },
+      "gpt-6.1-terra": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-15",
+        "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "min_cached_prefix": 1024
+      },
+      "grok-4.7": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://docs.x.ai/developers/pricing"
+      },
+      "grok-4.6": {
+        "verified_at": "2026-12-24",
+        "scope": "Global",
+        "source_url": "https://docs.x.ai/developers/pricing"
+      }
+    }
+  },
   "models": [
     {
       "provider": "OpenAI",
@@ -1735,13 +1830,6 @@
         ]
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
-          "min_cache_input": 4096
-        },
         "verified_at": "2026-09-27",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -1943,11 +2031,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://docs.x.ai/developers/pricing"
-        },
         "verified_at": "2026-10-03",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -2055,11 +2138,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://docs.x.ai/developers/pricing"
-        },
         "verified_at": "2026-10-07",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -5268,13 +5346,6 @@
         ]
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
-          "min_cache_input": 4096
-        },
         "verified_at": "2026-10-06",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -10395,13 +10466,6 @@
         "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -10580,13 +10644,6 @@
         "https://ai.google.dev/gemini-api/docs/deprecations"
       ],
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12699,14 +12756,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://developers.openai.com/api/docs/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
-          "min_cached_prefix": 1024
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12821,14 +12870,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://developers.openai.com/api/docs/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
-          "min_cached_prefix": 1024
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12939,13 +12980,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13368,13 +13402,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13487,13 +13514,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13854,14 +13874,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://developers.openai.com/api/docs/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
-          "min_cached_prefix": 1024
-        },
         "verified_at": "2026-12-23",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -14038,14 +14050,6 @@
         }
       },
       "provenance": {
-        "standard_token_review": {
-          "verified_at": "2026-12-24",
-          "scope": "Global",
-          "source_url": "https://developers.openai.com/api/docs/pricing.md",
-          "tier_snapshot_at": "2026-12-15",
-          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
-          "min_cached_prefix": 1024
-        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
