@@ -38,91 +38,136 @@
         <nav class="intel-breadcrumb"><a href="/">SXF</a><span>/</span><span>Evaluations</span></nav>
         <p class="eyebrow">EVALUATION INTELLIGENCE</p>
         <h1>AI benchmarks.<br><span>Configuration attached.</span></h1>
-        <p>Benchmark scores are evidence, not universal truth. SXF stores who ran the evaluation, which version, which model configuration and which results are actually comparable.</p>
-        <div class="collection-stats"><div><strong>12</strong><span>benchmark definitions</span></div><div><strong>273</strong><span>independent observations</span></div><div><strong>4</strong><span>vendor-reported</span></div><div><strong>2026-10-08</strong><span>verified</span></div></div>
+        <p>These are historical observations. Each result records the evaluator, observation date and available settings. A later methodology review does not update an earlier score.</p>
+        <div class="collection-stats"><div><strong>12</strong><span>benchmark definitions</span></div><div><strong>273</strong><span>independent observations</span></div><div><strong>4</strong><span>vendor-reported</span></div><div><strong>2026-10-08</strong><span>snapshot verified</span></div></div>
+      </section>
+      <section class="index-editions shell" aria-labelledby="index-editions-title">
+        <h2 id="index-editions-title">Artificial Analysis Intelligence Index</h2>
+        <div class="edition-pair">
+          <div>
+            <h3>Historical results · v4.3.2</h3>
+            <p>SXF recorded 32 results on <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time>. The benchmark defined tool use. Reasoning settings varied. Fallback was reported for 3 runs and unknown for 29.</p>
+            <p>On <time datetime="2026-12-10">Dec 10, 2026</time>, sources were unavailable or showed another version. SXF could not reconfirm these scores.</p>
+            <a href="/evaluations/aa-intelligence-index-v4.3.2/">View archived scores and configurations</a>
+          </div>
+          <div>
+            <h3>Methodology reference · v5.1</h3>
+            <p>SXF reviewed the methodology on <time datetime="2026-12-20">Dec 20, 2026</time>. It combines 9 evaluations across 4 categories. This review added no new scores.</p>
+            <p>The tests and weights changed. A difference between versions alone cannot show whether a model improved.</p>
+            <a href="/evaluations/artificial-analysis-intelligence-index/">Compare versions and weights</a>
+            <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Official methodology</a>
+          </div>
+        </div>
       </section>
       <section class="evaluation-explorer-cta shell">
-        <a href="/evaluations/explorer/"><div><span>INTERACTIVE EXPLORER</span><strong>Cost vs score. Context vs score. Comparable groups only.</strong><small>Analyze the current evidence without collapsing benchmarks into one universal ranking.</small></div><b>Open Explorer ↗</b></a>
-      </section>
-      <section class="evaluation-explorer-cta shell">
-        <a href="/evaluations/artificial-analysis-intelligence-index/"><div><span>BENCHMARK REFERENCE</span><strong>Artificial Analysis Intelligence Index</strong><small>Official model rankings, benchmark weights and methodology changes across versions.</small></div><b>Read the reference ↗</b></a>
+        <a href="/evaluations/explorer/"><div><span>INTERACTIVE EXPLORER</span><strong>Cost vs score. Context vs score. Comparable groups only.</strong><small>Explore stored results within one benchmark and comparable group.</small></div><b>Open Explorer ↗</b></a>
       </section>
       <section class="evaluation-method shell">
-        <div class="compare-method-head"><p class="eyebrow">COMPARABILITY RULE</p><h2>Same name does not mean same measurement.</h2><p>SXF only treats results as numerically comparable when benchmark identity, version, evaluator methodology and comparable group line up. Tool use, fallback behavior and reasoning effort remain part of the observation.</p></div>
-        <div class="compare-method-grid"><article><span>01</span><h3>Independent first</h3><p>Third-party evaluator results are separated from provider launch claims.</p></article><article><span>02</span><h3>Version pinned</h3><p>Live leaderboards can change methodology. Every snapshot stores its observed date and benchmark version.</p></article><article><span>03</span><h3>Configuration pinned</h3><p>Reasoning effort, tools and fallback behavior stay attached to the score.</p></article><article><span>04</span><h3>No synthetic IQ</h3><p>Different benchmarks are not collapsed into a homemade universal intelligence score.</p></article></div>
+        <div class="compare-method-head"><div><p class="eyebrow">COMPARABILITY RULE</p><h2>Same name does not mean same measurement.</h2></div><p>SXF only treats results as numerically comparable when benchmark identity, version, evaluator methodology and comparable group line up. Tool use, fallback behavior and reasoning effort remain part of the observation.</p></div>
+        <div class="compare-method-grid"><article><span>01</span><h3>Independent first</h3><p>Third-party evaluator results are separated from provider launch claims.</p></article><article><span>02</span><h3>Version pinned</h3><p>Check the observation date and recorded version. An unreported version cannot be inferred from a live leaderboard.</p></article><article><span>03</span><h3>Configuration pinned</h3><p>Check reasoning effort, tools and fallback for each run. A missing setting is unknown. A missing result is never zero.</p></article><article><span>04</span><h3>No synthetic IQ</h3><p>Different benchmarks are not collapsed into a homemade universal intelligence score.</p></article></div>
       </section>
-      <section class="evaluation-library shell"><div class="intel-section-head"><div><p class="eyebrow">BENCHMARK REGISTRY</p><h2>What SXF tracks.</h2></div><a href="/data/model-evaluations.json">Open dataset ↗</a></div><div class="evaluation-card-grid"><article>
-              <div><span>independent</span><small>active</small></div>
-              <h3>Artificial Analysis Intelligence Index 4.3.2</h3>
+      <nav class="evaluation-reading shell" aria-label="Benchmark guides and research">
+        <a href="/guides/ai-model-benchmarks-explained/">How to read benchmarks</a>
+        <a href="/guides/ai-leaderboards-compared/">Compare leaderboards</a>
+        <a href="/compare/">Compare models</a>
+        <a href="/research/gemini-transcribe-benchmark/">SXF research · Speech recognition benchmark</a>
+      </nav>
+      <section class="evaluation-library shell"><div class="intel-section-head"><div><p class="eyebrow">BENCHMARK REGISTRY</p><h2>Historical benchmark observations.</h2></div><a href="/data/model-evaluations.json">Open dataset ↗</a></div><div class="evaluation-card-grid"><article>
+              <div><span>independent</span><small>Historical</small></div>
+              <h3>Artificial Analysis Intelligence Index</h3>
+              <p>Artificial Analysis · v4.3.2</p>
               <p>composite intelligence · score · higher-is-better</p>
               <strong>32 observations</strong>
-              <a href="/evaluations/aa-intelligence-index-v4.3.2/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/aa-intelligence-index-v4.3.2/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
-              <h3>AA-Briefcase 1.1</h3>
+              <div><span>independent</span><small>Historical</small></div>
+              <h3>AA-Briefcase</h3>
+              <p>Artificial Analysis · v1.1</p>
               <p>agentic knowledge work · elo · higher-is-better</p>
               <strong>29 observations</strong>
-              <a href="/evaluations/aa-briefcase-v1.1/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/aa-briefcase-v1.1/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
-              <h3>GDPval-AA 2.1</h3>
+              <div><span>independent</span><small>Historical</small></div>
+              <h3>GDPval-AA</h3>
+              <p>Artificial Analysis · v2.1</p>
               <p>professional knowledge work · elo · higher-is-better</p>
               <strong>29 observations</strong>
-              <a href="/evaluations/gdpval-aa-v2.1/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/gdpval-aa-v2.1/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
+              <div><span>independent</span><small>Historical</small></div>
               <h3>AutomationBench-AA</h3>
+              <p>Artificial Analysis · Version unreported</p>
               <p>business automation · task-success · higher-is-better</p>
               <strong>29 observations</strong>
-              <a href="/evaluations/automationbench-aa/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/automationbench-aa/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
-              <h3>Terminal-Bench 4.0</h3>
+              <div><span>independent</span><small>Historical</small></div>
+              <h3>Terminal-Bench</h3>
+              <p>Artificial Analysis · v4.0</p>
               <p>agentic coding · task-success · higher-is-better</p>
               <strong>29 observations</strong>
-              <a href="/evaluations/terminal-bench-4.0-aa/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/terminal-bench-4.0-aa/">Results and configurations</a>
             </article><article>
               <div><span>independent</span><small>under-review</small></div>
               <h3>SciCode</h3>
+              <p>Artificial Analysis · Version unreported</p>
               <p>scientific coding · score · higher-is-better</p>
               <strong>31 observations</strong>
-              <a href="/evaluations/scicode-aa/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/scicode-aa/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
+              <div><span>independent</span><small>Historical</small></div>
               <h3>Humanity&#x27;s Last Exam</h3>
+              <p>Artificial Analysis · Version unreported</p>
               <p>multidisciplinary reasoning · accuracy · higher-is-better</p>
               <strong>32 observations</strong>
-              <a href="/evaluations/humanitys-last-exam-aa/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/humanitys-last-exam-aa/">Results and configurations</a>
             </article><article>
               <div><span>independent</span><small>under-review</small></div>
               <h3>CritPt</h3>
+              <p>Artificial Analysis · Version unreported</p>
               <p>frontier science reasoning · score · higher-is-better</p>
               <strong>30 observations</strong>
-              <a href="/evaluations/critpt-aa/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/critpt-aa/">Results and configurations</a>
             </article><article>
-              <div><span>independent</span><small>active</small></div>
-              <h3>AA-LCR 1.1</h3>
+              <div><span>independent</span><small>Historical</small></div>
+              <h3>AA-LCR</h3>
+              <p>Artificial Analysis · v1.1</p>
               <p>long context reasoning · score · higher-is-better</p>
               <strong>32 observations</strong>
-              <a href="/evaluations/aa-lcr-v1.1/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time> and <time datetime="2026-10-08">Oct 8, 2026</time></p>
+              <a href="/evaluations/aa-lcr-v1.1/">Results and configurations</a>
             </article><article>
-              <div><span>vendor-reported</span><small>active</small></div>
+              <div><span>vendor-reported</span><small>Historical</small></div>
               <h3>AutomationBench</h3>
+              <p>OpenAI · Version unreported</p>
               <p>professional workflows · task-success · higher-is-better</p>
-              <strong>1 observations</strong>
-              <a href="/evaluations/openai-automationbench-launch/">Open benchmark evidence ↗</a>
+              <strong>1 observation</strong>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time></p>
+              <a href="/evaluations/openai-automationbench-launch/">Results and configurations</a>
             </article><article>
-              <div><span>vendor-reported</span><small>active</small></div>
-              <h3>Terminal-Bench 4.0</h3>
+              <div><span>vendor-reported</span><small>Historical</small></div>
+              <h3>Terminal-Bench</h3>
+              <p>Anthropic · v4.0</p>
               <p>agentic coding · task-success · higher-is-better</p>
-              <strong>1 observations</strong>
-              <a href="/evaluations/anthropic-terminal-bench-4.0-launch/">Open benchmark evidence ↗</a>
+              <strong>1 observation</strong>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time></p>
+              <a href="/evaluations/anthropic-terminal-bench-4.0-launch/">Results and configurations</a>
             </article><article>
-              <div><span>vendor-reported</span><small>active</small></div>
+              <div><span>vendor-reported</span><small>Historical</small></div>
               <h3>Humanity&#x27;s Last Exam</h3>
+              <p>Anthropic · Version unreported</p>
               <p>multidisciplinary reasoning · accuracy · higher-is-better</p>
               <strong>2 observations</strong>
-              <a href="/evaluations/anthropic-hle-launch/">Open benchmark evidence ↗</a>
+              <p>Observed <time datetime="2026-10-04">Oct 4, 2026</time></p>
+              <a href="/evaluations/anthropic-hle-launch/">Results and configurations</a>
             </article></div></section>
       <section class="evaluation-models shell"><div class="intel-section-head"><div><p class="eyebrow">MODEL COVERAGE</p><h2>Models with evaluation evidence.</h2></div><a href="/models/">Model database ↗</a></div><div class="model-related-links"><a href="/models/gpt-6-astra/"><span>OpenAI</span><strong>GPT-6 Astra</strong><small>10 observations</small><b>↗</b></a><a href="/models/gpt-6-sol/"><span>OpenAI</span><strong>GPT-6 Sol</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-6-luna/"><span>OpenAI</span><strong>GPT-6 Luna</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-5-6-sol/"><span>OpenAI</span><strong>GPT-5.6 Sol</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-5-6/"><span>OpenAI</span><strong>GPT-5.6 Terra</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-5-6-luna/"><span>OpenAI</span><strong>GPT-5.6 Luna</strong><small>9 observations</small><b>↗</b></a><a href="/models/claude-fable-5-1/"><span>Anthropic</span><strong>Claude Fable 5.1</strong><small>4 observations</small><b>↗</b></a><a href="/models/claude-opus-5-5/"><span>Anthropic</span><strong>Claude Opus 5.5</strong><small>9 observations</small><b>↗</b></a><a href="/models/claude-sonnet-5/"><span>Anthropic</span><strong>Claude Sonnet 5</strong><small>9 observations</small><b>↗</b></a><a href="/models/claude-haiku-4-5/"><span>Anthropic</span><strong>Claude Haiku 4.5</strong><small>9 observations</small><b>↗</b></a><a href="/models/gemini-3-8-flash/"><span>Google</span><strong>Gemini 3.8 Flash</strong><small>1 observations</small><b>↗</b></a><a href="/models/grok-4-7/"><span>xAI</span><strong>Grok 4.7</strong><small>1 observations</small><b>↗</b></a><a href="/models/grok-4-6/"><span>xAI</span><strong>Grok 4.6</strong><small>9 observations</small><b>↗</b></a><a href="/models/grok-4-3/"><span>xAI</span><strong>Grok 4.3</strong><small>3 observations</small><b>↗</b></a><a href="/models/gemini-3-7-flash/"><span>Google</span><strong>Gemini 3.7 Flash</strong><small>9 observations</small><b>↗</b></a><a href="/models/llama-4-scout/"><span>Meta</span><strong>Llama 4 Scout</strong><small>3 observations</small><b>↗</b></a><a href="/models/llama-4-maverick/"><span>Meta</span><strong>Llama 4 Maverick</strong><small>3 observations</small><b>↗</b></a><a href="/models/deepseek-v4-1-flash/"><span>DeepSeek</span><strong>DeepSeek V4.1 Flash</strong><small>9 observations</small><b>↗</b></a><a href="/models/mistral-small-4/"><span>Mistral AI</span><strong>Mistral Small 4</strong><small>9 observations</small><b>↗</b></a><a href="/models/mistral-medium-3-5/"><span>Mistral AI</span><strong>Mistral Medium 3.5</strong><small>9 observations</small><b>↗</b></a><a href="/models/qwen3-8-max/"><span>Alibaba Cloud</span><strong>Qwen3.8 Max</strong><small>9 observations</small><b>↗</b></a><a href="/models/mistral-large-2512/"><span>Mistral AI</span><strong>Mistral Large 3</strong><small>9 observations</small><b>↗</b></a><a href="/models/ministral-14b-2512/"><span>Mistral AI</span><strong>Ministral 3 14B</strong><small>9 observations</small><b>↗</b></a><a href="/models/claude-sonnet-5-5/"><span>Anthropic</span><strong>Claude Sonnet 5.5</strong><small>9 observations</small><b>↗</b></a><a href="/models/deepseek-v4-pro/"><span>DeepSeek</span><strong>DeepSeek V4 Pro</strong><small>9 observations</small><b>↗</b></a><a href="/models/gemini-3-6-flash/"><span>Google</span><strong>Gemini 3.6 Flash</strong><small>9 observations</small><b>↗</b></a><a href="/models/gemini-3-5-flash-lite/"><span>Google</span><strong>Gemini 3.5 Flash-Lite</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-6-1-sol/"><span>OpenAI</span><strong>GPT-6.1 Sol</strong><small>9 observations</small><b>↗</b></a><a href="/models/mistral-large-4/"><span>Mistral AI</span><strong>Mistral Large 4</strong><small>9 observations</small><b>↗</b></a><a href="/models/kimi-k3/"><span>Moonshot AI</span><strong>Kimi K3</strong><small>9 observations</small><b>↗</b></a><a href="/models/gemma-4-31b-it/"><span>Google</span><strong>Gemma 4 31B IT</strong><small>9 observations</small><b>↗</b></a><a href="/models/glm-5-3/"><span>Z.ai</span><strong>GLM-5.3</strong><small>9 observations</small><b>↗</b></a><a href="/models/minimax-m3/"><span>MiniMax</span><strong>MiniMax M3</strong><small>9 observations</small><b>↗</b></a><a href="/models/gpt-oss-120b/"><span>OpenAI</span><strong>gpt-oss-120b</strong><small>9 observations</small><b>↗</b></a><a href="/models/qwen3-5-397b-a17b/"><span>Alibaba Cloud</span><strong>Qwen3.5-397B-A17B</strong><small>9 observations</small><b>↗</b></a></div></section>
     </main><footer class="footer shell">
