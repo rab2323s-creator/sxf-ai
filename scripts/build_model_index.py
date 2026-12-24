@@ -18,7 +18,7 @@ OUTPUT_PATH = ROOT / "data" / "model-index.json"
 INDEX_MODEL_KEYS = {
     "model_id", "model", "provider", "family", "sxf_url",
     "context_window", "max_output", "capabilities", "access",
-    "lifecycle", "pricing_status", "calculator_eligible",
+    "lifecycle", "pricing_status", "calculator_eligible", "calculator_selectable",
     "pricing_basis", "verified_at", "standard_rate",
 }
 
@@ -63,6 +63,7 @@ def build_index(catalog: dict, as_of: date | None = None) -> dict:
     # effective billing rates for the current UTC date.
     verified = catalog["source_verified"]
     effective_date = (as_of or datetime.now(timezone.utc).date()).isoformat()
+    selectable = set(catalog["calculator_policy"]["model_cost_selectable_ids"])
     models = []
     for model in catalog["models"]:
         row = {
@@ -78,6 +79,7 @@ def build_index(catalog: dict, as_of: date | None = None) -> dict:
             "lifecycle": model["lifecycle"],
             "pricing_status": model["pricing_status"],
             "calculator_eligible": model["calculator_eligible"],
+            "calculator_selectable": model["model_id"] in selectable,
             "pricing_basis": {
                 "meter": model["pricing_basis"]["meter"],
                 "display_unit": model["pricing_basis"]["display_unit"],

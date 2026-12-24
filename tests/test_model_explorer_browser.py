@@ -91,7 +91,7 @@ def exercise(browser, url):
                 "free-api": lambda m: m["access"]["official_api"] and m["pricing_status"] == "free-preview",
                 "self-hostable": lambda m: m["access"]["self_hostable"],
                 "open-weight": lambda m: m["access"]["open_weight"],
-                "calculator": lambda m: m["calculator_eligible"],
+                "calculator": lambda m: m["calculator_selectable"],
             }
             for facet, test in (("Lifecycle", lambda m, k: m["lifecycle"]["status"] == k),
                                 ("Context", lambda m, k: (m["context_window"] or 0) >= int(k)),
@@ -100,6 +100,9 @@ def exercise(browser, url):
                 for option in control.locator("option").all()[1:]:
                     key = option.get_attribute("value")
                     control.select_option(key)
+                    if key == "calculator":
+                        assert control.bounding_box()["width"] >= 160
+                        expect(page.locator(".model-mobile-active-filters")).to_be_hidden()
                     count = sum(bool(test(m, key)) for m in MODELS)
                     expect(root).to_have_attribute("data-match-count", str(count))
                 control.select_option(index=0)

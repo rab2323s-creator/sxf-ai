@@ -563,6 +563,25 @@ def validate_standard_token_review(model, review, snapshot):
                     f"{label}.{key} requires a positive count and cache source")
 
 
+def model_cost_selectable(model, review):
+    """Selector membership only. Quotes still require compatible dates, limits and rates."""
+    basis = model["pricing_basis"]
+    pricing = model["pricing"]
+    if (model["pricing_status"] != "official-paid" or basis["meter"] != "tokens"
+            or basis["quantity"] != 1_000_000 or pricing.get("variable")
+            or "embeddings" in model["capabilities"]):
+        return False
+    tier = pricing.get("tiered")
+    if not tier:
+        return model["calculator_eligible"] and bool(pricing.get("standard"))
+    return bool(review and review.get("scope") == "Global"
+                and review.get("tier_snapshot_at") == tier["verified_at"]
+                and not (model.get("limited_access") or pricing.get("regional"))
+                and isinstance(model.get("context_window"), int) and isinstance(model.get("max_output"), int)
+                and tier["basis"] == "input_tokens_per_request"
+                and any(g["scope"] == "Global" and g["tiers"] for g in tier["scopes"]))
+
+
 def build_catalog() -> dict:
     manifest = load_json(MANIFEST_PATH)
     sources = manifest.get("catalog_sources")
@@ -610,6 +629,11 @@ def build_catalog() -> dict:
             output["models"] = [indexed[model_id] for model_id in model_order]
         else:
             output[key] = value
+
+    output["calculator_policy"]["model_cost_selectable_ids"] = [
+        model_id for model_id in model_order
+        if model_cost_selectable(indexed[model_id], reviews.get(model_id))
+    ]
 
     require(output.get("pricing_statuses") == [
         "official-paid", "free-preview", "partner-priced", "not-published", "self-hosted"

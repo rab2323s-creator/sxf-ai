@@ -131,6 +131,9 @@ def content_fingerprint(root: Path, url: str, base_url: str) -> str:
         if not file.is_file():
             raise FileNotFoundError(f"Required public dataset missing: {file}")
         payload = normalized_data(json.loads(file.read_text(encoding="utf-8")))
+        # Only the model calculator consumes this list. Explorer uses its own index.
+        if name == "model-pricing.json" and route != "/tools/ai-model-cost-calculator/":
+            payload.get("calculator_policy", {}).pop("model_cost_selectable_ids", None)
         parts.append(name + ":" + json.dumps(payload, sort_keys=True, ensure_ascii=False))
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 

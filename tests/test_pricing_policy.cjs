@@ -39,7 +39,8 @@ for (const js of ["models/pricing/pricing.js","tools/ai-model-cost-calculator/ca
  const content=fs.readFileSync(js,"utf8");
  assert.match(content,/window\.SXFPricing/);
  assert.doesNotMatch(content,/const periodForDate\s*=/);
- assert.match(content,/\{cache:\s*"no-store"\}/);
+ const mode = js.startsWith("tools/") ? "no-cache" : "no-store";
+ assert.ok(content.includes(`"/data/model-pricing.json", {cache: "${mode}"}`), js);
 }
 const assetVersions = {
  "compare/index.html": "20261130-v1-final",

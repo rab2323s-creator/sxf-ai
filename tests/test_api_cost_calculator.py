@@ -45,6 +45,15 @@ def exercise(browser, url):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.clock.set_fixed_time(datetime(2026, 12, 24, tzinfo=timezone.utc))
+    page.goto(url.replace(ROUTE, "/models/"))
+    page.click("#modelMobileFilterButton")
+    page.click("#modelMoreFilters")
+    page.select_option("#modelAccessFilter", "calculator")
+    page.click("#modelMobileFilterClose")
+    while page.is_visible("#modelShowMore"):
+        page.click("#modelShowMore")
+    explorer_ids = set(page.locator("[data-model-row]:not([hidden])").evaluate_all(
+        "rows => rows.map(row => row.dataset.modelId)"))
     page.goto(url)
     page.wait_for_selector("#costModel option", state="attached")
 
@@ -73,6 +82,18 @@ def exercise(browser, url):
 
     assert int(text("modelCount")) == page.locator("#costModel option").count()
     assert int(text("providerCount")) == page.locator("#costModel optgroup").count()
+    for field in ("costModel", "compareModel"):
+        options = page.locator(f"#{field} option").evaluate_all("os => os.map(o => o.value).filter(Boolean)")
+        assert set(options) == explorer_ids == set(CATALOG["calculator_policy"]["model_cost_selectable_ids"])
+    assert "qwen4-max" not in explorer_ids and "claude-mythos-5-2" not in explorer_ids
+    assert "gpt-rosalind-research" in explorer_ids
+    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
+    page.wait_for_url("**/#calculator")
+    assert page.evaluate("document.activeElement.id === 'calculator'")
+    assert page.locator("#calculator").bounding_box()["y"] >= page.locator("header").bounding_box()["height"]
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.id === 'costModel'")
     for model, (last_short, low, high) in BANDS.items():
         check(model, last_short, low)
         check(model, last_short + 1, high)
@@ -83,8 +104,8 @@ def exercise(browser, url):
         check(model, 4096, (1.5, .15, 7.5), "2027-01-01")
 
     for model, uncached, cached, output, reason in [
-        ("claude-haiku-5-5", 100000, 511, 1, "prefix"),
-        ("gpt-6.2-sol", 2000, 1023, 1, "prefix"),
+        ("mistral-large-4", 1000, 65, 1, "blocks of 64"),
+        ("mistral-small-2603", 1000, 64, 1, "unconfirmed"),
         ("gemini-4-hydrogen", 0, 4095, 1, "4,096"),
         ("gemini-3.8-flash", 0, 4095, 1, "4,096"),
         ("gpt-6.2-sol", 922001, 0, 1, "maximum input"),
@@ -96,6 +117,31 @@ def exercise(browser, url):
         quote(model, uncached, cached, output)
         assert text("costPerRequest") == "—" and reason in text("rateProfile"), (model, text("rateProfile"))
 
+    # An eligible prompt can have fewer billed reads than the minimum prefix.
+    for model, minimum in {
+        "gpt-6-sol": 1024, "gpt-6.2-sol": 1024, "gpt-5.6-terra": 1024,
+        "claude-opus-5-6": 512, "claude-haiku-5-5": 512, "claude-fable-5-2": 512,
+        "claude-sonnet-5": 1024, "claude-haiku-4-5-20251001": 4096,
+        "gemini-4-neon": 4096, "gemini-3.8-flash": 4096, "qwen3.8-max": 1024,
+    }.items():
+        quote(model, minimum - 2, 1, 1)
+        assert text("costPerRequest") == "—" and f"{minimum:,}" in text("rateProfile"), model
+        quote(model, minimum - 1, 1, 1)
+        assert amount("cachedCost") > 0 and "Assumes a cache hit" in text("calculatorWarning"), model
+    quote("mistral-large-4", 0, 64, 1)
+    assert amount("cachedCost") > 0 and "Provisional" in text("priceStatus")
+    for model in ("grok-4.7", "gemini-3.5-flash-lite"):
+        quote(model, 1, 1, 1)
+        assert amount("cachedCost") > 0 and "No cache minimum verified" in text("calculatorWarning")
+    quote("gemini-3.8-flash", 100, 1, 1, "2026-12-10")
+    assert "Provisional" in text("priceStatus") and "2026-09-27" in text("priceStatus")
+    assert "did not verify this earlier billing date" in text("priceStatus")
+    assert "No cache minimum verified" in text("calculatorWarning")
+    # The earlier snapshot contains Claude's minimum, but not the newer GPT prefix review.
+    quote("gpt-6.2-sol", 100, 1, 1, "2026-12-15")
+    assert amount("cachedCost") > 0 and "No cache minimum verified" in text("calculatorWarning")
+    quote("claude-haiku-5-5", 100, 1, 1, "2026-12-15")
+    assert text("costPerRequest") == "—" and "512" in text("rateProfile")
     quote("claude-haiku-5-5", 0, 512, 0)
     assert amount("costPerRequest") == Decimal("0.00000512")
     quote("gpt-6.2-sol", 0, 1024, 0)
@@ -111,6 +157,8 @@ def exercise(browser, url):
     quote("gpt-6.2-sol", 10000, 0, 65537)
     assert "maximum output" in text("comparisonMonthlyDelta")
     assert text("comparisonDelta") == "—"
+    quote("gpt-rosalind-research", 10000, 0, 10)
+    assert "approval" in text("comparisonMonthlyDelta") and text("comparisonDelta") == "—"
     quote("amazon.nova-2-lite-v1:0", 10000, 0, 10)
     assert "Provisional" in text("priceStatus") and text("comparisonDelta") == "—"
     quote("gpt-6-sol", 0, 0, 1)
@@ -133,12 +181,22 @@ def exercise(browser, url):
     assert amount("costPerDay") == Decimal("0.0000004")
     quote("claude-haiku-5-5", 1, 0, 0)
     assert text("costPerDay") == "< $0.00000001" and amount("costPerMonth") == Decimal("0.0000001")
+    assert not page.locator("#allModelsRows tr").count()
     page.focus(".mobile-quote")
     page.keyboard.press("Enter")
     page.wait_for_url("**/#estimate")
     page.focus("#compareAllToggle")
     page.keyboard.press("Space")
     assert page.is_visible("#allModelsPanel")
+    selected = page.locator("#allModelsRows tr.is-selected .all-model-price").first
+    assert selected.text_content() == text("costPerRequest")
+    quote("claude-haiku-5-5", 100001, 0, 500)
+    assert selected.text_content() == text("costPerRequest")
+    page.click("#compareAllToggle")
+    quote("gpt-6.2-sol", 10000, 0, 1000)
+    assert not page.locator("#allModelsRows tr").count()
+    page.click("#compareAllToggle")
+    assert selected.text_content() == text("costPerRequest") == "$0.03"
     page.select_option("#comparisonFilter", "eligible")
     assert not page.locator("#allModelsRows .is-ineligible").count()
     count = page.locator("#allModelsRows tr").count()

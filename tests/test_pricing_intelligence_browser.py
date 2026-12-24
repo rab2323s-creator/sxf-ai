@@ -199,6 +199,8 @@ try:
         assert "Reverification required" in page.locator("#calculatorWarning").inner_text()
         assert page.locator("#comparisonPrimaryCost").inner_text() == "$0.11"
         assert page.locator("#comparisonDelta").inner_text() == "—"
+        assert page.locator("#allModelsRows tr").count() == 0
+        page.locator("#compareAllToggle").click()
         assert page.locator("#lowestCostModel").inner_text() == "Fresh rate"
         assert "Fresh rate" in page.locator("#allModelsRows tr").first.inner_text()
         assert "Reverification required" in page.locator("#allModelsRows tr").last.inner_text()

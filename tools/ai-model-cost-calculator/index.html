@@ -80,7 +80,7 @@
   </script>
 
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/tools/ai-model-cost-calculator/calculator.css?v=20261224" />
+  <link rel="stylesheet" href="/tools/ai-model-cost-calculator/calculator.css?v=20261224-cache" />
 </head>
 <body class="cost-calculator-page">
   <a class="skip-link" href="#calculator">Skip to calculator</a>
@@ -101,7 +101,7 @@
         <p>Estimate GPT, Claude and Gemini API costs per request and per month. Compare the same token counts across models and check the source behind each rate.</p>
       </div>
 
-      <section id="calculator" class="calculator-shell" aria-labelledby="calculator-heading">
+      <section id="calculator" tabindex="-1" class="calculator-shell" aria-labelledby="calculator-heading">
         <div class="calculator-input-panel">
           <div class="panel-heading">
             <div><p class="panel-kicker">WORKLOAD</p><h2 id="calculator-heading">API token costs</h2></div>
@@ -132,11 +132,15 @@
 
             <div class="token-inputs">
               <label class="calc-field"><span>Uncached input tokens</span><input id="inputTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="100000" inputmode="numeric" /></label>
-              <label class="calc-field"><span>Cached input tokens</span><input id="cachedTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="0" inputmode="numeric" /></label>
+              <label class="calc-field"><span>Cached input tokens</span><input id="cachedTokens" type="number" required aria-describedby="cacheHelp rateProfile calculatorWarning" min="0" max="10000000000" step="1" value="0" inputmode="numeric" /></label>
               <label class="calc-field"><span>Output tokens</span><input id="outputTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="10000" inputmode="numeric" /></label>
             </div>
 
-            <a class="mobile-quote" href="#estimate"><span id="mobileEstimate">View estimate</span><span aria-hidden="true">↓</span></a>
+            <a class="mobile-quote" href="#estimate">
+              <strong id="mobileEstimate">Estimate</strong><span>View details <span aria-hidden="true">↓</span></span>
+              <small id="mobileStatus"></small>
+            </a>
+            <p class="cache-help" id="cacheHelp">Enter billed cache reads, separate from uncached input. A minimum prompt or matching prefix length does not guarantee a cache hit. <a id="cacheSource" target="_blank" rel="noopener noreferrer" hidden>Provider cache rules</a></p>
             <div class="workload-presets" aria-label="Realistic workload presets">
               <div class="workload-preset-head"><span>Workload presets</span><small>Illustrative starting points — every assumption stays editable.</small></div>
               <div class="workload-row">
@@ -159,7 +163,7 @@
               <button type="button" class="preset" data-token-preset data-input="500000" data-cached="0" data-output="50000">Long context</button>
             </div>
 
-            <p class="calculator-note">Standard text tokens only. Enter billed cache reads separately from uncached input. Include billed reasoning in output. Cache writes, tools, grounding, search, code execution, storage, taxes, regional uplifts, negotiated rates and non-Standard tiers are excluded.</p>
+            <p class="calculator-note">Standard text tokens only. Include billed reasoning in output. Cache writes, tools, grounding, search, code execution, storage, taxes, regional uplifts, negotiated rates and non-Standard tiers are excluded.</p>
           </div>
         </div>
 
@@ -201,7 +205,7 @@
         </div>
         <div class="comparison-grid">
           <article><span id="comparisonPrimaryProvider">—</span><h3 id="comparisonPrimaryName">—</h3><strong id="comparisonPrimaryCost">—</strong><small>per request</small></article>
-          <article><span id="comparisonSecondaryProvider">—</span><h3 id="comparisonSecondaryName">—</h3><strong id="comparisonSecondaryCost">—</strong><small>per request</small></article>
+          <article><span id="comparisonSecondaryProvider">—</span><h3 id="comparisonSecondaryName">—</h3><strong id="comparisonSecondaryCost">—</strong><small id="secondaryQuoteNote">per request</small></article>
           <article class="comparison-delta"><span>COST DIFFERENCE</span><h3 id="comparisonDeltaLabel">—</h3><strong id="comparisonDelta">—</strong><small id="comparisonMonthlyDelta">—</small></article>
         </div>
       </section>
@@ -249,9 +253,9 @@
       </div>
       <div class="explain-grid">
         <article><span>01</span><h3>Choose a model</h3><p>Check the price date and official source. The selector includes provisional and restricted models. Only confirmed, unrestricted quotes enter the ranking.</p></article>
-        <article><span>02</span><h3>Enter token usage</h3><p>Separate uncached input, cached input and output tokens. Cached input is not blended into ordinary input pricing.</p></article>
+        <article><span>02</span><h3>Enter token usage</h3><p>Use cache reads from the provider’s usage report. For a forecast, use zero unless you expect a matching prefix. Each comparison assumes the same billed reads.</p></article>
         <article><span>03</span><h3>Scale the request</h3><p>Enter daily or monthly requests. Switching to daily volume rounds to the nearest whole request, with a minimum of one.</p></article>
-        <article><span>04</span><h3>Apply pricing rules</h3><p>Dated rates use the selected UTC day. Global tier snapshots support the recorded dates and today only. Today’s quote uses the latest stored terms.</p></article>
+        <article><span>04</span><h3>Apply pricing rules</h3><p>Global tier snapshots support recorded dates and today only. A later rate check does not verify earlier prices. The review window runs from the check for the selected rate.</p></article>
       </div>
     </section>
 
@@ -331,6 +335,6 @@
     </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script src="/assets/pricing-policy.js?v=20261202-regional" defer></script><script src="/assets/workload-prefill.js" defer></script>
-<script src="/tools/ai-model-cost-calculator/calculator.js?v=20261224" defer></script>
+<script src="/tools/ai-model-cost-calculator/calculator.js?v=20261224-cache" defer></script>
 </body>
 </html>

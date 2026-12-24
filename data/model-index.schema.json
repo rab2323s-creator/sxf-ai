@@ -47,6 +47,7 @@
           "lifecycle",
           "pricing_status",
           "calculator_eligible",
+          "calculator_selectable",
           "pricing_basis",
           "verified_at",
           "standard_rate"
@@ -64,6 +65,7 @@
           "lifecycle": {"type": "object"},
           "pricing_status": {"type": "string"},
           "calculator_eligible": {"type": "boolean"},
+          "calculator_selectable": {"type": "boolean", "description": "Listed by the Model Cost Calculator. A quote depends on billing date and workload."},
           "pricing_basis": {"type": "object", "required": ["meter", "display_unit"], "properties": {"meter": {"type": "string"}, "display_unit": {"type": "string"}}, "additionalProperties": false},
           "verified_at": {"type": "string", "format": "date"},
           "standard_rate": {"type": ["object", "null"], "additionalProperties": {"type": "number", "minimum": 0}}
