@@ -39,16 +39,24 @@ function estimate(model,context,workload){
  const ctx=Number(context);
  if(!Object.prototype.hasOwnProperty.call(ALLOWANCES,ctx)||!['coding','chat','vision'].includes(workload))return null;
  if(!model.workloads.includes(workload))return null;
- const allowance=ALLOWANCES[ctx]+(workload==='vision'?1:0)+(workload==='vision'&&model.extraAssets?1:0);
- return {total:Number((model.sizeGb+allowance).toFixed(2)),allowance};
+ if(model.contextLimit && ctx>model.contextLimit)return null;
+ const file=model.format==='GGUF'?model.sizeBytes/1e9:model.sizeGb;
+ if(!Number.isFinite(file)||file<=0)return null;
+ const base=ALLOWANCES[ctx];
+ const image=workload==='vision'?1:0;
+ const assets=image && model.extraAssets?1:0;
+ const allowance=base+image+assets;
+ // Compare before display rounding. Keep the byte resolution of the Hub file.
+ return {file,base,image,assets,allowance,total:Number((file+allowance).toFixed(9))};
 }
 function evaluate(capacity,workload,context,list=MODELS){
  const cap=Number(capacity);
- if(!(cap>0&&cap<=256)||!['coding','chat','vision'].includes(workload))return [];
- return (Array.isArray(list)?list:[]).filter(m=>m.workloads.includes(workload)).map(m=>{
+ if(!CAPACITIES.includes(cap))return [];
+ return (Array.isArray(list)?list:[]).map(m=>{
   const e=estimate(m,context,workload);if(!e)return null;
-  const status=e.total<=cap?'budget':e.total<=cap+2?'tight':'out';
-  return {...m,planning:e.total,allowance:e.allowance,status,remaining:Number((cap-e.total).toFixed(2))};
+  const remaining=Number((cap-e.total).toFixed(9));
+  const status=remaining>=0?'budget':remaining>=-2?'tight':'out';
+  return {...m,planning:e.total,allowance:e.allowance,status,remaining};
  }).filter(Boolean);
 }
 function hardwareFor(model,context,workload){
@@ -58,8 +66,32 @@ function hardwareFor(model,context,workload){
 }
 function search(query,workload,list=MODELS){
  const normal=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
- const term=normal(query);
- return (Array.isArray(list)?list:[]).filter(m=>(!term||[m.name,m.id,m.family,m.tag,m.quantization,m.filename].some(v=>normal(v).includes(term)))&&(!workload||workload==='all'||m.workloads.includes(workload)));
+ const text=String(query||'').trim().toLowerCase();
+ const term=normal(text);
+ return (Array.isArray(list)?list:[]).filter(m=>{
+  if(workload && workload!=='all' && !m.workloads.includes(workload))return false;
+  if(!text)return true;
+  if(/^(ollama|hf):/.test(text))return m.id.toLowerCase().startsWith(text);
+  return !!term && [m.name,m.family,m.tag,m.quantization,m.filename].some(v=>normal(v).includes(term));
+ });
+}
+function fitLabel(model){
+ const gap=model.remaining;
+ if(gap===0)return 'Exact estimate · no headroom';
+ const amount=Math.abs(gap)<0.005?'under 0.01':Math.abs(gap).toFixed(2);
+ if(gap<0)return amount+' GB over budget';
+ return (gap<=1?'Near limit · ':'Within estimate · ')+amount+' GB spare';
+}
+function sourceSummary(data){
+ const rows=data.models;
+ const summary=['Ollama','GGUF'].map(format=>{
+  const items=rows.filter(m=>m.format===format);
+  if(!items.length)return '';
+  const dates=[...new Set(items.map(m=>m.checkedAt))].sort();
+  const range=dates.includes(undefined)?'date unknown':dates.length===1?dates[0]:dates[0]+' to '+dates.at(-1);
+  return items.length+(format==='GGUF'?' GGUF file sizes checked ':' rounded Ollama tags checked ')+range;
+ });
+ return [rows.length+' artifacts',...summary,'Catalog generated '+(data.generatedAt||'date unknown')].filter(Boolean).join(' · ');
 }
 function familyKey(m){
  const label=m.format==='GGUF'?m.name.replace(/\s(?:UD-Q[345]_[A-Z0-9_]+|IQ4_XS|Q[234568]_[A-Z0-9_]+)$/i,''):m.name;
@@ -86,7 +118,7 @@ function visionEvidence(m){
   'Projector / extra vision assets NOT validated; model file alone may not enable image input.';
 }
 function variantOrder(a,b){
- const level={budget:0,tight:1,out:2};
+ const level={budget:0,tight:1,out:2,reverse:0};
  return (level[a.status]-level[b.status])||(quantRank(a)-quantRank(b))||a.planning-b.planning||a.id.localeCompare(b.id);
 }
 function groupFamilies(entries){
@@ -117,11 +149,11 @@ function screeningAssessment(g,mode,workload){
  let label,why,limits;
  if(low){
   label='Conditional: aggressive quantization';
-  why='Only a 2–3-bit variant of this family meets the selected memory screening conditions. Listed for comparison, NOT recommended as a quality pick.';
+  why='This matching file uses aggressive 2–3-bit quantization. Compare its quality with higher-bit variants on your own inputs.';
   limits='Quality impact, runtime support and full-GPU loading require independent testing.';
  }else if(vision){
   label='Needs validation: vision assets';
-  why='A source-listed GGUF file meets the memory screening criteria, but its image-processing assets have not been validated.';
+  why='The file size covers the model alone. The extra 1 GB for GGUF vision assets is a placeholder for an unverified projector.';
   limits='Projector and any extra files, runtime support, and actual VRAM use are not confirmed.';
  }else if(borderline){
   label='Borderline: above planning budget';
@@ -136,45 +168,53 @@ function screeningAssessment(g,mode,workload){
   why='The source-listed file size plus illustrative memory allowance falls within the selected GPU budget.';
   limits='This is not a measured memory peak, verified runtime compatibility, or a quality ranking.';
  }
- if(borderline&&low)limits+=' The planning target also exceeds the selected GPU budget.';
+ if(borderline&&(low||vision))limits+=' The planning target also exceeds the selected GPU budget.';
  if(vision&&low)limits+=' Vision projector files and image memory have not been validated.';
  return {label,why,limits,low,vision,borderline};
 }
 function evidenceHTML(m,workload,context){
  const e=estimate(m,context,workload);
  if(!e)return '';
- const h=hardwareFor(m,context,workload);
  const vision=workload==='vision'?visionEvidence(m):null;
- return '<p class="vram-evidence"><strong>File:</strong> '+m.sizeGb.toFixed(3)+' GB ('+esc(m.sizeEvidence)+') · <strong>VRAM plan:</strong> '+e.total.toFixed(2)+' GB ('+e.allowance.toFixed(2)+' GB illustrative allowance) · <strong>GPU tier:</strong> '+(h.suggested?h.suggested+' GB':'Above 128 GB')+' (estimate only).</p>'+
+ const parts=[e.file.toFixed(3)+' GB file',e.base+' GB base'];
+ if(e.image)parts.push(e.image+' GB image');
+ if(e.assets)parts.push(e.assets+' GB GGUF vision assets');
+ return '<p class="vram-evidence"><strong>Memory plan</strong> · '+parts.join(' + ')+
+  ' ≈ '+e.total.toFixed(2)+' GB. '+(m.format==='GGUF'?'One GGUF file':'Rounded Ollama download')+
+  '.</p>'+
   '<p class="vram-evidence"><strong>Compatibility:</strong> '+esc(runtimeEvidence(m))+' · <strong>Measured peak VRAM:</strong> Unavailable · <strong>Speed:</strong> '+((m.measurements||[]).length?'See source-specific measurement':'Not measured')+'.</p>'+
   (vision?'<p class="vram-warning"><strong>Vision check:</strong> '+esc(vision)+'</p>':'')+
   (m.quantization&&LOW_BIT.test(m.quantization)?'<p class="vram-warning">Aggressive 2–3-bit quantization: quality and runtime trade-offs require evaluation. Not labeled best.</p>':'');
 }
-function variantItem(m,workload,context){
+function variantItem(m,workload,context,mode){
  const e=estimate(m,context,workload);
  const q=m.quantization||'Ollama registry tag (quantization unspecified)';
  const vision=workload==='vision'?visionEvidence(m):null;
- const source='<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a>';
+ const source='<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original source</a>';
+ const tier=hardwareFor(m,context,workload).suggested;
+ const fit=mode==='model'?'GPU tier '+(tier||'above 128')+' GB':fitLabel(m);
  const page=typeof m.sxfUrl==='string'&&/^\/models\/[a-z0-9-]+\/$/.test(m.sxfUrl)?' · <a href="'+esc(m.sxfUrl)+'">SXF model profile ↗</a>':'';
- return '<li><span><strong>'+esc(q)+'</strong> · '+m.sizeGb.toFixed(3)+' GB file · '+e.total.toFixed(2)+' GB estimated target · '+(m.status==='out'?'above selected GPU':m.status==='tight'?'tight GPU budget':'within planning budget')+(m.quantization&&LOW_BIT.test(m.quantization)?' · CONDITIONAL: aggressive quantization':'')+'</span><small>'+source+page+' · '+esc(runtimeEvidence(m))+(vision?' · Vision assets unverified':'')+'</small></li>';
+ return '<li><span><strong>'+esc(q)+'</strong> · '+m.sizeGb.toFixed(3)+' GB file · '+e.total.toFixed(2)+' GB estimated target · '+fit+(m.quantization&&LOW_BIT.test(m.quantization)?' · CONDITIONAL: aggressive quantization':'')+'</span><small>'+source+page+' · '+esc(m.filename||m.tag)+' · '+esc(m.checkedAt)+' · '+esc(runtimeEvidence(m))+(vision?' · Vision assets unverified':'')+'</small></li>';
 }
-function familyCard(g,mode,cap,workload,context){
+function familyCard(g,mode,cap,workload,context,expand){
  const m=g.primary,h=hardwareFor(m,context,workload);
  const assessment=screeningAssessment(g,mode,workload);
  const tight=m.status==='tight',out=m.status==='out';
  const label=assessment.label;
  const capLabel=mode==='model'?'Nearest listed GPU tier: '+(h.suggested?h.suggested+' GB':'Above 128 GB'):'Selected GPU: '+cap+' GB';
- const all=g.variants.map(v=>variantItem(v,workload,context)).join('');
+ const all=g.variants.map(v=>variantItem(v,workload,context,mode)).join('');
  const license=esc(m.license||'Needs source review');
- const note=m.tag?'<code>ollama run '+esc(m.tag)+'</code>':'<span>Check the GGUF repository instructions; no tested launch command.</span>';
+ const review=m.origin && validUrl(m.licenseUrl) && validUrl(m.modelCard)?
+  '<p class="vram-card-small">'+esc(m.origin)+' · '+esc(m.note)+' <a href="'+esc(m.modelCard)+'">Original model</a> · <a href="'+esc(m.licenseUrl)+'">License evidence</a> (reviewed '+esc(m.reviewedAt)+')</p>':'';
+ const note=m.tag?'<code>ollama run '+esc(m.tag)+'</code>':'';
  const bench=(m.measurements||[]).slice(0,2).map(b=>'<p class="vram-evidence">Measured '+Number(b.tokensPerSecond).toFixed(1)+' tokens/sec · '+esc(b.gpu)+' · '+esc(b.runtime)+' · context '+esc(b.contextTokens)+' · <a href="'+esc(b.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Benchmark evidence ↗</a></p>').join('');
- return '<article class="vram-result vram-family"><div class="vram-result-head"><div><h4>'+esc(g.name)+'</h4><p>'+g.variants.length+' source-listed variant'+(g.variants.length===1?'':'s')+' · screening choice: '+esc(m.quantization||'Ollama published tag')+'</p></div><span class="vram-badge'+(tight||out||g.quantWarning||g.visionReview?' caution':'')+'">'+esc(label)+'</span></div>'+
-  '<p><strong>'+m.planning.toFixed(2)+' GB</strong> estimated planning target · '+esc(capLabel)+' · Not a measured VRAM requirement.</p>'+
+ return '<article class="vram-result vram-family"><div class="vram-result-head"><div><h4>'+esc(g.name)+'</h4><p>'+g.variants.length+' matching variant'+(g.variants.length===1?'':'s')+' · screening choice: '+esc(m.quantization||'Ollama published tag')+'</p></div><span class="vram-badge'+(tight||out||g.quantWarning||g.visionReview?' caution':'')+'">'+esc(label)+'</span></div>'+
+  '<p><strong>'+m.planning.toFixed(2)+' GB</strong> estimated planning target · '+esc(capLabel)+(mode==='gpu'?' · <strong>'+fitLabel(m)+'</strong>':'')+'</p>'+
   '<div class="vram-decision"><p><strong>Why shown:</strong> '+esc(assessment.why)+'</p><p><strong>What to check:</strong> '+esc(assessment.limits)+'</p></div>'+
   evidenceHTML(m,workload,context)+
-  '<p class="vram-card-small"><strong>License:</strong> '+license+' (check exact model card) · <strong>Source checked:</strong> '+esc(m.checkedAt||'unknown')+'</p>'+
-  '<div class="vram-result-foot">'+note+' <a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Model file source ↗</a></div>'+bench+
-  '<details class="vram-variants"><summary>Compare all '+g.variants.length+' variants, quantizations and GPU estimates</summary><ul class="vram-variant-list">'+all+'</ul></details></article>';
+  '<p class="vram-card-small"><strong>License:</strong> '+license+' (check exact model card) · <strong>'+ (m.format==='GGUF'?'File bytes checked':'Tag checked') +':</strong> '+esc(m.checkedAt||'unknown')+'</p>'+review+
+  '<div class="vram-result-foot">'+note+' <a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Model file source</a></div>'+bench+
+  '<details class="vram-variants"'+(expand?' open':'')+'><summary>Matching files and GPU estimates</summary><ul class="vram-variant-list">'+all+'</ul></details></article>';
 }
 function reviewedCaseStudy(data,query,workload){
  if(workload!=='vision'||!data||data.schemaVersion!==1||!Array.isArray(data.observations))return null;
@@ -206,6 +246,9 @@ function initialize(){
  const result=document.getElementById('vram-results'),count=document.getElementById('vram-count'),more=document.getElementById('vram-show-more');
  let reviewedData=null;
  const reviewedSlot=document.getElementById('vram-reviewed-evidence');
+ const capacity=document.getElementById('vram-capacity');
+ const initial=Number(capacity.value);
+ capacity.replaceChildren(...CAPACITIES.map(gb=>new Option(gb+' GB',gb,gb===initial,gb===initial)));
  const ids=['vram-mode','vram-capacity','vram-workload','vram-context','vram-search'];
  const capacityField=document.getElementById('vram-capacity-field');
  function syncModeControls(mode){
@@ -220,7 +263,7 @@ function initialize(){
   syncModeControls(mode);
   const note=document.getElementById('vram-mode-help');
   if(note)note.textContent=mode==='model'?'Search a model and pick its task/context. GPU estimates use the SAME inputs as GPU-first results.':'Select a GPU tier, task and context. Results are grouped by model family, not ranked by model quality.';
-  if(!MODELS.length){count.textContent='Catalog unavailable';result.textContent='The source catalog did not load. See the sourced static comparison table below.';if(more)more.hidden=true;return;}
+  if(!MODELS.length){count.textContent='Catalog unavailable';result.textContent='Insufficient source evidence for live estimates. See the static size tables below.';if(more)more.hidden=true;return;}
   // The GPU selector is hidden in reverse mode, so it must not influence variant ordering.
   if(reviewedSlot){
    const caseStudy=reviewedCaseStudy(reviewedData,query,workload);
@@ -228,27 +271,78 @@ function initialize(){
    reviewedSlot.innerHTML=reviewedCaseStudyHTML(caseStudy,ctx);
    reviewedSlot.hidden=!caseStudy;
   }
-  const candidates=evaluate(mode==='model'?256:cap,workload,ctx,search(query,workload));
-  const matched=mode==='gpu'?candidates.filter(m=>m.status!=='out'):candidates;
+  const indexed=search(query,'all');
+  const relevant=indexed.filter(m=>m.workloads.includes(workload));
+  const candidates=mode==='gpu'?evaluate(cap,workload,ctx,relevant):relevant.flatMap(m=>{
+   const e=estimate(m,ctx,workload);
+   return e?[{...m,planning:e.total,status:'reverse'}]:[];
+  });
+  const matched=candidates.filter(m=>m.status!=='out');
+  if(!matched.length){
+   let message,action;
+   if(!indexed.length)message='No matching models in the index. Try a family name or quantization.';
+   else if(!relevant.length){
+    const tasks=[...new Set(indexed.flatMap(m=>m.workloads))];
+    message='Indexed, but unavailable for this task. Try '+tasks.join(' or ')+'.';
+    action=['vram-workload',tasks[0],'Switch to '+tasks[0]];
+   }else if(!candidates.length){
+    const limits=relevant.map(m=>m.contextLimit);
+    message=limits.every(limit=>limit && limit<ctx)?
+     'Indexed, but the documented context limit is '+Math.max(...limits)+' tokens. Choose a shorter context.':
+     'Insufficient file or context evidence for an estimate.';
+    if(limits.every(limit=>limit>=4096 && limit<ctx))action=['vram-context','4096','Use 4K context'];
+   }else{
+    action=['vram-mode','model','Find a GPU tier'];
+    const smallest=Math.min(...candidates.map(m=>m.planning));
+    message='Over budget. The smallest matching estimate is '+smallest.toFixed(2)+' GB for '+cap+' GB available. Try a shorter context or model-first lookup.';
+   }
+   count.textContent='0 matches';
+   result.innerHTML='<div class="vram-empty"><p>'+esc(message)+'</p></div>';
+   if(action){
+    const [id,value,label]=action;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='vram-primary';
+    button.textContent=label;
+    button.addEventListener('click',()=>{
+     const control=document.getElementById(id);
+     control.value=value;
+     control.dispatchEvent(new Event('change'));
+     control.focus();
+    });
+    result.firstElementChild.append(button);
+   }
+   more.hidden=true;
+   return;
+  }
   const families=groupFamilies(matched);
   const visible=families.slice(0,resultLimit);
-  count.textContent=families.length+' model famil'+(families.length===1?'y':'ies')+' ('+matched.length+' sourced variants) · showing '+visible.length;
-  result.innerHTML=visible.length?visible.map(g=>familyCard(g,mode,cap,workload,ctx)).join(''):'<p>No matching models for this task and context. Change task, search or VRAM. File fit does not prove runtime compatibility.</p>';
+  count.textContent=families.length+' model famil'+(families.length===1?'y':'ies')+' ('+matched.length+' matching variant'+(matched.length===1?'':'s')+') · showing '+visible.length;
+  const expand=visible.length===1 && matched.length<=4;
+  result.innerHTML=visible.map(g=>familyCard(g,mode,cap,workload,ctx,expand)).join('');
   if(more){more.hidden=families.length<=resultLimit;more.textContent='Show '+Math.min(8,families.length-resultLimit)+' more model families';}
  }
  for(const id of ids){const el=document.getElementById(id);if(el)el.addEventListener(id==='vram-search'?'input':'change',()=>{resultLimit=8;render();});}
  if(more)more.addEventListener('click',()=>{resultLimit+=8;render();});
- document.querySelectorAll('.vram-pick').forEach((el,i)=>el.addEventListener('click',()=>{const field=document.getElementById('vram-capacity');if(field){field.value=['8','12','16','24','32'][i];document.getElementById('vram-mode').value='gpu';resultLimit=8;render();}}));
+ document.querySelectorAll('.vram-pick').forEach(el=>el.addEventListener('click',()=>{
+  capacity.value=el.dataset.capacity;
+  document.getElementById('vram-mode').value='gpu';
+  document.getElementById('vram-workload').value='chat';
+  document.getElementById('vram-context').value='4096';
+  document.getElementById('vram-search').value='';
+  resultLimit=8;
+  render();
+ }));
  document.querySelectorAll('.vram-copy').forEach(button=>button.addEventListener('click',async()=>{try{if(!navigator.clipboard)return;await navigator.clipboard.writeText(button.dataset.copy);button.textContent='Copied';}catch(_){button.textContent='Select text';}}));
  fetch(CATALOG_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json();}).then(data=>{
   MODELS=validate(data);
-  if(status)status.textContent=MODELS.length+' source-linked artifacts · memory numbers are estimates, not tests · catalog '+String(data.generatedAt||'unknown');
+  if(status)status.textContent=sourceSummary(data);
   render();
   fetch('/data/local-llm-reviewed-evidence.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{reviewedData=data;render();}).catch(()=>{reviewedData=null;render();});
   fetch('/data/local-llm-benchmarks.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(b=>{MODELS=joinBenchmarks(MODELS,b);render();}).catch(()=>{});
- }).catch(()=>{if(status)status.textContent='Catalog temporarily unavailable. The 13-entry source-linked comparison table below remains accessible.';render();});
+ }).catch(()=>{if(status)status.textContent='Catalog temporarily unavailable. The source-linked comparison table below remains accessible.';render();});
 }
-const api={ALLOWANCES,CAPACITIES,validate,joinBenchmarks,estimate,evaluate,hardwareFor,search,familyKey,groupFamilies,quantRank,visionEvidence,screeningAssessment,reviewedCaseStudy,reviewedCaseStudyHTML};
+const api={fitLabel,sourceSummary,ALLOWANCES,CAPACITIES,validate,joinBenchmarks,estimate,evaluate,hardwareFor,search,familyKey,groupFamilies,quantRank,visionEvidence,screeningAssessment,reviewedCaseStudy,reviewedCaseStudyHTML};
 if(root)root.SXFLocalVRAM=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();}

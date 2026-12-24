@@ -34,7 +34,23 @@ def main():
     assert '<meta name="robots" content="index,follow' in html
     assert '<html lang="en">' in html
     assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in html
-    assert '<title>Local LLM VRAM Finder' in html
+    title = "LLM VRAM Calculator: Find Models for Your GPU | SXF / AI"
+    description = ("Estimate local LLM GPU memory needs. Compare model sizes and quantizations, "
+                   "explore VRAM requirements, and check the assumptions behind each estimate.")
+    heading = "LLM VRAM Calculator: How Much VRAM Do You Need?"
+    assert f"<title>{title}</title>" in html
+    assert f'<meta name="description" content="{description}">' in html
+    assert re.sub("<[^>]+>", "", re.search("<h1[^>]*>(.*?)</h1>", html)[1]) == heading
+    for attribute, prefix in (("property", "og"), ("name", "twitter")):
+        for key, value in (("title", title), ("description", description)):
+            assert f'{attribute}="{prefix}:{key}" content="{value}"' in html
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])["@graph"]
+    nodes = {node["@type"]: node for node in graph}
+    assert nodes["WebPage"]["name"] == title and nodes["TechArticle"]["headline"] == heading
+    assert nodes["TechArticle"]["datePublished"] == "2026-10-24"
+    assert f'Updated <time datetime="{nodes["TechArticle"]["dateModified"]}">' in html
+    for kind in ("WebPage", "WebApplication"):
+        assert nodes[kind]["description"] == description and nodes[kind]["url"] == CANONICAL
     assert "schema.org" in html and '"TechArticle"' in html
     for id_ in ("quick-picks", "model-finder", "comparison", "memory", "setup", "questions", "sources-title"):
         assert id_ in parsed.ids, id_
@@ -79,19 +95,63 @@ def main():
     assert CANONICAL in sitemap
     assert 'https://sxf.si/guides/best-local-llms-by-vram/' not in sitemap
     assert 'id="vram-search"' in html and 'id="vram-mode"' in html
-    assert "178 GGUF single-file variants" in html and "13 Ollama tags" in html
+    assert "/data/local-llm-catalog.json" in parsed.links
+    catalog = json.loads((ROOT / "data/local-llm-catalog.json").read_text())
+    for model in catalog["models"]:
+        if model.get("origin") and model["quantization"] == "Q4_K_M":
+            assert model["sourceUrl"] in parsed.links
+            assert model["licenseUrl"] in parsed.links
+            size = model["sizeBytes"] / 1e9
+            assert f'{model["family"]}</th><td>{size:.3f} GB</td><td>{size+2:.2f} GB</td>' in html
     assert (ROOT / "data/local-llm-sources.json").is_file()
     assert (ROOT / "scripts/update_local_llm_catalog.py").is_file()
     result = subprocess.run(
         ["node", "-e", """
           const s=require('./tools/local-llm-vram-finder/selector.js');
           const list=s.validate(require('./data/local-llm-catalog.json'));
-          if(list.length!==191)throw Error('Expected reviewed 191 source variants');
+          const assert=require('node:assert/strict');
+          const data=require('./data/local-llm-catalog.json');
+          const summary=s.sourceSummary(data);
+          assert(summary.includes(list.length+' artifacts'));
+          for(const format of ['GGUF','Ollama']){
+            const entries=list.filter(m=>m.format===format);
+            assert(summary.includes(entries.length+(format==='GGUF'?' GGUF':' rounded Ollama')));
+            assert(summary.includes(entries[0].checkedAt));
+          }
+          assert.deepEqual(s.CAPACITIES,[4,6,8,10,12,16,20,24,32,48,64,80,96,128]);
+          const llama=s.search('LLaMa','all',list);
+          assert(llama.length && llama.every(m=>m.family.startsWith('Llama ')));
+          assert.equal(s.search('Llama','all',list.filter(m=>m.format==='Ollama')).length,0);
+          assert.equal(s.search('ollama:qwen3:8b','chat',list).length,1);
+          assert.equal(s.search('unindexed-family','all',list).length,0);
+          const phi=s.search('Phi-3','chat',list)[0];
+          assert.equal(s.hardwareFor(phi,4096,'chat').suggested,6);
+          assert.equal(s.hardwareFor(phi,8192,'chat'),null);
+          const sample={...llama[0],sizeBytes:6000000000};
+          const screen=bytes=>s.evaluate(8,'chat',4096,[{...sample,sizeBytes:bytes}])[0];
+          assert.match(s.fitLabel(screen(6000000000)),/Exact/);
+          assert.match(s.fitLabel(screen(5500000000)),/Near limit/);
+          assert.match(s.fitLabel(screen(4500000000)),/Within/);
+          assert.match(s.fitLabel(screen(6000000001)),/over budget/);
+          assert.equal(screen(8000000000).status,'tight');
+          assert.equal(screen(8000000001).status,'out');
+          assert.equal(s.hardwareFor({...sample,sizeBytes:6000000001},4096,'chat').suggested,10);
+          assert.equal(s.estimate({...sample,sizeBytes:null},4096,'chat'),null);
+          for(const bad of [0,-5,9,129,NaN])assert.equal(s.evaluate(bad,'chat',4096,list).length,0);
+          const imageFile=list.find(m=>m.format==='GGUF' && m.extraAssets);
+          const imagePlan=s.estimate(imageFile,8192,'vision');
+          assert.deepEqual([imagePlan.base,imagePlan.image,imagePlan.assets,imagePlan.allowance],[3,1,1,5]);
+          assert.equal(s.estimate(list.find(m=>m.format==='Ollama'&&m.workloads.includes('vision')),8192,'vision').allowance,4);
+          assert.equal(s.estimate(imageFile,8192,'chat').allowance,3);
           for(const m of list){
             for(const workload of m.workloads){
               for(const ctx of [4096,8192,16384,32768]){
                 const same=s.evaluate(16,workload,ctx,[m])[0];
                 const reverse=s.hardwareFor(m,ctx,workload);
+                if(m.contextLimit && ctx>m.contextLimit){
+                  assert(!same && !reverse);
+                  continue;
+                }
                 if(!same||same.planning!==reverse.planning)throw Error('Forward/reverse mismatch '+m.id);
               }
             }
