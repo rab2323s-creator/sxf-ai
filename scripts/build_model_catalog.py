@@ -542,6 +542,30 @@ def validate_model(model: dict, provider: str, seen_ids: set[str], seen_aliases:
     validate_service_tiers(model, label)
 
 
+def validate_standard_token_review(model, snapshot):
+    """A price-only check cannot extend an unrelated model or endpoint review."""
+    review = model["provenance"].get("standard_token_review")
+    if review is None:
+        return
+    label = model["model_id"] + ".standard_token_review"
+    require(isinstance(review, dict) and review.get("scope") == "Global"
+            and model["pricing_status"] == "official-paid" and model["pricing_basis"]["meter"] == "tokens"
+            and model["pricing_basis"]["quantity"] == 1_000_000 and not model["pricing"].get("regional"),
+            f"{label} requires a Global paid per-million token contract")
+    validate_iso_date(review.get("verified_at"), label + ".verified_at")
+    require(review["verified_at"] <= snapshot, f"{label} postdates the catalog")
+    require(valid_https(review.get("source_url", "")), f"{label} requires an official rate source")
+    tier = model["pricing"].get("tiered", {})
+    require(review.get("tier_snapshot_at") == tier.get("verified_at") and
+            (not tier or tier["verified_at"] <= review["verified_at"] and
+             any(group["scope"] == "Global" for group in tier["scopes"])),
+            f"{label} does not match the reviewed Global snapshot")
+    for key in ("min_cached_prefix", "min_cache_input"):
+        if key in review:
+            require(type(review[key]) is int and review[key] > 0 and valid_https(review.get("cache_source_url", "")),
+                    f"{label}.{key} requires a positive count and cache source")
+
+
 def build_catalog() -> dict:
     manifest = load_json(MANIFEST_PATH)
     sources = manifest.get("catalog_sources")
@@ -569,6 +593,7 @@ def build_catalog() -> dict:
             require("provider" not in source_model, f"{relative}: model entries must inherit provider from the provider file")
             model = {"provider": provider, **source_model}
             validate_model(model, provider, seen_ids, seen_aliases)
+            validate_standard_token_review(model, manifest["source_verified"])
             indexed[model["model_id"]] = model
 
     missing = [model_id for model_id in model_order if model_id not in indexed]

@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-23",
+  "source_verified": "2026-12-24",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -1735,6 +1735,13 @@
         ]
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+          "min_cache_input": 4096
+        },
         "verified_at": "2026-09-27",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -1936,6 +1943,11 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://docs.x.ai/developers/pricing"
+        },
         "verified_at": "2026-10-03",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -2043,6 +2055,11 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://docs.x.ai/developers/pricing"
+        },
         "verified_at": "2026-10-07",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -5251,6 +5268,13 @@
         ]
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching",
+          "min_cache_input": 4096
+        },
         "verified_at": "2026-10-06",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -10371,6 +10395,13 @@
         "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md"
       ],
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -10549,6 +10580,13 @@
         "https://ai.google.dev/gemini-api/docs/deprecations"
       ],
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12661,6 +12699,14 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+          "min_cached_prefix": 1024
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12775,6 +12821,14 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+          "min_cached_prefix": 1024
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -12885,6 +12939,13 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13307,6 +13368,13 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13419,6 +13487,13 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://ai.google.dev/gemini-api/docs/caching"
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13779,6 +13854,14 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+          "min_cached_prefix": 1024
+        },
         "verified_at": "2026-12-23",
         "verification_method": "manual primary-source verification",
         "evidence": {
@@ -13955,6 +14038,14 @@
         }
       },
       "provenance": {
+        "standard_token_review": {
+          "verified_at": "2026-12-24",
+          "scope": "Global",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "tier_snapshot_at": "2026-12-15",
+          "cache_source_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+          "min_cached_prefix": 1024
+        },
         "verified_at": "2026-12-15",
         "verification_method": "manual primary-source verification",
         "evidence": {
