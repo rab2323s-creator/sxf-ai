@@ -208,6 +208,7 @@
 <!-- SXF:ITEMLIST_END -->
 
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./assets/home.css" />
 </head>
 <body>
   <a class="skip-link" href="#latest">Skip to latest updates</a>
@@ -299,52 +300,72 @@
       </div>
     </section>
 
-    <section class="decision-pathways shell" id="decision-pathways" aria-labelledby="decision-pathways-title">
-      <div class="decision-pathways-heading">
-        <div>
-          <p class="eyebrow">START WITH A DECISION</p>
-          <h2 id="decision-pathways-title">Compare models. Understand costs. Evaluate evidence.</h2>
-        </div>
-        <p>Use SXF's source-backed intelligence to evaluate models, pricing, benchmarks and AI agents before choosing what fits your work.</p>
+    <div class="atlas">
+    <section class="shell" id="decision-pathways" aria-labelledby="decision-pathways-title">
+      <div class="chapter">
+        <p><span>01</span> API economics</p>
+        <a href="/models/">Model index</a>
       </div>
-      <div class="decision-pathways-grid">
+      <div class="economics">
+        <div class="estimate">
+          <h2 id="decision-pathways-title">The cost of <em>inference</em></h2>
+          <p>Estimate the cost of 10,000 requests a month at standard API rates. Set the uncached input and output tokens per request.</p>
+          <div class="workload" hidden>
+            <label class="picker">
+              <span class="sr-only">AI model</span>
+              <select id="cost-model"></select>
+            </label>
+            <label for="cost-input">Input tokens <span aria-hidden="true" id="input-amount"></span></label>
+            <input id="cost-input" type="range" min="100" max="8000" step="100" value="2000">
+            <label for="cost-output">Output tokens <span aria-hidden="true" id="output-amount"></span></label>
+            <input id="cost-output" type="range" min="100" max="4000" step="100" value="600">
+          </div>
+          <a class="action" id="calculate" href="/tools/ai-model-cost-calculator/">Open in cost calculator</a>
+        </div>
+        <figure class="orbit-chart" aria-label="Monthly cost split between input and output tokens" hidden>
+          <div class="cost-plot">
+            <svg viewBox="-350 -300 700 600" aria-hidden="true">
+              <path class="axes" d="M-350 0H350 M0-300V300"/>
+              <circle class="scale" r="100"/>
+              <g id="strands"></g>
+            </svg>
+            <div class="total" aria-live="polite" aria-atomic="true">
+              <span>Estimated cost</span>
+              <strong id="monthly-total"></strong>
+              <span>USD / month</span>
+            </div>
+            <div class="legend input-share">Input <b id="input-cost"></b></div>
+            <div class="legend output-share">Output <b id="output-cost"></b></div>
+          </div>
+          <figcaption><a id="rate-source" href="/models/pricing/">Model rates</a> <span id="rates"></span></figcaption>
+        </figure>
+      </div>
+      <nav class="pathways" aria-label="Model and research tools">
         <a class="decision-pathway-card" href="/compare/">
-          <span class="decision-pathway-index">01 / MODEL COMPARISONS</span>
-          <h3>Compare AI Models</h3>
-          <p>Compare capabilities, context limits and model trade-offs with source-linked evidence.</p>
-          <span class="decision-pathway-link">Open comparison builder <span aria-hidden="true">↗</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="7"/><circle cx="16" cy="12" r="7"/></svg>
+          Compare AI Models
         </a>
         <a class="decision-pathway-card" href="/models/pricing/">
-          <span class="decision-pathway-index">02 / API ECONOMICS</span>
-          <h3>Explore API Pricing</h3>
-          <p>Review published model pricing, understand billing differences and estimate API costs.</p>
-          <span class="decision-pathway-link">Compare model costs <span aria-hidden="true">↗</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 7 11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg>
+          Explore API Pricing
         </a>
         <a class="decision-pathway-card" href="/evaluations/">
-          <span class="decision-pathway-index">03 / BENCHMARK EVIDENCE</span>
-          <h3>Examine AI Benchmarks</h3>
-          <p>Inspect evaluation results with methodology, model versions and configurations attached.</p>
-          <span class="decision-pathway-link">Explore evaluations <span aria-hidden="true">↗</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10m6 11V3m6 18V13m6 8V7"/></svg>
+          Examine AI Benchmarks
         </a>
         <a class="decision-pathway-card" href="/research/">
-          <span class="decision-pathway-index">04 / AGENT RESEARCH</span>
-          <h3>Research AI Agents</h3>
-          <p>Explore agent reliability, memory and security research to assess real-world trade-offs.</p>
-          <span class="decision-pathway-link">Read the research <span aria-hidden="true">↗</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 7-4 8m8-8 4 8M8 18h8"/></svg>
+          Research AI Agents
         </a>
-      </div>
-      <p class="decision-pathways-note">Testing AI search answers? Read <a href="/research/google-ai-mode-vs-chatgpt-search/">SXF's original Google AI Mode vs ChatGPT Search audit</a> (14 paired questions, transparent methods). <span aria-hidden="true">·</span> Following new releases? <a href="#latest">Visit the live AI signal radar <span aria-hidden="true">↓</span></a></p>
+      </nav>
     </section>
 
     <section class="what-changed shell" aria-labelledby="what-changed-title">
-      <div class="section-heading what-changed-heading">
-        <div>
-          <p class="eyebrow">WHAT CHANGED</p>
-          <h2 id="what-changed-title">The most important verified AI changes.</h2>
-        </div>
-        <p>Changes are generated from SXF’s model ledger and linked back to the underlying primary evidence.</p>
+      <div class="ledger-heading">
+        <h2 id="what-changed-title">Verified model changes</h2>
+        <a href="/models/pricing/">Model pricing</a>
       </div>
-      <div class="change-grid">
+      <div class="ledger">
         <!-- SXF:WHAT_CHANGED_START -->
 <article class="change-card">
           <div class="change-card-top"><span>NEW MODEL</span><small>Mistral AI</small></div>
@@ -378,33 +399,26 @@
         </article>
 <!-- SXF:WHAT_CHANGED_END -->
       </div>
-      <div class="what-changed-foot">
-        <span>Primary-source verified · generated from the SXF model change ledger</span>
-        <a href="/models/pricing/">Explore model intelligence <b>↗</b></a>
-      </div>
     </section>
 
-    <section class="source-marquee" aria-label="Source coverage"><div class="marquee-track">
-      <span>OPENAI · LIVE</span><i>◆</i><span>GOOGLE AI · LIVE</span><i>◆</i><span>GOOGLE RESEARCH · LIVE</span><i>◆</i><span>HUGGING FACE · LIVE</span><i>◆</i><span>GITHUB · LIVE</span><i>◆</i><span>ANTHROPIC · LIVE</span><i>◆</i><span>META · LIVE</span><i>◆</i><span>xAI · LIVE</span><i>◆</i><span>MICROSOFT · LIVE</span><i>◆</i>
-      <span>OPENAI · LIVE</span><i>◆</i><span>GOOGLE AI · LIVE</span><i>◆</i><span>GOOGLE RESEARCH · LIVE</span><i>◆</i><span>HUGGING FACE · LIVE</span><i>◆</i><span>GITHUB · LIVE</span><i>◆</i><span>ANTHROPIC · LIVE</span><i>◆</i><span>META · LIVE</span><i>◆</i><span>xAI · LIVE</span><i>◆</i><span>MICROSOFT · LIVE</span><i>◆</i>
-    </div></section>
-
-    <section class="radar shell" id="latest">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE RADAR</p><h2>Latest AI Models, Agents &amp; Research Signals</h2></div>
-        <p>Verified primary-source updates across model releases, AI agents, benchmarks, research and developer tools.</p>
+    <section class="shell" id="latest" aria-labelledby="radar-title">
+      <div class="chapter">
+        <p><span>02</span> The radar</p>
+        <a href="/signals/">View all AI signals</a>
       </div>
-      <div class="toolbar">
+      <div class="radar-heading">
+        <h2 id="radar-title">Latest AI signals</h2>
         <div class="filters" role="group" aria-label="Filter updates">
-          <button class="filter active" data-filter="All">All</button>
-          <button class="filter" data-filter="Models">Models</button>
-          <button class="filter" data-filter="Tools">Tools</button>
-          <button class="filter" data-filter="Open Source">Open Source</button>
-          <button class="filter" data-filter="Research">Research</button>
+          <button disabled class="filter active" data-filter="All" aria-pressed="true">All</button>
+          <button disabled class="filter" data-filter="Models" aria-pressed="false">Models</button>
+          <button disabled class="filter" data-filter="Tools" aria-pressed="false">Tools</button>
+          <button disabled class="filter" data-filter="Open Source" aria-pressed="false">Open Source</button>
+          <button disabled class="filter" data-filter="Research" aria-pressed="false">Research</button>
         </div>
       </div>
-
-      <div id="featured" class="featured-wrap" aria-live="polite">
+      <p class="coverage">Model releases, AI agents, developer tools and research from primary sources.</p>
+      <div class="dispatch">
+      <div id="featured" aria-live="polite">
         <!-- SXF:FEATURED_START -->
 <a class="featured-story" href="https://sxf.si/brief/">
   <div class="featured-main">
@@ -418,7 +432,7 @@
 </a>
 <!-- SXF:FEATURED_END -->
       </div>
-      <div id="feed" class="feed-grid" aria-live="polite">
+      <div id="feed" aria-live="polite">
         <!-- SXF:FEED_START -->
 <a class="story-card" href="https://sxf.si/signals/gpt-live-1-2-video-pricing/">
   <div class="story-card-top"><span class="story-source">OpenAI</span><span class="story-time">5d ago</span></div>
@@ -457,108 +471,99 @@
 </a>
 <!-- SXF:FEED_END -->
       </div>
-      <div id="emptyState" class="empty" hidden>No matching signals found.</div>
-      <noscript><p class="empty">JavaScript is optional for reading the latest headlines. Enable it only for search and filtering.</p></noscript>
-
-      <div class="signals-archive-cta">
-        <div>
-          <span>FULL SIGNAL INDEX</span>
-          <p>Browse the complete rolling archive of AI model, agent, research, tool and open-source updates tracked by SXF.</p>
-        </div>
-        <a href="/signals/" aria-label="View all AI signals in the SXF signal index">View all AI signals <b>↗</b></a>
+      </div>
+      <div id="emptyState" class="empty" role="status" hidden>No matching signals found.</div>
+      <div class="dispatch-foot">
+        <a id="newsletter" href="/brief/">Read the daily AI brief</a>
+        <a href="/open-source/">Open-source releases</a>
       </div>
     </section>
 
-    <section class="featured-resources shell" id="agent-intelligence" aria-labelledby="essential-ai-title">
-      <div class="section-heading featured-resources-heading">
+    <section class="shell" id="agent-intelligence" aria-labelledby="essential-ai-title">
+      <div class="chapter">
+        <p><span>03</span> Research &amp; guides</p>
+        <a href="/research/case-studies/">All case studies</a>
+      </div>
+      <a class="audit" href="/research/google-ai-mode-vs-chatgpt-search/">
+        <img src="./assets/research/search-audit-cover.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
         <div>
-          <p class="eyebrow">FEATURED RESEARCH &amp; GUIDES</p>
-          <h2 id="essential-ai-title">Research &amp; Guides for Better AI Decisions</h2>
+          <p class="kicker">Original SXF research &nbsp; / &nbsp; AI search</p>
+          <h2 id="essential-ai-title">Google AI Mode <em>vs</em> ChatGPT Search</h2>
+          <p>How did a $45 workload turn into a $270 estimate? We asked both tools the same 14 questions and checked their answers against primary sources.</p>
+          <span class="action">Read the search audit</span>
         </div>
-        <p>Go deeper than model announcements with focused comparisons and source-backed research on the systems, costs and risks that matter.</p>
-      </div>
-      <div class="featured-resources-grid">
-        <a class="featured-resource-card" href="/research/ai-agent-reliability/">
-          <span class="featured-resource-meta">AGENT EVALUATION</span>
-          <h3>AI Agent Reliability</h3>
-          <p>Evaluate repeatability, failure awareness and robustness beyond a single benchmark score.</p>
-          <span class="featured-resource-link">Explore reliability research <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="featured-resource-card" href="/research/ai-agent-memory/">
-          <span class="featured-resource-meta">AGENT ARCHITECTURE</span>
-          <h3>AI Agent Memory</h3>
-          <p>Understand how agents store, retrieve and update information over longer tasks.</p>
-          <span class="featured-resource-link">Explore agent memory <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="featured-resource-card" href="/guides/ai-agent-security/">
-          <span class="featured-resource-meta">SECURITY PLAYBOOK</span>
-          <h3>AI Agent Security</h3>
-          <p>Review prompt injection, permissions, MCP risks and safer agent execution.</p>
-          <span class="featured-resource-link">Read the security guide <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="featured-resource-card" href="/guides/what-is-agentic-ai/">
-          <span class="featured-resource-meta">AGENT FOUNDATIONS</span>
-          <h3>What Is Agentic AI?</h3>
-          <p>Distinguish autonomous agents from chatbots, tools and conventional workflows.</p>
-          <span class="featured-resource-link">Explore agentic AI <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="featured-resource-card" href="/compare/gpt-6-astra-vs-sol-vs-luna/">
-          <span class="featured-resource-meta">MODEL COMPARISON</span>
-          <h3>GPT-6 Astra vs Sol vs Luna</h3>
-          <p>Compare capabilities, pricing, context limits and intended workloads across tiers.</p>
-          <span class="featured-resource-link">Read model comparison <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="featured-resource-card" href="/superintelligence/">
-          <span class="featured-resource-meta">RESEARCH REFERENCE</span>
-          <h3>Artificial Superintelligence</h3>
-          <p>Explore the distinction between AGI and ASI, hypotheses and research evidence.</p>
-          <span class="featured-resource-link">Explore the research <span aria-hidden="true">↗</span></span>
-        </a>
-      </div>
+      </a>
 
-      <nav class="featured-collections" id="layers" aria-label="Explore more SXF topic collections">
-        <span>MORE TO EXPLORE</span>
-        <a href="/models/">All AI models <span aria-hidden="true">↗</span></a>
-        <a href="/topics/ai-agents/">AI agent topics <span aria-hidden="true">↗</span></a>
-        <a href="/topics/ai-security/">AI security updates <span aria-hidden="true">↗</span></a>
-        <a href="/guides/claude-opus-5-6-sonnet-5-6/">Claude 5.6 release &amp; independent benchmark <span aria-hidden="true">↗</span></a>
-        <a href="/research/case-studies/emagi-digital-employees/">EmAGI digital employee study <span aria-hidden="true">↗</span></a>
-        <a href="/topics/">All research topics <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="library">
+        <div>
+          <h3>Research &amp; guides</h3>
+          <a class="featured-resource-card" href="/research/ai-agent-reliability/">
+            <strong>AI Agent Reliability</strong>
+            <span>Evaluate repeatability, failure awareness and robustness beyond a single benchmark score.</span>
+          </a>
+          <a class="featured-resource-card" href="/research/ai-agent-memory/">
+            <strong>AI Agent Memory</strong>
+            <span>Understand how agents store, retrieve and update information over longer tasks.</span>
+          </a>
+          <a class="featured-resource-card" href="/guides/ai-agent-security/">
+            <strong>AI Agent Security</strong>
+            <span>Review prompt injection, permissions, MCP risks and safer agent execution.</span>
+          </a>
+          <a class="featured-resource-card" href="/guides/what-is-agentic-ai/">
+            <strong>What Is Agentic AI?</strong>
+            <span>Distinguish autonomous agents from chatbots, tools and conventional workflows.</span>
+          </a>
+          <a class="featured-resource-card" href="/compare/gpt-6-astra-vs-sol-vs-luna/">
+            <strong>GPT-6 Astra vs Sol vs Luna</strong>
+            <span>Compare capabilities, pricing, context limits and intended workloads across tiers.</span>
+          </a>
+          <a class="featured-resource-card" href="/superintelligence/">
+            <strong>Artificial Superintelligence</strong>
+            <span>Explore the distinction between AGI and ASI, hypotheses and research evidence.</span>
+          </a>
+        </div>
+        <nav class="collections" id="layers" aria-label="Explore more SXF topic collections">
+          <h3>More to explore</h3>
+          <a href="/models/">All AI models <span aria-hidden="true">↗</span></a>
+          <a href="/topics/ai-agents/">AI agent topics <span aria-hidden="true">↗</span></a>
+          <a href="/topics/ai-security/">AI security updates <span aria-hidden="true">↗</span></a>
+          <a href="/guides/claude-opus-5-6-sonnet-5-6/">Claude 5.6 release &amp; independent benchmark <span aria-hidden="true">↗</span></a>
+          <a href="/research/case-studies/emagi-digital-employees/">EmAGI digital employee study <span aria-hidden="true">↗</span></a>
+          <a href="/topics/">All research topics <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
 
-      <div class="featured-resources-footer">
-        <a class="featured-brief-link" id="newsletter" href="/brief/">
-          <span class="featured-resource-meta">SXF BRIEF</span>
-          <strong>The important AI changes, without the noise.</strong>
-          <span>Read the latest brief <span aria-hidden="true">↗</span></span>
-        </a>
+    <section class="shell" id="about" aria-labelledby="about-title">
+      <div class="chapter">
+        <p><span>04</span> About SXF</p>
+        <a href="#latest" class="back">Back to signals</a>
+      </div>
+      <div class="method">
+        <h2 id="about-title">How SXF tracks <em>AI models, agents &amp; research</em></h2>
+        <div>
+          <p>We trace model releases, API pricing and benchmark results to their original publishers. Each signal links to the evidence so you can check what changed and how it was measured.</p>
+          <a class="action" href="/about/#method">Methodology &amp; editorial standards</a>
+          <a class="action" href="/about/">About SXF</a>
+        </div>
+      </div>
         <details class="featured-source-proof" id="sources">
           <summary>Primary sources behind SXF <span aria-hidden="true">+</span></summary>
           <p>Follow the original publishers behind SXF's AI model, agent and research coverage. Availability in the live feed varies by source.</p>
           <div class="featured-source-links">
-            <a href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI <span aria-hidden="true">↗</span></a>
-            <a href="https://blog.google/technology/ai/" target="_blank" rel="noopener noreferrer">Google AI <span aria-hidden="true">↗</span></a>
-            <a href="https://research.google/blog/" target="_blank" rel="noopener noreferrer">Google Research <span aria-hidden="true">↗</span></a>
-            <a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a>
-            <a href="https://github.blog/changelog/" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic <span aria-hidden="true">↗</span></a>
-            <a href="https://ai.meta.com/blog/" target="_blank" rel="noopener noreferrer">Meta <span aria-hidden="true">↗</span></a>
-            <a href="https://x.ai/news" target="_blank" rel="noopener noreferrer">xAI <span aria-hidden="true">↗</span></a>
-            <a href="https://blogs.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft <span aria-hidden="true">↗</span></a>
+            <a href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://blog.google/technology/ai/" target="_blank" rel="noopener noreferrer">Google AI · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://research.google/blog/" target="_blank" rel="noopener noreferrer">Google Research · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Hugging Face · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://github.blog/changelog/" target="_blank" rel="noopener noreferrer">GitHub · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://ai.meta.com/blog/" target="_blank" rel="noopener noreferrer">Meta · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://x.ai/news" target="_blank" rel="noopener noreferrer">xAI · LIVE <span aria-hidden="true">↗</span></a>
+            <a href="https://blogs.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft · LIVE <span aria-hidden="true">↗</span></a>
           </div>
         </details>
-      </div>
     </section>
-
-    <section class="about shell" id="about">
-      <div class="about-lead"><p class="eyebrow">WHY SXF</p><h2>How SXF Tracks AI Models, Agents &amp; Research</h2><p>SXF / AI organizes fast-moving artificial intelligence updates into a primary-source intelligence layer. It connects model releases, API pricing, capability changes, agent research, benchmarks, evaluations and safety work so readers can move from a current signal to deeper evidence without relying on recycled summaries.</p><a class="about-method-link" href="/about/#method">Read our methodology &amp; editorial standards <span>→</span></a></div>
-      <div class="principles">
-        <article><span>01</span><h3>Fast by design</h3><p>No framework bloat, no heavy media, no unnecessary dependencies.</p></article>
-        <article><span>02</span><h3>Source first</h3><p>Every signal points back to the original publisher for context and verification.</p></article>
-        <article><span>03</span><h3>Noise resistant</h3><p>A compact interface built for scanning what changed — not maximizing time on site.</p></article>
-        <article><span>04</span><h3>Transparent by default</h3><p>Read how SXF selects sources, separates signal from noise, and who develops the project on the <a href="/about/">About page</a>.</p></article>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="footer shell">
@@ -578,5 +583,7 @@
       <div class="footer-bottom"><span>© <span id="year"></span> SXF / AI</span><span>Curated AI intelligence · Built for signal.</span><span>Developed within <a href="https://vivamediacreative.com/labs/">VMC Labs</a></span></div>
     </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script src="./app.js" defer></script>
+  <script src="./assets/workload-prefill.js" defer></script>
+  <script src="./assets/home.js" defer></script>
 </body>
 </html>
