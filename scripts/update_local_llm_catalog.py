@@ -46,6 +46,13 @@ def variants(entry, items, allowed, checked):
             continue
         matches = RE_QUANT.findall(filename)
         quant = matches[-1].upper() if matches else None
+        if "files" in entry:
+            # Only reviewed files at this revision. Some publishers abbreviate the
+            # quantization in the filename (Microsoft's q4 is documented as Q4_K_M).
+            declared = entry["files"].get(filename)
+            if not declared or (quant and quant != declared):
+                continue
+            quant = declared
         if quant not in allowed:
             continue
         published.append({
@@ -63,6 +70,14 @@ def variants(entry, items, allowed, checked):
             "performance":None, "sxfUrl":entry.get("sxfUrl"),
             "extraAssets":("vision" in entry["workloads"])
         })
+    if "files" in entry:
+        if {m["filename"] for m in published} != set(entry["files"]):
+            raise ValueError("Incomplete reviewed file set")
+        for model in published:
+            model["licenseEvidence"] = "reviewed-artifact-and-model-card"
+            for key in ("origin", "modelCard", "licenseUrl", "reviewedAt", "note", "contextLimit"):
+                if key in entry:
+                    model[key] = entry[key]
     return sorted(published,key=lambda x:(x["family"],x["quantization"],x["filename"]))
 
 def build(old, config, fetch=fetch_tree, *, minimum_success=1):

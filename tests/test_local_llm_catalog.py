@@ -11,6 +11,23 @@ def main():
  old=load(ROOT/"data/local-llm-catalog.json")
  config=load(ROOT/"data/local-llm-sources.json")
  validate(old)
+ # Rebuild reviewed rows from the exact Hub file sizes, including the abbreviated Phi filename.
+ for entry in config["repositories"]:
+    if "files" not in entry:
+        continue
+    rows=[m for m in old["models"] if m.get("repository")==entry["repo"]]
+    assert len(entry["revision"])==40 and entry["revision"]!="main"
+    assert {m["filename"]:m["quantization"] for m in rows}==entry["files"]
+    assert all(m["license"] and m["reviewedAt"]<=m["checkedAt"] and
+               m["licenseUrl"].startswith("https://huggingface.co/"+entry["repo"]+"/blob/"+entry["revision"]+"/")
+               and m["origin"] and m["workloads"]==["chat"] and not m["extraAssets"] for m in rows)
+    files=[{"path":m["filename"],"size":m["sizeBytes"]} for m in rows]
+    files.append({"path":"Unreviewed-Q4_K_M.gguf","size":3000000000})
+    rebuilt=variants(entry,files,set(config["allowedQuantizations"]),rows[0]["checkedAt"])
+    assert {m["id"]:m for m in rebuilt}=={m["id"]:m for m in rows}
+    try: variants(entry,files[1:],set(config["allowedQuantizations"]),rows[0]["checkedAt"])
+    except ValueError: pass
+    else: raise AssertionError("Incomplete pinned file set accepted")
  old={"schemaVersion":2,"models":[m for m in old["models"] if m["format"]=="Ollama"]}
  assert len(old["models"])>=13
  entry={"repo":"Example/Repo","name":"Sample 8B","workloads":["chat"],"license":"unknown"}

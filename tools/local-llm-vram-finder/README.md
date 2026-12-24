@@ -15,6 +15,11 @@
 3. Fit: published size in decimal gigabytes plus heuristic buffers of 2 / 3 / 4.5 / 7 GB at 4K / 8K / 16K / 32K context. Adds 1 GB for vision tasks plus an extra 1 GB conservative warning allowance for GGUF vision variants. These constants are not measured KV cache requirements; they vary materially by architecture, runtime, quantization, batch and backend.
 4. Generation speed: no `tokens/sec` estimate or quality ranking is inferred from memory, weight count, or file size. No measurement is currently published. Add fully provenance-backed observations separately.
 
+## Reviewed GGUF additions (24 December 2026)
+- The optional `files` mapping limits a pinned repository revision to reviewed filenames and quantizations. An incomplete set keeps the prior snapshot. Before changing the pin, verify the upstream card, conversion license, download size and GGUF header. Update `reviewedAt` separately from the weekly file-size check.
+- The Llama 3.2, Mistral v0.3 and DeepSeek R1 Distill files are bartowski conversions. Microsoft publishes the Phi-3 Mini file as `q4` with Q4_K_M in the card. File types 15 and 7 correspond to Q4_K_M and Q8_0 in [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/include/llama.h). Only Phi's 4K limit falls below the largest selectable context for these additions. All four entries are text-only in this tool.
+- Compare unrounded decimal GB against the selected tier. An exact match has zero reserve. Up to 1 GB spare is near the limit. Up to 2 GB over the selected capacity stays visible for comparison. The static examples are dated editorial snapshots. Counts and source-check ranges come from the loaded catalog.
+
 ## Review
 - Verify each source actually describes the expected model family and a file the target runtime can read.
 - Review licensing and usage restrictions using the model card; the catalog's family-level license label is **not** legal confirmation of an individual repack.

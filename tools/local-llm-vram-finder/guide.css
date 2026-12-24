@@ -171,7 +171,7 @@
 .vram-page .vram-variant-list li{padding-bottom:9px;border-bottom:1px solid #26343f;overflow-wrap:anywhere}
 .vram-page .vram-variant-list span,.vram-page .vram-variant-list small{display:block;line-height:1.5}
 .vram-page .vram-variant-list small{font-size:.76rem;color:var(--v-muted);margin-top:5px}
-.vram-page .vram-variants a{color:#b7f4e9}
+.vram-page .vram-variants a{color:#b7f4e9;text-decoration:underline;text-underline-offset:3px}
 
 /* Keep the working selector close to the top of compact screens; remove decorative example only. */
 @media(max-width:650px){.vram-page .vram-hero-visual{display:none}.vram-page .vram-hero{padding:16px 0 24px;gap:0}.vram-page .vram-tool{margin-top:26px}.vram-page .vram-hero-actions{margin-top:18px}}
@@ -196,3 +196,28 @@
 .vram-page .vram-reviewed-card h4{margin:0 0 12px;color:#dcf7e9;font-size:1.1rem}
 .vram-page .vram-reviewed-card p{margin:9px 0;line-height:1.6;font-size:.86rem}
 .vram-page .vram-reviewed-card a{color:#b7f4e9;text-decoration:underline}
+
+/* Keep the longer heading and evidence readable at narrow widths. */
+.vram-page h1{font-size:clamp(2.2rem,3.8vw,3.5rem);text-wrap:balance}
+.vram-page .vram-meta a,.vram-page .vram-card-small a,.vram-page .vram-tool-note a,.vram-page main aside a,.vram-page .vram-hero-copy p a{color:var(--v-teal);text-decoration:underline;text-underline-offset:3px}
+.vram-page input:focus-visible{outline:3px solid var(--v-teal);outline-offset:4px}
+.vram-page :is(.vram-section,#main-content,#sources-title){scroll-margin-top:110px}
+.vram-page .vram-controls select{margin-top:auto}
+.vram-page .vram-results{overflow-wrap:anywhere}
+.vram-page .vram-family .vram-decision,.vram-page .vram-family .vram-evidence{margin:0}
+.vram-page .vram-family .vram-card-small{line-height:1.6}
+@media(max-width:650px){
+ .vram-page h1{font-size:clamp(1.95rem,8.6vw,2.7rem)}
+ .vram-page .vram-results-header{align-items:flex-start;flex-direction:column;gap:5px}
+ .vram-page .vram-controls select,.vram-page .vram-finder-modes select{font-size:1rem}
+}
+
+.vram-page .vram-results > :only-child{grid-column:1/-1}
+.vram-page .vram-results .vram-empty{padding:18px;border:1px solid var(--v-line);border-radius:10px;background:var(--v-bg)}
+.vram-page .vram-empty p{margin:0}
+.vram-page .vram-empty button{margin-top:12px;cursor:pointer}
+@media(min-width:981px){
+ .vram-page .vram-family:only-child{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start}
+ .vram-page .vram-family:only-child > *{grid-column:1;min-width:0}
+ .vram-page .vram-family:only-child .vram-variants{grid-column:2;grid-row:1/span 8;margin:0;padding:14px 18px;border:1px solid var(--v-line);border-radius:10px;background:var(--v-bg)}
+}
