@@ -2,6 +2,7 @@
 """Regression coverage for model Explorer HTML rendering."""
 
 from pathlib import Path
+import hashlib
 import importlib.util
 import sys
 
@@ -19,6 +20,11 @@ end = source.find("\ndef ", start + 1)
 renderer_source = source[start:] if end == -1 else source[start:end]
 assert 'price["cached_input"]' not in renderer_source, "Explorer rendering must not require cached_input"
 html = module.model_explorer_html()
+# A stale HTML digest disables every advanced filter, even with a valid index.
+checksum = hashlib.sha256((ROOT / "data/model-index.json").read_bytes()).hexdigest()
+for page in (html, (ROOT / "models/index.html").read_text(encoding="utf-8")):
+    assert f'data-index-sha256="{checksum}"' in page, "Regenerate the Model Explorer with the index"
+    assert 'href="/tools/ai-model-cost-calculator/"' in page
 assert 'data-model-id="amazon.nova-2-lite-v1:0"' in html, "Explorer rows must expose canonical model IDs"
 
 assert "Amazon Nova 2 Lite" in html, "Explorer must render Nova 2 Lite"

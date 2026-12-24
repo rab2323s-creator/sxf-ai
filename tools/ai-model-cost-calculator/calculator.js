@@ -59,6 +59,7 @@
 
   let catalog = null;
   let byId = new Map();
+  let selectableIds;
   let volumeMode = "daily";
 
   const {tokenQuote, regionalFor, endpointGroups, rateReview, reviewDue, reviewWarning, utcToday} = window.SXFPricing;
@@ -78,6 +79,8 @@
         review.tier_snapshot_at !== model.pricing.tiered?.verified_at) return null;
     return review;
   };
+
+  const isTokenCalculatorModel = model => selectableIds.has(model?.model_id);
 
   const exclusion = model => {
     if (!model) return "This model ID is absent from the pricing catalog.";
@@ -99,9 +102,8 @@
       if (!priceReview(model) || tier.basis !== "input_tokens_per_request" ||
           !tier.scopes.some(group => group.scope === "Global" && group.tiers.length))
         return "No reviewed Global tier for this calculator. Check Model Pricing.";
-      return "";
+      return "Unsupported Global tier.";
     }
-    if (model.calculator_eligible && model.pricing.standard?.length) return "";
     if (model.limited_access) return "Restricted access. No supported Standard quote.";
     if (regionalFor(model)) return "Requires endpoint and region selection in Model Pricing.";
     if (model.media_billing || model.capabilities.some(c => /generation|speech|transcription|tts/.test(c)))
@@ -110,26 +112,70 @@
     return "Missing supported Standard input and output rates.";
   };
 
-  const isTokenCalculatorModel = model => !exclusion(model);
+  // Provider documents checked on this date describe current caching, not a historical schedule.
+  const cacheChecked = "2026-12-24";
+  const cacheSources = {
+    OpenAI: "https://developers.openai.com/api/docs/guides/prompt-caching",
+    Anthropic: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    Google: "https://ai.google.dev/gemini-api/docs/caching",
+    "Mistral AI": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+    "Alibaba Cloud": "https://www.alibabacloud.com/help/en/model-studio/context-cache",
+    xAI: "https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing"
+  };
+  const claudeMinimum = {
+    "claude-haiku-4-5-20251001": 4096, "claude-sonnet-5": 1024,
+    "claude-opus-5-5": 512, "claude-opus-5-6": 512,
+    "claude-sonnet-5-5": 512, "claude-sonnet-5-6": 512,
+    "claude-fable-5-1": 512, "claude-mythos-5-1": 512
+  };
+
+  function cacheTerms(model, date, review) {
+    const {tiered, regional} = model.pricing;
+    const current = date === cacheChecked || date === utcToday();
+    // An observed snapshot can establish a minimum on its own observation day.
+    if (tiered && (current || date === tiered.verified_at)) {
+      const prefixMinimum = current ? review?.min_cached_prefix : null;
+      return {minimum: tiered.cache_min_input_tokens || prefixMinimum,
+        prefix: tiered.cache_min_basis === "charged_prefix" || Boolean(prefixMinimum)};
+    }
+    if (regional && (current || date === regional.observed_at))
+      return {minimum: regional.cache_min_input_tokens};
+    if (!current) return {};
+    if (model.provider === "OpenAI" && /^gpt-(?:5\.6|6(?:\.1)?)-(?:astra|sol|luna|terra)$/.test(model.model_id))
+      return {minimum: 1024, prefix: true};
+    if (model.provider === "Anthropic") return {minimum: claudeMinimum[model.model_id], prefix: true};
+    if (model.provider === "Mistral AI") return {minimum: 64, block: 64};
+    return {minimum: review?.min_cache_input || model.pricing.cache_min_input_tokens};
+  }
+
+  function cacheAssumption(terms) {
+    if (!terms.minimum) return "No cache minimum verified for this model and date. Assumes the provider billed the entered reads.";
+    const requirement = terms.prefix ? "a matching prefix of at least " : "a prompt of at least ";
+    return "Assumes a cache hit with " + requirement + compactNumber(terms.minimum) +
+      " tokens. Billed reads alone cannot confirm a match.";
+  }
 
   const estimate = (model, date, input, cached, output) => {
-    const reason = exclusion(model);
-    if (reason) return invalid(reason);
+    if (!isTokenCalculatorModel(model)) return invalid(exclusion(model));
     const review = priceReview(model);
     const tier = model.pricing.tiered;
     const regional = regionalFor(model);
     const options = {date, input, cached, output};
-    if (cached && cached < review?.min_cached_prefix)
-      return invalid("Cache reads require a prefix of at least " + compactNumber(review.min_cached_prefix) + " tokens.");
-    if (cached && input + cached < review?.min_cache_input)
-      return invalid("Caching requires at least " + compactNumber(review.min_cache_input) + " total input tokens.");
     if (tier) {
+      if (!review) return invalid("No matching review for this Global tier.");
       if (![tier.verified_at, review.verified_at, utcToday()].includes(date))
         return invalid("Global snapshot only. Choose " + tier.verified_at + ", " + review.verified_at + " or today (UTC).");
       options.scope = "Global";
       // Replay the same terms on the day they were rechecked, never as a date range.
-      if (date === review.verified_at && date !== utcToday()) {
-        model = {...model, pricing: {...model.pricing, tiered: {...tier, verified_at: date}}};
+      const replay = date === review.verified_at && date !== utcToday();
+      // This form knows the total prompt and billed reads, not the length of the
+      // reusable prefix. Other quote consumers may explicitly supply a prefix.
+      const readsOnly = cached > 0 && tier.cache_min_basis === "charged_prefix";
+      if (replay || readsOnly) {
+        const terms = {...tier};
+        if (replay) terms.verified_at = date;
+        if (readsOnly) terms.cache_min_basis = "total_input";
+        model = {...model, pricing: {...model.pricing, tiered: terms}};
       }
     } else if (regional) {
       const endpoint = endpointGroups(model, date).find(group => group.scope === regional.legacy_standard?.scope);
@@ -143,12 +189,23 @@
         .map(dimension => rateReview(model, dimension, date)).find(Boolean);
       return withheld ? {ok: false, message: withheld.note || quote.message, sourceUrl: withheld.source_url} : quote;
     }
+    if (cached) {
+      const terms = cacheTerms(model, date, review);
+      if (input + cached < terms.minimum)
+        return invalid("Total input is too short for caching. At least " + compactNumber(terms.minimum) +
+          (terms.prefix ? " tokens must share a prefix." : " input tokens are required."));
+      if (terms.block && cached % terms.block)
+        return invalid("Mistral reports cache reads in blocks of " + terms.block + " tokens.");
+      quote.cacheNote = cacheAssumption(terms);
+    }
     if (tier) quote.label = quote.label.replace("Global (Global Standard API)", "Global Standard");
     if (review && date >= review.verified_at && review.verified_at >= quote.checked) {
       quote.checked = review.verified_at;
       quote.sourceUrl = review.source_url;
       quote.reviewRequired = reviewDue(model, utcToday(), quote.checked);
     }
+    if (review && date < review.verified_at && quote.checked < review.verified_at)
+      quote.laterReview = review.verified_at;
     return quote;
   };
 
@@ -253,6 +310,9 @@
     comparisonSecondaryProvider.textContent = secondaryModel?.provider || "Provider";
     comparisonSecondaryName.textContent = secondaryModel?.model || "Model";
     comparisonSecondaryCost.textContent = money(secondaryEstimate?.total);
+    document.getElementById("secondaryQuoteNote").textContent = secondaryEstimate.ok
+      ? ["per request", "Rate check " + secondaryEstimate.checked, secondaryEstimate.cacheNote].filter(Boolean).join(" · ")
+      : "Unavailable";
 
     const blocked = [[primaryModel, primaryEstimate], [secondaryModel, secondaryEstimate]]
       .map(([model, quote]) => !quote.ok ? model.model + " — " + quote.message :
@@ -294,19 +354,31 @@
 
   const renderAllModels = (date, input, cached, output, monthlyRequests) => {
     if (!catalog || !allModelsRows) return;
-    const rows = catalog.models.map(model => {
+    const rows = [];
+    const providers = new Set();
+    let count = 0;
+    for (const model of catalog.models) {
+      if (allModelsPanel.hidden && !isTokenCalculatorModel(model)) continue;
       const quote = estimate(model, date, input, cached, output);
-      return {
-        model, result: quote.ok ? quote : null, eligible: quote.ok && !quote.reviewRequired && !model.limited_access,
+      const eligible = quote.ok && !quote.reviewRequired && !model.limited_access;
+      if (eligible) {
+        count++;
+        providers.add(model.provider);
+      }
+      if (allModelsPanel.hidden) continue;
+      rows.push({
+        model, eligible, result: quote.ok ? quote : null,
         status: !quote.ok ? quote.message : [
           model.limited_access && "Provider approval required",
           quote.reviewRequired && reviewWarning,
           quote.snapshot ? quote.label : quote.long ? "Long-context rate" : "Standard",
-          "Verified " + quote.checked
+          "Rate check " + quote.checked, quote.cacheNote
         ].filter(Boolean).join(" · ")
-      };
-    });
-
+      });
+    }
+    document.getElementById("compatibleCount").textContent =
+      count + " comparable models · " + providers.size + " providers for this workload";
+    if (allModelsPanel.hidden) return;
     rows.sort((a, b) => {
       if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
       if (!a.eligible) return a.model.model.localeCompare(b.model.model);
@@ -314,11 +386,6 @@
     });
 
     const fragment = document.createDocumentFragment();
-    const comparable = rows.filter(row => row.eligible);
-    const count = comparable.length;
-    const providers = new Set(comparable.map(row => row.model.provider)).size;
-    document.getElementById("compatibleCount").textContent =
-      count + " comparable models · " + providers + " providers for this workload";
     document.getElementById("comparisonCount").textContent =
       count + " comparable · " + (rows.length - count) + " excluded";
     const filter = document.getElementById("comparisonFilter").value;
@@ -357,7 +424,7 @@
     }
     allModelsRows.replaceChildren(fragment);
 
-    const cheapest = comparable[0];
+    const cheapest = count ? rows[0] : null;
     if (cheapest) {
       lowestCostModel.textContent = cheapest.model.model;
       lowestCostValue.textContent = money(cheapest.result.total) + " / request · " + money(cheapest.result.total * monthlyRequests) + " at this monthly volume";
@@ -381,18 +448,26 @@
     const result = error ? invalid(error) : estimate(model, date, input, cached, output);
     const review = priceReview(model);
     const tier = model?.pricing.tiered;
-    const checked = result.checked || review?.verified_at || tier?.verified_at || model?.provenance?.verified_at;
-    const source = result.sourceUrl || review?.source_url || tier?.source_url || model?.provenance?.evidence?.pricing;
+    const applicableReview = review && date >= review.verified_at ? review : null;
+    const checked = result.checked || applicableReview?.verified_at || tier?.verified_at || model?.provenance?.verified_at;
+    const source = result.sourceUrl || applicableReview?.source_url || tier?.source_url || model?.provenance?.evidence?.pricing;
     resultModelName.textContent = model?.model || modelSelect.value;
     officialPricingLink.hidden = !source;
     officialPricingLink.href = source || "/models/pricing/";
+    const cacheLink = document.getElementById("cacheSource");
+    const cacheUrl = review?.cache_source_url || cacheSources[model?.provider];
+    cacheLink.hidden = !cached || !cacheUrl;
+    if (cacheUrl) cacheLink.href = cacheUrl;
     const due = result.reviewRequired;
     const status = !result.ok ? "No quote" : due ? "Provisional · review due" :
       model.limited_access ? "Approval required" : "Within review window";
     document.getElementById("priceStatus").textContent =
-      status + (checked ? " · " + (result.ok ? "Price verified " : "Last check ") + checked : "");
+      status + (checked ? " · " + (result.ok ? "Rate check " : "Record checked ") + checked : "") +
+      (result.laterReview ? ". The " + result.laterReview + " review did not verify this earlier billing date." : "");
     const mobile = document.getElementById("mobileEstimate");
-    mobile.textContent = !result.ok ? result.message : money(result.total) + " / request · " + status;
+    mobile.textContent = result.ok ? money(result.total) + " / request" : "No estimate";
+    document.getElementById("mobileStatus").textContent = result.ok
+      ? status + (cached ? " · Assumes billed cache hits" : "") : result.message;
     for (const [node, cost] of [[perRequestNode, result.total], [perDayNode, result.total * usage.daily],
       [perMonthNode, result.total * usage.monthly], [perThousandNode, result.total * 1000],
       [inputCostNode, result.inputCost], [cachedCostNode, result.cachedCost], [outputCostNode, result.outputCost]]) {
@@ -416,6 +491,7 @@
           : "Cache read " + format(cachedRate), "Output " + format(rates.output)
       ].join(" · ");
       if (result.reviewRequired) warnings.push(reviewWarning);
+      if (result.cacheNote) warnings.push(result.cacheNote);
       if (result.long) warnings.push("Long-context rates apply to the entire request. Input threshold " +
         compactNumber(longRule.threshold_input_tokens) + " tokens, including cache reads.");
       if (model.limited_access) warnings.push("Provider approval required. Excluded from rankings.");
@@ -425,7 +501,7 @@
     warningNode.textContent = warnings.join(" ");
     if (error || !model) {
       comparisonPanel.hidden = true;
-      allModelsRows.replaceChildren();
+      if (allModelsRows.childElementCount) allModelsRows.replaceChildren();
       lowestCostModel.textContent = "No estimate";
       lowestCostValue.textContent = result.message;
       document.getElementById("comparisonCount").textContent = "";
@@ -503,10 +579,11 @@
     compareAllToggle.setAttribute("aria-expanded", String(willOpen));
     compareAllToggle.querySelector("span").textContent = willOpen ? "↑" : "↓";
     if (willOpen) render();
+    else allModelsRows.replaceChildren();
   });
 
   statusNode.textContent = "Loading pricing…";
-  fetch("/data/model-pricing.json", {cache: "no-store"})
+  fetch("/data/model-pricing.json", {cache: "no-cache"})
     .then(response => {
       if (!response.ok) throw new Error("Could not load model pricing catalog");
       return response.json();
@@ -514,6 +591,7 @@
     .then(data => {
       if (!Array.isArray(data.models) || data.models.length === 0) throw new Error("Pricing catalog is empty");
       if (data.currency !== "USD") throw new Error("Unsupported currency");
+      selectableIds = new Set(data.calculator_policy?.model_cost_selectable_ids);
       catalog = data;
       byId = new Map(data.models.map(model => [model.model_id, model]));
       if (!data.models.some(isTokenCalculatorModel)) throw new Error("Missing supported models");

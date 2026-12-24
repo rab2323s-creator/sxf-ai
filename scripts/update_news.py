@@ -4135,6 +4135,7 @@ def model_explorer_html():
         <div class="model-verification-badge"><span>CATALOG SNAPSHOT</span><strong>{escape(verified)}</strong><small>{len(models)} models · {len(providers)} providers</small></div>
       </div>
       <p class="model-review-summary">PRIMARY-SOURCE VERIFIED · Each row shows its own verification date. <span id="modelReviewSummary" role="status"></span></p>
+      <p class="model-calculator-scope">“Calculator eligible” shows models you can select in the <a href="/tools/ai-model-cost-calculator/">AI Model Cost Calculator</a>. Check the billing date, region, access and workload before comparing quotes.</p>
       <div class="model-explorer-toolbar">
         <label class="model-search"><span class="sr-only">Search model database</span><input id="modelExplorerSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
         <div class="model-provider-filters" aria-label="Filter models by provider">{"".join(provider_buttons)}</div>

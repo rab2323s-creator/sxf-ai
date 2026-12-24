@@ -620,7 +620,7 @@
         access === "all" ||
         (access === "paid-api" && model?.access?.official_api === true && model?.pricing_status === "official-paid") ||
         (access === "free-api" && model?.access?.official_api === true && model?.pricing_status === "free-preview") ||
-        (access === "calculator" && model?.calculator_eligible === true) ||
+        (access === "calculator" && model?.calculator_selectable === true) ||
         (access === "open-weight" && model?.access?.open_weight === true) ||
         (access === "self-hostable" && model?.access?.self_hostable === true);
       const lifecycleMatch = lifecycle === "all" || model?.lifecycle?.status === lifecycle;
@@ -881,7 +881,7 @@
       if (byId.size !== rows.length || rows.some(row => {
         const model = byId.get(row.dataset.modelId);
         return !model || model.provider !== row.dataset.provider || !Array.isArray(model.capabilities) ||
-          !model.access || !model.pricing_basis || !model.lifecycle || !Number.isFinite(verificationAge(model)) ||
+          typeof model.calculator_selectable !== "boolean" || !model.access || !model.pricing_basis || !model.lifecycle || !Number.isFinite(verificationAge(model)) ||
           model.sxf_url !== row.querySelector("th a")?.getAttribute("href");
       })) throw new Error("Missing model metadata");
       modelByRow = new Map(rows.map(row => [row, byId.get(row.dataset.modelId)]));

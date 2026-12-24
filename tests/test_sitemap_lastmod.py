@@ -98,6 +98,17 @@ def main():
         assert f"<lastmod>{current_utc_day}</lastmod>" in sitemap.read_text().splitlines()[-2]
         validate_sitemap_state(sitemap, BASE)
 
+        calculator = root / "tools/ai-model-cost-calculator/index.html"
+        calculator.parent.mkdir(parents=True)
+        calculator.write_text(page("API token estimate"))
+        def policy_hashes(ids):
+            dataset.write_text(json.dumps({"calculator_policy": {"model_cost_selectable_ids": ids}}))
+            return [content_fingerprint(root, url, BASE) for url in (NEXT, BASE + "/tools/ai-model-cost-calculator/")]
+        pricing_before, calculator_before = policy_hashes(["a"])
+        pricing_after, calculator_after = policy_hashes(["a", "b"])
+        assert pricing_before == pricing_after and calculator_before != calculator_after
+        refresh_existing_sitemap(sitemap, BASE)
+
         # Detect unrefreshed content and refuse to silently claim timestamps are accurate.
         target.write_text(page("New facts after sitemap regeneration"), encoding="utf-8")
         try:
