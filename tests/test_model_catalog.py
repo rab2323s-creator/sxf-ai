@@ -192,3 +192,15 @@ for mid in ("claude-haiku-5-5", "gemini-3.1-pro-preview"):
 for slug in ["claude-haiku-5-5-vs-claude-sonnet-5-5","gemini-3-1-pro-preview-vs-gemini-3-8-flash","nano-banana-2-vs-nano-banana-2-1","gemini-3-8-live-extended-thinking-vs-gemini-3-8-live","stable-image-ultra-vs-flux-2-pro"]:
     page=ROOT / "compare" / slug / "index.html"
     assert page.is_file() and f"https://sxf.si/compare/{slug}/" in page.read_text(encoding="utf-8")
+
+# A price review cannot authorize other regions, dates or cache minima.
+sol = next(m for m in catalog["models"] if m["model_id"] == "gpt-6.2-sol")
+sol_review = catalog["provenance"]["standard_token_reviews"][sol["model_id"]]
+for changes in ({"scope": "US"}, {"tier_snapshot_at": "2026-01-01"},
+                {"verified_at": "2099-01-01"}, {"min_cached_prefix": 0},
+                {"source_url": ""}, {"cache_source_url": ""}):
+    try:
+        module.validate_standard_token_review(sol, {**sol_review, **changes}, catalog["source_verified"])
+    except module.CatalogError:
+        continue
+    raise AssertionError(f"Accepted invalid Standard token review: {changes}")

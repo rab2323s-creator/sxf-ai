@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>AI Model Cost Calculator — GPT, Claude &amp; Gemini API Pricing | SXF / AI</title>
-  <meta name="description" content="Calculate and compare AI API token costs for GPT, Claude and Gemini models. Estimate per-request, daily and 30-day spend using source-verified Standard API pricing." />
+  <meta name="description" content="Calculate AI API costs for GPT, Claude and Gemini. Compare input, cached and output token costs per request and per month, with rate sources and review status." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#07090d" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SXF / AI" />
   <meta property="og:title" content="AI Model Cost Calculator — GPT, Claude &amp; Gemini API Pricing | SXF / AI" />
-  <meta property="og:description" content="Estimate GPT, Claude and Gemini API token costs per request, per day and per 30 days using source-verified Standard API pricing." />
+  <meta property="og:description" content="Calculate AI API costs for GPT, Claude and Gemini. Compare input, cached and output token costs per request and per month, with rate sources and review status." />
   <meta property="og:url" content="https://sxf.si/tools/ai-model-cost-calculator/" />
   <meta property="og:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="SXF / AI — The AI Signals Hub" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Model Cost Calculator — GPT, Claude &amp; Gemini API Pricing | SXF / AI" />
-  <meta name="twitter:description" content="Estimate GPT, Claude and Gemini API costs using source-verified Standard token pricing." />
+  <meta name="twitter:description" content="Calculate AI API costs for GPT, Claude and Gemini. Compare input, cached and output token costs per request and per month, with rate sources and review status." />
   <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
   <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
 
@@ -41,7 +41,7 @@
         "applicationCategory":"DeveloperApplication",
         "operatingSystem":"Any",
         "browserRequirements":"Requires JavaScript",
-        "description":"Calculate and compare direct text-token API costs for selected GPT, Claude and Gemini models using source-verified Standard API pricing.",
+        "description":"Calculate AI API costs for GPT, Claude and Gemini. Compare input, cached and output token costs per request and per month, with rate sources and review status.",
         "isAccessibleForFree":true,
         "inLanguage":"en"
       },
@@ -51,7 +51,7 @@
         "url":"https://sxf.si/tools/ai-model-cost-calculator/",
         "name":"AI Model Cost Calculator — GPT, Claude & Gemini API Pricing",
         "description":"Calculate and compare AI API token costs per request, per day and per 30 days.",
-        "dateModified":"2026-09-27",
+        "dateModified":"2026-12-24",
         "isPartOf":{"@id":"https://sxf.si/#website"},
         "mainEntity":{"@id":"https://sxf.si/tools/ai-model-cost-calculator/#app"},
         "inLanguage":"en"
@@ -67,11 +67,12 @@
       {
         "@type":"FAQPage",
         "mainEntity":[
-          {"@type":"Question","name":"How does the AI model cost calculator work?","acceptedAnswer":{"@type":"Answer","text":"Choose a model and enter uncached input, cached input and output tokens. SXF applies the stored Standard API token rates for the selected billing date and calculates direct token cost per request, per day and for a 30-day period."}},
-          {"@type":"Question","name":"Can I compare GPT, Claude and Gemini API costs?","acceptedAnswer":{"@type":"Answer","text":"Yes. The optional comparison model uses the same workload and billing date so the two direct token-cost estimates are comparable on the same assumptions."}},
-          {"@type":"Question","name":"Does the calculator include cached input pricing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cached input is calculated separately when the selected model has a cached-input rate in the SXF pricing catalog."}},
-          {"@type":"Question","name":"Does the calculator include tools, search, grounding or storage fees?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator estimates direct text-token charges only. Tool calls, grounding, search, code execution, cache storage, regional uplifts, non-Standard tiers and negotiated discounts are excluded unless represented as token rates in the catalog."}},
-          {"@type":"Question","name":"How are long-context pricing rules handled?","acceptedAnswer":{"@type":"Answer","text":"When the SXF pricing catalog stores a long-context rule for a model, the calculator checks total input tokens and automatically applies the stored multiplier when the threshold is exceeded."}}
+          {"@type":"Question","name":"How does the AI model cost calculator work?","acceptedAnswer":{"@type":"Answer","text":"Enter uncached input, cache reads and output tokens for one request. The calculator applies the stored Standard rates for your billing date, then scales the result by request volume."}},
+          {"@type":"Question","name":"Can I compare GPT, Claude and Gemini API costs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both models use the same workload and UTC billing date. The calculator withholds the cost difference if either quote is provisional, restricted or incompatible."}},
+          {"@type":"Question","name":"Does the calculator include cached input pricing?","acceptedAnswer":{"@type":"Answer","text":"Yes, when a read rate is documented for the selected tier and date. Count only billed cache hits. For Gemini 4, estimates assume implicit caching and default synchronous output limits."}},
+          {"@type":"Question","name":"What does the 30-day estimate mean?","acceptedAnswer":{"@type":"Answer","text":"Daily requests are multiplied by 30. Monthly mode uses the exact monthly request count and divides it by 30 for a daily average. Both use a single billing date throughout."}},
+          {"@type":"Question","name":"Does it include tools, search, grounding or storage fees?","acceptedAnswer":{"@type":"Answer","text":"No. The estimate excludes tools, search, grounding, code execution, cache writes, storage, taxes, regional uplifts, negotiated discounts and non-Standard tiers."}},
+          {"@type":"Question","name":"How are long-context pricing rules handled?","acceptedAnswer":{"@type":"Answer","text":"The calculator adds cached and uncached input before selecting the stored tier or multiplier. If no tier covers that request, no estimate is shown."}}
         ]
       }
     ]
@@ -79,7 +80,7 @@
   </script>
 
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/tools/ai-model-cost-calculator/calculator.css" />
+  <link rel="stylesheet" href="/tools/ai-model-cost-calculator/calculator.css?v=20261224" />
 </head>
 <body class="cost-calculator-page">
   <a class="skip-link" href="#calculator">Skip to calculator</a>
@@ -95,26 +96,27 @@
       <nav class="calculator-breadcrumbs" aria-label="Breadcrumb"><a href="/">SXF</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>AI Model Cost Calculator</span></nav>
 
       <div class="calculator-title">
-        <p class="hero-kicker"><span class="pulse-dot"></span> SOURCE-VERIFIED AI API PRICING</p>
+        <p class="hero-kicker"><span class="pulse-dot"></span> STANDARD API PRICING · USD</p>
         <h1>AI Model Cost Calculator</h1>
-        <p>Calculate GPT, Claude and Gemini API token costs using the same source-verified pricing catalog that powers SXF Model Pricing.</p>
+        <p>Estimate GPT, Claude and Gemini API costs per request and per month. Compare the same token counts across models and check the source behind each rate.</p>
       </div>
 
       <section id="calculator" class="calculator-shell" aria-labelledby="calculator-heading">
         <div class="calculator-input-panel">
           <div class="panel-heading">
-            <div><p class="panel-kicker">WORKLOAD</p><h2 id="calculator-heading">Build your estimate.</h2></div>
-            <span id="catalogStatus" class="catalog-status">Loading pricing…</span>
+            <div><p class="panel-kicker">WORKLOAD</p><h2 id="calculator-heading">API token costs</h2></div>
+            <span id="catalogStatus" class="catalog-status">JavaScript required</span>
           </div>
 
           <div class="calculator-form">
+            <noscript>Interactive estimates require JavaScript. See the <a href="#examples">worked examples</a> or <a href="/models/pricing/">browse pricing</a>.</noscript>
             <div class="field-grid field-grid-models">
               <label class="calc-field"><span>Model</span><select id="costModel" aria-label="AI model"></select></label>
               <label class="calc-field"><span>Compare with <small>optional</small></span><select id="compareModel" aria-label="Comparison model"><option value="">No comparison</option></select></label>
             </div>
 
             <div class="field-grid">
-              <label class="calc-field"><span>Billing date</span><input id="billingDate" type="date" /></label>
+              <label class="calc-field"><span>Billing date</span><input id="billingDate" type="date" required aria-describedby="rateProfile" /></label>
               <div class="volume-control">
                 <div class="volume-mode">
                   <span>Request volume</span>
@@ -123,17 +125,18 @@
                     <button id="volumeMonthly" type="button" aria-pressed="false">Monthly</button>
                   </div>
                 </div>
-                <label id="dailyVolumeField" class="calc-field"><span>Requests per day</span><input id="requestsPerDay" type="number" min="0" max="1000000000" step="1" value="1000" inputmode="numeric" /></label>
-                <label id="monthlyVolumeField" class="calc-field" hidden><span>Requests per month</span><input id="requestsPerMonth" type="number" min="0" max="30000000000" step="1" value="30000" inputmode="numeric" /></label>
+                <label id="dailyVolumeField" class="calc-field"><span>Requests per day</span><input id="requestsPerDay" type="number" required aria-describedby="rateProfile" min="1" max="1000000000" step="1" value="1000" inputmode="numeric" /></label>
+                <label id="monthlyVolumeField" class="calc-field" hidden><span>Requests per month</span><input id="requestsPerMonth" type="number" required aria-describedby="rateProfile" min="1" max="30000000000" step="1" value="30000" inputmode="numeric" /></label>
               </div>
             </div>
 
             <div class="token-inputs">
-              <label class="calc-field"><span>Uncached input tokens</span><input id="inputTokens" type="number" min="0" max="10000000000" step="1000" value="100000" inputmode="numeric" /></label>
-              <label class="calc-field"><span>Cached input tokens</span><input id="cachedTokens" type="number" min="0" max="10000000000" step="1000" value="0" inputmode="numeric" /></label>
-              <label class="calc-field"><span>Output tokens</span><input id="outputTokens" type="number" min="0" max="10000000000" step="1000" value="10000" inputmode="numeric" /></label>
+              <label class="calc-field"><span>Uncached input tokens</span><input id="inputTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="100000" inputmode="numeric" /></label>
+              <label class="calc-field"><span>Cached input tokens</span><input id="cachedTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="0" inputmode="numeric" /></label>
+              <label class="calc-field"><span>Output tokens</span><input id="outputTokens" type="number" required aria-describedby="rateProfile" min="0" max="10000000000" step="1" value="10000" inputmode="numeric" /></label>
             </div>
 
+            <a class="mobile-quote" href="#estimate"><span id="mobileEstimate">View estimate</span><span aria-hidden="true">↓</span></a>
             <div class="workload-presets" aria-label="Realistic workload presets">
               <div class="workload-preset-head"><span>Workload presets</span><small>Illustrative starting points — every assumption stays editable.</small></div>
               <div class="workload-row">
@@ -156,16 +159,17 @@
               <button type="button" class="preset" data-token-preset data-input="500000" data-cached="0" data-output="50000">Long context</button>
             </div>
 
-            <p class="calculator-note">Direct text-token charges only. Non-Standard service tiers, tools, grounding, search, code execution, storage, regional uplifts and negotiated pricing are excluded.</p>
+            <p class="calculator-note">Standard text tokens only. Enter billed cache reads separately from uncached input. Include billed reasoning in output. Cache writes, tools, grounding, search, code execution, storage, taxes, regional uplifts, negotiated rates and non-Standard tiers are excluded.</p>
           </div>
         </div>
 
-        <div class="calculator-result-panel" aria-live="polite">
+        <div class="calculator-result-panel" id="estimate" tabindex="-1" aria-live="polite">
           <div class="result-topline">
             <div><p class="panel-kicker">ESTIMATED COST</p><h2 id="resultModelName">Standard API</h2></div>
-            <a id="officialPricingLink" href="/models/pricing/">Pricing source ↗</a>
+            <a id="officialPricingLink" hidden href="/models/pricing/" target="_blank" rel="noopener noreferrer">Official pricing</a>
           </div>
 
+          <p id="priceStatus" class="price-status"></p>
           <div class="primary-result"><span>PER REQUEST</span><strong id="costPerRequest">—</strong><small id="requestShape">—</small></div>
 
           <div class="scale-results">
@@ -180,11 +184,12 @@
             <div><span>Output</span><strong id="outputCost">—</strong></div>
           </div>
 
-          <div id="rateProfile" class="rate-profile">Loading pricing dataset…</div>
-          <div id="calculatorWarning" role="status" class="calculator-warning" hidden></div>
+          <div id="rateProfile" class="rate-profile">Enable JavaScript for live estimates.</div>
+          <p class="rounding-note">USD rounded to at most 8 decimals. Totals use unrounded charges. Monthly volume is spread over 30 days.</p>
+          <div id="calculatorWarning" class="calculator-warning" hidden></div>
           <div class="compare-all-action">
             <button id="compareAllToggle" type="button" aria-expanded="false" aria-controls="allModelsPanel">Compare all models <span>↓</span></button>
-            <small>Same workload and billing date · direct token cost only.</small>
+            <small id="compatibleCount"></small>
           </div>
         </div>
       </section>
@@ -211,7 +216,16 @@
           <strong id="lowestCostModel">—</strong>
           <small id="lowestCostValue">—</small>
         </div>
-        <div class="all-models-table-wrap">
+        <div class="comparison-controls">
+          <label for="comparisonFilter">Show</label>
+          <select id="comparisonFilter">
+            <option value="all">All models · comparable first</option>
+            <option value="eligible">Comparable only</option>
+            <option value="excluded">Exclusions and reasons</option>
+          </select>
+          <span id="comparisonCount" role="status"></span>
+        </div>
+        <div class="all-models-table-wrap" tabindex="0" role="region" aria-label="Model cost table">
           <table class="all-models-table">
             <caption class="sr-only">Estimated cost of the same workload across all cataloged models</caption>
             <thead><tr><th>Model</th><th>Provider</th><th>Per request</th><th id="allModelsVolumeHeading">30-day cost</th><th>Status</th></tr></thead>
@@ -221,24 +235,37 @@
       </section>
 
       <div class="calculator-trust-strip" aria-label="Calculator data notes">
-        <div><span>CATALOG</span><strong id="modelCount">—</strong><small>tracked models</small></div>
-        <div><span>PROVIDERS</span><strong id="providerCount">—</strong><small>OpenAI · Anthropic · Google</small></div>
+        <div><span>CALCULATOR</span><strong id="modelCount">—</strong><small>selectable models</small></div>
+        <div><span>PROVIDERS</span><strong id="providerCount">—</strong><small>represented in selector</small></div>
         <div><span>PRICING</span><strong>Standard API</strong><small>USD / 1M tokens</small></div>
-        <div><span>SNAPSHOT</span><strong id="verifiedDate">—</strong><small>primary-source catalog</small></div>
+        <div><span>CATALOG SNAPSHOT</span><strong id="verifiedDate">—</strong><small>individual checks vary</small></div>
       </div>
     </section>
 
     <section class="calculator-content shell">
       <div class="content-heading">
-        <div><p class="eyebrow">HOW IT WORKS</p><h2>One workload. Comparable token economics.</h2></div>
-        <p>The calculator keeps the assumptions visible so GPT, Claude and Gemini estimates use the same token counts, request volume and billing date.</p>
+        <div><p class="eyebrow">HOW IT WORKS</p><h2>How to calculate AI API costs</h2></div>
+        <p>Multiply each token count by its rate per million and divide by 1,000,000. Add the three charges, then multiply by request volume.</p>
       </div>
       <div class="explain-grid">
-        <article><span>01</span><h3>Choose a model</h3><p>Select a cataloged model from OpenAI, Anthropic or Google. The calculator loads its verified Standard API pricing periods and limits.</p></article>
+        <article><span>01</span><h3>Choose a model</h3><p>Check the price date and official source. The selector includes provisional and restricted models. Only confirmed, unrestricted quotes enter the ranking.</p></article>
         <article><span>02</span><h3>Enter token usage</h3><p>Separate uncached input, cached input and output tokens. Cached input is not blended into ordinary input pricing.</p></article>
-        <article><span>03</span><h3>Scale the request</h3><p>Use requests per day to see per-request, daily, 30-day and 1,000-request estimates from the same workload.</p></article>
-        <article><span>04</span><h3>Apply pricing rules</h3><p>Dated pricing periods and stored long-context multipliers are applied automatically when the catalog defines them.</p></article>
+        <article><span>03</span><h3>Scale the request</h3><p>Enter daily or monthly requests. Switching to daily volume rounds to the nearest whole request, with a minimum of one.</p></article>
+        <article><span>04</span><h3>Apply pricing rules</h3><p>Dated rates use the selected UTC day. Global tier snapshots support the recorded dates and today only. Today’s quote uses the latest stored terms.</p></article>
       </div>
+    </section>
+
+    <section class="calculator-content shell" id="examples" aria-labelledby="example-title">
+      <div class="content-heading">
+        <div><p class="eyebrow">WORKED EXAMPLES · GLOBAL STANDARD</p><h2 id="example-title">What does one API request cost?</h2></div>
+        <p>10,000 uncached input tokens and 1,000 output tokens, with no cache reads or add-ons. Rates per million tokens from the December 15, 2026 snapshot.</p>
+      </div>
+      <dl class="cost-examples">
+        <div><dt><a href="/models/gpt-6-2-sol/">GPT-6.2 Sol</a></dt><dd>$2 input × 0.01 + $10 output × 0.001</dd><dd>$0.03</dd></div>
+        <div><dt><a href="/models/claude-haiku-5-5/">Claude Haiku 5.5</a></dt><dd>$0.10 input × 0.01 + $0.50 output × 0.001</dd><dd>$0.0015</dd></div>
+        <div><dt><a href="/models/gemini-4-neon/">Gemini Neon</a></dt><dd>$3 input × 0.01 + $15 output × 0.001</dd><dd>$0.045</dd></div>
+      </dl>
+      <p class="example-note">Claude Haiku 5.5 switches rates above 100,000 input tokens. GPT-6.2 Sol switches above 272,000. Both count cached input toward the threshold.</p>
     </section>
 
     <section class="calculator-content shell">
@@ -249,16 +276,16 @@
       <div class="scope-grid">
         <article class="scope-card is-included">
           <p class="scope-label">INCLUDED</p><h3>Direct token charges</h3>
-          <ul><li>Uncached input tokens</li><li>Cached input tokens</li><li>Output tokens</li><li>Stored date-based price schedules</li><li>Stored long-context multipliers</li></ul>
+          <ul><li>Uncached input tokens</li><li>Cached input tokens</li><li>Output tokens</li><li>Stored date-based price schedules</li><li>Reviewed Global input tiers and long-context multipliers</li></ul>
         </article>
         <article class="scope-card">
           <p class="scope-label">EXCLUDED</p><h3>Provider-specific add-ons</h3>
-          <ul><li>Search, grounding and tool calls</li><li>Code execution and storage charges</li><li>Batch, Flex, Fast or Priority tiers</li><li>Regional or data-residency uplifts</li><li>Enterprise or negotiated discounts</li></ul>
+          <ul><li>Search, grounding and tool calls</li><li>Code execution and storage charges</li><li>Cache writes and taxes</li><li>All non-Standard tiers, including Batch and Priority</li><li>Regional or data-residency uplifts</li><li>Enterprise or negotiated discounts</li></ul>
         </article>
       </div>
       <div class="source-callout">
-        <div><span>CANONICAL DATA SOURCE</span><strong>SXF AI Model Pricing &amp; Specs Database</strong><p>The calculator reads the same JSON catalog used by the Model Pricing database instead of maintaining a second copy of rates.</p></div>
-        <div class="source-actions"><a class="primary-cta" href="/models/pricing/">View model pricing <span>↗</span></a><a class="secondary-cta" href="/data/model-pricing.json">Open JSON dataset</a></div>
+        <div><span>CANONICAL DATA SOURCE</span><strong>SXF AI Model Pricing &amp; Specs Database</strong><p>Review dates apply to the selected price. The catalog snapshot covers the database as a whole. For regional contracts, cache writes or other billing units, use Model Pricing.</p></div>
+        <div class="source-actions"><a class="primary-cta" href="/models/pricing/">Explore other billing options <span>↗</span></a><a class="secondary-cta" href="/data/model-pricing.json">Open JSON dataset</a></div>
       </div>
     </section>
 
@@ -267,12 +294,12 @@
         <div><p class="eyebrow">AI MODEL COST FAQ</p><h2>Common calculator questions.</h2></div>
         <p>Use the official provider billing documentation as the final authority before production procurement or budgeting.</p>
       </div>
-      <details><summary>How does the AI model cost calculator work?</summary><p>Choose a model and enter uncached input, cached input and output tokens. SXF selects the stored Standard API pricing period for the billing date, applies any stored long-context rule, and calculates direct token cost per request, per day and for 30 days.</p></details>
-      <details><summary>Can I compare GPT, Claude and Gemini API costs?</summary><p>Yes. Choose a comparison model and both estimates use exactly the same workload and billing date. The comparison is a token-cost comparison only; it does not rank model quality, latency or suitability.</p></details>
-      <details><summary>Does the calculator include cached input pricing?</summary><p>Yes. Cached input has its own field and is priced separately using the cached-input rate stored for the selected model and pricing period.</p></details>
-      <details><summary>What does the 30-day estimate mean?</summary><p>It multiplies the calculated per-request cost by your requests-per-day value and by 30. It is a simple workload projection, not a provider invoice forecast.</p></details>
-      <details><summary>Does it include tools, search, grounding or storage fees?</summary><p>No. Those charges can differ materially across providers and service tiers. The calculator is limited to direct text-token charges represented in the SXF pricing catalog.</p></details>
-      <details><summary>How are long-context pricing rules handled?</summary><p>If a model has a stored long-context rule, the calculator checks total input tokens and applies the cataloged multiplier automatically when the request crosses the stored threshold.</p></details>
+      <details><summary>How does the AI model cost calculator work?</summary><p>Enter uncached input, cache reads and output tokens for one request. The calculator applies the stored Standard rates for your billing date, then scales the result by request volume.</p></details>
+      <details><summary>Can I compare GPT, Claude and Gemini API costs?</summary><p>Yes. Both models use the same workload and UTC billing date. The calculator withholds the cost difference if either quote is provisional, restricted or incompatible.</p></details>
+      <details><summary>Does the calculator include cached input pricing?</summary><p>Yes, when a read rate is documented for the selected tier and date. Count only billed cache hits. For Gemini 4, estimates assume implicit caching and default synchronous output limits.</p></details>
+      <details><summary>What does the 30-day estimate mean?</summary><p>Daily requests are multiplied by 30. Monthly mode uses the exact monthly request count and divides it by 30 for a daily average. Both use a single billing date throughout.</p></details>
+      <details><summary>Does it include tools, search, grounding or storage fees?</summary><p>No. The estimate excludes tools, search, grounding, code execution, cache writes, storage, taxes, regional uplifts, negotiated discounts and non-Standard tiers.</p></details>
+      <details><summary>How are long-context pricing rules handled?</summary><p>The calculator adds cached and uncached input before selecting the stored tier or multiplier. If no tier covers that request, no estimate is shown.</p></details>
     </section>
 
     <section class="related-tools shell">
@@ -304,6 +331,6 @@
     </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
   <script src="/assets/pricing-policy.js?v=20261202-regional" defer></script><script src="/assets/workload-prefill.js" defer></script>
-<script src="/tools/ai-model-cost-calculator/calculator.js?v=20261202-regional" defer></script>
+<script src="/tools/ai-model-cost-calculator/calculator.js?v=20261224" defer></script>
 </body>
 </html>

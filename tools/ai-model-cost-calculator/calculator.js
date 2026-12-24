@@ -61,42 +61,114 @@
   let byId = new Map();
   let volumeMode = "daily";
 
-  const clampNumber = (value, max) => {
-    const parsed = Number(value);
-    if (!Number.isFinite(parsed) || parsed <= 0) return 0;
-    return Math.min(Math.floor(parsed), max);
-  };
-
-  const tokenValue = input => clampNumber(input?.value, 10_000_000_000);
-  const requestValue = (input, max = 30_000_000_000) => clampNumber(input?.value, max);
-
+  const {tokenQuote, regionalFor, endpointGroups, rateReview, reviewDue, reviewWarning, utcToday} = window.SXFPricing;
   const money = value => {
     if (!Number.isFinite(value)) return "—";
-    const abs = Math.abs(value);
-    let digits = 2;
-    if (abs < 1) digits = 4;
-    if (abs < 0.01) digits = 6;
-    return "$" + value.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: digits});
+    if (value > 0 && value < 1e-8) return "< $0.00000001";
+    return "$" + value.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 8});
+  };
+  const compactNumber = value => value.toLocaleString("en-US");
+  const invalid = message => ({ok: false, message});
+
+  // A review of Global Standard reads and output does not renew the whole model.
+  // Never apply it to another snapshot, region, service tier or cache write.
+  const priceReview = model => {
+    const review = catalog.provenance?.standard_token_reviews?.[model?.model_id];
+    if (review?.scope !== "Global" || review.verified_at > utcToday() ||
+        review.tier_snapshot_at !== model.pricing.tiered?.verified_at) return null;
+    return review;
   };
 
-  const rateMoney = value => window.SXFPricing.formatRate(value);
+  const exclusion = model => {
+    if (!model) return "This model ID is absent from the pricing catalog.";
+    const basis = model.pricing_basis;
+    if (model.pricing_status === "not-published") return "No verified provider price published.";
+    if (model.pricing_status === "self-hosted") return "Self-hosted. No direct API rate.";
+    if (model.pricing_status === "free-preview") return "Free preview without a paid Standard rate.";
+    if (model.pricing_status !== "official-paid") return "No verified direct provider rate.";
+    if (basis?.meter !== "tokens") return "Billed in " + (basis?.meter || "an unsupported unit") + ".";
+    if (basis.quantity !== 1_000_000) return "Unsupported token billing quantity.";
+    if (model.pricing.variable) return "Variable pricing requires a time-of-day selection.";
+    if (model.capabilities.includes("embeddings")) return "Embedding endpoint without generated text.";
+    if (model.pricing.tiered) {
+      if (model.limited_access) return "Restricted tier. Provider approval required.";
+      if (model.pricing.regional) return "Requires endpoint and region selection in Model Pricing.";
+      const tier = model.pricing.tiered;
+      if (!Number.isFinite(model.context_window) || !Number.isFinite(model.max_output))
+        return "Tier lacks verified context or output limits.";
+      if (!priceReview(model) || tier.basis !== "input_tokens_per_request" ||
+          !tier.scopes.some(group => group.scope === "Global" && group.tiers.length))
+        return "No reviewed Global tier for this calculator. Check Model Pricing.";
+      return "";
+    }
+    if (model.calculator_eligible && model.pricing.standard?.length) return "";
+    if (model.limited_access) return "Restricted access. No supported Standard quote.";
+    if (regionalFor(model)) return "Requires endpoint and region selection in Model Pricing.";
+    if (model.media_billing || model.capabilities.some(c => /generation|speech|transcription|tts/.test(c)))
+      return "Specialist or media endpoint outside text billing.";
+    if (model.pricing.standard?.at(-1)?.end) return "Only historical pricing is recorded.";
+    return "Missing supported Standard input and output rates.";
+  };
 
-  const compactNumber = value => Number(value).toLocaleString(undefined, {maximumFractionDigits: 0});
-
-  const isTokenCalculatorModel = model =>
-    model?.pricing_basis?.meter === "tokens" &&
-    model?.pricing_status === "official-paid" &&
-    model?.calculator_eligible === true;
-
-  const pricingDisplayUnit = model => model?.pricing_basis?.display_unit || "per 1 million tokens";
-
-  const {tokenQuote, regionalFor, endpointGroups, rateReview, reviewWarning, utcToday} = window.SXFPricing;
+  const isTokenCalculatorModel = model => !exclusion(model);
 
   const estimate = (model, date, input, cached, output) => {
-    if (!isTokenCalculatorModel(model)) return {ok: false, message: "No compatible Standard token rate."};
-    const legacy = regionalFor(model)?.legacy_standard;
-    const endpoint = legacy && endpointGroups(model,date).find(group => group.scope === legacy.scope);
-    return tokenQuote(model, {date, input, cached, output, scope: endpoint?.scope, region: endpoint?.regions[0]});
+    const reason = exclusion(model);
+    if (reason) return invalid(reason);
+    const review = priceReview(model);
+    const tier = model.pricing.tiered;
+    const regional = regionalFor(model);
+    const options = {date, input, cached, output};
+    if (cached && cached < review?.min_cached_prefix)
+      return invalid("Cache reads require a prefix of at least " + compactNumber(review.min_cached_prefix) + " tokens.");
+    if (cached && input + cached < review?.min_cache_input)
+      return invalid("Caching requires at least " + compactNumber(review.min_cache_input) + " total input tokens.");
+    if (tier) {
+      if (![tier.verified_at, review.verified_at, utcToday()].includes(date))
+        return invalid("Global snapshot only. Choose " + tier.verified_at + ", " + review.verified_at + " or today (UTC).");
+      options.scope = "Global";
+      // Replay the same terms on the day they were rechecked, never as a date range.
+      if (date === review.verified_at && date !== utcToday()) {
+        model = {...model, pricing: {...model.pricing, tiered: {...tier, verified_at: date}}};
+      }
+    } else if (regional) {
+      const endpoint = endpointGroups(model, date).find(group => group.scope === regional.legacy_standard?.scope);
+      if (!endpoint) return invalid("No supported regional endpoint for this date.");
+      options.scope = endpoint.scope;
+      options.region = endpoint.regions[0];
+    }
+    const quote = tokenQuote(model, options);
+    if (!quote.ok) {
+      const withheld = ["input", "output", ...(cached ? ["cached_input"] : [])]
+        .map(dimension => rateReview(model, dimension, date)).find(Boolean);
+      return withheld ? {ok: false, message: withheld.note || quote.message, sourceUrl: withheld.source_url} : quote;
+    }
+    if (tier) quote.label = quote.label.replace("Global (Global Standard API)", "Global Standard");
+    if (review && date >= review.verified_at && review.verified_at >= quote.checked) {
+      quote.checked = review.verified_at;
+      quote.sourceUrl = review.source_url;
+      quote.reviewRequired = reviewDue(model, utcToday(), quote.checked);
+    }
+    return quote;
+  };
+
+  const validate = () => {
+    const requests = volumeMode === "daily" ? requestsPerDay : requestsPerMonth;
+    const fields = [inputTokens, cachedTokens, outputTokens];
+    const errors = [];
+    for (const field of [...fields, requests, billingDate]) {
+      field.removeAttribute("aria-invalid");
+      if (field.value && field.validity.valid && (field !== billingDate || /^\d{4}-\d{2}-\d{2}$/.test(field.value))) continue;
+      field.setAttribute("aria-invalid", "true");
+      const label = field.labels[0].querySelector("span").textContent;
+      errors.push(field === billingDate ? "Choose a valid billing date." :
+        label + " must be a whole number from " + field.min + " to " + compactNumber(Number(field.max)) + ".");
+    }
+    if (!errors.length && fields.every(field => field.valueAsNumber === 0)) {
+      errors.push("Enter at least one input, cached or output token.");
+      fields.forEach(field => field.setAttribute("aria-invalid", "true"));
+    }
+    return errors.join(" ");
   };
 
   const appendModelGroups = (select, includeEmpty = false) => {
@@ -119,7 +191,7 @@
       for (const model of models) {
         const option = document.createElement("option");
         option.value = model.model_id;
-        option.textContent = model.model;
+        option.textContent = model.model + (model.limited_access ? " · approval required" : "");
         group.appendChild(option);
       }
       select.appendChild(group);
@@ -134,33 +206,12 @@
     if (compareSelect.value === selected) compareSelect.value = "";
   };
 
-  const sourceForModel = model => {
-    const sources = model?.official_sources || [];
-    return sources.find(url => /pricing/i.test(url)) || sources[0] || "/models/pricing/";
-  };
-
-  const warningsFor = (model, estimateResult, input, cached, output) => {
-    const warnings = [];
-    if (estimateResult?.reviewRequired) warnings.push(reviewWarning);
-    const totalInput = input + cached;
-    if (estimateResult?.long) {
-      warnings.push("Long-context pricing is active because total input exceeds " + Number(estimateResult.longRule.threshold_input_tokens).toLocaleString() + " tokens. The stored multiplier applies to the request.");
-    }
-    if (totalInput > Number(model.context_window)) {
-      warnings.push("Total input exceeds the model's published context window of " + Number(model.context_window).toLocaleString() + " tokens.");
-    }
-    if (output > Number(model.max_output)) {
-      warnings.push("Output exceeds the model's published maximum output of " + Number(model.max_output).toLocaleString() + " tokens.");
-    }
-    return warnings;
-  };
-
   const volume = () => {
     if (volumeMode === "monthly") {
-      const monthly = requestValue(requestsPerMonth);
+      const monthly = requestsPerMonth.valueAsNumber;
       return {monthly, daily: monthly / 30};
     }
-    const daily = requestValue(requestsPerDay, 1_000_000_000);
+    const daily = requestsPerDay.valueAsNumber;
     return {daily, monthly: daily * 30};
   };
 
@@ -169,11 +220,11 @@
     const previous = volume();
     volumeMode = mode;
 
-    if (preserveTotal) {
+    if (preserveTotal && Number.isSafeInteger(previous.monthly) && previous.monthly > 0) {
       if (mode === "monthly") {
         requestsPerMonth.value = String(Math.round(previous.monthly));
       } else {
-        requestsPerDay.value = String(Math.round(previous.monthly / 30));
+        requestsPerDay.value = String(Math.max(1, Math.round(previous.monthly / 30)));
       }
     }
 
@@ -193,8 +244,7 @@
       return;
     }
     const secondaryModel = byId.get(secondaryId);
-    const secondaryQuote = estimate(secondaryModel, date, input, cached, output);
-    const secondaryEstimate = secondaryQuote.ok ? secondaryQuote : null;
+    const secondaryEstimate = estimate(secondaryModel, date, input, cached, output);
     comparisonPanel.hidden = false;
 
     comparisonPrimaryProvider.textContent = primaryModel.provider || "Provider";
@@ -204,10 +254,13 @@
     comparisonSecondaryName.textContent = secondaryModel?.model || "Model";
     comparisonSecondaryCost.textContent = money(secondaryEstimate?.total);
 
-    if (!primaryEstimate || !secondaryEstimate) {
-      comparisonDeltaLabel.textContent = "No comparable rate";
+    const blocked = [[primaryModel, primaryEstimate], [secondaryModel, secondaryEstimate]]
+      .map(([model, quote]) => !quote.ok ? model.model + " — " + quote.message :
+        model.limited_access ? model.model + " requires provider approval." : "").filter(Boolean);
+    if (blocked.length) {
+      comparisonDeltaLabel.textContent = "Comparison unavailable";
       comparisonDelta.textContent = "—";
-      comparisonMonthlyDelta.textContent = "A compatible Standard price is unavailable for one or both models.";
+      comparisonMonthlyDelta.textContent = blocked.join(" ");
       return;
     }
 
@@ -226,7 +279,7 @@
 
     if (Math.abs(difference) < 1e-12) {
       comparisonDeltaLabel.textContent = "Same direct token cost";
-      comparisonDelta.textContent = "$0";
+      comparisonDelta.textContent = money(0);
       comparisonMonthlyDelta.textContent = "No cost difference for this workload.";
     } else if (difference > 0) {
       comparisonDeltaLabel.textContent = primaryModel.model + " costs less";
@@ -241,12 +294,16 @@
 
   const renderAllModels = (date, input, cached, output, monthlyRequests) => {
     if (!catalog || !allModelsRows) return;
-    const rows = (catalog.models || []).map(model => {
+    const rows = catalog.models.map(model => {
       const quote = estimate(model, date, input, cached, output);
       return {
         model, result: quote.ok ? quote : null, eligible: quote.ok && !quote.reviewRequired && !model.limited_access,
-        status: model.limited_access ? "Provider approval required" :
-          !quote.ok ? quote.message : quote.reviewRequired ? reviewWarning : quote.long ? "Long-context rate" : "Comparable"
+        status: !quote.ok ? quote.message : [
+          model.limited_access && "Provider approval required",
+          quote.reviewRequired && reviewWarning,
+          quote.snapshot ? quote.label : quote.long ? "Long-context rate" : "Standard",
+          "Verified " + quote.checked
+        ].filter(Boolean).join(" · ")
       };
     });
 
@@ -256,8 +313,17 @@
       return a.result.total - b.result.total || a.model.model.localeCompare(b.model.model);
     });
 
-    allModelsRows.replaceChildren();
+    const fragment = document.createDocumentFragment();
+    const comparable = rows.filter(row => row.eligible);
+    const count = comparable.length;
+    const providers = new Set(comparable.map(row => row.model.provider)).size;
+    document.getElementById("compatibleCount").textContent =
+      count + " comparable models · " + providers + " providers for this workload";
+    document.getElementById("comparisonCount").textContent =
+      count + " comparable · " + (rows.length - count) + " excluded";
+    const filter = document.getElementById("comparisonFilter").value;
     for (const row of rows) {
+      if ((filter === "eligible" && !row.eligible) || (filter === "excluded" && row.eligible)) continue;
       const tr = document.createElement("tr");
       if (!row.eligible) tr.classList.add("is-ineligible");
       if (row.model.model_id === modelSelect.value) tr.classList.add("is-selected");
@@ -274,10 +340,12 @@
 
       const perRequestCell = document.createElement("td");
       perRequestCell.className = "all-model-price";
+      perRequestCell.dataset.label = "Per request";
       perRequestCell.textContent = row.result ? money(row.result.total) : "—";
 
       const monthlyCell = document.createElement("td");
       monthlyCell.className = "all-model-price";
+      monthlyCell.dataset.label = volumeMode === "monthly" ? "Monthly" : "30 days";
       monthlyCell.textContent = row.result ? money(row.result.total * monthlyRequests) : "—";
 
       const statusCell = document.createElement("td");
@@ -285,16 +353,17 @@
       statusCell.textContent = row.status;
 
       tr.append(modelCell, providerCell, perRequestCell, monthlyCell, statusCell);
-      allModelsRows.appendChild(tr);
+      fragment.appendChild(tr);
     }
+    allModelsRows.replaceChildren(fragment);
 
-    const cheapest = rows.find(row => row.eligible);
+    const cheapest = comparable[0];
     if (cheapest) {
       lowestCostModel.textContent = cheapest.model.model;
       lowestCostValue.textContent = money(cheapest.result.total) + " / request · " + money(cheapest.result.total * monthlyRequests) + " at this monthly volume";
     } else {
       lowestCostModel.textContent = "No confirmed comparable model";
-      lowestCostValue.textContent = "A valid Standard price within its verification window is required for this workload.";
+      lowestCostValue.textContent = "No unrestricted model has a confirmed quote for these tokens and date. See the exclusions below.";
     }
     allModelsVolumeHeading.textContent = volumeMode === "monthly" ? "Monthly cost" : "30-day cost";
   };
@@ -303,69 +372,66 @@
     if (!catalog) return;
     syncCompareOptions();
     const model = byId.get(modelSelect.value);
-    if (!model || !isTokenCalculatorModel(model)) {
-      resultModelName.textContent = modelSelect.value;
-      for (const item of [perRequestNode, perDayNode, perMonthNode, perThousandNode, inputCostNode, cachedCostNode, outputCostNode])
-        item.textContent = "—";
-      rateProfileNode.textContent = "This linked model is unavailable for Standard token billing. Choose another model to calculate.";
-      return;
-    }
-
-    const input = tokenValue(inputTokens);
-    const cached = tokenValue(cachedTokens);
-    const output = tokenValue(outputTokens);
-    const usage = volume();
     const date = billingDate.value;
-    const result = estimate(model, date, input, cached, output);
-
-    resultModelName.textContent = model.model;
-    officialPricingLink.href = sourceForModel(model);
-    officialPricingLink.target = "_blank";
-    officialPricingLink.rel = "noopener noreferrer";
-    requestShapeNode.textContent = compactNumber(input + cached) + " input · " + compactNumber(output) + " output tokens";
-    dailyRequestsNode.textContent = volumeMode === "monthly"
+    const input = inputTokens.valueAsNumber;
+    const cached = cachedTokens.valueAsNumber;
+    const output = outputTokens.valueAsNumber;
+    const usage = volume();
+    const error = validate();
+    const result = error ? invalid(error) : estimate(model, date, input, cached, output);
+    const review = priceReview(model);
+    const tier = model?.pricing.tiered;
+    const checked = result.checked || review?.verified_at || tier?.verified_at || model?.provenance?.verified_at;
+    const source = result.sourceUrl || review?.source_url || tier?.source_url || model?.provenance?.evidence?.pricing;
+    resultModelName.textContent = model?.model || modelSelect.value;
+    officialPricingLink.hidden = !source;
+    officialPricingLink.href = source || "/models/pricing/";
+    const due = result.reviewRequired;
+    const status = !result.ok ? "No quote" : due ? "Provisional · review due" :
+      model.limited_access ? "Approval required" : "Within review window";
+    document.getElementById("priceStatus").textContent =
+      status + (checked ? " · " + (result.ok ? "Price verified " : "Last check ") + checked : "");
+    const mobile = document.getElementById("mobileEstimate");
+    mobile.textContent = !result.ok ? result.message : money(result.total) + " / request · " + status;
+    for (const [node, cost] of [[perRequestNode, result.total], [perDayNode, result.total * usage.daily],
+      [perMonthNode, result.total * usage.monthly], [perThousandNode, result.total * 1000],
+      [inputCostNode, result.inputCost], [cachedCostNode, result.cachedCost], [outputCostNode, result.outputCost]]) {
+      node.textContent = result.ok ? money(cost) : "—";
+    }
+    perRequestNode.classList.toggle("long-amount", perRequestNode.textContent.length > 9);
+    requestShapeNode.textContent = error ? "" : compactNumber(input + cached) + " input · " + compactNumber(output) + " output tokens";
+    dailyRequestsNode.textContent = error ? "" : volumeMode === "monthly"
       ? compactNumber(usage.monthly) + " requests / month"
       : compactNumber(usage.daily) + " requests / day";
-
+    const warnings = [];
     if (!result.ok) {
-      perRequestNode.textContent = "—";
-      perDayNode.textContent = "—";
-      perMonthNode.textContent = "—";
-      perThousandNode.textContent = "—";
-      inputCostNode.textContent = "—";
-      cachedCostNode.textContent = "—";
-      outputCostNode.textContent = "—";
       rateProfileNode.textContent = result.message;
-      warningNode.hidden = true;
-      renderComparison(model, null, date, input, cached, output, usage.monthly);
-      renderAllModels(date, input, cached, output, usage.monthly);
+    } else {
+      const {rates, longRule} = result;
+      const cachedRate = rates[result.readDimension];
+      const format = window.SXFPricing.formatRate;
+      rateProfileNode.textContent = [
+        result.label, "USD / 1M tokens", "Input " + format(rates.input),
+        cachedRate == null ? (rateReview(model, "cached_input", date) ? "Cache rate unconfirmed" : "Cache rate unavailable")
+          : "Cache read " + format(cachedRate), "Output " + format(rates.output)
+      ].join(" · ");
+      if (result.reviewRequired) warnings.push(reviewWarning);
+      if (result.long) warnings.push("Long-context rates apply to the entire request. Input threshold " +
+        compactNumber(longRule.threshold_input_tokens) + " tokens, including cache reads.");
+      if (model.limited_access) warnings.push("Provider approval required. Excluded from rankings.");
+      if (model.model_id === "claude-fable-5-2") warnings.push("Check Anthropic’s access and data retention requirements.");
+    }
+    warningNode.hidden = !warnings.length;
+    warningNode.textContent = warnings.join(" ");
+    if (error || !model) {
+      comparisonPanel.hidden = true;
+      allModelsRows.replaceChildren();
+      lowestCostModel.textContent = "No estimate";
+      lowestCostValue.textContent = result.message;
+      document.getElementById("comparisonCount").textContent = "";
+      document.getElementById("compatibleCount").textContent = "Correct the workload to compare.";
       return;
     }
-
-    perRequestNode.textContent = money(result.total);
-    perDayNode.textContent = money(result.total * usage.daily);
-    perMonthNode.textContent = money(result.total * usage.monthly);
-    perThousandNode.textContent = money(result.total * 1000);
-    inputCostNode.textContent = money(result.inputCost);
-    cachedCostNode.textContent = money(result.cachedCost);
-    outputCostNode.textContent = money(result.outputCost);
-
-    const periodLabel = result.snapshot ? result.label :
-      result.rates.end ? result.rates.start + " → " + result.rates.end : result.rates.start + " onward";
-    rateProfileNode.textContent = [
-      result.long ? "Long-context Standard" : "Standard API",
-      periodLabel,
-      "Input " + rateMoney(result.rates.input) + " " + pricingDisplayUnit(model),
-      result.rates.cached_input == null
-        ? (rateReview(model, "cached_input", date) ? "Cached rate unconfirmed" : "Cached rate unpublished")
-        : "Cached " + rateMoney(result.rates.cached_input) + " " + pricingDisplayUnit(model),
-      "Output " + rateMoney(result.rates.output) + " " + pricingDisplayUnit(model)
-    ].join(" · ");
-
-    const warnings = warningsFor(model, result, input, cached, output);
-    if (model.limited_access) warnings.push("Provider approval is required for this model.");
-    warningNode.hidden = warnings.length === 0;
-    warningNode.textContent = warnings.join(" ");
     renderComparison(model, result, date, input, cached, output, usage.monthly);
     renderAllModels(date, input, cached, output, usage.monthly);
   };
@@ -421,13 +487,12 @@
     });
   });
 
-  [modelSelect, compareSelect, billingDate].forEach(node => {
-    node?.addEventListener("input", render);
-    node?.addEventListener("change", render);
-  });
+  for (const field of [modelSelect, compareSelect, billingDate]) field.addEventListener("input", render);
 
-  requestsPerDay?.addEventListener("input", render);
-  requestsPerMonth?.addEventListener("input", render);
+  for (const field of [requestsPerDay, requestsPerMonth]) {
+    field.addEventListener("input", () => { clearPresetState(); render(); });
+  }
+  document.getElementById("comparisonFilter").addEventListener("change", render);
 
   volumeDaily?.addEventListener("click", () => setVolumeMode("daily"));
   volumeMonthly?.addEventListener("click", () => setVolumeMode("monthly"));
@@ -440,6 +505,7 @@
     if (willOpen) render();
   });
 
+  statusNode.textContent = "Loading pricing…";
   fetch("/data/model-pricing.json", {cache: "no-store"})
     .then(response => {
       if (!response.ok) throw new Error("Could not load model pricing catalog");
@@ -447,14 +513,17 @@
     })
     .then(data => {
       if (!Array.isArray(data.models) || data.models.length === 0) throw new Error("Pricing catalog is empty");
+      if (data.currency !== "USD") throw new Error("Unsupported currency");
       catalog = data;
       byId = new Map(data.models.map(model => [model.model_id, model]));
+      if (!data.models.some(isTokenCalculatorModel)) throw new Error("Missing supported models");
       appendModelGroups(modelSelect);
       appendModelGroups(compareSelect, true);
-      if (byId.has("gpt-6-sol")) modelSelect.value = "gpt-6-sol";
+      if (isTokenCalculatorModel(byId.get("gpt-6-sol"))) modelSelect.value = "gpt-6-sol";
       billingDate.value = utcToday();
       const prefill = window.SXFWorkloadPrefill?.parse(location.search, id => Boolean(id && id.length <= 160));
       if (prefill) {
+        clearPresetState();
         if (!isTokenCalculatorModel(byId.get(prefill.model))) {
           modelSelect.prepend(new Option(prefill.model + " · unavailable", prefill.model));
         }
@@ -466,14 +535,17 @@
         setVolumeMode("monthly", false);
         requestsPerMonth.value = prefill.requests;
       }
-      modelCountNode.textContent = String(data.models.length);
-      providerCountNode.textContent = String(new Set(data.models.map(model => model.provider)).size);
+      const selectable = data.models.filter(isTokenCalculatorModel);
+      modelCountNode.textContent = String(selectable.length);
+      providerCountNode.textContent = String(new Set(selectable.map(model => model.provider)).size);
       verifiedDateNode.textContent = data.source_verified || "Unavailable";
-      statusNode.textContent = "Catalog snapshot " + (data.source_verified || "");
+      statusNode.textContent = selectable.length + " models · " + providerCountNode.textContent + " providers";
       statusNode.classList.add("is-ready");
       render();
     })
     .catch(() => {
+      catalog = null;
+      document.getElementById("mobileEstimate").textContent = "Pricing unavailable";
       statusNode.textContent = "Pricing unavailable";
       statusNode.classList.add("is-error");
       rateProfileNode.textContent = "The pricing dataset could not be loaded. Try the Model Pricing database for the current published rates.";
