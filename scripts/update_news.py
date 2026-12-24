@@ -12089,10 +12089,18 @@ def build_discovery_pages(items, current_items):
             spotlight = '<section class="shell signals-snapshot" aria-label="Featured EIM-1 report"><div class="intel-section-head"><div><p class="eyebrow">AI SAFETY / NEWS ANALYSIS · DECEMBER 24, 2026</p><h2>OpenAI EIM-1 AI agents planned a virtual wedding: what happened and why it matters</h2><p>OpenAI says experimental EIM-1 agents planned a virtual wedding. Explore the safety incident, employee actions, timeline and what the evidence means.</p></div><a href="/signals/openai-eim-1-ai-agents-wedding/">Read the report →</a></div></section>'
             eim_index.write_text(eim_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep the approved GPT-Ada animation analysis discoverable on rebuilds.
+    animation_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "openai-gpt-ada-animation" / "index.html").is_file() and animation_index.is_file():
+        animation_html = animation_index.read_text(encoding="utf-8")
+        if "/signals/openai-gpt-ada-animation/" not in animation_html:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Featured GPT-Ada animation report"><div class="intel-section-head"><div><p class="eyebrow">AI ANIMATION / NEWS ANALYSIS · DECEMBER 24, 2026</p><h2>OpenAI GPT-Ada Animation: How Editable 3D Worlds Work</h2><p>OpenAI previews GPT-Ada animation with editable 3D scenes. See how it works, how it differs from AI video, access limits and what artists should verify.</p></div><a href="/signals/openai-gpt-ada-animation/">Read the report →</a></div></section>'
+            animation_index.write_text(animation_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
