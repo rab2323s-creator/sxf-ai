@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "name": "SXF support pilot · 20,000 tickets",
+  "worksheet": "",
+  "nativeContract": "",
+  "priority": "cost",
+  "requests": 20000,
+  "budget": null,
+  "providers": [],
+  "historical": false,
+  "verifiedOnly": false,
+  "concurrency": 1,
+  "priceFactor": 1,
+  "workload": {
+    "modelId": "claude-sonnet-5-5",
+    "input": 5000,
+    "cached": 0,
+    "cacheWrite": 0,
+    "output": 500,
+    "cacheKind": "cache_write",
+    "tier": "Standard",
+    "scope": "",
+    "region": "",
+    "date": "2026-12-25",
+    "dimension": "",
+    "units": 1
+  },
+  "economics": {
+    "reviewRate": 0.2,
+    "reviewMinutes": 1.5,
+    "reviewHourly": 30,
+    "infrastructure": 200,
+    "storage": 0,
+    "operations": 500,
+    "maintenance": 0,
+    "build": 24000,
+    "completion": 0.95,
+    "acceptance": 0.8,
+    "value": 0.45,
+    "growth": 0.5,
+    "reviewLayers": "project"
+  },
+  "local": {
+    "artifact": "",
+    "vram": 24,
+    "context": 4096,
+    "workload": "chat",
+    "acquisition": 0,
+    "months": 36,
+    "idleWatts": 0,
+    "activeWatts": 0,
+    "powerPrice": 0,
+    "utilization": 0,
+    "hosting": 0,
+    "maintenance": 0,
+    "operations": 0,
+    "deviceHosting": 0,
+    "devices": 1,
+    "throughput": null,
+    "capacityKey": "",
+    "runtime": "",
+    "costsConfirmed": false
+  },
+  "measurements": {
+    "tested": null,
+    "completed": null,
+    "accepted": null,
+    "latency": null,
+    "input": null,
+    "output": null,
+    "cost": null,
+    "notes": ""
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "type": "source",
+      "label": "",
+      "modelId": "",
+      "custom": false,
+      "input": 0,
+      "cached": 0,
+      "cacheWrite": 0,
+      "output": 0,
+      "cacheKind": "cache_write",
+      "tier": "Standard",
+      "scope": "",
+      "region": "",
+      "dimension": "",
+      "units": 1,
+      "fee": 0,
+      "failure": 0,
+      "retries": 0,
+      "minutes": 0,
+      "hourly": 0
+    },
+    {
+      "id": "primary",
+      "type": "model",
+      "label": "",
+      "modelId": "claude-sonnet-5-5",
+      "custom": false,
+      "input": 0,
+      "cached": 0,
+      "cacheWrite": 0,
+      "output": 0,
+      "cacheKind": "cache_write",
+      "tier": "Standard",
+      "scope": "",
+      "region": "",
+      "dimension": "",
+      "units": 1,
+      "fee": 0,
+      "failure": 0.05,
+      "retries": 0,
+      "minutes": 0,
+      "hourly": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "primary",
+      "kind": "next",
+      "share": 1
+    }
+  ],
+  "project": "support",
+  "deployment": "api",
+  "required": [
+    "general"
+  ],
+  "inputMedia": [
+    "text"
+  ],
+  "outputMedia": [
+    "text"
+  ],
+  "meter": "tokens",
+  "context": 0,
+  "maxOutput": 0
+}

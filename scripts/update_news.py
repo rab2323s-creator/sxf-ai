@@ -8462,6 +8462,18 @@ def guides_index_html(items, current_items):
     description = "In-depth AI guides covering models, coding tools, agents, open-source AI, research and superintelligence, built from primary sources and SXF intelligence."
     published = [
         {
+            "href": "/guides/ai-project-cost-estimation/",
+            "cover_html": '<img src="/guides/ai-project-cost-estimation/support-budget.png" alt="First-year cost breakdown for a $72,000 support pilot" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;margin-bottom:18px">',
+            "category": "AI Economics · Development · ROI",
+            "categories": ["models", "agents", "research"],
+            "kicker": "SXF COST LAB · 2027 PLANNING",
+            "title": "AI Project Cost Estimation in 2027",
+            "description": "Budget a chatbot, RAG app, agent or custom model. Import a support pilot into the SXF calculator and see when human review wipes out the return.",
+            "meta": "Development · API vs GPU · Hosting · First-year ROI",
+            "updated": "Dec 25, 2026",
+            "read_time": "14 min",
+        },
+        {
             "href": "/guides/claude-opus-5-6-sonnet-5-6/",
             "category": "Models · Coding · Research",
             "categories": [
