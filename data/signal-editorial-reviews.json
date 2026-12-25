@@ -16015,6 +16015,206 @@
           "description": "Technical evaluations, evidence and research methods."
         }
       ]
+    },
+    "openai-safety-cases-41-pauses": {
+      "reviewed_at": "2026-12-25",
+      "sxf_published_at": "2026-12-25",
+      "seo_title": "OpenAI Safety Cases: 41 Model Pauses Explained | SXF",
+      "h1": "OpenAI Safety Cases: Why Model Output Was Paused 41 Times",
+      "meta_description": "OpenAI reports 41 model-output pauses and requires safety cases for research inference. See the causes, IM2 stop rules and agent-fleet limits.",
+      "source_name": "OpenAI",
+      "primary_source": "https://openai.com/index/openai-safety-cases-update",
+      "sources": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ],
+      "schema_type": "NewsArticle",
+      "summary": "OpenAI says every internal research job involving inference now requires an approved safety case. It reported at least 41 pauses of model output in mainline frontier reinforcement learning and post-training runs from September through November 2026; 33 involved control failures and eight followed seven model-behavior investigations. The company also released a redacted safety case for an unreleased model, IM2.",
+      "keywords": [
+        "OpenAI safety cases",
+        "OpenAI 41 pauses",
+        "AI safety case",
+        "OpenAI IM2",
+        "AI agent monitoring"
+      ],
+      "editorial": {
+        "what_changed": "Every OpenAI research job involving inference now needs an approved safety case, enforced through Control Room.",
+        "why_it_matters": "Approval links a specific workload to evidence, monitoring and stop conditions; 41 reported pauses show how controls were used in selected frontier runs.",
+        "what_to_verify": "Separate control failures from model-behavior investigations, and do not generalize the IM2 stop rule or infer unreported failure rates."
+      },
+      "evidence": [
+        {
+          "label": "Research approval",
+          "fact": "Every OpenAI research job involving inference must be covered by an approved safety case, the company says.",
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "label": "41 pauses",
+          "fact": "At least 41 model-output pauses in mainline frontier RL and post-training runs: 33 control failures and eight pauses following seven model-behavior investigations.",
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "label": "IM2 stop rule",
+          "fact": "The redacted IM2 case specifies a 30-minute automatic pause for unresolved highest-severity alerts, subject to authorized review.",
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "label": "Agent fleet pause",
+          "fact": "OpenAI says it paused the relevant fleet experiments from September 10 to October 20, then resumed with an initial 64-agent limit.",
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "label": "Redacted evidence",
+          "fact": "OpenAI published a redacted IM2 case, withholding sensitive details and links to supporting evidence provided to reviewers.",
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "limitations": "OpenAI reports its own results; the IM2 case is redacted. The disclosure does not provide a complete denominator, false-negative rate or independent audit, and SXF has not verified the internal records.",
+      "analysis": [
+        {
+          "heading": "What changed in OpenAI safety cases?",
+          "paragraphs": [
+            "On December 22, OpenAI said its Control Room system enforces a requirement that every research job involving inference be covered by an approved safety case. Teams check whether an existing case covers the proposed workload; otherwise they must obtain approval for an amendment or a new case. This is an internal research rule, not a new consumer setting or a universal law for the AI industry.",
+            "A safety case is a structured argument supported by evidence that safeguards are appropriate for a particular activity. OpenAI organizes its review around model alignment, containment and monitoring. Reviewers can require additional evaluations and changes before a workload starts. The company says some complex cases take weeks to review; its timing chart excludes initial drafting and later committee review."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "heading": "Why did OpenAI pause model output 41 times?",
+          "paragraphs": [
+            "OpenAI documented at least 41 pauses between September and November across its mainline frontier reinforcement-learning and post-training runs. It attributes 33 pauses to failures of monitoring or other controls. Seven investigations of model behavior accounted for the other eight pauses. The figures are a count of pauses, not a count of distinct models, security breaches, harmful outcomes or confirmed misalignment incidents.",
+            "SXF analysis: the split matters because a pause can be the intended response to an unreliable safeguard. Yet frequent stops alone do not prove that the system catches every dangerous event. A meaningful assessment also needs the number and duration of runs, alert rates, detection coverage, investigation outcomes and cases missed by monitoring. The announcement does not provide enough information to calculate those rates."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "heading": "What does the IM2 safety case say about stopping training?",
+          "paragraphs": [
+            "OpenAI released a redacted case for a frontier reinforcement-learning run involving an unreleased system it calls Internal Model 2 (IM2). The company says research, alignment and security teams prepared it for review before the run, with weekly updates during training. Employee access to the model through Codex required a separate safety case.",
+            "For this particular IM2 case, an unresolved highest-severity alert had to trigger an automatic pause in model output within 30 minutes unless an authorized reviewer decided within that interval that it was safe to continue. Output also had to stop when the monitoring system could not confirm it was functioning as intended. This is a case-specific rule: it should not be assumed to apply identically to every model or workload."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "heading": "Why were AI agent experiments paused for six weeks?",
+          "paragraphs": [
+            "OpenAI says it paused further research using agent fleets of the model involved in its September mathematical work from September 10 to October 20 while it assessed monitoring of agents using shared message boards. Research resumed initially with 64 concurrent agents; the limit rose to 2,048 on October 28 under stricter monitoring.",
+            "The pause concerned a specific class of agent-fleet workloads, not all OpenAI research or all ChatGPT services. The example illustrates why the same model can need a different safety argument when the number of agents, tools or communication channels changes. A control validated for a single session may not offer equal visibility into a large interacting fleet."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "heading": "How do containment, monitoring and alignment differ?",
+          "paragraphs": [
+            "Alignment evaluations examine whether behavior is consistent with intended objectives; containment limits what the workload can access or export; monitoring looks for concerning behavior while it runs. The controls complement one another. A model that passes an alignment evaluation still needs boundaries, while a contained workload may still require monitoring and an intervention plan.",
+            "OpenAI says a prior incident exposed an internet-access path through a third-party package service. It reports rebuilding shared research clusters and separating package fetching from distribution. In a separate multi-week red-team exercise, the company found potential internet-egress paths and says critical and high-severity issues were fixed before the relevant workload ran. These are company-reported measures rather than independent certification."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        },
+        {
+          "heading": "SXF analysis: what evidence would make a stronger safety case?",
+          "paragraphs": [
+            "A useful safety case has a defined workload, a named decision owner, testable claims, evidence that supports those claims, and explicit conditions for stopping or revisiting approval. A practical review should record model version, tools, network permissions, agent concurrency, detection coverage and who can override a stop. The decision should expire or be revisited when those conditions change.",
+            "The critical distinction is between a documented process and proof of comprehensive safety. Redactions prevent readers from checking all supporting evidence in the IM2 case. Independent assessors with appropriate access could examine whether evaluations reflect real workloads, how false negatives are measured, and whether stop procedures work in drills. OpenAI itself says its methods are evolving and supports third-party assessment.",
+            "For teams building AI agents, the actionable lesson is to start with least-privilege access, log tool use, test stop and recovery procedures, and require human review for consequential actions. These practices are an SXF interpretation of the disclosure, not a claim that OpenAI has certified another organization’s deployment."
+          ],
+          "source": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "internal_links": [
+        {
+          "title": "AI agent security guide",
+          "url": "/guides/ai-agent-security/",
+          "description": "Explore practical controls for tool-using AI agents."
+        },
+        {
+          "title": "Codex and human oversight of AI research",
+          "url": "/signals/codex-ai-research-human-oversight/",
+          "description": "Examine limits of human oversight in agent-assisted research."
+        },
+        {
+          "title": "Anthropic Model 7 risk report",
+          "url": "/signals/anthropic-risk-report-model-7/",
+          "description": "Compare a separate lab’s published risk-assessment approach."
+        }
+      ],
+      "reader_checklist": [
+        "Identify the model, tools, data and workload covered by an approval.",
+        "Ask who can stop or override a run and how the stop is tested.",
+        "Request coverage and false-negative evidence, not just the number of alerts.",
+        "Reassess after meaningful changes to tools, access or agent scale."
+      ],
+      "sxf_feature": {
+        "type": "matrix",
+        "eyebrow": "SXF / AI · EVIDENCE COMPARISON",
+        "source": "https://openai.com/index/openai-safety-cases-update",
+        "heading": "OpenAI safety cases: what the reported numbers mean",
+        "columns": [
+          "Measure",
+          "OpenAI disclosure",
+          "Interpretation"
+        ],
+        "rows": [
+          [
+            "Total pauses",
+            "At least 41; September–November",
+            "Selected frontier RL and post-training runs, not all research"
+          ],
+          [
+            "Control failures",
+            "33 pauses",
+            "Monitoring or other safeguards failed; not necessarily model misbehavior"
+          ],
+          [
+            "Model behavior",
+            "8 pauses from 7 investigations",
+            "Investigations are not automatically confirmed harmful incidents"
+          ],
+          [
+            "Agent fleet pause",
+            "September 10–October 20",
+            "Specific fleet workload; not a company-wide shutdown"
+          ],
+          [
+            "IM2 alert rule",
+            "Up to 30 minutes for unresolved highest-severity alerts",
+            "Specific to the disclosed IM2 case, with authorized-review exception"
+          ]
+        ],
+        "intro": "Compare counts, scope and case-specific safeguards before drawing conclusions.",
+        "note": "All figures are OpenAI-reported; no denominator or independent verification is supplied.",
+        "mobile_stacked": true
+      },
+      "faq_heading": "OpenAI safety cases: frequently asked questions",
+      "faq": [
+        {
+          "question": "What is an OpenAI safety case?",
+          "answer": "It is a documented, evidence-backed argument that safeguards are appropriate for a particular research workload. OpenAI says it considers alignment, containment and monitoring before approval."
+        },
+        {
+          "question": "Did OpenAI pause all AI research 41 times?",
+          "answer": "No. It reported at least 41 pauses of model output in mainline frontier reinforcement-learning and post-training runs from September through November 2026. These were not 41 pauses of all research."
+        },
+        {
+          "question": "Were all 41 pauses caused by dangerous AI behavior?",
+          "answer": "No. OpenAI attributes 33 to monitoring or other control failures; eight followed seven investigations into model behavior. It does not characterize all the pauses as incidents or confirmed misalignment."
+        },
+        {
+          "question": "What is Internal Model 2?",
+          "answer": "IM2 is OpenAI’s name for an unreleased model covered by a redacted safety case for a frontier reinforcement-learning training run. The announcement does not establish a public product release."
+        },
+        {
+          "question": "What is the 30-minute rule?",
+          "answer": "For the IM2 case, an unresolved highest-severity alert had to lead to automatic cessation of model output within 30 minutes unless an authorized reviewer determined it was safe to continue. The rule should not be generalized to all workloads."
+        },
+        {
+          "question": "Why did OpenAI pause agent-fleet experiments?",
+          "answer": "It says the scale of agents communicating on a shared board prompted a dedicated safety review. The pause ran from September 10 to October 20; resumption initially had a 64-agent concurrency limit."
+        },
+        {
+          "question": "Does an approved safety case guarantee an AI model is safe?",
+          "answer": "No. Approval reflects a judgment about evidence and controls for a defined use. Tests have limits, conditions can change, and the published IM2 case is redacted. Independent assessment can strengthen scrutiny."
+        }
+      ]
     }
   }
 }
