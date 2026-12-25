@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "3abc2b94b0bf11e1770d63ecb820f25a6548f414f7e8bbb85c33e7758d292f87",
+  "snapshot_hash": "f3cbc57b89889e5b7c22fed3781ca9a0b0e78c710215929f4ec1ed79f72e0243",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -2098,173 +2098,45 @@
     },
     {
       "rank": 10,
-      "signal_slug": "the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc",
-      "signal_url": "https://sxf.si/signals/the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc/",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "signal_slug": "openai-safety-cases-41-pauses",
+      "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
+      "title": "An update on OpenAI’s approach to safety cases",
       "source": "OpenAI",
-      "category": "Tools",
-      "published": "2026-12-22T19:00:00Z",
-      "priority_score": 119,
-      "evidence_hash": "373d005ffcc0d31ca3a3801a7b5ad08c0e0a0b7ac9a5c957257bde1d5f4d8755",
+      "category": "Research",
+      "published": "2026-12-22T12:00:00Z",
+      "priority_score": 126,
+      "evidence_hash": "28e7dbb1eb936ff7003515355c4fb383366bce2b5323c1ba9b57543a93f5e778",
       "evidence": {
         "pricing_basis": {
           "currency": "USD",
-          "unit": "per 1 million tokens",
-          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
-          "source_urls": [
-            "https://developers.openai.com/api/docs/pricing.md"
-          ]
+          "unit": "Model-specific; see pricing_basis",
+          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
+          "source_urls": []
         },
         "signal": {
-          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates",
-          "signal_url": "https://sxf.si/signals/the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc/",
+          "title": "An update on OpenAI’s approach to safety cases",
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
           "source": "OpenAI",
-          "published": "2026-12-22T19:00:00Z",
-          "category": "Tools",
+          "published": "2026-12-22T12:00:00Z",
+          "category": "Research",
           "tags": [
+            "Security",
             "OpenAI"
           ],
-          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-          "signal_score": 42,
-          "seo_quality_score": 57,
+          "summary": "OpenAI says every internal research job involving inference now requires an approved safety case. It reported at least 41 pauses of model output in mainline frontier reinforcement learning and post-training runs from September through November 2026; 33 involved control failures and eight followed seven model-behavior investigations. The company also released a redacted safety case for an unreleased model, IM2.",
+          "signal_score": 41,
+          "seo_quality_score": 70,
           "seo_quality_factors": [
             "substantive-source-summary",
-            "named-model"
+            "durable-intelligence-layer",
+            "high-value-topic",
+            "verified-editorial-evidence"
           ]
         },
-        "models": [
-          {
-            "model_id": "gpt-6.3-astra",
-            "provider": "OpenAI",
-            "family": "GPT-6.3",
-            "model": "GPT-6.3 Astra",
-            "context_window": 1050000,
-            "max_output": 128000,
-            "knowledge_cutoff": "2026-05-18",
-            "reasoning": {
-              "type": "reasoning effort",
-              "levels": [
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ],
-              "default": null
-            },
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "audio"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "positioning": "OpenAI's flagship for complex reasoning, coding, visual design and research, with text, image and audio input.",
-            "pricing_standard": null,
-            "pricing_long_context": null,
-            "verified_at": "2026-12-23",
-            "official_sources": [
-              "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-              "https://developers.openai.com/api/docs/pricing.md",
-              "https://openai.com/index/introducing-gpt-6-3-astra/"
-            ],
-            "history": [
-              {
-                "sequence": 166,
-                "type": "model_added",
-                "model_id": "gpt-6.3-astra",
-                "verified_at": "2026-12-15",
-                "previous_event_hash": "a4c1f2527a35c2cc1aa798110bae83927ed3066e014539671d42963cdea6f670",
-                "snapshot": {
-                  "provider": "OpenAI",
-                  "family": "GPT-6.3",
-                  "model": "GPT-6.3 Astra",
-                  "context_window": 1050000,
-                  "max_output": 128000,
-                  "knowledge_cutoff": "2026-05-18",
-                  "reasoning": {
-                    "type": "reasoning effort",
-                    "levels": [
-                      "low",
-                      "medium",
-                      "high",
-                      "xhigh",
-                      "max"
-                    ],
-                    "default": null
-                  },
-                  "modalities": {
-                    "input": [
-                      "text",
-                      "image",
-                      "audio"
-                    ],
-                    "output": [
-                      "text"
-                    ]
-                  },
-                  "pricing": {
-                    "tiered": {
-                      "basis": "input_tokens_per_request",
-                      "verified_at": "2026-12-15",
-                      "source_url": "https://developers.openai.com/api/docs/pricing.md",
-                      "scopes": [
-                        {
-                          "scope": "Global",
-                          "regions": [
-                            "Global Standard API"
-                          ],
-                          "tiers": [
-                            {
-                              "min_input_tokens": 1,
-                              "max_input_tokens": 272000,
-                              "input": 8.0,
-                              "output": 40.0,
-                              "cached_input": 0.4,
-                              "cache_write": 10.0,
-                              "cache_write_12h": 20.0
-                            },
-                            {
-                              "min_input_tokens": 272001,
-                              "max_input_tokens": null,
-                              "input": 16.0,
-                              "output": 60.0,
-                              "cached_input": 0.8,
-                              "cache_write": 20.0,
-                              "cache_write_12h": 40.0
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                },
-                "evidence": {
-                  "provider": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "family": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "model": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "context_window": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "max_output": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "reasoning": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "modalities": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-                  "pricing": "https://developers.openai.com/api/docs/pricing.md"
-                },
-                "event_id": "evt_b8cbc60dd9a1cbe0ee67",
-                "event_hash": "b8cbc60dd9a1cbe0ee67788bed4eca7e0275fc5b79e8035c1ee8e1aab25812df"
-              }
-            ]
-          }
-        ],
+        "models": [],
         "source_urls": [
-          "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-          "https://developers.openai.com/api/docs/pricing.md",
-          "https://openai.com/index/chatgpt-financial-services-updates",
-          "https://openai.com/index/introducing-gpt-6-3-astra/"
+          "https://openai.com/index/openai-safety-cases-update"
         ]
       },
       "requested_output": {
@@ -2278,8 +2150,6 @@
           "what_changed",
           "why_it_matters",
           "key_facts",
-          "pricing_or_capability_impact",
-          "before_vs_after",
           "who_should_care",
           "what_to_verify",
           "faq",
