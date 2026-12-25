@@ -6,6 +6,7 @@ Generated archive and news snapshots are not manually edited.
 """
 
 REVIEWED_NEWS = {
+    'https://openai.com/index/openai-safety-cases-update': {"source": "OpenAI", "title": "An update on OpenAI’s approach to safety cases", "status": "accept", "category": "Research", "rationale": "Owner-directed review of research safety cases and model-output pauses"},
     "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/": {
         "source": "Google AI",
         "title": "New updates to SynthID Detector",

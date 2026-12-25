@@ -67,6 +67,44 @@
       "last_seen": "2026-12-25T10:42:37.090597Z"
     },
     {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "published": "2026-12-22T12:00:00Z",
+      "summary": "OpenAI says every internal research job involving inference now requires an approved safety case. It reported at least 41 pauses of model output in mainline frontier reinforcement learning and post-training runs from September through November 2026; 33 involved control failures and eight followed seven model-behavior investigations. The company also released a redacted safety case for an unreleased model, IM2.",
+      "relevance_status": "accept",
+      "relevance_reason": "human_approved",
+      "category": "Research",
+      "tags": [
+        "Security",
+        "OpenAI"
+      ],
+      "signal_slug": "openai-safety-cases-41-pauses",
+      "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
+      "summary_origin": "reviewed-primary-source",
+      "modified_at": "2026-12-25T00:00:00Z",
+      "editorial_reviewed_at": "2026-12-25",
+      "signal_score": 41,
+      "score_factors": [
+        "safety"
+      ],
+      "seo_quality_score": 70,
+      "seo_quality_factors": [
+        "substantive-source-summary",
+        "durable-intelligence-layer",
+        "high-value-topic",
+        "verified-editorial-evidence"
+      ],
+      "seo_eligible": true,
+      "editorial": {
+        "what_changed": "Every OpenAI research job involving inference now needs an approved safety case, enforced through Control Room.",
+        "why_it_matters": "Approval links a specific workload to evidence, monitoring and stop conditions; 41 reported pauses show how controls were used in selected frontier runs.",
+        "what_to_verify": "Separate control failures from model-behavior investigations, and do not generalize the IM2 stop rule or infer unreported failure rates."
+      },
+      "first_seen": "2026-12-22T21:55:45.054521Z",
+      "last_seen": "2026-12-25T10:16:00.970861Z"
+    },
+    {
       "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
       "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
       "source": "GitHub",
@@ -14584,7 +14622,7 @@
     "publishing_configured": 9,
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
-      "OpenAI": 191,
+      "OpenAI": 192,
       "Google AI": 35,
       "Hugging Face": 76,
       "GitHub": 117,
@@ -14595,7 +14633,7 @@
       "Microsoft": 3
     },
     "current_counts": {
-      "OpenAI": 6,
+      "OpenAI": 7,
       "Google AI": 5,
       "Hugging Face": 2,
       "GitHub": 4,
@@ -14619,7 +14657,7 @@
         "age_rejection_count": 1419,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 6,
+        "publish_count": 7,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,

@@ -26,6 +26,20 @@
       "signal_score": 31
     },
     {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "summary": "OpenAI says every internal research job involving inference now requires an approved safety case. It reported at least 41 pauses of model output in mainline frontier reinforcement learning and post-training runs from September through November 2026; 33 involved control failures and eight followed seven model-behavior investigations. The company also released a redacted safety case for an unreleased model, IM2.",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
+      "source": "OpenAI",
+      "published": "2026-12-22T12:00:00Z",
+      "category": "Research",
+      "tags": [
+        "Security",
+        "OpenAI"
+      ],
+      "signal_score": 41
+    },
+    {
       "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
       "summary": "On December 21, 2026, GitHub made Claude Opus 5.6 and Claude Sonnet 5.6 generally available in Copilot. Opus targets eligible Pro+, Max and organization plans, while Sonnet also supports Pro. SXF compares model performance, provider pricing, retention policy, and a repeatable cost-per-accepted-change test for engineering teams.",
       "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
@@ -288,7 +302,7 @@
     "publishing_configured": 9,
     "lifecycle_version": "sxf-source-lifecycle-v1",
     "archive_counts": {
-      "OpenAI": 191,
+      "OpenAI": 192,
       "Google AI": 35,
       "Hugging Face": 76,
       "GitHub": 117,
@@ -299,7 +313,7 @@
       "Microsoft": 3
     },
     "current_counts": {
-      "OpenAI": 6,
+      "OpenAI": 7,
       "Google AI": 5,
       "Hugging Face": 2,
       "GitHub": 4,
@@ -323,7 +337,7 @@
         "age_rejection_count": 1419,
         "relevance_rejection_count": 0,
         "quality_rejection_count": 0,
-        "publish_count": 6,
+        "publish_count": 7,
         "adapter": "rss",
         "adapter_contract_version": null,
         "adapter_discovered_count": 0,
