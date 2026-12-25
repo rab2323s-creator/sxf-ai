@@ -102,9 +102,12 @@ class NewsRelevanceTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
 
     def test_all_reviewed_records(self):
-        self.assertEqual(len(REVIEWED_NEWS), 41)
-        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 39)
+        self.assertEqual(len(REVIEWED_NEWS), 42)
+        self.assertEqual(sum(x["status"] == "accept" for x in REVIEWED_NEWS.values()), 40)
         self.assertEqual(sum(x["status"] == "reject" for x in REVIEWED_NEWS.values()), 2)
+        safety = REVIEWED_NEWS["https://openai.com/index/openai-safety-cases-update"]
+        self.assertEqual((safety["status"], safety["source"], safety["category"]),
+                         ("accept", "OpenAI", "Research"))
         anthropic = REVIEWED_NEWS["https://www.anthropic.com/news/risk-report-updates"]
         self.assertEqual(anthropic["status"], "accept")
         self.assertEqual(anthropic["source"], "Anthropic")
