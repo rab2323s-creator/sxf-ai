@@ -12117,10 +12117,18 @@ def build_discovery_pages(items, current_items):
             spotlight = "<section class=\"shell signals-snapshot\" aria-label=\"Featured GPT-Ada physics report\"><div class=\"intel-section-head\"><div><p class=\"eyebrow\">AI RESEARCH / NEWS ANALYSIS · DECEMBER 26, 2026</p><h2>GPT-Ada and Physics: What OpenAI’s Two Research Papers Actually Show</h2><p>Explore the cosmology and particle-physics preprints, the researchers’ methods, access limits and the claims that remain unverified.</p></div><a href=\"/signals/gpt-ada-physics-research/\">Read the report →</a></div></section>"
             physics_index.write_text(physics_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep the owner-approved Amazon shopping report visible after feed regeneration.
+    amazon_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "amazon-ai-shopping-agent" / "index.html").is_file() and amazon_index.is_file():
+        amazon_html = amazon_index.read_text(encoding="utf-8")
+        if "/signals/amazon-ai-shopping-agent/" not in amazon_html:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Featured Amazon AI shopping report"><div class="intel-section-head"><div><p class="eyebrow">AI COMMERCE / NEWS ANALYSIS · DECEMBER 26, 2026</p><h2>Amazon AI Shopping Agent: How It Works &amp; Availability</h2><p>Learn how Amazon shopping works with Instinct and Alexa for Shopping, including availability and checkout.</p></div><a href="/signals/amazon-ai-shopping-agent/">Read the report →</a></div></section>'
+            amazon_index.write_text(amazon_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
