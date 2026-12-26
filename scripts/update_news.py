@@ -12109,10 +12109,18 @@ def build_discovery_pages(items, current_items):
             spotlight = '<section class="shell signals-snapshot" aria-label="Featured GPT-Ada animation report"><div class="intel-section-head"><div><p class="eyebrow">AI ANIMATION / NEWS ANALYSIS · DECEMBER 24, 2026</p><h2>OpenAI GPT-Ada Animation: How Editable 3D Worlds Work</h2><p>OpenAI previews GPT-Ada animation with editable 3D scenes. See how it works, how it differs from AI video, access limits and what artists should verify.</p></div><a href="/signals/openai-gpt-ada-animation/">Read the report →</a></div></section>'
             animation_index.write_text(animation_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep the owner-approved physics analysis discoverable after feed regeneration.
+    physics_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "gpt-ada-physics-research" / "index.html").is_file() and physics_index.is_file():
+        physics_html = physics_index.read_text(encoding="utf-8")
+        if "/signals/gpt-ada-physics-research/" not in physics_html:
+            spotlight = "<section class=\"shell signals-snapshot\" aria-label=\"Featured GPT-Ada physics report\"><div class=\"intel-section-head\"><div><p class=\"eyebrow\">AI RESEARCH / NEWS ANALYSIS · DECEMBER 26, 2026</p><h2>GPT-Ada and Physics: What OpenAI’s Two Research Papers Actually Show</h2><p>Explore the cosmology and particle-physics preprints, the researchers’ methods, access limits and the claims that remain unverified.</p></div><a href=\"/signals/gpt-ada-physics-research/\">Read the report →</a></div></section>"
+            physics_index.write_text(physics_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
