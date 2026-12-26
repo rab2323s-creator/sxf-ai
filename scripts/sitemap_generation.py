@@ -179,6 +179,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/signals/openai-eim-1-ai-agents-wedding/", "2026-12-24"),
         sitemap_entry(f"{BASE_URL}/signals/openai-gpt-ada-animation/", "2026-12-24"),
         sitemap_entry(f"{BASE_URL}/signals/gpt-ada-physics-research/", "2026-12-26"),
+        sitemap_entry(f"{BASE_URL}/signals/amazon-ai-shopping-agent/", "2026-12-26"),
         # Permanently approved, independently authored service-incident report.
         sitemap_image_entry(
             f"{BASE_URL}/signals/microsoft-365-outage-outlook-teams-copilot-2026/",
