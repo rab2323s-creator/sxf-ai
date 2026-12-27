@@ -125,6 +125,10 @@ def test_organizational_agi(browser, port):
         citation.click()
         assert page.evaluate("location.hash === '#ref-34'")
         assert page.locator("#ref-34 a").get_attribute("href") == "https://www.rfc-editor.org/rfc/rfc8785.html"
+        if width == 1440:
+            page.emulate_media(media="print")
+            assert page.locator(".skip-link").is_hidden()
+            assert page.locator("#ref-34").is_visible()
         page.close()
     print("PASS: Organizational AGI article, contents and citations work without JavaScript at all widths")
 
