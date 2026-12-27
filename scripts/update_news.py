@@ -8833,6 +8833,16 @@ def guides_index_html(items, current_items):
             "read_time": "22 min",
         },
         {
+            "href": "/guides/gguf-vs-awq-vs-gptq/",
+            "category": "Models · Quantization · Local AI",
+            "categories": ["models", "research", "tools", "open-source"],
+            "kicker": "LLM QUANTIZATION COMPARISON",
+            "title": "GGUF vs AWQ vs GPTQ: Which Is Best for LLM Inference?",
+            "description": "Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference.",
+            "meta": "Inference speed · Accuracy · GPU VRAM",
+            "read_time": "12 min",
+        },
+        {
             "href": "/guides/best-embedding-models-for-rag/",
             "category": "Models · Retrieval · RAG",
             "categories": ["models", "research", "tools", "coding"],
@@ -9166,7 +9176,7 @@ def guides_index_html(items, current_items):
     library_cards = "".join(
         f'''<article class="guide-library-card" data-categories="{escape(" ".join(g["categories"]), quote=True)}" data-search="{escape((g["title"] + " " + g["description"] + " " + g["category"] + " " + g["meta"]).lower(), quote=True)}">
           <a href="{escape(g["href"], quote=True)}">
-            <div class="guide-library-meta"><span>{escape(g["category"])}</span><span>Updated {escape(g["updated"])} · {escape(g["read_time"])}</span></div>
+            <div class="guide-library-meta"><span>{escape(g["category"])}</span><span>{("Updated " + escape(g["updated"]) + " · ") if g.get("updated") else ""}{escape(g["read_time"])}</span></div>
             <h3>{escape(g["title"])}</h3>
             <p>{escape(g["description"])}</p>
             <div class="guide-library-foot"><small>{escape(g["meta"])}</small><b>Open guide ↗</b></div>
