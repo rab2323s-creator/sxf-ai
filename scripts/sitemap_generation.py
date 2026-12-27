@@ -182,6 +182,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/signals/amazon-ai-shopping-agent/", "2026-12-26"),
         sitemap_entry(f"{BASE_URL}/signals/gpt-ada-github-copilot-preview/", "2026-12-27"),
         sitemap_entry(f"{BASE_URL}/signals/lfm3-dflash2-local-ai-speed/", "2026-12-27"),
+        sitemap_entry(f"{BASE_URL}/signals/alibaba-happyshrimp-2-0/", "2026-12-27"),
         # Permanently approved, independently authored service-incident report.
         sitemap_image_entry(
             f"{BASE_URL}/signals/microsoft-365-outage-outlook-teams-copilot-2026/",
