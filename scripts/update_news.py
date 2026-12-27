@@ -12125,10 +12125,18 @@ def build_discovery_pages(items, current_items):
             spotlight = '<section class="shell signals-snapshot" aria-label="Featured Amazon AI shopping report"><div class="intel-section-head"><div><p class="eyebrow">AI COMMERCE / NEWS ANALYSIS · DECEMBER 26, 2026</p><h2>Amazon AI Shopping Agent: How It Works &amp; Availability</h2><p>Learn how Amazon shopping works with Instinct and Alexa for Shopping, including availability and checkout.</p></div><a href="/signals/amazon-ai-shopping-agent/">Read the report →</a></div></section>'
             amazon_index.write_text(amazon_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep the approved GPT-Ada Copilot report discoverable after regeneration.
+    ada_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "gpt-ada-github-copilot-preview" / "index.html").is_file() and ada_index.is_file():
+        ada_html = ada_index.read_text(encoding="utf-8")
+        if "/signals/gpt-ada-github-copilot-preview/" not in ada_html:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Featured GPT-Ada Copilot report"><div class="intel-section-head"><div><p class="eyebrow">AI CODING / NEWS ANALYSIS · DECEMBER 27, 2026</p><h2>GPT-Ada in GitHub Copilot: Private Preview, Access and Pricing</h2><p>Who can access the private preview, supported editors and what GitHub says about pricing.</p></div><a href="/signals/gpt-ada-github-copilot-preview/">Read the report →</a></div></section>'
+            ada_index.write_text(ada_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
