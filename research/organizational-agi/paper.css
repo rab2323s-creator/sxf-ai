@@ -1,0 +1,104 @@
+.organizational-agi .paper-authors {
+  display: block;
+}
+
+.organizational-agi .paper-reading {
+  margin-block-start: 0;
+}
+
+.organizational-agi .paper-rail ol ol {
+  margin: 0 0 .4rem .65rem;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+
+.organizational-agi .paper-rail a:focus-visible {
+  outline-offset: -2px;
+}
+
+.organizational-agi .paper-keywords {
+  border-top: 1px solid var(--paper-line);
+  margin-top: 1.4rem;
+  padding-top: .8rem;
+  font-size: .95rem;
+}
+
+.organizational-agi .paper-table tbody th {
+  font-weight: 650;
+}
+
+.organizational-agi .paper-table th:only-of-type[scope="row"] {
+  width: 20%;
+}
+
+.organizational-agi .paper-table:has(thead th:nth-child(5)) table {
+  min-width: 46rem;
+}
+
+.organizational-agi .paper-prose pre {
+  overflow-wrap: normal;
+  tab-size: 4;
+}
+
+.organizational-agi .paper-prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.organizational-agi .paper-cite {
+  white-space: nowrap;
+}
+
+.organizational-agi .paper-reference-list li {
+  margin-bottom: .7rem;
+}
+
+.organizational-agi .paper-reference-list li:target {
+  outline: 2px solid var(--paper-green);
+  outline-offset: .35rem;
+}
+
+.organizational-agi .paper-disclosure {
+  border-top: 1px solid var(--paper-line);
+  padding-top: 1rem;
+}
+
+@media print {
+  .organizational-agi {
+    background: white;
+    color: #12212a;
+  }
+
+  .organizational-agi :is(.skip-link, .site-header, .case-crumbs, .paper-related, .footer) {
+    display: none;
+  }
+
+  .organizational-agi .case-shell {
+    width: 100%;
+  }
+
+  .organizational-agi .paper-masthead {
+    padding-block: 0 1.5rem;
+  }
+
+  .organizational-agi .paper-masthead h1 {
+    font-size: 28pt;
+  }
+
+  .organizational-agi .paper-table table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .organizational-agi .paper-table:has(thead th:nth-child(5)) table {
+    min-width: 0;
+  }
+
+  .organizational-agi .paper-prose pre {
+    background: white;
+    border: 1px solid var(--paper-line);
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}

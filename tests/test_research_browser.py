@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURED_RESEARCH_ROUTES = (
+    "/research/organizational-agi/",
     "/research/claude-sonnet-5-6-vs-5-5-benchmark/",
     "/research/invoice-ocr-benchmark/",
     "/research/voice-agent-benchmark-analysis/",
@@ -92,12 +93,44 @@ def test_viewports(server):
             print(f"PASS: {name} viewport={width} no horizontal overflow, clear cards/navigation, compact hero, working details and anchors")
             page.close()
         test_case_studies(browser, server.server_port)
+        test_organizational_agi(browser, server.server_port)
         test_monographs(browser, server.server_port, "hermoso", "hermoso-agentic-marketing",
                          (("study", "", 19), ("analysis", "analysis/", 7), ("interview", "interview/", 5)))
         test_monographs(browser, server.server_port, "emagi", "emagi-digital-employees",
                          (("study", "", 25), ("analysis", "analysis/", 9), ("interview", "interview/", 9),
                           ("evidence", "evidence/", 5)))
         browser.close()
+
+
+def test_organizational_agi(browser, port):
+    url = f"http://127.0.0.1:{port}/research/organizational-agi/"
+    for width in (320, 768, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=False,
+                                reduced_motion="reduce")
+        assert page.goto(url).ok
+        assert page.locator("h1").count() == 1
+        assert page.locator(".paper-table table").count() == 17
+        assert page.locator(".paper-reference-list li").count() == 34
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        toc = page.locator(".paper-desktop-toc")
+        if width <= 880:
+            toc = page.locator(".paper-mobile-toc")
+            toc.locator("summary").click()
+        toc.get_by_role("link", name="7.3 The eight transfer conditions", exact=True).click()
+        assert page.evaluate("location.hash === '#73-the-eight-transfer-conditions'")
+        conditions = page.get_by_role("region", name="7.3 The eight transfer conditions", exact=True)
+        assert conditions.locator("tbody tr").count() == 8
+        citation = page.locator('.paper-cite[href="#ref-34"]')
+        citation.click()
+        assert page.evaluate("location.hash === '#ref-34'")
+        assert page.locator("#ref-34 a").get_attribute("href") == "https://www.rfc-editor.org/rfc/rfc8785.html"
+        if width == 1440:
+            page.emulate_media(media="print")
+            assert page.locator(".skip-link").is_hidden()
+            assert page.locator("#ref-34").is_visible()
+        page.close()
+    print("PASS: Organizational AGI article, contents and citations work without JavaScript at all widths")
 
 
 def test_case_studies(browser, port):
