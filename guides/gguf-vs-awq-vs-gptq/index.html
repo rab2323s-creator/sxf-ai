@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="color-scheme" content="dark" />
+      <title>GGUF vs AWQ vs GPTQ: Speed, Accuracy &amp; VRAM</title>
+      <meta name="description" content="Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference." />
+      <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+      <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+      <meta name="theme-color" content="#07090d" />
+      <link rel="canonical" href="https://sxf.si/guides/gguf-vs-awq-vs-gptq/" />
+      <link rel="alternate" hreflang="en" href="https://sxf.si/guides/gguf-vs-awq-vs-gptq/" />
+      <link rel="alternate" hreflang="x-default" href="https://sxf.si/guides/gguf-vs-awq-vs-gptq/" />
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      <meta property="og:type" content="article" />
+      <meta property="og:site_name" content="SXF / AI" />
+      <meta property="og:title" content="GGUF vs AWQ vs GPTQ: Speed, Accuracy &amp; VRAM" />
+      <meta property="og:description" content="Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference." />
+      <meta property="og:url" content="https://sxf.si/guides/gguf-vs-awq-vs-gptq/" />
+      <meta property="og:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="SXF / AI — The AI Signals Hub" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://sxf.si/assets/og/sxf-ai-social.webp" />
+      <meta name="twitter:image:alt" content="SXF / AI — The AI Signals Hub" />
+      <meta name="twitter:title" content="GGUF vs AWQ vs GPTQ: Speed, Accuracy &amp; VRAM" />
+      <meta name="twitter:description" content="Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference." />
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vivamediacreative.com/#organization",
+      "name": "Viva Media Creative",
+      "url": "https://vivamediacreative.com/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://vivamediacreative.com/labs/#organization",
+      "name": "VMC Labs",
+      "url": "https://vivamediacreative.com/labs/",
+      "parentOrganization": {
+        "@id": "https://vivamediacreative.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sxf.si/#publisher",
+      "name": "SXF / AI",
+      "url": "https://sxf.si/",
+      "sameAs": [
+        "https://www.facebook.com/sxf.si",
+        "https://www.linkedin.com/showcase/sxf-ai/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sxf.si/#website",
+      "sameAs": [
+        "https://www.facebook.com/sxf.si",
+        "https://www.linkedin.com/showcase/sxf-ai/"
+      ],
+      "url": "https://sxf.si/",
+      "name": "SXF / AI",
+      "alternateName": "SXF AI",
+      "description": "Compare AI models and agents across capabilities, benchmarks and API pricing. Explore research, track updates and make source-backed decisions with SXF / AI.",
+      "publisher": {
+        "@id": "https://vivamediacreative.com/labs/#organization"
+      },
+      "creator": {
+        "@id": "https://vivamediacreative.com/labs/#organization"
+      },
+      "publishingPrinciples": "https://sxf.si/about/#method",
+      "image": {
+        "@id": "https://sxf.si/#primaryimage"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://sxf.si/#primaryimage",
+      "url": "https://sxf.si/assets/og/sxf-ai-social.webp",
+      "contentUrl": "https://sxf.si/assets/og/sxf-ai-social.webp",
+      "width": 1200,
+      "height": 630,
+      "caption": "SXF / AI — AI models, AI agents and research"
+    },
+    {
+      "@type": [
+        "WebPage",
+        "FAQPage"
+      ],
+      "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#webpage",
+      "url": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/",
+      "name": "GGUF vs AWQ vs GPTQ: Speed, Accuracy & VRAM",
+      "description": "Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sxf.si/#website"
+      },
+      "publisher": {
+        "@id": "https://sxf.si/#publisher"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://sxf.si/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#breadcrumb"
+      },
+      "hasPart": {
+        "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#article"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GGUF better than AWQ for local AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GGUF is usually the more flexible starting point for CPU inference, Apple Silicon and mixed CPU/GPU setups. A supported AWQ checkpoint may be preferable for GPU-resident serving where an optimized kernel provides higher throughput."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AWQ faster than GPTQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not universally. Both methods can use optimized GPU kernels. Compare exact checkpoint and backend configurations under the same hardware, context length and concurrency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Q4_K_M the same as AWQ 4-bit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Q4_K_M is a mixed GGUF quantization preset, whereas AWQ uses activation-aware weight compression. Both belong to the nominal 4-bit class but can differ in effective storage, precision and quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AWQ and GPTQ run on a CPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some implementations support CPU execution, but compatibility and speed vary. GGUF with llama.cpp is a well-established choice for CPU-only local LLM inference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert GGUF to AWQ or GPTQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not treat changing the file extension as a conversion. Specialized conversion or requantization paths exist, but recompressing already quantized weights can introduce additional error. Where available, build the target quantization from the original FP16 or BF16 checkpoint."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#article",
+      "url": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/",
+      "headline": "GGUF vs AWQ vs GPTQ: Which Is Best for LLM Inference?",
+      "description": "Compare GGUF vs AWQ vs GPTQ with published speed and accuracy benchmarks, real model sizes, VRAM requirements, and hardware support for LLM inference.",
+      "mainEntityOfPage": {
+        "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#webpage"
+      },
+      "author": {
+        "@id": "https://sxf.si/#publisher"
+      },
+      "publisher": {
+        "@id": "https://sxf.si/#publisher"
+      },
+      "image": {
+        "@id": "https://sxf.si/#primaryimage"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "articleSection": "AI Model Quantization",
+      "keywords": [
+        "GGUF vs AWQ",
+        "AWQ vs GPTQ",
+        "GGUF vs GPTQ",
+        "GGUF vs AWQ vs GPTQ",
+        "inference speed",
+        "accuracy",
+        "VRAM requirements"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "LLM quantization"
+        },
+        {
+          "@type": "Thing",
+          "name": "GGUF"
+        },
+        {
+          "@type": "Thing",
+          "name": "Activation-aware Weight Quantization (AWQ)"
+        },
+        {
+          "@type": "Thing",
+          "name": "GPTQ"
+        },
+        {
+          "@type": "Thing",
+          "name": "LLM inference"
+        },
+        {
+          "@type": "Thing",
+          "name": "GPU memory"
+        }
+      ],
+      "citation": [
+        "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+        "https://arxiv.org/abs/2306.00978",
+        "https://arxiv.org/abs/2210.17323",
+        "https://jarvislabs.ai/blog/vllm-quantization-complete-guide-benchmarks",
+        "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main",
+        "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ/tree/main",
+        "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4/tree/main",
+        "https://qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html",
+        "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+        "https://docs.vllm.ai/en/latest/features/quantization/",
+        "https://huggingface.co/docs/transformers/en/quantization/selecting",
+        "https://github.com/ollama/ollama/blob/main/docs/import.mdx",
+        "https://lmstudio.ai/docs/cli/local-models/load",
+        "https://docs.vllm.ai/en/latest/features/quantization/gguf/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SXF / AI",
+          "item": "https://sxf.si/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://sxf.si/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GGUF vs AWQ vs GPTQ",
+          "item": "https://sxf.si/guides/gguf-vs-awq-vs-gptq/"
+        }
+      ]
+    }
+  ]
+}
+      </script>
+      <link rel="stylesheet" href="/styles.css" />
+      <link rel="stylesheet" href="/intelligence.css" />
+      <meta property="og:locale" content="en_US" />
+      <link rel="stylesheet" href="/guides/gguf-vs-awq-vs-gptq/comparison.css" />
+    </head>
+<body class="intel-page guide-format-comparison">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+      <a class="brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+      <nav class="top-nav" aria-label="Primary navigation"><a href="/models/">Models</a><a href="/compare/">Compare</a><a href="/topics/">Topics</a><a href="/tools/">Tools</a><a href="/research/">Research</a><a href="/open-source/">Open Source</a><a href="/guides/" aria-current="page">Guides</a><a href="/superintelligence/">Superintelligence</a><a href="/brief/">Brief</a><a href="/about/">About</a></nav>
+      <div class="header-status"><span class="pulse-dot"></span>LIVE</div>
+    </div></header>
+  <main id="main">
+    <article aria-labelledby="article-title">
+      <header class="guide-article-hero shell" id="top">
+        <nav class="intel-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">SXF / AI</a><span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a><span aria-hidden="true">/</span>
+          <span aria-current="page">GGUF vs AWQ vs GPTQ</span>
+        </nav>
+        <p class="eyebrow"><a href="/about/">SXF / AI</a> · LLM Quantization</p>
+        <h1 id="article-title">GGUF vs AWQ vs GPTQ: Which Is Best for LLM Inference?</h1>
+        <div class="guide-answer" id="answer">
+          <span class="guide-answer-label">Direct answer</span>
+          <p><strong>GGUF is generally the best starting point for local LLM inference on a CPU, an Apple Silicon Mac, or a computer with limited VRAM. AWQ and GPTQ are strong alternatives for GPU-based inference and local LLM servers when the model, hardware and serving engine support optimized kernels.</strong> Neither AWQ nor GPTQ is consistently faster or more accurate across all models and hardware.</p>
+        </div>
+        <p class="guide-deck">The right choice depends on the actual checkpoint size, available memory, context length, target inference engine and whether you are serving one user or many. This guide compares all three using official model files, published benchmarks and practical hardware recommendations.</p>
+        <p class="format-note"><strong>Important distinction:</strong> GGUF is a model file format, whereas AWQ and GPTQ are quantization methods. They are compared in this guide because they represent three widely used approaches to distributing and deploying quantized LLMs. Understanding this distinction helps explain why GGUF is commonly associated with local inference tools, while AWQ and GPTQ are frequently used in optimized GPU inference environments.</p>
+      </header>
+      <div class="guide-reading shell">
+        <nav class="guide-toc" aria-labelledby="toc-title">
+          <span id="toc-title">On this page</span>
+          <a href="#answer">Direct answer</a>
+          <a href="#comparison">Quick comparison</a>
+          <a href="#gguf">GGUF quantization</a>
+          <a href="#awq">AWQ</a>
+          <a href="#gptq">GPTQ</a>
+          <a href="#gguf-vs-awq">GGUF vs AWQ</a>
+          <a href="#awq-vs-gptq">AWQ vs GPTQ</a>
+          <a href="#gguf-vs-gptq">GGUF vs GPTQ</a>
+          <a href="#benchmarks">Speed and accuracy benchmarks</a>
+          <a href="#vram">VRAM and checkpoint sizes</a>
+          <a href="#hardware">Hardware recommendations</a>
+          <a href="#runtimes">Ollama, LM Studio and vLLM</a>
+          <a href="#choose">Choosing a checkpoint</a>
+          <a href="#faq">Frequently asked questions</a>
+          <a href="#verdict">Final verdict</a>
+          <a href="#sources">Sources and methodology</a>
+          <a href="#related">Related guides</a>
+          <a class="guide-toc-top" href="#top">Back to top ↑</a>
+        </nav>
+        <div class="guide-prose">
+          <section id="comparison">
+            <h2 id="comparison-heading">GGUF vs AWQ vs GPTQ: Quick Comparison</h2>
+            <div class="guide-table-wrap" role="region" aria-labelledby="comparison-heading" tabindex="0">
+              <table class="guide-table" aria-labelledby="comparison-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">GGUF</th>
+                    <th scope="col">AWQ</th>
+                    <th scope="col">GPTQ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Technology</th>
+                    <td>File container for model tensors and metadata</td>
+                    <td>Activation-aware weight quantization</td>
+                    <td>Error-compensating weight quantization</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Typical precision</th>
+                    <td>Q2–Q8 variants, FP16/BF16 and other types</td>
+                    <td>Usually 4-bit weights</td>
+                    <td>Commonly 4-bit; other widths also exist</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CPU-only inference</th>
+                    <td>Established support in llama.cpp</td>
+                    <td>Backend-dependent</td>
+                    <td>Backend-dependent</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Apple Silicon</th>
+                    <td>Established Metal support</td>
+                    <td>Check specific implementation</td>
+                    <td>Check specific implementation</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NVIDIA GPU</th>
+                    <td>Supported by compatible engines</td>
+                    <td>Optimized kernels available</td>
+                    <td>Optimized kernels available</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CPU/GPU offloading</th>
+                    <td>Established llama.cpp workflow</td>
+                    <td>Engine-dependent</td>
+                    <td>Engine-dependent</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Local desktop apps</th>
+                    <td>Commonly used</td>
+                    <td>Runtime-dependent</td>
+                    <td>Runtime-dependent</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">High-concurrency serving</th>
+                    <td>Depends heavily on engine</td>
+                    <td>Strong candidate with optimized kernels</td>
+                    <td>Strong candidate with optimized kernels</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Typical software</th>
+                    <td>llama.cpp, Ollama, LM Studio</td>
+                    <td>vLLM, Transformers and other supported engines</td>
+                    <td>vLLM, Transformers and other supported engines</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="format-note"><strong>Quick recommendation:</strong> Start with GGUF Q4_K_M for personal local AI. For a GPU-resident server, test a supported AWQ or GPTQ checkpoint using the actual serving backend. Prefer the solution that meets your quality, latency and memory requirements rather than assuming a quantization label guarantees performance.</p>
+          </section>
+
+          <section id="gguf">
+            <h2 id="gguf-heading">What Is GGUF Quantization?</h2>
+            <p>GGUF stores tensors and model metadata in a binary format supported by the GGML ecosystem. A GGUF checkpoint can include quantized or higher-precision tensors, architecture details and tokenizer metadata. Large models may be split across multiple GGUF files.</p>
+            <p>Its practical advantage is deployment flexibility. With llama.cpp and compatible runtimes, users can execute a model on the CPU, accelerate it on a GPU, or distribute layers between GPU memory and system RAM.</p>
+            <div class="guide-table-wrap" role="region" aria-labelledby="gguf-heading" tabindex="0">
+              <table class="guide-table" aria-labelledby="gguf-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Common GGUF type</th>
+                    <th scope="col">When to consider it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Q4_0</th>
+                    <td>Legacy 4-bit variant; evaluate when compatibility or a specific kernel matters</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Q4_K_M</th>
+                    <td>General starting point for memory-constrained local inference</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Q5_K_M</th>
+                    <td>More memory available and greater emphasis on quality</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Q6_K / Q8_0</th>
+                    <td>Quality-sensitive inference with sufficient memory</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">F16 / BF16</th>
+                    <td>Higher-precision reference or supported deployment without low-bit weight quantization</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Q4_K_M is a mixed-precision quantization preset, not exactly four bits for every parameter. Its effective storage includes block metadata and tensors treated at different precisions. For two versions of the same model, compare the actual files rather than calculating size from the name alone.</p>
+            <p>See the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a> and <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md">llama.cpp quantization documentation</a>.</p>
+          </section>
+
+          <section id="awq">
+            <h2 id="awq-heading">What Is AWQ?</h2>
+            <p>AWQ stands for Activation-aware Weight Quantization. It uses activation statistics from representative data to identify sensitive weight channels and applies scaling to reduce quantization error. This helps protect model behavior while compressing weights to low precision.</p>
+            <p>A typical 4-bit AWQ deployment uses quantized weights with higher-precision activations, often described as W4A16. It does not imply that activations, KV cache or every tensor in the model also run at four bits.</p>
+            <p>AWQ is useful when a compatible GPU inference engine can execute the packed weights efficiently. The quantization algorithm alone does not determine speed: group size, weight layout, kernel support and the GPU architecture also matter.</p>
+            <p class="format-source">Source: <a href="https://arxiv.org/abs/2306.00978">AWQ research paper</a>.</p>
+          </section>
+
+          <section id="gptq">
+            <h2 id="gptq-heading">What Is GPTQ?</h2>
+            <p><strong>GPTQ</strong> is a post-training quantization method introduced in the research paper <em>GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</em>. It reduces model weight precision while aiming to preserve model quality and enable more efficient inference.</p>
+            <p>GPTQ uses approximate second-order information to account for quantization errors during weight compression. Its checkpoints commonly use 4-bit weights, although other bit widths are possible. Performance and quality depend on calibration, group size, activation ordering, weight packing and the chosen backend.</p>
+            <p class="format-source">Source: <a href="https://arxiv.org/abs/2210.17323">GPTQ research paper</a>.</p>
+          </section>
+
+          <section id="gguf-vs-awq">
+            <h2 id="gguf-vs-awq-heading">GGUF vs AWQ: Which Is Better for Local LLM Inference?</h2>
+            <p>Choose GGUF when you need flexible deployment across CPUs and GPUs, run local AI models on Apple Silicon, or cannot fit the entire model in dedicated GPU memory. Choose AWQ when you have compatible GPU hardware and an inference engine with an efficient AWQ kernel.</p>
+            <p>The biggest difference is how the checkpoint fits into the runtime. A GGUF model can run partly on the CPU if necessary; a conventional GPU-oriented AWQ deployment generally benefits from keeping its working model on the accelerator. CPU offloading can increase capacity but often reduces speed, so a partially offloaded GGUF model should not be compared with a fully GPU-resident AWQ model without acknowledging that difference.</p>
+            <p>For quality, compare the same base model at similar effective precision. A Q8_0 GGUF is not a fair compression-for-compression comparison with 4-bit AWQ. A Q4_K_M comparison is more relevant, but the effective bit width and treatment of sensitive tensors can still differ.</p>
+          </section>
+
+          <section id="awq-vs-gptq">
+            <h2 id="awq-vs-gptq-heading">AWQ vs GPTQ: Which Is Faster and More Accurate?</h2>
+            <p>AWQ uses activation-informed scaling; GPTQ uses approximate second-order error compensation. Both are intended to preserve useful model behavior while reducing weight precision.</p>
+            <p>Neither is inherently faster. Optimized matrix-multiplication kernels can substantially change the performance of the same checkpoint. Moreover, a quality advantage on perplexity does not guarantee an advantage on coding, mathematics or instruction following.</p>
+            <p>For a local LLM server or <a href="/guides/open-weight-llm-hosting/">production API</a>, evaluate both methods through a compatible runtime using the same workload. The benchmark below illustrates why selecting the execution kernel is at least as important as selecting the quantization method.</p>
+          </section>
+
+          <section id="gguf-vs-gptq">
+            <h2 id="gguf-vs-gptq-heading">GGUF vs GPTQ: Which Should You Choose?</h2>
+            <p>GGUF is the practical starting point for CPU inference, desktop applications and mixed CPU/GPU memory. GPTQ is worth evaluating for fully GPU-resident inference when a suitable model and optimized kernel are available.</p>
+            <p>If a GGUF model fits completely in your GPU memory, test native GPU inference rather than assuming GPTQ will be faster. Conversely, if high-concurrency serving is the priority, a supported GPTQ or AWQ configuration may provide better throughput than a GGUF deployment using a less optimized server backend.</p>
+          </section>
+
+          <section id="benchmarks">
+            <h2 id="benchmarks-heading">GGUF vs AWQ vs GPTQ Benchmark: Inference Speed and Accuracy</h2>
+            <p>JarvisLabs published a comparison of Qwen2.5-32B-Instruct checkpoints on an NVIDIA H200 using vLLM. The results include WikiText-2 perplexity, HumanEval coding performance and ShareGPT-based serving throughput. The AWQ and GPTQ checkpoints were also evaluated with Marlin kernels.</p>
+            <div class="guide-table-wrap" role="region" aria-labelledby="benchmarks-heading" tabindex="0">
+              <table class="guide-table" aria-labelledby="benchmarks-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Configuration</th>
+                    <th scope="col" class="numeric">Output tokens/s</th>
+                    <th scope="col" class="numeric">WikiText-2 perplexity</th>
+                    <th scope="col" class="numeric">HumanEval pass@1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">FP16 reference</th>
+                    <td class="numeric">461</td>
+                    <td class="numeric">6.56</td>
+                    <td class="numeric">56.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GGUF Q4_K_M on vLLM</th>
+                    <td class="numeric">93</td>
+                    <td class="numeric">6.74</td>
+                    <td class="numeric">51.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AWQ</th>
+                    <td class="numeric">68</td>
+                    <td class="numeric">6.84</td>
+                    <td class="numeric">51.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPTQ</th>
+                    <td class="numeric">277</td>
+                    <td class="numeric">6.90</td>
+                    <td class="numeric">46.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AWQ with Marlin</th>
+                    <td class="numeric">741</td>
+                    <td class="numeric">6.84</td>
+                    <td class="numeric">51.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPTQ with Marlin</th>
+                    <td class="numeric">712</td>
+                    <td class="numeric">6.97</td>
+                    <td class="numeric">45.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="format-source"><strong>Source:</strong> <a href="https://jarvislabs.ai/blog/vllm-quantization-complete-guide-benchmarks">JarvisLabs: The Complete Guide to LLM Quantization with vLLM</a>. Values are rounded from the published results. Higher output throughput and HumanEval pass@1 are preferable; lower perplexity is preferable.</p>
+            <h3 id="what-the-benchmark-actually-shows">What the benchmark actually shows</h3>
+            <ul>
+              <li>AWQ with Marlin achieved approximately 1.61× the FP16 reference&#x27;s output throughput in this particular server test.</li>
+              <li>The Q4_K_M checkpoint preserved more of the reference perplexity than the tested AWQ and GPTQ checkpoints. AWQ and GGUF reached the same rounded HumanEval result, 4.3 percentage points below the FP16 reference.</li>
+              <li>The AWQ checkpoint produced dramatically different throughput when the execution kernel changed, despite the same rounded coding score.</li>
+              <li>GGUF was tested through vLLM, <strong>not through its native llama.cpp inference path</strong>. These measurements do not establish that GGUF is generally slower on local hardware.</li>
+            </ul>
+            <p>These are previously published, third-party results, not SXF laboratory measurements. Different model architectures, engines, software versions and GPU generations may change the ranking. HumanEval is one coding benchmark; it is not a global measure of intelligence. Throughput across requests is not the same as generation speed for one chat session.</p>
+          </section>
+
+          <section id="vram">
+            <h2 id="vram-heading">GGUF vs AWQ vs GPTQ VRAM: How Much GPU Memory Do You Need?</h2>
+            <h3 id="actual-checkpoint-sizes-for-the-same-7b-model">Actual checkpoint sizes for the same 7B model</h3>
+            <p>Qwen publishes all three variants of Qwen2.5-7B-Instruct. This makes it possible to compare the size of the downloadable model weight files without changing the model family.</p>
+            <div class="guide-table-wrap" role="region" aria-labelledby="actual-checkpoint-sizes-for-the-same-7b-model" tabindex="0">
+              <table class="guide-table" aria-labelledby="actual-checkpoint-sizes-for-the-same-7b-model">
+                <thead>
+                  <tr>
+                    <th scope="col">Official Qwen2.5-7B-Instruct variant</th>
+                    <th scope="col" class="numeric">Weight files (GB, approx.)</th>
+                    <th scope="col" class="numeric">Equivalent GiB (approx.)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main">GGUF Q4_K_M</a></th>
+                    <td class="numeric">4.68</td>
+                    <td class="numeric">4.36</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ/tree/main">AWQ 4-bit</a></th>
+                    <td class="numeric">5.57</td>
+                    <td class="numeric">5.19</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4/tree/main">GPTQ Int4</a></th>
+                    <td class="numeric">5.58</td>
+                    <td class="numeric">5.20</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The GGUF Q4_K_M artifact is approximately 16% smaller than the two GPU-oriented checkpoints in this example. However, the difference does not prove that GGUF consumes exactly 16% less VRAM or preserves more accuracy. Quantization metadata, packed tensor layouts and the precision of tensors not reduced to four bits all affect the final footprint.</p>
+            <p>File sizes are sums of the displayed weight-file shards, rounded to the nearest 0.01 GB. Tokenizer and other repository files are excluded.</p>
+            <p class="format-note"><strong>Unit clarification:</strong> GB (gigabyte) uses the decimal system (1 GB = 1,000,000,000 bytes), while GiB (gibibyte) uses the binary system (1 GiB = 1,073,741,824 bytes). Model file sizes and memory requirements may therefore appear slightly different depending on the unit used.</p>
+            <h3 id="actual-measured-gpu-memory-awq-vs-gptq">Actual measured GPU memory: AWQ vs GPTQ</h3>
+            <p>Qwen&#x27;s official speed benchmark tested Qwen2.5-7B-Instruct on NVIDIA A100 80GB with Transformers 4.46.0, batch size 1 and 2,048 generated tokens. These are reported GPU memory measurements, not estimated checkpoint sizes.</p>
+            <div class="guide-table-wrap" role="region" aria-labelledby="actual-measured-gpu-memory-awq-vs-gptq" tabindex="0">
+              <table class="guide-table" aria-labelledby="actual-measured-gpu-memory-awq-vs-gptq">
+                <thead>
+                  <tr>
+                    <th scope="col" class="numeric">Input tokens</th>
+                    <th scope="col" class="numeric">BF16</th>
+                    <th scope="col" class="numeric">AWQ 4-bit</th>
+                    <th scope="col" class="numeric">GPTQ Int4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="numeric">1</th>
+                    <td class="numeric">14.38 GB</td>
+                    <td class="numeric">5.39 GB</td>
+                    <td class="numeric">5.52 GB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="numeric">6,144</th>
+                    <td class="numeric">15.38 GB</td>
+                    <td class="numeric">6.39 GB</td>
+                    <td class="numeric">6.52 GB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="numeric">30,720</th>
+                    <td class="numeric">19.97 GB</td>
+                    <td class="numeric">10.98 GB</td>
+                    <td class="numeric">11.11 GB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="format-source">Source: <a href="https://qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html">Qwen2.5 official speed benchmark</a>. Memory units are retained as reported by Qwen. The table shows how long prompts can more than double the measured memory usage of a 4-bit model in this test. It is not a GGUF runtime benchmark or a guarantee for consumer GPUs.</p>
+            <h3 id="does-gguf-use-less-vram-than-awq-or-gptq">Does GGUF use less VRAM than AWQ or GPTQ?</h3>
+            <p>Not necessarily. A smaller file can provide a useful advantage, and offloading some GGUF layers to system RAM can reduce GPU-resident weight memory. However, runtime VRAM also includes the attention KV cache, activations, temporary buffers and allocator overhead.</p>
+            <p>For an <a href="/tools/local-llm-vram-finder/">8GB-class GPU</a>, a compact 7B checkpoint is a reasonable candidate at modest context lengths, but the official measurements above illustrate why long-context inference may not fit. On 12GB or 16GB cards there is more room for cache and buffers, but compatibility and available memory still need verification. For a local LLM server with multiple concurrent users, size the KV cache for the actual number of active sequences, not only the number of model parameters.</p>
+            <p>Using 4-bit weights does not automatically make the KV cache 4-bit. Cache precision is a separate setting that must be supported by the inference engine. On Apple Silicon, account for the memory shared by the CPU, GPU and operating system instead of treating all installed unified memory as free GPU memory.</p>
+            <p>For a general explanation of 4-bit vs 8-bit LLM quantization, see <a href="https://sxf.si/guides/llm-quantization-explained/">LLM Quantization Explained</a>.</p>
+          </section>
+
+          <section id="hardware">
+            <h2 id="hardware-heading">Which Quantization Is Best for Your Hardware?</h2>
+            <div class="guide-table-wrap" role="region" aria-labelledby="hardware-heading" tabindex="0">
+              <table class="guide-table" aria-labelledby="hardware-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Hardware or use case</th>
+                    <th scope="col">Recommended starting point</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Local LLM on CPU only</th>
+                    <td>GGUF Q4_K_M; use a model that fits in system RAM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Apple Silicon Mac</th>
+                    <td>GGUF through a compatible Metal runtime; consider MLX where supported</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NVIDIA GPU with limited VRAM</th>
+                    <td>GGUF with controlled GPU offloading, or AWQ/GPTQ if the model and cache fit</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NVIDIA GPU with sufficient VRAM</th>
+                    <td>Test AWQ/GPTQ with an optimized kernel and fully GPU-resident GGUF where appropriate</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AMD GPU</th>
+                    <td>GGUF with a compatible ROCm/HIP or Vulkan backend; verify other quantization implementations individually</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Multi-user local LLM server</th>
+                    <td>Evaluate GPU-optimized AWQ or GPTQ and measure concurrent throughput</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Quality-sensitive local inference</th>
+                    <td>Consider a higher-precision GGUF or other compatible higher-precision checkpoint</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>These are starting points, not universal hardware compatibility guarantees. Always check the model architecture, software version, installed drivers, supported backends and available memory.</p>
+            <p class="format-source">Sources: <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md">llama.cpp hardware backends</a>, <a href="https://docs.vllm.ai/en/latest/features/quantization/">vLLM supported hardware</a>, and <a href="https://huggingface.co/docs/transformers/en/quantization/selecting">Transformers quantization compatibility</a>.</p>
+          </section>
+
+          <section id="runtimes">
+            <h2 id="runtimes-heading">GGUF vs AWQ vs GPTQ for Ollama, LM Studio and vLLM</h2>
+            <h3 id="ollama-for-local-llm-inference">Ollama for local LLM inference</h3>
+            <p>GGUF is an established option for Ollama. A compatible pre-quantized GGUF can be imported, and split GGUF weights must be supplied as a complete set. Import support for a model does not imply arbitrary AWQ or GPTQ checkpoints can be loaded unchanged.</p>
+            <p class="format-source">See <a href="https://github.com/ollama/ollama/blob/main/docs/import.mdx">Ollama model import documentation</a>.</p>
+            <h3 id="gpu-offload-in-lm-studio">GPU offload in LM Studio</h3>
+            <p>When running a GGUF model in LM Studio, start with a conservative context length. If the model does not fully fit in the GPU, adjust GPU offload and monitor memory during generation, not merely when the model finishes loading.</p>
+            <p>Offloading fewer layers to the GPU can allow a larger model to run, but it transfers part of the computation and memory burden to the CPU and system RAM. If generation becomes too slow, compare a smaller model or lower-precision checkpoint that can remain fully on the GPU.</p>
+            <p>LM Studio also supports memory estimates before loading and can use compatible MLX model variants. See <a href="https://lmstudio.ai/docs/cli/local-models/load">LM Studio&#x27;s model loading documentation</a>.</p>
+            <h3 id="vllm-for-a-local-llm-server">vLLM for a local LLM server</h3>
+            <p>AWQ and GPTQ can be strong choices for GPU serving with compatible optimized kernels. For serving more than one user, compare output tokens per second, time to first token, inter-token latency and the number of concurrent requests that fit within the memory budget.</p>
+            <p class="format-note"><strong>Compatibility note:</strong> Although vLLM supports quantization methods such as AWQ and GPTQ, actual compatibility depends on the vLLM version, GPU architecture, supported kernels, model architecture, and configuration. Support for a quantization method does not automatically guarantee compatibility with every model or hardware setup. Always check the current vLLM documentation before deployment.</p>
+            <p>As of the documentation review on December 27, 2026, GGUF support in vLLM is experimental and requires the separate <code>vllm-gguf-plugin</code>. It may not support all features available in other vLLM deployment paths. See <a href="https://docs.vllm.ai/en/latest/features/quantization/gguf/">vLLM&#x27;s GGUF documentation</a> and <a href="https://docs.vllm.ai/en/latest/features/quantization/">quantization compatibility matrix</a>.</p>
+            <p>For step-by-step local AI setup, see <a href="https://sxf.si/guides/run-ai-models-locally/">How to Run AI Models Locally</a>. For hardware selection, see our <a href="https://sxf.si/guides/local-ai-workstations/">Local AI Workstations</a> guide.</p>
+          </section>
+
+          <section id="choose">
+            <h2 id="choose-heading">How to Choose the Right Quantized LLM Checkpoint</h2>
+            <p>Before downloading a quantized model, check five things:</p>
+            <ol>
+              <li><strong>Base model identity:</strong> Match the same model version and instruction-tuned or base variant when comparing checkpoints.</li>
+              <li><strong>Runtime compatibility:</strong> Confirm the model architecture, tensor representation and quantization kernel are supported. A <code>.safetensors</code> filename alone does not tell you whether a model uses AWQ, GPTQ or another quantization scheme.</li>
+              <li><strong>Memory fit:</strong> Add space for context, cache and runtime allocations beyond the weight-file size. On a discrete GPU, verify whether the model is fully GPU-resident.</li>
+              <li><strong>Real workload performance:</strong> Measure single-user response latency or multi-user throughput according to the intended deployment, using consistent prompt and output lengths.</li>
+              <li><strong>Quality:</strong> Test representative coding, reasoning, multilingual or structured-output tasks against a higher-precision reference. Do not equate perplexity changes with an identical percentage loss of task accuracy.</li>
+            </ol>
+            <p>A newer model at four bits can outperform an older, higher-precision model; comparing two different base models does not isolate quantization quality. Start with a model suited to your task and verify its license before deploying it. See <a href="https://sxf.si/guides/open-source-ai-models/">Best Open-Source AI Models</a>.</p>
+          </section>
+
+          <section id="faq">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="format-faq-item">
+              <h3 id="is-gguf-better-than-awq-for-local-ai">Is GGUF better than AWQ for local AI?</h3>
+              <p>GGUF is usually the more flexible starting point for CPU inference, Apple Silicon and mixed CPU/GPU setups. A supported AWQ checkpoint may be preferable for GPU-resident serving where an optimized kernel provides higher throughput.</p>
+            </div>
+            <div class="format-faq-item">
+              <h3 id="is-awq-faster-than-gptq">Is AWQ faster than GPTQ?</h3>
+              <p>Not universally. Both methods can use optimized GPU kernels. Compare exact checkpoint and backend configurations under the same hardware, context length and concurrency.</p>
+            </div>
+            <div class="format-faq-item">
+              <h3 id="is-q4-k-m-the-same-as-awq-4-bit">Is Q4_K_M the same as AWQ 4-bit?</h3>
+              <p>No. Q4_K_M is a mixed GGUF quantization preset, whereas AWQ uses activation-aware weight compression. Both belong to the nominal 4-bit class but can differ in effective storage, precision and quality.</p>
+            </div>
+            <div class="format-faq-item">
+              <h3 id="can-awq-and-gptq-run-on-a-cpu">Can AWQ and GPTQ run on a CPU?</h3>
+              <p>Some implementations support CPU execution, but compatibility and speed vary. GGUF with llama.cpp is a well-established choice for CPU-only local LLM inference.</p>
+            </div>
+            <div class="format-faq-item">
+              <h3 id="can-i-convert-gguf-to-awq-or-gptq">Can I convert GGUF to AWQ or GPTQ?</h3>
+              <p>Do not treat changing the file extension as a conversion. Specialized conversion or requantization paths exist, but recompressing already quantized weights can introduce additional error. Where available, build the target quantization from the original FP16 or BF16 checkpoint.</p>
+            </div>
+          </section>
+
+          <section id="verdict">
+            <h2 id="verdict-heading">Final Verdict</h2>
+            <p>For flexible local LLM inference, start with GGUF. For a GPU-based server, evaluate AWQ and GPTQ using the actual supported kernels. If you have enough memory, test a higher-precision checkpoint to establish a quality reference.</p>
+            <p>The evidence does not support a universal ranking by format name. Checkpoint size, model quality, context length and the inference engine determine which option is best for your workload.</p>
+            <p class="format-note format-source" id="sources"><strong>Sources and methodology:</strong> Official format specifications, runtime documentation, original AWQ and GPTQ papers, Qwen model repositories, Qwen&#x27;s measured GPU memory benchmark and JarvisLabs&#x27; published vLLM comparison were reviewed on December 27, 2026. All benchmark results are attributed to their original publishers. File-size conversions and relative comparisons are calculated from the displayed source values. SXF did not conduct an independent hardware test for this article.</p>
+          </section>
+
+          <nav class="format-related" id="related" aria-labelledby="related-title">
+            <p class="format-related-title" id="related-title">Related guides</p>
+            <ul>
+              <li><a href="/guides/llm-quantization-explained/">LLM Quantization Explained</a></li>
+              <li><a href="/guides/run-ai-models-locally/">How to Run AI Models Locally</a></li>
+              <li><a href="/guides/local-ai-workstations/">Local AI Workstations</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer shell">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="brand footer-brand" href="/" aria-label="SXF AI home"><span class="brand-mark">SXF</span><span class="brand-divider">/</span><span class="brand-ai">AI</span></a>
+          <p class="footer-statement">AI intelligence,<br><span>mapped in motion.</span></p>
+          <p class="footer-description">Primary-source signals, model intelligence, expert guides and research context — organized for fast understanding.</p>
+          <a class="footer-contact" href="mailto:info@sxf.si" aria-label="Email SXF at info@sxf.si"><span class="footer-contact-dot" aria-hidden="true"></span><span class="footer-contact-label">CONTACT</span><strong>info@sxf.si</strong><b aria-hidden="true">↗</b></a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-group"><p>INTELLIGENCE</p><a href="/models/">Models <span>↗</span></a><a href="/models/pricing/">Model Pricing <span>↗</span></a><a href="/signals/">Signals <span>↗</span></a><a href="/topics/">Topics <span>↗</span></a><a href="/research/">Research <span>↗</span></a></div>
+          <div class="footer-nav-group"><p>EXPLORE</p><a href="/compare/">Compare Models <span>↗</span></a><a href="/guides/">Guides <span>↗</span></a><a href="/superintelligence/">Superintelligence <span>↗</span></a><a href="/open-source/">Open Source <span>↗</span></a><a href="/brief/">SXF Brief <span>↗</span></a></div>
+          <div class="footer-nav-group"><p>SXF</p><a href="/about/">About & Method <span>↗</span></a><a href="mailto:info@sxf.si">Contact <span>↗</span></a><a href="https://www.facebook.com/sxf.si" aria-label="SXF / AI on Facebook">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/showcase/sxf-ai/" aria-label="SXF / AI on LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a></div>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> SXF / AI</span><span>Curated AI intelligence · Built for signal.</span><span>Developed within <a href="/about/#origin-title">VMC Labs</a></span></div>
+    </footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
