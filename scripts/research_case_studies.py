@@ -28,6 +28,7 @@ PAGE_SIZE = 12
 PUBLISH_TYPES = {
     "Technical Case Study", "Original Research", "Technical Evaluation",
     "Architecture Analysis", "Editorial Analysis", "Comparative Study", "Research Interview", "Benchmark Report", "Evidence Note",
+    "Conceptual Research",
 }
 # Categories are sections of the hub and do not have separate indexable URLs.
 CATEGORIES = {
