@@ -167,6 +167,7 @@ def signals_index_html(items, context: SignalPageContext, legacy_items=None):
         <div class="collection-stats"><div><strong id="signalsCount">{len(items)}</strong><span>editorially selected archive signals</span></div><div><strong>Models · Agents · Research</strong><span>core intelligence</span></div><div><strong>3h</strong><span>refresh cycle</span></div></div>
       </section>
 
+      <section class="signals-directory shell" aria-label="Featured SXF news analysis"><div class="intel-section-head"><div><p class="eyebrow">FEATURED NEWS ANALYSIS</p><h2>Alibaba HappyShrimp 2.0: AI music and voice cloning</h2><p>Explore the model, Beijing API pricing, voice rights and a source-based comparison with Suno.</p></div><a href="/signals/alibaba-happyshrimp-2-0/">Read the analysis ↗</a></div></section>
       <section class="signals-snapshot shell" aria-labelledby="signals-snapshot-title">
         <div class="intel-section-head"><div><p class="eyebrow">INTELLIGENCE SNAPSHOT</p><h2 id="signals-snapshot-title">What matters right now.</h2></div><a href="/about/#method">How SXF verifies signals ↗</a></div>
         <div class="signals-snapshot-grid">{"".join(snapshot_cards)}</div>
