@@ -12150,10 +12150,17 @@ def build_discovery_pages(items, current_items):
             spotlight = '<section class="shell signals-snapshot" aria-label="Google NMR AI research"><div class="intel-section-head"><div><p class="eyebrow">AI RESEARCH / DECEMBER 28, 2026</p><h2>Google AI agents decode NMR spectra</h2><p>Explore the chemistry, reported benchmark and limits of Google’s molecular structure research.</p></div><a href="/signals/google-ai-nmr-molecular-structures/">Read the report →</a></div></section>'
             nmr_index.write_text(nmr_html.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    claude_launch_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "claude-opus-sonnet-56" / "index.html").is_file() and claude_launch_index.is_file():
+        page = claude_launch_index.read_text(encoding="utf-8")
+        if "/signals/claude-opus-sonnet-56/" not in page:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Claude 5.6 launch analysis"><div class="intel-section-head"><div><p class="eyebrow">AI MODELS / DECEMBER 28, 2026</p><h2>Claude Opus 5.6 vs Sonnet 5.6</h2><p>Compare prices, coding results, availability and the cost of a trusted result.</p></div><a href="/signals/claude-opus-sonnet-56/">Read the analysis →</a></div></section>'
+            claude_launch_index.write_text(page.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
