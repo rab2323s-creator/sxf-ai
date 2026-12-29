@@ -108,18 +108,21 @@ jobs:
           python scripts/update_news.py --render-only
           python scripts/ensure_compare_v2.py
           python scripts/ensure_model_evaluation_sections.py
-          python scripts/sitemap_lastmod.py --refresh
           python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/weekly-model-editorial-baseline.json"
           python scripts/content_ownership.py --assert-clean
           # Keep only catalog consumers and explicitly tracked data. The
           # full offline renderer can touch unrelated editorial/feed pages.
           git add -- data/model-catalog data/model-pricing.json data/model-index.json \
             data/model-reverification.json data/model-history.json api/v1/models.json \
-            models providers compare tools sitemap.xml data/sitemap-lastmod-state.json
+            models providers compare tools
           if [ -f data/model-candidates/pricing-review-observations.json ]; then
             git add -- data/model-candidates/pricing-review-observations.json
           fi
           git restore --worktree -- .
+          # Rebuild the sitemap from approved HEAD metadata and the retained
+          # pages, not from temporary feed output that was just discarded.
+          python scripts/sitemap_lastmod.py --refresh
+          git add -- sitemap.xml data/sitemap-lastmod-state.json
       - name: Validate the proposed catalog and downstream calculations
         if: steps.proposal.outputs.catalog_changed == 'true'
         run: |

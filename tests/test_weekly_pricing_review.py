@@ -5,6 +5,9 @@ from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import sys
+import subprocess
+import textwrap
+import shutil
 import tempfile
 import unittest
 
@@ -13,6 +16,7 @@ from prepare_weekly_pricing_review import plan, read_reports, LEDGER
 from model_history import build_initial_history, sync_history
 from pricing_rate_review import standard_observation_period
 from build_model_catalog import validate_standard_observations
+from sitemap_lastmod import refresh_existing_sitemap, validate_sitemap_state
 
 TODAY = date(2026, 12, 29)
 SOURCE = "https://aistudio.google.com/docs/pricing.md"
@@ -153,6 +157,65 @@ class ReviewTests(unittest.TestCase):
             manifest, _, prices, _ = self.run_plan([report])
             self.assertEqual(manifest, MANIFEST)
             self.assertFalse(prices)
+
+
+    def test_selective_render_refreshes_sitemap_after_restoring_unrelated_pages(self):
+        # Exercise the actual production staging tail in an isolated Git repo.
+        # Full-site rendering can modify both allowed catalog pages and signals.
+        repository = Path(__file__).resolve().parents[1]
+        workflow = (repository / ".github/workflows/weekly-pricing-review.yml").read_text()
+        start = "          # Keep only catalog consumers"
+        end = "      - name: Validate the proposed catalog and downstream calculations"
+        stage_tail = textwrap.dedent(start + workflow.split(start, 1)[1].split(end, 1)[0])
+        base = "https://sxf.si"
+        price_url, signal_url = base + "/models/example/", base + "/signals/example/"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def put(relative, content):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+            def run(*args):
+                subprocess.run(args, cwd=root, check=True, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True)
+            def page(title):
+                return "<html><head><title>" + title + "</title></head><body><main><h1>" + title + "</h1></main></body></html>"
+            price = "models/example/index.html"
+            signal = "signals/example/index.html"
+            put(price, page("Old price"))
+            put(signal, page("Approved signal"))
+            for path in ("data/model-catalog/manifest.json", "data/model-pricing.json",
+                         "data/model-index.json", "data/model-reverification.json",
+                         "data/model-history.json", "api/v1/models.json",
+                         "providers/example/index.html", "compare/example/index.html",
+                         "tools/example/index.html"):
+                put(path, "{}")
+            put("sitemap.xml", '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"  <url><loc>{url}</loc><lastmod>2026-01-01</lastmod></url>\n"
+                          for url in (price_url, signal_url)) + "</urlset>\n")
+            (root / "scripts").mkdir()
+            shutil.copyfile(repository / "scripts/sitemap_lastmod.py", root / "scripts/sitemap_lastmod.py")
+            sitemap = root / "sitemap.xml"
+            state = root / "data/sitemap-lastmod-state.json"
+            refresh_existing_sitemap(sitemap, base)
+            baseline = json.loads(state.read_text())["pages"]
+            run("git", "init", "-q")
+            run("git", "add", ".")
+            run("git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "commit", "-qm", "approved baseline")
+            put(price, page("New verified price"))
+            put(signal, page("Unrelated temporary render"))
+            refresh_existing_sitemap(sitemap, base)
+            run("bash", "-ec", stage_tail)
+            validate_sitemap_state(sitemap, base)
+            final = json.loads(state.read_text())["pages"]
+            self.assertEqual((root / signal).read_text(), page("Approved signal"))
+            self.assertEqual(final[signal_url], baseline[signal_url])
+            self.assertNotEqual(final[price_url]["hash"], baseline[price_url]["hash"])
+            self.assertEqual((root / price).read_text(), page("New verified price"))
+            staged = subprocess.check_output(["git", "diff", "--cached", "--name-only"],
+                                             cwd=root, text=True).splitlines()
+            self.assertEqual(set(staged), {price, "sitemap.xml", "data/sitemap-lastmod-state.json"})
 
     def test_report_reader_rejects_bad_sources_and_missing_reports(self):
         now = datetime.now(timezone.utc)
