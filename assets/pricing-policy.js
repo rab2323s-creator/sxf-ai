@@ -205,6 +205,8 @@
     } else if(tiered) {
       // The verified date documents an observation, not an effective start.
       // No historical or scheduled rates are inferred for these snapshots.
+      if(!isoDate(tiered.verified_at) || tiered.verified_at > date || tiered.verified_at > today)
+        return error("Tier pricing was not observed on or before the requested billing date.");
       if(date!==today && date!==tiered.verified_at) return error("Undated tier snapshot: choose today's date or its recorded verification date.");
       if(model.provider==="Alibaba Cloud" && date!==tiered.verified_at &&
          (reviewDue(model,today,tiered.verified_at) || model.lifecycle?.status!=="current"))

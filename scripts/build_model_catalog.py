@@ -721,7 +721,8 @@ def build_catalog() -> dict:
 
 
 def rendered(catalog: dict) -> str:
-    return json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    # Keep the generated public payload readable while reducing uncompressed transfer size.
+    return json.dumps(catalog, indent=1, ensure_ascii=False) + "\n"
 
 
 def main() -> int:
