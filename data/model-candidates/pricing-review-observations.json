@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "observations": [
+    {
+      "observation_id": "379751ea2f35ceba74cba2dc9925d05ca19478e23522028dde1bd825a7b193af",
+      "model_id": "glm-5.4",
+      "provider": "Z.ai",
+      "currency": "USD",
+      "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+      "effective_from": null,
+      "canonical_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "reported_scope": "tiered",
+      "comparison_status": "review_required",
+      "differences": [
+        {
+          "dimension": "tiered.Global.1.input",
+          "catalog_amount": null,
+          "observed_usd": 1.4,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.1.output",
+          "catalog_amount": null,
+          "observed_usd": 4.4,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.1.cached_input",
+          "catalog_amount": null,
+          "observed_usd": 0.26,
+          "status": "new_published_rate"
+        }
+      ],
+      "before": {
+        "pricing": {},
+        "media_billing": null
+      },
+      "after": {
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "media_billing": null
+      },
+      "observed_at": "2026-12-29T23:03:10.254329+00:00",
+      "source_sha256": "0ccdc6c751c893488104cfff4575add3a5ddd8f2235479789e1d1487497420fd",
+      "review_status": "pending",
+      "publication": "evidence_only"
+    },
+    {
+      "observation_id": "df1f08c087e7649e50d4d649df8603be60511a2c8d4acb908004f8c2e5c0fc4e",
+      "model_id": "MiniMax-M3",
+      "provider": "MiniMax",
+      "currency": "USD",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "effective_from": null,
+      "canonical_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "reported_scope": "tiered",
+      "comparison_status": "review_required",
+      "differences": [
+        {
+          "dimension": "tiered.Global.1.input",
+          "catalog_amount": null,
+          "observed_usd": 0.3,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.1.output",
+          "catalog_amount": null,
+          "observed_usd": 1.2,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.1.cached_input",
+          "catalog_amount": null,
+          "observed_usd": 0.06,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.512001.input",
+          "catalog_amount": null,
+          "observed_usd": 0.6,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.512001.output",
+          "catalog_amount": null,
+          "observed_usd": 2.4,
+          "status": "new_published_rate"
+        },
+        {
+          "dimension": "tiered.Global.512001.cached_input",
+          "catalog_amount": null,
+          "observed_usd": 0.12,
+          "status": "new_published_rate"
+        }
+      ],
+      "before": {
+        "pricing": {},
+        "media_billing": null
+      },
+      "after": {
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 512000,
+                    "input": 0.3,
+                    "output": 1.2,
+                    "cached_input": 0.06
+                  },
+                  {
+                    "min_input_tokens": 512001,
+                    "max_input_tokens": null,
+                    "input": 0.6,
+                    "output": 2.4,
+                    "cached_input": 0.12
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "media_billing": null
+      },
+      "observed_at": "2026-12-29T23:03:10.254329+00:00",
+      "source_sha256": "bc7e2160ab1bbe174d5a40cfd5fc83de8c5c14b43fde06a6b1cf64cfa21e32ef",
+      "review_status": "pending",
+      "publication": "evidence_only"
+    }
+  ]
+}

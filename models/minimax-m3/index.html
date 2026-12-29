@@ -58,8 +58,8 @@
             <div><span>CONTEXT WINDOW</span><strong>1,000,000</strong><small>tokens</small></div>
             <div><span>MAX OUTPUT</span><strong>Not published</strong></div>
             <div><span>KNOWLEDGE CUTOFF</span><strong>Not published</strong></div>
-            <div><span>STANDARD RATE</span><strong>Not published</strong><small>per 1 million tokens</small></div>
-            <div><span>OUTPUT RATE</span><strong>—</strong><small>per 1 million tokens</small></div>
+            <div><span>GLOBAL ≤512K INPUT</span><strong>$0.30</strong><small>per 1 million tokens</small></div>
+            <div><span>GLOBAL ≤512K OUTPUT</span><strong>$1.20</strong><small>per 1 million tokens</small></div>
           </div>
         </div>
 
@@ -75,10 +75,12 @@
         <section class="model-deep-section">
           <div class="model-section-head"><p class="eyebrow">PRICING STATUS</p><h2>Official paid API.</h2></div>
           <div class="model-split">
-            <div><p>Official paid API.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
+            <div><p>Tiered Global list rates for ≤512K input tokens/request: $0.30 input · $1.20 output per MTok. See the documented request-length tiers and geographic scopes below.</p><p>SXF preserves the provider-published native billing basis. Only calculator-eligible generative token models enter token-cost arithmetic; specialist units and input-only embeddings remain visible without forced conversion.</p></div>
             <aside class="model-side-note"><span>CALCULATOR</span><strong>Excluded</strong><p>This model is intentionally excluded from generative token-cost arithmetic.</p></aside>
           </div>
         </section>
+
+        <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">REGIONAL TIERED PRICING</p><h2>Published list rates depend on request input length and region.</h2></div><div class="model-caveat-list"><div><span>Global · Global Standard API · 1–512,000 input tokens/request</span><p>$0.30 input · $1.20 output · $0.06 cache read per 1 million tokens</p></div><div><span>Global · Global Standard API · 512,001+ input tokens/request (within model limits)</span><p>$0.60 input · $2.40 output · $0.12 cache read per 1 million tokens</p></div></div><p class="reference-note">Official list prices verified 2026-12-29; no historical effective-start date is claimed. Promotion prices are excluded. <a href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener noreferrer">Official pricing evidence ↗</a></p></section>
 
         <section class="model-deep-section"><div class="model-section-head"><p class="eyebrow">CAVEATS</p><h2>What the source record does not assume.</h2></div><div class="model-caveat-list"><div><span>01</span><p>MiniMax publishes separate PAYG bands for input up to 512K and 512K–1M.</p></div><div><span>02</span><p>Numeric rates are not flattened or assigned an inferred historical effective date.</p></div></div></section>
 
@@ -98,18 +100,31 @@
         </section>
       </section>
 
-      <section class="model-change-watch shell" data-what-changed data-change-count="0" data-change-models="MiniMax-M3">
-          <div class="change-watch-empty"><div><p class="eyebrow">WHAT CHANGED</p><h2>MiniMax M3: what changed.</h2><p>No post-baseline factual changes recorded for MiniMax M3 since 2026-10-07.</p></div>
-          <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div></div>
-        </section>
+      <section class="model-change-watch shell" data-what-changed data-change-count="1" data-change-models="MiniMax-M3">
+      <div class="intel-section-head"><div><p class="eyebrow">WHAT CHANGED</p><h2>MiniMax M3: what changed.</h2></div><span>1 verified change since 2026-10-07</span></div>
+      <div class="change-watch-grid"><article class="change-watch-card" data-change-event="evt_3218262fb40f85d1a808" data-model-id="MiniMax-M3">
+              <div class="change-watch-meta"><span>MiniMax M3</span><time datetime="2026-12-29">2026-12-29</time></div>
+              <div class="change-deltas"><div class="change-delta" data-change-type="pricing_change">
+              <span>Pricing schedule</span>
+              <div><del>No recorded Standard period</del><b>→</b><ins>No recorded Standard period</ins></div>
+            </div></div>
+              <a href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener noreferrer">Verify at official source ↗</a>
+            </article></div>
+      <div class="change-watch-status"><span>HISTORICAL BASELINE</span><strong>2026-10-07</strong><small>Original ledger snapshot, not the latest source check. See Last verified above.</small></div>
+      <div class="compare-live-foot"><span>Only source-backed factual changes enter this view.</span><a href="/data/model-history.json">Open full ledger ↗</a></div>
+    </section>
       <section class="model-history shell" data-model-history data-history-models="MiniMax-M3">
       <div class="intel-section-head"><div><p class="eyebrow">VERIFIED CHANGE HISTORY</p><h2>MiniMax M3 verified history.</h2></div><a href="/data/model-history.json">Open ledger JSON ↗</a></div>
-      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_8ed6a1a4b937fa2b602b" data-model-id="MiniMax-M3">
+      <div class="model-history-grid"><article class="model-history-event" data-history-event="evt_3218262fb40f85d1a808" data-model-id="MiniMax-M3">
+              <div class="model-history-meta"><span>CHANGE</span><time datetime="2026-12-29">2026-12-29</time></div>
+              <h3>MiniMax M3</h3><p>Pricing schedule: No recorded Standard period → No recorded Standard period</p>
+              <a href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
+            </article><article class="model-history-event" data-history-event="evt_8ed6a1a4b937fa2b602b" data-model-id="MiniMax-M3">
               <div class="model-history-meta"><span>BASELINE</span><time datetime="2026-10-07">2026-10-07</time></div>
               <h3>MiniMax M3</h3><p>Baseline verified: 1,000,000 context · Not published max output</p>
               <a href="https://www.minimax.io/models/text/m3" target="_blank" rel="noopener noreferrer">Official evidence ↗</a>
             </article></div>
-      <p class="reference-note">Append-only SXF ledger · 1 verified event · chain head ba251857e581…</p>
+      <p class="reference-note">Append-only SXF ledger · 2 verified events · chain head f7cf0aace468…</p>
     </section>
       
     <section class="evaluation-model-bridge shell" data-model-evaluations="MiniMax-M3">
