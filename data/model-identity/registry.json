@@ -2585,6 +2585,44 @@
       "identity_sources": [
         "https://developers.openai.com/api/docs/models/gpt-live-1.2"
       ]
+    },
+    {
+      "canonical_model_id": "rerank-v5.0-pro",
+      "provider": "Cohere",
+      "provider_native_ids": [
+        "rerank-v5.0-pro"
+      ],
+      "aliases": [],
+      "family": "Rerank 5",
+      "version": null,
+      "display_name": "Rerank 5 Pro",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.cohere.com/docs/rerank",
+        "https://docs.cohere.com/v2/changelog/rerank-v5"
+      ]
+    },
+    {
+      "canonical_model_id": "rerank-v5.0-fast",
+      "provider": "Cohere",
+      "provider_native_ids": [
+        "rerank-v5.0-fast"
+      ],
+      "aliases": [],
+      "family": "Rerank 5",
+      "version": null,
+      "display_name": "Rerank 5 Fast",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.cohere.com/docs/rerank",
+        "https://docs.cohere.com/v2/changelog/rerank-v5"
+      ]
     }
   ],
   "registry_role": "canonical identity layer",

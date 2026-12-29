@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from html import unescape
 import json
 import re
 import sys
@@ -88,8 +89,47 @@ def main():
     assert update_news.provider_index_html([]) == provider_index_html([], update_news.provider_index_context())
     assert update_news.MODEL_PRICING_CATALOG == snapshot
 
+    # Cohere guide is rendered from provider-specific sources on every scheduled build.
+    from cohere_provider_page import TITLE, DESCRIPTION, H1, enrich_cohere_provider
+    models = [m for m in snapshot["models"] if m["provider"] == "Cohere"]
+    page = update_news.provider_page_html("Cohere", [])
+    assert page == update_news.provider_page_html("Cohere", []), "Cohere regeneration is unstable"
+    assert unescape(re.search(r"<title>(.*?)</title>", page).group(1)) == TITLE
+    assert unescape(re.search(r'<meta name="description" content="(.*?)"', page).group(1)) == DESCRIPTION
+    assert unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", page, re.S).group(1))) == H1
+    assert '<link rel="canonical" href="https://sxf.si/providers/cohere/" />' in page
+    for heading in ("Cohere Models List: Latest AI Models Compared", "Cohere API Pricing: Command, Embeddings and Rerank",
+                    "Cohere Reranker: Rerank 5 vs Rerank 4", "Cohere Embedding Models: Embed 5 vs Embed 4",
+                    "Cohere API Guide and Python Examples"):
+        assert f"<h2>{heading}</h2>" in page
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))["@graph"]
+    by_type = {node["@type"]: node for node in graph}
+    assert by_type["CollectionPage"]["name"] == TITLE
+    assert by_type["CollectionPage"]["description"] == DESCRIPTION
+    assert by_type["TechArticle"]["headline"] == H1
+    assert by_type["ItemList"]["numberOfItems"] == len(models)
+    assert [row["url"] for row in by_type["ItemList"]["itemListElement"]] == ["https://sxf.si" + m["sxf_url"] for m in models]
+    visible = [(unescape(q), unescape(a)) for q,a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", page, re.S)]
+    structured = [(row["name"], row["acceptedAnswer"]["text"]) for row in by_type["FAQPage"]["mainEntity"]]
+    assert visible == structured and len({q for q,a in visible}) == len(visible)
+    assert "{{" not in page
+    for model in models:
+        assert model["sxf_url"] in page
+    assert {"rerank-v4.0-pro", "rerank-v4.0-fast", "rerank-v5.0-pro", "rerank-v5.0-fast"} <= {m["model_id"] for m in models}
+    assert f"<strong>{len(models)}</strong><span>model pages linked</span>" in page
+    # A future catalog addition must not break the provider renderer or leave counts stale.
+    added = copy.deepcopy(models[0])
+    added.update(model_id="cohere-future-regression-test", model="Future Cohere Model", sxf_url="/models/future-cohere-model/")
+    generic = update_news.generic_provider_page_html("Cohere", [])
+    expanded = enrich_cohere_provider(generic, models + [added])
+    assert "Future Cohere Model" in expanded
+    assert f'"numberOfItems": {len(models)+1}' in expanded
+    assert update_news.MODEL_PRICING_CATALOG == snapshot
+    print("PASS: Cohere metadata, headings, model links and counts, FAQ parity, future catalog additions and deterministic render")
+
     print("PASS: provider directory HTML, canonical, robots, JSON-LD, sorting, catalog purity and legacy wrapper")
 
 
 if __name__ == "__main__":
     main()
+
