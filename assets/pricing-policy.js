@@ -305,12 +305,12 @@
         observed:match.observed,sourceUrl:match.sourceUrl,label:match.label,snapshot:true,
         reviewRequired:reviewDue(model,today,match.observed)}:error("Workload cost exceeds numeric limits.");
     }
-    const basis=model.pricing_basis, period=periodForDate(model,date);
+    const basis=model.pricing_basis, period=periodForDate(model,date,today);
     const rate=period?.rates?.[dimension];
     if(!basis.dimensions.includes(dimension)||!Number.isFinite(rate)||rate<0||
        !Number.isFinite(basis.quantity)||basis.quantity<=0) return {ok:false,message:"No published rate for this dimension and date."};
     const total=units/basis.quantity*rate;
-    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,sourceUrl:model.provenance?.evidence?.pricing,checked:model.provenance?.verified_at,reviewRequired:reviewDue(model,today)}:
+    return Number.isFinite(total)?{ok:true,total,rate,quantity:basis.quantity,displayUnit:basis.display_unit,period,sourceUrl:period.source_url||model.provenance?.evidence?.pricing,checked:period.checked_at||model.provenance?.verified_at,reviewRequired:reviewDue(model,today,period.checked_at||model.provenance?.verified_at)}:
       {ok:false,message:"Workload cost exceeds numeric limits."};
   };
   const api = Object.freeze({utcToday, periodForDate, effectiveRates, formatRate, scopesFor, regionalFor, regionalUnit, endpointGroups, serviceTiersFor, canQuoteTokens,

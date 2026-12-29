@@ -9,7 +9,7 @@ writer of the canonical catalog.
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, date
 from decimal import Decimal
-from html import unescape
+from html import unescape, escape
 import hashlib
 import json
 from pathlib import Path
@@ -393,12 +393,12 @@ def alibaba(body,m,day):
                     if not self.level:
                         self.sections.append(("table","".join(self.table)))
         def handle_data(self,data):
-            if self.level:self.table.append(data)
+            if self.level:self.table.append(escape(data))
             else:self.text.append(data)
     p=Parts();p.feed(re.sub(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", "", body, flags=re.I|re.S))
     text=norm(" ".join(Page(body).text))
     mid=m["model_id"]
-    require(re.search(r"(?<![\w.-])"+re.escape(mid)+r"(?![\w.-])",text) and ("Model Price" in text or "Model Pricing" in text or "Model pricing" in text),"Exact Alibaba card and pricing section missing")
+    require(re.search(r"(?<![\w.-])"+re.escape(mid)+r"(?![\w.-])",text) and (re.search(r"\b(?:Model Price|Model Pricing|Pricing)\b",text,re.I) is not None),"Exact Alibaba card and pricing section missing")
     region=scope=None
     observed={}
     bounds=None
@@ -411,21 +411,41 @@ def alibaba(body,m,day):
             if hits:
                 region=max(hits)[1]
                 if region=="China (Beijing)":scope="China"
-            scopes=re.findall(r"(?:Deployment scope|Deployment Scope|Scope)\s*:\s*(Global|International|China|US|United States|Virginia|EU|Hong Kong)(?!\s*/)",part)
+            scopes=re.findall(r"(?:Deployment scope|Scope)\s*:\s*(Global|International|China|United States|Virginia|EU|Hong Kong|US)(?![\w\s]*/)",part,re.I)
             if scopes: scope=scopes[-1].replace("United States","US")
             bounds=None
             # Explicit token-band wording (actual card uses 0 < ... <= 128K).
-            ranges=re.findall(r"(\d+(?:\.\d+)?\s*[kKmM]?)\s*(?:<|≤|–|—|-)\s*(?:[Ii]nput(?: token[s]?)?\s*(?:≤|<=|<)\s*)?(\d+(?:\.\d+)?\s*[kKmM]?)",part)
+            def count(s):
+                s=s.strip().lower(); multiplier=1000 if s.endswith("k") else 1000000 if s.endswith("m") else 1
+                return int(Decimal(s.rstrip("km").strip())*multiplier)
+            ranges=re.findall(r"(?:(\d+(?:\.\d+)?\s*[km]?)\s*<\s*)?input\s*(?:<=|≤)\s*(\d+(?:\.\d+)?\s*[km]?)",part,re.I)
             if ranges:
-                def count(s):
-                    s=s.strip().lower(); multiplier=1000 if s.endswith("k") else 1000000 if s.endswith("m") else 1
-                    return int(Decimal(s.rstrip("km").strip())*multiplier)
-                a,b=ranges[-1];bounds=(count(a)+1,count(b))
+                a,b=ranges[-1];bounds=(count(a)+1 if a else 1,count(b))
             continue
         tables=Page(part).tables
         if not tables:continue
         table=tables[0]
-        if not table or [x.lower() for x in table[0]]!=["billing item","price (usd)","unit"]:continue
+        if not table:continue
+        header=[x.lower() for x in table[0]]
+        # Qwen4 uses a separate exact token-band table, including an explicit
+        # row-level deployment scope and a version-specific model ID.
+        if mid=="qwen4-max" and region and header[0]=="model id" and "input tokens per request" in header:
+            try:
+                i=header.index("input tokens per request")
+                require(header[i+1]=="input unit price (per million tokens)" and header[i+2].startswith("output unit price (per million tokens)"),"Qwen4 token units missing")
+                require(header[i-1]=="pattern" and (i==2 or i==3 and header[1]=="service deployment scope"),"Qwen4 price header mismatch")
+                for row in table[1:]:
+                    if len(row)<=i+2 or not re.fullmatch(r"qwen4-max(?: Cache unit price \(per million tokens\))?",row[0]):continue
+                    sc=row[1] if i==3 else "China" if region=="China (Beijing)" else None
+                    if not sc or row[i-1]!="Non-thinking and thinking modes":continue
+                    band=re.fullmatch(r"(\d+)<Token(?:≤|<=)(\d+(?:\.\d+)?[kKmM]?)",row[i].replace(" ",""))
+                    if not band:continue
+                    limits=(count(band[1])+1,count(band[2]))
+                    rates={"input":number(row[i+1]),"output":number(row[i+2])}
+                    observed.setdefault((sc,region),[]).append((limits,rates))
+            except (ValueError,IndexError):pass
+            continue
+        if header!=["billing item","price (usd)","unit"]:continue
         if not (region and scope):continue
         rates={}
         for row in table[1:]:
@@ -445,10 +465,14 @@ def alibaba(body,m,day):
             coords=(b.get("min_input_tokens"),b.get("max_input_tokens"))
             for region in regions:
                 found=observed.get((scope,region),[])
-                matching=[r for limits,r in found if limits==coords or len(found)==1 and len(bands)==1 and limits is None]
-                r=only(matching,"Missing exact Alibaba endpoint/band "+scope+"/"+region)
-                require(set(old_rates)<=set(r),"Incomplete rate dimensions")
-                values.append({k:r[k] for k in old_rates})
+                matching=[r for limits,r in found if limits==coords or len(bands)==1 and limits is None]
+                unique=[]
+                for r in matching:
+                    require(set(old_rates)<=set(r),"Incomplete rate dimensions")
+                    comparable={k:r[k] for k in old_rates}
+                    if comparable not in unique:unique.append(comparable)
+                r=only(unique,"Missing or conflicting exact Alibaba endpoint/band "+scope+"/"+region)
+                values.append(r)
             subset=values[-len(regions):]
             require(all(r==subset[0] for r in subset),"Endpoint groups now differ; need split")
         return [values[i*len(regions)] for i in range(len(bands))]
@@ -466,7 +490,7 @@ def alibaba(body,m,day):
         if pricing.get("standard"):
             global_rates=only([c["bands"][0]["rates"] if "bands" in c else c["rates"] for c in contracts if c["scope"]=="Global"],"Missing Global Standard rates")
             out["standard"]=standard(global_rates)
-    if "tiered" in pricing:
+    if "tiered" in pricing and "regional" not in pricing:
         scopes=[]
         for s in pricing["tiered"]["scopes"]:
             rs=collect(s["scope"],s["regions"],s["tiers"])
@@ -551,7 +575,7 @@ def alibaba_visible(url, models, day, key):
     hosts={"www.alibabacloud.com","docs.modelstudio.console.alibabacloud.com"}
     def allowed(u):
         p=urlsplit(u)
-        return p.scheme=="https" and p.hostname in hosts and p.port in (None,443) and p.path.endswith("/"+key.replace(".","-"))
+        return p.scheme=="https" and p.hostname in hosts and p.port in (None,443) and p.path.rstrip("/").endswith("/"+key.replace(".","-"))
     with BROWSER_LIMIT, sync_playwright() as pw:
         exe=os.environ.get("SXF_CHROMIUM_EXECUTABLE")
         browser=pw.chromium.launch(headless=True, **({"executable_path":exe} if exe else {}))

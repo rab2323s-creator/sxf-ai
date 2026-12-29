@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from weekly_pricing_contracts import compare_component, prepare_expanded, apply_expanded
-from verify_official_expanded_prices import standard, band_rates, global_tier, mistral_browser
+from verify_official_expanded_prices import standard, band_rates, alibaba
 from verify_official_deepseek_xai_mistral_prices import mistral_snapshot_rows
 from pricing_rate_review import reviewed_standard_period
 from build_model_index import compact_standard_rate
@@ -109,5 +109,43 @@ class ExpandedReview(unittest.TestCase):
         self.assertEqual(str(rates["voxtral-mini-transcribe-3-1"]["minute"]),"0.0045")
         self.assertEqual(str(rates["voxtral-mini-tts-3-1"]["character"]),"14")
         self.assertNotIn("voxtral-small-transcribe-3-1",rates)
+
+    def test_alibaba_flat_scopes_and_duplicate_identity(self):
+        m=deepcopy(MODELS["qwen3-tts-flash"])
+        def table(price):
+            return ("<table><tr><th>Billing item</th><th>Price (USD)</th><th>Unit</th></tr>"
+                    f"<tr><td>Speech synthesis</td><td>{price}</td><td>Per 10,000 characters</td></tr></table>")
+        html=("<h1>qwen3-tts-flash</h1><h2>Pricing</h2><h4>China (Beijing)</h4>"+table("0.12")
+              +"<h4>Singapore</h4><p>Deployment scope: International</p>"+table("0.15")+table("0.15"))
+        contracts=alibaba(html,m,DAY)["regional"]
+        self.assertEqual([x["rates"]["character"] for x in contracts],["0.12","0.15"])
+        with self.assertRaises(ValueError):alibaba(html+table("0.2"),m,DAY)
+
+    def test_alibaba_qwen4_row_scopes(self):
+        m=deepcopy(MODELS["qwen4-max"])
+        def table(scope=None):
+            h=["Model ID"]+(["Service Deployment Scope"] if scope else [])+["Pattern","Input tokens per request","Input unit price (per million tokens)","Output unit price (per million tokens)"]
+            values=["qwen4-max"]+([scope] if scope else [])+["Non-thinking and thinking modes","0&lt;Token≤1M","$1","$2"]
+            def row(tag,values):return "<tr>"+"".join(f"<{tag}>{v}</{tag}>" for v in values)+"</tr>"
+            return "<table>"+row("th",h)+row("td",values)+"</table>"
+        html="<h1>qwen4-max</h1><h2>Model Price</h2>"
+        for region,groups in (("Singapore",["International","Global"]),("China (Beijing)",[None]),("Hong Kong (China)",["Global"]),("Germany (Frankfurt)",["Global"]),("United States (Virginia)",["Global","Virginia"]),("Japan (Tokyo)",["Global"])):
+            html+="<h4>"+region+"</h4>"+"".join(table(scope) for scope in groups)
+        rows=alibaba(html,m,DAY)["tiered"]
+        self.assertEqual({s["scope"] for s in rows},{"International","China","Global","Virginia"})
+
+    def test_alibaba_explicit_decimal_bands_and_historical_fallback(self):
+        m=deepcopy(MODELS["qwen3.5-397b-a17b"])
+        def t(input,output):
+            return ("<table><tr><th>Billing item</th><th>Price (USD)</th><th>Unit</th></tr>"
+                    f"<tr><td>Input</td><td>{input}</td><td>Per million tokens</td></tr>"
+                    f"<tr><td>Output</td><td>{output}</td><td>Per million tokens</td></tr></table>")
+        html="<h1>qwen3.5-397b-a17b</h1><h2>Pricing</h2>"
+        for region,scope in (("China (Beijing)","China"),("Germany (Frankfurt)","Global"),("United States (Virginia)","Global")):
+            html+=f"<h4>{region}</h4><p>Deployment scope: {scope}</p><p>Input&lt;=128k</p>"+t("0.2","1.2")+"<p>128k&lt;Input&lt;=256k</p>"+t("0.4","2.4")
+        html+="<h4>Singapore</h4><p>Deployment scope: International</p>"+t("0.6","3.6")
+        result=alibaba(html,m,DAY)
+        self.assertNotIn("tiered",result)
+        self.assertEqual(result["regional"][0]["bands"][1]["min_input_tokens"],128001)
 
 if __name__=="__main__":unittest.main()

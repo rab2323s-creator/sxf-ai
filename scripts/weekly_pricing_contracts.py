@@ -199,6 +199,7 @@ def proposed(model,report,row,manifest):
     verified=[];issues=[];diffs=[]
     revised=deepcopy(model)
     needed={k for k in ("standard","tiered","regional","variable") if model["pricing"].get(k)}
+    if model["pricing"].get("regional"):needed.discard("tiered") # superseded, historical fallback
     if model.get("media_billing"):needed.add("media")
     seen=row.get("contracts",{})
     # Regional models with a legacy Standard/tiered representation should only
@@ -260,6 +261,21 @@ def apply_expanded(catalog,manifest,ledger,price_updates,report,checked,manual,f
             last=groups.get(name,{}).get("verified_at",model["provenance"]["verified_at"])
             if diffs or (date.fromisoformat(day)-date.fromisoformat(last)).days>=30:
                 groups[name]={"verified_at":day,"source_url":source["source"],"source_sha256":source["source_sha256"]}
+        # For fully matched scoped snapshots the calculators use the embedded
+        # observation date, so renew stale snapshots as evidence (not effective
+        # periods) while retaining their previous observation. A recent match
+        # does not create weekly no-op commits.
+        for kind, field in (("tiered","verified_at"),("regional","observed_at")):
+            snapshot = updated["pricing"].get(kind)
+            if kind not in components or not snapshot: continue
+            if (date.fromisoformat(day)-date.fromisoformat(snapshot[field])).days < 30: continue
+            if kind=="tiered":
+                if updated["pricing"].get("previous_tiered"):
+                    updated["pricing"].setdefault("tiered_history",[]).append(updated["pricing"]["previous_tiered"])
+                updated["pricing"]["previous_tiered"]=deepcopy(snapshot)
+            else:
+                updated["pricing"].setdefault("regional_history",[]).append(deepcopy(snapshot))
+            snapshot[field]=day
         if diffs:
             before={"pricing":model["pricing"],"media_billing":model.get("media_billing")}
             after={"pricing":updated["pricing"],"media_billing":updated.get("media_billing")}
@@ -270,16 +286,18 @@ def apply_expanded(catalog,manifest,ledger,price_updates,report,checked,manual,f
             if identifier not in {i["observation_id"] for i in ledger["observations"]}:
                 ledger["observations"].append({"observation_id":identifier,**payload,"observed_at":source["observed_at"],"source_sha256":source["source_sha256"],"review_status":"pending","publication":"evidence_only"})
                 added.append(identifier)
-            if updated["pricing"]!=model["pricing"]:
-                price_updates[mid]=updated["pricing"]
-                new["pricing_change"]={"verified_at":day,"source_url":source["source"],"before_sha256":digest(model["pricing"]),"after_sha256":digest(updated["pricing"])}
             if updated.get("media_billing")!=model.get("media_billing"):media_updates[mid]=updated["media_billing"]
             report["observed_price_changes_proposed"].append(mid)
-            # Maintain existing Global token calculator review contract, but
-            # never create eligibility for restricted/native/region-only models.
-            token=manifest["provenance"].get("standard_token_reviews",{}).get(mid)
-            if token and not updated["pricing"].get("regional") and ("standard" in components or "tiered" in components):
+        if updated["pricing"]!=model["pricing"]:
+            price_updates[mid]=updated["pricing"]
+            new["pricing_change"]={"verified_at":day,"source_url":source["source"],"before_sha256":digest(model["pricing"]),"after_sha256":digest(updated["pricing"])}
+        # Keep the existing calculator token-review contract synchronized with
+        # a fully verified Standard or tiered snapshot (without extending scope).
+        token=manifest["provenance"].get("standard_token_reviews",{}).get(mid)
+        if token and not updated["pricing"].get("regional") and ("standard" in components or "tiered" in components):
+            if diffs or (date.fromisoformat(day)-date.fromisoformat(token["verified_at"])).days>=30 or token.get("tier_snapshot_at")!=updated["pricing"].get("tiered",{}).get("verified_at"):
                 token.update(verified_at=day,source_url=source["source"],tier_snapshot_at=updated["pricing"].get("tiered",{}).get("verified_at"))
+                manifest["source_verified"]=max(manifest["source_verified"],day)
         if new!=prior and groups:
             contract_reviews[mid]=new
             manifest["source_verified"]=max(manifest["source_verified"],day)

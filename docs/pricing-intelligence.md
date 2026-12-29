@@ -69,7 +69,7 @@ changes. It never approves candidates, merges, or invokes production deployment.
 Repository settings must permit Actions to create pull requests; the owner reviews
 the changes and authorizes merge (and any pending CI) manually.
 
-- **Unchanged:** only a complete, unambiguous, current Global flat Standard
+- **Unchanged (legacy adapter):** only a complete, unambiguous, current Global flat Standard
   per-million-token contract can renew its existing pricing-specific
   `manifest.provenance.standard_token_reviews` entry (or create one for an
   eligible flat contract) at 30-day cadence. Partial matches, new uncovered
@@ -112,7 +112,7 @@ the changes and authorizes merge (and any pending CI) manually.
   changes retain before/after evidence in the append-only ledger.
   The current source and observation date live in
   `manifest.provenance.pricing_contract_reviews`; model provenance is unchanged.
-  A source-specific match may renew only that checked component at 30-day cadence.
+  A source-specific match may renew only that checked component at 30-day cadence; stale, fully verified regional/tier snapshots retain their earlier observation and receive a new observation date so current quotes stay usable.
   The report distinguishes full tracked-core coverage from partial scope coverage;
   optional service tiers and unavailable or unmatched region tables are not
   silently claimed as verified. Missing context/output ceilings are not invented
