@@ -40,7 +40,37 @@
         "MiniMax publishes separate PAYG bands for input up to 512K and 512K–1M.",
         "Numeric rates are not flattened or assigned an inferred historical effective date."
       ],
-      "pricing": {},
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.minimax.io/docs/pricing/overview",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 512000,
+                  "input": 0.3,
+                  "output": 1.2,
+                  "cached_input": 0.06
+                },
+                {
+                  "min_input_tokens": 512001,
+                  "max_input_tokens": null,
+                  "input": 0.6,
+                  "output": 2.4,
+                  "cached_input": 0.12
+                }
+              ]
+            }
+          ]
+        }
+      },
       "provenance": {
         "verified_at": "2026-10-07",
         "verification_method": "manual primary-source verification",

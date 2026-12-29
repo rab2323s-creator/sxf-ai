@@ -2560,9 +2560,9 @@
       }
     },
     "MiniMax-M3": {
-      "last_event_verified_at": "2026-10-07",
-      "last_event_id": "evt_8ed6a1a4b937fa2b602b",
-      "snapshot_hash": "32323e5387988e609bc78f5214a871dea95fb67ff1e5e4696fd016fc3be8e38c",
+      "last_event_verified_at": "2026-12-29",
+      "last_event_id": "evt_3218262fb40f85d1a808",
+      "snapshot_hash": "c7d63c00cd6ac5a4723566a1792d3bf071d6eb9289f8641bacff65081bd9f80b",
       "snapshot": {
         "provider": "MiniMax",
         "family": "MiniMax M3",
@@ -2589,7 +2589,37 @@
             "text"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 512000,
+                    "input": 0.3,
+                    "output": 1.2,
+                    "cached_input": 0.06
+                  },
+                  {
+                    "min_input_tokens": 512001,
+                    "max_input_tokens": null,
+                    "input": 0.6,
+                    "output": 2.4,
+                    "cached_input": 0.12
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "gemini-3.8-flash-cyber": {
@@ -5998,9 +6028,9 @@
       }
     },
     "glm-5.4": {
-      "last_event_verified_at": "2026-12-15",
-      "last_event_id": "evt_924334ee85c83a68d76a",
-      "snapshot_hash": "852f966da707970818e89c6bb5bd0f820002db3078b0aaf26c650b56a6e4d0ea",
+      "last_event_verified_at": "2026-12-29",
+      "last_event_id": "evt_f7cf0aace46890f20a50",
+      "snapshot_hash": "7787fafeb74715adbcde6a388504c08e2ab84cc6676e759d1f55b092b7a5b214",
       "snapshot": {
         "provider": "Z.ai",
         "family": "GLM-5",
@@ -6030,7 +6060,30 @@
             "text"
           ]
         },
-        "pricing": {}
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "gemini-live-1": {
@@ -16793,7 +16846,96 @@
       },
       "event_id": "evt_67dd8813743e71a242f9",
       "event_hash": "67dd8813743e71a242f9c1bacb9b332dc0710e8897926ca476a8776d79853c1e"
+    },
+    {
+      "sequence": 183,
+      "type": "model_changed",
+      "model_id": "MiniMax-M3",
+      "verified_at": "2026-12-29",
+      "previous_event_hash": "67dd8813743e71a242f9c1bacb9b332dc0710e8897926ca476a8776d79853c1e",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.minimax.io/docs/pricing/overview",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 512000,
+                      "input": 0.3,
+                      "output": 1.2,
+                      "cached_input": 0.06
+                    },
+                    {
+                      "min_input_tokens": 512001,
+                      "max_input_tokens": null,
+                      "input": 0.6,
+                      "output": 2.4,
+                      "cached_input": 0.12
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source_url": "https://platform.minimax.io/docs/pricing/overview"
+        }
+      ],
+      "event_id": "evt_3218262fb40f85d1a808",
+      "event_hash": "3218262fb40f85d1a808d3f019baecc8b4af16d961e544f0142b7576c3e49d55"
+    },
+    {
+      "sequence": 184,
+      "type": "model_changed",
+      "model_id": "glm-5.4",
+      "verified_at": "2026-12-29",
+      "previous_event_hash": "3218262fb40f85d1a808d3f019baecc8b4af16d961e544f0142b7576c3e49d55",
+      "changes": [
+        {
+          "field": "pricing",
+          "change_type": "pricing_change",
+          "before": {},
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 1.4,
+                      "output": 4.4,
+                      "cached_input": 0.26
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md"
+        }
+      ],
+      "event_id": "evt_f7cf0aace46890f20a50",
+      "event_hash": "f7cf0aace46890f20a50c589d5a69a78934ed8c719c4342bbab9140618858ef8"
     }
   ],
-  "chain_head": "67dd8813743e71a242f9c1bacb9b332dc0710e8897926ca476a8776d79853c1e"
+  "chain_head": "f7cf0aace46890f20a50c589d5a69a78934ed8c719c4342bbab9140618858ef8"
 }

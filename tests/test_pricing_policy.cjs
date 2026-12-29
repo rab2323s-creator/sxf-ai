@@ -84,3 +84,18 @@ for(const day of ["2026-12-29","2026-12-30"]){
 assert.equal(periodForDate(observedFixture,"2026-11-01","2026-12-30").input,2);
 for(const day of ["2026-11-02","2026-12-28","2026-12-31"])
  assert.equal(periodForDate(observedFixture,day,"2026-12-30"),null);
+
+// A newly published tier snapshot cannot quote an earlier billing day, even
+// when that day is the caller's simulated 'today'. Historical snapshots remain intact.
+const tierSnapshot = (verified_at, input) => ({verified_at, source_url: "https://example.com/tier", scopes:[{scope:"Global",regions:["Global Standard API"],tiers:[{min_input_tokens:1,max_input_tokens:null,input,output:4}]}]});
+const tierFixture = {...observedFixture, pricing:{tiered:tierSnapshot("2026-12-29",1)}};
+const tierQuote = (model,date,today=date) => shared.tokenQuote(model,{date,today,scope:"Global",input:1000000,output:0});
+assert.equal(tierQuote(tierFixture,"2026-12-15").ok,false);
+assert.equal(tierQuote(tierFixture,"2026-12-29","2026-12-15").ok,false);
+assert.equal(tierQuote(tierFixture,"2026-12-29").total,1);
+assert.equal(tierQuote(tierFixture,"2026-12-30").total,1);
+const historicalTier = {...tierFixture,pricing:{...tierFixture.pricing,previous_tiered:tierSnapshot("2026-12-01",2)}};
+assert.equal(tierQuote(historicalTier,"2026-12-01","2026-12-30").total,2);
+assert.equal(tierQuote(historicalTier,"2026-12-15").total,2);
+assert.equal(tierQuote(historicalTier,"2026-11-30").ok,false);
+console.log("PASS: new tier prices never leak before observation; dated history preserved.");

@@ -184,7 +184,30 @@
         "vision",
         "video"
       ],
-      "pricing": {},
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 1.4,
+                  "output": 4.4,
+                  "cached_input": 0.26
+                }
+              ]
+            }
+          ]
+        }
+      },
       "pricing_basis": {
         "meter": "tokens",
         "quantity": 1000000,
