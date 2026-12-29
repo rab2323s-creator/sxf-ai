@@ -63,7 +63,10 @@ def check_actual_views():
     pricing = html_for("models/pricing/index.html")
     qwen_row = next((r for r in re.findall(r'<tr data-pricing-row[\s\S]*?</tr>', pricing)
                      if '<small>qwen3.8-max</small>' in r), None)
-    check(qwen_row is not None and "$4.951" in qwen_row, "Qwen rendered price rounded")
+    global_contract = next(g for g in qwen["pricing"]["regional"]["contracts"] if g["scope"] == "Global")
+    current_output = global_contract["bands"][0]["rates"]["output"]
+    check(qwen_row is not None and generator.catalog_price_label(current_output) in qwen_row,
+          "Qwen rendered price does not match the current exact official rate")
     model_html = html_for("models/index.html")
     match = re.search(r'data-model-id="gemini-3.7-flash"([\s\S]*?)</tr>', model_html)
     check(match is not None, "Models table missing Gemini 3.7")

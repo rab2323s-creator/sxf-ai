@@ -29,6 +29,10 @@ MISTRAL = {
     "Codestral Embed": "codestral-embed-2505",
     "Mistral Embed": "mistral-embed-2312",
     "OCR 4.1": "mistral-ocr-4-1",
+    "Voxtral Mini Transcribe 3.1": "voxtral-mini-transcribe-3-1",
+    "Voxtral Mini Transcribe Realtime 3.1": "voxtral-mini-transcribe-realtime-3-1",
+    "Voxtral Small Transcribe 3.1": "voxtral-small-transcribe-3-1",
+    "Voxtral Mini TTS 3.1": "voxtral-mini-tts-3-1",
 }
 SCHEDULE = "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday, excluding Chinese public holidays; otherwise off-peak."
 
@@ -206,6 +210,10 @@ MISTRAL_LINKS = {
     "Codestral Embed": "/models/codestral-embed-25-05",
     "Mistral Embed": "/models/mistral-embed-23-12",
     "OCR 4.1": "/models/ocr-4-1",
+    "Voxtral Mini Transcribe 3.1": "/models/voxtral-mini-transcribe-3-1",
+    "Voxtral Mini Transcribe Realtime 3.1": "/models/voxtral-mini-transcribe-realtime-3-1",
+    "Voxtral Small Transcribe 3.1": "/models/voxtral-small-transcribe-3-1",
+    "Voxtral Mini TTS 3.1": "/models/voxtral-mini-tts-3-1",
 }
 
 def mistral_snapshot_rows(snapshot):
@@ -223,6 +231,15 @@ def mistral_snapshot_rows(snapshot):
             if label not in MISTRAL_LINKS:
                 continue
             mid = MISTRAL[label]
+            if mid.startswith("voxtral-"):
+                suffix = " /M Chars" if "tts" in mid else " /Min"
+                if (table.get("unit") != "Prices as marked" or cells[2:] != ["-", "-"] or
+                    not re.fullmatch(r"\$\d+(?:\.\d+)?"+re.escape(suffix),cells[1]) or
+                    row.get("links") not in ([MISTRAL_LINKS[label]], ["https://docs.mistral.ai"+MISTRAL_LINKS[label]])):
+                    continue
+                if mid in result: raise ValueError("Duplicate visible Mistral rate row")
+                result[mid] = {"character" if "tts" in mid else "minute": money(cells[1].removesuffix(suffix))}
+                continue
             unit = "Prices /1000 Pages" if mid == "mistral-ocr-4-1" else "Prices /M Tokens"
             if table.get("unit") != unit and not (mid == "mistral-ocr-4-1" and table.get("unit") == "Prices as marked" and re.fullmatch(r"\$\d+(?:\.\d+)? /1000 Pages",cells[1])):
                 continue
@@ -360,7 +377,9 @@ def mistral_browser():
     import time
     url = SOURCES["Mistral AI"]
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+        import os
+        executable = os.environ.get("SXF_CHROMIUM_EXECUTABLE")
+        browser = pw.chromium.launch(headless=True, **({"executable_path": executable} if executable else {}))
         try:
             page = browser.new_page(locale="en-US", accept_downloads=False)
             page.set_default_timeout(10000)
@@ -468,7 +487,11 @@ def expected(m, day):
         return {**{"short." + k:p[k] for k in KEYS}, **{"long." + k:Decimal(str(p[k])) * Decimal(str(lc["multipliers"][k])) for k in KEYS}}
     if provider == "Mistral AI" and mid in MISTRAL.values() and source == SOURCES[provider]:
         if mid == "mistral-ocr-4-1" and basis["meter"] == "pages" and basis["quantity"] == 1:
-            return {"page": p["rates"]["page"]}
+            return {"page": p.get("rates", p)["page"]}
+        if mid.startswith("voxtral-"):
+            key = "character" if "tts" in mid else "minute"
+            if basis["meter"] == ("characters" if key=="character" else "minutes") and basis["quantity"] == (1000000 if key=="character" else 1):
+                return {key:p.get("rates",p)[key]}
         if basis["meter"] == "tokens" and basis["quantity"] == 1000000 and not pricing.get("long_context"):
             return {k:p[k] for k in KEYS if k in p} if "input" in p else None
     return None

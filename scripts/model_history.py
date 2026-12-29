@@ -287,6 +287,15 @@ def sync_history(catalog, history):
                 and observed["observed_at"] <= catalog["source_verified"]):
             verified_at = max(verified_at, observed["observed_at"])
             changes[0]["source_url"] = observed["source_url"]
+        scoped = catalog.get("provenance", {}).get("pricing_contract_reviews", {}).get(model_id, {}).get("pricing_change", {})
+        scoped_change = ({change["field"] for change in changes} == {"pricing"} and
+                         scoped.get("before_sha256") == value_hash(previous_pricing) and
+                         scoped.get("after_sha256") == value_hash(snapshot["pricing"]) and
+                         scoped.get("verified_at", "") <= catalog["source_verified"] and
+                         scoped.get("verified_at", "") >= prior["last_event_verified_at"])
+        if scoped_change:
+            verified_at = max(verified_at, scoped["verified_at"])
+            changes[0]["source_url"] = scoped["source_url"]
         regional = snapshot.get("pricing", {}).get("regional")
         adds_regional = (regional and regional["observed_at"] == verified_at
                          and {change["field"] for change in changes} == {"pricing"}
@@ -294,7 +303,7 @@ def sync_history(catalog, history):
                          and {key: value for key, value in snapshot["pricing"].items()
                               if key != "regional"} == previous_pricing)
         if verified_at < prior["last_event_verified_at"] or (
-            verified_at == prior["last_event_verified_at"] and not adds_regional
+            verified_at == prior["last_event_verified_at"] and not adds_regional and not scoped_change
         ):
             raise RuntimeError(
                 f"{model_id}: factual changes require a newer provenance verified_at "

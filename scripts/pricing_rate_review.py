@@ -15,7 +15,9 @@ def latest_standard_observation(model: dict, day: str) -> dict | None:
 
 
 def observation_rates(observation: dict, checked_at=None) -> dict:
-    return {**observation["rates"], "observed_at": observation["observed_at"],
+    rates = observation["rates"]
+    payload = rates if "input" in rates and "output" in rates else {"rates": rates}
+    return {**payload, "observed_at": observation["observed_at"],
             "effective_from": None, "source_url": observation["source_url"],
             "checked_at": checked_at or observation["observed_at"]}
 
@@ -31,7 +33,11 @@ def standard_observation_period(pricing, period, billing_date, today=None):
     if isinstance(current, date):
         current = current.isoformat()
     observations = pricing.get("standard_observations", [])
-    if not observations or target <= observations[0]["previous_verified_at"]:
+    if not observations:
+        return period
+    exact = next((row for row in reversed(observations) if target == row["observed_at"]), None)
+    if exact: return observation_rates(exact)
+    if target <= observations[0]["previous_verified_at"]:
         return period
     for index, row in enumerate(observations):
         if target == row["observed_at"]:
