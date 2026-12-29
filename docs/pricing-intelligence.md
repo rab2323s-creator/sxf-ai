@@ -84,7 +84,7 @@ the changes and authorizes merge (and any pending CI) manually.
   not a second catalog or an approval ledger. Repeated identical differences
   do not cause repeated commits. Regional, tiered, conditional and partial
   evidence stays review-only. Do not equate any source observation with a
-  zero, a current quote, or an effective date.
+  zero or an effective date.
 - **Dated changes:** the Google adapter additionally preserves explicit
   contiguous “through … / starting …” transitions in the official Standard
   table. Only when every stored dimension is matched or precisely compared,
@@ -94,8 +94,17 @@ the changes and authorizes merge (and any pending CI) manually.
   interval in the canonical provider file. Already closed periods are retained.
   It records the price-only observation date in the manifest and the existing
   history sync appends a price-only event. Other adapters do not yet establish
-  effective-date transitions; their differences need an owner's manual
-  verification and canonical edit. A PR preview is not an approved price.
+  effective-date transitions.
+- **Undated changes:** a complete, exact, unambiguous supported Global Standard
+  token contract can prepare a new `pricing.standard_observations` entry in
+  the canonical model, with source fingerprint, observation day, previous
+  verification day, all rates and a null effective date. The existing dated
+  schedule and historical observations remain intact. The observation is
+  usable for a clearly labelled current estimate and on recorded observation/
+  recheck dates, not for unverified historical or future dates. Partial, regional,
+  tiered, conditional and conflicting contracts stay manual-review only.
+  Price-specific verification and a price-only history event are updated; general
+  model verification is not. A PR preview is not an approved price.
 - **Unavailable or ambiguous:** retain prior prices, verification dates and
   history. The report lists unavailable sources and manual-review observations
   even if no review PR is needed. The bot never treats a missing model/row as

@@ -11,6 +11,8 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare_weekly_pricing_review import plan, read_reports, LEDGER
 from model_history import build_initial_history, sync_history
+from pricing_rate_review import standard_observation_period
+from build_model_catalog import validate_standard_observations
 
 TODAY = date(2026, 12, 29)
 SOURCE = "https://aistudio.google.com/docs/pricing.md"
@@ -62,10 +64,35 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(again, manifest)
         self.assertEqual(report["price_only_reviews_proposed"], [])
 
-    def test_undated_change_is_pending_and_deduplicated(self):
+    def test_undated_change_is_proposed_and_deduplicated(self):
         manifest, ledger, prices, report = self.run_plan([fixture(1)])
-        self.assertEqual(manifest, MANIFEST)
-        self.assertFalse(prices)
+        pricing = prices["gemini-test"]
+        self.assertEqual(pricing["standard"], MODEL["pricing"]["standard"])
+        obs = pricing["standard_observations"][0]
+        self.assertEqual(obs["rates"], {"input": 1, "output": 4})
+        self.assertIsNone(obs["effective_from"])
+        self.assertEqual(obs["previous_verified_at"], "2026-11-01")
+        self.assertEqual(report["observed_price_changes_proposed"], ["gemini-test"])
+        self.assertEqual(manifest["provenance"]["standard_token_reviews"]["gemini-test"]["verified_at"], "2026-12-29")
+        updated = {**MODEL, "pricing": pricing}
+        validate_standard_observations(updated, "fixture")
+        old = pricing["standard"][-1]
+        for target in ("2026-11-02", "2026-12-28", "2026-12-31"):
+            self.assertIsNone(standard_observation_period(pricing, old, target, "2026-12-30"))
+        self.assertEqual(standard_observation_period(pricing, old, "2026-11-01", "2026-12-30"), old)
+        for target in ("2026-12-29", "2026-12-30"):
+            self.assertEqual(standard_observation_period(pricing, old, target, "2026-12-30")["input"], 1)
+        history = build_initial_history({"source_verified": "2026-12-24", "models": [MODEL]})
+        synced, events = sync_history({**manifest, "models": [updated]}, history)
+        self.assertEqual(synced["events"][:-1], history["events"])
+        self.assertEqual(events[0]["verified_at"], "2026-12-29")
+        self.assertEqual(events[0]["changes"][0]["field"], "pricing")
+        self.assertEqual(updated["provenance"], MODEL["provenance"])
+        matched = fixture(1)
+        matched["models"][0]["fields"][0].update(catalog_amount=1, status="match")
+        matched["models"][0]["status"] = "stored_values_match"
+        _, _, repeated, _ = self.run_plan([matched], model=updated, manifest=manifest, ledger=ledger)
+        self.assertFalse(repeated)
         self.assertEqual(report["summary"]["changed"], 1)
         self.assertIsNone(ledger["observations"][0]["effective_from"])
         self.assertEqual(ledger["observations"][0]["review_status"], "pending")
@@ -78,7 +105,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_dated_change_preserves_historical_periods_and_history(self):
         manifest, ledger, prices, report = self.run_plan([fixture(1, documented=True)])
-        periods = prices["gemini-test"]
+        periods = prices["gemini-test"]["standard"]
         self.assertEqual(periods[0], MODEL["pricing"]["standard"][0])
         self.assertEqual(periods[1], {**MODEL["pricing"]["standard"][1], "end": "2026-12-19"})
         self.assertEqual(periods[2], {"start": "2026-12-20", "end": None, "input": 1, "output": 4})
@@ -108,7 +135,9 @@ class ReviewTests(unittest.TestCase):
         regional = {**MODEL, "pricing": {**MODEL["pricing"], "regional": {"contracts": []}}}
         ambiguous = fixture()
         ambiguous["models"][0]["additional_published_fields"] = [{"dimension": "cache_write", "observed_usd": "3"}]
-        for reports, model in [([], MODEL), ([fixture(omitted=True)], MODEL),
+        wrong_scope = fixture(1)
+        wrong_scope["models"][0]["scope"] = "US-only"
+        for reports, model in [([wrong_scope], MODEL), ([], MODEL), ([fixture(omitted=True)], MODEL),
                                ([fixture(), fixture()], MODEL), ([ambiguous], MODEL),
                                ([fixture()], regional), ([fixture(1, omitted=True, documented=True)], MODEL),
                                ([fixture(1, documented=True)], regional)]:

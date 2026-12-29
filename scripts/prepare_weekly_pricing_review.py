@@ -2,8 +2,8 @@
 """Turn the existing read-only official adapters into review-only PR proposals.
 
 The manifest's Standard token review is pricing-specific. Model provenance,
-identity, numeric rates and historical intervals never change on the strength
-of an undated observation. Explicit dated transitions can prepare a new period. The private observation ledger is not pricing data.
+identity, historical intervals never change on the strength
+of an undated observation. Confirmed observations can prepare a current estimate; explicit dated transitions can prepare a new period. The private observation ledger is not pricing data.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 from pathlib import Path
+from pricing_rate_review import latest_standard_observation, observation_rates
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ SOURCES = {
 }
 TOKEN_KEYS = {"input", "output", "cached_input", "cache_write", "cache_write_5m",
               "cache_write_1h", "cache_write_12h"}
-FLAT_PROVIDERS = {"OpenAI", "Anthropic", "Google", "Mistral AI"}
+FLAT_PROVIDERS = {"OpenAI", "Anthropic", "Google", "xAI", "Mistral AI"}
 
 
 def load(path):
@@ -131,6 +132,9 @@ def read_reports(directory, today):
 
 
 def active_period(model, day):
+    snapshot = latest_standard_observation(model, day)
+    if snapshot:
+        return observation_rates(snapshot)
     periods = [p for p in model.get("pricing", {}).get("standard", [])
                if p["start"] <= day and (p["end"] is None or day <= p["end"])]
     return periods[0] if len(periods) == 1 else None
@@ -145,39 +149,66 @@ def fully_checked_flat(model, report, row, observed_day):
             or model.get("limited_access") or model.get("rate_reviews")
             or basis["meter"] != "tokens" or basis["quantity"] != 1_000_000
             or basis["display_unit"] != "per 1 million tokens"
-            or set(pricing) != {"standard"} or row.get("additional_published_fields")
+            or not set(pricing) <= {"standard", "standard_observations", "long_context", "cache_write_12h_observed_at"}
+            or row.get("scope") not in (None, "Global")
+            or row.get("additional_published_fields")
             or (model["provider"] == "Mistral AI"
                 and report.get("evidence_method") != "browser_verified_standard_usd_global")):
         return None
     period = active_period(model, observed_day)
     if period is None:
         return None
-    amounts = {k: v for k, v in period.items() if k not in {"start", "end"}}
+    if set(period) - {"start", "end", "observed_at", "effective_from", "source_url", "checked_at"} - TOKEN_KEYS:
+        return None
+    amounts = {k: v for k, v in period.items() if k in TOKEN_KEYS}
     if not {"input", "output"} <= amounts.keys() <= TOKEN_KEYS or not set(basis["dimensions"]) <= amounts.keys():
         return None
     fields = row.get("fields")
     if not isinstance(fields, list) or not fields:
         return None
-    observed = {}
+    observed, long_observed = {}, {}
+    long_rule = pricing.get("long_context")
     for field in fields:
         if not isinstance(field, dict):
             return None
         dim = field.get("dimension")
         if not isinstance(dim, str):
             return None
-        if model["provider"] == "OpenAI":
-            if not dim.startswith("short."):
+        target = observed
+        if model["provider"] in {"OpenAI", "xAI"}:
+            if dim.startswith("short."):
+                dim = dim.removeprefix("short.")
+            elif dim.startswith("long.") and long_rule:
+                dim = dim.removeprefix("long.")
+                target = long_observed
+            else:
                 return None
-            dim = dim.removeprefix("short.")
         old, new = money(field.get("catalog_amount")), money(field.get("observed_usd"))
-        if (dim in observed or dim not in amounts or old is None or new is None
-                or old != money(amounts[dim])
-                or field.get("status") != ("match" if old == new else "difference")):
+        if dim in target or dim not in amounts or old is None or new is None:
             return None
-        observed[dim] = field
+        expected = money(amounts[dim])
+        if target is long_observed:
+            multiplier = money(long_rule.get("multipliers", {}).get(dim))
+            if multiplier is None:
+                return None
+            expected *= multiplier
+        if old != expected or field.get("status") != ("match" if old == new else "difference"):
+            return None
+        target[dim] = field
     if set(observed) != set(amounts):
         return None
-    if row.get("status") != ("stored_values_match" if all(f["status"] == "match" for f in observed.values()) else "review_required"):
+    if long_rule:
+        # The existing context policy must be independently verified by the
+        # adapter. Only renew the base when every long-context rate agrees
+        # with its existing multiplier, both before and after the change.
+        if set(long_observed) != set(amounts):
+            return None
+        for dim, field in observed.items():
+            mult = money(long_rule.get("multipliers", {}).get(dim))
+            if money(field["observed_usd"]) * mult != money(long_observed[dim]["observed_usd"]):
+                return None
+    combined = [*observed.values(), *long_observed.values()]
+    if row.get("status") != ("stored_values_match" if all(f["status"] == "match" for f in combined) else "review_required"):
         return None
     return period, observed
 
@@ -222,7 +253,8 @@ def dated_change(model, report, row, observed_day, previous_review_date):
     A conflict with an already dated schedule or an earlier reviewed price is
     sent to the human queue. All dimensions must have verified numeric evidence.
     """
-    if model["provider"] != "Google" or report["source"] != "https://aistudio.google.com/docs/pricing.md":
+    if (model["provider"] != "Google" or report["source"] != "https://aistudio.google.com/docs/pricing.md"
+            or set(model["pricing"]) != {"standard"}):
         return None
     checked = fully_checked_flat(model, report, row, observed_day)
     if not checked:
@@ -271,6 +303,40 @@ def dated_change(model, report, row, observed_day, previous_review_date):
     return effective, result
 
 
+def observed_change(model, report, row, observed_day, previous_review_date):
+    """Prepare a separate current-price snapshot, never an effective interval."""
+    checked = fully_checked_flat(model, report, row, observed_day)
+    if not checked:
+        return None
+    _, fields = checked
+    previous = max(previous_review_date, model["provenance"]["verified_at"],
+                   model["pricing"].get("standard_observations", [{}])[-1].get("observed_at", ""))
+    periods = model["pricing"]["standard"]
+    # A scheduled or closed contract, same-day ambiguity or a contradicted
+    # documented transition needs human resolution instead.
+    if not periods or periods[-1]["end"] is not None or not periods[-1]["start"] <= previous < observed_day:
+        return None
+    if any(field.get("documented_transition") for field in fields.values()):
+        return None
+    rates = {}
+    for key, field in fields.items():
+        amount = money(field["observed_usd"])
+        numeric = int(amount) if amount == amount.to_integral_value() else float(amount)
+        if money(numeric) != amount:
+            return None
+        rates[key] = numeric
+    if not any(field["status"] == "difference" for field in fields.values()):
+        return None
+    pricing = deepcopy(model["pricing"])
+    pricing.setdefault("standard_observations", []).append({
+        "observed_at": observed_day, "previous_verified_at": previous,
+        "effective_from": None, "scope": "Global", "source_url": report["source"],
+        "source_sha256": report["source_sha256"], "rates": rates,
+    })
+    return pricing
+
+
+
 def price_review(reviews, manifest, model_id, report, observed_day):
     reviews[model_id] = {**reviews.get(model_id, {}), "verified_at": observed_day,
                          "scope": "Global", "source_url": report["source"],
@@ -300,6 +366,7 @@ def plan(catalog, manifest, ledger, reports, failures, today):
     updated = []
     added = []
     price_updates = {}
+    dated_updates, observed_updates = [], []
     # Prioritize the existing price-only date, falling back to model provenance.
     def freshness(m):
         return reviews.get(m["model_id"], {}).get("verified_at", m["provenance"]["verified_at"])
@@ -331,10 +398,18 @@ def plan(catalog, manifest, ledger, reports, failures, today):
                 dated = dated_change(model, report, row, observed_day, old_date) if len(candidates) == 1 else None
                 if dated:
                     effective, new_periods = dated
-                    price_updates[mid] = new_periods
+                    price_updates[mid] = {**model["pricing"], "standard": new_periods}
+                    dated_updates.append(mid)
                     price_review(reviews, manifest, mid, report, observed_day)
                     result["reason"] = "proposed_explicit_dated_price_change"
                     result["observations"][-1]["effective_from"] = effective
+                elif len(candidates) == 1:
+                    observed = observed_change(model, report, row, observed_day, old_date)
+                    if observed:
+                        price_updates[mid] = observed
+                        price_review(reviews, manifest, mid, report, observed_day)
+                        observed_updates.append(mid)
+                        result["reason"] = "proposed_current_observed_price_effective_date_unknown"
                 item = proposal(model, report, row, observed_day, differences, dated[0] if dated else None)
                 if item["observation_id"] not in known:
                     known.add(item["observation_id"])
@@ -363,9 +438,10 @@ def plan(catalog, manifest, ledger, reports, failures, today):
     return manifest, ledger, price_updates, {
         "schema_version": "1.0", "as_of": today.isoformat(), "summary": summary,
         "price_only_reviews_proposed": updated, "new_difference_observations": added,
-        "dated_price_changes_proposed": sorted(price_updates),
+        "dated_price_changes_proposed": sorted(dated_updates),
+        "observed_price_changes_proposed": sorted(observed_updates),
         "unavailable_sources": failures, "models": results,
-        "policy": "Review only. Observed amounts are not effective prices. No general provenance or historical intervals overwritten. Only an explicit documented transition may close an open period and append a new one.",
+        "policy": "Review only. Observed amounts are not effective prices. No general provenance or historical intervals overwritten. An undated confirmed price is a distinct observed snapshot. Only an explicit documented transition may close an open period and append a new one.",
     }
 
 
@@ -379,13 +455,16 @@ def pr_body(report):
     lines += ["", f"Price-only verification renewals proposed: {len(report['price_only_reviews_proposed'])}.",
               f"New numeric difference observations: {len(report['new_difference_observations'])}.",
               f"Explicit dated price changes proposed: {len(report['dated_price_changes_proposed'])}.",
+              f"Current observed price changes proposed (effective date unknown): {len(report['observed_price_changes_proposed'])}.",
               f"Unavailable source reports: {len(report['unavailable_sources'])}.", "",
               "## Proposed changes", ""]
     for mid in report["price_only_reviews_proposed"]:
         lines.append(f"- Price-only Global Standard review: `{mid}` (stored values matched).")
     for result in report["models"]:
         if result["state"] == "changed":
-            disposition = "proposed dated change" if result["model_id"] in report["dated_price_changes_proposed"] else "observed only; effective date/scope requires review"
+            disposition = ("proposed dated change" if result["model_id"] in report["dated_price_changes_proposed"] else
+                           "proposed observed current price; effective date unknown" if result["model_id"] in report["observed_price_changes_proposed"] else
+                           "evidence only; scope or date requires review")
             for obs in result["observations"]:
                 for f in difference_fields(obs["row"]):
                     lines.append(f"- `{result['model_id']}` / `{f['dimension']}`: "
@@ -396,7 +475,7 @@ def pr_body(report):
     lines += ["", "The complete machine-readable report and adapter evidence are in the workflow artifacts.",
               "The private append-only observation file is **not** an approved rate source.",
               "Review exact identity, units, scope/region, source, effective dates and all proposed verification renewals before merging.",
-              "Undated differences do not overwrite approved rates or historical periods; resolve them through the existing canonical review process.",
+              "Complete undated Standard differences propose a separate current observation; incomplete or ambiguous evidence remains manual. Historical pricing periods are not overwritten.",
               "All general model provenance remains unchanged."]
     return "\n".join(lines) + "\n"
 
@@ -432,13 +511,13 @@ def main():
                     continue
                 if {"provider": payload["provider"], **model} != original[mid]:
                     raise ValueError(f"{mid}: approved source differs from generated catalog")
-                model["pricing"]["standard"] = price_updates[mid]
+                model["pricing"] = price_updates[mid]
                 pending.remove(mid)
                 changed = True
             if changed:
                 payloads.append((path, payload))
         if pending:
-            raise ValueError(f"Unknown canonical model for dated changes: {sorted(pending)}")
+            raise ValueError(f"Unknown canonical model for price changes: {sorted(pending)}")
         for path, payload in payloads:
             write(path, payload)
         if new_manifest != manifest:

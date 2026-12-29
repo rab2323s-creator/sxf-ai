@@ -159,6 +159,22 @@
           "pricing": {
             "type": "object",
             "properties": {
+              "standard_observations": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["observed_at", "previous_verified_at", "effective_from", "scope", "source_url", "source_sha256", "rates"],
+                  "properties": {
+                    "observed_at": {"type": "string", "format": "date"},
+                    "previous_verified_at": {"type": "string", "format": "date"},
+                    "effective_from": {"type": "null"},
+                    "scope": {"const": "Global"},
+                    "source_url": {"type": "string", "pattern": "^https://"},
+                    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                    "rates": {"type": "object", "required": ["input", "output"], "additionalProperties": {"type": "number", "minimum": 0}}
+                  }
+                }
+              },
               "regional": {
                 "type": "object",
                 "additionalProperties": false,

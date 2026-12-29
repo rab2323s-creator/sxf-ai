@@ -113,7 +113,8 @@ function compare(catalog,provider,rows,day,transitions=new Map()){
   const active=(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
   if(active.length!==1)return {...result,status:"no_unique_active_period"};
   const row=rows.get(key);if(!row)return {...result,status:"exact_row_missing_or_unrecognized"};
-  const p=active[0],fields=Object.keys(p).filter(k=>!["start","end"].includes(k));
+  const latest=m.pricing.standard_observations?.at(-1);
+  const p=latest&&latest.observed_at<=day?latest.rates:active[0],fields=Object.keys(p).filter(k=>!["start","end"].includes(k));
   if(!fields.includes("input")||(!m.model_id.startsWith("gemini-embedding")&&!fields.includes("output"))||fields.some(k=>!["input","output","cached_input","cache_write_5m","cache_write_1h"].includes(k)))return result;
   for(const k of fields){
    const value=row[k]??null,amount=p[k];

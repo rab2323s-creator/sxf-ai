@@ -67,3 +67,20 @@ assert.equal(shared.periodForDate(fixture,"2027-01-01").output,7.5);
   assert.equal(shared.tokenQuote(model, request).ok, false);
   assert.ok(shared.tokenQuote(model, {...request, input:272000}).ok);
 }
+
+// Complete numeric observation, but no invented effective interval.
+const observedFixture={model_id:"observed",pricing_status:"official-paid",calculator_eligible:true,
+ pricing_basis:{meter:"tokens",quantity:1000000},lifecycle:{status:"current"},
+ provenance:{verified_at:"2026-11-01",evidence:{pricing:"https://example.com/previous"}},
+ pricing:{standard:[{start:"2026-01-01",end:null,input:2,output:4}],
+ standard_observations:[{observed_at:"2026-12-29",previous_verified_at:"2026-11-01",
+ effective_from:null,scope:"Global",source_url:"https://example.com/current",rates:{input:1,output:4}}]}};
+for(const day of ["2026-12-29","2026-12-30"]){
+ const quote=context.window.SXFPricing.tokenQuote(observedFixture,{date:day,today:"2026-12-30",input:1000000,output:1000000});
+ assert.equal(quote.ok,true);assert.equal(quote.total,5);assert.equal(quote.snapshot,true);
+ assert.equal(quote.effectivePeriod,null);assert.match(quote.label,/effective start unknown/);
+ assert.equal(quote.sourceUrl,"https://example.com/current");
+}
+assert.equal(periodForDate(observedFixture,"2026-11-01","2026-12-30").input,2);
+for(const day of ["2026-11-02","2026-12-28","2026-12-31"])
+ assert.equal(periodForDate(observedFixture,day,"2026-12-30"),null);

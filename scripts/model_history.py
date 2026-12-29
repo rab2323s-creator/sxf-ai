@@ -204,6 +204,25 @@ def dated_standard_append(before, after):
 
 
 
+def observed_standard_append(before, after):
+    """Recognize only an append of undated official rate evidence."""
+    key = "standard_observations"
+    if {k:v for k,v in before.items() if k != key} != {k:v for k,v in after.items() if k != key}:
+        return None
+    old, new = before.get(key, []), after.get(key, [])
+    if len(new) != len(old) + 1 or new[:-1] != old:
+        return None
+    entry = new[-1]
+    if (entry.get("effective_from", "missing") is not None
+            or entry.get("scope") != "Global"
+            or entry.get("observed_at", "") <= entry.get("previous_verified_at", "")
+            or (old and entry["previous_verified_at"] < old[-1]["observed_at"])
+            or not entry.get("source_url", "").startswith("https://")):
+        return None
+    return entry
+
+
+
 def sync_history(catalog, history):
     validate_history_structure(history)
     result = copy.deepcopy(history)
@@ -260,6 +279,14 @@ def sync_history(catalog, history):
                 and effective <= price_review.get("verified_at", "")
                 and price_review["verified_at"] <= catalog["source_verified"]):
             verified_at = max(verified_at, price_review["verified_at"])
+        observed = (observed_standard_append(previous_pricing, snapshot.get("pricing", {}))
+                    if {change["field"] for change in changes} == {"pricing"} else None)
+        if (observed and price_review.get("scope") == "Global"
+                and price_review.get("tier_snapshot_at") is None
+                and observed["observed_at"] == price_review.get("verified_at")
+                and observed["observed_at"] <= catalog["source_verified"]):
+            verified_at = max(verified_at, observed["observed_at"])
+            changes[0]["source_url"] = observed["source_url"]
         regional = snapshot.get("pricing", {}).get("regional")
         adds_regional = (regional and regional["observed_at"] == verified_at
                          and {change["field"] for change in changes} == {"pricing"}

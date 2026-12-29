@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone, timedelta
 from html import escape, unescape
 from pathlib import Path
 from build_reverification_queue import review_interval
-from pricing_rate_review import active_rate_reviews, reviewed_standard_period
+from pricing_rate_review import active_rate_reviews, reviewed_standard_period, observation_rates
 from content_ownership import preserve_authored_pages
 from evaluation_sources import evidence_source_html
 from model_editorial_guard import protect_model_pages
@@ -1167,6 +1167,9 @@ def pricing_period_from_snapshot(pricing, on_date):
     if not schedule:
         return {}
     target = datetime.fromisoformat(on_date).date() if isinstance(on_date, str) else on_date
+    observations = [row for row in pricing.get("standard_observations", []) if row["observed_at"] <= target.isoformat()]
+    if observations:
+        return observation_rates(observations[-1])
     for period in schedule:
         try:
             start = datetime.fromisoformat(period["start"]).date()
@@ -1248,6 +1251,12 @@ def change_delta_items(change, verified_at, native_basis=None):
                     "after": catalog_price_label(new) if new is not None else "—",
                     "delta": percent_delta_label(old, new),
                 })
+        observations = (after or {}).get("standard_observations", [])
+        previous_observations = (before or {}).get("standard_observations", [])
+        if observations != previous_observations and observations:
+            items.append({"label": "Official price observation (effective date unknown)",
+                          "before": previous_observations[-1]["observed_at"] if previous_observations else "Not recorded",
+                          "after": observations[-1]["observed_at"], "delta": ""})
         # A billing boundary can change while all Standard token rates remain
         # identical. Show the actual documented condition instead of a
         # misleading unchanged pricing schedule date.
@@ -5366,10 +5375,15 @@ def catalog_model_reference_html(model_id, items):
             f'<a href="{escape(media["source_url"], quote=True)}">Official rates ↗</a></p></section>'
         )
 
+    if price and price.get("observed_at"):
+        pricing_summary += f' · Official price observed {price["observed_at"]}; effective start unknown'
+    source_urls = list(model["official_sources"])
+    if price and price.get("source_url") and price["source_url"] not in source_urls:
+        source_urls.append(price["source_url"])
     source_links = "".join(
         f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
         f'<span>{escape(urlparse(url).netloc + urlparse(url).path)}</span><b>↗</b></a>'
-        for url in model["official_sources"]
+        for url in source_urls
     )
     note_html = "".join(
         f'<div><span>{index:02d}</span><p>{escape(note)}</p></div>'
@@ -11373,6 +11387,8 @@ def model_pricing_page_html():
         schedule = model.get("pricing", {}).get("standard", [])
         period = catalog_period_for_date(model, today)
         notes = []
+        if period and period.get("observed_at"):
+            notes.append(f'Official Standard price observed {escape(period["observed_at"])}; effective start unknown. Historical transition date is not inferred.')
         regional = catalog_regional_summary(model)
         if regional:
             display_unit = model["pricing"]["regional"].get("native_unit", {}).get("display_unit", display_unit)
@@ -11456,13 +11472,18 @@ def model_pricing_page_html():
         note_html = "".join(f'<span class="pricing-rule">{note}</span>' for note in notes)
         if note_html:
             note_html = '<details class="pricing-details"><summary>Billing details</summary>' + note_html + '</details>'
-        checked = model["provenance"]["verified_at"]
+        checked = (period.get("checked_at", period["observed_at"]) if period and period.get("observed_at") else model["provenance"]["verified_at"])
+        if period and period.get("observed_at"):
+            rate_review = MODEL_PRICING_CATALOG.get("provenance", {}).get("standard_token_reviews", {}).get(model["model_id"], {})
+            reviewed_at = rate_review.get("verified_at", "")
+            if rate_review.get("scope") == "Global" and checked <= reviewed_at <= today_iso:
+                checked = reviewed_at
         lifecycle = model["lifecycle"]["status"]
         validity_days = review_interval(model)[1]
         due = (date.fromisoformat(checked) + timedelta(days=validity_days)).isoformat()
-        valid_from = period["start"] if period else ""
+        valid_from = period.get("start", "") if period else ""
         valid_until = (period.get("end") or "") if period else ""
-        state = "Review required" if today_iso >= due else "Checked"
+        state = "Review required" if today_iso >= due else ("Observed (effective date unknown)" if period and period.get("observed_at") else "Checked")
         if reviews:
             state = "Rates under review"
         elif lifecycle == "deprecated":
@@ -11475,7 +11496,7 @@ def model_pricing_page_html():
             model.get("positioning", ""), " ".join(model.get("capabilities", [])),
             str(meter or ""), display_unit,
         ]).lower()
-        source = model["provenance"]["evidence"]["pricing"]
+        source = period.get("source_url", model["provenance"]["evidence"]["pricing"]) if period else model["provenance"]["evidence"]["pricing"]
         context = model.get("context_window")
         context_html = "Not published" if context is None else f'{int(context):,}<small>tokens</small>'
         output_unit = "tokens" if isinstance(model.get("max_output"), int) else ""

@@ -292,6 +292,53 @@ def validate_regional_pricing(model, snapshot, label):
                 f"{label}: invalid historical Standard endpoint mapping")
 
 
+# Exact source contracts already used by the official comparison adapters.
+STANDARD_OBSERVATION_SOURCES = {
+    "OpenAI": "https://developers.openai.com/api/docs/pricing.md",
+    "Anthropic": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "Google": "https://aistudio.google.com/docs/pricing.md",
+    "xAI": "https://docs.grok.com/developers/pricing",
+    "Mistral AI": "https://docs.mistral.ai/inference/pricing",
+}
+
+
+def validate_standard_observations(model, label):
+    pricing = model["pricing"]
+    if "standard_observations" not in pricing:
+        return
+    observations = pricing["standard_observations"]
+    periods = pricing.get("standard", [])
+    basis = model["pricing_basis"]
+    require(isinstance(observations, list) and bool(observations)
+            and model["pricing_status"] == "official-paid"
+            and basis["meter"] == "tokens" and basis["quantity"] == 1_000_000
+            and basis["display_unit"] == "per 1 million tokens"
+            and set(pricing) <= {"standard", "standard_observations", "long_context", "cache_write_12h_observed_at"}
+            and periods and periods[-1]["end"] is None,
+            f"{label}: observed Standard snapshots require a comparable open Global token contract")
+    keys = set(periods[-1]) - {"start", "end"}
+    require({"input", "output"} <= keys <= SERVICE_TIER_TOKEN_RATES
+            and set(basis["dimensions"]) <= keys, f"{label}: invalid observed rate dimensions")
+    previous = periods[-1]["start"]
+    for row in observations:
+        require(isinstance(row, dict) and set(row) == {"observed_at", "previous_verified_at", "effective_from",
+                "scope", "source_url", "source_sha256", "rates"}
+                and row["effective_from"] is None and row["scope"] == "Global"
+                and row["source_url"] == STANDARD_OBSERVATION_SOURCES.get(model["provider"])
+                and re.fullmatch(r"[a-f0-9]{64}", str(row["source_sha256"])),
+                f"{label}: malformed Standard price observation or unknown official source")
+        for field in ("observed_at", "previous_verified_at"):
+            validate_iso_date(row[field], f"{label}.{field}")
+            require(date.fromisoformat(row[field]).isoformat() == row[field], f"{label}: invalid date")
+        require(previous <= row["previous_verified_at"] < row["observed_at"],
+                f"{label}: overlapping or unordered observation evidence")
+        require(isinstance(row["rates"], dict) and set(row["rates"]) == keys
+                and all(type(v) in (int, float) and isfinite(v) and v >= 0 for v in row["rates"].values()),
+                f"{label}: incomplete or invalid observed Standard rates")
+        previous = row["observed_at"]
+
+
+
 def validate_pricing(model: dict, label: str):
     pricing = model.get("pricing")
     require(isinstance(pricing, dict), f"{label}.pricing must be an object")
@@ -439,6 +486,8 @@ def validate_pricing(model: dict, label: str):
         for key, value in multipliers.items():
             require(isinstance(value, (int, float)) and value > 0,
                     f"{label}.pricing.long_context.multipliers.{key} must be positive")
+
+    validate_standard_observations(model, label)
 
     if model.get("calculator_eligible") is True:
         require(model.get("pricing_status") == "official-paid",
@@ -622,6 +671,13 @@ def build_catalog() -> dict:
     for model_id, review in reviews.items():
         require(model_id in indexed, f"Standard token review references unknown model: {model_id}")
         validate_standard_token_review(indexed[model_id], review, manifest["source_verified"])
+
+    for model_id, model in indexed.items():
+        observations = model["pricing"].get("standard_observations", [])
+        if observations:
+            review = reviews.get(model_id, {})
+            require(observations[-1]["observed_at"] <= review.get("verified_at", "") <= manifest["source_verified"],
+                    f"{model_id}: price-only review must cover the latest observation")
 
     output = {}
     for key, value in manifest.items():

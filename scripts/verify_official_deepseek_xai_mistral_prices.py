@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
+from pricing_rate_review import latest_standard_observation
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 import sys
 
@@ -458,7 +459,8 @@ def expected(m, day):
     periods = [p for p in pricing.get("standard", []) if p["start"] <= day and (not p.get("end") or day <= p["end"])]
     if len(periods) != 1 or pricing.get("tiered") or pricing.get("variable"):
         return None
-    p = periods[0]
+    snapshot = latest_standard_observation(m, day)
+    p = snapshot["rates"] if snapshot else periods[0]
     if provider == "xAI":
         lc = pricing.get("long_context", {})
         if mid not in GROK_IDS or source not in (SOURCES[provider], "https://docs.x.ai/developers/pricing", "https://docs.x.ai/developers/release-notes") or basis["meter"] != "tokens" or basis["quantity"] != 1000000 or lc.get("threshold_input_tokens") != 200000 or lc.get("condition") != "total input tokens at or above 200000" or lc.get("applies_to_entire_request") is not True:
