@@ -22,7 +22,9 @@ concurrency:
 
 jobs:
   contract:
-    runs-on: ubuntu-latest
+    # Match the existing official monitor: the pinned Playwright release does
+    # not support ubuntu-latest once that image moves to Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
