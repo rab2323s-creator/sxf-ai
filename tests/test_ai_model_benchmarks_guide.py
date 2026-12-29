@@ -18,6 +18,8 @@ TITLE = "AA Benchmark & AA Score: Artificial Analysis Explained"
 HEADLINE = "Artificial Analysis (AA) Benchmarks and Scores Explained"
 DESCRIPTION = "What is an AA benchmark and how is the AA score calculated? Understand the Intelligence Index, AA-Briefcase v1.1, AA-LCR and worked scoring examples."
 URL = "https://sxf.si/guides/ai-model-benchmarks-explained/"
+REVIEW_DATE = "2026-12-29"
+REVIEW_LABEL = "December 29, 2026"
 SECTION_IDS = ("quick-answer", "aa-benchmark-definition", "aa-score", "aa-index-current",
                "aa-calculator", "overview", "index", "briefcase", "lcr", "gdpval",
                "metrics", "evaluation", "mistakes", "faq", "sources")
@@ -37,6 +39,7 @@ def assert_benchmark_hero(html):
     hero = capture(r'<header class="guide-article-hero shell">(.*?)</header>', html)
     assert '<span>AI Model Benchmarks Explained</span></nav>' in hero
     assert text(capture(r'<h1>(.*?)</h1>', hero)) == HEADLINE
+    assert f'<time datetime="{REVIEW_DATE}">{REVIEW_LABEL}</time>' in hero
     deck = text(capture(r'<p class="guide-deck">(.*?)</p>', hero))
     for term in ("Artificial Analysis", "AA benchmark", "AA score", "AA-Briefcase",
                  "AA-LCR", "GDPval-AA", "Intelligence Index", "calculator"):
@@ -51,7 +54,15 @@ def assert_benchmark_body(html):
         assert f'href="#{anchor}"' in html, f"Missing TOC link: {anchor}"
     assert '/guides/how-to-choose-ai-model/' in html
     assert "Historical Artificial Analysis Intelligence Index v4.3.2" in html
-    assert "Intelligence Index v5.1" in html
+    assert f"Methodology checked {REVIEW_LABEL}:" in html
+    assert "<strong>v5.1.1 with nine evaluations and four equally weighted categories</strong>" in html
+    assert 'id="aa-index-current">Artificial Analysis Intelligence Index v5.1.1:' in html
+    assert '<th scope="row">v5.1</th><td>Historical</td>' in html
+    patch = capture(r'<th scope="row">v5\.1\.1</th><td>Current</td><td>(.*?)</td>', html)
+    for detail in ("December 2026.", "mini-swe-agent 3.1.0 with context compaction",
+                   "20-hour time limit during a tool call", "four categories at 25% each"):
+        assert detail in patch
+    assert "Nine evaluations, ten scoring terms" in html
     for image in ("intelligence-index-weights.svg", "benchmark-scoring-metrics.svg"):
         assert f'images/{image}"' in html
         assert (PAGE.parent / "images" / image).is_file()
@@ -86,7 +97,11 @@ def assert_benchmark_meta(html):
     assert page["description"] == article["description"] == DESCRIPTION
     assert page["url"] == article["url"] == URL
     assert article["datePublished"] == "2026-10-15"
-    assert article["dateModified"] == "2026-12-20"
+    assert article["dateModified"] == REVIEW_DATE
+    for source in ("evaluations/artificial-analysis-long-context-reasoning",
+                   "evaluations/gdpval-aa", "data-api/docs"):
+        url = f"https://artificialanalysis.ai/{source}"
+        assert url in article["citation"] and f'href="{url}"' in html
     visible = capture(r'<section id="faq">(.*?)</section>', html)
     questions = [(text(q), text(a)) for q, a in
                  re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', visible, re.S)]
