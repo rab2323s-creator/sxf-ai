@@ -18,7 +18,19 @@
     }
     return verified;
   };
-  const periodForDate = (model, date) => {
+  const observationPeriod = (pricing, period, date, today=utcToday()) => {
+    const rows=pricing?.standard_observations||[];
+    if(!rows.length || date<=rows[0].previous_verified_at) return period;
+    const observed=(row,checkedAt=row.observed_at)=>({...row.rates, observed_at:row.observed_at,
+      checked_at:checkedAt,effective_from:null,source_url:row.source_url});
+    for(let i=0;i<rows.length;i++){
+      if(date===rows[i].observed_at) return observed(rows[i]);
+      if(i && date===rows[i].previous_verified_at) return observed(rows[i-1],date);
+    }
+    const latest=rows.at(-1);
+    return date===today && date>=latest.observed_at ? observed(latest) : null;
+  };
+  const periodForDate = (model, date, today=utcToday()) => {
     if (!isoDate(date)) throw new Error("Effective pricing date must be YYYY-MM-DD");
     const ordered = [...(model?.pricing?.standard || [])].sort((a, b) => a.start.localeCompare(b.start));
     let previousEnd = null;
@@ -34,7 +46,7 @@
       }
       previousEnd = period.end ?? null;
     });
-    const active = ordered.find(period => date >= period.start && (!period.end || date <= period.end));
+    const active = observationPeriod(model?.pricing, ordered.find(period => date >= period.start && (!period.end || date <= period.end)) || null, date, today);
     if (active && date < model.pricing.cache_write_12h_observed_at) {
       const {cache_write_12h, ...historical} = active;
       return reviewedRates(model, historical, date);
@@ -42,8 +54,8 @@
     return reviewedRates(model, active || null, date);
   };
   const cacheWriteKinds = Object.freeze(["cache_write", "cache_write_5m", "cache_write_1h", "cache_write_12h"]);
-  const effectiveRates = (model, date, totalInput) => {
-    const period = periodForDate(model, date);
+  const effectiveRates = (model, date, totalInput, today=utcToday()) => {
+    const period = periodForDate(model, date, today);
     if (!period) return null;
     const rates = {...period};
     const longRule = model?.pricing?.long_context;
@@ -211,12 +223,20 @@
       sourceUrl=tiered.source_url;
       observed=tiered.verified_at;
     } else {
-      const effective=effectiveRates(model,date,totalInput);
-      if(!effective) return error("No Standard pricing period is stored for this date.");
+      const effective=effectiveRates(model,date,totalInput,today);
+      if(!effective) return error(model.pricing?.standard_observations?.length?"No verified Standard price for this historical/future date; effective transition is unknown.":"No Standard pricing period is stored for this date.");
       ({rates,long,longRule}=effective);
-      effectivePeriod = {start: rates.start, end: rates.end};
-      label=(long?"Long-context Standard":"Standard")+" · "+rates.start+(rates.end?" → "+rates.end:" onward");
-      sourceUrl=model.provenance?.evidence?.pricing;
+      if (rates.observed_at) {
+        snapshot=true;
+        observed=rates.observed_at;
+        effectivePeriod=null;
+        label=(long?"Long-context Standard":"Standard")+" · observed "+observed+" · effective start unknown";
+        sourceUrl=rates.source_url;
+      } else {
+        effectivePeriod = {start: rates.start, end: rates.end};
+        label=(long?"Long-context Standard":"Standard")+" · "+rates.start+(rates.end?" → "+rates.end:" onward");
+        sourceUrl=model.provenance?.evidence?.pricing;
+      }
     }
     const requestedRates = ["input", "output"];
     if (cached > 0) requestedRates.push(readDimension);
@@ -232,7 +252,7 @@
     const cacheWriteCost=cacheWrite>0?cacheWrite/quantity*rates[writeDimension]:0;
     const total=inputCost+cachedCost+cacheWriteCost+outputCost;
     if(!Number.isFinite(total)) return error("Workload cost exceeds numeric limits.");
-    const checked = observed || (standard ? model.provenance?.verified_at : service.observed_at);
+    const checked = rates.checked_at || observed || (standard ? model.provenance?.verified_at : service.observed_at);
     return {ok:true,rates,label,long,longRule,snapshot,sourceUrl,checked,observed,effectivePeriod,readDimension,writeDimension,inputCost,cachedCost,cacheWriteCost,outputCost,total,reviewRequired:reviewDue(model,today,checked)};
   };
   // Input-only embedding endpoints have a published meter but no generative output charge.

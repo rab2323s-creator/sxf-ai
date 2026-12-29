@@ -37,7 +37,7 @@ def load_json(path: Path):
 def active_standard_period(model: dict, verified: str):
     for period in model.get("pricing", {}).get("standard", []):
         if verified >= period["start"] and (not period.get("end") or verified <= period["end"]):
-            return reviewed_standard_period(model, period, verified)
+            return reviewed_standard_period(model, period, verified, today=verified)
     return None
 
 

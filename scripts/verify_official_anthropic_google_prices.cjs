@@ -42,7 +42,7 @@ function googleDate(s){
  const d=new Date(m[0]+" 00:00:00 UTC");if(!Number.isFinite(d.getTime())||d.getUTCDate()!==Number(m[2]))throw Error("Invalid date");
  return d.toISOString().slice(0,10);
 }
-function googleAmount(raw,key,day){
+function googleAmount(raw,key,day,transitions){
  const lines=raw.split("\n").map(x=>x.trim().replace(/\\$/,"").trim()).filter(Boolean);
  const base=key==="cached_input"?lines.filter(x=>!/^\$\d+(?:\.\d+)? \/ 1,000,000 tokens per hour \(storage price\)(?:(?: through| starting) [A-Za-z]+ \d{1,2}, \d{4}\.)?$/.test(x)):lines;
  const re=/^\$(\d+(?:\.\d+)?)(?: \(text \/ image \/ video \/ audio\))?$/;
@@ -52,6 +52,7 @@ function googleAmount(raw,key,day){
  if(!a||!b)return null;
  const end=googleDate(a[2]),start=googleDate(b[2]);
  if(Date.parse(start)-Date.parse(end)!==86400000)return null;
+ if(day>=start && transitions)transitions[key]={effective_from:start, previous_usd:a[1], observed_usd:b[1]};
  return day<=end?a[1]:b[1];
 }
 // Current AI Studio Markdown embeds a single HTML table under each tier.
@@ -67,7 +68,7 @@ function googleStandardTable(section){
  }
  return rows.join("\n---\n");
 }
-function parseGoogle(body,day){
+function parseGoogle(body,day,transitions=new Map()){
  const sections=body.split(/^## /m).slice(1),out=new Map(),seen=new Set();
  if(!body.includes("# Gemini Developer API pricing"))throw Error("Google document title unconfirmed");
  for(const section of sections){
@@ -86,20 +87,20 @@ function parseGoogle(body,day){
   const chunks=table.trim().split(/^\s*---\s*$/m).map(x=>x.trim());
   if(chunks[0].split(/\n/).map(x=>x.trim()).filter(Boolean).join("\n")!=="* Feature\n* Free Tier\n* Paid Tier, per 1M tokens in USD")continue;
   const keys={"Input price":"input","Text input price":"input","Output price (including thinking tokens)":"output","Context caching price":"cached_input"};
-  const rates={};let ambiguous=false;
+  const rates={},dated={};let ambiguous=false;
   for(const chunk of chunks.slice(1)){
    const cells=chunk.split(/^\s*\* /m).slice(1).map(x=>x.trim());
    if(!Object.hasOwn(keys,cells[0]))continue;
    const key=keys[cells[0]];
    if(cells.length!==3||Object.hasOwn(rates,key)){ambiguous=true;break;}
    if(cells[0]==="Text input price"&&id!=="gemini-embedding-2"){ambiguous=true;break;}
-   rates[key]=googleAmount(cells[2],key,day);
+   rates[key]=googleAmount(cells[2],key,day,dated);
   }
-  if(!ambiguous&&Object.keys(rates).length)out.set(id,rates);
+  if(!ambiguous&&Object.keys(rates).length){out.set(id,rates);transitions.set(id,dated);}
  }
  return out;
 }
-function compare(catalog,provider,rows,day){
+function compare(catalog,provider,rows,day,transitions=new Map()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day)throw Error("Invalid UTC date");
  return catalog.models.filter(m=>m.provider===provider).map(m=>{
   const result={model_id:m.model_id,status:"unsupported",fields:[]};
@@ -112,17 +113,21 @@ function compare(catalog,provider,rows,day){
   const active=(m.pricing?.standard||[]).filter(p=>p.start<=day&&(!p.end||day<=p.end));
   if(active.length!==1)return {...result,status:"no_unique_active_period"};
   const row=rows.get(key);if(!row)return {...result,status:"exact_row_missing_or_unrecognized"};
-  const p=active[0],fields=Object.keys(p).filter(k=>!["start","end"].includes(k));
+  const latest=m.pricing.standard_observations?.at(-1);
+  const p=latest&&latest.observed_at<=day?latest.rates:active[0],fields=Object.keys(p).filter(k=>!["start","end"].includes(k));
   if(!fields.includes("input")||(!m.model_id.startsWith("gemini-embedding")&&!fields.includes("output"))||fields.some(k=>!["input","output","cached_input","cache_write_5m","cache_write_1h"].includes(k)))return result;
   for(const k of fields){
    const value=row[k]??null,amount=p[k];
    const status=value===null?"unconfirmed":typeof amount==="number"&&Number.isFinite(amount)&&amount>=0&&Math.abs(Number(value)-amount)<=1e-12?"match":"difference";
    result.fields.push({dimension:k,catalog_amount:amount,observed_usd:value,status});
+   const dated=transitions.get(m.model_id)?.[k];
+   if(provider==="Google"&&dated&&status==="difference")result.fields.at(-1).documented_transition=dated;
   }
+  result.additional_published_fields=Object.entries(row).filter(([k,v])=>v!==null&&!fields.includes(k)).map(([dimension,observed_usd])=>({dimension,observed_usd}));
   result.status=result.fields.every(f=>f.status==="match")?"stored_values_match":"review_required";
   return result;
  });
 }
 async function retrieve(url){const res=await fetch(url,{redirect:"error",headers:{Accept:"text/markdown,text/plain","User-Agent":"SXF-Price-Verification/1.0"},signal:AbortSignal.timeout(25000)});if(!res.ok||!/(text\/(markdown|plain)|application\/octet-stream)/i.test(res.headers.get("content-type")||""))throw Error("Unexpected source response");const rd=res.body.getReader(),chunks=[];let size=0;try{for(;;){const {done,value}=await rd.read();if(done)break;size+=value.length;if(size>4*1024*1024)throw Error("Source too large");chunks.push(value);}}finally{await rd.cancel().catch(()=>{});}return Buffer.concat(chunks).toString("utf8");}
-async function main(){const output=process.argv[2];if(!output)throw Error("Output required");const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/model-pricing.json"),"utf8")),now=new Date().toISOString(),day=now.slice(0,10);const reports=await Promise.all(Object.entries(sources).map(async ([provider,source])=>{let report={provider,source,state:"unavailable",observed_at:now,scope:"Selected Standard USD token charges only",publication:"evidence_only",models:[],summary:{}};try{const body=await retrieve(source),rows=provider==="Anthropic"?parseClaude(body):parseGoogle(body,day);if(!rows.size)throw Error("No recognized price rows");report.models=compare(catalog,provider,rows,day);report.source_sha256=crypto.createHash("sha256").update(body).digest("hex");report.state="available";for(const row of report.models)report.summary[row.status]=(report.summary[row.status]||0)+1;}catch(e){report.error=String(e.message).slice(0,300);}console.log(JSON.stringify({provider,state:report.state,summary:report.summary,error:report.error}));return report;}));fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify({schema_version:"1.0",observed_at:now,reports},null,2)+"\n");}
+async function main(){const output=process.argv[2];if(!output)throw Error("Output required");const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/model-pricing.json"),"utf8")),now=new Date().toISOString(),day=now.slice(0,10);const reports=await Promise.all(Object.entries(sources).map(async ([provider,source])=>{let report={provider,source,state:"unavailable",observed_at:now,scope:"Selected Standard USD token charges only",publication:"evidence_only",models:[],summary:{}};try{const transitions=new Map(),body=await retrieve(source),rows=provider==="Anthropic"?parseClaude(body):parseGoogle(body,day,transitions);if(!rows.size)throw Error("No recognized price rows");report.models=compare(catalog,provider,rows,day,transitions);report.source_sha256=crypto.createHash("sha256").update(body).digest("hex");report.state="available";for(const row of report.models)report.summary[row.status]=(report.summary[row.status]||0)+1;}catch(e){report.error=String(e.message).slice(0,300);}console.log(JSON.stringify({provider,state:report.state,summary:report.summary,error:report.error}));return report;}));fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify({schema_version:"1.0",observed_at:now,reports},null,2)+"\n");}
 module.exports={parseClaude,parseGoogle,compare};if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});

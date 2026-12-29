@@ -100,7 +100,7 @@
     if (Number.isFinite(p.input)) parts.push(rate(p.input) + " input");
     if (Number.isFinite(p.cached_input)) parts.push(rate(p.cached_input) + " cached");
     if (Number.isFinite(p.output)) parts.push(rate(p.output) + " output");
-    return parts.length ? parts.join(" · ") + " " + pricingDisplayUnit(model) : (model.pricing_status || "not-published");
+    return parts.length ? parts.join(" · ") + " " + pricingDisplayUnit(model) + (p.observed_at ? " · observed " + p.observed_at + " · effective start unknown" : "") : (model.pricing_status || "not-published");
   };
 
   const reasoningLabel = model => {

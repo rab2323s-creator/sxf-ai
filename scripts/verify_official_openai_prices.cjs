@@ -76,7 +76,8 @@ function compare(catalog,parsed,day) {
     const row=parsed.rows.get(m.model_id);
     if(!row){result.status="exact_row_missing";continue;}
     if(m.rate_reviews?.some(r=>r.observed_at<=day)){result.status="existing_rate_review";continue;}
-    const p={...active[0]},fields={};
+    const latest=m.pricing.standard_observations?.at(-1);
+    const p={...(latest&&latest.observed_at<=day?latest.rates:active[0])},fields={};
     if(day<m.pricing.cache_write_12h_observed_at)delete p.cache_write_12h;
     const keys=["input","output","cached_input","cache_write","cache_write_5m","cache_write_1h","cache_write_12h"];
     for(const k of keys)if(Object.hasOwn(p,k))fields["short."+k]=p[k];

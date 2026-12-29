@@ -799,8 +799,10 @@ def validate_model_pricing_catalog():
     shared_policy = (ROOT / "assets" / "pricing-policy.js").read_text(encoding="utf-8")
     if not all(marker in pricing_js for marker in ("window.SXFPricing", "tokenQuote(model,", "nativeQuote(model,", "scopesFor(model)", "quote.reviewRequired", "result.reviewRequired")):
         fail("pricing calculator must delegate to the shared catalog pricing engine")
-    if not all(marker in shared_policy for marker in ("const tokenQuote =", "const nativeQuote =", "effectiveRates(model,date,totalInput)", "threshold_input_tokens", "const scopesFor =")):
-        fail("shared pricing engine must apply dated, regional, native and long-context pricing rules")
+    # The explicit evaluation date also controls undated Standard observations;
+    # verify the updated call and observation-aware period selection.
+    if not all(marker in shared_policy for marker in ("const tokenQuote =", "const nativeQuote =", "effectiveRates(model,date,totalInput,today)", "observationPeriod(model?.pricing,", "threshold_input_tokens", "const scopesFor =")):
+        fail("shared pricing engine must apply dated, observed, regional, native and long-context pricing rules")
 
 
 

@@ -76,7 +76,7 @@
   const priceReview = model => {
     const review = catalog.provenance?.standard_token_reviews?.[model?.model_id];
     if (review?.scope !== "Global" || review.verified_at > utcToday() ||
-        review.tier_snapshot_at !== model.pricing.tiered?.verified_at) return null;
+        (review.tier_snapshot_at ?? null) !== (model.pricing.tiered?.verified_at ?? null)) return null;
     return review;
   };
 

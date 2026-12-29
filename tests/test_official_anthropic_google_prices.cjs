@@ -24,3 +24,22 @@ const html = '# Gemini Developer API pricing\n## Gemini 3.5 Flash-Lite {#gemini-
 assert.deepEqual(parseGoogle(html,day).get("gemini-3.5-flash-lite"), parseGoogle(g,day).get("gemini-3.5-flash-lite"));
 assert.equal(parseGoogle(html.replace("Standard","Batch"),day).size,0);
 assert.equal(parseGoogle(html.replace("USD","EUR"),day).size,0);
+// Only an official contiguous two-period table with a reached start date
+// may carry dated transition evidence into the proposed pricing review.
+const priorTransitions=new Map();
+parseGoogle(g,"2026-12-31",priorTransitions);
+assert.equal(priorTransitions.get("gemini-3.8-flash").input,undefined);
+const reachedTransitions=new Map();
+const observed=parseGoogle(g,"2027-01-01",reachedTransitions);
+assert.deepEqual(reachedTransitions.get("gemini-3.8-flash").input,
+ {effective_from:"2027-01-01",previous_usd:"0.75",observed_usd:"1.50"});
+const oldCatalog=JSON.parse(JSON.stringify(catalog));
+const flash=oldCatalog.models.find(x=>x.model_id==="gemini-3.8-flash");
+flash.pricing.standard=[{start:"2026-09-02",end:null,input:0.75,cached_input:0.075,output:3.75}];
+const dated=find(compare(oldCatalog,"Google",observed,"2027-01-01",reachedTransitions),"gemini-3.8-flash");
+assert.equal(dated.status,"review_required");
+assert.deepEqual(dated.fields.find(f=>f.dimension==="input").documented_transition,
+ reachedTransitions.get("gemini-3.8-flash").input);
+const gap=new Map();
+parseGoogle(g.replace("starting January 1, 2027.","starting January 2, 2027."),"2027-01-02",gap);
+assert.equal(gap.get("gemini-3.8-flash").input,undefined);

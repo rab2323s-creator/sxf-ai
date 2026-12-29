@@ -281,13 +281,13 @@
       let state=node.textContent.split(" · ")[0];
       const blocked=dimension=>model&&rateReview(model,dimension,today);
       const review=model?.rate_reviews?.some(item=>today>=item.observed_at);
-      if(model && !regionalFor(model) && period && (node.dataset.from!==period.start||review) && model.pricing_status==="official-paid"){
+      if(model && !regionalFor(model) && period && (period.observed_at||node.dataset.from!==period.start||review) && model.pricing_status==="official-paid"){
         const basis=model.pricing_basis;
         const labels=basis.meter==="tokens"
           ? ["input","cached_input","output"].map(key=>blocked(key)?"Under review":rateMoney(period[key]))
           : [blocked(basis.dimensions[0])?"Under review":rateMoney(period.rates?.[basis.dimensions[0]])+" "+basis.display_unit,"—","—"];
         labels.forEach((label,index)=>{row.cells[4+index].textContent=label;});
-        state="Checked";
+        state=period.observed_at?"Observed (effective date unknown)":"Checked";
       } else if(expired || beforeStoredPeriod){
         for(const cell of [...row.cells].slice(4,7))cell.textContent="—";
       }
@@ -318,8 +318,9 @@
     return (record.standard||[]).map(p=>{
       const rates=p.rates?Object.entries(p.rates).map(([k,v])=>k+" "+rateMoney(v)).join(", "):
         ["input","cached_input","cache_write","cache_write_5m","cache_write_1h","cache_write_12h","output"].filter(k=>p[k]!=null).map(k=>k+" "+rateMoney(p[k])).join(", ");
-      return p.start+" → "+(p.end||"open-ended")+": "+rates;
-    }).join("; ")+(record.long_context?" · "+record.long_context.condition:"") || "No recorded Standard period";
+      return p.start+" → "+(p.end||(record.standard_observations?.length?"recorded open period; later transition unknown":"open-ended"))+": "+rates;
+    }).concat((record.standard_observations||[]).map(p=>p.observed_at+" · observed · effective start unknown: "+
+      Object.entries(p.rates).map(([k,v])=>k+" "+rateMoney(v)).join(", "))).join("; ")+(record.long_context?" · "+record.long_context.condition:"") || "No recorded Standard period";
   };
   const loadHistory=()=>fetch("/data/model-history.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("History unavailable");return r.json();}).then(data=>{
     const events=(data.events||[]).filter(e=>e.type!=="baseline"&&e.changes?.some(c=>c.field==="pricing")).reverse();

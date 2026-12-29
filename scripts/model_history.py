@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+from datetime import date, timedelta
 
 SCHEMA_VERSION = "1.0"
 TRACKED_FIELDS = (
@@ -177,6 +178,51 @@ def diff_snapshot(before, after, model):
     return changes
 
 
+def dated_standard_append(before, after):
+    """Recognize only a closed open interval plus one new Standard period."""
+    if set(before) != {"standard"} or set(after) != {"standard"}:
+        return None
+    old, new = before["standard"], after["standard"]
+    if not old or len(new) != len(old) + 1 or old[:-1] != new[:-2]:
+        return None
+    if old[-1].get("end") is not None or new[-1].get("end") is not None:
+        return None
+    if old[-1] != {**new[-2], "end": None}:
+        return None
+    try:
+        effective = date.fromisoformat(new[-1]["start"])
+        if (effective <= date.fromisoformat(old[-1]["start"])
+                or new[-2]["end"] != (effective - timedelta(days=1)).isoformat()):
+            return None
+    except (ValueError, KeyError, TypeError):
+        return None
+    if (new[-1].keys() != old[-1].keys()
+            or {k: v for k, v in new[-1].items() if k not in ("start", "end")}
+            == {k: v for k, v in old[-1].items() if k not in ("start", "end")}):
+        return None
+    return effective.isoformat()
+
+
+
+def observed_standard_append(before, after):
+    """Recognize only an append of undated official rate evidence."""
+    key = "standard_observations"
+    if {k:v for k,v in before.items() if k != key} != {k:v for k,v in after.items() if k != key}:
+        return None
+    old, new = before.get(key, []), after.get(key, [])
+    if len(new) != len(old) + 1 or new[:-1] != old:
+        return None
+    entry = new[-1]
+    if (entry.get("effective_from", "missing") is not None
+            or entry.get("scope") != "Global"
+            or entry.get("observed_at", "") <= entry.get("previous_verified_at", "")
+            or (old and entry["previous_verified_at"] < old[-1]["observed_at"])
+            or not entry.get("source_url", "").startswith("https://")):
+        return None
+    return entry
+
+
+
 def sync_history(catalog, history):
     validate_history_structure(history)
     result = copy.deepcopy(history)
@@ -222,6 +268,25 @@ def sync_history(catalog, history):
         # A reviewed same-day publication may add a new observation while leaving
         # all previously verified facts and dated rates intact.
         previous_pricing = prior["snapshot"].get("pricing", {})
+        # Global price-only verification is distinct from general model provenance.
+        # It can date only a documented Standard-period append, not arbitrary
+        # model or historical edits. Existing hash-chained events stay intact.
+        price_review = catalog.get("provenance", {}).get("standard_token_reviews", {}).get(model_id, {})
+        effective = (dated_standard_append(previous_pricing, snapshot.get("pricing", {}))
+                     if {change["field"] for change in changes} == {"pricing"} else None)
+        if (effective and price_review.get("scope") == "Global"
+                and price_review.get("tier_snapshot_at") is None
+                and effective <= price_review.get("verified_at", "")
+                and price_review["verified_at"] <= catalog["source_verified"]):
+            verified_at = max(verified_at, price_review["verified_at"])
+        observed = (observed_standard_append(previous_pricing, snapshot.get("pricing", {}))
+                    if {change["field"] for change in changes} == {"pricing"} else None)
+        if (observed and price_review.get("scope") == "Global"
+                and price_review.get("tier_snapshot_at") is None
+                and observed["observed_at"] == price_review.get("verified_at")
+                and observed["observed_at"] <= catalog["source_verified"]):
+            verified_at = max(verified_at, observed["observed_at"])
+            changes[0]["source_url"] = observed["source_url"]
         regional = snapshot.get("pricing", {}).get("regional")
         adds_regional = (regional and regional["observed_at"] == verified_at
                          and {change["field"] for change in changes} == {"pricing"}
