@@ -2591,6 +2591,10 @@ def homepage_change_cards(limit=3, on_date=None):
         price_text = "Pricing not published"
         if input_price is not None and output_price is not None:
             price_text = f'{catalog_price_label(input_price)} in · {catalog_price_label(output_price)} out / MTok'
+        elif model.get("pricing", {}).get("regional") and (
+                (str(on_date)[:10] if on_date else datetime.now(timezone.utc).date().isoformat())
+                >= model["pricing"]["regional"]["observed_at"]):
+            price_text = catalog_regional_summary(model)
         elif catalog_tiered_global(model):
             price_text = catalog_tiered_short_label(model)
         elif model.get("media_billing") and not model.get("pricing", {}).get("standard"):
