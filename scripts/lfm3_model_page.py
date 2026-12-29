@@ -1,7 +1,7 @@
 """Source-backed, regeneration-safe LFM3 family guide.
 
 Liquid AI introduced LFM3 on October 27, 2026. This page distinguishes the
-six post-trained releases, their varying contexts, and the base checkpoint.
+six original post-trained variants, the base checkpoint, and the later drafters.
 """
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ DESCRIPTION = ("LFM3 model family explained: Liquid AI's 1.7B text, 2B vision, a
                "omni and d1 decision models. Compare specs, benchmarks, fine-tuning "
                "and local deployment.")
 PUBLISHED = "2026-10-27"
-MODIFIED = "2026-11-24"
+MODIFIED = "2026-12-29"
+DRAFTER_SIGNAL = "/signals/lfm3-dflash2-local-ai-speed/"
 SOURCES = {
     "announcement": "https://www.liquid.ai/blog/lfm3",
     "technical": "https://huggingface.co/blog/LiquidAI/lfm3",
@@ -29,6 +30,14 @@ SOURCES = {
     "formats": "https://huggingface.co/collections/LiquidAI/lfm3",
     "ollama": "https://ollama.com/library/lfm3",
     "decision_update": "https://www.liquid.ai/blog/d1-2",
+    "dflash2_announcement": "https://www.liquid.ai/blog/lfm3-dflash2",
+    "dflash2_benchmarks": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "dflash2_text": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+    "dflash2_vision": "https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2",
+    "dspark_text": "https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark",
+    "dspark_vision": "https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark",
+    "metal": "https://github.com/Liquid4All/lfm3-metal",
+    "ollama_tags": "https://ollama.com/library/lfm3/tags",
 }
 VARIANTS = [
     ("LFM3-1.7B", "Text", "Text", "Local agents, structured extraction, tool calling", "256K", SOURCES["text"]),
@@ -48,6 +57,16 @@ FAQ = [
     ("How does LFM3 differ from LFM2.5?", "Liquid AI reports that LFM3-1.7B outperforms its LFM2.5-2.6B predecessor with about 35% fewer parameters, and LFM3-VL-2B scores 71.4 versus 57.6 for LFM2.5-VL-3B in Liquid AI's 62-evaluation vision aggregate. These are vendor-controlled results."),
     ("Which LFM3 variant should I use for voice and images together?", "Choose LFM3-Omni-2B for spoken questions about images or combined video and audio with generated replies. If the goal is a calibrated decision rather than an open-ended reply, evaluate d1-Omni-2B."),
     ("Does LFM3 offer a free API?", "The public announcement confirms weights, a Playground and the Liquid AI API. It does not establish a permanent free API tier or a universal per-token price; check current Liquid AI documentation and billing."),
+]
+NEW_FAQ = [
+    ("How much RAM does LFM3-1.7B require?",
+     "About 1 GB covers the 4-bit text weights. Total RAM or VRAM depends on the checkpoint, context, KV "
+     "cache, runtime buffers and other active apps. Published measurements cover specific setups, so there "
+     "is no verified general minimum."),
+    ("What is the difference between LFM3 DFlash2 and DSpark?",
+     "Both are speculative-decoding drafters that propose tokens for the matching LFM3 target to verify. "
+     "Liquid AI tunes DFlash2 for recent hardware with spare compute and offers DSpark for devices with "
+     "less compute, such as Apple M4 chips."),
 ]
 
 
@@ -83,13 +102,13 @@ def schema():
             "@type": "Thing", "@id": URL + "#family",
             "name": "LFM3 model family",
             "alternateName": "Liquid Foundation Models 3",
-            "description": ("Six compact post-trained open-weight models built on Liquid AI's "
-                            "1.7B tri-hybrid backbone, spanning text, vision, audio, omni and decision use."),
+            "description": ("The original six compact post-trained open-weight models use Liquid AI's "
+                            "1.7B tri-hybrid backbone and span text, vision, audio, omni and decision use."),
             "sameAs": [SOURCES["announcement"], SOURCES["technical"]],
         },
         {
             "@type": "ItemList", "@id": URL + "#variants",
-            "name": "LFM3 released model variants",
+            "name": "LFM3 original launch variants",
             "numberOfItems": len(VARIANTS),
             "itemListElement": [
                 {"@type": "ListItem", "position": idx, "name": name, "url": link}
@@ -109,7 +128,7 @@ def schema():
             "mainEntity": [
                 {"@type": "Question", "name": question,
                  "acceptedAnswer": {"@type": "Answer", "text": answer}}
-                for question, answer in FAQ
+                for question, answer in (*FAQ, *NEW_FAQ)
             ],
         },
     ]
@@ -131,7 +150,7 @@ def variants_table():
 ARTICLE = r"""
 <section class="shell lfm3-hero" id="overview">
   <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>LFM3</span></nav>
-  <div class="lfm3-kicker"><span class="lfm3-dot" aria-hidden="true"></span> LIQUID AI · MODEL FAMILY REFERENCE · REVIEWED NOV 24, 2026</div>
+  <div class="lfm3-kicker"><span class="lfm3-dot" aria-hidden="true"></span> LIQUID AI · MODEL FAMILY REFERENCE · REVIEWED DEC 29, 2026</div>
   <h1>LFM3 models:<br><span>small models, specialized intelligence.</span></h1>
   <p class="lfm3-lede"><strong>LFM3</strong> is Liquid AI's October 27, 2026 open-weight model family: <strong>six roughly 2B-class variants</strong> for text, image, video, speech, combined multimodal input and structured decisions. Compare real model specifications, locally runnable examples, vendor benchmark results and a unique SXF model chooser.</p>
   <p class="lfm3-alert"><strong>Important:</strong> LFM3 is a <em>family</em>, not a universal 2B model. The <strong>256K context window</strong> belongs to the text model; vision and audio checkpoints have different limits. The d1 variants return typed decisions rather than ordinary chat completions. <a href="https://www.liquid.ai/blog/lfm3" target="_blank" rel="noopener noreferrer">Official announcement ↗</a></p>
@@ -197,7 +216,7 @@ ARTICLE = r"""
 </section>
 
 <section class="lfm3-section" id="models">
-  <p class="eyebrow">SIX RELEASED VARIANTS</p>
+  <p class="eyebrow">SIX ORIGINAL LAUNCH VARIANTS</p>
   <h2>LFM3 model family comparison: inputs, outputs and use cases</h2>
   <p>These are the six specialized launch models. The <strong>base checkpoint is separate</strong> and is intended for further training, not counted as a seventh post-trained assistant. Context lengths in this table are the individual model-card specifications; runtime limits may differ.</p>
   <div class="lfm3-table-wrap"><table class="lfm3-table">
@@ -217,6 +236,8 @@ ARTICLE = r"""
 <section class="lfm3-section" id="what-changed">
   <p class="eyebrow">VERIFIED EDITORIAL UPDATE</p>
   <h2>LFM3: what changed.</h2>
+  <p><strong>December 29, 2026 — SXF source review.</strong> On December 21, Liquid AI released <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2">LFM3-1.7B-DFlash2</a>, <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2">LFM3-VL-2B-DFlash2</a>, <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark">LFM3-1.7B-DSpark</a> and <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark">LFM3-VL-2B-DSpark</a>. These speculative-decoding draft models propose tokens for their matching text or vision-language target to verify. Each drafter runs alongside its target, which still generates the response.</p>
+  <p>Read SXF’s <a href="<!-- LFM3_DRAFTER_SIGNAL -->">LFM3 DFlash2 speed benchmarks and local setup</a> for more on the December release.</p>
   <p><strong>November 24, 2026 — SXF source review.</strong> The October 27 launch remains the baseline for this six-checkpoint guide. This review adds model-card specifications and deployment options; it does not imply a new release of the six weights.</p>
   <ul>
     <li>Omni specifications: LFM3-Omni-2B has 2.17B parameters and a 32K context (input plus output); d1-Omni-2B has 2.17B parameters and a 128K context. See the <a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">omni card</a> and <a href="https://huggingface.co/LiquidAI/d1-Omni-2B">decision card</a>.</li>
@@ -251,12 +272,27 @@ ARTICLE = r"""
       <tr><th scope="row">ImajevBench decisions</th><td>75.5 · d1-2B</td><td>64.0 · d1-3B</td><td>Reported typed-decision benchmark.</td></tr>
     </tbody></table></div>
   <p>For vision comparison, the published LFM3-VL-2B overall average (<strong>71.4</strong>) is near the vendor's Gemma 4 12B result (<strong>71.7</strong>), but benchmark composition and inference settings matter. These are not direct independent tests performed by SXF. For production evaluation, track accuracy by your actual task—receipts, diagrams, screenshots, spoken commands—not only a single composite average.</p>
+  <h3>LFM3 local inference speed benchmarks: DFlash2</h3>
+  <p>Liquid AI’s figures measure decode throughput in generated tokens per second. The quality scores above measure task performance. End-to-end response latency also includes prompt processing and, for vision input, image processing.</p>
+  <div class="lfm3-table-wrap"><table class="lfm3-table">
+    <caption>Liquid AI’s reported DFlash2 decode throughput with recommended sampling</caption>
+    <thead><tr><th scope="col">Target</th><th scope="col">Device</th><th scope="col">Without drafter</th><th scope="col">With DFlash2</th><th scope="col">Speedup</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LFM3-1.7B</th><td>Apple M5 Max</td><td>400 tok/s</td><td>1,353 tok/s</td><td>3.4×</td></tr>
+      <tr><th scope="row">LFM3-1.7B</th><td>Galaxy S26 Ultra</td><td>~40 tok/s</td><td>178 tok/s</td><td>4.5×</td></tr>
+      <tr><th scope="row">LFM3-VL-2B</th><td>Apple M5 Max</td><td>426 tok/s</td><td>1,283 tok/s</td><td>3.0×</td></tr>
+      <tr><th scope="row">LFM3-VL-2B</th><td>Galaxy S26 Ultra</td><td>51 tok/s</td><td>195 tok/s</td><td>3.8×</td></tr>
+    </tbody>
+  </table></div>
+  <p>Liquid AI tested 4-bit targets at batch size 1 with temperature 0.1, top-k 50 and repetition penalty 1.1. Text uses five SpecForge sets and vision uses MMSpec. The M5 Max used Liquid AI’s Metal 4 engine with Q4_0 QAD targets and a 15-node draft tree. The Galaxy used Liquid AI’s runtime and a device-specific 4-bit format on the Snapdragon 8 Elite Gen 5 Hexagon NPU with a 34-row tree. The reported phone baselines used smaller samples and are rounded here. <a href="https://www.liquid.ai/blog/lfm3-dflash2">Liquid AI technical report</a> · <a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2">Benchmark methodology</a></p>
 </section>
 
 <section class="lfm3-section" id="hardware">
   <p class="eyebrow">WEIGHTS ARE NOT TOTAL MEMORY</p>
   <h2>Can LFM3 run locally? RAM, VRAM and quantization</h2>
-  <p>Liquid AI says <strong>the LFM3-1.7B text model fits in about 1 GB with 4-bit weights</strong>. That is the model-weights footprint, <strong>not a minimum system-RAM requirement</strong>. Token buffers, context length, KV cache, execution kernels and runtime overhead add memory. Vision and audio checkpoints also need encoders, decoders and preprocessing.</p>
+  <h3>LFM3-1.7B RAM requirements</h3>
+  <p>Liquid AI’s <strong>approximately 1 GB figure covers the 4-bit text model weights</strong>. Actual system RAM or VRAM depends on the checkpoint format, context window, KV cache, runtime buffers and kernels, and other active applications. The 256K maximum context can require substantially more memory as it fills. Vision and audio variants add encoders, decoders or preprocessing buffers, and speculative decoding loads a drafter alongside the target.</p>
+  <p>The <a href="https://huggingface.co/LiquidAI/LFM3-1.7B#edge-inference">model card’s peak-memory measurements</a> apply to specific Q4_0 llama.cpp runs at 32K context. There is no verified general minimum RAM or VRAM figure. <a href="https://ollama.com/library/lfm3/tags">Ollama’s LFM3 tags</a> list the QAD Q4_0 download at 1.0 GB, Q4_K_M at 1.1 GB, Q8_0 at 1.8 GB and BF16 at 3.5 GB. Those are download sizes. Peak memory depends on how the checkpoint runs.</p>
   <div class="lfm3-feature-grid"><div><span>TEXT · 4-BIT</span><strong>~1 GB</strong><p>Vendor-reported compressed weight scale. Not total RAM; actual file format and runtime matter.</p></div><div><span>TEXT · CONTEXT</span><strong>256K max</strong><p>Published supported window for LFM3-1.7B; a huge context still incurs memory and latency costs.</p></div><div><span>VISION</span><strong>128K</strong><p>Published LFM3-VL-2B context; high-resolution images and video frames add work.</p></div><div><span>AUDIO</span><strong>32K</strong><p>Published LFM3-Audio-2B context. Check audio buffers and speech codec separately.</p></div></div>
   <p><strong>Runtime choices:</strong> the official text model card lists BF16 with vLLM, SGLang or Transformers; quantized GGUF for llama.cpp/Ollama/LM Studio; and MLX for Apple silicon. The text model card also lists FP8 and NVFP4 GPU checkpoints, ONNX Runtime for cross-platform inference and OpenVINO INT4 for Intel hardware. Availability and instructions differ by variant. Do not assume the same quantization support, throughput, context length or speed across all six checkpoints.</p>
   <p>Before buying hardware, measure the exact checkpoint plus tokenizer, vision/audio preprocessing, prompt size, batch size and peak memory. A Raspberry Pi or phone appearing in the developer's architecture-search devices is <em>not</em> a guarantee that every multimodal variant works comfortably on every such device.</p>
@@ -289,6 +325,7 @@ result = generator(
 )
 print(result[0]["generated_text"][-1]["content"])</code></pre></div>
   <p>For <strong>images and video</strong>, load <code>LiquidAI/LFM3-VL-2B</code> with its official processor; Liquid AI documents <code>transformers&gt;=5.21.0</code> and vision dependencies. For <strong>speech</strong>, use the <a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B" target="_blank" rel="noopener noreferrer">audio model's processor and LiquidCodec</a> (documented <code>transformers&gt;=5.20.2</code>). For combined inputs, follow the <a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B" target="_blank" rel="noopener noreferrer">omni model card</a>; swapping the text checkpoint for a multimodal one in this simple pipeline is insufficient.</p>
+  <p><strong>Accelerated inference:</strong> Liquid AI supports DFlash2 for LFM3-1.7B and LFM3-VL-2B through <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> on Apple silicon with Metal 4 Neural Accelerators (M5 or A19 and newer). Its Galaxy results use a separate Snapdragon NPU runtime. A DFlash2 GGUF supplies weights. The inference engine must also implement DFlash2, so check explicit support before trying it in Ollama or llama.cpp. Liquid AI offers matching DSpark drafters for devices with less spare compute, such as Apple M4 chips.</p>
   <p>Official links: <a href="https://huggingface.co/LiquidAI/LFM3-1.7B" target="_blank" rel="noopener noreferrer">text</a> · <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B" target="_blank" rel="noopener noreferrer">vision</a> · <a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B" target="_blank" rel="noopener noreferrer">audio</a> · <a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B" target="_blank" rel="noopener noreferrer">omni</a> · <a href="https://huggingface.co/LiquidAI/d1-2B" target="_blank" rel="noopener noreferrer">decision</a>.</p>
 </section>
 
@@ -318,7 +355,7 @@ print(result[0]["generated_text"][-1]["content"])</code></pre></div>
     <tr><th scope="row">Audio + omni</th><td>New audio encoder, LiquidCodec; first LFM omni model</td><td>Earlier audio models use different codecs and pipelines</td></tr>
     <tr><th scope="row">Decision output</th><td>d1-2B and d1-Omni-2B return typed answers</td><td>d1-3B predecessor had fewer typed-decision capabilities</td></tr>
   </tbody></table></div>
-  <p>The headline claim that LFM3-1.7B outperforms LFM2.5-2.6B with roughly <strong>35% fewer parameters</strong> comes from Liquid AI's evaluations. It does not mean every new branch beats every previous checkpoint on every task. If your goal is local vision latency rather than image comprehension, see SXF's separate <a href="/models/lfm2-5-vl-dspark/">LFM2.5-VL-DSpark speculative decoding guide</a>; DSpark is a drafter for LFM2.5-VL-3B, <em>not</em> a member of the LFM3 family.</p>
+  <p>The headline claim that LFM3-1.7B outperforms LFM2.5-2.6B with roughly <strong>35% fewer parameters</strong> comes from Liquid AI's evaluations. It does not mean every new branch beats every previous checkpoint on every task. If your goal is local vision latency rather than image comprehension, see SXF's separate <a href="/models/lfm2-5-vl-dspark/">LFM2.5-VL-DSpark speculative decoding guide</a>; that older drafter targets LFM2.5-VL-3B. The December 2026 LFM3 DSpark checkpoints target LFM3-1.7B and LFM3-VL-2B, respectively.</p>
 </section>
 
 <section class="lfm3-section" id="limitations">
@@ -348,13 +385,14 @@ print(result[0]["generated_text"][-1]["content"])</code></pre></div>
     <details><summary>What improved between LFM3 and LFM2.5?</summary><p>Liquid AI reports greater capability per parameter, a tri-hybrid backbone, a new vision encoder with video input, new audio components and specialized decision branches. Published comparisons are vendor-reported.</p></details>
     <details><summary>Which LFM3 model handles voice and images?</summary><p>LFM3-Omni-2B accepts text, image, video and audio and produces text or speech. For typed decisions about voice and visual evidence, consider d1-Omni-2B.</p></details>
     <details><summary>Does the LFM3 API have a permanent free tier?</summary><p>The release confirms Hugging Face weights, a Playground and Liquid AI API access, but not a permanent universal free tier. Consult the current service pricing and availability.</p></details>
+    <!-- LFM3_FAQ -->
   </div>
 </section>
 
 <section class="lfm3-section" id="sources">
   <p class="eyebrow">PRIMARY-SOURCE REGISTER</p>
   <h2>Official LFM3 documentation and methodology</h2>
-  <p>Research reviewed <strong>November 24, 2026</strong>; original announcement <strong>October 27, 2026</strong>. The source documents the capabilities, model cards, benchmark configurations, checkpoint restrictions and vendor-reported metrics. The model-fit explorer, evaluation protocol and interpretation are original SXF editorial contributions, not new experimental measurements.</p>
+  <p>Research reviewed <strong>December 29, 2026</strong>; original announcement <strong>October 27, 2026</strong>. The source documents the capabilities, model cards, benchmark configurations, checkpoint restrictions and vendor-reported metrics. The model-fit explorer, evaluation protocol and interpretation are original SXF editorial contributions, not new experimental measurements.</p>
   <div class="lfm3-sources">
     <a href="https://www.liquid.ai/blog/lfm3" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — LFM3 introduction</strong><span>Official release, architecture, benchmarks, fine-tuning evidence ↗</span></a>
     <a href="https://huggingface.co/blog/LiquidAI/lfm3" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — technical launch guide</strong><span>Model family, runnable snippets, six post-trained variants ↗</span></a>
@@ -367,6 +405,10 @@ print(result[0]["generated_text"][-1]["content"])</code></pre></div>
     <a href="https://huggingface.co/collections/LiquidAI/lfm3" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — LFM3 checkpoint collection</strong><span>Quantized formats and inference options ↗</span></a>
     <a href="https://ollama.com/library/lfm3" target="_blank" rel="noopener noreferrer"><strong>Ollama — LFM3 text model</strong><span>Local installation and model tags ↗</span></a>
     <a href="https://www.liquid.ai/blog/d1-2" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — d1.2 release, November 16</strong><span>Hosted API models and new decision tasks ↗</span></a>
+    <a href="https://www.liquid.ai/blog/lfm3-dflash2" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — December drafter release</strong><span>DFlash2 design and device benchmarks ↗</span></a>
+    <a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — DFlash2 benchmark methodology</strong><span>Sampling, target formats and DSpark alternatives ↗</span></a>
+    <a href="https://github.com/Liquid4All/lfm3-metal" target="_blank" rel="noopener noreferrer"><strong>Liquid AI — lfm3-metal</strong><span>Reference engine, hardware requirements and Mac setup ↗</span></a>
+    <a href="https://ollama.com/library/lfm3/tags" target="_blank" rel="noopener noreferrer"><strong>Ollama — LFM3 text model tags</strong><span>Download formats and sizes ↗</span></a>
   </div>
   <p class="lfm3-related"><strong>Continue researching:</strong> <a href="/guides/open-source-ai-models/">Open-weight AI models</a> · <a href="/guides/run-ai-models-locally/">Run models locally</a> · <a href="/guides/llm-quantization-explained/">LLM quantization</a> · <a href="/models/lfm2-5-vl-dspark/">LFM2.5-VL-DSpark</a> · <a href="/signals/build-specialized-multimodal-models-with-lfm3-db98bf5/">Original SXF launch signal</a>.</p>
 </section>
@@ -376,22 +418,27 @@ print(result[0]["generated_text"][-1]["content"])</code></pre></div>
 """
 
 
-def render_page(items, *, page_head, page_header, page_footer):
+def render_page(_items, *, page_head, page_header, page_footer):
     """Publish original editorial content on the unchanged model permalink."""
     head = page_head(
         TITLE, DESCRIPTION, URL, schema(), "article",
         "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     )
     head = head.replace("</head>", '<link rel="stylesheet" href="/assets/lfm3-model.css" /></head>', 1)
-    latest = items[0] if items else None
-    news = ""
-    if latest:
-        name = escape(latest.get("title", "LFM3 launch announcement"))
-        slug = escape(latest.get("signal_slug", ""), quote=True)
-        news = ('<section class="shell lfm3-recent"><p class="eyebrow">LATEST SXF SIGNAL</p>'
-                '<h2>Latest LFM3 release signal</h2><p>' + name + '</p>'
-                '<a href="/signals/' + slug + '/">Read the dated news analysis ↗</a></section>')
-    article = ARTICLE.replace("<!-- LFM3_VARIANTS -->", variants_table())
+    news = (
+        '<section class="shell lfm3-recent"><p class="eyebrow">LATEST SXF SIGNAL</p>'
+        '<h2>Latest LFM3 release signal</h2><p>December 21, 2026 · LFM3 DFlash2 release</p>'
+        f'<a href="{DRAFTER_SIGNAL}">Read the dated news analysis ↗</a></section>'
+    )
+    faq = "\n    ".join(
+        f"<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>"
+        for question, answer in NEW_FAQ
+    )
+    article = (
+        ARTICLE.replace("<!-- LFM3_VARIANTS -->", variants_table())
+        .replace("<!-- LFM3_FAQ -->", faq)
+        .replace("<!-- LFM3_DRAFTER_SIGNAL -->", DRAFTER_SIGNAL)
+    )
     return (
         '<!doctype html><html lang="en">' + head
         + '<body class="intel-page model-page sxf-lfm3">' + page_header("models")
