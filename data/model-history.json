@@ -6378,6 +6378,52 @@
           ]
         }
       }
+    },
+    "rerank-v5.0-fast": {
+      "last_event_verified_at": "2026-12-29",
+      "last_event_id": "evt_dd9f383c0caaf127901b",
+      "snapshot_hash": "7e13709348fdd43ca27ba056a8bf0b672e698f942b8249fb8586b32c71770452",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Fast",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "rerank-v5.0-pro": {
+      "last_event_verified_at": "2026-12-29",
+      "last_event_id": "evt_67dd8813743e71a242f9",
+      "snapshot_hash": "b6ab9b5292eb769bc36fcd4292ab1fd0dfc8a6ea61109630b81081888eec3ba6",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Pro",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -16671,7 +16717,83 @@
       },
       "event_id": "evt_16e8247a6d7c06d8506d",
       "event_hash": "16e8247a6d7c06d8506da77d84b9c11c86deecf9793e7409d467f5b2ec227532"
+    },
+    {
+      "sequence": 181,
+      "type": "model_added",
+      "model_id": "rerank-v5.0-fast",
+      "verified_at": "2026-12-29",
+      "previous_event_hash": "16e8247a6d7c06d8506da77d84b9c11c86deecf9793e7409d467f5b2ec227532",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Fast",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.cohere.com/docs/rerank",
+        "family": "https://docs.cohere.com/docs/rerank",
+        "model": "https://docs.cohere.com/docs/rerank",
+        "context_window": "https://docs.cohere.com/docs/rerank",
+        "max_output": "https://docs.cohere.com/docs/rerank",
+        "knowledge_cutoff": "https://docs.cohere.com/docs/rerank",
+        "reasoning": "https://docs.cohere.com/docs/rerank",
+        "modalities": "https://docs.cohere.com/docs/rerank",
+        "pricing": "https://docs.cohere.com/docs/how-does-cohere-pricing-work"
+      },
+      "event_id": "evt_dd9f383c0caaf127901b",
+      "event_hash": "dd9f383c0caaf127901b89858126d6e1cb1cdfb9e9b2c8322b7edb029202f315"
+    },
+    {
+      "sequence": 182,
+      "type": "model_added",
+      "model_id": "rerank-v5.0-pro",
+      "verified_at": "2026-12-29",
+      "previous_event_hash": "dd9f383c0caaf127901b89858126d6e1cb1cdfb9e9b2c8322b7edb029202f315",
+      "snapshot": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Pro",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.cohere.com/docs/rerank",
+        "family": "https://docs.cohere.com/docs/rerank",
+        "model": "https://docs.cohere.com/docs/rerank",
+        "context_window": "https://docs.cohere.com/docs/rerank",
+        "max_output": "https://docs.cohere.com/docs/rerank",
+        "knowledge_cutoff": "https://docs.cohere.com/docs/rerank",
+        "reasoning": "https://docs.cohere.com/docs/rerank",
+        "modalities": "https://docs.cohere.com/docs/rerank",
+        "pricing": "https://docs.cohere.com/docs/how-does-cohere-pricing-work"
+      },
+      "event_id": "evt_67dd8813743e71a242f9",
+      "event_hash": "67dd8813743e71a242f9c1bacb9b332dc0710e8897926ca476a8776d79853c1e"
     }
   ],
-  "chain_head": "16e8247a6d7c06d8506da77d84b9c11c86deecf9793e7409d467f5b2ec227532"
+  "chain_head": "67dd8813743e71a242f9c1bacb9b332dc0710e8897926ca476a8776d79853c1e"
 }

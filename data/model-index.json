@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
-  "source_verified": "2026-12-24",
-  "model_count": 141,
+  "source_verified": "2026-12-29",
+  "model_count": 143,
   "provider_count": 21,
   "models": [
     {
@@ -4751,6 +4751,64 @@
         "display_unit": "per minute of the selected session state"
       },
       "verified_at": "2026-12-23",
+      "standard_rate": null
+    },
+    {
+      "model_id": "rerank-v5.0-pro",
+      "model": "Rerank 5 Pro",
+      "provider": "Cohere",
+      "family": "Rerank 5",
+      "sxf_url": "/models/rerank-5-pro/",
+      "context_window": 32768,
+      "max_output": null,
+      "capabilities": [
+        "rerank"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "not-published",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "search_units",
+        "display_unit": "per search unit"
+      },
+      "verified_at": "2026-12-29",
+      "standard_rate": null
+    },
+    {
+      "model_id": "rerank-v5.0-fast",
+      "model": "Rerank 5 Fast",
+      "provider": "Cohere",
+      "family": "Rerank 5",
+      "sxf_url": "/models/rerank-5-fast/",
+      "context_window": 32768,
+      "max_output": null,
+      "capabilities": [
+        "rerank"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "not-published",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "search_units",
+        "display_unit": "per search unit"
+      },
+      "verified_at": "2026-12-29",
       "standard_rate": null
     }
   ]

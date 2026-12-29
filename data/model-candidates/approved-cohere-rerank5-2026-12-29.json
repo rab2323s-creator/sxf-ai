@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-12-29T13:34:44Z",
+  "decision": "Explicit owner approval for both verified Rerank 5 model records in a review branch; production merge remains manual.",
+  "approved_candidates": [
+    {
+      "candidate_id": "cand_cohere_rerank_5_pro",
+      "detected_at": "2026-12-29T13:34:44Z",
+      "provider": "Cohere",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "rerank-v5.0-pro",
+        "display_name": "Rerank 5 Pro"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Pro",
+        "model_id": "rerank-v5.0-pro",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "positioning": "High-quality multilingual ranking for difficult queries and lengthy or specialized documents.",
+        "sxf_url": "/models/rerank-5-pro/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://docs.cohere.com/docs/rerank",
+          "https://docs.cohere.com/v2/changelog/rerank-v5",
+          "https://docs.cohere.com/reference/rerank",
+          "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+          "https://cohere.com/pricing",
+          "https://docs.cohere.com/docs/reranking-best-practices"
+        ],
+        "notes": [
+          "Released October 21, 2026, according to the official release notes.",
+          "The 32,768-token window combines the query and each document; API defaults and chunking can impose additional limits.",
+          "Accepts text; serialize semi-structured records as YAML strings. Supports optional Context Focus spans and calibrated relevance scores from 0 to 1.",
+          "Available through the Cohere API (rate limits apply), Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter, North and contracted private deployments. Proprietary architecture; no open weights verified.",
+          "Cohere bills hosted reranking by search units. No public numeric pay-as-you-go rate was verified; dedicated Vault GPU-hour pricing is separate.",
+          "When upgrading from Rerank 4, re-evaluate relevance thresholds and quality; no embedding-index rebuild is required solely for the reranker upgrade."
+        ],
+        "pricing": {},
+        "provenance": {
+          "verified_at": "2026-12-29",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.cohere.com/docs/rerank",
+            "context_window": "https://docs.cohere.com/docs/rerank",
+            "max_output": "https://docs.cohere.com/docs/rerank",
+            "knowledge_cutoff": "https://docs.cohere.com/docs/rerank",
+            "reasoning": "https://docs.cohere.com/docs/rerank",
+            "modalities": "https://docs.cohere.com/docs/rerank",
+            "pricing": "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+            "access": "https://docs.cohere.com/docs/rerank",
+            "lifecycle": "https://docs.cohere.com/docs/rerank",
+            "capabilities": "https://docs.cohere.com/docs/rerank"
+          }
+        },
+        "pricing_status": "not-published",
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "capabilities": [
+          "rerank"
+        ],
+        "pricing_basis": {
+          "meter": "search_units",
+          "quantity": 1,
+          "dimensions": [
+            "search_unit"
+          ],
+          "display_unit": "per search unit"
+        },
+        "released_at": "2026-10-21"
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "rerank-v5.0-pro"
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.cohere.com/docs/rerank",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/v2/changelog/rerank-v5",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/reference/rerank",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://cohere.com/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/docs/reranking-best-practices",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "Numeric hosted API price not publicly verified; do not infer a rate."
+        ]
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval in ChatGPT for Rerank 5 Pro and Fast review branch",
+        "reviewed_at": "2026-12-29T13:34:44Z"
+      }
+    },
+    {
+      "candidate_id": "cand_cohere_rerank_5_fast",
+      "detected_at": "2026-12-29T13:34:44Z",
+      "provider": "Cohere",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "rerank-v5.0-fast",
+        "display_name": "Rerank 5 Fast"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Cohere",
+        "family": "Rerank 5",
+        "model": "Rerank 5 Fast",
+        "model_id": "rerank-v5.0-fast",
+        "context_window": 32768,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "ranking"
+          ]
+        },
+        "positioning": "Low-latency, high-throughput multilingual ranking for interactive search and agent loops.",
+        "sxf_url": "/models/rerank-5-fast/",
+        "page_template": "catalog-reference",
+        "official_sources": [
+          "https://docs.cohere.com/docs/rerank",
+          "https://docs.cohere.com/v2/changelog/rerank-v5",
+          "https://docs.cohere.com/reference/rerank",
+          "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+          "https://cohere.com/pricing",
+          "https://docs.cohere.com/docs/reranking-best-practices"
+        ],
+        "notes": [
+          "Released October 21, 2026, according to the official release notes.",
+          "The 32,768-token window combines the query and each document; API defaults and chunking can impose additional limits.",
+          "Accepts text; serialize semi-structured records as YAML strings. Supports optional Context Focus spans and calibrated relevance scores from 0 to 1.",
+          "Available through the Cohere API (rate limits apply), Model Vault, Microsoft Foundry, Amazon SageMaker, OpenRouter, North and contracted private deployments. Proprietary architecture; no open weights verified.",
+          "Cohere bills hosted reranking by search units. No public numeric pay-as-you-go rate was verified; dedicated Vault GPU-hour pricing is separate.",
+          "When upgrading from Rerank 4, re-evaluate relevance thresholds and quality; no embedding-index rebuild is required solely for the reranker upgrade."
+        ],
+        "pricing": {},
+        "provenance": {
+          "verified_at": "2026-12-29",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.cohere.com/docs/rerank",
+            "context_window": "https://docs.cohere.com/docs/rerank",
+            "max_output": "https://docs.cohere.com/docs/rerank",
+            "knowledge_cutoff": "https://docs.cohere.com/docs/rerank",
+            "reasoning": "https://docs.cohere.com/docs/rerank",
+            "modalities": "https://docs.cohere.com/docs/rerank",
+            "pricing": "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+            "access": "https://docs.cohere.com/docs/rerank",
+            "lifecycle": "https://docs.cohere.com/docs/rerank",
+            "capabilities": "https://docs.cohere.com/docs/rerank"
+          }
+        },
+        "pricing_status": "not-published",
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "current"
+        },
+        "capabilities": [
+          "rerank"
+        ],
+        "pricing_basis": {
+          "meter": "search_units",
+          "quantity": 1,
+          "dimensions": [
+            "search_unit"
+          ],
+          "display_unit": "per search unit"
+        },
+        "released_at": "2026-10-21"
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "rerank-v5.0-fast"
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.cohere.com/docs/rerank",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/v2/changelog/rerank-v5",
+          "source_type": "official_changelog",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/reference/rerank",
+          "source_type": "official_api_reference",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://cohere.com/pricing",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        },
+        {
+          "url": "https://docs.cohere.com/docs/reranking-best-practices",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-29T13:34:44Z"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          "Numeric hosted API price not publicly verified; do not infer a rate."
+        ]
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner, explicit approval in ChatGPT for Rerank 5 Pro and Fast review branch",
+        "reviewed_at": "2026-12-29T13:34:44Z"
+      }
+    }
+  ]
+}

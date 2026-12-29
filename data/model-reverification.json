@@ -10,8 +10,8 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 141,
-    "fresh": 79,
+    "total": 143,
+    "fresh": 81,
     "due": 0,
     "overdue": 62,
     "critical": 2,
@@ -3189,6 +3189,56 @@
         "https://deploymentsafety.openai.com/gpt-live-1-2",
         "https://developers.openai.com/api/docs/models/gpt-live-1.2",
         "https://developers.openai.com/api/docs/pricing#live-session-duration"
+      ]
+    },
+    {
+      "model_id": "rerank-v5.0-fast",
+      "provider": "Cohere",
+      "model": "Rerank 5 Fast",
+      "lifecycle_status": "current",
+      "pricing_status": "not-published",
+      "verified_at": "2026-12-29",
+      "age_days": 0,
+      "policy": "current_other",
+      "review_interval_days": 45,
+      "due_at": "2027-02-12",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+        "https://docs.cohere.com/docs/rerank"
+      ]
+    },
+    {
+      "model_id": "rerank-v5.0-pro",
+      "provider": "Cohere",
+      "model": "Rerank 5 Pro",
+      "lifecycle_status": "current",
+      "pricing_status": "not-published",
+      "verified_at": "2026-12-29",
+      "age_days": 0,
+      "policy": "current_other",
+      "review_interval_days": 45,
+      "due_at": "2027-02-12",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+        "https://docs.cohere.com/docs/rerank"
       ]
     },
     {
