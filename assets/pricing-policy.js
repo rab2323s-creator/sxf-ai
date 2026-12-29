@@ -20,9 +20,12 @@
   };
   const observationPeriod = (pricing, period, date, today=utcToday()) => {
     const rows=pricing?.standard_observations||[];
-    if(!rows.length || date<=rows[0].previous_verified_at) return period;
-    const observed=(row,checkedAt=row.observed_at)=>({...row.rates, observed_at:row.observed_at,
+    if(!rows.length) return period;
+    const observed=(row,checkedAt=row.observed_at)=>({...((Object.hasOwn(row.rates,"input") && Object.hasOwn(row.rates,"output")) ? row.rates : {rates:row.rates}), observed_at:row.observed_at,
       checked_at:checkedAt,effective_from:null,source_url:row.source_url});
+    const exact=[...rows].reverse().find(row=>date===row.observed_at);
+    if(exact) return observed(exact);
+    if(date<=rows[0].previous_verified_at) return period;
     for(let i=0;i<rows.length;i++){
       if(date===rows[i].observed_at) return observed(rows[i]);
       if(i && date===rows[i].previous_verified_at) return observed(rows[i-1],date);
@@ -80,14 +83,18 @@
   };
   // A dated Standard period and an undated tier snapshot are distinct contracts.
   const tieredFor = (model, date) => {
-    const {tiered, previous_tiered} = model?.pricing || {};
-    return previous_tiered && date < tiered?.verified_at ? previous_tiered : tiered;
+    const {tiered, previous_tiered, tiered_history=[]} = model?.pricing || {};
+    if(!date || !tiered || date>=tiered.verified_at) return tiered;
+    return [...tiered_history,previous_tiered].filter(Boolean).reverse().find(row=>date>=row.verified_at) || previous_tiered || tiered;
   };
   const scopesFor = (model, date) => tieredFor(model, date)?.scopes || [];
-  const regionalFor = model => model?.pricing?.regional;
+  const regionalFor = (model,date) => {
+    const {regional,regional_history=[]}=model?.pricing||{};
+    return date && regional && date<regional.observed_at ? [...regional_history].reverse().find(row=>date===row.observed_at)||regional : regional;
+  };
   const regionalUnit = model => regionalFor(model)?.native_unit;
   const endpointGroups = (model, date) => {
-    const regional = regionalFor(model);
+    const regional = regionalFor(model,date);
     if (!regional) return scopesFor(model,date);
     if (!date || date >= regional.observed_at) return regional.contracts;
     return regional.legacy_standard ? [regional.legacy_standard] : scopesFor(model,date);
@@ -97,7 +104,7 @@
   const validCount = value => Number.isSafeInteger(value) && value >= 0;
 
   function regionalContract(model, {date, today, scope, region}) {
-    const snapshot = regionalFor(model);
+    const snapshot = regionalFor(model,date);
     const observed = snapshot.observed_at;
     if (!isoDate(date) || !isoDate(today) || observed > today ||
         (date !== observed && date !== today))
@@ -144,7 +151,7 @@
     let rates, label, long=false, longRule=null, snapshot=false, sourceUrl, observed, effectivePeriod;
     let readDimension="cached_input", writeDimension=cacheWriteKind;
     const tiered=tieredFor(model,date);
-    const regional=regionalFor(model);
+    const regional=regionalFor(model,date);
     const useRegional=standard && regional && date>=regional.observed_at;
     if (standard && regional && !useRegional && (scope || region) &&
         !endpointGroups(model,date).some(group=>group.scope===scope && (!region || group.regions.includes(region))))

@@ -168,10 +168,10 @@
                     "observed_at": {"type": "string", "format": "date"},
                     "previous_verified_at": {"type": "string", "format": "date"},
                     "effective_from": {"type": "null"},
-                    "scope": {"const": "Global"},
+                    "scope": {"type": "string", "minLength": 1},
                     "source_url": {"type": "string", "pattern": "^https://"},
                     "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                    "rates": {"type": "object", "required": ["input", "output"], "additionalProperties": {"type": "number", "minimum": 0}}
+                    "rates": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}}
                   }
                 }
               },

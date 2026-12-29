@@ -12,6 +12,11 @@ on:
       - "scripts/verify_official_*"
       - "scripts/model_history.py"
       - "tests/test_weekly_pricing_review.py"
+      - "tests/test_expanded_pricing_review.py"
+      - "scripts/weekly_pricing_contracts.py"
+      - "scripts/pricing_rate_review.py"
+      - "scripts/build_model_catalog.py"
+      - "assets/pricing-policy.js"
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
     # Match the existing official monitor: the pinned Playwright release does
     # not support ubuntu-latest once that image moves to Ubuntu 26.04.
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,11 +45,58 @@ jobs:
       - name: Check offline review contract and existing adapter tests
         run: |
           python tests/test_weekly_pricing_review.py
+          python tests/test_expanded_pricing_review.py
           node tests/test_official_openai_prices.cjs
           node tests/test_official_anthropic_google_prices.cjs
           python tests/test_official_deepseek_xai_mistral_prices.py
           python tests/test_official_specialist_prices.py
           python tests/test_official_remaining_prices.py
+
+      - name: Live official source preflight (same-repository PR only)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          evidence="$RUNNER_TEMP/weekly-pricing-evidence"
+          mkdir -p "$evidence"
+          # Each adapter already fails closed per source. A crashed adapter is
+          # recorded as missing; other providers still get reviewed.
+          node scripts/verify_official_openai_prices.cjs "$evidence/official-openai-prices.json" || echo "::warning::OpenAI evidence adapter failed"
+          node scripts/verify_official_anthropic_google_prices.cjs "$evidence/official-anthropic-google-prices.json" || echo "::warning::Anthropic/Google evidence adapter failed"
+          python scripts/verify_official_deepseek_xai_mistral_prices.py "$evidence/official-deepseek-xai-mistral-prices.json" || echo "::warning::DeepSeek/xAI/Mistral evidence adapter failed"
+          python scripts/verify_official_specialist_prices.py "$evidence/official-specialist-prices.json" || echo "::warning::Specialist evidence adapter failed"
+          python scripts/verify_official_remaining_prices.py "$evidence/official-remaining-prices.json" || echo "::warning::Remaining evidence adapter failed"
+          python scripts/verify_official_expanded_prices.py "$evidence/official-expanded-prices.json" || echo "::warning::Expanded evidence adapter failed"
+      - name: Apply live observations to the disposable checkout and validate
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          evidence="$RUNNER_TEMP/weekly-pricing-evidence"
+          python scripts/prepare_weekly_pricing_review.py --reports-dir "$evidence" --output-dir "$evidence" --apply
+          cat "$evidence/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+          python scripts/model_editorial_guard.py snapshot --file "$RUNNER_TEMP/weekly-model-editorial-baseline.json"
+          python scripts/build_model_catalog.py
+          python scripts/build_model_index.py
+          python scripts/build_reverification_queue.py
+          python scripts/build_pricing_api.py
+          python -c 'from pathlib import Path; import sys; sys.path.insert(0,"scripts"); from model_history import sync_model_history_file; sync_model_history_file(Path("data/model-pricing.json"),Path("data/model-history.json"))'
+          python scripts/update_news.py --render-only
+          python scripts/ensure_compare_v2.py
+          python scripts/ensure_model_evaluation_sections.py
+          python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/weekly-model-editorial-baseline.json"
+          python scripts/build_model_catalog.py --check
+          python scripts/build_model_index.py --check
+          python scripts/build_pricing_api.py --check
+          python tests/test_generalized_pricing.py
+          python tests/test_pricing_regression.py
+          python tests/test_model_catalog.py
+          node tests/test_pricing_policy.cjs
+          python scripts/validate_site.py
+      - name: Upload live preflight evidence (no repository write)
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v4
+        with:
+          name: expanded-pricing-live-preflight
+          path: ${{ runner.temp }}/weekly-pricing-evidence/
+          if-no-files-found: warn
+          retention-days: 30
 
   prepare:
     needs: contract
@@ -84,6 +137,7 @@ jobs:
           python scripts/verify_official_deepseek_xai_mistral_prices.py "$evidence/official-deepseek-xai-mistral-prices.json" || echo "::warning::DeepSeek/xAI/Mistral evidence adapter failed"
           python scripts/verify_official_specialist_prices.py "$evidence/official-specialist-prices.json" || echo "::warning::Specialist evidence adapter failed"
           python scripts/verify_official_remaining_prices.py "$evidence/official-remaining-prices.json" || echo "::warning::Remaining evidence adapter failed"
+          python scripts/verify_official_expanded_prices.py "$evidence/official-expanded-prices.json" || echo "::warning::Expanded evidence adapter failed"
       - name: Prepare source-backed review changes (no publication approval)
         id: proposal
         run: |

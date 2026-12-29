@@ -458,18 +458,22 @@ def pr_body(report):
               f"Current observed price changes proposed (effective date unknown): {len(report['observed_price_changes_proposed'])}.",
               f"Unavailable source reports: {len(report['unavailable_sources'])}.", "",
               "## Proposed changes", ""]
+    expanded = report.get("expanded", {})
+    if expanded:
+        lines += [f"Expanded source checks: **{len(expanded['verified_models'])}** models with verified billing components; **{len(expanded['complete_models'])}** with all tracked core components checked; **{len(expanded['changed_models'])}** with actual numeric changes.",
+                  "Scope: stored core Standard, native-unit, tiered, regional, variable and media contracts; not every optional service tier or provider offer.", ""]
     for mid in report["price_only_reviews_proposed"]:
-        lines.append(f"- Price-only Global Standard review: `{mid}` (stored values matched).")
+        lines.append(f"- Price-only review: `{mid}` (verified stored values matched).")
     for result in report["models"]:
         if result["state"] == "changed":
             disposition = ("proposed dated change" if result["model_id"] in report["dated_price_changes_proposed"] else
                            "proposed observed current price; effective date unknown" if result["model_id"] in report["observed_price_changes_proposed"] else
                            "evidence only; scope or date requires review")
             for obs in result["observations"]:
-                for f in difference_fields(obs["row"]):
+                for f in (obs["row"]["fields"] if result.get("expanded_verified_components") else difference_fields(obs["row"])):
                     lines.append(f"- `{result['model_id']}` / `{f['dimension']}`: "
-                                 f"{f['catalog_amount']} → {f['observed_usd']} USD ({disposition}); "
-                                 f"stored unit: {obs['canonical_basis']['display_unit']}; "
+                                 f"{f['catalog_amount'] if f['catalog_amount'] is not None else 'not previously published'} → {f['observed_usd']} USD ({disposition}); "
+                                 f"billing: {obs['canonical_basis']['display_unit']}; scope: {obs['reported_scope']}; observed: {obs['observed_at'][:10]}; "
                                  f"effective: {obs['effective_from'] or 'unconfirmed'}; "
                                  f"[official source]({obs['source_url']}).")
     lines += ["", "The complete machine-readable report and adapter evidence are in the workflow artifacts.",
@@ -492,13 +496,25 @@ def main():
     ledger_path = ROOT / LEDGER
     ledger = load(ledger_path) if ledger_path.exists() else {"schema_version": "1.0", "observations": []}
     reports, failures = read_reports(args.reports_dir, today)
+    from weekly_pricing_contracts import read_expanded, prepare_expanded, apply_expanded
+    expanded, expanded_failures = read_expanded(args.reports_dir / "official-expanded-prices.json",
+                                              {m["model_id"]:m for m in catalog["models"]}, today)
+    checked, manual = prepare_expanded(catalog, manifest, expanded)
+    original_by_id = {m["model_id"]:m for m in catalog["models"]}
+    for r in reports:
+        for row in r["models"]:
+            mid = row["model_id"]
+            if mid in checked and sum(any(x["model_id"] == mid for x in candidate["models"]) for candidate in reports) == 1 and difference_fields(row) and dated_change(original_by_id[mid], r, row, day_of(r["observed_at"]).isoformat(), manifest.get("provenance", {}).get("standard_token_reviews", {}).get(mid, {}).get("verified_at", original_by_id[mid]["provenance"]["verified_at"])):
+                checked.pop(mid, None)
+    reports = [{**r, "models": [m for m in r["models"] if m["model_id"] not in checked]} for r in reports]
     new_manifest, new_ledger, price_updates, report = plan(catalog, manifest, ledger, reports, failures, today)
+    media_updates = apply_expanded(catalog, new_manifest, new_ledger, price_updates, report, checked, manual, expanded_failures)
     write(args.output_dir / "weekly-pricing-review.json", report)
     (args.output_dir / "pr-body.md").write_text(pr_body(report), encoding="utf-8")
     if args.apply:
         # Approved prices are sourced only from the provider files. Validate
         # exact baseline identity/period equality before touching any file.
-        pending = set(price_updates)
+        pending = set(price_updates) | set(media_updates)
         payloads = []
         original = {m["model_id"]: m for m in catalog["models"]}
         for relative in manifest["catalog_sources"]["providers"] if pending else []:
@@ -511,7 +527,8 @@ def main():
                     continue
                 if {"provider": payload["provider"], **model} != original[mid]:
                     raise ValueError(f"{mid}: approved source differs from generated catalog")
-                model["pricing"] = price_updates[mid]
+                if mid in price_updates: model["pricing"] = price_updates[mid]
+                if mid in media_updates: model["media_billing"] = media_updates[mid]
                 pending.remove(mid)
                 changed = True
             if changed:
@@ -525,7 +542,7 @@ def main():
         if new_ledger != ledger:
             write(ledger_path, new_ledger)
     print(json.dumps({**report["summary"], "price_only_reviews_proposed": len(report["price_only_reviews_proposed"]),
-                      "new_difference_observations": len(report["new_difference_observations"])}))
+                      "new_difference_observations": len(report["new_difference_observations"]), "expanded_verified": len(report["expanded"]["verified_models"]), "expanded_complete": len(report["expanded"]["complete_models"]), "expanded_changed": len(report["expanded"]["changed_models"])}))
 
 
 if __name__ == "__main__":

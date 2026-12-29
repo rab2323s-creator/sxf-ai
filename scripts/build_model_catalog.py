@@ -25,6 +25,9 @@ import re
 from math import isfinite
 
 ROOT = Path(__file__).resolve().parents[1]
+# Also support importlib-based catalog validators.
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
 CATALOG_DIR = ROOT / "data" / "model-catalog"
 MANIFEST_PATH = CATALOG_DIR / "manifest.json"
 OUTPUT_PATH = ROOT / "data" / "model-pricing.json"
@@ -177,6 +180,11 @@ def validate_rate_reviews(model: dict, label: str, dimensions: list):
         seen.add(dimension)
 
 
+def approved_pricing_source(model, url):
+    from verify_official_expanded_prices import SOURCES
+    return url in model.get("official_sources", []) or (model["provider"], url) in SOURCES.values()
+
+
 def validate_media_billing(model: dict, label: str) -> None:
     if "media_billing" not in model:
         return
@@ -184,7 +192,7 @@ def validate_media_billing(model: dict, label: str) -> None:
     fields = {"observed_at", "source_url", "dimensions"}
     require(isinstance(billing, dict) and set(billing) in (fields, fields | {"region"}),
             f"{label}: invalid observed media billing record")
-    require(model["pricing_status"] == "official-paid" and billing["source_url"] in model["official_sources"],
+    require(model["pricing_status"] == "official-paid" and approved_pricing_source(model, billing["source_url"]),
             f"{label}: media billing requires an official paid source")
     if "region" in billing:
         require(model["provider"] == "Amazon" and billing["region"] == "us-east-1" and
@@ -227,8 +235,7 @@ def validate_regional_pricing(model, snapshot, label):
     require(required <= snapshot.keys() <= required | optional and snapshot["effective_from"] is None,
             f"{label}: expected an undated observation")
     validate_iso_date(snapshot["observed_at"], f"{label}.observed_at")
-    require(snapshot["observed_at"] <= model["provenance"]["verified_at"],
-            f"{label}: observation is newer than its verification")
+    # Price-only observation date is validated against its scoped manifest review in build_catalog.
     token = model["pricing_basis"]["meter"] == "tokens"
     native = snapshot.get("native_unit")
     if token:
@@ -311,26 +318,25 @@ def validate_standard_observations(model, label):
     basis = model["pricing_basis"]
     require(isinstance(observations, list) and bool(observations)
             and model["pricing_status"] == "official-paid"
-            and basis["meter"] == "tokens" and basis["quantity"] == 1_000_000
-            and basis["display_unit"] == "per 1 million tokens"
-            and set(pricing) <= {"standard", "standard_observations", "long_context", "cache_write_12h_observed_at"}
             and periods and periods[-1]["end"] is None,
-            f"{label}: observed Standard snapshots require a comparable open Global token contract")
-    keys = set(periods[-1]) - {"start", "end"}
-    require({"input", "output"} <= keys <= SERVICE_TIER_TOKEN_RATES
-            and set(basis["dimensions"]) <= keys, f"{label}: invalid observed rate dimensions")
+            f"{label}: observed Standard snapshots require a comparable open contract")
+    keys = set(periods[-1].get("rates", {})) or (set(periods[-1]) - {"start", "end"})
+    require(set(basis["dimensions"]) <= keys, f"{label}: invalid observed rate dimensions")
+    from verify_official_expanded_prices import SOURCES
+    source_urls = {url for provider, url in SOURCES.values() if provider == model["provider"]}
+    source_urls.add(STANDARD_OBSERVATION_SOURCES.get(model["provider"]))
     previous = periods[-1]["start"]
     for row in observations:
         require(isinstance(row, dict) and set(row) == {"observed_at", "previous_verified_at", "effective_from",
                 "scope", "source_url", "source_sha256", "rates"}
-                and row["effective_from"] is None and row["scope"] == "Global"
-                and row["source_url"] == STANDARD_OBSERVATION_SOURCES.get(model["provider"])
+                and row["effective_from"] is None and isinstance(row["scope"], str) and bool(row["scope"])
+                and row["source_url"] in source_urls
                 and re.fullmatch(r"[a-f0-9]{64}", str(row["source_sha256"])),
                 f"{label}: malformed Standard price observation or unknown official source")
         for field in ("observed_at", "previous_verified_at"):
             validate_iso_date(row[field], f"{label}.{field}")
             require(date.fromisoformat(row[field]).isoformat() == row[field], f"{label}: invalid date")
-        require(previous <= row["previous_verified_at"] < row["observed_at"],
+        require(previous <= row["previous_verified_at"] <= row["observed_at"],
                 f"{label}: overlapping or unordered observation evidence")
         require(isinstance(row["rates"], dict) and set(row["rates"]) == keys
                 and all(type(v) in (int, float) and isfinite(v) and v >= 0 for v in row["rates"].values()),
@@ -435,7 +441,7 @@ def validate_pricing(model: dict, label: str):
         require(type(cache_minimum) is int and cache_minimum > 0, f"{label}: invalid tiered cache minimum")
         require(tiered["basis"] == "input_tokens_per_request", f"{label}: unsupported tiered billing basis")
         validate_iso_date(tiered["verified_at"], f"{label}.pricing.tiered.verified_at")
-        require(tiered["source_url"] in model.get("official_sources", []),
+        require(approved_pricing_source(model, tiered["source_url"]),
                 f"{label}: tiered pricing source must be an official model source")
         scopes = tiered["scopes"]
         require(isinstance(scopes, list) and scopes, f"{label}: tiered pricing scopes required")
@@ -672,11 +678,27 @@ def build_catalog() -> dict:
         require(model_id in indexed, f"Standard token review references unknown model: {model_id}")
         validate_standard_token_review(indexed[model_id], review, manifest["source_verified"])
 
+    contract_reviews = manifest.get("provenance", {}).get("pricing_contract_reviews", {})
+    from verify_official_expanded_prices import SOURCES
+    for model_id, record in contract_reviews.items():
+        require(model_id in indexed and isinstance(record.get("components"), dict), "Invalid scoped pricing review")
+        model = indexed[model_id]
+        sources = {url for provider, url in SOURCES.values() if provider == model["provider"]}
+        for kind, review in record["components"].items():
+            require(kind in {"standard", "tiered", "regional", "variable", "media"} and
+                    review.get("source_url") in sources and re.fullmatch(r"[a-f0-9]{64}", review.get("source_sha256", "")),
+                    f"{model_id}: invalid scoped pricing evidence")
+            validate_iso_date(review.get("verified_at"), model_id+".pricing_review")
+            require(review["verified_at"] <= manifest["source_verified"], "Pricing review postdates catalog")
     for model_id, model in indexed.items():
+        regional = model["pricing"].get("regional")
+        if regional:
+            bound = max(model["provenance"]["verified_at"], contract_reviews.get(model_id, {}).get("components", {}).get("regional", {}).get("verified_at", ""))
+            require(regional["observed_at"] <= bound, f"{model_id}: regional price observation lacks scoped verification")
         observations = model["pricing"].get("standard_observations", [])
         if observations:
-            review = reviews.get(model_id, {})
-            require(observations[-1]["observed_at"] <= review.get("verified_at", "") <= manifest["source_verified"],
+            review = max(reviews.get(model_id, {}).get("verified_at", ""), contract_reviews.get(model_id, {}).get("components", {}).get("standard", {}).get("verified_at", ""))
+            require(observations[-1]["observed_at"] <= review <= manifest["source_verified"],
                     f"{model_id}: price-only review must cover the latest observation")
 
     output = {}

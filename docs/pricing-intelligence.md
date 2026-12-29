@@ -61,8 +61,7 @@ Commercial Token Plan terms and the provider Credit example are stored in `data/
 The separate [weekly review workflow](../.github/workflows/weekly-pricing-review.yml)
 runs Mondays at 07:42 UTC or on manual dispatch **from the default branch**.
 It does not replace the six-hour monitor or daily external discovery audit and
-uses no paid inference or inventory API keys. Pull requests run only offline
-contract tests; only default-branch runs can propose changes. The workflow reuses
+uses no paid inference or inventory API keys. Pull requests run offline contract tests and, for same-repository changes, a live read-only preflight against the actual public pricing documents. Only default-branch runs can write the review branch. The workflow reuses
 the five official rate adapters, retains their reports and a per-model summary
 as the `weekly-official-pricing-review` artifact for 30 days, and opens/updates
 one dedicated branch `automation/weekly-pricing-review` only for meaningful
@@ -82,8 +81,7 @@ the changes and authorizes merge (and any pending CI) manually.
   time) are retained for owner review in the append-only, non-public
   `data/model-candidates/pricing-review-observations.json`. This is evidence,
   not a second catalog or an approval ledger. Repeated identical differences
-  do not cause repeated commits. Regional, tiered, conditional and partial
-  evidence stays review-only. Do not equate any source observation with a
+  do not cause repeated commits. Ambiguous or incomplete evidence stays review-only. Do not equate any source observation with a
   zero or an effective date.
 - **Dated changes:** the Google adapter additionally preserves explicit
   contiguous “through … / starting …” transitions in the official Standard
@@ -101,10 +99,25 @@ the changes and authorizes merge (and any pending CI) manually.
   verification day, all rates and a null effective date. The existing dated
   schedule and historical observations remain intact. The observation is
   usable for a clearly labelled current estimate and on recorded observation/
-  recheck dates, not for unverified historical or future dates. Partial, regional,
-  tiered, conditional and conflicting contracts stay manual-review only.
+  recheck dates, not for unverified historical or future dates.
   Price-specific verification and a price-only history event are updated; general
   model verification is not. A PR preview is not an approved price.
+- **Expanded pricing contracts:** the additional official-document adapter checks
+  tracked text/embedding token rates, context bands, published US-only multipliers,
+  exact deployment scopes and regional tables, image, video, audio/minute,
+  character, page and mixed-modality charges, plus DeepSeek's scheduled rates.
+  Complete comparable rate changes update canonical source records, not just
+  the evidence report. Native Standard changes use the same undated observation
+  format; tiered and regional changes retain earlier snapshots; other component
+  changes retain before/after evidence in the append-only ledger.
+  The current source and observation date live in
+  `manifest.provenance.pricing_contract_reviews`; model provenance is unchanged.
+  A source-specific match may renew only that checked component at 30-day cadence.
+  The report distinguishes full tracked-core coverage from partial scope coverage;
+  optional service tiers and unavailable or unmatched region tables are not
+  silently claimed as verified. Missing context/output ceilings are not invented
+  to expand calculator selector eligibility. New published rates do not imply
+  a known historical effective date.
 - **Unavailable or ambiguous:** retain prior prices, verification dates and
   history. The report lists unavailable sources and manual-review observations
   even if no review PR is needed. The bot never treats a missing model/row as
