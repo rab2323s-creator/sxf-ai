@@ -55,3 +55,60 @@ The Alibaba provider renderer builds the explorer and coverage indicators from a
 The December 2 provider review prepared 13 model proposals and refreshed three existing review records. Source observations in the candidate queue do not set effective pricing dates. Human reviewers must sign off on the identity and sourced canonical fields, document effective periods or supported observation contracts for rates, and record their identity and review timestamp before publishing. The October Qwen3.5 snapshot remains reproducible. Current Global and China estimates stay isolated while either of the stored tier boundaries conflicts with the decimal limits in the provider guide.
 
 Commercial Token Plan terms and the provider Credit example are stored in `data/provider-page-content/alibaba-cloud-token-plan.json`. Review list terms against both edition pages before advancing the review date. The hub flags terms for review after 30 days and directs readers to the console for applicable prices.
+
+## Weekly owner-review PR
+
+The separate [weekly review workflow](../.github/workflows/weekly-pricing-review.yml)
+runs Mondays at 07:42 UTC or on manual dispatch **from the default branch**.
+It does not replace the six-hour monitor or daily external discovery audit and
+uses no paid inference or inventory API keys. Pull requests run only offline
+contract tests; only default-branch runs can propose changes. The workflow reuses
+the five official rate adapters, retains their reports and a per-model summary
+as the `weekly-official-pricing-review` artifact for 30 days, and opens/updates
+one dedicated branch `automation/weekly-pricing-review` only for meaningful
+changes. It never approves candidates, merges, or invokes production deployment.
+Repository settings must permit Actions to create pull requests; the owner reviews
+the changes and authorizes merge (and any pending CI) manually.
+
+- **Unchanged:** only a complete, unambiguous, current Global flat Standard
+  per-million-token contract can renew its existing pricing-specific
+  `manifest.provenance.standard_token_reviews` entry (or create one for an
+  eligible flat contract) at 30-day cadence. Partial matches, new uncovered
+  price dimensions, unverified context/region, inaccessible documents, and
+  specialist/card-only evidence cannot extend that review. The underlying
+  model-wide `provenance.verified_at` is never changed by this process.
+- **Changed:** exact numeric differences (old and observed values, scope,
+  currency, billing basis, official source, document fingerprint and observation
+  time) are retained for owner review in the append-only, non-public
+  `data/model-candidates/pricing-review-observations.json`. This is evidence,
+  not a second catalog or an approval ledger. Repeated identical differences
+  do not cause repeated commits. Regional, tiered, conditional and partial
+  evidence stays review-only. Do not equate any source observation with a
+  zero, a current quote, or an effective date.
+- **Dated changes:** the Google adapter additionally preserves explicit
+  contiguous “through … / starting …” transitions in the official Standard
+  table. Only when every stored dimension is matched or precisely compared,
+  every differing dimension has the same documented date and independently
+  matching prior amount, and the date follows previous model/price review
+  dates, can the bot prepare a closed previous open period and a new Standard
+  interval in the canonical provider file. Already closed periods are retained.
+  It records the price-only observation date in the manifest and the existing
+  history sync appends a price-only event. Other adapters do not yet establish
+  effective-date transitions; their differences need an owner's manual
+  verification and canonical edit. A PR preview is not an approved price.
+- **Unavailable or ambiguous:** retain prior prices, verification dates and
+  history. The report lists unavailable sources and manual-review observations
+  even if no review PR is needed. The bot never treats a missing model/row as
+  retirement or free access.
+
+A successful fetch, fingerprint, or partial numeric comparison alone cannot
+renew any date. The bot prioritizes stale paid current models using the latest
+pricing-specific review date if present (otherwise the model provenance date).
+When canonical sources change, the offline renderer, model index, reverification
+queue, pricing API and existing history mechanism regenerate the relevant
+catalog consumers before validation; unrelated news ingestion or deployment
+steps are not run. Existing source/identity, catalog, pricing, calculator and
+HTML/SEO checks remain required. If a price-dependent editorial assertion fails,
+the workflow stops before opening/updating the PR and retains its evidence for
+manual resolution. The automated branch is disposable and not intended for
+manual edits; use a separate owner branch for a manual price correction.

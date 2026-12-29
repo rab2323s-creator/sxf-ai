@@ -491,6 +491,8 @@ def compare(catalog, provider, observed, day):
             amount = Decimal(str(v))
             state = "existing_rate_review" if k.split(".")[-1] in blocked else "unconfirmed" if actual is None else "match" if amount == actual else "difference"
             row["fields"].append({"dimension":k,"catalog_amount":str(amount),"observed_usd":str(actual) if actual is not None else None,"status":state})
+        row["additional_published_fields"] = [{"dimension": k, "observed_usd": str(v)}
+            for k, v in observed[mid].items() if k not in values and v is not None]
         row["status"] = "stored_values_match" if all(f["status"] == "match" for f in row["fields"]) else "review_required"
     return result
 
