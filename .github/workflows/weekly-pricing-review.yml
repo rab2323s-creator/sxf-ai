@@ -81,6 +81,32 @@ jobs:
           python scripts/ensure_compare_v2.py
           python scripts/ensure_model_evaluation_sections.py
           python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/weekly-model-editorial-baseline.json"
+          python scripts/content_ownership.py --assert-clean
+          # Retain only the regenerated homepage model-change cards from the
+          # root page; do not stage unrelated feed/hero changes.
+          python - <<'PYCODE'
+          from pathlib import Path
+          import subprocess
+          path = Path("index.html")
+          old = subprocess.check_output(["git", "show", "HEAD:index.html"]).decode()
+          new = path.read_text(encoding="utf-8")
+          start, end = "<!-- SXF:WHAT_CHANGED_START -->", "<!-- SXF:WHAT_CHANGED_END -->"
+          for page in (old, new):
+              if page.count(start) != 1 or page.count(end) != 1:
+                  raise ValueError("Homepage generator markers missing or duplicated")
+          content = new.split(start,1)[1].split(end,1)[0]
+          path.write_text(old.split(start,1)[0]+start+content+end+old.split(end,1)[1],encoding="utf-8")
+          PYCODE
+          git add -- index.html
+          git add -- data/model-catalog data/model-pricing.json data/model-index.json \
+            data/model-reverification.json data/model-history.json api/v1/models.json \
+            models providers compare tools
+          if [ -f data/model-candidates/pricing-review-observations.json ]; then
+            git add -- data/model-candidates/pricing-review-observations.json
+          fi
+          git restore --worktree -- .
+          python scripts/sitemap_lastmod.py --refresh
+          git add -- sitemap.xml data/sitemap-lastmod-state.json
           python scripts/build_model_catalog.py --check
           python scripts/build_model_index.py --check
           python scripts/build_pricing_api.py --check
@@ -164,6 +190,22 @@ jobs:
           python scripts/ensure_model_evaluation_sections.py
           python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/weekly-model-editorial-baseline.json"
           python scripts/content_ownership.py --assert-clean
+          # Retain only the regenerated homepage model-change cards from the
+          # root page; do not stage unrelated feed/hero changes.
+          python - <<'PYCODE'
+          from pathlib import Path
+          import subprocess
+          path = Path("index.html")
+          old = subprocess.check_output(["git", "show", "HEAD:index.html"]).decode()
+          new = path.read_text(encoding="utf-8")
+          start, end = "<!-- SXF:WHAT_CHANGED_START -->", "<!-- SXF:WHAT_CHANGED_END -->"
+          for page in (old, new):
+              if page.count(start) != 1 or page.count(end) != 1:
+                  raise ValueError("Homepage generator markers missing or duplicated")
+          content = new.split(start,1)[1].split(end,1)[0]
+          path.write_text(old.split(start,1)[0]+start+content+end+old.split(end,1)[1],encoding="utf-8")
+          PYCODE
+          git add -- index.html
           # Keep only catalog consumers and explicitly tracked data. The
           # full offline renderer can touch unrelated editorial/feed pages.
           git add -- data/model-catalog data/model-pricing.json data/model-index.json \
@@ -244,5 +286,6 @@ jobs:
             providers/**
             compare/**
             tools/**
+            index.html
             sitemap.xml
             data/sitemap-lastmod-state.json
