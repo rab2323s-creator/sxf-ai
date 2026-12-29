@@ -12157,10 +12157,20 @@ def build_discovery_pages(items, current_items):
             spotlight = '<section class="shell signals-snapshot" aria-label="Claude 5.6 launch analysis"><div class="intel-section-head"><div><p class="eyebrow">AI MODELS / DECEMBER 28, 2026</p><h2>Claude Opus 5.6 vs Sonnet 5.6</h2><p>Compare prices, coding results, availability and the cost of a trusted result.</p></div><a href="/signals/claude-opus-sonnet-56/">Read the analysis →</a></div></section>'
             claude_launch_index.write_text(page.replace('<section class="signals-snapshot shell"', spotlight + '<section class="signals-snapshot shell"', 1), encoding="utf-8")
 
+    # Keep contextual discovery in the related generated JetBrains report across rebuilds.
+    jetbrains_related = SIGNALS_DIR / "new-features-and-improvements-in-copilot-for-jetbrains-907491f" / "index.html"
+    jetbrains_article = SIGNALS_DIR / "github-copilot-jetbrains-automation" / "index.html"
+    if jetbrains_related.is_file() and jetbrains_article.is_file():
+        related_html = jetbrains_related.read_text(encoding="utf-8")
+        related_route = "/signals/github-copilot-jetbrains-automation/"
+        if related_route not in related_html and "</main>" in related_html:
+            related_link = '<section class="signal-deep-dive shell" aria-label="Related JetBrains Copilot update"><h2>Latest Copilot for JetBrains automation update</h2><p>Read the <a href="' + related_route + '">December 2026 update on scheduled automations, remote sessions and MCP prompts</a>.</p></section>'
+            jetbrains_related.write_text(related_html.replace("</main>", related_link + "</main>", 1), encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56", "github-copilot-jetbrains-automation"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
