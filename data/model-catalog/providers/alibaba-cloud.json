@@ -2055,6 +2055,150 @@
         ],
         "display_unit": "per minute"
       }
+    },
+    {
+      "model_id": "qwen4-35b-a3b",
+      "model": "Qwen4 35B A3B",
+      "family": "Qwen4",
+      "sxf_url": "/models/qwen4-35b-a3b/",
+      "page_template": "catalog-reference",
+      "positioning": "Open-weight multimodal mixture-of-experts model with long-context reasoning and tool use.",
+      "notes": [
+        "Official base Model Studio prices by exact deployment and region; promotions are excluded. Both implicit and explicit cache hits are priced equally in the verified card."
+      ],
+      "context_window": 1000000,
+      "max_output": 256000,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking mode",
+        "levels": [
+          "enabled",
+          "disabled"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "context_window": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "max_output": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "knowledge_cutoff": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "access": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "lifecycle": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "capabilities": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+          "scopes": [
+            {
+              "scope": "International",
+              "regions": [
+                "Singapore"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "input": 0.06,
+                  "output": 0.36,
+                  "cached_input": 0.003,
+                  "cache_write_5m": 0.075,
+                  "cache_write_1h": 0.12
+                }
+              ]
+            },
+            {
+              "scope": "China",
+              "regions": [
+                "China (Beijing)"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "input": 0.057,
+                  "output": 0.339,
+                  "cached_input": 0.003,
+                  "cache_write_5m": 0.071,
+                  "cache_write_1h": 0.113
+                }
+              ]
+            },
+            {
+              "scope": "Global",
+              "regions": [
+                "Germany (Frankfurt)",
+                "US (Virginia)",
+                "Japan (Tokyo)",
+                "Hong Kong (China)"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 1000000,
+                  "input": 0.057,
+                  "output": 0.339,
+                  "cached_input": 0.003,
+                  "cache_write_5m": 0.071,
+                  "cache_write_1h": 0.113
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

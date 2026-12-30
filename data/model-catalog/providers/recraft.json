@@ -1,0 +1,87 @@
+{
+  "provider": "Recraft",
+  "models": [
+    {
+      "model_id": "recraftv4_1_flash_v2",
+      "model": "Recraft V4.1 Flash V2",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1-flash-v2/",
+      "page_template": "catalog-reference",
+      "positioning": "Fast text-to-image raster generation for prototyping and high-volume design.",
+      "notes": [
+        "Provider-native API ID is recraftv4_1_flash_v2; the raster alias is the same model. Published price per generated image."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per generated image"
+      },
+      "official_sources": [
+        "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "context_window": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "max_output": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "knowledge_cutoff": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "reasoning": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "modalities": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "pricing": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "access": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "lifecycle": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+          "capabilities": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better"
+        }
+      },
+      "pricing": {},
+      "aliases": [
+        "recraftv4_1_flash_v2_raster"
+      ],
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "dimensions": [
+          {
+            "id": "generated_images",
+            "label": "Generated Images",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.007,
+            "discrete": true
+          }
+        ]
+      }
+    }
+  ]
+}

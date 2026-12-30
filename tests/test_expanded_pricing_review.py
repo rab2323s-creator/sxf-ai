@@ -287,4 +287,57 @@ class ThreePopularModels(unittest.TestCase):
         with self.assertRaises(ValueError):parse("kimi",kimi.replace("5m writes","Monthly writes"),MODELS["kimi-k3.1-pro"],DAY)
         with self.assertRaises(ValueError):parse("meta",meta.replace("per 1M tokens","per 1K tokens"),MODELS["muse-ember-1.1"],DAY)
 
+
+class PopularExpansion(unittest.TestCase):
+    def test_scoped_pricing_and_updates(self):
+        archive=ROOT/"data/model-candidates/approved-2026-12-30-popular-expansion.json"
+        models={c["proposed_record"]["model_id"]:c["proposed_record"] for c in json.loads(archive.read_text())["approved_candidates"]}
+        self.assertEqual(len(models),14)
+        def table(head,rows):
+            def row(tag,values):return "<tr>"+"".join(f"<{tag}>{v}</{tag}>" for v in values)+"</tr>"
+            return "<table>"+row("th",head)+"".join(row("td",r) for r in rows)+"</table>"
+        def meta_table(identity,rates):
+            return "<p>"+identity+"</p>"+table(["Usage","Standard mode (per 1M tokens)"],zip(["Cached input","Input","Output"],rates))
+        meta=meta_table("Muse Wonder Model: <code>muse-wonder-1.0</code> .",["$0.2","$4","$20"])+meta_table("Muse Spark Models: <code>muse-spark-1.3</code> , <code>muse-spark-1.2</code> , and <code>muse-spark-1.1</code> , in Standard mode.",["$0.15","$1.25","$4.25"])
+        meta+="<p>Muse Ember 1.0 ( muse-ember-1.0 ) has two price tiers; more than 200K input tokens at higher long-context rates</p>"+table(["Usage","Up to 200K input tokens (per 1M tokens)","Over 200K input tokens (per 1M tokens)"],[("Cached input","$0.004","$0.012"),("Input","$0.1","$0.3"),("Output","$0.5","$1.5")])
+        meta+=table(["Model","Usage","Price"],[(mid,"Generated image","$0.01 per image") for mid in ("muse-image-2.0","muse-image-1.0")])
+        minimax=r"""## LLM
+### Official Models
+| **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
+| **MiniMax-M3.1-Flash** | \$0.15 | \$0.60 | \$0.015 |
+### Third-Party Models
+## Video"""
+        eleven="ElevenAPI per 1,000 characters. The Text to Speech API costs $0.08 per 1,000 characters on Eleven v4, v3, and Multilingual v2, and $0.04 on Eleven v4 Turbo, v3 Conversational, and Flash and Turbo models. 40,000 for Flash and Turbo v2.5."
+        recraft="""## Models
+price per image; POST /v1/images/generations
+| `model` | Output | Price | Prompt limit |
+| `recraftv4_1_flash_v2` (alias `recraftv4_1_flash_v2_raster`) | raster | 0.007 USD | 1000 |
+## Other"""
+        qwen="<h1>qwen4-35b-a3b</h1><h2>Model Price</h2>"
+        for region,scope,rates in (("Singapore","International",[.06,.36,.003,.075,.12,.003]),("China (Beijing)","China",[.057,.339,.003,.071,.113,.003]),*((r,"Global",[.057,.339,.003,.071,.113,.003]) for r in ("Germany (Frankfurt)","United States (Virginia)","Japan (Tokyo)","Hong Kong (China)"))):
+            qwen+=f"<h4>{region}</h4><p>Deployment scope: {scope}</p>"+table(["Billing item","Price (USD)","Unit"],[(label,value,"Per million tokens") for label,value in zip(("Input","Output","Input (cache hit)","Explicit cache creation (5m)","Explicit cache creation (1h)","Explicit cache hit"),rates)])
+        mistral=mistral_snapshot_rows([{"header":["Model","Input","Cached input","Output"],"unit":"Prices /M Tokens","rows":[{"cells":["Mistral 5 Nano","$0.105","$0.0125","$0.3"],"links":["/models/mistral-5-nano"]},{"cells":["Mistral 5 Flash","$0.21","$0.025","$0.6"],"links":["/models/mistral-5-flash"]}]}])
+        google='# Gemini Developer API pricing\n## Gemini 3.1 Flash Lite Image {#gemini-3.1-flash-lite-image}\n`gemini-3.1-flash-lite-image`\nStandard\n'+table(["Feature","Free Tier","Paid Tier, per 1M tokens in USD"],[("Input price","Unavailable","$0.25 (text/image/video)"),("Output price (including thinking tokens)","Unavailable","$1.50 (text and thinking)\n$30 (images)")])
+        docs={"meta":meta,"minimax":minimax,"eleven":eleven,"recraft":recraft,"qwen4-35b-a3b":qwen,"mistral":"","google":google}
+        for mid,model in models.items():
+            with self.subTest(model=mid):
+                key=next(k for k in docs if SOURCES[k][0]==model["provider"])
+                report={"provider":model["provider"],"source":SOURCES[key][1],"source_sha256":SHA,"observed_at":"2026-12-30T12:00:00+00:00"}
+                contracts=parse(key,docs[key],model,"2026-12-30",mistral)
+                row={"model_id":mid,"contracts":contracts}
+                match,issues=proposed(model,report,row,{"provenance":{}})
+                self.assertEqual(issues,[]);self.assertEqual(match["differences"],[])
+                if "tiered" in contracts:
+                    r=contracts["tiered"][0]["bands"][0]["rates"]
+                    r["input"]=str(float(r["input"])+1)
+                else:
+                    r=next(iter(contracts["media"].values()))
+                    r["rate"]=str(float(r["rate"])+1)
+                updated,issues=proposed(model,report,row,{"provenance":{}})
+                self.assertEqual(issues,[]);self.assertEqual(len(updated["differences"]),1)
+                self.assertEqual(updated["model"]["provenance"],model["provenance"])
+                if "tiered" in contracts:self.assertEqual(updated["model"]["pricing"]["previous_tiered"],model["pricing"]["tiered"])
+        with self.assertRaises(ValueError):alibaba(qwen.replace("Explicit cache creation (5m)","Unknown"),models["qwen4-35b-a3b"],DAY)
+        with self.assertRaises(ValueError):parse("recraft",recraft.replace("price per image","price per request"),models["recraftv4_1_flash_v2"],DAY)
+
 if __name__=="__main__":unittest.main()

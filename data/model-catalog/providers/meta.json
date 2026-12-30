@@ -255,6 +255,503 @@
           ]
         }
       }
+    },
+    {
+      "model_id": "muse-wonder-1.0",
+      "model": "Muse Wonder 1.0",
+      "family": "Muse Wonder",
+      "sxf_url": "/models/muse-wonder-1-0/",
+      "page_template": "catalog-reference",
+      "positioning": "Frontier reasoning model for complex software engineering and long-horizon agent workflows.",
+      "notes": [
+        "Standard Model API prices only; other offers and tool charges are distinct."
+      ],
+      "context_window": 1048576,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "minimal",
+          "max"
+        ],
+        "default": "max"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://dev.meta.ai/docs/muse-wonder",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://dev.meta.ai/docs/muse-wonder",
+          "context_window": "https://dev.meta.ai/docs/muse-wonder",
+          "max_output": "https://dev.meta.ai/docs/muse-wonder",
+          "knowledge_cutoff": "https://dev.meta.ai/docs/muse-wonder",
+          "reasoning": "https://dev.meta.ai/docs/muse-wonder",
+          "modalities": "https://dev.meta.ai/docs/muse-wonder",
+          "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "access": "https://dev.meta.ai/docs/muse-wonder",
+          "lifecycle": "https://dev.meta.ai/docs/muse-wonder",
+          "capabilities": "https://dev.meta.ai/docs/muse-wonder"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "cached_input": 0.2,
+                  "input": 4.0,
+                  "output": 20.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "muse-spark-1.3",
+      "model": "Muse Spark 1.3",
+      "family": "Muse Spark",
+      "sxf_url": "/models/muse-spark-1-3/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal reasoning and coding model for long-running agent workflows.",
+      "notes": [
+        "Standard Model API prices only; other offers and tool charges are distinct."
+      ],
+      "context_window": 1048576,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "minimal",
+          "high",
+          "max"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://dev.meta.ai/docs/muse-spark",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://dev.meta.ai/docs/muse-spark",
+          "context_window": "https://dev.meta.ai/docs/muse-spark",
+          "max_output": "https://dev.meta.ai/docs/muse-spark",
+          "knowledge_cutoff": "https://dev.meta.ai/docs/muse-spark",
+          "reasoning": "https://dev.meta.ai/docs/muse-spark",
+          "modalities": "https://dev.meta.ai/docs/muse-spark",
+          "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "access": "https://dev.meta.ai/docs/muse-spark",
+          "lifecycle": "https://dev.meta.ai/docs/muse-spark",
+          "capabilities": "https://dev.meta.ai/docs/muse-spark"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "cached_input": 0.15,
+                  "input": 1.25,
+                  "output": 4.25
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "muse-ember-1.0",
+      "model": "Muse Ember 1.0",
+      "family": "Muse Ember",
+      "sxf_url": "/models/muse-ember-1-0/",
+      "page_template": "catalog-reference",
+      "positioning": "Efficient multimodal execution model; earlier version with long-context price bands.",
+      "notes": [
+        "Standard Model API prices only; other offers and tool charges are distinct."
+      ],
+      "context_window": 1048576,
+      "max_output": 524288,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "minimal",
+          "max"
+        ],
+        "default": "max"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://dev.meta.ai/docs/muse-ember",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://dev.meta.ai/docs/muse-ember",
+          "context_window": "https://dev.meta.ai/docs/muse-ember",
+          "max_output": "https://dev.meta.ai/docs/muse-ember",
+          "knowledge_cutoff": "https://dev.meta.ai/docs/muse-ember",
+          "reasoning": "https://dev.meta.ai/docs/muse-ember",
+          "modalities": "https://dev.meta.ai/docs/muse-ember",
+          "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "access": "https://dev.meta.ai/docs/muse-ember",
+          "lifecycle": "https://dev.meta.ai/docs/muse-ember",
+          "capabilities": "https://dev.meta.ai/docs/muse-ember"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": 200000,
+                  "cached_input": 0.004,
+                  "input": 0.1,
+                  "output": 0.5
+                },
+                {
+                  "min_input_tokens": 200001,
+                  "max_input_tokens": null,
+                  "cached_input": 0.012,
+                  "input": 0.3,
+                  "output": 1.5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "muse-image-2.0",
+      "model": "Muse Image 2.0",
+      "family": "Muse Image",
+      "sxf_url": "/models/muse-image-2-0/",
+      "page_template": "catalog-reference",
+      "positioning": "Image generation and editing from text and reference images.",
+      "notes": [
+        "Official API per generated image; no historical effective date inferred."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per generated image"
+      },
+      "official_sources": [
+        "https://dev.meta.ai/docs/muse-image",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://dev.meta.ai/docs/muse-image",
+          "context_window": "https://dev.meta.ai/docs/muse-image",
+          "max_output": "https://dev.meta.ai/docs/muse-image",
+          "knowledge_cutoff": "https://dev.meta.ai/docs/muse-image",
+          "reasoning": "https://dev.meta.ai/docs/muse-image",
+          "modalities": "https://dev.meta.ai/docs/muse-image",
+          "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "access": "https://dev.meta.ai/docs/muse-image",
+          "lifecycle": "https://dev.meta.ai/docs/muse-image",
+          "capabilities": "https://dev.meta.ai/docs/muse-image"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "dimensions": [
+          {
+            "id": "generated_images",
+            "label": "Generated Images",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.01,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "muse-image-1.0",
+      "model": "Muse Image 1.0",
+      "family": "Muse Image",
+      "sxf_url": "/models/muse-image-1-0/",
+      "page_template": "catalog-reference",
+      "positioning": "Image generation and editing from text and reference images.",
+      "notes": [
+        "Official API per generated image; no historical effective date inferred."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per generated image"
+      },
+      "official_sources": [
+        "https://dev.meta.ai/docs/muse-image",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://dev.meta.ai/docs/muse-image",
+          "context_window": "https://dev.meta.ai/docs/muse-image",
+          "max_output": "https://dev.meta.ai/docs/muse-image",
+          "knowledge_cutoff": "https://dev.meta.ai/docs/muse-image",
+          "reasoning": "https://dev.meta.ai/docs/muse-image",
+          "modalities": "https://dev.meta.ai/docs/muse-image",
+          "pricing": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "access": "https://dev.meta.ai/docs/muse-image",
+          "lifecycle": "https://dev.meta.ai/docs/muse-image",
+          "capabilities": "https://dev.meta.ai/docs/muse-image"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "dimensions": [
+          {
+            "id": "generated_images",
+            "label": "Generated Images",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.01,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

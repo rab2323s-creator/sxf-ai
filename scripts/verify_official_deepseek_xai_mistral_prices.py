@@ -21,6 +21,8 @@ KEYS = ("input", "cached_input", "output")
 DEEP_IDS = ("deepseek-flash", "deepseek-v4-pro")
 GROK_IDS = ("grok-4.7", "grok-4.6", "grok-4.3")
 MISTRAL = {
+    "Mistral 5 Nano": "mistral-5-nano",
+    "Mistral 5 Flash": "mistral-5-flash",
     "Mistral Large 4": "mistral-large-4",
     "Mistral Small 4": "mistral-small-2603",
     "Ministral 3 14B": "ministral-14b-2512",
@@ -202,6 +204,8 @@ def mistral(page):
     return result
 
 MISTRAL_LINKS = {
+    "Mistral 5 Nano": "/models/mistral-5-nano",
+    "Mistral 5 Flash": "/models/mistral-5-flash",
     "Mistral Large 4": "/models/mistral-large-4-0",
     "Mistral Small 4": "/models/mistral-small-4-0-26-03",
     "Ministral 3 14B": "/models/ministral-3-14b-25-12",

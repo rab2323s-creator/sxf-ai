@@ -1653,6 +1653,220 @@
           "reasoning": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1"
         }
       }
+    },
+    {
+      "model_id": "mistral-5-nano",
+      "model": "Mistral 5 Nano",
+      "family": "Mistral 5",
+      "sxf_url": "/models/mistral-5-nano/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal open-weight public-preview model for cost-efficient reasoning and agentic coding.",
+      "notes": [
+        "Official Mistral-hosted public preview, Global Standard USD per-million-token rates. Regional inference and other tiers are separate."
+      ],
+      "context_window": 1000000,
+      "max_output": 256000,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning support",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "context_window": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "max_output": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "reasoning": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "modalities": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "access": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "lifecycle": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+          "capabilities": "https://docs.mistral.ai/models/model-cards/mistral-5-nano"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.105,
+                  "cached_input": 0.0125,
+                  "output": 0.3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aliases": [
+        "mistral-5-0-nano"
+      ]
+    },
+    {
+      "model_id": "mistral-5-flash",
+      "model": "Mistral 5 Flash",
+      "family": "Mistral 5",
+      "sxf_url": "/models/mistral-5-flash/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal open-weight public-preview model for cost-efficient reasoning and agentic coding.",
+      "notes": [
+        "Official Mistral-hosted public preview, Global Standard USD per-million-token rates. Regional inference and other tiers are separate."
+      ],
+      "context_window": 1000000,
+      "max_output": 256000,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning support",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "context_window": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "max_output": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "knowledge_cutoff": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "reasoning": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "modalities": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "pricing": "https://docs.mistral.ai/inference/pricing",
+          "access": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "lifecycle": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "capabilities": "https://docs.mistral.ai/models/model-cards/mistral-5-flash"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://docs.mistral.ai/inference/pricing",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.21,
+                  "cached_input": 0.025,
+                  "output": 0.6
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aliases": [
+        "mistral-5-0-flash"
+      ]
     }
   ]
 }
