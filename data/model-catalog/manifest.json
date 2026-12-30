@@ -2,7 +2,7 @@
   "schema_version": "1.6",
   "name": "SXF AI Model Pricing & Specs Database",
   "description": "Canonical provider-published Standard API pricing, selected service-tier and specialist billing observations, and core specifications for AI models tracked by SXF / AI.",
-  "source_verified": "2026-12-29",
+  "source_verified": "2026-12-30",
   "currency": "USD",
   "pricing_unit": "Model-specific; see pricing_basis",
   "pricing_scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
@@ -124,6 +124,116 @@
         "scope": "Global",
         "source_url": "https://docs.grok.com/developers/pricing",
         "tier_snapshot_at": null
+      },
+      "gpt-5.4-mini": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.2": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.2-pro": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.5": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.5-pro": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.4": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "gpt-5.4-pro": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://developers.openai.com/api/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "claude-fable-5": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-mythos-5": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-opus-5": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-opus-4-8": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-opus-4-7": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-opus-4-6": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "claude-sonnet-4-6": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      },
+      "gemini-helium": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "tier_snapshot_at": "2026-12-29",
+        "cache_source_url": "https://aistudio.google.com/docs/caching"
+      },
+      "glm-5.3-flash": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
+      },
+      "glm-5.3-flashx": {
+        "verified_at": "2026-12-29",
+        "scope": "Global",
+        "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+        "tier_snapshot_at": "2026-12-29"
       }
     },
     "pricing_contract_reviews": {
@@ -570,6 +680,204 @@
           "before_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
           "after_sha256": "19692206414afda95e184635c7be8fd08d63c1dba8af6183ed435f9dbdc64cf1"
         }
+      },
+      "gpt-5.4-mini": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.2": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.2-pro": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.5": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.5-pro": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.4": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-5.4-pro": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-image-2.6-sunburst": {
+        "components": {
+          "media": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "gpt-image-2.6-flare": {
+        "components": {
+          "media": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "source_sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+          }
+        }
+      },
+      "claude-fable-5": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-mythos-5": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-opus-5": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-opus-4-8": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-opus-4-7": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-opus-4-6": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "claude-sonnet-4-6": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "source_sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+          }
+        }
+      },
+      "gemini-helium": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "source_sha256": "7891643b0be922474a262954e1d09eea1a5877abe03d2c0a234c77f482255de3"
+          }
+        }
+      },
+      "scribe_v3": {
+        "components": {
+          "media": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://elevenlabs.io/pricing/api",
+            "source_sha256": "471e95e56172c5e5a512c8be9b14ec5fab9bf8b385b40b60a883342511506a82"
+          }
+        }
+      },
+      "scribe_v2_medical": {
+        "components": {
+          "media": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://elevenlabs.io/pricing/api",
+            "source_sha256": "471e95e56172c5e5a512c8be9b14ec5fab9bf8b385b40b60a883342511506a82"
+          }
+        }
+      },
+      "scribe_v3_live": {
+        "components": {
+          "media": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://elevenlabs.io/pricing/api",
+            "source_sha256": "471e95e56172c5e5a512c8be9b14ec5fab9bf8b385b40b60a883342511506a82"
+          }
+        }
+      },
+      "glm-5.3-flash": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "source_sha256": "0ccdc6c751c893488104cfff4575add3a5ddd8f2235479789e1d1487497420fd"
+          }
+        }
+      },
+      "glm-5.3-flashx": {
+        "components": {
+          "tiered": {
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "source_sha256": "0ccdc6c751c893488104cfff4575add3a5ddd8f2235479789e1d1487497420fd"
+          }
+        }
       }
     }
   },
@@ -740,7 +1048,29 @@
       "voxtral-mini-tts-3-1",
       "gpt-live-1.2",
       "rerank-v5.0-pro",
-      "rerank-v5.0-fast"
+      "rerank-v5.0-fast",
+      "gpt-5.4-mini",
+      "gpt-5.2",
+      "gpt-5.2-pro",
+      "gpt-5.5",
+      "gpt-5.5-pro",
+      "gpt-5.4",
+      "gpt-5.4-pro",
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2.6-flare",
+      "claude-fable-5",
+      "claude-mythos-5",
+      "claude-opus-5",
+      "claude-opus-4-8",
+      "claude-opus-4-7",
+      "claude-opus-4-6",
+      "claude-sonnet-4-6",
+      "gemini-helium",
+      "scribe_v3",
+      "scribe_v2_medical",
+      "scribe_v3_live",
+      "glm-5.3-flash",
+      "glm-5.3-flashx"
     ]
   },
   "verification_policy": {

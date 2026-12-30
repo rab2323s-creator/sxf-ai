@@ -8,8 +8,8 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from weekly_pricing_contracts import compare_component, prepare_expanded, apply_expanded
-from verify_official_expanded_prices import standard, band_rates, alibaba
+from weekly_pricing_contracts import compare_component, prepare_expanded, apply_expanded, proposed
+from verify_official_expanded_prices import standard, band_rates, alibaba, parse, SOURCES
 from verify_official_deepseek_xai_mistral_prices import mistral_snapshot_rows
 from pricing_rate_review import reviewed_standard_period
 from build_model_index import compact_standard_rate
@@ -147,5 +147,111 @@ class ExpandedReview(unittest.TestCase):
         result=alibaba(html,m,DAY)
         self.assertNotIn("tiered",result)
         self.assertEqual(result["regional"][0]["bands"][1]["min_input_tokens"],128001)
+
+
+class NewModelPricing(unittest.TestCase):
+    """Fixed approval-snapshot fixtures; future real price updates may change the live catalog."""
+    def setUp(self):
+        archive = ROOT / "data/model-candidates/approved-2026-12-30-pricing-covered-models.json"
+        self.models = {c["proposed_record"]["model_id"]: c["proposed_record"]
+                       for c in json.loads(archive.read_text())["approved_candidates"]}
+        self.assertEqual(len(self.models), 22)
+
+    @staticmethod
+    def openai_doc():
+        rows = [
+            '<a id="text-tokens"></a>',
+            'Prices per 1M tokens.',
+            'Short applies up to 272,000 input tokens. Long rates apply to all input and output tokens.',
+            '### Standard pricing data',
+            '| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |',
+        ]
+        for mid, short, long in (
+            ("gpt-5.5", "$5 | $30 | $0.5", "$10 | $45 | $1"),
+            ("gpt-5.5-pro", "$30 | $180 | -", "$60 | $270 | -"),
+            ("gpt-5.4", "$2.5 | $15 | $0.25", "$5 | $22.5 | $0.5"),
+            ("gpt-5.4-pro", "$30 | $180 | -", "$60 | $270 | -"),
+        ):
+            rows.append(f"| {mid} (<272K context length) | {short} | - | - | {long} | - | - |")
+        rows += [
+            '| Model | Input | Output | Cached input |',
+            '| gpt-5.4-mini | $0.75 | $4.5 | $0.075 |',
+            '| gpt-5.2 | $1.75 | $14 | $0.175 |',
+            '| gpt-5.2-pro | $21 | $168 | - |',
+            '### Fast pricing data',
+            '| gpt-5.4-mini | $9 | $99 | $0.9 |',
+            '<a id="image-tokens"></a>',
+            'Prices per 1M tokens unless noted.',
+            '<a id="image-generation"></a>',
+            '### Grouped Pricing Table data',
+            '| Model | Modality | Input | Output | Cached input |',
+        ]
+        for mid in ("gpt-image-2.6-sunburst", "gpt-image-2.6-flare"):
+            rows += [f"| {mid} | Image | $8 | $30 | $2 |", f"| {mid} | Text | $5 | - | $1.25 |"]
+        rows += ['### Grouped Pricing Table data', '| gpt-image-2.6-flare | Image | $4 | $15 | $1 |']
+        return "\n".join(rows)
+
+    @staticmethod
+    def claude_doc():
+        rows = ["All prices are in USD.", "**MTok:** Million tokens.", "## Model pricing",
+                "| Model | Base input tokens | 5m cache writes | 1h cache writes | Cache hits and refreshes | Output tokens |"]
+        for label, rates in (
+            ("Fable 5", [10, 12.5, 20, 1, 50]),
+            ("Mythos 5 ([limited availability](https://support.claude.com/articles/14604842))", [10, 12.5, 20, 1, 50]),
+            ("Opus 5", [5, 6.25, 10, .5, 25]), ("Opus 4.8", [5, 6.25, 10, .5, 25]),
+            ("Opus 4.7", [5, 6.25, 10, .5, 25]), ("Opus 4.6", [5, 6.25, 10, .5, 25]),
+            ("Sonnet 4.6", [3, 3.75, 6, .3, 15]),
+        ):
+            rows.append("| Claude " + label + " | " + " | ".join(f"${r} / MTok" for r in rates) + " |")
+        return "\n".join(rows + ["## Cloud platform pricing"])
+
+    def test_all_22_approval_contracts_match_and_update(self):
+        docs = {
+            "openai": self.openai_doc(),
+            "claude": self.claude_doc(),
+            "google": '# Gemini Developer API pricing\n## Gemini Helium {#gemini-helium}\n`gemini-helium`\nStandard\n<table>'
+                      '<tr><th>Feature</th><th>Free Tier</th><th>Paid Tier, per 1M tokens in USD</th></tr>'
+                      '<tr><td>Input price</td><td>Free</td><td>$1.50</td></tr>'
+                      '<tr><td>Output price (including thinking tokens)</td><td>Free</td><td>$7.50</td></tr>'
+                      '<tr><td>Context caching price</td><td>Free</td><td>$0.075\nImplicit caching only (explicit caching is not supported).</td></tr></table>',
+            "eleven": "ElevenAPI per 1,000 characters. Batch transcription with Scribe v3, Scribe v2 or Scribe v2 Medical costs $0.20 per hour. Realtime with Scribe v3 Live or Scribe v2 Realtime costs $0.22 per hour. Billing is per second with no minimum.",
+            "zai": "All prices are in USD. Prices per 1M tokens.\n### Latest Models\n"
+                   "| Model | Input | Cached Input | Cached Input Storage | Output |\n"
+                   "| GLM-5.3-Flash | $0.15 | $0.03 | Limited-time Free | $0.50 |\n"
+                   "| GLM-5.3-FlashX | $0.37 | $0.075 | Limited-time Free | $1.25 |\n"
+                   "### Text Models\n| GLM-5.3-FlashX-Legal | $9 | $9 | Free | $9 |",
+        }
+        for mid, model in self.models.items():
+            with self.subTest(model=mid):
+                key = next(k for k in docs if SOURCES[k][0] == model["provider"])
+                report = {"provider": model["provider"], "source": SOURCES[key][1],
+                          "source_sha256": SHA, "observed_at": "2026-12-30T12:00:00+00:00"}
+                contracts = parse(key, docs[key], model, "2026-12-30")
+                row = {"model_id": mid, "contracts": contracts}
+                verified, issues = proposed(model, report, row, {"provenance": {}})
+                self.assertEqual(issues, [])
+                self.assertFalse(verified["differences"])
+                if "tiered" in contracts:
+                    rate = contracts["tiered"][0]["bands"][0]["rates"]
+                    rate["input"] = str(float(rate["input"]) + 1)
+                else:
+                    rate = next(iter(contracts["media"].values()))
+                    rate["rate"] = str(float(rate["rate"]) + 1)
+                updated, issues = proposed(model, report, row, {"provenance": {}})
+                self.assertEqual(issues, [])
+                self.assertEqual(len(updated["differences"]), 1)
+                self.assertEqual(updated["model"]["provenance"], model["provenance"])
+                if "tiered" in contracts:
+                    self.assertEqual(updated["model"]["pricing"]["previous_tiered"], model["pricing"]["tiered"])
+                self.assertNotEqual(updated["model"], model)
+
+    def test_openai_exact_label_and_scope_reject_ambiguity(self):
+        m = self.models["gpt-5.4"]
+        body = self.openai_doc()
+        with self.assertRaises(ValueError):
+            parse("openai", body.replace("272,000 input tokens", "300,000 input tokens"), m, DAY)
+        row = next(line for line in body.splitlines() if line.startswith("| gpt-5.4 (<"))
+        with self.assertRaises(ValueError):
+            parse("openai", body.replace(row, row + "\n" + row), m, DAY)
 
 if __name__=="__main__":unittest.main()

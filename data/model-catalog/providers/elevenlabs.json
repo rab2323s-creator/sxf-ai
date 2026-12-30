@@ -361,6 +361,247 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "scribe_v3",
+      "model": "ElevenLabs Scribe v3",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v3/",
+      "page_template": "catalog-reference",
+      "positioning": "Batch speech recognition for audio transcription.",
+      "notes": [
+        "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 60,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per 60 audio minutes"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-29",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Audio transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.2,
+            "discrete": false
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "scribe_v2_medical",
+      "model": "ElevenLabs Scribe v2 Medical",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v2-medical/",
+      "page_template": "catalog-reference",
+      "positioning": "Batch transcription optimized for medical terminology.",
+      "notes": [
+        "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate.",
+        "Intended for transcription, not clinical interpretation, diagnosis or treatment advice."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 60,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per 60 audio minutes"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-29",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Audio transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.2,
+            "discrete": false
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "scribe_v3_live",
+      "model": "ElevenLabs Scribe v3 Live",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v3-live/",
+      "page_template": "catalog-reference",
+      "positioning": "Realtime streaming speech recognition and live captions.",
+      "notes": [
+        "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 60,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per 60 audio minutes"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-29",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "observed_audio_minutes",
+            "label": "Audio transcription minutes",
+            "unit": "audio minutes",
+            "quantity": 60,
+            "rate": 0.22,
+            "discrete": false
+          }
+        ]
+      }
     }
   ]
 }

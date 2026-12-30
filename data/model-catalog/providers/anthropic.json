@@ -1332,6 +1332,759 @@
           ]
         }
       }
+    },
+    {
+      "model_id": "claude-fable-5",
+      "model": "Claude Fable 5",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-fable-5/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Fable model for demanding reasoning and long-horizon tasks.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high",
+        "always_on": true
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-06-09",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/fable-5/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 10.0,
+                  "cache_write_5m": 12.5,
+                  "cache_write_1h": 20.0,
+                  "cached_input": 1.0,
+                  "output": 50.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-mythos-5",
+      "model": "Claude Mythos 5",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-mythos-5/",
+      "page_template": "catalog-reference",
+      "positioning": "Restricted-access model for verified organizations.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit.",
+        "Anthropic verification is required; this is not a generally accessible replacement for Claude Fable 5."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high",
+        "always_on": true
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-06-09",
+      "limited_access": true,
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/mythos-5/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 10.0,
+                  "cache_write_5m": 12.5,
+                  "cache_write_1h": 20.0,
+                  "cached_input": 1.0,
+                  "output": 50.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-5",
+      "model": "Claude Opus 5",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-opus-5/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Opus model for complex professional workloads.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-05",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-07-24",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/opus-5/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 5.0,
+                  "cache_write_5m": 6.25,
+                  "cache_write_1h": 10.0,
+                  "cached_input": 0.5,
+                  "output": 25.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 512,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-4-8",
+      "model": "Claude Opus 4.8",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-8/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Opus model for demanding tasks.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-05-28",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 5.0,
+                  "cache_write_5m": 6.25,
+                  "cache_write_1h": 10.0,
+                  "cached_input": 0.5,
+                  "output": 25.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 1024,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-4-7",
+      "model": "Claude Opus 4.7",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-7/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Opus model for complex coding and professional tasks.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2026-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-04-16",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 5.0,
+                  "cache_write_5m": 6.25,
+                  "cache_write_1h": 10.0,
+                  "cached_input": 0.5,
+                  "output": 25.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 2048,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-4-6",
+      "model": "Claude Opus 4.6",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-6/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Opus reasoning model.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2025-05",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-02-05",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 5.0,
+                  "cache_write_5m": 6.25,
+                  "cache_write_1h": 10.0,
+                  "cached_input": 0.5,
+                  "output": 25.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 4096,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-4-6",
+      "model": "Claude Sonnet 4.6",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-sonnet-4-6/",
+      "page_template": "catalog-reference",
+      "positioning": "Earlier Sonnet model for general professional tasks.",
+      "notes": [
+        "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": "2025-08",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "adaptive thinking",
+        "levels": [
+          "supported"
+        ],
+        "default": "high"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+      ],
+      "released_at": "2026-02-17",
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "context_window": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "max_output": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "reasoning": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "modalities": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "access": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "lifecycle": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "capabilities": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 3.0,
+                  "cache_write_5m": 3.75,
+                  "cache_write_1h": 6.0,
+                  "cached_input": 0.3,
+                  "output": 15.0
+                }
+              ]
+            }
+          ],
+          "cache_min_input_tokens": 1024,
+          "cache_min_basis": "charged_prefix"
+        }
+      }
     }
   ]
 }

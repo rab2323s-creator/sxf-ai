@@ -1,0 +1,3861 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-12-30T01:59:16Z",
+  "decision": "The SXF owner explicitly authorized the 22 named additions on December 30, 2026 in ChatGPT; final publication remains subject to manual PR review.",
+  "approved_candidates": [
+    {
+      "candidate_id": "cand_gpt_5_4_mini",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.4-mini",
+        "display_name": "GPT-5.4 Mini"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.4-mini",
+        "model": "GPT-5.4 Mini",
+        "family": "GPT-5.4",
+        "sxf_url": "/models/gpt-5-4-mini/",
+        "page_template": "catalog-reference",
+        "positioning": "Efficient model for high-volume coding and computer-use workloads.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Cached-input estimates apply only to tokens actually billed as cached. The provider's minimum eligible prefix depends on request settings."
+        ],
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://developers.openai.com/api/docs/guides/prompt-caching.md"
+        ],
+        "max_input_tokens": 272000,
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.75,
+                    "output": 4.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.4-mini"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 0.75,
+                      "output": 4.5,
+                      "cached_input": 0.075
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_2",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.2",
+        "display_name": "GPT-5.2"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.2",
+        "model": "GPT-5.2",
+        "family": "GPT-5.2",
+        "sxf_url": "/models/gpt-5-2/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier flagship model for professional tasks.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Cached-input estimates apply only to tokens actually billed as cached. The provider's minimum eligible prefix depends on request settings."
+        ],
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://developers.openai.com/api/docs/guides/prompt-caching.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.2.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.75,
+                    "output": 14.0,
+                    "cached_input": 0.175
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.2"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 1.75,
+                      "output": 14.0,
+                      "cached_input": 0.175
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_2_pro",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.2-pro",
+        "display_name": "GPT-5.2 Pro"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.2-pro",
+        "model": "GPT-5.2 Pro",
+        "family": "GPT-5.2",
+        "sxf_url": "/models/gpt-5-2-pro/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier higher-compute model for complex professional work.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Responses API model. Some requests may require background execution."
+        ],
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 21.0,
+                    "output": 168.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.2-pro"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 21.0,
+                      "output": 168.0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_5",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.5",
+        "display_name": "GPT-5.5"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.5",
+        "model": "GPT-5.5",
+        "family": "GPT-5.5",
+        "sxf_url": "/models/gpt-5-5/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier flagship model for complex coding and professional tasks.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Long-context rates apply to the entire request above 272,000 input tokens, including cached input.",
+          "Cached-input estimates apply only to tokens actually billed as cached. The provider's minimum eligible prefix depends on request settings."
+        ],
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://developers.openai.com/api/docs/guides/prompt-caching.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.5.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 5.0,
+                    "output": 30.0,
+                    "cached_input": 0.5
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "output": 45.0,
+                    "cached_input": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.5"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 272000,
+                      "input": 5.0,
+                      "output": 30.0,
+                      "cached_input": 0.5
+                    },
+                    {
+                      "min_input_tokens": 272001,
+                      "max_input_tokens": null,
+                      "input": 10.0,
+                      "output": 45.0,
+                      "cached_input": 1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_5_pro",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.5-pro",
+        "display_name": "GPT-5.5 Pro"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.5-pro",
+        "model": "GPT-5.5 Pro",
+        "family": "GPT-5.5",
+        "sxf_url": "/models/gpt-5-5-pro/",
+        "page_template": "catalog-reference",
+        "positioning": "Higher-compute GPT-5.5 variant for demanding reasoning.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Long-context rates apply to the entire request above 272,000 input tokens, including cached input.",
+          "Responses API model. Some requests may require background execution."
+        ],
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.5-pro"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 272000,
+                      "input": 30.0,
+                      "output": 180.0
+                    },
+                    {
+                      "min_input_tokens": 272001,
+                      "max_input_tokens": null,
+                      "input": 60.0,
+                      "output": 270.0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_4",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.4",
+        "display_name": "GPT-5.4"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.4",
+        "model": "GPT-5.4",
+        "family": "GPT-5.4",
+        "sxf_url": "/models/gpt-5-4/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier flagship for professional tasks and coding.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Long-context rates apply to the entire request above 272,000 input tokens, including cached input.",
+          "Cached-input estimates apply only to tokens actually billed as cached. The provider's minimum eligible prefix depends on request settings."
+        ],
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+          "https://developers.openai.com/api/docs/pricing.md",
+          "https://developers.openai.com/api/docs/guides/prompt-caching.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.4.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 2.5,
+                    "output": 15.0,
+                    "cached_input": 0.25
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "output": 22.5,
+                    "cached_input": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.4"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 272000,
+                      "input": 2.5,
+                      "output": 15.0,
+                      "cached_input": 0.25
+                    },
+                    {
+                      "min_input_tokens": 272001,
+                      "max_input_tokens": null,
+                      "input": 5.0,
+                      "output": 22.5,
+                      "cached_input": 0.5
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_5_4_pro",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-5.4-pro",
+        "display_name": "GPT-5.4 Pro"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-5.4-pro",
+        "model": "GPT-5.4 Pro",
+        "family": "GPT-5.4",
+        "sxf_url": "/models/gpt-5-4-pro/",
+        "page_template": "catalog-reference",
+        "positioning": "Higher-compute GPT-5.4 variant for challenging requests.",
+        "notes": [
+          "Standard API token rates; other service tiers and tool fees are separate.",
+          "Long-context rates apply to the entire request above 272,000 input tokens, including cached input.",
+          "Responses API model. Some requests may require background execution."
+        ],
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-5.4-pro"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://developers.openai.com/api/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": 272000,
+                      "input": 30.0,
+                      "output": 180.0
+                    },
+                    {
+                      "min_input_tokens": 272001,
+                      "max_input_tokens": null,
+                      "input": 60.0,
+                      "output": 270.0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_image_2_6_sunburst",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-image-2.6-sunburst",
+        "display_name": "GPT-Image-2.6 Sunburst"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-image-2.6-sunburst",
+        "model": "GPT-Image-2.6 Sunburst",
+        "family": "GPT-Image",
+        "sxf_url": "/models/gpt-image-2-6-sunburst/",
+        "page_template": "catalog-reference",
+        "positioning": "Image generation and editing for detailed compositions.",
+        "notes": [
+          "Separate text and image token charges. Standard rates are observed, not an effective-dated price schedule. No fixed per-image estimate is implied."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "reasoning": null,
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "image-generation",
+          "vision"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md"
+          }
+        },
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-29",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "dimensions": [
+            {
+              "id": "image_input_tokens",
+              "label": "Image input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 8.0,
+              "discrete": false
+            },
+            {
+              "id": "image_cached_tokens",
+              "label": "Image cached input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 2.0,
+              "discrete": false
+            },
+            {
+              "id": "image_output_tokens",
+              "label": "Image output tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 30.0,
+              "discrete": false
+            },
+            {
+              "id": "text_input_tokens",
+              "label": "Text input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 5.0,
+              "discrete": false
+            },
+            {
+              "id": "text_cached_tokens",
+              "label": "Text cached input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 1.25,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-image-2.6-sunburst"
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gpt_image_2_6_flare",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "OpenAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gpt-image-2.6-flare",
+        "display_name": "GPT-Image-2.6 Flare"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "OpenAI",
+        "model_id": "gpt-image-2.6-flare",
+        "model": "GPT-Image-2.6 Flare",
+        "family": "GPT-Image",
+        "sxf_url": "/models/gpt-image-2-6-flare/",
+        "page_template": "catalog-reference",
+        "positioning": "Image generation and editing for interactive iteration.",
+        "notes": [
+          "Separate text and image token charges. Standard rates are observed, not an effective-dated price schedule. No fixed per-image estimate is implied."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "reasoning": null,
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "image-generation",
+          "vision"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "context_window": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "max_output": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "reasoning": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "modalities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "pricing": "https://developers.openai.com/api/docs/pricing.md",
+            "access": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "lifecycle": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+            "capabilities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md"
+          }
+        },
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-29",
+          "source_url": "https://developers.openai.com/api/docs/pricing.md",
+          "dimensions": [
+            {
+              "id": "image_input_tokens",
+              "label": "Image input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 8.0,
+              "discrete": false
+            },
+            {
+              "id": "image_cached_tokens",
+              "label": "Image cached input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 2.0,
+              "discrete": false
+            },
+            {
+              "id": "image_output_tokens",
+              "label": "Image output tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 30.0,
+              "discrete": false
+            },
+            {
+              "id": "text_input_tokens",
+              "label": "Text input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 5.0,
+              "discrete": false
+            },
+            {
+              "id": "text_cached_tokens",
+              "label": "Text cached input tokens",
+              "unit": "tokens",
+              "quantity": 1000000,
+              "rate": 1.25,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gpt-image-2.6-flare"
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:10+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_fable_5",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-fable-5",
+        "display_name": "Claude Fable 5"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-fable-5",
+        "model": "Claude Fable 5",
+        "family": "Claude 5",
+        "sxf_url": "/models/claude-fable-5/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Fable model for demanding reasoning and long-horizon tasks.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-06-09",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/fable-5/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-fable-5"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 10.0,
+                      "cache_write_5m": 12.5,
+                      "cache_write_1h": 20.0,
+                      "cached_input": 1.0,
+                      "output": 50.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 512,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_mythos_5",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-mythos-5",
+        "display_name": "Claude Mythos 5"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-mythos-5",
+        "model": "Claude Mythos 5",
+        "family": "Claude 5",
+        "sxf_url": "/models/claude-mythos-5/",
+        "page_template": "catalog-reference",
+        "positioning": "Restricted-access model for verified organizations.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit.",
+          "Anthropic verification is required; this is not a generally accessible replacement for Claude Fable 5."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-06-09",
+        "limited_access": true,
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/mythos-5/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-mythos-5"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 10.0,
+                      "cache_write_5m": 12.5,
+                      "cache_write_1h": 20.0,
+                      "cached_input": 1.0,
+                      "output": 50.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 512,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_opus_5",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-5",
+        "display_name": "Claude Opus 5"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-opus-5",
+        "model": "Claude Opus 5",
+        "family": "Claude 5",
+        "sxf_url": "/models/claude-opus-5/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Opus model for complex professional workloads.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-07-24",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/opus-5/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-opus-5"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 5.0,
+                      "cache_write_5m": 6.25,
+                      "cache_write_1h": 10.0,
+                      "cached_input": 0.5,
+                      "output": 25.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 512,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_opus_4_8",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-4-8",
+        "display_name": "Claude Opus 4.8"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-opus-4-8",
+        "model": "Claude Opus 4.8",
+        "family": "Claude 4",
+        "sxf_url": "/models/claude-opus-4-8/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Opus model for demanding tasks.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-05-28",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-opus-4-8"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 5.0,
+                      "cache_write_5m": 6.25,
+                      "cache_write_1h": 10.0,
+                      "cached_input": 0.5,
+                      "output": 25.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 1024,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_opus_4_7",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-4-7",
+        "display_name": "Claude Opus 4.7"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-opus-4-7",
+        "model": "Claude Opus 4.7",
+        "family": "Claude 4",
+        "sxf_url": "/models/claude-opus-4-7/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Opus model for complex coding and professional tasks.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-04-16",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 2048,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-opus-4-7"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 5.0,
+                      "cache_write_5m": 6.25,
+                      "cache_write_1h": 10.0,
+                      "cached_input": 0.5,
+                      "output": 25.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 2048,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_opus_4_6",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-opus-4-6",
+        "display_name": "Claude Opus 4.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-opus-4-6",
+        "model": "Claude Opus 4.6",
+        "family": "Claude 4",
+        "sxf_url": "/models/claude-opus-4-6/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Opus reasoning model.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-05",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-02-05",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-opus-4-6"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 5.0,
+                      "cache_write_5m": 6.25,
+                      "cache_write_1h": 10.0,
+                      "cached_input": 0.5,
+                      "output": 25.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 4096,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_claude_sonnet_4_6",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Anthropic",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "claude-sonnet-4-6",
+        "display_name": "Claude Sonnet 4.6"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Anthropic",
+        "model_id": "claude-sonnet-4-6",
+        "model": "Claude Sonnet 4.6",
+        "family": "Claude 4",
+        "sxf_url": "/models/claude-sonnet-4-6/",
+        "page_template": "catalog-reference",
+        "positioning": "Earlier Sonnet model for general professional tasks.",
+        "notes": [
+          "Claude API Standard rates; third-party platform pricing may differ. Max output is the synchronous Messages API limit."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "legacy"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+        ],
+        "released_at": "2026-02-17",
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "context_window": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "max_output": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "reasoning": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "modalities": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "access": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "lifecycle": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+            "capabilities": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 3.0,
+                    "cache_write_5m": 3.75,
+                    "cache_write_1h": 6.0,
+                    "cached_input": 0.3,
+                    "output": 15.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "claude-sonnet-4-6"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 3.0,
+                      "cache_write_5m": 3.75,
+                      "cache_write_1h": 6.0,
+                      "cached_input": 0.3,
+                      "output": 15.0
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 1024,
+              "cache_min_basis": "charged_prefix"
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_gemini_helium",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Google",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "gemini-helium",
+        "display_name": "Gemini Helium"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Google",
+        "model_id": "gemini-helium",
+        "model": "Gemini Helium",
+        "family": "Gemini 4",
+        "sxf_url": "/models/gemini-helium/",
+        "page_template": "catalog-reference",
+        "positioning": "Multimodal model for high-volume workloads and parallel subagents.",
+        "notes": [
+          "65,536 default output tokens; long decode shares the unified 1,048,576-token limit. Implicit caching only."
+        ],
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "tool-use",
+          "vision",
+          "audio",
+          "video",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://aistudio.google.com/docs/models/gemini-helium.md",
+          "https://aistudio.google.com/docs/pricing.md",
+          "https://aistudio.google.com/docs/caching"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "context_window": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "max_output": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "reasoning": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "modalities": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "pricing": "https://aistudio.google.com/docs/pricing.md",
+            "access": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "lifecycle": "https://aistudio.google.com/docs/models/gemini-helium.md",
+            "capabilities": "https://aistudio.google.com/docs/models/gemini-helium.md"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.5,
+                    "output": 7.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "gemini-helium"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://aistudio.google.com/docs/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 1.5,
+                      "output": 7.5,
+                      "cached_input": 0.075
+                    }
+                  ]
+                }
+              ],
+              "cache_min_input_tokens": 4096
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-helium.md",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:09+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_scribe_v3",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "ElevenLabs",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "scribe_v3",
+        "display_name": "ElevenLabs Scribe v3"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "ElevenLabs",
+        "model_id": "scribe_v3",
+        "model": "ElevenLabs Scribe v3",
+        "family": "Scribe",
+        "sxf_url": "/models/scribe-v3/",
+        "page_template": "catalog-reference",
+        "positioning": "Batch speech recognition for audio transcription.",
+        "notes": [
+          "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": null,
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "transcription",
+          "audio"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 60,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per 60 audio minutes"
+        },
+        "official_sources": [
+          "https://elevenlabs.io/docs/overview/models",
+          "https://elevenlabs.io/pricing/api"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://elevenlabs.io/docs/overview/models",
+            "context_window": "https://elevenlabs.io/docs/overview/models",
+            "max_output": "https://elevenlabs.io/docs/overview/models",
+            "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+            "reasoning": "https://elevenlabs.io/docs/overview/models",
+            "modalities": "https://elevenlabs.io/docs/overview/models",
+            "pricing": "https://elevenlabs.io/pricing/api",
+            "access": "https://elevenlabs.io/docs/overview/models",
+            "lifecycle": "https://elevenlabs.io/docs/overview/models",
+            "capabilities": "https://elevenlabs.io/docs/overview/models"
+          }
+        },
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-29",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "dimensions": [
+            {
+              "id": "observed_audio_minutes",
+              "label": "Audio transcription minutes",
+              "unit": "audio minutes",
+              "quantity": 60,
+              "rate": 0.2,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "scribe_v3"
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://elevenlabs.io/pricing/api",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:13+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_scribe_v2_medical",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "ElevenLabs",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "scribe_v2_medical",
+        "display_name": "ElevenLabs Scribe v2 Medical"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "ElevenLabs",
+        "model_id": "scribe_v2_medical",
+        "model": "ElevenLabs Scribe v2 Medical",
+        "family": "Scribe",
+        "sxf_url": "/models/scribe-v2-medical/",
+        "page_template": "catalog-reference",
+        "positioning": "Batch transcription optimized for medical terminology.",
+        "notes": [
+          "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate.",
+          "Intended for transcription, not clinical interpretation, diagnosis or treatment advice."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": null,
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "transcription",
+          "audio"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 60,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per 60 audio minutes"
+        },
+        "official_sources": [
+          "https://elevenlabs.io/docs/overview/models",
+          "https://elevenlabs.io/pricing/api"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://elevenlabs.io/docs/overview/models",
+            "context_window": "https://elevenlabs.io/docs/overview/models",
+            "max_output": "https://elevenlabs.io/docs/overview/models",
+            "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+            "reasoning": "https://elevenlabs.io/docs/overview/models",
+            "modalities": "https://elevenlabs.io/docs/overview/models",
+            "pricing": "https://elevenlabs.io/pricing/api",
+            "access": "https://elevenlabs.io/docs/overview/models",
+            "lifecycle": "https://elevenlabs.io/docs/overview/models",
+            "capabilities": "https://elevenlabs.io/docs/overview/models"
+          }
+        },
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-29",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "dimensions": [
+            {
+              "id": "observed_audio_minutes",
+              "label": "Audio transcription minutes",
+              "unit": "audio minutes",
+              "quantity": 60,
+              "rate": 0.2,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "scribe_v2_medical"
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://elevenlabs.io/pricing/api",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:13+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_scribe_v3_live",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "ElevenLabs",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "scribe_v3_live",
+        "display_name": "ElevenLabs Scribe v3 Live"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "ElevenLabs",
+        "model_id": "scribe_v3_live",
+        "model": "ElevenLabs Scribe v3 Live",
+        "family": "Scribe",
+        "sxf_url": "/models/scribe-v3-live/",
+        "page_template": "catalog-reference",
+        "positioning": "Realtime streaming speech recognition and live captions.",
+        "notes": [
+          "Public API base transcription rate per 60 audio minutes, billed per second without minimum. Add-ons and enterprise contracts are separate."
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": null,
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "transcription",
+          "audio"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "minutes",
+          "quantity": 60,
+          "dimensions": [
+            "minute"
+          ],
+          "display_unit": "per 60 audio minutes"
+        },
+        "official_sources": [
+          "https://elevenlabs.io/docs/overview/models",
+          "https://elevenlabs.io/pricing/api"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://elevenlabs.io/docs/overview/models",
+            "context_window": "https://elevenlabs.io/docs/overview/models",
+            "max_output": "https://elevenlabs.io/docs/overview/models",
+            "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+            "reasoning": "https://elevenlabs.io/docs/overview/models",
+            "modalities": "https://elevenlabs.io/docs/overview/models",
+            "pricing": "https://elevenlabs.io/pricing/api",
+            "access": "https://elevenlabs.io/docs/overview/models",
+            "lifecycle": "https://elevenlabs.io/docs/overview/models",
+            "capabilities": "https://elevenlabs.io/docs/overview/models"
+          }
+        },
+        "pricing": {},
+        "media_billing": {
+          "observed_at": "2026-12-29",
+          "source_url": "https://elevenlabs.io/pricing/api",
+          "dimensions": [
+            {
+              "id": "observed_audio_minutes",
+              "label": "Audio transcription minutes",
+              "unit": "audio minutes",
+              "quantity": 60,
+              "rate": 0.22,
+              "discrete": false
+            }
+          ]
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "scribe_v3_live"
+        },
+        "pricing": {
+          "before": null,
+          "after": {}
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://elevenlabs.io/pricing/api",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:13+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_glm_5_3_flash",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Z.ai",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "glm-5.3-flash",
+        "display_name": "GLM-5.3-Flash"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Z.ai",
+        "model_id": "glm-5.3-flash",
+        "model": "GLM-5.3-Flash",
+        "family": "GLM-5",
+        "sxf_url": "/models/glm-5-3-flash/",
+        "page_template": "catalog-reference",
+        "positioning": "Cost-efficient multimodal model for visual coding and professional tasks.",
+        "notes": [
+          "Public API token rates; optional cache storage and separate tools or plan charges are outside this estimate.",
+          "Publisher weights are available for local serving; the listed rates apply only to the hosted Z.ai API."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": true,
+          "self_hostable": true
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "tool-use",
+          "vision",
+          "video",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "https://docs.z.ai/guides/overview/pricing.md",
+          "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+            "access": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+            "lifecycle": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "capabilities": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.15,
+                    "output": 0.5,
+                    "cached_input": 0.03
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "glm-5.3-flash"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 0.15,
+                      "output": 0.5,
+                      "cached_input": 0.03
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://docs.z.ai/guides/overview/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:13+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    },
+    {
+      "candidate_id": "cand_glm_5_3_flashx",
+      "detected_at": "2026-12-30T01:59:16Z",
+      "provider": "Z.ai",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "glm-5.3-flashx",
+        "display_name": "GLM-5.3-FlashX"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "Z.ai",
+        "model_id": "glm-5.3-flashx",
+        "model": "GLM-5.3-FlashX",
+        "family": "GLM-5",
+        "sxf_url": "/models/glm-5-3-flashx/",
+        "page_template": "catalog-reference",
+        "positioning": "Higher-throughput hosted variant for faster responses.",
+        "notes": [
+          "Public API token rates; optional cache storage and separate tools or plan charges are outside this estimate.",
+          "Distinct metered hosted endpoint in the same model family; does not imply separately downloadable FlashX weights."
+        ],
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "calculator_eligible": false,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "capabilities": [
+          "general",
+          "coding",
+          "tool-use",
+          "vision",
+          "video",
+          "long-context",
+          "reasoning"
+        ],
+        "lifecycle": {
+          "status": "current"
+        },
+        "pricing_status": "official-paid",
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        },
+        "official_sources": [
+          "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "https://docs.z.ai/guides/overview/pricing.md"
+        ],
+        "provenance": {
+          "verified_at": "2026-12-30",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+            "access": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "lifecycle": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+            "capabilities": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+          }
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.37,
+                    "output": 1.25,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff": {
+        "model_id": {
+          "before": null,
+          "after": "glm-5.3-flashx"
+        },
+        "pricing": {
+          "before": null,
+          "after": {
+            "tiered": {
+              "basis": "input_tokens_per_request",
+              "verified_at": "2026-12-29",
+              "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+              "scopes": [
+                {
+                  "scope": "Global",
+                  "regions": [
+                    "Global Standard API"
+                  ],
+                  "tiers": [
+                    {
+                      "min_input_tokens": 1,
+                      "max_input_tokens": null,
+                      "input": 0.37,
+                      "output": 1.25,
+                      "cached_input": 0.075
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2026-12-30T01:59:16Z"
+        },
+        {
+          "url": "https://docs.z.ai/guides/overview/pricing.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2026-12-29T22:25:13+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2026-12-30T01:59:16Z"
+      }
+    }
+  ]
+}

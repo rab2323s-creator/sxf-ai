@@ -124,7 +124,16 @@ def openai(body, m, day):
             r = only([r for r in rows if len(r) == 5 and r[:2] == [mid, name]], "Exact modality rate missing")
             return tokens(r[2:], ("input", "output", "cached_input"))
         if mid.startswith("gpt-image"):
-            return result(standard=standard(modality("Image"), scope="Image tokens only"))
+            image_rates = modality("Image")
+            # Media-only contracts retain separate text and image token billing.
+            # Do not relabel an image rate as a generic text price.
+            if m.get("media_billing") and not m["pricing"].get("standard"):
+                rates = {}
+                for mode, values in (("image", image_rates), ("text", modality("Text"))):
+                    for key, value in values.items():
+                        rates[mode + "_" + ("cached" if key == "cached_input" else key) + "_tokens"] = value
+                return result(media=media(rates))
+            return result(standard=standard(image_rates, scope="Image tokens only"))
         r = modality("Text")
         other = {}
         if m.get("media_billing"):
@@ -160,7 +169,22 @@ def openai(body, m, day):
     header = ["Model","Short context input","Short context output","Short context cached input","Short context 30m write","Short context 12h write","Long context input","Long context output","Long context cached input","Long context 30m write","Long context 12h write"]
     require(header in rows, "Standard text header missing")
     require("up to 272,000 input tokens" in flagship and ("Long rates apply to all input and output tokens" in flagship or "Long rates apply to the entire request" in flagship), "Long-context rule not confirmed")
-    row = exact_row(rows,mid,11)
+    # The provider publishes older flat models in a distinct 4-column
+    # Standard table. Never substitute Fast/Batch or a similarly named ID.
+    flat_header = ["Model", "Input", "Output", "Cached input"]
+    flat_rows = [r for r in rows if len(r) == 4 and r[0] == mid]
+    if flat_rows:
+        require(flat_header in rows and len(flat_rows) == 1
+                and not any(r[0] == mid or r[0] == mid + " (<272K context length)" for r in rows if len(r) == 11),
+                "Ambiguous flat Standard rate")
+        rates = tokens(flat_rows[0][1:], ("input", "output", "cached_input"))
+        if m["pricing"].get("tiered"):
+            return result(tiered=global_tier([band_rates(rates)]))
+        return result(standard=standard(rates))
+    labels = {mid}
+    if mid in {"gpt-5.5", "gpt-5.5-pro", "gpt-5.4", "gpt-5.4-pro"}:
+        labels.add(mid + " (<272K context length)")
+    row = only([r for r in rows if len(r) == 11 and r[0] in labels], "Missing/duplicate exact Standard model row")
     short,long = tokens(row[1:6],TOKEN_KEYS),tokens(row[6:],TOKEN_KEYS)
     if m["pricing"].get("tiered"):
         return result(tiered=global_tier([band_rates(short,1,272000),band_rates(long,272001)]))
@@ -310,8 +334,16 @@ def specialists(key,body,m,day):
             match=only(re.findall(r"The Text to Speech API costs \$(\d+(?:\.\d+)?) per 1,000 characters on Eleven v4, v3, and Multilingual v2, and \$(\d+(?:\.\d+)?) on Eleven v4 Turbo,",text),"TTS API rate missing")
             return result(standard=standard({"character":match[mid.endswith("turbo")]},"characters",1000,"Public API list price"))
         match=only(re.findall(r"Batch transcription with Scribe v3, Scribe v2 or Scribe v2 Medical costs \$(\d+(?:\.\d+)?) per hour\. Realtime with Scribe v3 Live or Scribe v2 Realtime costs \$(\d+(?:\.\d+)?) per hour\.",text),"Scribe API rate missing")
-        value=match[mid.endswith("realtime")]
-        return result(standard=standard({"minute":value},"minutes",60,"Realtime" if mid.endswith("realtime") else "Batch"),media=media({m["media_billing"]["dimensions"][0]["id"]:value},60,"audio minutes"))
+        # Scribe v3 Live is a realtime endpoint despite its distinct suffix.
+        mode = {"scribe_v2": 0, "scribe_v3": 0, "scribe_v2_medical": 0,
+                "scribe_v2_realtime": 1, "scribe_v3_live": 1}.get(mid)
+        require(mode is not None, "Unknown Scribe billing identity")
+        require("Billing is per second with no minimum." in text, "Scribe billing unit changed")
+        value = match[mode]
+        out = result(media=media({m["media_billing"]["dimensions"][0]["id"]: value}, 60, "audio minutes"))
+        if m["pricing"].get("standard"):
+            out["standard"] = standard({"minute": value}, "minutes", 60, "Realtime" if mode else "Batch")
+        return out
     if key=="ideogram":
         # Markdown summary only shows lowest starting prices. Exact mode and
         # endpoint must be present in rendered rows (HTML detail table).
@@ -342,7 +374,8 @@ def specialists(key,body,m,day):
         require("All prices are in USD." in body and "Prices per 1M tokens." in body,"Z.ai token units")
         rows=markdown_rows(section(body,"### Latest Models","### Text Models"))
         require(["Model","Input","Cached Input","Cached Input Storage","Output"] in rows,"Z.ai header changed")
-        row=exact_row(rows,mid.upper(),5)
+        label = {"glm-5.3-flash": "GLM-5.3-Flash", "glm-5.3-flashx": "GLM-5.3-FlashX"}.get(mid, mid.upper())
+        row=exact_row(rows,label,5)
         return result(tiered=global_tier([band_rates(tokens([row[1],row[4],row[2]],("input","output","cached_input")))]))
     if key=="minimax":
         sec=section(section(body,"## LLM","## Video"),"> [accordion] Legacy Models")
