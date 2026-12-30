@@ -82,6 +82,117 @@
         ],
         "display_unit": "per 1 million tokens"
       }
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "model": "Kimi K3.1 Pro",
+      "family": "Kimi K3.1",
+      "sxf_url": "/models/kimi-k3-1-pro/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal flagship model for long-context coding, agentic workflows and visual understanding.",
+      "notes": [
+        "Pay-as-you-go token pricing includes distinct cache-write charges for 5-minute and 1-hour TTL. Batch pricing is separate.",
+        "The provider describes an open-weight model; availability of downloadable weights has not been independently established in this record."
+      ],
+      "context_window": 1048576,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "default": "max"
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "https://platform.kimi.ai/docs/pricing/chat",
+        "https://platform.kimi.ai/docs/get-your-api-key"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "context_window": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "max_output": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "knowledge_cutoff": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "reasoning": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "modalities": "https://platform.kimi.ai/docs/get-your-api-key",
+          "pricing": "https://platform.kimi.ai/docs/pricing/chat",
+          "access": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "lifecycle": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "capabilities": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 2,
+                  "output": 10,
+                  "cached_input": 0.2,
+                  "cache_write_5m": 2,
+                  "cache_write_1h": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

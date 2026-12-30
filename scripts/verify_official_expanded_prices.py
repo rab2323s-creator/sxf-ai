@@ -42,6 +42,8 @@ SOURCES = {
     "cohere51": ("Cohere", "https://docs.cohere.com/changelog/parse-v5-1"),
     "deepgram": ("Deepgram", "https://deepgram.com/pricing"),
     "zai": ("Z.ai", "https://docs.z.ai/guides/overview/pricing.md"),
+    "meta": ("Meta", "https://dev.meta.ai/docs/pricing-rate-limits"),
+    "kimi": ("Moonshot AI", "https://platform.kimi.ai/docs/pricing/chat"),
     "minimax": ("MiniMax", "https://platform.minimax.io/docs/pricing/overview"),
 }
 ALIBABA_IDS = (
@@ -377,7 +379,37 @@ def specialists(key,body,m,day):
         label = {"glm-5.3-flash": "GLM-5.3-Flash", "glm-5.3-flashx": "GLM-5.3-FlashX"}.get(mid, mid.upper())
         row=exact_row(rows,label,5)
         return result(tiered=global_tier([band_rates(tokens([row[1],row[4],row[2]],("input","output","cached_input")))]))
+    if key=="meta":
+        require(mid=="muse-ember-1.1", "Unknown Meta billing identity")
+        text=norm(" ".join(Page(body).text))
+        require("Muse Ember 1.1 has no long-context rates" in text, "Meta flat rate scope missing")
+        match=only(re.findall(r"Muse Ember 1\.1 \( muse-ember-1\.1 \) rates: Usage Standard mode \(per 1M tokens\) Cached input (\$[\d.]+) Input (\$[\d.]+) Output (\$[\d.]+)",text),"Exact Meta Standard table missing or ambiguous")
+        return result(tiered=global_tier([band_rates(tokens(match,("cached_input","input","output")))]))
+    if key=="kimi":
+        require(mid=="kimi-k3.1-pro", "Unknown Kimi billing identity")
+        page=Page(body)
+        text=norm(" ".join(page.text))
+        require("1 MTok = 1,000,000 tokens" in text and "pay-as-you-go" in text, "Kimi API currency/unit scope missing")
+        # Mintlify serves the published pricing table as a serialized MDX
+        # component, without populated HTML table cells. Read only the exact
+        # public K3 table payload, never execute page JavaScript.
+        tables=re.findall(r"columns:\[(\{title:`Model`.*?\})\],rows:\[(.*?)\]\}\)",body,re.S)
+        matches=[]
+        for header,rows in tables:
+            if re.findall(r"(?:title|children):`([^`]+)`",header)!=["Model","Input","Output","Cached Input","5m writes","1h writes"]:continue
+            pattern=r"\[_jsx\(_components\.a,\{href:`[^`]+`,children:`"+re.escape(mid)+r"`\}\),"+",".join([r"`(\$[\d.]+ / MTok)`"]*5)+r"\]"
+            matches.extend(re.findall(pattern,rows))
+        row=only(matches,"Kimi exact K3 Standard pricing row missing or duplicated")
+        rates={k:number(v,r"\$(\d+(?:\.\d+)?) / MTok") for k,v in zip(("input","output","cached_input","cache_write_5m","cache_write_1h"),row)}
+        return result(tiered=global_tier([band_rates(rates)]))
     if key=="minimax":
+        if mid=="MiniMax-M4":
+            part=section(section(body,"## LLM","## Video"),"### Official Models","### Third-Party Models")
+            rows=markdown_rows(part)
+            require(["**Model**","**Input** \\$ / M tokens","**Output** \\$ / M tokens","**Prompt caching Read** \\$ / M tokens"] in rows,"MiniMax M4 unit header missing")
+            row=exact_row(rows,"**MiniMax-M4**",4)
+            return result(tiered=global_tier([band_rates(tokens(row[1:],("input","output","cached_input")))]))
+        require(mid=="MiniMax-M3", "Unknown MiniMax billing identity")
         sec=section(section(body,"## LLM","## Video"),"> [accordion] Legacy Models")
         part=sec.split("> > [tab] Priority",1)[0]
         require("> > [tab] Standard" in part,"MiniMax Standard tier missing")
@@ -581,7 +613,7 @@ def fetch(key,url):
     if provider=="Alibaba Cloud":hosts.add("docs.modelstudio.console.alibabacloud.com")
     if provider=="Google":hosts.update(("cloud.google.com","aistudio.google.com","ai.google.dev"))
     if provider=="Cohere":hosts.add("docs.cohere.com")
-    accept="text/html" if key in ("bfl","googlecloud","deepseek","xai","runway","ideogram") or key in ALIBABA_IDS else "text/markdown,text/plain,text/html"
+    accept="text/html" if key in ("bfl","googlecloud","deepseek","xai","runway","ideogram","meta","kimi") or key in ALIBABA_IDS else "text/markdown,text/plain,text/html"
     with build_opener(VendorRedirect(hosts)).open(Request(url,headers={"Accept":accept,"User-Agent":"SXF-Price-Verification/1.0"}),timeout=30) as resp:
         require(resp.headers.get_content_type() in ("text/html","text/markdown","text/plain","application/octet-stream"),"Unexpected public document type")
         raw=resp.read(8*1024*1024+1)
@@ -591,6 +623,9 @@ def fetch(key,url):
 def applicable(key,m):
     mid=m["model_id"]
     if m["provider"]!=SOURCES[key][0] or m["pricing_status"]!="official-paid" or m["lifecycle"]["status"]=="deprecated":return False
+    if key=="meta":return mid=="muse-ember-1.1"
+    if key=="kimi":return mid=="kimi-k3.1-pro"
+    if key=="minimax":return mid in ("MiniMax-M3","MiniMax-M4")
     if key in ALIBABA_IDS:return mid==key
     if key in ("cohere50","cohere51"):return mid=="parse-v5."+key[-1]
     if key in ("google","googlecloud"):return (mid=="gemini-3.8-flash-cyber")== (key=="googlecloud")

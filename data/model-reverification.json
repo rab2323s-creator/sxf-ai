@@ -10,8 +10,8 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 165,
-    "fresh": 98,
+    "total": 168,
+    "fresh": 101,
     "due": 5,
     "overdue": 62,
     "critical": 7,
@@ -3419,6 +3419,81 @@
       "source_urls": [
         "https://aistudio.google.com/docs/models/gemini-helium.md",
         "https://aistudio.google.com/docs/pricing.md"
+      ]
+    },
+    {
+      "model_id": "muse-ember-1.1",
+      "provider": "Meta",
+      "model": "Muse Ember 1.1",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-ember",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "MiniMax-M4",
+      "provider": "MiniMax",
+      "model": "MiniMax M4",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ]
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "provider": "Moonshot AI",
+      "model": "Kimi K3.1 Pro",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "https://platform.kimi.ai/docs/pricing/chat"
       ]
     },
     {
