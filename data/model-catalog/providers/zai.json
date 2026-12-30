@@ -218,6 +218,221 @@
         ],
         "display_unit": "per 1 million tokens"
       }
+    },
+    {
+      "model_id": "glm-5.3-flash",
+      "model": "GLM-5.3-Flash",
+      "family": "GLM-5",
+      "sxf_url": "/models/glm-5-3-flash/",
+      "page_template": "catalog-reference",
+      "positioning": "Cost-efficient multimodal model for visual coding and professional tasks.",
+      "notes": [
+        "Public API token rates; optional cache storage and separate tools or plan charges are outside this estimate.",
+        "Publisher weights are available for local serving; the listed rates apply only to the hosted Z.ai API."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "video",
+          "image",
+          "text",
+          "file"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "max"
+        ],
+        "default": null,
+        "always_on": true
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "capabilities": [
+        "general",
+        "coding",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "https://docs.z.ai/guides/overview/pricing.md",
+        "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+          "access": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+          "lifecycle": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "capabilities": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.15,
+                  "output": 0.5,
+                  "cached_input": 0.03
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "glm-5.3-flashx",
+      "model": "GLM-5.3-FlashX",
+      "family": "GLM-5",
+      "sxf_url": "/models/glm-5-3-flashx/",
+      "page_template": "catalog-reference",
+      "positioning": "Higher-throughput hosted variant for faster responses.",
+      "notes": [
+        "Public API token rates; optional cache storage and separate tools or plan charges are outside this estimate.",
+        "Distinct metered hosted endpoint in the same model family; does not imply separately downloadable FlashX weights."
+      ],
+      "context_window": 1000000,
+      "max_output": 128000,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "video",
+          "image",
+          "text",
+          "file"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "reasoning effort",
+        "levels": [
+          "max"
+        ],
+        "default": null,
+        "always_on": true
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "coding",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context",
+        "reasoning"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "https://docs.z.ai/guides/overview/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "pricing": "https://docs.z.ai/guides/overview/pricing.md",
+          "access": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "lifecycle": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "capabilities": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-29",
+          "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.37,
+                  "output": 1.25,
+                  "cached_input": 0.075
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }
