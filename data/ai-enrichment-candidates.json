@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "d31315d56d28134a87e7d096acc2e2f4a08f7d57a063841aecc3db53ccd8b453",
+  "snapshot_hash": "cce6fe0a4e0ff10718f8e6d43664c75e6059aad1b1a606a86f95afe1baa1b3ad",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -869,14 +869,15 @@
       "category": "Tools",
       "published": "2026-12-21T22:00:36Z",
       "priority_score": 142,
-      "evidence_hash": "b3b06565ebfc7566ca1fd9dadeabd6824fc44938d5bbc08c34078fcbd9bfaee2",
+      "evidence_hash": "4b446baf0f0b11ffadc52a3680d9b1190c463e6d7aaf3dca76b7a099d94e8246",
       "evidence": {
         "pricing_basis": {
           "currency": "USD",
           "unit": "per 1 million tokens",
           "scope": "Standard API token pricing unless a model-specific rule states otherwise",
           "source_urls": [
-            "https://platform.claude.com/docs/en/about-claude/pricing"
+            "https://platform.claude.com/docs/en/about-claude/pricing",
+            "https://platform.claude.com/docs/en/about-claude/pricing.md"
           ]
         },
         "signal": {
@@ -1207,12 +1208,123 @@
                 "event_hash": "9d88b6001bdd31860ecc8d51b9641a36cd48e1ec3a6b379e632b8c9e39279719"
               }
             ]
+          },
+          {
+            "model_id": "claude-opus-5",
+            "provider": "Anthropic",
+            "family": "Claude 5",
+            "model": "Claude Opus 5",
+            "context_window": 1000000,
+            "max_output": 128000,
+            "knowledge_cutoff": "2026-05",
+            "reasoning": {
+              "type": "adaptive thinking",
+              "levels": [
+                "supported"
+              ],
+              "default": "high"
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Earlier Opus model for complex professional workloads.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+              "https://platform.claude.com/docs/en/about-claude/pricing.md",
+              "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+            ],
+            "history": [
+              {
+                "sequence": 190,
+                "type": "model_added",
+                "model_id": "claude-opus-5",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "05d4cae6d626e6c546cd9db7a100eb917d266f03c512b9169dce5ddd559522b6",
+                "snapshot": {
+                  "provider": "Anthropic",
+                  "family": "Claude 5",
+                  "model": "Claude Opus 5",
+                  "context_window": 1000000,
+                  "max_output": 128000,
+                  "knowledge_cutoff": "2026-05",
+                  "reasoning": {
+                    "type": "adaptive thinking",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": "high"
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-29",
+                      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 5.0,
+                              "cache_write_5m": 6.25,
+                              "cache_write_1h": 10.0,
+                              "cached_input": 0.5,
+                              "output": 25.0
+                            }
+                          ]
+                        }
+                      ],
+                      "cache_min_input_tokens": 512,
+                      "cache_min_basis": "charged_prefix"
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "family": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "model": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "context_window": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "max_output": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "reasoning": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "modalities": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+                  "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+                },
+                "event_id": "evt_66b6f046d69e49daf978",
+                "event_hash": "66b6f046d69e49daf978b7183100d7cfd14cfb776382b64dc9b9d61189fde7c2"
+              }
+            ]
           }
         ],
         "source_urls": [
           "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
           "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/about-claude/pricing.md",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
           "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "https://platform.claude.com/docs/en/models/opus-5/overview.md",
           "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
           "https://platform.claude.com/docs/en/models/sonnet-5/overview",
           "https://platform.claude.com/docs/en/release-notes/overview"
@@ -1261,16 +1373,14 @@
       "category": "Tools",
       "published": "2026-12-18T18:58:43Z",
       "priority_score": 142,
-      "evidence_hash": "5d3a6dd12d6d93b672125a28730f299783d0fad84d258a96a876ac7e4238fe3e",
+      "evidence_hash": "4483b50b84798ec5acf6a1a7ccc791e67f660f72f619df965820ca7ac66125bd",
       "evidence": {
         "pricing_basis": {
           "currency": "USD",
           "unit": "per 1 million tokens",
           "scope": "Standard API token pricing unless a model-specific rule states otherwise",
           "source_urls": [
-            "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
-            "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
-            "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
+            "https://aistudio.google.com/docs/pricing.md"
           ]
         },
         "signal": {
@@ -1295,17 +1405,21 @@
         },
         "models": [
           {
-            "model_id": "gemini-nano-banana-3",
+            "model_id": "gemini-helium",
             "provider": "Google",
-            "family": "Gemini",
-            "model": "Gemini Nano Banana 3",
-            "context_window": 131072,
+            "family": "Gemini 4",
+            "model": "Gemini Helium",
+            "context_window": 1048576,
             "max_output": 65536,
             "knowledge_cutoff": null,
             "reasoning": {
               "type": "thinking",
               "levels": [
-                "supported"
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
               ],
               "default": null
             },
@@ -1313,39 +1427,45 @@
               "input": [
                 "text",
                 "image",
-                "video"
+                "video",
+                "audio",
+                "PDF"
               ],
               "output": [
-                "image",
                 "text"
               ]
             },
-            "positioning": "Image generation with separate rates for image output and text or thinking tokens.",
+            "positioning": "Multimodal model for high-volume workloads and parallel subagents.",
             "pricing_standard": null,
             "pricing_long_context": null,
-            "verified_at": "2026-12-15",
+            "verified_at": "2026-12-30",
             "official_sources": [
-              "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-              "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
+              "https://aistudio.google.com/docs/models/gemini-helium.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/caching"
             ],
             "history": [
               {
-                "sequence": 153,
+                "sequence": 192,
                 "type": "model_added",
-                "model_id": "gemini-nano-banana-3",
-                "verified_at": "2026-12-15",
-                "previous_event_hash": "4a36cec04c552dec72992e9dcacca3d738dba32128359a4207dd59c6dc344d9c",
+                "model_id": "gemini-helium",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "b987f8978fc68ac642f4faf713d451702e5bc065c2d75c218002bc8774d58bf9",
                 "snapshot": {
                   "provider": "Google",
-                  "family": "Gemini",
-                  "model": "Gemini Nano Banana 3",
-                  "context_window": 131072,
+                  "family": "Gemini 4",
+                  "model": "Gemini Helium",
+                  "context_window": 1048576,
                   "max_output": 65536,
                   "knowledge_cutoff": null,
                   "reasoning": {
                     "type": "thinking",
                     "levels": [
-                      "supported"
+                      "minimal",
+                      "low",
+                      "medium",
+                      "high",
+                      "xhigh"
                     ],
                     "default": null
                   },
@@ -1353,171 +1473,61 @@
                     "input": [
                       "text",
                       "image",
-                      "video"
-                    ],
-                    "output": [
-                      "image",
-                      "text"
-                    ]
-                  },
-                  "pricing": {}
-                },
-                "evidence": {
-                  "provider": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "family": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "model": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "context_window": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "max_output": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "reasoning": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "modalities": "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3"
-                },
-                "event_id": "evt_9312cf0aa76466490e81",
-                "event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28"
-              }
-            ]
-          },
-          {
-            "model_id": "gemini-transcribe-1",
-            "provider": "Google",
-            "family": "Gemini",
-            "model": "Gemini Transcribe 1",
-            "context_window": 1048576,
-            "max_output": 262144,
-            "knowledge_cutoff": null,
-            "reasoning": null,
-            "modalities": {
-              "input": [
-                "audio"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "positioning": "Transcription of recorded audio with separate billing for audio input and text output.",
-            "pricing_standard": null,
-            "pricing_long_context": null,
-            "verified_at": "2026-12-15",
-            "official_sources": [
-              "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-              "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
-            ],
-            "history": [
-              {
-                "sequence": 154,
-                "type": "model_added",
-                "model_id": "gemini-transcribe-1",
-                "verified_at": "2026-12-15",
-                "previous_event_hash": "9312cf0aa76466490e81fa1f65ad3511550fca02315eb6fb17019547f8d61f28",
-                "snapshot": {
-                  "provider": "Google",
-                  "family": "Gemini",
-                  "model": "Gemini Transcribe 1",
-                  "context_window": 1048576,
-                  "max_output": 262144,
-                  "knowledge_cutoff": null,
-                  "reasoning": null,
-                  "modalities": {
-                    "input": [
-                      "audio"
+                      "video",
+                      "audio",
+                      "PDF"
                     ],
                     "output": [
                       "text"
                     ]
                   },
-                  "pricing": {}
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-29",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 1.5,
+                              "output": 7.5,
+                              "cached_input": 0.075
+                            }
+                          ]
+                        }
+                      ],
+                      "cache_min_input_tokens": 4096
+                    }
+                  }
                 },
                 "evidence": {
-                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-1"
+                  "provider": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-helium.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
                 },
-                "event_id": "evt_48cdbf0cb94ee6b8582a",
-                "event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860"
-              }
-            ]
-          },
-          {
-            "model_id": "gemini-transcribe-live-1",
-            "provider": "Google",
-            "family": "Gemini",
-            "model": "Gemini Transcribe Live 1",
-            "context_window": 32768,
-            "max_output": 8192,
-            "knowledge_cutoff": null,
-            "reasoning": null,
-            "modalities": {
-              "input": [
-                "audio"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "positioning": "Streaming speech transcription billed by audio input and text output tokens.",
-            "pricing_standard": null,
-            "pricing_long_context": null,
-            "verified_at": "2026-12-15",
-            "official_sources": [
-              "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-              "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
-            ],
-            "history": [
-              {
-                "sequence": 155,
-                "type": "model_added",
-                "model_id": "gemini-transcribe-live-1",
-                "verified_at": "2026-12-15",
-                "previous_event_hash": "48cdbf0cb94ee6b8582a0c55261467d9cece7b5ba7a8475589fd793a09e14860",
-                "snapshot": {
-                  "provider": "Google",
-                  "family": "Gemini",
-                  "model": "Gemini Transcribe Live 1",
-                  "context_window": 32768,
-                  "max_output": 8192,
-                  "knowledge_cutoff": null,
-                  "reasoning": null,
-                  "modalities": {
-                    "input": [
-                      "audio"
-                    ],
-                    "output": [
-                      "text"
-                    ]
-                  },
-                  "pricing": {}
-                },
-                "evidence": {
-                  "provider": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "family": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "model": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "context_window": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "max_output": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "reasoning": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "modalities": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-                  "pricing": "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1"
-                },
-                "event_id": "evt_bb621d9756fd9c1888d3",
-                "event_hash": "bb621d9756fd9c1888d32de83ac05024af45cb41b85828050ec88de60ef9d92b"
+                "event_id": "evt_de45bccc425cf7c0cb4e",
+                "event_hash": "de45bccc425cf7c0cb4e7b9af41ffef398feeb56489984e52977e6203a0cca69"
               }
             ]
           }
         ],
         "source_urls": [
-          "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
-          "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
-          "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
-          "https://aistudio.google.com/docs/pricing#gemini-nano-banana-3",
-          "https://aistudio.google.com/docs/pricing#gemini-transcribe-1",
-          "https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1",
+          "https://aistudio.google.com/docs/caching",
+          "https://aistudio.google.com/docs/models/gemini-helium.md",
+          "https://aistudio.google.com/docs/pricing.md",
           "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
         ]
       },
