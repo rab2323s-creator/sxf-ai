@@ -721,8 +721,23 @@ def build_catalog() -> dict:
 
 
 def rendered(catalog: dict) -> str:
-    # Keep the generated public payload readable while reducing uncompressed transfer size.
-    return json.dumps(catalog, indent=1, ensure_ascii=False) + "\n"
+    # The same public payload is loaded by the calculator on first paint.
+    # Compact nested billing and evidence objects while keeping model fields
+    # and top-level sections on separate lines for useful review diffs.
+    def encode(value, depth=0):
+        if depth >= 3 or not isinstance(value, (dict, list)) or not value:
+            return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        pad = " " * (depth + 1)
+        if isinstance(value, dict):
+            parts = [json.dumps(key, ensure_ascii=False) + ":" + encode(item, depth + 1)
+                     for key, item in value.items()]
+            start, end = "{", "}"
+        else:
+            parts = [encode(item, depth + 1) for item in value]
+            start, end = "[", "]"
+        return start + "\n" + pad + (",\n" + pad).join(parts) + "\n" + " " * depth + end
+
+    return encode(catalog) + "\n"
 
 
 def main() -> int:
