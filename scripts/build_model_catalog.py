@@ -724,10 +724,10 @@ def rendered(catalog: dict) -> str:
     # The same public payload is loaded by the calculator on first paint.
     # Compact nested billing and evidence objects while keeping model fields
     # and top-level sections on separate lines for useful review diffs.
+    # Avoid indentation overhead in the public first-paint catalog payload.
     def encode(value, depth=0):
         if depth >= 3 or not isinstance(value, (dict, list)) or not value:
             return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-        pad = " " * (depth + 1)
         if isinstance(value, dict):
             parts = [json.dumps(key, ensure_ascii=False) + ":" + encode(item, depth + 1)
                      for key, item in value.items()]
@@ -735,7 +735,7 @@ def rendered(catalog: dict) -> str:
         else:
             parts = [encode(item, depth + 1) for item in value]
             start, end = "[", "]"
-        return start + "\n" + pad + (",\n" + pad).join(parts) + "\n" + " " * depth + end
+        return start + "\n" + ",\n".join(parts) + "\n" + end
 
     return encode(catalog) + "\n"
 
