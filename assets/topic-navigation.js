@@ -13,7 +13,7 @@
     if (!fromHub && !fromContext) return;
     const href = link.getAttribute("href") || "";
     if (!/^\/(?!\/)[^?#]+\/(?:[?#].*)?$/.test(href)) return;
-    if (!/^\/(?:topics|guides|research|models|signals|compare|tools|open-source)\//.test(href)) return;
+    if (!/^\/(?:topics|guides|research|models|evaluations|signals|compare|tools|open-source)\//.test(href)) return;
     const payload = {
       event: "sxf_topic_navigation",
       topic_source: fromHub ? "topics_hub" : "related_context",

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#baff48" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#baff48" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx=".28" cy=".2" r=".85">
+      <stop stop-color="#bfff59" stop-opacity=".14"/>
+      <stop offset=".76" stop-color="#618da2" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#95ffdb" stop-opacity=".12"/>
+    </radialGradient>
+    <linearGradient id="wire" x2=".8" y2="1">
+      <stop stop-color="#d8ff80"/>
+      <stop offset=".5" stop-color="#a1cf67"/>
+      <stop offset="1" stop-color="#6ce2dc"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#edffb1"/>
+      <stop offset=".25" stop-color="#c8ff4d" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#c8ff4d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle r=".9" cx="1" cy="1" fill="#99afba" opacity=".32"/>
+    </pattern>
+    <g id="point">
+      <circle r="16" fill="url(#glow)"/>
+      <circle r="3" fill="#eaffac"/>
+    </g>
+    <g id="mesh" stroke-width="1.5" stroke-dasharray=".1 4.5" stroke-linecap="round">
+      <ellipse rx="11" ry="150"/>
+      <ellipse rx="22" ry="150"/>
+      <ellipse rx="33" ry="150"/>
+      <ellipse rx="44" ry="150"/>
+      <ellipse rx="54" ry="150"/>
+      <ellipse rx="64" ry="150"/>
+      <ellipse rx="74" ry="150"/>
+      <ellipse rx="84" ry="150"/>
+      <ellipse rx="93" ry="150"/>
+      <ellipse rx="102" ry="150"/>
+      <ellipse rx="110" ry="150"/>
+      <ellipse rx="117" ry="150"/>
+      <ellipse rx="124" ry="150"/>
+      <ellipse rx="130" ry="150"/>
+      <ellipse rx="135" ry="150"/>
+      <ellipse rx="140" ry="150"/>
+      <ellipse rx="144" ry="150"/>
+      <ellipse rx="147" ry="150"/>
+      <ellipse rx="149" ry="150"/>
+    </g>
+    <g id="stars" fill="#ceffc1">
+      <circle cx="23" cy="38" r="1"/><circle cx="96" cy="118" r="1.4"/>
+      <circle cx="127" cy="11" r="1"/><circle cx="147" cy="149" r="1.4"/>
+      <circle cx="88" cy="169" r="1"/><circle cx="47" cy="101" r="1.6"/>
+      <circle cx="13" cy="106" r="1"/><circle cx="8" cy="154" r="1.2"/>
+      <circle cx="191" cy="59" r="1.5"/><circle cx="230" cy="123" r="1"/>
+    </g>
+  </defs>
+  <rect x="36" y="36" width="568" height="348" fill="url(#grid)"/>
+  <g transform="translate(320 210)">
+    <circle r="210" fill="url(#halo)"/>
+    <g stroke="#97ad86" stroke-width=".8" opacity=".52">
+      <circle r="178" stroke-dasharray="2 6"/>
+      <circle r="190" stroke-dasharray="1 19"/>
+      <ellipse rx="259" ry="87" transform="rotate(-23)"/>
+      <ellipse rx="221" ry="104" transform="rotate(32)" stroke-dasharray="4 5"/>
+      <path d="M-264 0h528M0-202v404" opacity=".36"/>
+      <path d="M0-196v11m0 370v11M-197 0h12m370 0h12"/>
+    </g>
+    <circle r="150" fill="url(#sphere)" stroke="url(#wire)" opacity=".8"/>
+    <use href="#mesh" transform="rotate(27)" stroke="url(#wire)" opacity=".68"/>
+    <use href="#mesh" transform="rotate(117)" stroke="url(#wire)" opacity=".38"/>
+    <g stroke="url(#wire)" stroke-width="1.1">
+      <path d="M-97-91Q86-180 130 14Q67 65-48 114Q-169 58-97-91L12-25 130 14M-139 19Q-20-157 75-106L12-25-48 114 87 98 130 14M-139 19 12-25 87 98M75-106Q106 68-48 114" opacity=".8"/>
+      <path d="M-239 96C-210 178 252-25 241-90M-168-101Q25-72 162 122"/>
+    </g>
+    <use href="#stars"/><use href="#stars" transform="rotate(180)"/>
+    <use href="#stars" transform="scale(-1 1)"/><use href="#stars" transform="scale(1 -1)"/>
+    <use href="#point" x="12" y="-25"/><use href="#point" x="-185" y="113"/>
+    <use href="#point" x="185" y="-105"/><use href="#point" x="-24" y="-120"/>
+    <use href="#point" x="69" y="49"/>
+    <g stroke-width="1" fill="currentColor">
+      <path stroke="#c8ff4d" d="M-163-117h40l26 26"/><use href="#point" x="-97" y="-91"/>
+      <path stroke="#82baff" d="M-207 0h49l19 19"/><circle fill="#82baff" cx="-139" cy="19" r="4"/>
+      <path stroke="#ffb571" d="M-164 117h116v-3"/><circle fill="#ffb571" cx="-48" cy="114" r="4"/>
+      <path stroke="#bd9bff" d="M163-117H86l-11 11"/><circle fill="#bd9bff" cx="75" cy="-106" r="4"/>
+      <path stroke="#59e5d1" d="M207 0h-63l-14 14"/><circle fill="#59e5d1" cx="130" cy="14" r="4"/>
+      <path stroke="#ff90b7" d="M164 117h-58L87 98"/><circle fill="#ff90b7" cx="87" cy="98" r="4"/>
+    </g>
+  </g>
+</svg>
