@@ -340,4 +340,68 @@ price per image; POST /v1/images/generations
         with self.assertRaises(ValueError):alibaba(qwen.replace("Explicit cache creation (5m)","Unknown"),models["qwen4-35b-a3b"],DAY)
         with self.assertRaises(ValueError):parse("recraft",recraft.replace("price per image","price per request"),models["recraftv4_1_flash_v2"],DAY)
 
+
+class FinalCatalogExpansion(unittest.TestCase):
+    def test_exact_source_contracts_and_changes(self):
+        archive=ROOT/"data/model-candidates/approved-2026-12-30-200-models.json"
+        models={c["proposed_record"]["model_id"]:c["proposed_record"] for c in json.loads(archive.read_text())["approved_candidates"]}
+        self.assertEqual(len(models),18)
+        def table(head,rows):
+            def row(tag,values):return "<tr>"+"".join(f"<{tag}>{v}</{tag}>" for v in values)+"</tr>"
+            return "<table>"+row("th",head)+"".join(row("td",r) for r in rows)+"</table>"
+        zai="""All prices are in USD.
+### Latest Models
+Prices per 1M tokens.
+### Text Models
+Prices per 1M tokens.
+| Model | Input | Cached Input | Cached Input Storage | Output |
+| GLM-5.2 | $1.4 | $0.26 | Limited-time Free | $4.4 |
+| GLM-5.1 | $1.4 | $0.26 | Limited-time Free | $4.4 |
+| GLM-5 | $1 | $0.2 | Limited-time Free | $3.2 |
+| GLM-4.7 | $0.6 | $0.11 | Limited-time Free | $2.2 |
+### Built-in Tools
+### Image Generation Models
+Prices per image.
+| Model | Price |
+| GLM-Image | $0.015 |
+### Agents
+"""
+        google="# Gemini Developer API pricing\n"
+        for mid,price,audio,out,cache,acache in (("gemini-3.1-flash-lite",".25",".50","1.50",".025",".05"),("gemini-3-flash-preview",".50","1","3",".05",".10"),("gemini-2.5-flash-lite",".10",".30",".40",".01",".03")):
+            fmt=lambda v:"$"+("0"+v if v.startswith(".") else v)
+            google+=f"\n## {mid} {{#{mid}}}\n`{mid}`\nStandard\n"+table(["Feature","Free Tier","Paid Tier, per 1M tokens in USD"],[("Input price","Free",fmt(price)+" (text / image / video)\n"+fmt(audio)+" (audio)"),("Output price (including thinking tokens)","Free",fmt(out)),("Context caching price","Free",fmt(cache)+" (text / image / video)\n"+fmt(acache)+" (audio)\n$1.00 / 1,000,000 tokens per hour (storage price)")])+"\n"
+        for mid,modal,v in (("genie-4","text / reference image","$17.50 (video, audio included)*"),("gemini-omni-1.2-flash","text / image / video","$12.00 (video)*")):
+            google+=f"\n## {mid} {{#{mid}}}\n`{mid}`\nStandard\n"+table(["Feature","Free Tier","Paid Tier, per 1M tokens in USD"],[("Input price","Not available",f"$1.50 ({modal})"),("Output price","Not available","$9.00 (text)\n"+v)])+"\n"
+        google+="\n## Lyria 4 {#lyria-4}\n`lyria-4`\n"+table(["Feature","Free Tier","Paid Tier, per request in USD"],[("Lyria 4 (Full Song)","Not available","$0.10 per song*")])
+        bfl="<p>FLUX 3.1 Image Price per Image FLUX 3.1 Image Fast 25% off until 31 Dec 1K $0.015 $0.01125 /img 1.5K $0.024 $0.018 /img 2K $0.04 $0.03 /img 2.5K $0.066 $0.0495 /img 3.5K $0.089 $0.06675 /img 4K $0.11 $0.0825 /img FLUX 3.1 Image Quality 25% off until 31 Dec 1K $0.03 $0.0225 /img 1.5K $0.042 $0.0315 /img 2K $0.06 $0.045 /img 2.5K $0.13 $0.0975 /img 3.5K $0.203 $0.15225 /img 4K $0.28 $0.21 /img Try now FLUX 3 Image Price per Image FLUX 3 Image 768 × 768 $0.041 /img 1K $0.048 /img 1.5K $0.07 /img 2K $0.10 /img 4K $0.607 /img FLUX 3 Image Klein 768 × 768 $0.008 /img 1K $0.009 /img 1.5K $0.011 /img 2K $0.014 /img 4K $0.036 /img Try now</p>"
+        recraft="""## Models
+price per image; POST /v1/images/generations
+| `model` | Output | Price | Prompt limit |
+| `recraftv4_1` (default) | Raster 1K | 0.035 USD | 10000 |
+| `recraftv4_1_pro` | Raster 2K | 0.21 USD | 10000 |
+## Other"""
+        runway="<p>Credits can be purchased for $0.01 per credit in the developer portal for a project. Video Generation Pricing</p>"+table(["Model","Pricing"],[("gen4.5","12 credits per second"),("gen4_turbo","5 credits per second"),("aleph2","28 credits per second (56 credit minimum per generation)")])
+        docs={"zai":zai,"google":google,"bfl":bfl,"recraft":recraft,"runway":runway}
+        for mid,model in models.items():
+            with self.subTest(model=mid):
+                key=next(k for k in docs if SOURCES[k][0]==model["provider"])
+                report={"provider":model["provider"],"source":SOURCES[key][1],"source_sha256":SHA,"observed_at":"2026-12-30T12:00:00+00:00"}
+                contracts=parse(key,docs[key],model,"2026-12-30")
+                row={"model_id":mid,"contracts":contracts}
+                match,issues=proposed(model,report,row,{"provenance":{}})
+                self.assertEqual(issues,[]);self.assertEqual(match["differences"],[])
+                if "tiered" in contracts:
+                    r=contracts["tiered"][0]["bands"][0]["rates"]
+                    r["input"]=str(float(r["input"])+1)
+                else:
+                    r=next(iter(contracts["media"].values()))
+                    r["rate"]=str(float(r["rate"])+1)
+                updated,issues=proposed(model,report,row,{"provenance":{}})
+                self.assertEqual(issues,[]);self.assertEqual(len(updated["differences"]),1)
+                self.assertEqual(updated["model"]["provenance"],model["provenance"])
+                if "tiered" in contracts:self.assertEqual(updated["model"]["pricing"]["previous_tiered"],model["pricing"]["tiered"])
+        with self.assertRaises(ValueError):parse("runway",runway.replace("56 credit minimum","55 credit minimum"),models["aleph2"],DAY)
+        with self.assertRaises(ValueError):parse("bfl",bfl.replace("4K $0.607 /img","4K missing"),models["flux-3-image"],DAY)
+        with self.assertRaises(ValueError):parse("google",google.replace("tokens per hour","tokens per day"),models["gemini-3-flash-preview"],DAY)
+
 if __name__=="__main__":unittest.main()

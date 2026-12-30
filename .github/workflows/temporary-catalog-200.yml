@@ -1,0 +1,126 @@
+name: Generate and verify 18 owner-approved models (review branch only)
+on:
+  push:
+    branches: [codex/catalog-200]
+permissions:
+  contents: write
+concurrency:
+  group: catalog-200
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.actor != 'github-actions[bot]' && github.ref == 'refs/heads/codex/catalog-200'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build canonical sources and regression-test pricing
+        run: |
+          python scripts/model_editorial_guard.py snapshot --file "$RUNNER_TEMP/model-editorial-baseline.json"
+          python scripts/build_model_catalog.py
+          python scripts/build_model_index.py
+          python scripts/build_reverification_queue.py
+          python scripts/build_pricing_api.py
+          python scripts/validate_model_identity.py
+          python scripts/validate_model_candidates.py
+          python tests/test_expanded_pricing_review.py
+          python tests/test_official_remaining_prices.py
+          python tests/test_weekly_pricing_review.py
+          python tests/test_generalized_pricing.py
+      - name: Check all 18 new models against current official sources
+        run: |
+          python - <<'PY'
+          import json, sys, os
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from verify_official_expanded_prices import observe
+          from weekly_pricing_contracts import proposed
+          archive=json.loads(Path("data/model-candidates/approved-2026-12-30-200-models.json").read_text())
+          ids={c["proposed_record"]["model_id"] for c in archive["approved_candidates"]}
+          catalog=json.loads(Path("data/model-pricing.json").read_text())
+          manifest=json.loads(Path("data/model-catalog/manifest.json").read_text())
+          models={m["model_id"]:m for m in catalog["models"] if m["model_id"] in ids}
+          assert len(models)==len(ids)==18 and len(catalog["models"])==200
+          now=datetime.now(timezone.utc).isoformat()
+          keys=("zai","google","bfl","recraft","runway")
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              reports=list(pool.map(lambda key:observe(key,{"models":list(models.values())},now),keys))
+          path=Path(os.environ["RUNNER_TEMP"])/"new-model-pricing-evidence.json"
+          path.write_text(json.dumps(reports,indent=2))
+          passed=set()
+          for report in reports:
+              for row in report["models"]:
+                  mid=row["model_id"]
+                  proposal,issues=proposed(models[mid],report,row,manifest)
+                  if proposal and not issues and not proposal["differences"]:
+                      passed.add(mid)
+                  else:
+                      print(mid,issues,proposal and proposal["differences"])
+          summary=f"Live official-source complete core billing matches: {len(passed)}/{len(ids)}.\\n"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:out.write(summary+"\\n"+", ".join(sorted(passed))+"\\n")
+          assert passed==ids, sorted(ids-passed)
+          PY
+      - name: Regenerate catalog consumers and preserve existing site design
+        run: |
+          python -c 'from pathlib import Path; import sys; sys.path.insert(0,"scripts"); from model_history import sync_model_history_file; sync_model_history_file(Path("data/model-pricing.json"),Path("data/model-history.json"))'
+          python scripts/update_news.py --render-only
+          python scripts/ensure_compare_v2.py
+          python scripts/ensure_model_evaluation_sections.py
+          python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/model-editorial-baseline.json"
+          python scripts/content_ownership.py --assert-clean
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          path=Path("index.html")
+          old=subprocess.check_output(["git","show","HEAD:index.html"]).decode()
+          new=path.read_text()
+          start,end="<!-- SXF:WHAT_CHANGED_START -->","<!-- SXF:WHAT_CHANGED_END -->"
+          assert all(p.count(start)==p.count(end)==1 for p in (old,new))
+          path.write_text(old.split(start,1)[0]+start+new.split(start,1)[1].split(end,1)[0]+end+old.split(end,1)[1])
+          PY
+          git add -- index.html data/model-pricing.json data/model-index.json data/model-reverification.json data/model-history.json api/v1/models.json models providers compare tools
+          git restore --worktree -- .
+          git clean -fd
+          python scripts/sitemap_lastmod.py --refresh
+          git add -- sitemap.xml data/sitemap-lastmod-state.json
+          python scripts/build_model_catalog.py --check
+          python scripts/build_model_index.py --check
+          python scripts/build_reverification_queue.py --check
+          python scripts/build_pricing_api.py --check
+          python scripts/validate_catalog_scale.py
+          python tests/test_model_catalog.py
+          python tests/test_model_index.py
+          python tests/test_model_reverification.py
+          python tests/test_generalized_pricing.py
+          python tests/test_pricing_regression.py
+          python tests/test_qwen_tiered_pricing.py
+          python tests/test_pricing_intelligence.py
+          node tests/test_pricing_intelligence.cjs
+          node tests/test_pricing_policy.cjs
+          python scripts/ensure_compare_v2.py --check
+          python scripts/ensure_model_evaluation_sections.py --check
+          python scripts/validate_site.py
+          git diff --cached --stat
+      - name: Commit only validated generated artifacts to review branch
+        run: |
+          git config user.name sxf-ai-bot
+          git config user.email actions@users.noreply.github.com
+          if ! git diff --cached --quiet; then
+            git commit -m "build: regenerate site for 18 source-verified models"
+            git push origin HEAD:refs/heads/codex/catalog-200
+          fi
+      - name: Upload source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-model-pricing-evidence
+          path: ${{ runner.temp }}/new-model-pricing-evidence.json
+          if-no-files-found: warn

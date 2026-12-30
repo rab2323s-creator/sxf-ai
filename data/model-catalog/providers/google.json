@@ -3739,6 +3739,709 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "model": "Gemini 3.1 Flash-Lite",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-1-flash-lite/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+      "notes": [
+        "Active API; Google's lifecycle table lists shutdown on May 7, 2027. Separate audio input/cache and storage charges."
+      ],
+      "context_window": 1048576,
+      "max_output": 65536,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking support",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "https://aistudio.google.com/docs/pricing.md",
+        "https://aistudio.google.com/docs/deprecations.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://aistudio.google.com/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.25,
+                  "output": 1.5,
+                  "cached_input": 0.025
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.5,
+            "discrete": true
+          },
+          {
+            "id": "audio_cached_input",
+            "label": "Audio Cached Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.05,
+            "discrete": true
+          },
+          {
+            "id": "cache_storage",
+            "label": "Cache Storage",
+            "unit": "token-hours",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": false
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-3-flash-preview",
+      "model": "Gemini 3 Flash Preview",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-flash-preview/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+      "notes": [
+        "No announced shutdown date in the official lifecycle table, checked 2026-12-30. Separate audio input/cache and storage charges."
+      ],
+      "context_window": 1048576,
+      "max_output": 65536,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking support",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "https://aistudio.google.com/docs/pricing.md",
+        "https://aistudio.google.com/docs/deprecations.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://aistudio.google.com/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.5,
+                  "output": 3.0,
+                  "cached_input": 0.05
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": true
+          },
+          {
+            "id": "audio_cached_input",
+            "label": "Audio Cached Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.1,
+            "discrete": true
+          },
+          {
+            "id": "cache_storage",
+            "label": "Cache Storage",
+            "unit": "token-hours",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": false
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-2.5-flash-lite",
+      "model": "Gemini 2.5 Flash-Lite",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-2-5-flash-lite/",
+      "page_template": "catalog-reference",
+      "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+      "notes": [
+        "Not deprecated; provider restricts access to users with prior Gemini 2.5 model usage. Separate audio input/cache and storage charges."
+      ],
+      "context_window": 1048576,
+      "max_output": 65536,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking support",
+        "levels": [
+          "supported"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "https://aistudio.google.com/docs/pricing.md",
+        "https://aistudio.google.com/docs/deprecations.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md"
+        }
+      },
+      "pricing": {
+        "tiered": {
+          "basis": "input_tokens_per_request",
+          "verified_at": "2026-12-30",
+          "source_url": "https://aistudio.google.com/docs/pricing.md",
+          "scopes": [
+            {
+              "scope": "Global",
+              "regions": [
+                "Global Standard API"
+              ],
+              "tiers": [
+                {
+                  "min_input_tokens": 1,
+                  "max_input_tokens": null,
+                  "input": 0.1,
+                  "output": 0.4,
+                  "cached_input": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "limited_access": true,
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "audio_input",
+            "label": "Audio Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.3,
+            "discrete": true
+          },
+          {
+            "id": "audio_cached_input",
+            "label": "Audio Cached Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.03,
+            "discrete": true
+          },
+          {
+            "id": "cache_storage",
+            "label": "Cache Storage",
+            "unit": "token-hours",
+            "quantity": 1000000,
+            "rate": 1.0,
+            "discrete": false
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "gemini-omni-1.2-flash",
+      "model": "Gemini Omni 1.2 Flash",
+      "family": "Gemini Omni",
+      "sxf_url": "/models/gemini-omni-1-2-flash/",
+      "page_template": "catalog-reference",
+      "positioning": "Native video generation and editing model with synchronized audio, up to 15 seconds per generated clip.",
+      "notes": [
+        "Separate token rates for multimodal input, text and generated video; duration equivalents vary by resolution. Omni 1.1 is a historical predecessor, not a separate active API."
+      ],
+      "context_window": 131072,
+      "max_output": 65536,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "video",
+          "audio",
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "video-generation",
+        "vision",
+        "video"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "https://aistudio.google.com/docs/pricing.md",
+        "https://aistudio.google.com/docs/deprecations.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+          "lifecycle": "https://aistudio.google.com/docs/deprecations.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-omni-flash.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "multimodal_input",
+            "label": "Multimodal Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 9.0,
+            "discrete": true
+          },
+          {
+            "id": "video_output",
+            "label": "Video Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 12.0,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "genie-4",
+      "model": "Genie 4",
+      "family": "Genie",
+      "sxf_url": "/models/genie-4/",
+      "page_template": "catalog-reference",
+      "positioning": "Interactive world generation with steerable real-time video and synchronized audio.",
+      "notes": [
+        "Paid Interactions API; stereo audio is included in video output billing. No fixed video-minute rate is inferred."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video",
+          "audio",
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "video-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "cached_input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/genie-4.md",
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/genie-4.md",
+          "context_window": "https://aistudio.google.com/docs/models/genie-4.md",
+          "max_output": "https://aistudio.google.com/docs/models/genie-4.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/genie-4.md",
+          "reasoning": "https://aistudio.google.com/docs/models/genie-4.md",
+          "modalities": "https://aistudio.google.com/docs/models/genie-4.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/genie-4.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/genie-4.md",
+          "capabilities": "https://aistudio.google.com/docs/models/genie-4.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "multimodal_input",
+            "label": "Multimodal Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 9.0,
+            "discrete": true
+          },
+          {
+            "id": "video_output",
+            "label": "Video Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 17.5,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "lyria-4",
+      "model": "Lyria 4",
+      "family": "Lyria",
+      "sxf_url": "/models/lyria-4/",
+      "page_template": "catalog-reference",
+      "positioning": "Music generation and editing from text and instrumental audio references, with full songs up to five minutes.",
+      "notes": [
+        "Per request including editing turns; blocked requests are not billed."
+      ],
+      "context_window": 1048576,
+      "max_output": 65536,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "music-generation",
+        "long-context",
+        "audio"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "requests",
+        "quantity": 1,
+        "dimensions": [
+          "request"
+        ],
+        "display_unit": "per song request"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/lyria-4.md",
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "context_window": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "max_output": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "reasoning": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "modalities": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "capabilities": "https://aistudio.google.com/docs/models/lyria-4.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "song_requests",
+            "label": "Song Requests",
+            "unit": "requests",
+            "quantity": 1,
+            "rate": 0.1,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

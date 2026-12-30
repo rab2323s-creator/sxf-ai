@@ -82,6 +82,168 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "recraftv4_1",
+      "model": "Recraft V4.1",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1/",
+      "page_template": "catalog-reference",
+      "positioning": "Raster image generation for design and visual ideation at 1K resolution.",
+      "notes": [
+        "Native model ID; raster alias is the same endpoint, not a separate model."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per generated image"
+      },
+      "official_sources": [
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "context_window": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "max_output": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "knowledge_cutoff": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "reasoning": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "modalities": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "pricing": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "access": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "lifecycle": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "capabilities": "https://www.recraft.ai/docs/api-reference/agents.md"
+        }
+      },
+      "pricing": {},
+      "aliases": [
+        "recraftv4_1_raster"
+      ],
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "dimensions": [
+          {
+            "id": "generated_images",
+            "label": "Generated Images",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.035,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "recraftv4_1_pro",
+      "model": "Recraft V4.1 Pro",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1-pro/",
+      "page_template": "catalog-reference",
+      "positioning": "Higher-resolution 2K raster image generation for design production.",
+      "notes": [
+        "Native model ID; raster alias is the same endpoint, not a separate model."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per generated image"
+      },
+      "official_sources": [
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "context_window": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "max_output": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "knowledge_cutoff": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "reasoning": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "modalities": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "pricing": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "access": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "lifecycle": "https://www.recraft.ai/docs/api-reference/agents.md",
+          "capabilities": "https://www.recraft.ai/docs/api-reference/agents.md"
+        }
+      },
+      "pricing": {},
+      "aliases": [
+        "recraftv4_1_pro_raster"
+      ],
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "dimensions": [
+          {
+            "id": "generated_images",
+            "label": "Generated Images",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.21,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

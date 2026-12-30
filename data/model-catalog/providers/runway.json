@@ -81,6 +81,170 @@
       "lifecycle": {
         "status": "current"
       }
+    },
+    {
+      "model_id": "gen4_turbo",
+      "model": "Runway Gen-4 Turbo",
+      "family": "Runway",
+      "sxf_url": "/models/gen4-turbo/",
+      "page_template": "catalog-reference",
+      "positioning": "Fast image-to-video generation.",
+      "notes": [
+        "Standard generated video rate; optional services are separate."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "video-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per generated second (see billing dimensions)"
+      },
+      "official_sources": [
+        "https://docs.dev.runwayml.com/guides/models/",
+        "https://docs.dev.runwayml.com/guides/pricing/"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.dev.runwayml.com/guides/models/",
+          "context_window": "https://docs.dev.runwayml.com/guides/models/",
+          "max_output": "https://docs.dev.runwayml.com/guides/models/",
+          "knowledge_cutoff": "https://docs.dev.runwayml.com/guides/models/",
+          "reasoning": "https://docs.dev.runwayml.com/guides/models/",
+          "modalities": "https://docs.dev.runwayml.com/guides/models/",
+          "pricing": "https://docs.dev.runwayml.com/guides/pricing/",
+          "access": "https://docs.dev.runwayml.com/guides/models/",
+          "lifecycle": "https://docs.dev.runwayml.com/guides/models/",
+          "capabilities": "https://docs.dev.runwayml.com/guides/models/"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+        "dimensions": [
+          {
+            "id": "generated_video_seconds",
+            "label": "Generated Video Seconds",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.05,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "aleph2",
+      "model": "Runway Aleph 2.0",
+      "family": "Runway",
+      "sxf_url": "/models/aleph2/",
+      "page_template": "catalog-reference",
+      "positioning": "In-context video editing with keyframe-guided control.",
+      "notes": [
+        "Minimum billed duration of two seconds per generation; professional output formats have additional fees."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "video",
+          "image",
+          "text"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "video-generation",
+        "vision",
+        "video"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "minutes",
+        "quantity": 1,
+        "dimensions": [
+          "minute"
+        ],
+        "display_unit": "per generated second (see billing dimensions)"
+      },
+      "official_sources": [
+        "https://docs.dev.runwayml.com/guides/models/",
+        "https://docs.dev.runwayml.com/guides/pricing/"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.dev.runwayml.com/guides/models/",
+          "context_window": "https://docs.dev.runwayml.com/guides/models/",
+          "max_output": "https://docs.dev.runwayml.com/guides/models/",
+          "knowledge_cutoff": "https://docs.dev.runwayml.com/guides/models/",
+          "reasoning": "https://docs.dev.runwayml.com/guides/models/",
+          "modalities": "https://docs.dev.runwayml.com/guides/models/",
+          "pricing": "https://docs.dev.runwayml.com/guides/pricing/",
+          "access": "https://docs.dev.runwayml.com/guides/models/",
+          "lifecycle": "https://docs.dev.runwayml.com/guides/models/",
+          "capabilities": "https://docs.dev.runwayml.com/guides/models/"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+        "dimensions": [
+          {
+            "id": "generated_video_seconds",
+            "label": "Generated Video Seconds",
+            "unit": "seconds",
+            "quantity": 1,
+            "rate": 0.28,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }
