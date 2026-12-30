@@ -254,4 +254,37 @@ class NewModelPricing(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse("openai", body.replace(row, row + "\n" + row), m, DAY)
 
+class ThreePopularModels(unittest.TestCase):
+    def test_exact_identity_units_and_update(self):
+        meta = '<p>Muse Ember 1.1 has no long-context rates</p><p>Muse Ember 1.1 ( <code>muse-ember-1.1</code> ) rates:</p><table><tr><th>Usage</th><th>Standard mode (per 1M tokens)</th></tr><tr><td>Cached input</td><td>$0.002</td></tr><tr><td>Input</td><td>$0.07</td></tr><tr><td>Output</td><td>$0.35</td></tr></table>'
+        kimi = '<p>1 MTok = 1,000,000 tokens. The Kimi API is pay-as-you-go.</p><script>columns:[{title:`Model`},{title:`Input`},{title:`Output`},{title:_jsx(Tooltip,{children:`Cached Input`})},{title:_jsx(Tooltip,{children:`5m writes`})},{title:_jsx(Tooltip,{children:`1h writes`})}],rows:[[_jsx(_components.a,{href:`/guide/kimi-k3-1-pro-quickstart`,children:`kimi-k3.1-pro`}),`$2.00 / MTok`,`$10.00 / MTok`,`$0.20 / MTok`,`$2.00 / MTok`,`$4.00 / MTok`],[_jsx(_components.a,{href:`/guide/kimi-k3-1-pro-quickstart`,children:`kimi-k3.1-pro-highspeed`}),`$4.00 / MTok`,`$20.00 / MTok`,`$0.20 / MTok`,`$4.00 / MTok`,`$8.00 / MTok`]]})</script>'
+        minimax = r"""## LLM
+### Official Models
+| **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
+| **MiniMax-M4** | \$0.80 | \$3.10 | \$0.05 |
+| **MiniMax-M4-Highspeed** | \$1.60 | \$6.20 | \$0.10 |
+| **MiniMax-M4** US Hosting (by partners) | \$1.20 | \$4.65 | \$0.075 |
+### Third-Party Models
+## Video"""
+        samples = [("meta", "muse-ember-1.1", meta, "$0.07", "$0.08", "muse-ember-1.1", "muse-ember-1.0"),
+                   ("kimi", "kimi-k3.1-pro", kimi, "$10.00", "$11.00", "children:`kimi-k3.1-pro`", "children:`kimi-k3`"),
+                   ("minimax", "MiniMax-M4", minimax, "$0.80", "$0.90", "**MiniMax-M4** |", "**MiniMax-M3** |")]
+        for key,mid,body,old,new,identity,wrong in samples:
+            with self.subTest(model=mid):
+                model=MODELS[mid]
+                report={"source":SOURCES[key][1],"provider":model["provider"],"source_sha256":SHA,"observed_at":"2026-12-30T12:00:00+00:00"}
+                def proposal(doc):
+                    row={"model_id":mid,"contracts":parse(key,doc,model,"2026-12-30")}
+                    return proposed(model,report,row,{"provenance":{}})
+                match,issues=proposal(body)
+                self.assertEqual(issues,[]);self.assertEqual(match["verified"],["tiered"]);self.assertEqual(match["differences"],[])
+                changed,issues=proposal(body.replace(old,new,1))
+                self.assertEqual(issues,[]);self.assertEqual(len(changed["differences"]),1)
+                self.assertEqual(changed["model"]["pricing"]["previous_tiered"],model["pricing"]["tiered"])
+                self.assertEqual(changed["model"]["provenance"],model["provenance"])
+                with self.assertRaises(ValueError):proposal(body.replace(identity,wrong,1))
+        with self.assertRaises(ValueError):parse("minimax",minimax,{**MODELS["MiniMax-M4"],"model_id":"MiniMax-M4-Highspeed"},DAY)
+        with self.assertRaises(ValueError):parse("kimi",kimi.replace("5m writes","Monthly writes"),MODELS["kimi-k3.1-pro"],DAY)
+        with self.assertRaises(ValueError):parse("meta",meta.replace("per 1M tokens","per 1K tokens"),MODELS["muse-ember-1.1"],DAY)
+
 if __name__=="__main__":unittest.main()
