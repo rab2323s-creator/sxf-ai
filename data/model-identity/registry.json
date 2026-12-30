@@ -1495,7 +1495,7 @@
       "version": null,
       "display_name": "Gemini Omni Flash 1.1",
       "predecessor": null,
-      "successor": null,
+      "successor": "gemini-omni-1.2-flash",
       "renamed_from": [],
       "lifecycle_status": "deprecated",
       "identity_sources": [
@@ -3330,6 +3330,334 @@
       "lifecycle_status": "current",
       "identity_sources": [
         "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
+      ]
+    },
+    {
+      "canonical_model_id": "glm-5.2",
+      "provider": "Z.ai",
+      "provider_native_ids": [
+        "glm-5.2"
+      ],
+      "aliases": [],
+      "family": "GLM",
+      "version": null,
+      "display_name": "GLM-5.2",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://docs.z.ai/guides/llm/glm-5.2"
+      ]
+    },
+    {
+      "canonical_model_id": "glm-5.1",
+      "provider": "Z.ai",
+      "provider_native_ids": [
+        "glm-5.1"
+      ],
+      "aliases": [],
+      "family": "GLM",
+      "version": null,
+      "display_name": "GLM-5.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://docs.z.ai/guides/llm/glm-5.1"
+      ]
+    },
+    {
+      "canonical_model_id": "glm-5",
+      "provider": "Z.ai",
+      "provider_native_ids": [
+        "glm-5"
+      ],
+      "aliases": [],
+      "family": "GLM",
+      "version": null,
+      "display_name": "GLM-5",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://docs.z.ai/guides/llm/glm-5"
+      ]
+    },
+    {
+      "canonical_model_id": "glm-4.7",
+      "provider": "Z.ai",
+      "provider_native_ids": [
+        "glm-4.7"
+      ],
+      "aliases": [],
+      "family": "GLM",
+      "version": null,
+      "display_name": "GLM-4.7",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://docs.z.ai/guides/llm/glm-4.7"
+      ]
+    },
+    {
+      "canonical_model_id": "glm-image",
+      "provider": "Z.ai",
+      "provider_native_ids": [
+        "glm-image"
+      ],
+      "aliases": [],
+      "family": "GLM Image",
+      "version": null,
+      "display_name": "GLM-Image",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.z.ai/guides/image/glm-image"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-3.1-flash-lite",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-3.1-flash-lite"
+      ],
+      "aliases": [],
+      "family": "Gemini",
+      "version": null,
+      "display_name": "Gemini 3.1 Flash-Lite",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-3-flash-preview",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-3-flash-preview"
+      ],
+      "aliases": [],
+      "family": "Gemini",
+      "version": null,
+      "display_name": "Gemini 3 Flash Preview",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "preview",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-2.5-flash-lite",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-2.5-flash-lite"
+      ],
+      "aliases": [],
+      "family": "Gemini",
+      "version": null,
+      "display_name": "Gemini 2.5 Flash-Lite",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "legacy",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gemini-omni-1.2-flash",
+      "provider": "Google",
+      "provider_native_ids": [
+        "gemini-omni-1.2-flash"
+      ],
+      "aliases": [],
+      "family": "Gemini Omni",
+      "version": null,
+      "display_name": "Gemini Omni 1.2 Flash",
+      "predecessor": "gemini-omni-1.1-flash",
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/gemini-omni-flash.md"
+      ]
+    },
+    {
+      "canonical_model_id": "genie-4",
+      "provider": "Google",
+      "provider_native_ids": [
+        "genie-4"
+      ],
+      "aliases": [],
+      "family": "Genie",
+      "version": null,
+      "display_name": "Genie 4",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/genie-4.md"
+      ]
+    },
+    {
+      "canonical_model_id": "lyria-4",
+      "provider": "Google",
+      "provider_native_ids": [
+        "lyria-4"
+      ],
+      "aliases": [],
+      "family": "Lyria",
+      "version": null,
+      "display_name": "Lyria 4",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://aistudio.google.com/docs/models/lyria-4.md"
+      ]
+    },
+    {
+      "canonical_model_id": "flux-3.1-image",
+      "provider": "Black Forest Labs",
+      "provider_native_ids": [
+        "flux-3.1-image"
+      ],
+      "aliases": [],
+      "family": "FLUX 3",
+      "version": null,
+      "display_name": "FLUX 3.1 Image",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md"
+      ]
+    },
+    {
+      "canonical_model_id": "flux-3-image",
+      "provider": "Black Forest Labs",
+      "provider_native_ids": [
+        "flux-3-image"
+      ],
+      "aliases": [],
+      "family": "FLUX 3",
+      "version": null,
+      "display_name": "FLUX 3 Image",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md"
+      ]
+    },
+    {
+      "canonical_model_id": "flux-3-image-klein",
+      "provider": "Black Forest Labs",
+      "provider_native_ids": [
+        "flux-3-image-klein"
+      ],
+      "aliases": [],
+      "family": "FLUX 3",
+      "version": null,
+      "display_name": "FLUX 3 Image Klein",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.bfl.ml/flux_3/flux3_image_klein.md"
+      ]
+    },
+    {
+      "canonical_model_id": "recraftv4_1",
+      "provider": "Recraft",
+      "provider_native_ids": [
+        "recraftv4_1"
+      ],
+      "aliases": [
+        "recraftv4_1_raster"
+      ],
+      "family": "Recraft V4.1",
+      "version": null,
+      "display_name": "Recraft V4.1",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ]
+    },
+    {
+      "canonical_model_id": "recraftv4_1_pro",
+      "provider": "Recraft",
+      "provider_native_ids": [
+        "recraftv4_1_pro"
+      ],
+      "aliases": [
+        "recraftv4_1_pro_raster"
+      ],
+      "family": "Recraft V4.1",
+      "version": null,
+      "display_name": "Recraft V4.1 Pro",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ]
+    },
+    {
+      "canonical_model_id": "gen4_turbo",
+      "provider": "Runway",
+      "provider_native_ids": [
+        "gen4_turbo"
+      ],
+      "aliases": [],
+      "family": "Runway",
+      "version": null,
+      "display_name": "Runway Gen-4 Turbo",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.dev.runwayml.com/guides/models/"
+      ]
+    },
+    {
+      "canonical_model_id": "aleph2",
+      "provider": "Runway",
+      "provider_native_ids": [
+        "aleph2"
+      ],
+      "aliases": [],
+      "family": "Runway",
+      "version": null,
+      "display_name": "Runway Aleph 2.0",
+      "predecessor": null,
+      "successor": null,
+      "renamed_from": [],
+      "lifecycle_status": "current",
+      "identity_sources": [
+        "https://docs.dev.runwayml.com/guides/models/"
       ]
     }
   ],

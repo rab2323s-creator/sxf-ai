@@ -8369,6 +8369,656 @@
         },
         "pricing": {}
       }
+    },
+    "aleph2": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_4839dff9d7e5ce11d12b",
+      "snapshot_hash": "8648d5c6702466b749b6bba97a4cc66e1ad49845a34d6ec0915498b819e02c0d",
+      "snapshot": {
+        "provider": "Runway",
+        "family": "Runway",
+        "model": "Runway Aleph 2.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "flux-3-image": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_1bd264f8f9366dc3c787",
+      "snapshot_hash": "74943040ce6c424f2f7f1f2f5356c33ed71f6eb07617393c74676721d30fcda1",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3 Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "flux-3-image-klein": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_a9acbae87ab453779567",
+      "snapshot_hash": "385149792d263b4c368f2b3b2a4c717498d61568472e5256fdc6fa31ed40d6e1",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3 Image Klein",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "flux-3.1-image": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_96e6abfd30ef5513e52e",
+      "snapshot_hash": "4d69c83d17ec31dc12a5f5dd73c89d450d9d1004945fef39dad16a7c07c179d2",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3.1 Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-2.5-flash-lite": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_8340b2a1a4419b64a0e9",
+      "snapshot_hash": "94af45a2dcb0cb19c1f7909028dee688bce7ce34f78ad1a9594d15d4a9c853ed",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 2.5 Flash-Lite",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.1,
+                    "output": 0.4,
+                    "cached_input": 0.01
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gemini-3-flash-preview": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_db10b8913c514fd7cb10",
+      "snapshot_hash": "762ccfec3892ed8f10db6957fc66e745a98c1990427cd229da4c71082c8b115e",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3 Flash Preview",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.5,
+                    "output": 3.0,
+                    "cached_input": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_cdcd7fab48b1c522ea59",
+      "snapshot_hash": "db1e7305d24a5321b5874eb3cf77428d5c6a2eb8bd72e593a8a1ed53c29636e9",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3.1 Flash-Lite",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.25,
+                    "output": 1.5,
+                    "cached_input": 0.025
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gemini-omni-1.2-flash": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_da35ca30e9f7220581a8",
+      "snapshot_hash": "d14578a5ff4330420c5a45614b1adeb4441cc63b31ae45550381b46c6df61cf6",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Omni",
+        "model": "Gemini Omni 1.2 Flash",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video",
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gen4_turbo": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_994605c5c144e734607e",
+      "snapshot_hash": "3c1d9cc3fcd302fa3f64a6e7f556143a12da959bc5e8752d232d455766691f42",
+      "snapshot": {
+        "provider": "Runway",
+        "family": "Runway",
+        "model": "Runway Gen-4 Turbo",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "image",
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "genie-4": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_0de2593c9b0b13cd6e9a",
+      "snapshot_hash": "a62d30be948ec06d2fff8a036ab20e9ff17008cd2cac560af382504adcadccd4",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Genie",
+        "model": "Genie 4",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "glm-4.7": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_57ee4644e5104f5ba597",
+      "snapshot_hash": "7a4afd13fc9d1bdc13128d5d5b93ea8c81e70a3d666111b21c8167e96fa4790b",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-4.7",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.6,
+                    "output": 2.2,
+                    "cached_input": 0.11
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "glm-5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_87b16e5472aaf15ad4b4",
+      "snapshot_hash": "03c6038853dfb251574e1fac5979ff7b6c122d18fc392ed2ebe403847a0057ff",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.0,
+                    "output": 3.2,
+                    "cached_input": 0.2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.1": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_37416ffc37213ad4d781",
+      "snapshot_hash": "204d919f5bfc362494e51905b6075f843b0d1a5ae7263cf76c3471b6e4944b98",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5.1",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.2": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_d61d90ed5199c8187f79",
+      "snapshot_hash": "6276c86becea2e98893c53d8ffd7f2bf67480b5a203116437b59fca13c733785",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "glm-image": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_a494dcc7b97c461fec15",
+      "snapshot_hash": "c6a2a7138f3992ceffb453efed4762c16f0f1cbe7dfece877a1d12bc15ba50c5",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM Image",
+        "model": "GLM-Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "lyria-4": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_fbc397aada08296fa475",
+      "snapshot_hash": "acd6441e583881d0a8adac5be6b75357e29ae9a60bfa1514f8269b695045b84d",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Lyria",
+        "model": "Lyria 4",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "recraftv4_1": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_9618bb875adaab82bfe5",
+      "snapshot_hash": "93b229799969a69e102392817e3f67f24bd63104f0fc1452ba8e5dbabd86854d",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1",
+        "aliases": [
+          "recraftv4_1_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "recraftv4_1_pro": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_ca7cbb9380393502ab69",
+      "snapshot_hash": "a66b25c1614f312710e401a326a08c1ee5b664bca1cf0c2dd527ae89ca561fbc",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1 Pro",
+        "aliases": [
+          "recraftv4_1_pro_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -21307,7 +21957,929 @@
       },
       "event_id": "evt_394c87abc09c03152133",
       "event_hash": "394c87abc09c03152133150be7983cadc39e8c8ac2e948b8fb826553d4d73e6c"
+    },
+    {
+      "sequence": 224,
+      "type": "model_added",
+      "model_id": "aleph2",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "394c87abc09c03152133150be7983cadc39e8c8ac2e948b8fb826553d4d73e6c",
+      "snapshot": {
+        "provider": "Runway",
+        "family": "Runway",
+        "model": "Runway Aleph 2.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.dev.runwayml.com/guides/models/",
+        "family": "https://docs.dev.runwayml.com/guides/models/",
+        "model": "https://docs.dev.runwayml.com/guides/models/",
+        "context_window": "https://docs.dev.runwayml.com/guides/models/",
+        "max_output": "https://docs.dev.runwayml.com/guides/models/",
+        "knowledge_cutoff": "https://docs.dev.runwayml.com/guides/models/",
+        "reasoning": "https://docs.dev.runwayml.com/guides/models/",
+        "modalities": "https://docs.dev.runwayml.com/guides/models/",
+        "pricing": "https://docs.dev.runwayml.com/guides/pricing/"
+      },
+      "event_id": "evt_4839dff9d7e5ce11d12b",
+      "event_hash": "4839dff9d7e5ce11d12b5cd784ed42b951f88d791c72f081e117441697bb771d"
+    },
+    {
+      "sequence": 225,
+      "type": "model_added",
+      "model_id": "flux-3-image",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "4839dff9d7e5ce11d12b5cd784ed42b951f88d791c72f081e117441697bb771d",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3 Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "family": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "model": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "context_window": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "max_output": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "knowledge_cutoff": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "reasoning": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "modalities": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "pricing": "https://bfl.ai/pricing?category=flux.2"
+      },
+      "event_id": "evt_1bd264f8f9366dc3c787",
+      "event_hash": "1bd264f8f9366dc3c787a145a4f04dc2ef965dd74c7f6b8a162f85bfc4f87089"
+    },
+    {
+      "sequence": 226,
+      "type": "model_added",
+      "model_id": "flux-3-image-klein",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "1bd264f8f9366dc3c787a145a4f04dc2ef965dd74c7f6b8a162f85bfc4f87089",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3 Image Klein",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "family": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "model": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "context_window": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "max_output": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "knowledge_cutoff": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "reasoning": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "modalities": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "pricing": "https://bfl.ai/pricing?category=flux.2"
+      },
+      "event_id": "evt_a9acbae87ab453779567",
+      "event_hash": "a9acbae87ab4537795675ebe7ae5b065c16f5ee412b5c846250b13e272017ea9"
+    },
+    {
+      "sequence": 227,
+      "type": "model_added",
+      "model_id": "flux-3.1-image",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "a9acbae87ab4537795675ebe7ae5b065c16f5ee412b5c846250b13e272017ea9",
+      "snapshot": {
+        "provider": "Black Forest Labs",
+        "family": "FLUX 3",
+        "model": "FLUX 3.1 Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "family": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "model": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "context_window": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "max_output": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "knowledge_cutoff": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "reasoning": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "modalities": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "pricing": "https://bfl.ai/pricing?category=flux.2"
+      },
+      "event_id": "evt_96e6abfd30ef5513e52e",
+      "event_hash": "96e6abfd30ef5513e52e4585a24de11a96de2e8e2f31a72095ffb36a2fd92c05"
+    },
+    {
+      "sequence": 228,
+      "type": "model_added",
+      "model_id": "gemini-2.5-flash-lite",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "96e6abfd30ef5513e52e4585a24de11a96de2e8e2f31a72095ffb36a2fd92c05",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 2.5 Flash-Lite",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.1,
+                    "output": 0.4,
+                    "cached_input": 0.01
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_8340b2a1a4419b64a0e9",
+      "event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e"
+    },
+    {
+      "sequence": 229,
+      "type": "model_added",
+      "model_id": "gemini-3-flash-preview",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3 Flash Preview",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.5,
+                    "output": 3.0,
+                    "cached_input": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_db10b8913c514fd7cb10",
+      "event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0"
+    },
+    {
+      "sequence": 230,
+      "type": "model_added",
+      "model_id": "gemini-3.1-flash-lite",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3.1 Flash-Lite",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.25,
+                    "output": 1.5,
+                    "cached_input": 0.025
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_cdcd7fab48b1c522ea59",
+      "event_hash": "cdcd7fab48b1c522ea593e71e62a2097e967da6569c666f20d2611adb2d9624e"
+    },
+    {
+      "sequence": 231,
+      "type": "model_added",
+      "model_id": "gemini-omni-1.2-flash",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "cdcd7fab48b1c522ea593e71e62a2097e967da6569c666f20d2611adb2d9624e",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini Omni",
+        "model": "Gemini Omni 1.2 Flash",
+        "context_window": 131072,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video",
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_da35ca30e9f7220581a8",
+      "event_hash": "da35ca30e9f7220581a825510c70a51f8317a36414e519f3f0b30dd6325fa2ad"
+    },
+    {
+      "sequence": 232,
+      "type": "model_added",
+      "model_id": "gen4_turbo",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "da35ca30e9f7220581a825510c70a51f8317a36414e519f3f0b30dd6325fa2ad",
+      "snapshot": {
+        "provider": "Runway",
+        "family": "Runway",
+        "model": "Runway Gen-4 Turbo",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "image",
+            "text"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.dev.runwayml.com/guides/models/",
+        "family": "https://docs.dev.runwayml.com/guides/models/",
+        "model": "https://docs.dev.runwayml.com/guides/models/",
+        "context_window": "https://docs.dev.runwayml.com/guides/models/",
+        "max_output": "https://docs.dev.runwayml.com/guides/models/",
+        "knowledge_cutoff": "https://docs.dev.runwayml.com/guides/models/",
+        "reasoning": "https://docs.dev.runwayml.com/guides/models/",
+        "modalities": "https://docs.dev.runwayml.com/guides/models/",
+        "pricing": "https://docs.dev.runwayml.com/guides/pricing/"
+      },
+      "event_id": "evt_994605c5c144e734607e",
+      "event_hash": "994605c5c144e734607e6c9222cb13726ab2ed27b2ff738e237c232b2cde27f0"
+    },
+    {
+      "sequence": 233,
+      "type": "model_added",
+      "model_id": "genie-4",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "994605c5c144e734607e6c9222cb13726ab2ed27b2ff738e237c232b2cde27f0",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Genie",
+        "model": "Genie 4",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/genie-4.md",
+        "family": "https://aistudio.google.com/docs/models/genie-4.md",
+        "model": "https://aistudio.google.com/docs/models/genie-4.md",
+        "context_window": "https://aistudio.google.com/docs/models/genie-4.md",
+        "max_output": "https://aistudio.google.com/docs/models/genie-4.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/genie-4.md",
+        "reasoning": "https://aistudio.google.com/docs/models/genie-4.md",
+        "modalities": "https://aistudio.google.com/docs/models/genie-4.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_0de2593c9b0b13cd6e9a",
+      "event_hash": "0de2593c9b0b13cd6e9a361ec2e86cf34db7765da0852b95e029c300eba84278"
+    },
+    {
+      "sequence": 234,
+      "type": "model_added",
+      "model_id": "glm-4.7",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "0de2593c9b0b13cd6e9a361ec2e86cf34db7765da0852b95e029c300eba84278",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-4.7",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.6,
+                    "output": 2.2,
+                    "cached_input": 0.11
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/llm/glm-4.7",
+        "family": "https://docs.z.ai/guides/llm/glm-4.7",
+        "model": "https://docs.z.ai/guides/llm/glm-4.7",
+        "context_window": "https://docs.z.ai/guides/llm/glm-4.7",
+        "max_output": "https://docs.z.ai/guides/llm/glm-4.7",
+        "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-4.7",
+        "reasoning": "https://docs.z.ai/guides/llm/glm-4.7",
+        "modalities": "https://docs.z.ai/guides/llm/glm-4.7",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_57ee4644e5104f5ba597",
+      "event_hash": "57ee4644e5104f5ba597ba47f6acbd8d4176ce13c7592c9a1c5815ff83b7d1bf"
+    },
+    {
+      "sequence": 235,
+      "type": "model_added",
+      "model_id": "glm-5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "57ee4644e5104f5ba597ba47f6acbd8d4176ce13c7592c9a1c5815ff83b7d1bf",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.0,
+                    "output": 3.2,
+                    "cached_input": 0.2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/llm/glm-5",
+        "family": "https://docs.z.ai/guides/llm/glm-5",
+        "model": "https://docs.z.ai/guides/llm/glm-5",
+        "context_window": "https://docs.z.ai/guides/llm/glm-5",
+        "max_output": "https://docs.z.ai/guides/llm/glm-5",
+        "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5",
+        "reasoning": "https://docs.z.ai/guides/llm/glm-5",
+        "modalities": "https://docs.z.ai/guides/llm/glm-5",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_87b16e5472aaf15ad4b4",
+      "event_hash": "87b16e5472aaf15ad4b4beebd97308d66e8cb2a3c851176ad762fadb01d9d69c"
+    },
+    {
+      "sequence": 236,
+      "type": "model_added",
+      "model_id": "glm-5.1",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "87b16e5472aaf15ad4b4beebd97308d66e8cb2a3c851176ad762fadb01d9d69c",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5.1",
+        "context_window": 200000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/llm/glm-5.1",
+        "family": "https://docs.z.ai/guides/llm/glm-5.1",
+        "model": "https://docs.z.ai/guides/llm/glm-5.1",
+        "context_window": "https://docs.z.ai/guides/llm/glm-5.1",
+        "max_output": "https://docs.z.ai/guides/llm/glm-5.1",
+        "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.1",
+        "reasoning": "https://docs.z.ai/guides/llm/glm-5.1",
+        "modalities": "https://docs.z.ai/guides/llm/glm-5.1",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_37416ffc37213ad4d781",
+      "event_hash": "37416ffc37213ad4d78133e91014078bb1cfe5a3e2cbfda88bc99515a304259c"
+    },
+    {
+      "sequence": 237,
+      "type": "model_added",
+      "model_id": "glm-5.2",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "37416ffc37213ad4d78133e91014078bb1cfe5a3e2cbfda88bc99515a304259c",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM",
+        "model": "GLM-5.2",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.4,
+                    "output": 4.4,
+                    "cached_input": 0.26
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/llm/glm-5.2",
+        "family": "https://docs.z.ai/guides/llm/glm-5.2",
+        "model": "https://docs.z.ai/guides/llm/glm-5.2",
+        "context_window": "https://docs.z.ai/guides/llm/glm-5.2",
+        "max_output": "https://docs.z.ai/guides/llm/glm-5.2",
+        "knowledge_cutoff": "https://docs.z.ai/guides/llm/glm-5.2",
+        "reasoning": "https://docs.z.ai/guides/llm/glm-5.2",
+        "modalities": "https://docs.z.ai/guides/llm/glm-5.2",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_d61d90ed5199c8187f79",
+      "event_hash": "d61d90ed5199c8187f7937d6e1063bbf1e548b8e78d60da3d0268a82b32c489b"
+    },
+    {
+      "sequence": 238,
+      "type": "model_added",
+      "model_id": "glm-image",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "d61d90ed5199c8187f7937d6e1063bbf1e548b8e78d60da3d0268a82b32c489b",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM Image",
+        "model": "GLM-Image",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/image/glm-image",
+        "family": "https://docs.z.ai/guides/image/glm-image",
+        "model": "https://docs.z.ai/guides/image/glm-image",
+        "context_window": "https://docs.z.ai/guides/image/glm-image",
+        "max_output": "https://docs.z.ai/guides/image/glm-image",
+        "knowledge_cutoff": "https://docs.z.ai/guides/image/glm-image",
+        "reasoning": "https://docs.z.ai/guides/image/glm-image",
+        "modalities": "https://docs.z.ai/guides/image/glm-image",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_a494dcc7b97c461fec15",
+      "event_hash": "a494dcc7b97c461fec155855e34fccfe516e93f08e463275dbd94ceafa052b32"
+    },
+    {
+      "sequence": 239,
+      "type": "model_added",
+      "model_id": "lyria-4",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "a494dcc7b97c461fec155855e34fccfe516e93f08e463275dbd94ceafa052b32",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Lyria",
+        "model": "Lyria 4",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "family": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "model": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "context_window": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "max_output": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "reasoning": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "modalities": "https://aistudio.google.com/docs/models/lyria-4.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_fbc397aada08296fa475",
+      "event_hash": "fbc397aada08296fa4751bc5a919e67de36839de66dc061474c7c5f55cc5a6fe"
+    },
+    {
+      "sequence": 240,
+      "type": "model_added",
+      "model_id": "recraftv4_1",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "fbc397aada08296fa4751bc5a919e67de36839de66dc061474c7c5f55cc5a6fe",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1",
+        "aliases": [
+          "recraftv4_1_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "family": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "model": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "aliases": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "context_window": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "max_output": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "knowledge_cutoff": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "reasoning": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "modalities": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "pricing": "https://www.recraft.ai/docs/api-reference/agents.md"
+      },
+      "event_id": "evt_9618bb875adaab82bfe5",
+      "event_hash": "9618bb875adaab82bfe59ec36b812c6cf43b6e333764e482e18b56f9ffeeb3f5"
+    },
+    {
+      "sequence": 241,
+      "type": "model_added",
+      "model_id": "recraftv4_1_pro",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "9618bb875adaab82bfe59ec36b812c6cf43b6e333764e482e18b56f9ffeeb3f5",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1 Pro",
+        "aliases": [
+          "recraftv4_1_pro_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "family": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "model": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "aliases": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "context_window": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "max_output": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "knowledge_cutoff": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "reasoning": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "modalities": "https://www.recraft.ai/docs/api-reference/agents.md",
+        "pricing": "https://www.recraft.ai/docs/api-reference/agents.md"
+      },
+      "event_id": "evt_ca7cbb9380393502ab69",
+      "event_hash": "ca7cbb9380393502ab69fb940fadc6fad94d322b66f8c1a0b8f6fee86f990bd1"
     }
   ],
-  "chain_head": "394c87abc09c03152133150be7983cadc39e8c8ac2e948b8fb826553d4d73e6c"
+  "chain_head": "ca7cbb9380393502ab69fb940fadc6fad94d322b66f8c1a0b8f6fee86f990bd1"
 }

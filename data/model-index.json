@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
   "source_verified": "2026-12-30",
-  "model_count": 182,
+  "model_count": 200,
   "provider_count": 22,
   "models": [
     {
@@ -6091,6 +6091,577 @@
       "pricing_basis": {
         "meter": "tokens",
         "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5.2",
+      "model": "GLM-5.2",
+      "provider": "Z.ai",
+      "family": "GLM",
+      "sxf_url": "/models/glm-5-2/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5.1",
+      "model": "GLM-5.1",
+      "provider": "Z.ai",
+      "family": "GLM",
+      "sxf_url": "/models/glm-5-1/",
+      "context_window": 200000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5",
+      "model": "GLM-5",
+      "provider": "Z.ai",
+      "family": "GLM",
+      "sxf_url": "/models/glm-5/",
+      "context_window": 200000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-4.7",
+      "model": "GLM-4.7",
+      "provider": "Z.ai",
+      "family": "GLM",
+      "sxf_url": "/models/glm-4-7/",
+      "context_window": 200000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-image",
+      "model": "GLM-Image",
+      "provider": "Z.ai",
+      "family": "GLM Image",
+      "sxf_url": "/models/glm-image/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "model": "Gemini 3.1 Flash-Lite",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-1-flash-lite/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-3-flash-preview",
+      "model": "Gemini 3 Flash Preview",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-flash-preview/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-2.5-flash-lite",
+      "model": "Gemini 2.5 Flash-Lite",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-2-5-flash-lite/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "tool-use",
+        "long-context",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-omni-1.2-flash",
+      "model": "Gemini Omni 1.2 Flash",
+      "provider": "Google",
+      "family": "Gemini Omni",
+      "sxf_url": "/models/gemini-omni-1-2-flash/",
+      "context_window": 131072,
+      "max_output": 65536,
+      "capabilities": [
+        "video-generation",
+        "vision",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "genie-4",
+      "model": "Genie 4",
+      "provider": "Google",
+      "family": "Genie",
+      "sxf_url": "/models/genie-4/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "video-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "lyria-4",
+      "model": "Lyria 4",
+      "provider": "Google",
+      "family": "Lyria",
+      "sxf_url": "/models/lyria-4/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "music-generation",
+        "long-context",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "requests",
+        "display_unit": "per song request"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "flux-3.1-image",
+      "model": "FLUX 3.1 Image",
+      "provider": "Black Forest Labs",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-1-image/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per image, by resolution and mode"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "flux-3-image",
+      "model": "FLUX 3 Image",
+      "provider": "Black Forest Labs",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-image/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per image, by resolution and mode"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "flux-3-image-klein",
+      "model": "FLUX 3 Image Klein",
+      "provider": "Black Forest Labs",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-image-klein/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per image, by resolution and mode"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "recraftv4_1",
+      "model": "Recraft V4.1",
+      "provider": "Recraft",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per generated image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "recraftv4_1_pro",
+      "model": "Recraft V4.1 Pro",
+      "provider": "Recraft",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1-pro/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per generated image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gen4_turbo",
+      "model": "Runway Gen-4 Turbo",
+      "provider": "Runway",
+      "family": "Runway",
+      "sxf_url": "/models/gen4-turbo/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "video-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "minutes",
+        "display_unit": "per generated second (see billing dimensions)"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "aleph2",
+      "model": "Runway Aleph 2.0",
+      "provider": "Runway",
+      "family": "Runway",
+      "sxf_url": "/models/aleph2/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "video-generation",
+        "vision",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "minutes",
+        "display_unit": "per generated second (see billing dimensions)"
       },
       "verified_at": "2026-12-30",
       "standard_rate": null

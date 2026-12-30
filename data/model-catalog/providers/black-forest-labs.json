@@ -242,6 +242,404 @@
       "lifecycle": {
         "status": "current"
       }
+    },
+    {
+      "model_id": "flux-3.1-image",
+      "model": "FLUX 3.1 Image",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-1-image/",
+      "page_template": "catalog-reference",
+      "positioning": "Image generation and multi-reference editing, with fast and quality modes at six resolution tiers.",
+      "notes": [
+        "Official USD list rates by output resolution and mode; temporary launch discount excluded.",
+        "Select the applicable resolution/mode; rates are alternatives, not additive fees."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per image, by resolution and mode"
+      },
+      "official_sources": [
+        "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+        "https://bfl.ai/pricing?category=flux.2"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "context_window": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "max_output": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "knowledge_cutoff": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "reasoning": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "modalities": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "pricing": "https://bfl.ai/pricing?category=flux.2",
+          "access": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "lifecycle": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+          "capabilities": "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://bfl.ai/pricing?category=flux.2",
+        "dimensions": [
+          {
+            "id": "fast_1k",
+            "label": "Fast 1K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.015,
+            "discrete": true
+          },
+          {
+            "id": "fast_1_5k",
+            "label": "Fast 1 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.024,
+            "discrete": true
+          },
+          {
+            "id": "fast_2k",
+            "label": "Fast 2K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.04,
+            "discrete": true
+          },
+          {
+            "id": "fast_2_5k",
+            "label": "Fast 2 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.066,
+            "discrete": true
+          },
+          {
+            "id": "fast_3_5k",
+            "label": "Fast 3 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.089,
+            "discrete": true
+          },
+          {
+            "id": "fast_4k",
+            "label": "Fast 4K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.11,
+            "discrete": true
+          },
+          {
+            "id": "quality_1k",
+            "label": "Quality 1K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.03,
+            "discrete": true
+          },
+          {
+            "id": "quality_1_5k",
+            "label": "Quality 1 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.042,
+            "discrete": true
+          },
+          {
+            "id": "quality_2k",
+            "label": "Quality 2K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.06,
+            "discrete": true
+          },
+          {
+            "id": "quality_2_5k",
+            "label": "Quality 2 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.13,
+            "discrete": true
+          },
+          {
+            "id": "quality_3_5k",
+            "label": "Quality 3 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.203,
+            "discrete": true
+          },
+          {
+            "id": "quality_4k",
+            "label": "Quality 4K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.28,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "flux-3-image",
+      "model": "FLUX 3 Image",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-image/",
+      "page_template": "catalog-reference",
+      "positioning": "Image generation and editing with reference layouts and bounding boxes.",
+      "notes": [
+        "Official USD list rates by output resolution.",
+        "Select the applicable resolution/mode; rates are alternatives, not additive fees."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per image, by resolution and mode"
+      },
+      "official_sources": [
+        "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+        "https://bfl.ai/pricing?category=flux.2"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "context_window": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "max_output": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "knowledge_cutoff": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "reasoning": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "modalities": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "pricing": "https://bfl.ai/pricing?category=flux.2",
+          "access": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "lifecycle": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+          "capabilities": "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://bfl.ai/pricing?category=flux.2",
+        "dimensions": [
+          {
+            "id": "resolution_768",
+            "label": "Resolution 768",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.041,
+            "discrete": true
+          },
+          {
+            "id": "resolution_1k",
+            "label": "Resolution 1K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.048,
+            "discrete": true
+          },
+          {
+            "id": "resolution_1_5k",
+            "label": "Resolution 1 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.07,
+            "discrete": true
+          },
+          {
+            "id": "resolution_2k",
+            "label": "Resolution 2K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.1,
+            "discrete": true
+          },
+          {
+            "id": "resolution_4k",
+            "label": "Resolution 4K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.607,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "flux-3-image-klein",
+      "model": "FLUX 3 Image Klein",
+      "family": "FLUX 3",
+      "sxf_url": "/models/flux-3-image-klein/",
+      "page_template": "catalog-reference",
+      "positioning": "Fast open-weight image generation and editing, with hosted API and local execution.",
+      "notes": [
+        "Official USD list rates by output resolution.",
+        "Select the applicable resolution/mode; rates are alternatives, not additive fees."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "images",
+        "quantity": 1,
+        "dimensions": [
+          "image"
+        ],
+        "display_unit": "per image, by resolution and mode"
+      },
+      "official_sources": [
+        "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+        "https://bfl.ai/pricing?category=flux.2"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "context_window": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "max_output": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "knowledge_cutoff": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "reasoning": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "modalities": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "pricing": "https://bfl.ai/pricing?category=flux.2",
+          "access": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "lifecycle": "https://docs.bfl.ml/flux_3/flux3_image_klein.md",
+          "capabilities": "https://docs.bfl.ml/flux_3/flux3_image_klein.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://bfl.ai/pricing?category=flux.2",
+        "dimensions": [
+          {
+            "id": "resolution_768",
+            "label": "Resolution 768",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.008,
+            "discrete": true
+          },
+          {
+            "id": "resolution_1k",
+            "label": "Resolution 1K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.009,
+            "discrete": true
+          },
+          {
+            "id": "resolution_1_5k",
+            "label": "Resolution 1 5K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.011,
+            "discrete": true
+          },
+          {
+            "id": "resolution_2k",
+            "label": "Resolution 2K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.014,
+            "discrete": true
+          },
+          {
+            "id": "resolution_4k",
+            "label": "Resolution 4K",
+            "unit": "images",
+            "quantity": 1,
+            "rate": 0.036,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

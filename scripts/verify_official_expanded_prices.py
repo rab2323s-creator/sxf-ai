@@ -262,6 +262,9 @@ def date_amount(value, day, modality=None):
 def google(body,m,day):
     mid=m["model_id"]
     unit,rows=google_cells(body,mid)
+    if mid=="lyria-4":
+        require(unit=="Paid Tier, per request in USD","Lyria billing unit")
+        return result(media=media({"song_requests":number(rows["Lyria 4 (Full Song)"],r"\$(\d+(?:\.\d+)?) per song\*?")},1,"requests"))
     if mid=="lyria-3.5":
         require(unit=="Paid Tier, per request in USD","Lyria billing unit")
         return result(standard=standard({"request":number(rows["Lyria 3.5 (Full Song)"],r"\$(\d+(?:\.\d+)?) per song")},"requests",1,"Full song"))
@@ -277,6 +280,18 @@ def google(body,m,day):
     ip=rows.get("Input price",rows.get("Text input price"))
     op=rows.get("Output price (including thinking tokens)",rows.get("Output price"))
     cp=rows.get("Context caching price")
+    if mid in ("gemini-3.1-flash-lite","gemini-3-flash-preview","gemini-2.5-flash-lite"):
+        ip=rows.get("Input price",rows.get("Input price (text, image, video)"))
+        vals={"input":date_amount(ip,day,"text / image / video"),"output":date_amount(op,day),"cached_input":date_amount(cp,day,"text / image / video")}
+        extra=media({"audio_input":date_amount(ip,day,"audio"),"audio_cached_input":date_amount(cp,day,"audio")})
+        extra["cache_storage"]=media_entry(one_amount(cp,r"(?m)^\$(\d+(?:\.\d+)?) / 1,000,000 tokens per hour \(storage price\)\s*$"),1000000,"token-hours")
+        return result(tiered=global_tier([band_rates(vals)]),media=extra)
+    if mid in ("genie-4","gemini-omni-1.2-flash"):
+        modal="text / reference image" if mid=="genie-4" else "text / image / video"
+        video="video, audio included" if mid=="genie-4" else "video"
+        i=date_amount(ip,day,modal)
+        v=one_amount(op,r"(?m)^\$(\d+(?:\.\d+)?) \("+re.escape(video)+r"\)\*?\s*$")
+        return result(media=media({"multimodal_input":i,"text_output":date_amount(op,day,"text"),"video_output":v}))
     if mid=="gemini-3.1-pro-preview":
         bands=[{},{}]
         for k,cell in (("input",ip),("output",op),("cached_input",cp)):
@@ -322,10 +337,40 @@ def specialists(key,body,m,day):
     mid=m["model_id"]
     basis=m["pricing_basis"]
     if key=="runway":
+        if mid in ("gen4_turbo","aleph2"):
+            page=Page(body);text=norm(" ".join(page.text))
+            unit=only(re.findall(r"Credits can be purchased for \$(\d+(?:\.\d+)?) per credit in the developer portal for a project\.",text),"Runway credit conversion missing")
+            require("Video Generation Pricing" in text,"Runway video pricing section missing")
+            table=only([t for t in page.tables if t and t[0]==["Model","Pricing"] and any(r and r[0]=="gen4.5" for r in t[1:])],"Runway exact table missing")
+            row=exact_row(table,mid,2)
+            if mid=="aleph2":
+                match=re.fullmatch(r"(\d+(?:\.\d+)?) credits per second \((\d+(?:\.\d+)?) credit minimum per generation\)",row[1])
+                require(match and Decimal(match[2])==Decimal(match[1])*2,"Aleph minimum billing changed")
+                rate=match[1]
+            else:rate=number(row[1],r"(\d+(?:\.\d+)?) credits per second")
+            return result(media=media({"generated_video_seconds":str(Decimal(rate)*Decimal(unit))},1,"seconds"))
         ob=runway(Page(body))[mid]
         return result(standard=standard({"minute":str(ob["amount"])},"minutes",1,"Hosted video generation"))
     if key=="bfl":
         text=norm(" ".join(Page(body).text))
+        if mid in ("flux-3.1-image","flux-3-image","flux-3-image-klein"):
+            if mid=="flux-3.1-image":
+                part=section(text,"FLUX 3.1 Image Price per Image","Try now")
+                rates={}
+                for mode in ("Fast","Quality"):
+                    pat=re.escape("FLUX 3.1 Image "+mode)+r"(?: \d+% off until \d+ [A-Za-z]+)?"
+                    for res in ("1K","1.5K","2K","2.5K","3.5K","4K"):
+                        pat+=r" "+re.escape(res)+r" \$(\d+(?:\.\d+)?)(?: \$\d+(?:\.\d+)?)? /img"
+                    matches=only(re.findall(pat,part),"Exact FLUX 3.1 list-price tiers missing")
+                    rates.update({mode.lower()+"_"+r.lower().replace(".","_"):v for r,v in zip(("1K","1.5K","2K","2.5K","3.5K","4K"),matches)})
+            else:
+                part=section(text,"FLUX 3 Image Price per Image","Try now")
+                label="FLUX 3 Image Klein" if mid.endswith("klein") else "FLUX 3 Image"
+                sizes=("768 × 768","1K","1.5K","2K","4K")
+                pat=re.escape(label)+"".join(r" "+re.escape(res)+r" \$(\d+(?:\.\d+)?) /img" for res in sizes)
+                matches=only(re.findall(pat,part),"Exact FLUX image resolution tiers missing")
+                rates={k:v for k,v in zip(("resolution_768","resolution_1k","resolution_1_5k","resolution_2k","resolution_4k"),matches)}
+            return result(media=media(rates,1,"images"))
         require("FLUX.2 Price per Megapixel" in text,"BFL per-MP heading missing")
         label={"flux-2-max":"FLUX.2 [max]","flux-2-pro":"FLUX.2 [pro]","flux-2-klein-9b":"FLUX.2 [klein] 9B"}[mid]
         row=only(re.findall(re.escape(label)+r" 1st MP \$(\d+(?:\.\d+)?) Add'l MP \$(\d+(?:\.\d+)?) Ref img \$(\d+(?:\.\d+)?)\s*/MP",text),"Exact first/additional/reference MP charges missing")
@@ -379,18 +424,29 @@ def specialists(key,body,m,day):
         return result(standard=standard({"page":str(Decimal(value)/1000)},"pages",1,"Cohere API"))
     if key=="zai":
         require("All prices are in USD." in body and "Prices per 1M tokens." in body,"Z.ai token units")
-        rows=markdown_rows(section(body,"### Latest Models","### Text Models"))
+        if mid=="glm-image":
+            part=section(body.split("> [accordion] Other Pricing",1)[0],"### Image Generation Models","### Agents")
+            require("Prices per image." in part,"Z.ai image units missing")
+            rows=markdown_rows(part)
+            require(["Model","Price"] in rows,"Z.ai image pricing header missing")
+            return result(media=media({"generated_images":number(exact_row(rows,"GLM-Image",2)[1])},1,"images"))
+        if mid in ("glm-5.2","glm-5.1","glm-5","glm-4.7"):
+            part=section(body,"### Latest Models","### Built-in Tools").split("### Text Models",1)[1]
+            require("Prices per 1M tokens." in part,"Z.ai text token units missing")
+            rows=markdown_rows(part)
+        else:rows=markdown_rows(section(body,"### Latest Models","### Text Models"))
         require(["Model","Input","Cached Input","Cached Input Storage","Output"] in rows,"Z.ai header changed")
         label = {"glm-5.3-flash": "GLM-5.3-Flash", "glm-5.3-flashx": "GLM-5.3-FlashX"}.get(mid, mid.upper())
         row=exact_row(rows,label,5)
         return result(tiered=global_tier([band_rates(tokens([row[1],row[4],row[2]],("input","output","cached_input")))]))
     if key=="recraft":
-        require(mid=="recraftv4_1_flash_v2", "Unknown Recraft billing identity")
+        require(mid in ("recraftv4_1_flash_v2","recraftv4_1","recraftv4_1_pro"), "Unknown Recraft billing identity")
         part=section(body,"## Models","## ")
         require("price per image" in part and "POST /v1/images/generations" in part,"Recraft billing scope missing")
         rows=markdown_rows(part)
         require(["`model`","Output","Price","Prompt limit"] in rows,"Recraft price table missing")
-        row=exact_row(rows,"`recraftv4_1_flash_v2` (alias `recraftv4_1_flash_v2_raster`)",4)
+        label={"recraftv4_1_flash_v2":"`recraftv4_1_flash_v2` (alias `recraftv4_1_flash_v2_raster`)","recraftv4_1":"`recraftv4_1` (default)","recraftv4_1_pro":"`recraftv4_1_pro`"}[mid]
+        row=exact_row(rows,label,4)
         return result(media=media({"generated_images":number(row[2],r"(\d+(?:\.\d+)?) USD")},1,"images"))
     if key=="meta":
         page=Page(body)
@@ -657,7 +713,7 @@ def applicable(key,m):
     mid=m["model_id"]
     if m["provider"]!=SOURCES[key][0] or m["pricing_status"]!="official-paid" or m["lifecycle"]["status"]=="deprecated":return False
     if key=="meta":return mid in ("muse-ember-1.1","muse-ember-1.0","muse-wonder-1.0","muse-spark-1.3","muse-image-2.0","muse-image-1.0")
-    if key=="recraft":return mid=="recraftv4_1_flash_v2"
+    if key=="recraft":return mid in ("recraftv4_1_flash_v2","recraftv4_1","recraftv4_1_pro")
     if key=="kimi":return mid=="kimi-k3.1-pro"
     if key=="minimax":return mid in ("MiniMax-M3","MiniMax-M4","MiniMax-M3.1-Flash")
     if key in ALIBABA_IDS:return mid==key

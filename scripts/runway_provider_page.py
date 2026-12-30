@@ -26,13 +26,13 @@ FAQ = [
     ("Is Runway AI free?", "There is a Free creative plan with 125 one-time credits for a selection of tools. It is not unlimited access to every model. API usage and its purchased developer credits are a separate product."),
     ("How much does Runway Gen-4.5 cost per second?", "At the published Runway developer rate, Gen-4.5 uses 12 credits per second and purchased API credits are $0.01 each. The base equivalent is $0.12 per second before taxes and optional output charges."),
     ("Are Runway credits the same for plans and the API?", "No. Creative subscription credit allowances and developer-project API credits are distinct billing contexts. Compare generation costs within the product and plan you will actually use."),
-    ("What models does Runway offer?", "Runway Creative and Runway Dev provide access to Runway-developed models and selected third-party models. SXF currently tracks Runway Gen-4.5 as one verified Runway-origin model in its own database; that count is not Runway's complete platform offering."),
+    ("What models does Runway offer?", "Runway Creative and Runway Dev provide access to Runway-developed models and selected third-party models. SXF's verified Runway-origin directory includes Gen-4.5, Gen-4 Turbo and Aleph 2.0; it is not Runway's complete platform offering."),
     ("Does Runway Gen-4.5 support text-to-video and image-to-video?", "Yes. Gen-4.5 accepts text instructions or a reference image plus a motion prompt to generate short video clips. Its standard creator workflow documents 2–10-second durations at 720p, with mode-specific aspect ratios."),
 ]
 
 def enrich_runway_provider(page, models):
     """Add editorial guidance without duplicating or mutating canonical records."""
-    if len(models) != 1 or models[0].get("model_id") != "gen4.5":
+    if not {"gen4.5", "gen4_turbo", "aleph2"} <= {model.get("model_id") for model in models}:
         raise ValueError("Runway lineup changed: review provider narrative and schema")
     if page.count('<link rel="canonical" href="' + CANONICAL + '"') != 1:
         raise ValueError("Runway provider canonical mismatch")
