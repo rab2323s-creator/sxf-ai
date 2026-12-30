@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
-  "source_verified": "2026-12-29",
-  "model_count": 143,
+  "source_verified": "2026-12-30",
+  "model_count": 165,
   "provider_count": 21,
   "models": [
     {
@@ -4809,6 +4809,720 @@
         "display_unit": "per search unit"
       },
       "verified_at": "2026-12-29",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.4-mini",
+      "model": "GPT-5.4 Mini",
+      "provider": "OpenAI",
+      "family": "GPT-5.4",
+      "sxf_url": "/models/gpt-5-4-mini/",
+      "context_window": 400000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.2",
+      "model": "GPT-5.2",
+      "provider": "OpenAI",
+      "family": "GPT-5.2",
+      "sxf_url": "/models/gpt-5-2/",
+      "context_window": 400000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.2-pro",
+      "model": "GPT-5.2 Pro",
+      "provider": "OpenAI",
+      "family": "GPT-5.2",
+      "sxf_url": "/models/gpt-5-2-pro/",
+      "context_window": 400000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.5",
+      "model": "GPT-5.5",
+      "provider": "OpenAI",
+      "family": "GPT-5.5",
+      "sxf_url": "/models/gpt-5-5/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.5-pro",
+      "model": "GPT-5.5 Pro",
+      "provider": "OpenAI",
+      "family": "GPT-5.5",
+      "sxf_url": "/models/gpt-5-5-pro/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.4",
+      "model": "GPT-5.4",
+      "provider": "OpenAI",
+      "family": "GPT-5.4",
+      "sxf_url": "/models/gpt-5-4/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-5.4-pro",
+      "model": "GPT-5.4 Pro",
+      "provider": "OpenAI",
+      "family": "GPT-5.4",
+      "sxf_url": "/models/gpt-5-4-pro/",
+      "context_window": 1050000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-image-2.6-sunburst",
+      "model": "GPT-Image-2.6 Sunburst",
+      "provider": "OpenAI",
+      "family": "GPT-Image",
+      "sxf_url": "/models/gpt-image-2-6-sunburst/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gpt-image-2.6-flare",
+      "model": "GPT-Image-2.6 Flare",
+      "provider": "OpenAI",
+      "family": "GPT-Image",
+      "sxf_url": "/models/gpt-image-2-6-flare/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-fable-5",
+      "model": "Claude Fable 5",
+      "provider": "Anthropic",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-fable-5/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-mythos-5",
+      "model": "Claude Mythos 5",
+      "provider": "Anthropic",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-mythos-5/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-opus-5",
+      "model": "Claude Opus 5",
+      "provider": "Anthropic",
+      "family": "Claude 5",
+      "sxf_url": "/models/claude-opus-5/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-opus-4-8",
+      "model": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-8/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-opus-4-7",
+      "model": "Claude Opus 4.7",
+      "provider": "Anthropic",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-7/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-opus-4-6",
+      "model": "Claude Opus 4.6",
+      "provider": "Anthropic",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-opus-4-6/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "claude-sonnet-4-6",
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic",
+      "family": "Claude 4",
+      "sxf_url": "/models/claude-sonnet-4-6/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-helium",
+      "model": "Gemini Helium",
+      "provider": "Google",
+      "family": "Gemini 4",
+      "sxf_url": "/models/gemini-helium/",
+      "context_window": 1048576,
+      "max_output": 65536,
+      "capabilities": [
+        "general",
+        "tool-use",
+        "vision",
+        "audio",
+        "video",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "scribe_v3",
+      "model": "ElevenLabs Scribe v3",
+      "provider": "ElevenLabs",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v3/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "minutes",
+        "display_unit": "per 60 audio minutes"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "scribe_v2_medical",
+      "model": "ElevenLabs Scribe v2 Medical",
+      "provider": "ElevenLabs",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v2-medical/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "minutes",
+        "display_unit": "per 60 audio minutes"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "scribe_v3_live",
+      "model": "ElevenLabs Scribe v3 Live",
+      "provider": "ElevenLabs",
+      "family": "Scribe",
+      "sxf_url": "/models/scribe-v3-live/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "transcription",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "minutes",
+        "display_unit": "per 60 audio minutes"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5.3-flash",
+      "model": "GLM-5.3-Flash",
+      "provider": "Z.ai",
+      "family": "GLM-5",
+      "sxf_url": "/models/glm-5-3-flash/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "glm-5.3-flashx",
+      "model": "GLM-5.3-FlashX",
+      "provider": "Z.ai",
+      "family": "GLM-5",
+      "sxf_url": "/models/glm-5-3-flashx/",
+      "context_window": 1000000,
+      "max_output": 128000,
+      "capabilities": [
+        "general",
+        "coding",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context",
+        "reasoning"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
       "standard_rate": null
     }
   ]

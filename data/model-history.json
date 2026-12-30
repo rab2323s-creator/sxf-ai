@@ -6477,6 +6477,1113 @@
         },
         "pricing": {}
       }
+    },
+    "claude-fable-5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_d4097d1e783b210533a6",
+      "snapshot_hash": "1323eb558fa2b4c763b15c44619abf96e737f23799c2f62bc6b28c2a971f892e",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Fable 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-mythos-5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_3c3e989a0b9877842b66",
+      "snapshot_hash": "7d764473759af0d434d2e2e3c4576e1df9bf9c1082535811f454fc69507033b4",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Mythos 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-opus-4-6": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_d69d1282192ddecbae89",
+      "snapshot_hash": "bb3f9938ab3655dd6c85003a21120b42ffd87c8a6b9708a53e7a61ab40a8a238",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-05",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-opus-4-7": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_ae4ee9afde919e50456f",
+      "snapshot_hash": "e16e99e2571ba3cdd46d5cfa764f0b0121d1d4c1e85011674005221c6b036d88",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.7",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 2048,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-opus-4-8": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_05d4cae6d626e6c546cd",
+      "snapshot_hash": "40ca2bd3a20c8df0a13d25e7604075d074b1010cc049289801574c602886242e",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.8",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-opus-5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_66b6f046d69e49daf978",
+      "snapshot_hash": "dfeb81dd1235f5707ceab9e3194f22b41dbd95c745fbda849410bf211913a48f",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Opus 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "claude-sonnet-4-6": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_b987f8978fc68ac642f4",
+      "snapshot_hash": "aea3cc1c29310a7288053a822c609439647077ef4a87d845d01b800cb469f0c2",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Sonnet 4.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 3.0,
+                    "cache_write_5m": 3.75,
+                    "cache_write_1h": 6.0,
+                    "cached_input": 0.3,
+                    "output": 15.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      }
+    },
+    "gemini-helium": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_de45bccc425cf7c0cb4e",
+      "snapshot_hash": "032ea9225cd8123cbcac3a1e118acb6b6e3ed7d30f097520880f9cfe216ca0f6",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini Helium",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.5,
+                    "output": 7.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      }
+    },
+    "glm-5.3-flash": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_36abb80d11bfd95f78f2",
+      "snapshot_hash": "d925144ac0ab6f369d889b7658b0a14d1ba8b2692eeddfb3d49e68eb3bda0035",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.3-Flash",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.15,
+                    "output": 0.5,
+                    "cached_input": 0.03
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "glm-5.3-flashx": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_0cf10d5f3abcf12250e5",
+      "snapshot_hash": "bdbf19af4888f7d74395025977b0b01daca71839478a90d205bce795fec2e79a",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.3-FlashX",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.37,
+                    "output": 1.25,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.2": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_90ceda93392e9f32c6cf",
+      "snapshot_hash": "f5ee94afa6f8dc37b80ed3f0867bc75b8363b4e12eac973e76a13a9584affe68",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.2",
+        "model": "GPT-5.2",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.75,
+                    "output": 14.0,
+                    "cached_input": 0.175
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.2-pro": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_f3ceb42b7a23ac11bf6d",
+      "snapshot_hash": "395f6c70c81701da47e34a9951ce6d97fc944b644a7ef1584218d0fcda530155",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.2",
+        "model": "GPT-5.2 Pro",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 21.0,
+                    "output": 168.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.4": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_4cc1d02c18239dd27aa7",
+      "snapshot_hash": "21a263401802b3f88a92d8604cb97e1169b303c7abe1efe66b3e07036c0b05a6",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 2.5,
+                    "output": 15.0,
+                    "cached_input": 0.25
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "output": 22.5,
+                    "cached_input": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.4-mini": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_7b2b483dffddba841407",
+      "snapshot_hash": "48ff8ce959d17b0259e06f1a7735cdef7a2c2f6a7a8aaba91eed28d645008ba5",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4 Mini",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.75,
+                    "output": 4.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.4-pro": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_c612489b4637dc1aa4a3",
+      "snapshot_hash": "b5c89ac1e1a4dc2dcbd8f106d98de1d6c68f672e01ed24e7d207ee1bba203c42",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4 Pro",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_00a22b1c25199f426825",
+      "snapshot_hash": "d69beb29d17f78ba57c7d681f74397f5daee803221b128d52777b7aeff64f9f1",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.5",
+        "model": "GPT-5.5",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 5.0,
+                    "output": 30.0,
+                    "cached_input": 0.5
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "output": 45.0,
+                    "cached_input": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-5.5-pro": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_5aec3e97d2bccebc416b",
+      "snapshot_hash": "7c60e7b5a77fdd62e6193136945eed32c9a5e213a3d5a1faf62e0ab54f25c1c5",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.5",
+        "model": "GPT-5.5 Pro",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gpt-image-2.6-flare": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_7e7daece75a6ad331e2e",
+      "snapshot_hash": "51eb91010c4d01d2cd20673f05098f313495030d47070137dd2bce7ea2e18991",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Image",
+        "model": "GPT-Image-2.6 Flare",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gpt-image-2.6-sunburst": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_280aebb76f4cc71d355a",
+      "snapshot_hash": "a6a31cc17f87adb0586401be8f87fdeb3a9038b93e62c2b392e1f13154d595ad",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Image",
+        "model": "GPT-Image-2.6 Sunburst",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "scribe_v2_medical": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_3389401f3fac625ad5c2",
+      "snapshot_hash": "bcbebbd74ec940b9b1ffb114507c6cbb426e73ebdc91b83be5707d7f38f934d4",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v2 Medical",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "scribe_v3": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_9497eb64196f3150223e",
+      "snapshot_hash": "6aaa098ea5edf5a5fb4200d2182ce87cd5616d4ca9158046625ddc936489f9ae",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v3",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "scribe_v3_live": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_017be81292991788b013",
+      "snapshot_hash": "4b46c4f3fe49bd92d205adf5346bee276b1d25be1ab40217657f2774950f765a",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v3 Live",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -16935,7 +18042,1444 @@
       ],
       "event_id": "evt_f7cf0aace46890f20a50",
       "event_hash": "f7cf0aace46890f20a50c589d5a69a78934ed8c719c4342bbab9140618858ef8"
+    },
+    {
+      "sequence": 185,
+      "type": "model_added",
+      "model_id": "claude-fable-5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "f7cf0aace46890f20a50c589d5a69a78934ed8c719c4342bbab9140618858ef8",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Fable 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/fable-5/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_d4097d1e783b210533a6",
+      "event_hash": "d4097d1e783b210533a64591b9c67c60bd3b8362114fdcef05b19870f10b60cf"
+    },
+    {
+      "sequence": 186,
+      "type": "model_added",
+      "model_id": "claude-mythos-5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "d4097d1e783b210533a64591b9c67c60bd3b8362114fdcef05b19870f10b60cf",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Mythos 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high",
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "cache_write_5m": 12.5,
+                    "cache_write_1h": 20.0,
+                    "cached_input": 1.0,
+                    "output": 50.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/mythos-5/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_3c3e989a0b9877842b66",
+      "event_hash": "3c3e989a0b9877842b66e2a3a217c2fd4bc4940ad0ea024b52c4e858bd2ca453"
+    },
+    {
+      "sequence": 187,
+      "type": "model_added",
+      "model_id": "claude-opus-4-6",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "3c3e989a0b9877842b66e2a3a217c2fd4bc4940ad0ea024b52c4e858bd2ca453",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-05",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_d69d1282192ddecbae89",
+      "event_hash": "d69d1282192ddecbae8962f042dca24fcecdf0061103b927f52d8f0d01e0498f"
+    },
+    {
+      "sequence": 188,
+      "type": "model_added",
+      "model_id": "claude-opus-4-7",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "d69d1282192ddecbae8962f042dca24fcecdf0061103b927f52d8f0d01e0498f",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.7",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 2048,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_ae4ee9afde919e50456f",
+      "event_hash": "ae4ee9afde919e50456f4ab32fda79cf4f884f21a601a6c47541b8dd8cb5a904"
+    },
+    {
+      "sequence": 189,
+      "type": "model_added",
+      "model_id": "claude-opus-4-8",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "ae4ee9afde919e50456f4ab32fda79cf4f884f21a601a6c47541b8dd8cb5a904",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Opus 4.8",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-01",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_05d4cae6d626e6c546cd",
+      "event_hash": "05d4cae6d626e6c546cd9db7a100eb917d266f03c512b9169dce5ddd559522b6"
+    },
+    {
+      "sequence": 190,
+      "type": "model_added",
+      "model_id": "claude-opus-5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "05d4cae6d626e6c546cd9db7a100eb917d266f03c512b9169dce5ddd559522b6",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 5",
+        "model": "Claude Opus 5",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2026-05",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "cache_write_5m": 6.25,
+                    "cache_write_1h": 10.0,
+                    "cached_input": 0.5,
+                    "output": 25.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 512,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/opus-5/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_66b6f046d69e49daf978",
+      "event_hash": "66b6f046d69e49daf978b7183100d7cfd14cfb776382b64dc9b9d61189fde7c2"
+    },
+    {
+      "sequence": 191,
+      "type": "model_added",
+      "model_id": "claude-sonnet-4-6",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "66b6f046d69e49daf978b7183100d7cfd14cfb776382b64dc9b9d61189fde7c2",
+      "snapshot": {
+        "provider": "Anthropic",
+        "family": "Claude 4",
+        "model": "Claude Sonnet 4.6",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08",
+        "reasoning": {
+          "type": "adaptive thinking",
+          "levels": [
+            "supported"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 3.0,
+                    "cache_write_5m": 3.75,
+                    "cache_write_1h": 6.0,
+                    "cached_input": 0.3,
+                    "output": 15.0
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 1024,
+            "cache_min_basis": "charged_prefix"
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "family": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "model": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "context_window": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "max_output": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "knowledge_cutoff": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "reasoning": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "modalities": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md",
+        "pricing": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      },
+      "event_id": "evt_b987f8978fc68ac642f4",
+      "event_hash": "b987f8978fc68ac642f4faf713d451702e5bc065c2d75c218002bc8774d58bf9"
+    },
+    {
+      "sequence": 192,
+      "type": "model_added",
+      "model_id": "gemini-helium",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "b987f8978fc68ac642f4faf713d451702e5bc065c2d75c218002bc8774d58bf9",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini 4",
+        "model": "Gemini Helium",
+        "context_window": 1048576,
+        "max_output": 65536,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "PDF"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://aistudio.google.com/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.5,
+                    "output": 7.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ],
+            "cache_min_input_tokens": 4096
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-helium.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_de45bccc425cf7c0cb4e",
+      "event_hash": "de45bccc425cf7c0cb4e7b9af41ffef398feeb56489984e52977e6203a0cca69"
+    },
+    {
+      "sequence": 193,
+      "type": "model_added",
+      "model_id": "glm-5.3-flash",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "de45bccc425cf7c0cb4e7b9af41ffef398feeb56489984e52977e6203a0cca69",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.3-Flash",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.15,
+                    "output": 0.5,
+                    "cached_input": 0.03
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "family": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "model": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_36abb80d11bfd95f78f2",
+      "event_hash": "36abb80d11bfd95f78f2b98b17947395d593b1340ca728915aa299739f2dee41"
+    },
+    {
+      "sequence": 194,
+      "type": "model_added",
+      "model_id": "glm-5.3-flashx",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "36abb80d11bfd95f78f2b98b17947395d593b1340ca728915aa299739f2dee41",
+      "snapshot": {
+        "provider": "Z.ai",
+        "family": "GLM-5",
+        "model": "GLM-5.3-FlashX",
+        "context_window": 1000000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "max"
+          ],
+          "default": null,
+          "always_on": true
+        },
+        "modalities": {
+          "input": [
+            "video",
+            "image",
+            "text",
+            "file"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://docs.z.ai/guides/overview/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.37,
+                    "output": 1.25,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "family": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "model": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "context_window": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "max_output": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "knowledge_cutoff": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "reasoning": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "modalities": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "pricing": "https://docs.z.ai/guides/overview/pricing.md"
+      },
+      "event_id": "evt_0cf10d5f3abcf12250e5",
+      "event_hash": "0cf10d5f3abcf12250e541a584338d73bfc797257462beb5dde75904935ffd7b"
+    },
+    {
+      "sequence": 195,
+      "type": "model_added",
+      "model_id": "gpt-5.2",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "0cf10d5f3abcf12250e541a584338d73bfc797257462beb5dde75904935ffd7b",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.2",
+        "model": "GPT-5.2",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 1.75,
+                    "output": 14.0,
+                    "cached_input": 0.175
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.2.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_90ceda93392e9f32c6cf",
+      "event_hash": "90ceda93392e9f32c6cf08bb6821c845290c5b64f61af30e63d248567123562a"
+    },
+    {
+      "sequence": 196,
+      "type": "model_added",
+      "model_id": "gpt-5.2-pro",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "90ceda93392e9f32c6cf08bb6821c845290c5b64f61af30e63d248567123562a",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.2",
+        "model": "GPT-5.2 Pro",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 21.0,
+                    "output": 168.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_f3ceb42b7a23ac11bf6d",
+      "event_hash": "f3ceb42b7a23ac11bf6dcfe9eb598032d360f7c550bcc3f736cdd782fa91611d"
+    },
+    {
+      "sequence": 197,
+      "type": "model_added",
+      "model_id": "gpt-5.4",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "f3ceb42b7a23ac11bf6dcfe9eb598032d360f7c550bcc3f736cdd782fa91611d",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 2.5,
+                    "output": 15.0,
+                    "cached_input": 0.25
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 5.0,
+                    "output": 22.5,
+                    "cached_input": 0.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_4cc1d02c18239dd27aa7",
+      "event_hash": "4cc1d02c18239dd27aa767d5518598a69a7a693022d31957cf0a8caa04d3a43c"
+    },
+    {
+      "sequence": 198,
+      "type": "model_added",
+      "model_id": "gpt-5.4-mini",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "4cc1d02c18239dd27aa767d5518598a69a7a693022d31957cf0a8caa04d3a43c",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4 Mini",
+        "context_window": 400000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "none"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.75,
+                    "output": 4.5,
+                    "cached_input": 0.075
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_7b2b483dffddba841407",
+      "event_hash": "7b2b483dffddba841407f0e2167516c610c23fac5ed2d51ca2af303ced704bfa"
+    },
+    {
+      "sequence": 199,
+      "type": "model_added",
+      "model_id": "gpt-5.4-pro",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "7b2b483dffddba841407f0e2167516c610c23fac5ed2d51ca2af303ced704bfa",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.4",
+        "model": "GPT-5.4 Pro",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-08-31",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.4-pro.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_c612489b4637dc1aa4a3",
+      "event_hash": "c612489b4637dc1aa4a35919b431669731558dcd482b1566bf1efa74ee248509"
+    },
+    {
+      "sequence": 200,
+      "type": "model_added",
+      "model_id": "gpt-5.5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "c612489b4637dc1aa4a35919b431669731558dcd482b1566bf1efa74ee248509",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.5",
+        "model": "GPT-5.5",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 5.0,
+                    "output": 30.0,
+                    "cached_input": 0.5
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 10.0,
+                    "output": 45.0,
+                    "cached_input": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.5.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_00a22b1c25199f426825",
+      "event_hash": "00a22b1c25199f426825064ed2cdc6dfe1fab1071c1c544a8b355d284c9fb277"
+    },
+    {
+      "sequence": 201,
+      "type": "model_added",
+      "model_id": "gpt-5.5-pro",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "00a22b1c25199f426825064ed2cdc6dfe1fab1071c1c544a8b355d284c9fb277",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-5.5",
+        "model": "GPT-5.5 Pro",
+        "context_window": 1050000,
+        "max_output": 128000,
+        "knowledge_cutoff": "2025-12-01",
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-29",
+            "source_url": "https://developers.openai.com/api/docs/pricing.md",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 272000,
+                    "input": 30.0,
+                    "output": 180.0
+                  },
+                  {
+                    "min_input_tokens": 272001,
+                    "max_input_tokens": null,
+                    "input": 60.0,
+                    "output": 270.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-5.5-pro.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_5aec3e97d2bccebc416b",
+      "event_hash": "5aec3e97d2bccebc416b5a2eada57868d2ed3ab2f93b6e2438901fb5ba5f0457"
+    },
+    {
+      "sequence": 202,
+      "type": "model_added",
+      "model_id": "gpt-image-2.6-flare",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "5aec3e97d2bccebc416b5a2eada57868d2ed3ab2f93b6e2438901fb5ba5f0457",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Image",
+        "model": "GPT-Image-2.6 Flare",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_7e7daece75a6ad331e2e",
+      "event_hash": "7e7daece75a6ad331e2e336e2be25c3cfe5e8fae51f9f6d9acaf3563d5c0c5ab"
+    },
+    {
+      "sequence": 203,
+      "type": "model_added",
+      "model_id": "gpt-image-2.6-sunburst",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "7e7daece75a6ad331e2e336e2be25c3cfe5e8fae51f9f6d9acaf3563d5c0c5ab",
+      "snapshot": {
+        "provider": "OpenAI",
+        "family": "GPT-Image",
+        "model": "GPT-Image-2.6 Sunburst",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "family": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "model": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "context_window": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "max_output": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "knowledge_cutoff": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "reasoning": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "modalities": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.md",
+        "pricing": "https://developers.openai.com/api/docs/pricing.md"
+      },
+      "event_id": "evt_280aebb76f4cc71d355a",
+      "event_hash": "280aebb76f4cc71d355a072ca7051ea166a80f2d160542780cb57bd414be5d5c"
+    },
+    {
+      "sequence": 204,
+      "type": "model_added",
+      "model_id": "scribe_v2_medical",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "280aebb76f4cc71d355a072ca7051ea166a80f2d160542780cb57bd414be5d5c",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v2 Medical",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_3389401f3fac625ad5c2",
+      "event_hash": "3389401f3fac625ad5c2e93e6a85e9dae8ae2af08a65efbd0c072af54055d6d3"
+    },
+    {
+      "sequence": 205,
+      "type": "model_added",
+      "model_id": "scribe_v3",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "3389401f3fac625ad5c2e93e6a85e9dae8ae2af08a65efbd0c072af54055d6d3",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v3",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_9497eb64196f3150223e",
+      "event_hash": "9497eb64196f3150223ec5b1acab2e39dc3391ec78f0045118a2ce24dae8748f"
+    },
+    {
+      "sequence": 206,
+      "type": "model_added",
+      "model_id": "scribe_v3_live",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "9497eb64196f3150223ec5b1acab2e39dc3391ec78f0045118a2ce24dae8748f",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "model": "ElevenLabs Scribe v3 Live",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_017be81292991788b013",
+      "event_hash": "017be81292991788b01307a4b71f8f7fed718e61c566fbcdb9238f84c2533f04"
     }
   ],
-  "chain_head": "f7cf0aace46890f20a50c589d5a69a78934ed8c719c4342bbab9140618858ef8"
+  "chain_head": "017be81292991788b01307a4b71f8f7fed718e61c566fbcdb9238f84c2533f04"
 }
