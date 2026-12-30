@@ -156,4 +156,6 @@ if __name__ == "__main__":
         test_historical_indexing_snapshot()
         from test_gemini_hack_editorial import test_gemini_hack_editorial
         test_gemini_hack_editorial()
+        from test_meta_wang_editorial import test_meta_wang_editorial
+        test_meta_wang_editorial()
     print("PASS: human-only signal indexability, sitemap and orphan noindex policies")
