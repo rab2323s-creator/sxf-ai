@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
   "source_verified": "2026-12-30",
-  "model_count": 165,
+  "model_count": 168,
   "provider_count": 21,
   "models": [
     {
@@ -5518,6 +5518,115 @@
       "pricing_status": "official-paid",
       "calculator_eligible": false,
       "calculator_selectable": true,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-ember-1.1",
+      "model": "Muse Ember 1.1",
+      "provider": "Meta",
+      "family": "Muse Ember",
+      "sxf_url": "/models/muse-ember-1-1/",
+      "context_window": 1048576,
+      "max_output": 524288,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context",
+        "audio"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "model": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "family": "Kimi K3.1",
+      "sxf_url": "/models/kimi-k3-1-pro/",
+      "context_window": 1048576,
+      "max_output": null,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "MiniMax-M4",
+      "model": "MiniMax M4",
+      "provider": "MiniMax",
+      "family": "MiniMax M4",
+      "sxf_url": "/models/minimax-m4/",
+      "context_window": 1000000,
+      "max_output": 256000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
       "pricing_basis": {
         "meter": "tokens",
         "display_unit": "per 1 million tokens"

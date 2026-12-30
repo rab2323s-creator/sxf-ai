@@ -7584,6 +7584,175 @@
         },
         "pricing": {}
       }
+    },
+    "MiniMax-M4": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_a500270831e485fc691e",
+      "snapshot_hash": "9758081a5f6483cfad05cd63f48d9ad90a71fa659db2ea0f18b9369e16b7c8bc",
+      "snapshot": {
+        "provider": "MiniMax",
+        "family": "MiniMax M4",
+        "model": "MiniMax M4",
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "adaptive thinking effort",
+          "levels": [
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.8,
+                    "output": 3.1,
+                    "cached_input": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kimi-k3.1-pro": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_b279a86c3b92e61003cb",
+      "snapshot_hash": "0f525b631d30da82f6b6a47cc52964142cf9a6c35e46f92eb9e680e64327331c",
+      "snapshot": {
+        "provider": "Moonshot AI",
+        "family": "Kimi K3.1",
+        "model": "Kimi K3.1 Pro",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 2,
+                    "output": 10,
+                    "cached_input": 0.2,
+                    "cache_write_5m": 2,
+                    "cache_write_1h": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "muse-ember-1.1": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_b35c63bbd0ae32ba8d62",
+      "snapshot_hash": "04cd12d9c0896365bfa887be00c31532fb2ca4a409c56946cd0208aa1b99b245",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Ember",
+        "model": "Muse Ember 1.1",
+        "context_window": 1048576,
+        "max_output": 524288,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.07,
+                    "output": 0.35,
+                    "cached_input": 0.002
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "events": [
@@ -19479,7 +19648,221 @@
       },
       "event_id": "evt_017be81292991788b013",
       "event_hash": "017be81292991788b01307a4b71f8f7fed718e61c566fbcdb9238f84c2533f04"
+    },
+    {
+      "sequence": 207,
+      "type": "model_added",
+      "model_id": "MiniMax-M4",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "017be81292991788b01307a4b71f8f7fed718e61c566fbcdb9238f84c2533f04",
+      "snapshot": {
+        "provider": "MiniMax",
+        "family": "MiniMax M4",
+        "model": "MiniMax M4",
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "adaptive thinking effort",
+          "levels": [
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.8,
+                    "output": 3.1,
+                    "cached_input": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "family": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "model": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "context_window": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "max_output": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "knowledge_cutoff": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "reasoning": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "modalities": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "pricing": "https://platform.minimax.io/docs/pricing/overview"
+      },
+      "event_id": "evt_a500270831e485fc691e",
+      "event_hash": "a500270831e485fc691eeb8ab1757a0148f6bf9faf1bc412ebbbfa368cd48f48"
+    },
+    {
+      "sequence": 208,
+      "type": "model_added",
+      "model_id": "kimi-k3.1-pro",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "a500270831e485fc691eeb8ab1757a0148f6bf9faf1bc412ebbbfa368cd48f48",
+      "snapshot": {
+        "provider": "Moonshot AI",
+        "family": "Kimi K3.1",
+        "model": "Kimi K3.1 Pro",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 2,
+                    "output": 10,
+                    "cached_input": 0.2,
+                    "cache_write_5m": 2,
+                    "cache_write_1h": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "family": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "model": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "context_window": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "max_output": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "knowledge_cutoff": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "reasoning": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+        "modalities": "https://platform.kimi.ai/docs/get-your-api-key",
+        "pricing": "https://platform.kimi.ai/docs/pricing/chat"
+      },
+      "event_id": "evt_b279a86c3b92e61003cb",
+      "event_hash": "b279a86c3b92e61003cb54953a585488fa18ac47b5966d4d3713b2e117be602e"
+    },
+    {
+      "sequence": 209,
+      "type": "model_added",
+      "model_id": "muse-ember-1.1",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "b279a86c3b92e61003cb54953a585488fa18ac47b5966d4d3713b2e117be602e",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Ember",
+        "model": "Muse Ember 1.1",
+        "context_window": 1048576,
+        "max_output": 524288,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.07,
+                    "output": 0.35,
+                    "cached_input": 0.002
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-ember",
+        "family": "https://dev.meta.ai/docs/muse-ember",
+        "model": "https://dev.meta.ai/docs/muse-ember",
+        "context_window": "https://dev.meta.ai/docs/muse-ember",
+        "max_output": "https://dev.meta.ai/docs/muse-ember",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-ember",
+        "reasoning": "https://dev.meta.ai/docs/muse-ember",
+        "modalities": "https://dev.meta.ai/docs/muse-ember",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_b35c63bbd0ae32ba8d62",
+      "event_hash": "b35c63bbd0ae32ba8d62676a9b3b817cc27688dde3df8a4fdbd0d7f3f60fe75e"
     }
   ],
-  "chain_head": "017be81292991788b01307a4b71f8f7fed718e61c566fbcdb9238f84c2533f04"
+  "chain_head": "b35c63bbd0ae32ba8d62676a9b3b817cc27688dde3df8a4fdbd0d7f3f60fe75e"
 }
