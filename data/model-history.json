@@ -7753,6 +7753,622 @@
           }
         }
       }
+    },
+    "MiniMax-M3.1-Flash": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_6f12dc1fe70f4bc9a6df",
+      "snapshot_hash": "4f3f3a25f7f8244aa8bb81e449e6a37840224d7dfb6bbd3184a617c04c56f8d7",
+      "snapshot": {
+        "provider": "MiniMax",
+        "family": "MiniMax M3.1",
+        "model": "MiniMax M3.1 Flash",
+        "context_window": 1000000,
+        "max_output": 512000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "adaptive thinking effort",
+          "levels": [
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cached_input": 0.015
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "eleven_flash_v2_5": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_07d57867154925ddccd8",
+      "snapshot_hash": "a4409e909a2493e79d9bd41ef7911edbebbda4a9ca3c224c667f5224486ccef9",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven Flash v2.5",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "eleven_multilingual_v2": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_e182f2c321b306eaba99",
+      "snapshot_hash": "a182d6e3d1fce80d1220888018757841c2016d3ff9e5bd7f201414eff928e1ad",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven Multilingual v2",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "eleven_v3": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_633e5df36e4e646c606f",
+      "snapshot_hash": "6e94b46746b1f9e875ff5e7fe2c56e32233b8d76c2e7515dd79284b497de4939",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven v3",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "gemini-3.1-flash-lite-image": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_1fa6159ccb1322baf59f",
+      "snapshot_hash": "a427888cbdac32a7f5fa4e04ae44d2182252044e3f55a9a23bdf94a1357099ff",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
+        "context_window": 65536,
+        "max_output": 4096,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "minimal",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "mistral-5-flash": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_3c5dbed0cec3eb67cccd",
+      "snapshot_hash": "e4d252f623b1dd67285d5ba8214b20ecb3709906eeba692269af024e3c811694",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Mistral 5",
+        "model": "Mistral 5 Flash",
+        "aliases": [
+          "mistral-5-0-flash"
+        ],
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.mistral.ai/inference/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.21,
+                    "cached_input": 0.025,
+                    "output": 0.6
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mistral-5-nano": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_bcb7c9e2f4c94587af43",
+      "snapshot_hash": "1f6bb45dc291d6899efa2b2ceb5a784b43c2a0488880dbebd59cb3b495436db2",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Mistral 5",
+        "model": "Mistral 5 Nano",
+        "aliases": [
+          "mistral-5-0-nano"
+        ],
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.mistral.ai/inference/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.105,
+                    "cached_input": 0.0125,
+                    "output": 0.3
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "muse-ember-1.0": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_f110166f14841c2a39ca",
+      "snapshot_hash": "9dc3df2f91feb712f1b8a0161322c528be97aa3ad1efc16aa815133538db5f2d",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Ember",
+        "model": "Muse Ember 1.0",
+        "context_window": 1048576,
+        "max_output": 524288,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 200000,
+                    "cached_input": 0.004,
+                    "input": 0.1,
+                    "output": 0.5
+                  },
+                  {
+                    "min_input_tokens": 200001,
+                    "max_input_tokens": null,
+                    "cached_input": 0.012,
+                    "input": 0.3,
+                    "output": 1.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "muse-image-1.0": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_d0b90aed0474b2e926a2",
+      "snapshot_hash": "ec81ad488124c8f7875c8c8f742518618f78f5690e07845abd57005f296d4e31",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Image",
+        "model": "Muse Image 1.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "muse-image-2.0": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_4a5b6d7653ff73235e4b",
+      "snapshot_hash": "7bbf3719b389071ff10842c9d36fca0632818acc3e87f8141ec7b904278d22b3",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Image",
+        "model": "Muse Image 2.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
+    },
+    "muse-spark-1.3": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_ebf433964f3664c8d535",
+      "snapshot_hash": "48f3b5c346239a3587d919bfed46a67cdbf9ed5162a674a1b9b5f116a09b7d54",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Spark",
+        "model": "Muse Spark 1.3",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "high",
+            "max"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "cached_input": 0.15,
+                    "input": 1.25,
+                    "output": 4.25
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "muse-wonder-1.0": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_e7b3196498294e4d9414",
+      "snapshot_hash": "07972f7c4e80f7e326eda24d0af18cd4dc3329085565ff554b870bdc48023f3f",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Wonder",
+        "model": "Muse Wonder 1.0",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "cached_input": 0.2,
+                    "input": 4.0,
+                    "output": 20.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "qwen4-35b-a3b": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_9a499de9fd19b9c12942",
+      "snapshot_hash": "10cfba8a993d04724857bb5f400ab45f84d95a25d99722240876e73d5b26f610",
+      "snapshot": {
+        "provider": "Alibaba Cloud",
+        "family": "Qwen4",
+        "model": "Qwen4 35B A3B",
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking mode",
+          "levels": [
+            "enabled",
+            "disabled"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+            "scopes": [
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.06,
+                    "output": 0.36,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.075,
+                    "cache_write_1h": 0.12
+                  }
+                ]
+              },
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.057,
+                    "output": 0.339,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.071,
+                    "cache_write_1h": 0.113
+                  }
+                ]
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)",
+                  "Japan (Tokyo)",
+                  "Hong Kong (China)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.057,
+                    "output": 0.339,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.071,
+                    "cache_write_1h": 0.113
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "recraftv4_1_flash_v2": {
+      "last_event_verified_at": "2026-12-30",
+      "last_event_id": "evt_394c87abc09c03152133",
+      "snapshot_hash": "662e764fd37531381d25c8b550fd967425a6df726b1ae3a2ad9a2d5892aee03d",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1 Flash V2",
+        "aliases": [
+          "recraftv4_1_flash_v2_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      }
     }
   },
   "events": [
@@ -19862,7 +20478,836 @@
       },
       "event_id": "evt_b35c63bbd0ae32ba8d62",
       "event_hash": "b35c63bbd0ae32ba8d62676a9b3b817cc27688dde3df8a4fdbd0d7f3f60fe75e"
+    },
+    {
+      "sequence": 210,
+      "type": "model_added",
+      "model_id": "MiniMax-M3.1-Flash",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "b35c63bbd0ae32ba8d62676a9b3b817cc27688dde3df8a4fdbd0d7f3f60fe75e",
+      "snapshot": {
+        "provider": "MiniMax",
+        "family": "MiniMax M3.1",
+        "model": "MiniMax M3.1 Flash",
+        "context_window": 1000000,
+        "max_output": 512000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "adaptive thinking effort",
+          "levels": [
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://platform.minimax.io/docs/pricing/overview",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cached_input": 0.015
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "family": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "model": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "context_window": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "max_output": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "knowledge_cutoff": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "reasoning": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "modalities": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "pricing": "https://platform.minimax.io/docs/pricing/overview"
+      },
+      "event_id": "evt_6f12dc1fe70f4bc9a6df",
+      "event_hash": "6f12dc1fe70f4bc9a6df440c80c9e39d7ae6d2c1022aa256562494dcce6acbe0"
+    },
+    {
+      "sequence": 211,
+      "type": "model_added",
+      "model_id": "eleven_flash_v2_5",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "6f12dc1fe70f4bc9a6df440c80c9e39d7ae6d2c1022aa256562494dcce6acbe0",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven Flash v2.5",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_07d57867154925ddccd8",
+      "event_hash": "07d57867154925ddccd816eb9ac6bd9d001f1a1551706ac4839cee480687b338"
+    },
+    {
+      "sequence": 212,
+      "type": "model_added",
+      "model_id": "eleven_multilingual_v2",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "07d57867154925ddccd816eb9ac6bd9d001f1a1551706ac4839cee480687b338",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven Multilingual v2",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_e182f2c321b306eaba99",
+      "event_hash": "e182f2c321b306eaba9954b59e51483b1c093c152f14e7cc352e85ee4f335c37"
+    },
+    {
+      "sequence": 213,
+      "type": "model_added",
+      "model_id": "eleven_v3",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "e182f2c321b306eaba9954b59e51483b1c093c152f14e7cc352e85ee4f335c37",
+      "snapshot": {
+        "provider": "ElevenLabs",
+        "family": "ElevenLabs TTS",
+        "model": "Eleven v3",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://elevenlabs.io/docs/overview/models",
+        "family": "https://elevenlabs.io/docs/overview/models",
+        "model": "https://elevenlabs.io/docs/overview/models",
+        "context_window": "https://elevenlabs.io/docs/overview/models",
+        "max_output": "https://elevenlabs.io/docs/overview/models",
+        "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+        "reasoning": "https://elevenlabs.io/docs/overview/models",
+        "modalities": "https://elevenlabs.io/docs/overview/models",
+        "pricing": "https://elevenlabs.io/pricing/api"
+      },
+      "event_id": "evt_633e5df36e4e646c606f",
+      "event_hash": "633e5df36e4e646c606f76988f03903a0809a6ad660af2e9f85415ff6d3da239"
+    },
+    {
+      "sequence": 214,
+      "type": "model_added",
+      "model_id": "gemini-3.1-flash-lite-image",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "633e5df36e4e646c606f76988f03903a0809a6ad660af2e9f85415ff6d3da239",
+      "snapshot": {
+        "provider": "Google",
+        "family": "Gemini",
+        "model": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
+        "context_window": 65536,
+        "max_output": 4096,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking",
+          "levels": [
+            "minimal",
+            "high"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "family": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "model": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "pricing": "https://aistudio.google.com/docs/pricing.md"
+      },
+      "event_id": "evt_1fa6159ccb1322baf59f",
+      "event_hash": "1fa6159ccb1322baf59f1a7879e0aa26f53f816acaba618226600307e6aede71"
+    },
+    {
+      "sequence": 215,
+      "type": "model_added",
+      "model_id": "mistral-5-flash",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "1fa6159ccb1322baf59f1a7879e0aa26f53f816acaba618226600307e6aede71",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Mistral 5",
+        "model": "Mistral 5 Flash",
+        "aliases": [
+          "mistral-5-0-flash"
+        ],
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.mistral.ai/inference/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.21,
+                    "cached_input": 0.025,
+                    "output": 0.6
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "family": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "model": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "aliases": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "context_window": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "max_output": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "reasoning": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "modalities": "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_3c5dbed0cec3eb67cccd",
+      "event_hash": "3c5dbed0cec3eb67cccdd4f3db6fd71d6f32d7341626d8e29a4aaae926152e3b"
+    },
+    {
+      "sequence": 216,
+      "type": "model_added",
+      "model_id": "mistral-5-nano",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "3c5dbed0cec3eb67cccdd4f3db6fd71d6f32d7341626d8e29a4aaae926152e3b",
+      "snapshot": {
+        "provider": "Mistral AI",
+        "family": "Mistral 5",
+        "model": "Mistral 5 Nano",
+        "aliases": [
+          "mistral-5-0-nano"
+        ],
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning support",
+          "levels": [
+            "supported"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://docs.mistral.ai/inference/pricing",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "input": 0.105,
+                    "cached_input": 0.0125,
+                    "output": 0.3
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "family": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "model": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "aliases": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "context_window": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "max_output": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "knowledge_cutoff": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "reasoning": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "modalities": "https://docs.mistral.ai/models/model-cards/mistral-5-nano",
+        "pricing": "https://docs.mistral.ai/inference/pricing"
+      },
+      "event_id": "evt_bcb7c9e2f4c94587af43",
+      "event_hash": "bcb7c9e2f4c94587af4342af2223307983c327982c4a6db941a6d84e648c1fc2"
+    },
+    {
+      "sequence": 217,
+      "type": "model_added",
+      "model_id": "muse-ember-1.0",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "bcb7c9e2f4c94587af4342af2223307983c327982c4a6db941a6d84e648c1fc2",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Ember",
+        "model": "Muse Ember 1.0",
+        "context_window": 1048576,
+        "max_output": 524288,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 200000,
+                    "cached_input": 0.004,
+                    "input": 0.1,
+                    "output": 0.5
+                  },
+                  {
+                    "min_input_tokens": 200001,
+                    "max_input_tokens": null,
+                    "cached_input": 0.012,
+                    "input": 0.3,
+                    "output": 1.5
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-ember",
+        "family": "https://dev.meta.ai/docs/muse-ember",
+        "model": "https://dev.meta.ai/docs/muse-ember",
+        "context_window": "https://dev.meta.ai/docs/muse-ember",
+        "max_output": "https://dev.meta.ai/docs/muse-ember",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-ember",
+        "reasoning": "https://dev.meta.ai/docs/muse-ember",
+        "modalities": "https://dev.meta.ai/docs/muse-ember",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_f110166f14841c2a39ca",
+      "event_hash": "f110166f14841c2a39ca9c2b66809c2f8e3ce673bdae069eed01c75606d12a2e"
+    },
+    {
+      "sequence": 218,
+      "type": "model_added",
+      "model_id": "muse-image-1.0",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "f110166f14841c2a39ca9c2b66809c2f8e3ce673bdae069eed01c75606d12a2e",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Image",
+        "model": "Muse Image 1.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-image",
+        "family": "https://dev.meta.ai/docs/muse-image",
+        "model": "https://dev.meta.ai/docs/muse-image",
+        "context_window": "https://dev.meta.ai/docs/muse-image",
+        "max_output": "https://dev.meta.ai/docs/muse-image",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-image",
+        "reasoning": "https://dev.meta.ai/docs/muse-image",
+        "modalities": "https://dev.meta.ai/docs/muse-image",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_d0b90aed0474b2e926a2",
+      "event_hash": "d0b90aed0474b2e926a2807899a4cac992208f6c79f5428f2632326eaca37c31"
+    },
+    {
+      "sequence": 219,
+      "type": "model_added",
+      "model_id": "muse-image-2.0",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "d0b90aed0474b2e926a2807899a4cac992208f6c79f5428f2632326eaca37c31",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Image",
+        "model": "Muse Image 2.0",
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-image",
+        "family": "https://dev.meta.ai/docs/muse-image",
+        "model": "https://dev.meta.ai/docs/muse-image",
+        "context_window": "https://dev.meta.ai/docs/muse-image",
+        "max_output": "https://dev.meta.ai/docs/muse-image",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-image",
+        "reasoning": "https://dev.meta.ai/docs/muse-image",
+        "modalities": "https://dev.meta.ai/docs/muse-image",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_4a5b6d7653ff73235e4b",
+      "event_hash": "4a5b6d7653ff73235e4b149fa7a64025cf4101fd4ca62b25e4ede19b55af067b"
+    },
+    {
+      "sequence": 220,
+      "type": "model_added",
+      "model_id": "muse-spark-1.3",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "4a5b6d7653ff73235e4b149fa7a64025cf4101fd4ca62b25e4ede19b55af067b",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Spark",
+        "model": "Muse Spark 1.3",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "high",
+            "max"
+          ],
+          "default": "high"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "cached_input": 0.15,
+                    "input": 1.25,
+                    "output": 4.25
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-spark",
+        "family": "https://dev.meta.ai/docs/muse-spark",
+        "model": "https://dev.meta.ai/docs/muse-spark",
+        "context_window": "https://dev.meta.ai/docs/muse-spark",
+        "max_output": "https://dev.meta.ai/docs/muse-spark",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-spark",
+        "reasoning": "https://dev.meta.ai/docs/muse-spark",
+        "modalities": "https://dev.meta.ai/docs/muse-spark",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_ebf433964f3664c8d535",
+      "event_hash": "ebf433964f3664c8d5358040696f82064d508266b38d0f5c6fbc57fb1e2812e6"
+    },
+    {
+      "sequence": 221,
+      "type": "model_added",
+      "model_id": "muse-wonder-1.0",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "ebf433964f3664c8d5358040696f82064d508266b38d0f5c6fbc57fb1e2812e6",
+      "snapshot": {
+        "provider": "Meta",
+        "family": "Muse Wonder",
+        "model": "Muse Wonder 1.0",
+        "context_window": 1048576,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "minimal",
+            "max"
+          ],
+          "default": "max"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+            "scopes": [
+              {
+                "scope": "Global",
+                "regions": [
+                  "Global Standard API"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": null,
+                    "cached_input": 0.2,
+                    "input": 4.0,
+                    "output": 20.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://dev.meta.ai/docs/muse-wonder",
+        "family": "https://dev.meta.ai/docs/muse-wonder",
+        "model": "https://dev.meta.ai/docs/muse-wonder",
+        "context_window": "https://dev.meta.ai/docs/muse-wonder",
+        "max_output": "https://dev.meta.ai/docs/muse-wonder",
+        "knowledge_cutoff": "https://dev.meta.ai/docs/muse-wonder",
+        "reasoning": "https://dev.meta.ai/docs/muse-wonder",
+        "modalities": "https://dev.meta.ai/docs/muse-wonder",
+        "pricing": "https://dev.meta.ai/docs/pricing-rate-limits"
+      },
+      "event_id": "evt_e7b3196498294e4d9414",
+      "event_hash": "e7b3196498294e4d9414547406a9a6b05f31670d04df80da64f4907d26b4de85"
+    },
+    {
+      "sequence": 222,
+      "type": "model_added",
+      "model_id": "qwen4-35b-a3b",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "e7b3196498294e4d9414547406a9a6b05f31670d04df80da64f4907d26b4de85",
+      "snapshot": {
+        "provider": "Alibaba Cloud",
+        "family": "Qwen4",
+        "model": "Qwen4 35B A3B",
+        "context_window": 1000000,
+        "max_output": 256000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "thinking mode",
+          "levels": [
+            "enabled",
+            "disabled"
+          ],
+          "default": null
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "tiered": {
+            "basis": "input_tokens_per_request",
+            "verified_at": "2026-12-30",
+            "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+            "scopes": [
+              {
+                "scope": "International",
+                "regions": [
+                  "Singapore"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.06,
+                    "output": 0.36,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.075,
+                    "cache_write_1h": 0.12
+                  }
+                ]
+              },
+              {
+                "scope": "China",
+                "regions": [
+                  "China (Beijing)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.057,
+                    "output": 0.339,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.071,
+                    "cache_write_1h": 0.113
+                  }
+                ]
+              },
+              {
+                "scope": "Global",
+                "regions": [
+                  "Germany (Frankfurt)",
+                  "US (Virginia)",
+                  "Japan (Tokyo)",
+                  "Hong Kong (China)"
+                ],
+                "tiers": [
+                  {
+                    "min_input_tokens": 1,
+                    "max_input_tokens": 1000000,
+                    "input": 0.057,
+                    "output": 0.339,
+                    "cached_input": 0.003,
+                    "cache_write_5m": 0.071,
+                    "cache_write_1h": 0.113
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "family": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "model": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "context_window": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "max_output": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "knowledge_cutoff": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "reasoning": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "modalities": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+        "pricing": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
+      },
+      "event_id": "evt_9a499de9fd19b9c12942",
+      "event_hash": "9a499de9fd19b9c1294215a9a9c3238c1e94252cfea09d43abd37244abcd4ed9"
+    },
+    {
+      "sequence": 223,
+      "type": "model_added",
+      "model_id": "recraftv4_1_flash_v2",
+      "verified_at": "2026-12-30",
+      "previous_event_hash": "9a499de9fd19b9c1294215a9a9c3238c1e94252cfea09d43abd37244abcd4ed9",
+      "snapshot": {
+        "provider": "Recraft",
+        "family": "Recraft V4.1",
+        "model": "Recraft V4.1 Flash V2",
+        "aliases": [
+          "recraftv4_1_flash_v2_raster"
+        ],
+        "context_window": null,
+        "max_output": null,
+        "knowledge_cutoff": null,
+        "reasoning": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "pricing": {}
+      },
+      "evidence": {
+        "provider": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "family": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "model": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "aliases": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "context_window": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "max_output": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "knowledge_cutoff": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "reasoning": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "modalities": "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "pricing": "https://www.recraft.ai/docs/api-reference/agents.md"
+      },
+      "event_id": "evt_394c87abc09c03152133",
+      "event_hash": "394c87abc09c03152133150be7983cadc39e8c8ac2e948b8fb826553d4d73e6c"
     }
   ],
-  "chain_head": "b35c63bbd0ae32ba8d62676a9b3b817cc27688dde3df8a4fdbd0d7f3f60fe75e"
+  "chain_head": "394c87abc09c03152133150be7983cadc39e8c8ac2e948b8fb826553d4d73e6c"
 }
