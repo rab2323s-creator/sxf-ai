@@ -1,7 +1,7 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "0772402fc3cb38c992cb5b5c070c55818faa76817c01da4f6aee74d4b824d724",
+  "snapshot_hash": "dc3fe2ab6f0c528c5bca96a6aec5503f42e69a4bcad76e7a9594598c6bc41726",
   "candidate_count": 10,
   "candidate_limit": 10,
   "budget_guard": {
@@ -22,7 +22,7 @@
       "category": "Models",
       "published": "2026-12-21T00:00:00Z",
       "priority_score": 214,
-      "evidence_hash": "112b1a3fa4133cf3b4cedc10bd2718c8b357029ba3756e22390339bcb0f51a0b",
+      "evidence_hash": "847237a1d67bf10fb5c3c9a28b5eab9526cacd44c48ec58e8d981d33e309c123",
       "evidence": {
         "pricing_basis": {
           "currency": "USD",
@@ -595,10 +595,344 @@
                 "event_hash": "1fa6159ccb1322baf59f1a7879e0aa26f53f816acaba618226600307e6aede71"
               }
             ]
+          },
+          {
+            "model_id": "gemini-3.1-flash-lite",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 3.1 Flash-Lite",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 230,
+                "type": "model_added",
+                "model_id": "gemini-3.1-flash-lite",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 3.1 Flash-Lite",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.25,
+                              "output": 1.5,
+                              "cached_input": 0.025
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_cdcd7fab48b1c522ea59",
+                "event_hash": "cdcd7fab48b1c522ea593e71e62a2097e967da6569c666f20d2611adb2d9624e"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-3-flash-preview",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 3 Flash Preview",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 229,
+                "type": "model_added",
+                "model_id": "gemini-3-flash-preview",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 3 Flash Preview",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.5,
+                              "output": 3.0,
+                              "cached_input": 0.05
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_db10b8913c514fd7cb10",
+                "event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-2.5-flash-lite",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 2.5 Flash-Lite",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 228,
+                "type": "model_added",
+                "model_id": "gemini-2.5-flash-lite",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "96e6abfd30ef5513e52e4585a24de11a96de2e8e2f31a72095ffb36a2fd92c05",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 2.5 Flash-Lite",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.1,
+                              "output": 0.4,
+                              "cached_input": 0.01
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_8340b2a1a4419b64a0e9",
+                "event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e"
+              }
+            ]
           }
         ],
         "source_urls": [
+          "https://aistudio.google.com/docs/deprecations.md",
+          "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
           "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
           "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
           "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
           "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
@@ -655,7 +989,7 @@
       "category": "Models",
       "published": "2026-12-16T16:00:00Z",
       "priority_score": 192,
-      "evidence_hash": "2a8368c7e75fde577a39db17d02702c4355fb32dbb093444c9871f338c482933",
+      "evidence_hash": "a283ef7a9995f6c2bf66b94e71832af710ca8fe638140fa4c39092fa2f549d39",
       "evidence": {
         "pricing_basis": {
           "currency": "USD",
@@ -994,10 +1328,344 @@
                 "event_hash": "1fa6159ccb1322baf59f1a7879e0aa26f53f816acaba618226600307e6aede71"
               }
             ]
+          },
+          {
+            "model_id": "gemini-3.1-flash-lite",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 3.1 Flash-Lite",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 230,
+                "type": "model_added",
+                "model_id": "gemini-3.1-flash-lite",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 3.1 Flash-Lite",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.25,
+                              "output": 1.5,
+                              "cached_input": 0.025
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_cdcd7fab48b1c522ea59",
+                "event_hash": "cdcd7fab48b1c522ea593e71e62a2097e967da6569c666f20d2611adb2d9624e"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-3-flash-preview",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 3 Flash Preview",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 229,
+                "type": "model_added",
+                "model_id": "gemini-3-flash-preview",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 3 Flash Preview",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.5,
+                              "output": 3.0,
+                              "cached_input": 0.05
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_db10b8913c514fd7cb10",
+                "event_hash": "db10b8913c514fd7cb102264a9587a3d60e19d7841c0f0b72541a14804dca1d0"
+              }
+            ]
+          },
+          {
+            "model_id": "gemini-2.5-flash-lite",
+            "provider": "Google",
+            "family": "Gemini",
+            "model": "Gemini 2.5 Flash-Lite",
+            "context_window": 1048576,
+            "max_output": 65536,
+            "knowledge_cutoff": null,
+            "reasoning": {
+              "type": "thinking support",
+              "levels": [
+                "supported"
+              ],
+              "default": null
+            },
+            "modalities": {
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "pdf"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "positioning": "Multimodal language model for efficient text generation and tool-enabled applications.",
+            "pricing_standard": null,
+            "pricing_long_context": null,
+            "verified_at": "2026-12-30",
+            "official_sources": [
+              "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+              "https://aistudio.google.com/docs/pricing.md",
+              "https://aistudio.google.com/docs/deprecations.md"
+            ],
+            "history": [
+              {
+                "sequence": 228,
+                "type": "model_added",
+                "model_id": "gemini-2.5-flash-lite",
+                "verified_at": "2026-12-30",
+                "previous_event_hash": "96e6abfd30ef5513e52e4585a24de11a96de2e8e2f31a72095ffb36a2fd92c05",
+                "snapshot": {
+                  "provider": "Google",
+                  "family": "Gemini",
+                  "model": "Gemini 2.5 Flash-Lite",
+                  "context_window": 1048576,
+                  "max_output": 65536,
+                  "knowledge_cutoff": null,
+                  "reasoning": {
+                    "type": "thinking support",
+                    "levels": [
+                      "supported"
+                    ],
+                    "default": null
+                  },
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image",
+                      "audio",
+                      "video",
+                      "pdf"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "pricing": {
+                    "tiered": {
+                      "basis": "input_tokens_per_request",
+                      "verified_at": "2026-12-30",
+                      "source_url": "https://aistudio.google.com/docs/pricing.md",
+                      "scopes": [
+                        {
+                          "scope": "Global",
+                          "regions": [
+                            "Global Standard API"
+                          ],
+                          "tiers": [
+                            {
+                              "min_input_tokens": 1,
+                              "max_input_tokens": null,
+                              "input": 0.1,
+                              "output": 0.4,
+                              "cached_input": 0.01
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "evidence": {
+                  "provider": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "family": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "model": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "context_window": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "max_output": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "reasoning": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "modalities": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+                  "pricing": "https://aistudio.google.com/docs/pricing.md"
+                },
+                "event_id": "evt_8340b2a1a4419b64a0e9",
+                "event_hash": "8340b2a1a4419b64a0e90fb507e08f02829c75d9fc938a5742ee70f28536a52e"
+              }
+            ]
           }
         ],
         "source_urls": [
+          "https://aistudio.google.com/docs/deprecations.md",
+          "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+          "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
           "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
           "https://aistudio.google.com/docs/models/gemini-nano-banana-3.md",
           "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
           "https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md",
