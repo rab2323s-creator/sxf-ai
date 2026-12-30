@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "source_catalog_schema": "1.6",
   "source_verified": "2026-12-30",
-  "model_count": 168,
-  "provider_count": 21,
+  "model_count": 182,
+  "provider_count": 22,
   "models": [
     {
       "model_id": "gpt-6-astra",
@@ -5620,6 +5620,467 @@
         "official_api": true,
         "open_weight": false,
         "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-wonder-1.0",
+      "model": "Muse Wonder 1.0",
+      "provider": "Meta",
+      "family": "Muse Wonder",
+      "sxf_url": "/models/muse-wonder-1-0/",
+      "context_window": 1048576,
+      "max_output": null,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-spark-1.3",
+      "model": "Muse Spark 1.3",
+      "provider": "Meta",
+      "family": "Muse Spark",
+      "sxf_url": "/models/muse-spark-1-3/",
+      "context_window": 1048576,
+      "max_output": null,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-ember-1.0",
+      "model": "Muse Ember 1.0",
+      "provider": "Meta",
+      "family": "Muse Ember",
+      "sxf_url": "/models/muse-ember-1-0/",
+      "context_window": 1048576,
+      "max_output": 524288,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "audio",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-image-2.0",
+      "model": "Muse Image 2.0",
+      "provider": "Meta",
+      "family": "Muse Image",
+      "sxf_url": "/models/muse-image-2-0/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per generated image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "muse-image-1.0",
+      "model": "Muse Image 1.0",
+      "provider": "Meta",
+      "family": "Muse Image",
+      "sxf_url": "/models/muse-image-1-0/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation",
+        "vision"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per generated image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "MiniMax-M3.1-Flash",
+      "model": "MiniMax M3.1 Flash",
+      "provider": "MiniMax",
+      "family": "MiniMax M3.1",
+      "sxf_url": "/models/minimax-m3-1-flash/",
+      "context_window": 1000000,
+      "max_output": 512000,
+      "capabilities": [
+        "general",
+        "coding",
+        "agents",
+        "reasoning",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "eleven_v3",
+      "model": "Eleven v3",
+      "provider": "ElevenLabs",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-v3/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "tts"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "characters",
+        "display_unit": "per 1,000 input characters"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "eleven_multilingual_v2",
+      "model": "Eleven Multilingual v2",
+      "provider": "ElevenLabs",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-multilingual-v2/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "tts"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "characters",
+        "display_unit": "per 1,000 input characters"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "eleven_flash_v2_5",
+      "model": "Eleven Flash v2.5",
+      "provider": "ElevenLabs",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-flash-v2-5/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "tts"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "characters",
+        "display_unit": "per 1,000 input characters"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "recraftv4_1_flash_v2",
+      "model": "Recraft V4.1 Flash V2",
+      "provider": "Recraft",
+      "family": "Recraft V4.1",
+      "sxf_url": "/models/recraftv4-1-flash-v2/",
+      "context_window": null,
+      "max_output": null,
+      "capabilities": [
+        "image-generation"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "images",
+        "display_unit": "per generated image"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite-image",
+      "model": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
+      "provider": "Google",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-1-flash-lite-image/",
+      "context_window": 65536,
+      "max_output": 4096,
+      "capabilities": [
+        "image-generation",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "mistral-5-nano",
+      "model": "Mistral 5 Nano",
+      "provider": "Mistral AI",
+      "family": "Mistral 5",
+      "sxf_url": "/models/mistral-5-nano/",
+      "context_window": 1000000,
+      "max_output": 256000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "mistral-5-flash",
+      "model": "Mistral 5 Flash",
+      "provider": "Mistral AI",
+      "family": "Mistral 5",
+      "sxf_url": "/models/mistral-5-flash/",
+      "context_window": 1000000,
+      "max_output": 256000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
+      },
+      "lifecycle": {
+        "status": "preview"
+      },
+      "pricing_status": "official-paid",
+      "calculator_eligible": false,
+      "calculator_selectable": false,
+      "pricing_basis": {
+        "meter": "tokens",
+        "display_unit": "per 1 million tokens"
+      },
+      "verified_at": "2026-12-30",
+      "standard_rate": null
+    },
+    {
+      "model_id": "qwen4-35b-a3b",
+      "model": "Qwen4 35B A3B",
+      "provider": "Alibaba Cloud",
+      "family": "Qwen4",
+      "sxf_url": "/models/qwen4-35b-a3b/",
+      "context_window": 1000000,
+      "max_output": 256000,
+      "capabilities": [
+        "general",
+        "reasoning",
+        "coding",
+        "agents",
+        "tool-use",
+        "vision",
+        "video",
+        "long-context"
+      ],
+      "access": {
+        "official_api": true,
+        "open_weight": true,
+        "self_hostable": true
       },
       "lifecycle": {
         "status": "current"

@@ -10,8 +10,8 @@
     "publication_policy": "Reverification queue is advisory; source changes create candidates and never auto-publish."
   },
   "summary": {
-    "total": 168,
-    "fresh": 101,
+    "total": 182,
+    "fresh": 115,
     "due": 5,
     "overdue": 62,
     "critical": 7,
@@ -3322,6 +3322,30 @@
       ]
     },
     {
+      "model_id": "qwen4-35b-a3b",
+      "provider": "Alibaba Cloud",
+      "model": "Qwen4 35B A3B",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
+      ]
+    },
+    {
       "model_id": "scribe_v2_medical",
       "provider": "ElevenLabs",
       "model": "ElevenLabs Scribe v2 Medical",
@@ -3397,6 +3421,31 @@
       ]
     },
     {
+      "model_id": "gemini-3.1-flash-lite-image",
+      "provider": "Google",
+      "model": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "https://aistudio.google.com/docs/pricing.md"
+      ]
+    },
+    {
       "model_id": "gemini-helium",
       "provider": "Google",
       "model": "Gemini Helium",
@@ -3444,6 +3493,106 @@
       "source_urls": [
         "https://dev.meta.ai/docs/muse-ember",
         "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "muse-image-2.0",
+      "provider": "Meta",
+      "model": "Muse Image 2.0",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-image",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "muse-spark-1.3",
+      "provider": "Meta",
+      "model": "Muse Spark 1.3",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-spark",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "muse-wonder-1.0",
+      "provider": "Meta",
+      "model": "Muse Wonder 1.0",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-wonder",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "MiniMax-M3.1-Flash",
+      "provider": "MiniMax",
+      "model": "MiniMax M3.1 Flash",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+        "https://platform.minimax.io/docs/pricing/overview"
       ]
     },
     {
@@ -3597,6 +3746,31 @@
       ]
     },
     {
+      "model_id": "recraftv4_1_flash_v2",
+      "provider": "Recraft",
+      "model": "Recraft V4.1 Flash V2",
+      "lifecycle_status": "current",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "current_official_paid",
+      "review_interval_days": 30,
+      "due_at": "2027-01-29",
+      "status": "fresh",
+      "priority": "medium",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://feedback.recraft.ai/announcements/recraft-v41-flash-v2-the-fastest-model-just-got-better",
+        "https://www.recraft.ai/docs/api-reference/agents.md"
+      ]
+    },
+    {
       "model_id": "glm-5.3-flash",
       "provider": "Z.ai",
       "model": "GLM-5.3-Flash",
@@ -3695,6 +3869,56 @@
       "source_urls": [
         "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
         "https://docs.cohere.com/docs/rerank"
+      ]
+    },
+    {
+      "model_id": "mistral-5-flash",
+      "provider": "Mistral AI",
+      "model": "Mistral 5 Flash",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2027-01-06",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/model-cards/mistral-5-flash"
+      ]
+    },
+    {
+      "model_id": "mistral-5-nano",
+      "provider": "Mistral AI",
+      "model": "Mistral 5 Nano",
+      "lifecycle_status": "preview",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "preview",
+      "review_interval_days": 7,
+      "due_at": "2027-01-06",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://docs.mistral.ai/inference/pricing",
+        "https://docs.mistral.ai/models/model-cards/mistral-5-nano"
       ]
     },
     {
@@ -3920,6 +4144,131 @@
       "source_urls": [
         "https://platform.claude.com/docs/en/about-claude/pricing.md",
         "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md"
+      ]
+    },
+    {
+      "model_id": "eleven_flash_v2_5",
+      "provider": "ElevenLabs",
+      "model": "Eleven Flash v2.5",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ]
+    },
+    {
+      "model_id": "eleven_multilingual_v2",
+      "provider": "ElevenLabs",
+      "model": "Eleven Multilingual v2",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ]
+    },
+    {
+      "model_id": "eleven_v3",
+      "provider": "ElevenLabs",
+      "model": "Eleven v3",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ]
+    },
+    {
+      "model_id": "muse-ember-1.0",
+      "provider": "Meta",
+      "model": "Muse Ember 1.0",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-ember",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
+      ]
+    },
+    {
+      "model_id": "muse-image-1.0",
+      "provider": "Meta",
+      "model": "Muse Image 1.0",
+      "lifecycle_status": "legacy",
+      "pricing_status": "official-paid",
+      "verified_at": "2026-12-30",
+      "age_days": 0,
+      "policy": "legacy",
+      "review_interval_days": 90,
+      "due_at": "2027-03-30",
+      "status": "fresh",
+      "priority": "low",
+      "overdue_days": 0,
+      "review_scope": [
+        "identity",
+        "pricing",
+        "specs",
+        "lifecycle"
+      ],
+      "source_urls": [
+        "https://dev.meta.ai/docs/muse-image",
+        "https://dev.meta.ai/docs/pricing-rate-limits"
       ]
     },
     {

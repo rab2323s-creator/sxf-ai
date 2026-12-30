@@ -3629,6 +3629,116 @@
           "cache_min_input_tokens": 4096
         }
       }
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite-image",
+      "model": "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)",
+      "family": "Gemini",
+      "sxf_url": "/models/gemini-3-1-flash-lite-image/",
+      "page_template": "catalog-reference",
+      "positioning": "Cost-efficient 1K image generation and editing with separate image and text token rates.",
+      "notes": [
+        "The provider specifies an input token limit rather than a combined context ceiling. Billing uses measured tokens, not an inferred flat image price."
+      ],
+      "context_window": 65536,
+      "max_output": 4096,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      },
+      "reasoning": {
+        "type": "thinking",
+        "levels": [
+          "minimal",
+          "high"
+        ],
+        "default": null
+      },
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "image-generation",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "lifecycle": {
+        "status": "current"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "tokens",
+        "quantity": 1000000,
+        "dimensions": [
+          "input",
+          "output"
+        ],
+        "display_unit": "per 1 million tokens"
+      },
+      "official_sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "context_window": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "max_output": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "reasoning": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "modalities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "pricing": "https://aistudio.google.com/docs/pricing.md",
+          "access": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "lifecycle": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+          "capabilities": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://aistudio.google.com/docs/pricing.md",
+        "dimensions": [
+          {
+            "id": "text_image_video_input",
+            "label": "Text Image Video Input",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 0.25,
+            "discrete": true
+          },
+          {
+            "id": "image_output",
+            "label": "Image Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 30.0,
+            "discrete": true
+          },
+          {
+            "id": "text_output",
+            "label": "Text Output",
+            "unit": "tokens",
+            "quantity": 1000000,
+            "rate": 1.5,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

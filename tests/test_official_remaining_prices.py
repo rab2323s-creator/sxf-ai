@@ -21,7 +21,19 @@ class Test(unittest.TestCase):
 
     def test_provider_partition(self):
         existing={"OpenAI","Anthropic","Google","xAI","DeepSeek","Mistral AI","Runway","Ideogram","Black Forest Labs","ElevenLabs"}
-        self.assertEqual(set(SOURCES),{m["provider"] for m in CATALOG["models"]}-existing)
+        # Recraft is covered exclusively by the expanded weekly adapter, not
+        # the remaining-provider legacy observation adapter.
+        from verify_official_expanded_prices import SOURCES as expanded_sources, applicable
+        expanded_only={"Recraft"}
+        self.assertEqual(set(SOURCES),{m["provider"] for m in CATALOG["models"]}-existing-expanded_only)
+        self.assertTrue(expanded_only.isdisjoint(SOURCES))
+        for provider in expanded_only:
+            keys=[key for key,(name,_) in expanded_sources.items() if name==provider]
+            self.assertTrue(keys, provider)
+            models=[m for m in CATALOG["models"] if m["provider"]==provider and m["pricing_status"]=="official-paid" and m["lifecycle"]["status"]!="deprecated"]
+            self.assertTrue(models, provider)
+            for model in models:
+                self.assertTrue(any(applicable(key,model) for key in keys), model["model_id"])
         self.assertEqual(len(SOURCES),11)
         self.assertTrue(all(u.startswith("https://") for u in SOURCES.values()))
     def test_zai(self):

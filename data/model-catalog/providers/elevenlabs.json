@@ -602,6 +602,243 @@
           }
         ]
       }
+    },
+    {
+      "model_id": "eleven_v3",
+      "model": "Eleven v3",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-v3/",
+      "page_template": "catalog-reference",
+      "positioning": "Expressive multilingual speech synthesis and dialogue for natural performances.",
+      "notes": [
+        "Public pay-as-you-go API rate per 1,000 characters; plan entitlements vary."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "tts"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "characters",
+        "quantity": 1000,
+        "dimensions": [
+          "character"
+        ],
+        "display_unit": "per 1,000 input characters"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "input_characters",
+            "label": "Input Characters",
+            "unit": "characters",
+            "quantity": 1000,
+            "rate": 0.08,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "eleven_multilingual_v2",
+      "model": "Eleven Multilingual v2",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-multilingual-v2/",
+      "page_template": "catalog-reference",
+      "positioning": "Multilingual speech synthesis for long-form narration and voice production.",
+      "notes": [
+        "Public pay-as-you-go API rate per 1,000 characters; plan entitlements vary."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "tts"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "characters",
+        "quantity": 1000,
+        "dimensions": [
+          "character"
+        ],
+        "display_unit": "per 1,000 input characters"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "input_characters",
+            "label": "Input Characters",
+            "unit": "characters",
+            "quantity": 1000,
+            "rate": 0.08,
+            "discrete": true
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "eleven_flash_v2_5",
+      "model": "Eleven Flash v2.5",
+      "family": "ElevenLabs TTS",
+      "sxf_url": "/models/eleven-flash-v2-5/",
+      "page_template": "catalog-reference",
+      "positioning": "Low-latency multilingual speech synthesis for real-time applications.",
+      "notes": [
+        "Public pay-as-you-go API rate per 1,000 characters; plan entitlements vary."
+      ],
+      "context_window": null,
+      "max_output": null,
+      "knowledge_cutoff": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "reasoning": null,
+      "calculator_eligible": false,
+      "access": {
+        "official_api": true,
+        "open_weight": false,
+        "self_hostable": false
+      },
+      "capabilities": [
+        "tts"
+      ],
+      "lifecycle": {
+        "status": "legacy"
+      },
+      "pricing_status": "official-paid",
+      "pricing_basis": {
+        "meter": "characters",
+        "quantity": 1000,
+        "dimensions": [
+          "character"
+        ],
+        "display_unit": "per 1,000 input characters"
+      },
+      "official_sources": [
+        "https://elevenlabs.io/docs/overview/models",
+        "https://elevenlabs.io/pricing/api"
+      ],
+      "provenance": {
+        "verified_at": "2026-12-30",
+        "verification_method": "manual primary-source verification",
+        "evidence": {
+          "model_identity": "https://elevenlabs.io/docs/overview/models",
+          "context_window": "https://elevenlabs.io/docs/overview/models",
+          "max_output": "https://elevenlabs.io/docs/overview/models",
+          "knowledge_cutoff": "https://elevenlabs.io/docs/overview/models",
+          "reasoning": "https://elevenlabs.io/docs/overview/models",
+          "modalities": "https://elevenlabs.io/docs/overview/models",
+          "pricing": "https://elevenlabs.io/pricing/api",
+          "access": "https://elevenlabs.io/docs/overview/models",
+          "lifecycle": "https://elevenlabs.io/docs/overview/models",
+          "capabilities": "https://elevenlabs.io/docs/overview/models"
+        }
+      },
+      "pricing": {},
+      "media_billing": {
+        "observed_at": "2026-12-30",
+        "source_url": "https://elevenlabs.io/pricing/api",
+        "dimensions": [
+          {
+            "id": "input_characters",
+            "label": "Input Characters",
+            "unit": "characters",
+            "quantity": 1000,
+            "rate": 0.04,
+            "discrete": true
+          }
+        ]
+      }
     }
   ]
 }

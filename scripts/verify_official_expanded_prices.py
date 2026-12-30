@@ -42,12 +42,13 @@ SOURCES = {
     "cohere51": ("Cohere", "https://docs.cohere.com/changelog/parse-v5-1"),
     "deepgram": ("Deepgram", "https://deepgram.com/pricing"),
     "zai": ("Z.ai", "https://docs.z.ai/guides/overview/pricing.md"),
+    "recraft": ("Recraft", "https://www.recraft.ai/docs/api-reference/agents.md"),
     "meta": ("Meta", "https://dev.meta.ai/docs/pricing-rate-limits"),
     "kimi": ("Moonshot AI", "https://platform.kimi.ai/docs/pricing/chat"),
     "minimax": ("MiniMax", "https://platform.minimax.io/docs/pricing/overview"),
 }
 ALIBABA_IDS = (
-    "qwen3.8-max", "qwen3.5-397b-a17b", "qwen4-max", "qwen3.8-flash",
+    "qwen3.8-max", "qwen3.5-397b-a17b", "qwen4-max", "qwen4-35b-a3b", "qwen3.8-flash",
     "qwen3.7-plus", "qwen3.8-27b", "qwen3.6-flash", "qwen3.6-35b-a3b",
     "qwen-image-2.1-pro", "qwen3-tts-flash", "qwen3-asr-flash",
 )
@@ -299,7 +300,7 @@ def google(body,m,day):
         if m["pricing"].get("standard"):
             return result(standard=standard({"input":r["audio_input"],"output":r["text_output"]},scope="Transcription tokens"),media=media({"transcription_input":r["audio_input"],"transcription_output":r["text_output"]}))
         return result(media=media(r))
-    if mid in ("gemini-nano-banana-3","gemini-nano-banana-2.1","gemini-3-pro-image","gemini-3.1-flash-image"):
+    if mid in ("gemini-nano-banana-3","gemini-nano-banana-2.1","gemini-3-pro-image","gemini-3.1-flash-image","gemini-3.1-flash-lite-image"):
         i=one_amount(ip,r"(?m)^\$(\d+(?:\.\d+)?) \(text/image(?:/video)?\)(?:,)?\s*$")
         r={"image_output":date_amount(op,day,"images"), "text_thinking_output" if mid=="gemini-nano-banana-3" else "text_output":date_amount(op,day,"text and thinking")}
         if m["pricing"].get("standard"):
@@ -332,6 +333,10 @@ def specialists(key,body,m,day):
     if key=="eleven":
         text=norm(re.sub(r"\[([^]]+)\]\([^)]+\)",r"\1",body))
         require("ElevenAPI" in text and "per 1,000 characters" in text,"API pricing missing")
+        if mid in ("eleven_v3","eleven_multilingual_v2","eleven_flash_v2_5"):
+            match=only(re.findall(r"The Text to Speech API costs \$(\d+(?:\.\d+)?) per 1,000 characters on Eleven v4, v3, and Multilingual v2, and \$(\d+(?:\.\d+)?) on Eleven v4 Turbo, v3 Conversational, and Flash and Turbo models\.",text),"Exact ElevenLabs TTS API rate missing")
+            require("40,000 for Flash and Turbo v2.5" in text,"Flash v2.5 identity missing")
+            return result(media=media({"input_characters":match[mid=="eleven_flash_v2_5"]},1000,"characters"))
         if mid in ("eleven_v4","eleven_v4_turbo"):
             match=only(re.findall(r"The Text to Speech API costs \$(\d+(?:\.\d+)?) per 1,000 characters on Eleven v4, v3, and Multilingual v2, and \$(\d+(?:\.\d+)?) on Eleven v4 Turbo,",text),"TTS API rate missing")
             return result(standard=standard({"character":match[mid.endswith("turbo")]},"characters",1000,"Public API list price"))
@@ -379,9 +384,33 @@ def specialists(key,body,m,day):
         label = {"glm-5.3-flash": "GLM-5.3-Flash", "glm-5.3-flashx": "GLM-5.3-FlashX"}.get(mid, mid.upper())
         row=exact_row(rows,label,5)
         return result(tiered=global_tier([band_rates(tokens([row[1],row[4],row[2]],("input","output","cached_input")))]))
+    if key=="recraft":
+        require(mid=="recraftv4_1_flash_v2", "Unknown Recraft billing identity")
+        part=section(body,"## Models","## ")
+        require("price per image" in part and "POST /v1/images/generations" in part,"Recraft billing scope missing")
+        rows=markdown_rows(part)
+        require(["`model`","Output","Price","Prompt limit"] in rows,"Recraft price table missing")
+        row=exact_row(rows,"`recraftv4_1_flash_v2` (alias `recraftv4_1_flash_v2_raster`)",4)
+        return result(media=media({"generated_images":number(row[2],r"(\d+(?:\.\d+)?) USD")},1,"images"))
     if key=="meta":
+        page=Page(body)
+        text=norm(" ".join(page.text))
+        if mid in ("muse-image-2.0","muse-image-1.0"):
+            table=only([t for t in page.tables if t and t[0]==["Model","Usage","Price"] and any(r[0]==mid for r in t[1:])],"Exact Meta image table missing")
+            row=exact_row(table,mid,3)
+            require(row[1]=="Generated image","Meta image unit missing")
+            return result(media=media({"generated_images":number(row[2],r"\$(\d+(?:\.\d+)?) per image")},1,"images"))
+        if mid in ("muse-wonder-1.0","muse-spark-1.3"):
+            identity={"muse-wonder-1.0":r"Muse Wonder Model: muse-wonder-1\.0 \.","muse-spark-1.3":r"Muse Spark Models: muse-spark-1\.3 , muse-spark-1\.2 , and muse-spark-1\.1 , in Standard mode\."}[mid]
+            match=only(re.findall(identity+r" Usage Standard mode \(per 1M tokens\) Cached input (\$[\d.]+) Input (\$[\d.]+) Output (\$[\d.]+)",text),"Exact Meta model Standard rates missing")
+            return result(tiered=global_tier([band_rates(tokens(match,("cached_input","input","output")))]))
+        if mid=="muse-ember-1.0":
+            require("Muse Ember 1.0 ( muse-ember-1.0 ) has two price tiers" in text and "more than 200K input tokens at higher long-context rates" in text,"Meta Ember tier identity missing")
+            table=only([t for t in page.tables if t and t[0]==["Usage","Up to 200K input tokens (per 1M tokens)","Over 200K input tokens (per 1M tokens)"]],"Meta Ember tier table missing")
+            keys={"Cached input":"cached_input","Input":"input","Output":"output"}
+            require(len(table)==4 and {r[0] for r in table[1:]}==set(keys),"Meta Ember rate dimensions changed")
+            return result(tiered=global_tier([band_rates({keys[r[0]]:number(r[1]) for r in table[1:]},1,200000),band_rates({keys[r[0]]:number(r[2]) for r in table[1:]},200001)]))
         require(mid=="muse-ember-1.1", "Unknown Meta billing identity")
-        text=norm(" ".join(Page(body).text))
         require("Muse Ember 1.1 has no long-context rates" in text, "Meta flat rate scope missing")
         match=only(re.findall(r"Muse Ember 1\.1 \( muse-ember-1\.1 \) rates: Usage Standard mode \(per 1M tokens\) Cached input (\$[\d.]+) Input (\$[\d.]+) Output (\$[\d.]+)",text),"Exact Meta Standard table missing or ambiguous")
         return result(tiered=global_tier([band_rates(tokens(match,("cached_input","input","output")))]))
@@ -403,11 +432,11 @@ def specialists(key,body,m,day):
         rates={k:number(v,r"\$(\d+(?:\.\d+)?) / MTok") for k,v in zip(("input","output","cached_input","cache_write_5m","cache_write_1h"),row)}
         return result(tiered=global_tier([band_rates(rates)]))
     if key=="minimax":
-        if mid=="MiniMax-M4":
+        if mid in ("MiniMax-M4","MiniMax-M3.1-Flash"):
             part=section(section(body,"## LLM","## Video"),"### Official Models","### Third-Party Models")
             rows=markdown_rows(part)
             require(["**Model**","**Input** \\$ / M tokens","**Output** \\$ / M tokens","**Prompt caching Read** \\$ / M tokens"] in rows,"MiniMax M4 unit header missing")
-            row=exact_row(rows,"**MiniMax-M4**",4)
+            row=exact_row(rows,"**"+mid+"**",4)
             return result(tiered=global_tier([band_rates(tokens(row[1:],("input","output","cached_input")))]))
         require(mid=="MiniMax-M3", "Unknown MiniMax billing identity")
         sec=section(section(body,"## LLM","## Video"),"> [accordion] Legacy Models")
@@ -467,7 +496,7 @@ def alibaba(body,m,day):
     region=scope=None
     observed={}
     bounds=None
-    names={"Input":"input","Output":"output","Input (cache hit)":"cached_input","Input(Implicit Cache)":"cached_input","Explicit cache creation":"explicit_cache_creation","Explicit Cache Creation":"explicit_cache_creation","Explicit cache hit":"explicit_cache_read","Explicit Cache Read":"explicit_cache_read","Speech synthesis":"character","Audio Duration":"second","Image generation":"image","Image Generation":"image","Image":"image"}
+    names={"Input":"input","Output":"output","Input (cache hit)":"cached_input","Input(Implicit Cache)":"cached_input","Explicit cache creation":"explicit_cache_creation","Explicit cache creation (5m)":"cache_write_5m","Explicit cache creation (1h)":"cache_write_1h","Explicit Cache Creation":"explicit_cache_creation","Explicit cache hit":"explicit_cache_read","Explicit Cache Read":"explicit_cache_read","Speech synthesis":"character","Audio Duration":"second","Image generation":"image","Image Generation":"image","Image":"image"}
     for kind,part in p.sections:
         if kind=="text":
             # Use last occurrence, before this table. Heading transitions may
@@ -519,6 +548,8 @@ def alibaba(body,m,day):
             expected={"character":{"per 10000 characters"},"second":{"per second"},"image":{"per image"}}.get(k,{"per 1m tokens","per million tokens"})
             require(unit in expected and k not in rates,"Alibaba billing unit or duplicate dimension")
             rates[k]=number(row[1],r"(\d+(?:\.\d+)?)")
+        if mid=="qwen4-35b-a3b" and rates:
+            require(set(rates)=={"input","output","cached_input","cache_write_5m","cache_write_1h","explicit_cache_read"} and Decimal(rates["cached_input"])==Decimal(rates["explicit_cache_read"]),"Qwen4 cache contract changed")
         if rates: observed.setdefault((scope,region),[]).append((bounds,rates))
     require(observed,"No scoped Alibaba tables")
     out={}
@@ -590,6 +621,8 @@ def parse(key,body,m,day,verified_mistral=None):
     if key=="mistral":
         rates=verified_mistral[m["model_id"]]
         b=m["pricing_basis"]
+        if m["pricing"].get("tiered"):
+            return result(tiered=global_tier([band_rates({k:str(v) for k,v in rates.items() if v is not None})]))
         return result(standard=standard({k:str(v) for k,v in rates.items() if v is not None},b["meter"],b["quantity"]))
     if key in ("deepseek","xai"):
         rates=(deepseek if key=="deepseek" else xai)(Page(body))[m["model_id"]]
@@ -623,9 +656,10 @@ def fetch(key,url):
 def applicable(key,m):
     mid=m["model_id"]
     if m["provider"]!=SOURCES[key][0] or m["pricing_status"]!="official-paid" or m["lifecycle"]["status"]=="deprecated":return False
-    if key=="meta":return mid=="muse-ember-1.1"
+    if key=="meta":return mid in ("muse-ember-1.1","muse-ember-1.0","muse-wonder-1.0","muse-spark-1.3","muse-image-2.0","muse-image-1.0")
+    if key=="recraft":return mid=="recraftv4_1_flash_v2"
     if key=="kimi":return mid=="kimi-k3.1-pro"
-    if key=="minimax":return mid in ("MiniMax-M3","MiniMax-M4")
+    if key=="minimax":return mid in ("MiniMax-M3","MiniMax-M4","MiniMax-M3.1-Flash")
     if key in ALIBABA_IDS:return mid==key
     if key in ("cohere50","cohere51"):return mid=="parse-v5."+key[-1]
     if key in ("google","googlecloud"):return (mid=="gemini-3.8-flash-cyber")== (key=="googlecloud")
