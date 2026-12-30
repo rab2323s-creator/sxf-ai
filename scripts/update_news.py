@@ -31,6 +31,7 @@ from editorial_review import reviewed_category
 from ai_security_topic_template import AI_SECURITY_DESCRIPTION, AI_SECURITY_MAIN_TEMPLATE, AI_SECURITY_STYLES, AI_SECURITY_TITLE
 from topics_hub import render_topics_hub
 from topic_crosslinks import apply_topic_crosslinks
+from gemini_hack_discovery import apply_gemini_hack_discovery
 from feed_card_rendering import FeedCardContext, featured_html as render_featured_card, cards_html as render_story_cards, section_cards_html as render_section_cards
 from html_shell import page_header as render_page_header, page_footer as render_page_footer, page_head as render_page_head
 from signal_page_rendering import SignalPageContext, signal_row as render_signal_row, signals_index_html as render_signals_index_html
@@ -12192,10 +12193,13 @@ def build_discovery_pages(items, current_items):
             related_link = '<section class="signal-deep-dive shell" aria-label="Related JetBrains Copilot update"><h2>Latest Copilot for JetBrains automation update</h2><p>Read the <a href="' + related_route + '">December 2026 update on scheduled automations, remote sessions and MCP prompts</a>.</p></section>'
             jetbrains_related.write_text(related_html.replace("</main>", related_link + "</main>", 1), encoding="utf-8")
 
+    # Preserve the independently authored Gemini breach report and its discovery paths.
+    apply_gemini_hack_discovery(ROOT)
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56", "github-copilot-jetbrains-automation"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56", "github-copilot-jetbrains-automation", "google-gemini-4-hack"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")

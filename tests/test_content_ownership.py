@@ -26,6 +26,7 @@ def main() -> None:
         "tools/my-authored-guide/index.html",
         "brief/2026-11-07/index.html",
         "signals/tesla-optimus-robot-ai5-price-release-date/index.html",
+        "signals/google-gemini-4-hack/index.html",
     )
     generated = (
         "signals/latest/index.html", "topics/ai-agents/index.html",

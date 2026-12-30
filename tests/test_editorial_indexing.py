@@ -154,4 +154,6 @@ if __name__ == "__main__":
     if "--post-build" in sys.argv:
         test_generated_sitemap()
         test_historical_indexing_snapshot()
+        from test_gemini_hack_editorial import test_gemini_hack_editorial
+        test_gemini_hack_editorial()
     print("PASS: human-only signal indexability, sitemap and orphan noindex policies")
