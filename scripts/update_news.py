@@ -12200,10 +12200,20 @@ def build_discovery_pages(items, current_items):
     # Keep the owner-approved Meta AI economy news analysis discoverable across feed rebuilds.
     apply_meta_wang_discovery(ROOT)
 
+    # Preserve the reviewed Google monthly analysis in the Signals discovery path.
+    google_route = "/signals/google-ai-updates-december-2026/"
+    google_index = SIGNALS_DIR / "index.html"
+    if (SIGNALS_DIR / "google-ai-updates-december-2026" / "index.html").is_file() and google_index.is_file():
+        google_html = google_index.read_text(encoding="utf-8")
+        if google_route not in google_html:
+            spotlight = '<section class="shell signals-snapshot" aria-label="Google AI December 2026 analysis"><div class="intel-section-head"><div><p class="eyebrow">AI NEWS ANALYSIS · DECEMBER 31, 2026</p><h2>Google AI Updates in December 2026: Gemini Helium, Agents and New Models</h2><p>Compare Google’s monthly AI updates, availability and the evidence behind efficiency claims.</p></div><a href="' + google_route + '">Read the analysis →</a></div></section>'
+            google_html = google_html.replace('<section class="shell signals-snapshot"', spotlight + '<section class="shell signals-snapshot"', 1)
+            google_index.write_text(google_html, encoding="utf-8")
+
     # Earlier builds left signal routes which no longer exist in the current
     # archive. Demote those as well, or they could stay indexed indefinitely.
     retire_unapproved_signal_routes(
-        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56", "github-copilot-jetbrains-automation", "google-gemini-4-hack", "meta-ai-chief-alexandr-wang-leaked-audio-ai-economy"}
+        SIGNALS_DIR, {row["signal_slug"] for row in indexable_legacy_items} | {"microsoft-365-outage-outlook-teams-copilot-2026", "tesla-optimus-robot-ai5-price-release-date", "openai-eim-1-ai-agents-wedding", "openai-gpt-ada-animation", "gpt-ada-physics-research", "amazon-ai-shopping-agent", "gpt-ada-github-copilot-preview", "lfm3-dflash2-local-ai-speed", "google-ai-nmr-molecular-structures", "claude-opus-sonnet-56", "github-copilot-jetbrains-automation", "google-gemini-4-hack", "meta-ai-chief-alexandr-wang-leaked-audio-ai-economy", "google-ai-updates-december-2026"}
     )
 
     (COMPARE_DIR / "index.html").write_text(compare_index_html(items), encoding="utf-8")
