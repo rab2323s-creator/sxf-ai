@@ -92,7 +92,15 @@
 .enhanced .pricing-model-cell {position:relative;padding-left:48px!important}
 #pricing-main .pick {position:absolute;left:15px;top:14px;width:17px;height:17px;min-height:0;padding:0;margin:0;cursor:pointer;accent-color:var(--accent)}
 .pick::before {content:"";position:absolute;inset:-8px}
-.enhanced .maker {display:block;color:var(--soft);font-size:11px;margin-top:1px}
+.enhanced .maker {display:inline;color:var(--soft);font-size:12px;white-space:normal;margin-left:7px}
+.enhanced .pricing-model-cell>a {line-height:1.35}
+.enhanced .pricing-verification[data-state="checked"] {color:#b4c6b7}
+.enhanced .pricing-verification[data-state="checked"]::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-right:5px;vertical-align:1px}
+@media(min-width:721px) {
+  .enhanced tbody :is(td,th) {padding-block:7px}
+  .enhanced td:last-child a {padding:2px 0}
+  .enhanced .pricing-details:not([open]) summary {padding-bottom:0}
+}
 .enhanced .pricing-verification {margin:1px 0 0}
 .enhanced .pricing-details:not([open]) {font-size:11px}
 .enhanced .pricing-details[open] {margin-top:5px}
@@ -125,12 +133,15 @@
 .calc-head a,.calc-links,.calc-rules {font-size:12px}
 .calc-head a {display:none}
 #calculator .pricing-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#calculator .model-field, #pricingScopeField,#pricingRegionField,#pricingCacheModeField {grid-column:1/-1}
-#calculator .pricing-token-grid {display:contents}
+#calculator .pricing-form:has(#pricingServiceTierField[hidden]) .model-field, #pricingScopeField,#pricingRegionField,#pricingCacheModeField {grid-column:1/-1}
+#pricingCacheFields {grid-column:1/-1;color:var(--soft);font-size:12px}
+#pricingCacheFields summary {padding-block:5px;color:var(--accent);font-weight:600}
+#cacheSummary {color:var(--soft);margin-left:5px}
+.cache-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-block:6px}
+.cache-options label:last-child {grid-column:1/-1}
 #calculator input[type=number] {appearance:textfield}
 #calculator input::-webkit-inner-spin-button {appearance:none}
-#calculator .pricing-form:has(#pricingServiceTierField[hidden]) .pricing-field:has(#pricingDate) {grid-column:1/-1}
-.quote {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:end;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding:16px 0 12px}
+.quote {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:end;gap:8px;margin-top:8px;border-top:1px solid var(--line);padding:16px 0 12px}
 .quote>div {display:flex;flex-direction:column-reverse;font-size:12px;color:var(--soft);gap:5px}
 .quote strong {font-weight:760;line-height:1.1;letter-spacing:-.04em;color:var(--text);font-size:21px}
 #pricingMonthly {font-size:clamp(30px,2.7vw,41px);color:var(--accent)}
@@ -173,7 +184,11 @@
 #pricingNativeTotal {font-size:36px;color:var(--accent);letter-spacing:-.04em}
 .pricing-history-filter {max-width:420px;margin-bottom:15px}
 .pricing-history article {display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;padding:16px}
-.pricing-history article time {color:var(--soft)}
+.pricing-history article time {color:var(--soft);font-size:12px}
+.pricing-history article strong {display:flex;align-items:center;gap:9px}
+.pricing-history article strong::before {content:"";background:var(--accent);width:6px;height:6px;flex-shrink:0;border-radius:50%}
+.pricing-history article a {color:var(--accent2)}
+.pricing-history details[open] p {background:#121923;padding:12px;border-radius:8px}
 .pricing-history details {grid-column:1/-1;font-size:13px}
 .pricing-method-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 .pricing-method-grid span {color:var(--accent);font-size:11px;font-weight:700}
@@ -239,9 +254,8 @@
   .pricing-table .pricing-model-cell>a {font-size:15px}
   .enhanced .pricing-model-cell {padding-left:32px!important}
   #pricing-main .pick {left:0;top:3px;width:20px;height:20px}
-  .enhanced .maker,.enhanced .pricing-verification {display:inline-block;font-size:11px}
-  .enhanced .maker {display:block}
-  .enhanced .pricing-details summary {padding:6px 0 0}
+  .enhanced .pricing-verification {display:block;font-size:11px}
+  .enhanced .pricing-details summary {padding:6px 0 2px;min-height:28px}
   .pricing-table td::before {display:block;font-size:10px;color:#abb8c9;font-weight:600;margin-bottom:3px}
   .pricing-table td:nth-child(2)::before {content:"Provider"}
   .pricing-table td:nth-child(3)::before {content:"Context"}
@@ -270,7 +284,7 @@
 }
 @media(max-width:380px) {
   #calculator {padding:12px}
-  #calculator .pricing-field:has(#pricingDate),#pricingServiceTierField {grid-column:1/-1}
+  #calculator .pricing-field:has(#pricingDate),#pricingServiceTierField,#calculator .model-field,#calculator .pricing-field:has(#pricingRequests) {grid-column:1/-1}
   .pricing-breakdown {grid-template-columns:1fr}
   .pricing-stats span+span {padding-left:7px;margin-left:7px}
   .pricing-stats span:nth-child(4) {margin-left:0;padding:0}

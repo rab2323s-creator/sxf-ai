@@ -61,6 +61,14 @@ try:
             assert page.locator("[data-pricing-row]:visible").count() == 10
             if width in (390, 1024, 1440):
                 page.screenshot(path=f"compare-pricing-{width}-test.png")
+            if width == 1440:
+                with page.expect_download() as exported:
+                    page.locator("#pricingExport").click()
+                with exported.value.path().open(newline="") as stream:
+                    all_rows = list(csv.reader(stream))
+                assert len(all_rows) == MODEL_COUNT + 1
+                assert all(len(row) == len(all_rows[0]) for row in all_rows)
+                assert any(row[:3] == ["GPT-6 Astra", "OpenAI", "1,050,000 tokens"] for row in all_rows)
             page.locator('[data-category-filter="rerank"]').click()
             assert page.locator('[data-pricing-row]:visible').count() > 0
             assert not page.locator('[data-pricing-row]:visible:not([data-category="rerank"])').count()
@@ -102,6 +110,7 @@ try:
             page.locator("#pricingModel").select_option("gpt-5.6-sol")
             page.locator("#pricingDate").fill("2026-11-30")
             page.locator("#pricingInput").fill("100000")
+            page.locator("#pricingCacheFields summary").click()
             page.locator("#pricingCached").fill("0")
             page.locator("#pricingOutput").fill("10000")
             page.locator("#pricingRequests").fill("1000")
@@ -169,6 +178,7 @@ try:
         page.locator("#pricingModel option").first.wait_for(state="attached")
         page.locator("#pricingModel").select_option("qwen3.8-max")
         page.locator("#pricingInput").fill("3000")
+        page.locator("#pricingCacheFields summary").click()
         page.locator("#pricingCached").fill("1000")
         page.locator("#pricingOutput").fill("800")
         page.locator("#pricingRequests").fill("10000")

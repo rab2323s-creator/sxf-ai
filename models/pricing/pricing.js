@@ -113,7 +113,8 @@
     for(const entry of top){
       const line=document.createElement("div"),name=document.createElement("a"),amount=document.createElement("strong");
       name.href=entry.model.sxf_url;name.textContent=entry.model.model+(entry.snapshot?" · snapshot":"");
-      amount.textContent=money(entry.total);const bar=create("span",null,"rank-bar");
+      amount.textContent=money(entry.total);
+      const bar=create("span",null,"rank-bar");
       bar.setAttribute("aria-hidden","true");
       bar.style.setProperty("--fraction",max ? entry.total/max : 0);
       line.append(name,bar,amount);comparison.append(line);
@@ -181,6 +182,29 @@
     if(cls) node.className = cls;
     return node;
   };
+  // Move the existing inputs, keeping one calculation and one set of event listeners.
+  function groupCacheSettings(){
+    const form=el("calculator").querySelector(".pricing-form");
+    const details=create("details");
+    details.id="pricingCacheFields";
+    const summary=create("summary","Cache settings ");
+    const counts=create("span");
+    counts.id="cacheSummary";
+    summary.append(counts);
+    const options=create("div",null,"cache-options");
+    options.append(...[cachedInput,cacheWriteTokens,cacheWriteKind].map(input=>input.closest("label")));
+    details.append(summary,options);
+    serviceField.after(scopeField,regionField,cacheField);
+    for(const input of [uncachedInput,outputTokens,cachedInput]){
+      input.closest("label").querySelector("span").append(" tokens");
+    }
+    form.append(...[uncachedInput,outputTokens,requests,pricingDate].map(input=>input.closest("label")),details);
+    for(const group of form.querySelectorAll(".pricing-token-grid")){
+      if(!group.childElementCount) group.remove();
+    }
+  }
+  groupCacheSettings();
+
   for (const [key,control] of Object.entries(controls)) {
     const value = params.get(key);
     if(value && (control===search || [...control.options].some(o=>o.value===value))) control.value=value;
@@ -370,6 +394,9 @@
     if (!model) return;
     const values=[uncachedInput,cachedInput,cacheWriteTokens,outputTokens].map(el=>el.value===""?NaN:Number(el.value));
     const [input,cached,cacheWrite,output]=values;
+    el("cacheSummary").textContent=![cached,cacheWrite].every(n=>Number.isSafeInteger(n)&&n>=0)
+      ? "· Check token counts" : cached || cacheWrite
+      ? "· "+cached.toLocaleString("en-US")+" read / "+cacheWrite.toLocaleString("en-US")+" write" : "";
     const count=requests?.value===""?NaN:Number(requests?.value||1);
     const date=pricingDate.value||utcToday();
     const validCount=Number.isSafeInteger(count)&&count>=1&&count<=1000000000;
@@ -458,7 +485,7 @@
       else if(expired)state="Expired snapshot";
       else if(beforeStoredPeriod)state="No active rate";
       else if(stale && state!=="No active rate")state="Review required";
-      node.dataset.state=expired?"expired":stale||review?"review":"checked";
+      node.dataset.state=state==="Checked"?"checked":expired?"expired":stale||review?"review":"other";
       node.textContent=state+" · "+node.dataset.checked;
     }
   };
@@ -492,11 +519,22 @@
       const selected=historySelect?.value||"all", matches=events.filter(e=>selected==="all"||e.model_id===selected);
       for(const event of matches){
         const article=document.createElement("article"), label=document.createElement("strong"), date=document.createElement("time");
-        label.textContent=event.model_id;date.textContent=event.verified_at;date.dateTime=event.verified_at;
+        label.textContent=byId.get(event.model_id)?.model || event.model_id;
+        date.textContent="Observed "+event.verified_at;
+        date.dateTime=event.verified_at;
         article.append(label,date);
         const change=event.changes.find(c=>c.field==="pricing"), details=document.createElement("details"), summary=document.createElement("summary"), before=document.createElement("p"), after=document.createElement("p");
         summary.textContent="Inspect recorded pricing change";before.textContent="Before: "+priceSummary(change.before);after.textContent="After: "+priceSummary(change.after);
-        details.append(summary,before,after);article.append(details);historyNode.append(article);
+        details.append(summary,before,after);
+        if(change.source_url?.startsWith("https://")){
+          const source=create("a","View evidence ↗");
+          source.href=change.source_url;
+          source.target="_blank";
+          source.rel="noopener noreferrer";
+          details.append(source);
+        }
+        article.append(details);
+        historyNode.append(article);
       }
       if(!matches.length)historyNode.textContent="No recorded pricing changes.";
     };
