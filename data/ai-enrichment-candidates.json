@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "708ab6fe7c00ba18d538cf8dc1a05daba0c05dfe029d2036768883f0f8d9c457",
-  "candidate_count": 9,
+  "snapshot_hash": "3aaa7dade9ea8d7b1029ae52e6045695121e96727ced26a189806e661582d222",
+  "candidate_count": 8,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -2081,79 +2081,6 @@
     },
     {
       "rank": 7,
-      "signal_slug": "embeddinggemma-biomedicine",
-      "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
-      "title": "Introducing EmbeddingGemma for Biomedicine",
-      "source": "Google AI",
-      "category": "Tools",
-      "published": "2026-12-17T17:00:00Z",
-      "priority_score": 136,
-      "evidence_hash": "b36ce288c441e41c38aa3749d25823ad838b4aa4e4801f84413e8e282c2d35ed",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "Model-specific; see pricing_basis",
-          "scope": "Provider-published Standard API pricing normalized to each model's explicit pricing_basis, plus separately sourced service_tiers and media_billing observations where available. Dates, billing scope, dimensions and review restrictions apply; unsupported prices remain unavailable.",
-          "source_urls": []
-        },
-        "signal": {
-          "title": "Introducing EmbeddingGemma for Biomedicine",
-          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-          "signal_url": "https://sxf.si/signals/embeddinggemma-biomedicine/",
-          "source": "Google AI",
-          "published": "2026-12-17T17:00:00Z",
-          "category": "Tools",
-          "tags": [
-            "Google AI"
-          ],
-          "summary": "Google released EmbeddingGemma for Biomedicine on December 17, 2026: a local-capable multimodal embedding model mapping clinical text, medical imagery and single-cell profiles into a shared 768-dimensional retrieval space. Google's reported results are encouraging, but neither a clinical approval nor independent SXF validation.",
-          "signal_score": 46,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "search-worthy-event",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [],
-        "source_urls": [
-          "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 8,
       "signal_slug": "openai-safety-cases-41-pauses",
       "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
       "title": "An update on OpenAI’s approach to safety cases",
@@ -2228,7 +2155,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 9,
+      "rank": 8,
       "signal_slug": "the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc",
       "signal_url": "https://sxf.si/signals/the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc/",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
