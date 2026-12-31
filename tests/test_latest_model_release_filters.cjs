@@ -8,6 +8,8 @@ const cards = [
   {dataset:{releaseDate:"2026-12-07",type:"Audio",access:"API access"},textContent:"Yesterday audio"},
   {dataset:{releaseDate:"2026-12-02",type:"Language",access:"Open weights"},textContent:"Six days ago"},
   {dataset:{releaseDate:"2026-12-01",type:"Language",access:"Open weights"},textContent:"Seven days ago"},
+  {dataset:{releaseDate:"2026-11-09",type:"Audio",access:"API access"},textContent:"Twenty nine days ago"},
+  {dataset:{releaseDate:"2026-11-08",type:"Audio",access:"API access"},textContent:"Thirty days ago"},
   {dataset:{releaseDate:"2026-12-09",type:"Language",access:"API access"},textContent:"Future model"}
 ];
 let clock="2026-12-08T23:59:59Z";
@@ -20,6 +22,10 @@ const visible=()=>cards.filter(c=>!c.hidden).map(c=>c.textContent);
 change(period,"1");assert.deepEqual(visible(),["Today model"]);assert.equal(empty.hidden,true);
 change(type,"Audio");assert.equal(empty.hidden,false);assert.match(empty.textContent,/match these filters/);
 change(type,"all");change(period,"7");assert.deepEqual(visible(),["Today model","Yesterday audio","Six days ago"]);
+change(period,"30");assert.deepEqual(visible(),["Today model","Yesterday audio","Six days ago","Seven days ago","Twenty nine days ago"]);
+change(elements["release-access"],"API access");assert.deepEqual(visible(),["Yesterday audio","Twenty nine days ago"]);
+elements["release-search"].value=" YESTERDAY ";elements["release-search"].handlers.input();assert.deepEqual(visible(),["Yesterday audio"]);
+elements["release-search"].value="";elements["release-search"].handlers.input();change(elements["release-access"],"all");
 clock="2026-12-10T00:00:00Z";change(period,"1");assert.equal(empty.hidden,false);assert.match(empty.textContent,/No verified AI model releases recorded for today/);
-change(period,"all");assert.equal(visible().length,5);
-console.log("PASS: Today UTC, 7-day range, combined filters and truthful empty states");
+change(period,"all");assert.equal(visible().length,7);
+console.log("PASS: UTC date ranges, type, access, search and truthful empty states");
