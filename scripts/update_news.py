@@ -11385,7 +11385,20 @@ def model_pricing_page_html():
     today = datetime.now(timezone.utc).date()
     today_iso = today.isoformat()
 
+    # Classify by task, not accepted inputs: a vision-capable LLM is not an image generator.
+    categories = {
+        "text": ("Text / LLM", set()),
+        "image": ("Image", {"image-generation"}),
+        "audio": ("Audio", {"music-generation", "tts", "transcription", "speech-to-speech"}),
+        "video": ("Video", {"video-generation"}),
+        "embedding": ("Embedding", {"embeddings"}),
+        "rerank": ("Rerank", {"rerank"}),
+        "ocr": ("OCR", {"ocr"}),
+    }
+
     def row_html(model):
+        capabilities = set(model.get("capabilities", []))
+        category = next((key for key, (_, tasks) in categories.items() if capabilities & tasks), "text")
         pricing_status = model_pricing_status(model)
         basis = model.get("pricing_basis", {})
         meter = basis.get("meter")
@@ -11511,7 +11524,7 @@ def model_pricing_page_html():
         elif meter != "tokens" and display_unit:
             primary_label = f"Not published · {display_unit}"
 
-        return f'''<tr data-pricing-row data-model-id="{escape(model["model_id"], quote=True)}" data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}" data-meter="{escape(str(meter or ""), quote=True)}" data-lifecycle="{escape(lifecycle, quote=True)}" data-status="{escape(pricing_status, quote=True)}">
+        return f'''<tr data-pricing-row data-category="{category}" data-model-id="{escape(model["model_id"], quote=True)}" data-provider="{escape(model["provider"], quote=True)}" data-search="{escape(search, quote=True)}" data-meter="{escape(str(meter or ""), quote=True)}" data-lifecycle="{escape(lifecycle, quote=True)}" data-status="{escape(pricing_status, quote=True)}">
           <th class="pricing-model-cell" scope="row">
             <a href="{escape(model["sxf_url"], quote=True)}">{escape(model["model"])}</a>
             <small>{escape(model["model_id"])}</small>
@@ -11527,10 +11540,11 @@ def model_pricing_page_html():
         </tr>'''
 
     rows = "".join(re.sub(r"\n +(?=<)", "\n", row_html(model)) for model in models)
-    filter_buttons = ['<button class="pricing-filter is-active" type="button" data-pricing-filter="all" aria-pressed="true">All</button>'] + [
-        f'<button class="pricing-filter" type="button" data-pricing-filter="{escape(provider, quote=True)}" aria-pressed="false">{escape(provider)}</button>'
-        for provider in providers
-    ]
+    provider_options = "".join(f'<option>{escape(provider)}</option>' for provider in providers)
+    category_buttons = "".join(
+        f'<button type="button" data-category-filter="{key}" aria-pressed="false">{label}</button>'
+        for key, (label, _) in categories.items()
+    )
 
     faq = [
         (
@@ -11635,7 +11649,7 @@ def model_pricing_page_html():
 
     description = "Compare AI model pricing and API costs across OpenAI, Anthropic, Google, xAI and Meta. See input, cached and output rates, context windows and specs."
     head = page_head("AI Model Pricing Comparison — API Costs, Context & Specs | SXF / AI", description, canonical, schema)
-    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261130-3" />\n    </head>')
+    head = head.replace("</head>", '      <link rel="stylesheet" href="/models/pricing/pricing.css?v=20261231-explorer" />\n    </head>')
     return f'''<!doctype html><html lang="en">{head}
     <body class="intel-page pricing-page">
       <a class="skip-link" href="#pricing-main">Skip to model pricing</a>
@@ -11643,46 +11657,46 @@ def model_pricing_page_html():
       <main id="pricing-main">
         <section class="pricing-hero shell">
           <nav class="intel-breadcrumb" aria-label="Breadcrumb"><a href="/">SXF</a><span>/</span><a href="/models/">Models</a><span>/</span><span>Pricing</span></nav>
-          <div class="pricing-hero-grid">
-            <div>
-              <p class="eyebrow">CATALOG SNAPSHOT {escape(verified)} · PRIMARY-SOURCE VERIFIED DATES VARY BY MODEL</p>
-              <h1>AI Model Pricing &amp; API Cost Comparison</h1>
-            </div>
-            <div class="pricing-hero-copy">
-              <p>One source-backed view of Standard API pricing and core limits across frontier and specialist models. Native billing units remain explicit; incompatible units are never forced into a single rate.</p>
-              <div class="pricing-hero-actions">
-                <a class="primary-cta" href="#calculator">Calculate cost <span>↓</span></a>
-                <a class="secondary-cta" href="/tools/ai-model-cost-calculator/">Full cost calculator</a>
-                <a class="secondary-cta" href="/tools/ai-project-cost-calculator/">Estimate a multi-model workflow</a>
-                <a class="secondary-cta" href="/data/model-pricing.json">Open current dataset</a><a class="secondary-cta" href="/api/v1/models.json">Public API JSON</a><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a>
-              </div>
-            </div>
+          <div class="pricing-intro">
+            <h1>AI Model Pricing &amp; API Cost Comparison</h1>
+            <a class="primary-cta" href="#calculator">Calculate cost <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="pricing-meta-strip">
-            <div><span>MODELS</span><strong>{len(models)}</strong></div>
-            <div><span>PROVIDERS</span><strong>{len(providers)}</strong></div>
-            <div><span>BASELINE</span><strong>Standard API</strong></div>
-            <div><span>UNIT</span><strong>Model-specific</strong></div>
+          <div class="pricing-stats">
+            <span><b>{len(models)}</b> models</span><span><b>{len(providers)}</b> providers</span>
+            <span>Standard API</span><span>Catalog snapshot · {escape(verified)}</span>
+            <span>Primary-source verified dates vary by model</span>
           </div>
+          <nav class="price-nav" aria-label="Pricing sections">
+            <a href="#explorer">Pricing explorer</a><a href="#calculator">Cost calculator</a>
+            <a href="#specialist">Specialist rates</a><a href="#history">Price history</a><a href="#method">Methodology</a>
+          </nav>
         </section>
 
-        <section class="pricing-section shell" aria-labelledby="pricing-table-title">
-          <div class="pricing-section-head">
-            <div><p class="eyebrow">PRICING DATABASE</p><h2 id="pricing-table-title">Compare the published baseline.</h2></div>
-            <p>Rates below reflect the catalog's verified Standard period in each model's native billing basis. Model-specific long-context or scheduled-rate changes are called out in the model row.</p>
-          </div>
-          <div class="pricing-toolbar">
-            <label class="pricing-search"><span class="sr-only">Search models</span><input id="pricingSearch" type="search" placeholder="Search model, provider or family…" autocomplete="off"></label>
-            <div class="pricing-filters" aria-label="Filter pricing table">{"".join(filter_buttons)}</div>
-          </div>
-          <div class="pricing-refine" aria-label="Refine comparison">
+        <div class="pricing-workspace shell">
+        <section id="explorer" aria-labelledby="pricing-table-title">
+          <h2 id="pricing-table-title" class="sr-only">AI model pricing comparison</h2>
+          <div class="explorer-controls" hidden>
+            <div class="categories" role="group" aria-label="Model category">
+              <button type="button" data-category-filter="all" aria-pressed="true">All</button>{category_buttons}
+            </div>
+            <div class="pricing-toolbar">
+              <label class="pricing-search"><span class="sr-only">Search models</span><input id="pricingSearch" type="search" placeholder="Search models or providers" autocomplete="off"></label>
+              <select id="pricingProvider" aria-label="Provider"><option value="all">All providers</option>{provider_options}</select>
+              <button type="button" id="moreFilters" aria-controls="extraFilters" aria-expanded="false">Filters</button>
+            </div>
+            <div id="extraFilters" class="pricing-refine" hidden>
             <label>Billing unit <select id="pricingMeter"><option value="all">All units</option><option value="tokens">Tokens</option><option value="pages">Pages</option><option value="minutes">Minutes</option><option value="characters">Characters</option><option value="images">Images</option><option value="requests">Requests</option><option value="search_units">Search units</option><option value="instance_hours">Instance hours</option></select></label>
             <label>Lifecycle <select id="pricingLifecycle"><option value="all">All models</option><option value="current">Current</option><option value="preview">Preview</option><option value="legacy">Legacy</option><option value="deprecated">Historical</option></select></label>
             <label>Rate status <select id="pricingStatus"><option value="all">All rates</option><option value="official-paid">Published paid</option><option value="free-preview">Free preview</option><option value="partner-priced">Partner priced</option><option value="not-published">Not published</option><option value="self-hosted">Self-hosted</option></select></label>
             <label>Sort <select id="pricingSort"><option value="default">Catalog order</option><option value="name">Model A–Z</option><option value="provider">Provider A–Z</option><option value="checked">Recently checked</option></select></label>
-            <button type="button" class="pricing-filter" id="pricingExport">Export visible CSV</button><button type="button" class="pricing-filter" id="pricingExportJSON" disabled>Export JSON</button>
+            </div>
+            <div class="result-meta">
+              <span id="pricingCount" role="status" aria-live="polite"></span>
+              <button id="resetFilters" type="button" hidden>Reset</button>
+              <span class="exports">Export <button type="button" id="pricingExport">CSV</button><button type="button" id="pricingExportJSON" disabled>JSON</button></span>
+            </div>
           </div>
-          <p id="pricingCount" class="pricing-count" role="status" aria-live="polite"></p>
+          <div class="unit-note">USD per 1M tokens unless another unit is shown. <span>“From” indicates a starting rate.</span></div>
           <div class="pricing-table-wrap" tabindex="0" role="region" aria-label="Model pricing comparison">
             <table class="pricing-table" role="table">
               <caption class="sr-only">Standard API pricing in native billing units and model limits</caption>
@@ -11691,24 +11705,30 @@ def model_pricing_page_html():
             </table>
           </div>
           <div id="pricingEmpty" class="pricing-empty" hidden>No models match this filter.</div>
-          <div class="pricing-source-note">
-            <span>Catalog verified {escape(verified)}. Promotional or scheduled rates can change; the official vendor documentation remains the final billing authority.</span>
-            <span><a href="/data/model-pricing.json">Current dataset ↗</a> · <a href="/data/model-history.json">Append-only change ledger ↗</a></span>
+          <div class="pager" hidden>
+            <button type="button" id="previousPage">← Previous</button>
+            <span id="pageNumber"></span>
+            <button type="button" id="nextPage">Next →</button>
           </div>
+          <div class="action-dock">
+          <a class="mobile-estimate" href="#calculator">Calculator <span id="mobileQuote"></span> ↓</a>
+          <div class="selection" hidden>
+            <span id="pickedCount" role="status"></span>
+            <button type="button" id="clearPicks">Clear</button>
+            <button type="button" id="comparePicks" aria-haspopup="dialog">Compare models</button>
+          </div>
+          </div>
+          <dialog id="compareDialog" aria-labelledby="compareTitle">
+            <form method="dialog"><h2 id="compareTitle">Compare models</h2><button>Close</button></form>
+            <p>Standard rates in USD. Token prices are per million. Compare only matching units and billing conditions.</p>
+            <div id="pickedModels"></div>
+          </dialog>
         </section>
 
-        <section id="calculator" class="pricing-section shell" aria-labelledby="calculator-title">
-          <div class="pricing-section-head">
-            <div><p class="eyebrow">TOKEN COST CALCULATOR</p><h2 id="calculator-title">Estimate one workload.</h2></div>
-            <p>Enter uncached input, cache reads, cache writes and output as separate token counts. The calculator selects a dated Standard period, a regional request-length tier, or a published service tier. Observation dates and effective dates are shown separately.</p>
-          </div>
-          <div class="pricing-calculator-shell">
-            <article class="pricing-calculator">
-              <p class="pricing-label">WORKLOAD INPUT</p>
-              <h3>Request assumptions.</h3>
-              <p>Direct token charges for the selected service tier and billing scope. Tool and storage charges are outside this estimate.</p>
-              <div class="pricing-form">
-                <label class="pricing-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label><label class="pricing-field" id="pricingRegionField" hidden><span>Regional endpoint</span><select id="pricingRegion"></select></label><label class="pricing-field" id="pricingCacheModeField" hidden><span>Cache billing mode</span><select id="pricingCacheMode"></select></label>
+        <section id="calculator" aria-labelledby="calculator-title">
+          <div class="calc-head"><h2 id="calculator-title">Workload estimate</h2><a href="#explorer">Back to rates ↑</a></div>
+          <div class="pricing-form">
+                <label class="pricing-field model-field"><span>Model</span><select id="pricingModel" aria-label="Model"></select></label><label class="pricing-field" id="pricingScopeField" hidden><span>Published billing scope</span><select id="pricingScope" aria-label="Published billing scope"></select></label><label class="pricing-field" id="pricingRegionField" hidden><span>Regional endpoint</span><select id="pricingRegion"></select></label><label class="pricing-field" id="pricingCacheModeField" hidden><span>Cache billing mode</span><select id="pricingCacheMode"></select></label>
                 <label class="pricing-field" id="pricingServiceTierField" hidden><span>Service tier</span><select id="pricingServiceTier" aria-label="Service tier"><option value="Standard">Standard</option></select></label>
                 <label class="pricing-field"><span>Billing date</span><input id="pricingDate" type="date" value="{escape(verified, quote=True)}"></label>
                 <div class="pricing-token-grid">
@@ -11721,34 +11741,45 @@ def model_pricing_page_html():
                   <label class="pricing-field"><span>Cache write rate</span><select id="pricingCacheWriteKind"><option value="cache_write">Catalog baseline</option><option value="cache_write_5m">5 minutes</option><option value="cache_write_1h">1 hour</option><option value="cache_write_12h">12 hours</option></select></label>
                 </div>
                 <label class="pricing-field"><span>Requests per month</span><input id="pricingRequests" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric"></label>
-                <div class="pricing-presets" aria-label="Calculator presets">
-                  <button class="pricing-preset" type="button" data-pricing-preset data-input="10000" data-cached="0" data-output="1000">10K + 1K</button>
-                  <button class="pricing-preset" type="button" data-pricing-preset data-input="100000" data-cached="0" data-output="10000">100K + 10K</button>
-                  <button class="pricing-preset" type="button" data-pricing-preset data-input="500000" data-cached="0" data-output="50000">500K + 50K</button>
-                  <button class="pricing-preset" type="button" data-pricing-preset data-input="0" data-cached="1000000" data-output="100000">1M cached + 100K</button>
-                </div>
-              </div>
-            </article>
-            <article class="pricing-result" aria-live="polite">
-              <p class="pricing-label">ESTIMATED DIRECT TOKEN COST</p>
-              <h3>Direct API estimate.</h3>
-              <p>Calculated from the same public catalog used to render the table above.</p>
-              <div class="pricing-total"><span>ESTIMATED TOTAL</span><strong id="pricingTotal">—</strong></div>
-              <div class="pricing-monthly"><span>Estimated monthly cost</span><strong id="pricingMonthly">—</strong></div><div class="pricing-breakdown">
+          </div>
+          <div class="quote" aria-live="polite">
+            <div class="pricing-monthly"><span>Estimated monthly cost</span><strong id="pricingMonthly">—</strong></div>
+              <div class="pricing-total"><span>Per request</span><strong id="pricingTotal">—</strong></div>
+          </div>
+          <div id="costBar" aria-hidden="true" hidden></div>
+          <div class="pricing-breakdown" role="group" aria-label="Charges per request">
                 <div><span>Uncached input</span><strong id="pricingInputCost">—</strong></div>
                 <div><span>Cached input</span><strong id="pricingCachedCost">—</strong></div>
                 <div><span>Cache writes</span><strong id="pricingCacheWriteCost">—</strong></div>
                 <div><span>Output</span><strong id="pricingOutputCost">—</strong></div>
               </div>
-              <div id="pricingRateProfile" class="pricing-rate-profile">Loading pricing dataset…</div>
-              <a id="pricingRateSource" hidden target="_blank" rel="noopener noreferrer">Official rate source ↗</a>
-              <div id="pricingWarning" class="pricing-warning" hidden></div><div class="pricing-comparison"><h3>Compare this workload.</h3><p>Ranked by monthly direct token cost using current, recently checked models with documented limits and compatible Global rates for the selected service tier. This is not a quality ranking.</p><div id="pricingComparison" aria-live="polite"></div></div>
-            </article>
+          <div id="pricingWarning" class="pricing-warning" role="status" hidden></div>
+          <div class="pricing-comparison">
+            <h3>Same workload <span>Monthly cost</span></h3>
+            <div id="pricingComparison"></div>
+            <p>Recently checked Global rates for compatible models. Ranked by direct token cost only. Tools and storage excluded.</p>
           </div>
+          <details class="calc-rules">
+            <summary>Rate details &amp; presets</summary>
+            <div id="pricingRateProfile" class="pricing-rate-profile">Loading pricing dataset…</div>
+            <a id="pricingRateSource" hidden target="_blank" rel="noopener noreferrer">Official rate source ↗</a>
+            <div class="pricing-presets" aria-label="Calculator presets">
+              <button class="pricing-preset" type="button" data-pricing-preset data-input="10000" data-cached="0" data-output="1000">10K + 1K</button>
+              <button class="pricing-preset" type="button" data-pricing-preset data-input="100000" data-cached="0" data-output="10000">100K + 10K</button>
+              <button class="pricing-preset" type="button" data-pricing-preset data-input="500000" data-cached="0" data-output="50000">500K + 50K</button>
+              <button class="pricing-preset" type="button" data-pricing-preset data-input="0" data-cached="1000000" data-output="100000">1M cached + 100K</button>
+            </div>
+          </details>
+          <div class="calc-links"><a href="/tools/ai-model-cost-calculator/">Full calculator ↗</a><a href="/tools/ai-project-cost-calculator/">Multi-model workflow ↗</a></div>
         </section>
+        </div>
+        <div class="pricing-source-note shell">
+          <span>Check the official source for current billing terms. Verification dates vary by model.</span>
+          <span><a href="/data/model-pricing.json">Current dataset ↗</a> · <a href="/api/v1/models.json">Public API JSON ↗</a></span>
+        </div>
 
-        <section class="pricing-section shell" aria-labelledby="pricing-native-title">
-          <div class="pricing-section-head"><div><p class="eyebrow">NATIVE BILLING</p><h2 id="pricing-native-title">Estimate a specialist rate.</h2></div><p>Calculate the documented billing dimension only. Starting prices, quality modes, standby charges and other extras are not silently included.</p></div>
+        <section id="specialist" class="pricing-section shell" aria-labelledby="pricing-native-title">
+          <div class="pricing-section-head"><div><p class="eyebrow">NATIVE BILLING</p><h2 id="pricing-native-title">Specialist pricing calculator</h2></div><p>Uses the billing date in the workload estimate. Calculates one billing dimension at a time. Starting prices, quality modes, standby charges and other extras are not silently included.</p></div>
           <div class="pricing-calculator-shell">
             <article class="pricing-calculator"><div class="pricing-form">
               <label class="pricing-field"><span>Model or service</span><select id="pricingNativeModel"></select></label>
@@ -11760,14 +11791,14 @@ def model_pricing_page_html():
             <article class="pricing-result" aria-live="polite"><p class="pricing-label">PUBLISHED DIMENSION ONLY</p><div class="pricing-total"><span>ESTIMATED MONTHLY BASE CHARGE</span><strong id="pricingNativeTotal">—</strong></div><p id="pricingNativeNote">Uses the billing date selected above. This is not a complete invoice.</p><a id="pricingNativeSource" hidden target="_blank" rel="noopener noreferrer">Official rate source ↗</a></article>
           </div>
         </section>
-        <section class="pricing-section shell" aria-labelledby="pricing-history-title">
-          <div class="pricing-section-head"><div><p class="eyebrow">PRICE INTELLIGENCE</p><h2 id="pricing-history-title">Pricing changes.</h2></div><p>Recorded changes are dated observations, not necessarily the effective billing date.</p></div>
+        <section id="history" class="pricing-section shell" aria-labelledby="pricing-history-title">
+          <div class="pricing-section-head"><div><p class="eyebrow">PRICE INTELLIGENCE</p><h2 id="pricing-history-title">AI model price history</h2></div><p>Recorded changes are dated observations, not necessarily the effective billing date.</p></div>
           <label class="pricing-field pricing-history-filter"><span>Model history</span><select id="pricingHistoryModel"><option value="all">All recorded pricing changes</option></select></label><div id="pricingHistory" class="pricing-history" aria-live="polite"><p>Loading recorded pricing changes…</p></div>
           <p><a class="secondary-cta" href="/data/model-history.json">Open change ledger</a></p>
         </section>
-        <section class="pricing-section shell">
+        <section id="method" class="pricing-section shell">
           <div class="pricing-section-head">
-            <div><p class="eyebrow">METHODOLOGY</p><h2>Comparable first. Caveats visible.</h2></div>
+            <div><p class="eyebrow">METHODOLOGY</p><h2>How we compare API prices</h2></div>
             <p>SXF separates directly comparable Standard token rates from service tiers and add-ons that can change the bill but are not equivalent across providers.</p>
           </div>
           <div class="pricing-method-grid">
@@ -11785,7 +11816,7 @@ def model_pricing_page_html():
       {page_footer()}
       <script src="/assets/pricing-policy.js?v=20261202-regional" defer></script>
       <script src="/assets/pricing-media.js?v=20261130-v1-rc" defer></script>
-      <script src="/models/pricing/pricing.js?v=20261202-regional" defer></script>
+      <script src="/models/pricing/pricing.js?v=20261231-explorer" defer></script>
     </body></html>'''
 
 

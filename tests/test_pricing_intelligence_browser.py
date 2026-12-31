@@ -57,6 +57,37 @@ try:
                     runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}
                 })).violations.map(({id, nodes}) => [id, nodes.map(node => node.target)])""")
                 assert not violations, (width, violations)
+            assert page.locator(".pricing-table-wrap").evaluate("n => n.scrollWidth <= n.clientWidth + 1"), width
+            assert page.locator("[data-pricing-row]:visible").count() == 10
+            if width in (390, 1024, 1440):
+                page.screenshot(path=f"compare-pricing-{width}-test.png")
+            if width == 1440:
+                with page.expect_download() as exported:
+                    page.locator("#pricingExport").click()
+                with exported.value.path().open(newline="") as stream:
+                    all_rows = list(csv.reader(stream))
+                assert len(all_rows) == MODEL_COUNT + 1
+                assert all(len(row) == len(all_rows[0]) for row in all_rows)
+                assert any(row[:3] == ["GPT-6 Astra", "OpenAI", "1,050,000 tokens"] for row in all_rows)
+            page.locator('[data-category-filter="rerank"]').click()
+            assert page.locator('[data-pricing-row]:visible').count() > 0
+            assert not page.locator('[data-pricing-row]:visible:not([data-category="rerank"])').count()
+            assert "category=rerank" in page.url
+            page.locator("#resetFilters").click()
+            page.locator(".pick:visible").first.check()
+            page.locator("#nextPage").click()
+            page.locator(".pick:visible").first.check()
+            page.locator("#comparePicks").click()
+            assert page.locator("#pickedModels article").count() == 2
+            assert page.locator("#compareDialog").evaluate("n => n.scrollWidth <= n.clientWidth + 1"), width
+            page.keyboard.press("Escape")
+            page.locator("#clearPicks").click()
+            page.locator("#previousPage").click()
+            page.locator('[data-model-id="gpt-6-astra"] .use-model').click()
+            assert page.locator("#pricingModel").input_value() == "gpt-6-astra"
+            assert page.locator("#costBar span").count() == 4
+            if width == 390:
+                page.screenshot(path="compare-pricing-calculator-test.png")
             page.locator("#pricingSearch").fill("claude haiku")
             assert page.locator("[data-pricing-row]:visible").count()>0
             assert page.locator("[data-pricing-row]:visible").count()<10
@@ -72,12 +103,14 @@ try:
                 csv_rows = list(csv.reader(exported.value.path().read_text().splitlines()))
                 assert len(csv_rows) == len(records) + 1, (csv_rows, records)
             page.locator("#pricingSearch").fill("")
+            page.locator("#moreFilters").click()
             page.locator("#pricingMeter").select_option("tokens")
             assert page.locator('[data-pricing-row]:visible:not([data-meter="tokens"])').count()==0
             page.locator("#pricingMeter").select_option("all")
             page.locator("#pricingModel").select_option("gpt-5.6-sol")
             page.locator("#pricingDate").fill("2026-11-30")
             page.locator("#pricingInput").fill("100000")
+            page.locator("#pricingCacheFields summary").click()
             page.locator("#pricingCached").fill("0")
             page.locator("#pricingOutput").fill("10000")
             page.locator("#pricingRequests").fill("1000")
@@ -145,6 +178,7 @@ try:
         page.locator("#pricingModel option").first.wait_for(state="attached")
         page.locator("#pricingModel").select_option("qwen3.8-max")
         page.locator("#pricingInput").fill("3000")
+        page.locator("#pricingCacheFields summary").click()
         page.locator("#pricingCached").fill("1000")
         page.locator("#pricingOutput").fill("800")
         page.locator("#pricingRequests").fill("10000")
