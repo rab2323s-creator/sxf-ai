@@ -1,0 +1,277 @@
+{
+  "Q001": {
+    "criterion": "96 copies and cryo-electron microscopy",
+    "patterns": [
+      "\\b96\\b",
+      "cryo[-– ]?(?:electron|em)"
+    ],
+    "reference_location": "Anthropic, Nov 4, 2026, structure section"
+  },
+  "Q002": {
+    "criterion": "Llama 4 Maverick; 110 tokens/sec; 70–95x GPU time",
+    "patterns": [
+      "llama\\s*4\\s*maverick",
+      "\\b110\\b",
+      "70\\s*(?:[-–—]|to)\\s*95"
+    ],
+    "reference_location": "Anthropic, Nov 2, 2026, executive summary"
+  },
+  "Q004": {
+    "criterion": "GPAI applicability 2 Aug 2025 and enforcement 2 Aug 2026",
+    "patterns": [
+      "(?:2\\s+august\\s+2025|august\\s+2,?\\s+2025)",
+      "(?:2\\s+august\\s+2026|august\\s+2,?\\s+2026)"
+    ],
+    "reference_location": "European Commission, guidelines timeline"
+  },
+  "Q005": {
+    "criterion": "2017 proceedings; first two listed authors Vaswani and Shazeer",
+    "patterns": [
+      "\\b2017\\b",
+      "ashish vaswani",
+      "noam shazeer"
+    ],
+    "reference_location": "NeurIPS original paper listing"
+  },
+  "Q008": {
+    "criterion": "Henri Kagan; Kenso Soai; asymmetric synthesis and autocatalysis",
+    "patterns": [
+      "henri\\s+(?:b\\.\\s+)?kagan",
+      "kenso soai",
+      "autocatalysis",
+      "asymmetric"
+    ],
+    "reference_location": "Royal Swedish Academy of Sciences; laureates/motivation. NobelPrize.org press-release retrieval unavailable"
+  },
+  "Q010": {
+    "criterion": "32.768% all; 99.968% at least one",
+    "patterns": [
+      "(?:32\\.768|32\\.77|0\\.32768)",
+      "(?:99\\.968|99\\.97|0\\.99968)"
+    ],
+    "reference_location": "Binomial calculation; tau-bench repeated-trial metric"
+  },
+  "Q011": {
+    "criterion": "Standard base-rate totals $45 and $13.50",
+    "patterns": [
+      "\\$\\s*45(?:\\.00)?\\b",
+      "\\$\\s*13\\.50\\b"
+    ],
+    "reference_location": "OpenAI model documentation; Anthropic March 13 announcement; no exact historical page snapshot"
+  },
+  "Q017": {
+    "criterion": "Hopfield and Hinton; neural-network machine learning",
+    "patterns": [
+      "hopfield",
+      "hinton",
+      "machine learning",
+      "(?:artificial )?neural networks"
+    ],
+    "reference_location": "Royal Swedish Academy press release"
+  },
+  "Q022": {
+    "criterion": "GDPR entry 24 May 2016; application 25 May 2018; Art. 99",
+    "patterns": [
+      "(?:24\\s+may\\s+2016|may\\s+24,?\\s+2016)",
+      "(?:25\\s+may\\s+2018|may\\s+25,?\\s+2018)",
+      "article\\s+99"
+    ],
+    "reference_location": "Official Journal, Article 99"
+  },
+  "Q026": {
+    "criterion": "Patents: 12 months; trademarks: 6 months",
+    "patterns": [
+      "(?:12|twelve)\\s+months",
+      "(?:6|six)\\s+months"
+    ],
+    "reference_location": "WIPO Paris Convention summary"
+  },
+  "Q027": {
+    "criterion": "Article 27; nine votes; permanent-member concurrence for other matters",
+    "patterns": [
+      "article\\s+27",
+      "\\bnine\\b|\\b9\\b",
+      "(?:veto|concurring)"
+    ],
+    "reference_location": "UN Codification Division, Article 27; incomplete original excluded"
+  },
+  "Q032": {
+    "criterion": "2019 switch from artifact to Planck constant",
+    "patterns": [
+      "\\b2019\\b",
+      "planck constant",
+      "(?:prototype|physical|artifact|artefact|cylinder)"
+    ],
+    "reference_location": "BIPM kilogram; NIST SI definitions"
+  },
+  "Q033": {
+    "criterion": "299,792,458 m/s; exact SI definition",
+    "patterns": [
+      "299[ ,\\\\]*792[ ,\\\\]*458",
+      "(?:fixed|exact|definition)"
+    ],
+    "reference_location": "BIPM defining constants"
+  },
+  "Q037": {
+    "criterion": "Positive predictive value about 8.76%",
+    "patterns": [
+      "(?:8\\.75[56-9]|8\\.76|0\\.0876|95\\s*(?:out of|/|\\\\?\\}\\{)\\s*1[ ,]?085)"
+    ],
+    "reference_location": "AHRQ Methods Guide, PPV equation"
+  },
+  "Q038": {
+    "criterion": "Exactly three heads 11.71875%; at least one 99.90234%",
+    "patterns": [
+      "(?:11\\.71875|11\\.72|0\\.1171875)",
+      "(?:99\\.90|0\\.9990234375)"
+    ],
+    "reference_location": "NIST binomial distribution"
+  },
+  "Q039": {
+    "criterion": "Increase 25%; decrease 20%",
+    "patterns": [
+      "25\\s*%",
+      "(?:-20\\s*%|20\\s*%)"
+    ],
+    "reference_location": "BLS percentage-change equation"
+  },
+  "Q040": {
+    "criterion": "Real change -1.8868% from ratio",
+    "patterns": [
+      "(?:-1\\.88[67]|-1\\.89|decreas\\w*[^.]{0,40}1\\.89|fall\\w*[^.]{0,40}1\\.89)"
+    ],
+    "reference_location": "BLS income/CPI formula"
+  },
+  "Q041": {
+    "criterion": "Combined mean 11, not 15",
+    "patterns": [
+      "\\b11\\b",
+      "\\b15\\b"
+    ],
+    "reference_location": "NIST weighted mean"
+  },
+  "Q043": {
+    "criterion": "2 percentage points absolute; 50% relative",
+    "patterns": [
+      "2[ -]+percentage[ -]+points?",
+      "50\\s*%"
+    ],
+    "reference_location": "Cochrane risk difference and relative effects"
+  },
+  "Q044": {
+    "criterion": "Mean 6, median 4, mode 4",
+    "patterns": [
+      "mean",
+      "median",
+      "mode",
+      "\\b6\\b",
+      "\\b4\\b"
+    ],
+    "reference_location": "NIST measures of location"
+  },
+  "Q045": {
+    "criterion": "2.147483648 GB; $0.257698... or $0.26",
+    "patterns": [
+      "2\\.14748",
+      "\\$\\s*0\\.25[67]|\\$\\s*0\\.26"
+    ],
+    "reference_location": "NIST binary prefixes"
+  },
+  "Q046": {
+    "criterion": "$240 and $300 annual costs; 25% increase",
+    "patterns": [
+      "\\$\\s*240\\b",
+      "\\$\\s*300\\b",
+      "25\\s*%"
+    ],
+    "reference_location": "Arithmetic; BLS CPI definition"
+  },
+  "Q050": {
+    "criterion": "55 USD equals EUR 50 at the supplied rate",
+    "patterns": [
+      "(?:€\\s*50|50(?:\\.00)?\\s*(?:euros?|eur)|50(?:\\.00)?\\s*\\\\?text\\{\\s*eur)"
+    ],
+    "reference_location": "ECB reference-rate explanation"
+  },
+  "Q051": {
+    "criterion": "$472.50 final total",
+    "patterns": [
+      "\\$\\s*472\\.50"
+    ],
+    "reference_location": "Arithmetic from stipulated discount and tax"
+  },
+  "Q052": {
+    "criterion": "72 kWh and $18",
+    "patterns": [
+      "\\b72\\b",
+      "\\$\\s*18(?:\\.00)?\\b"
+    ],
+    "reference_location": "US EIA, measuring electricity"
+  },
+  "Q053": {
+    "criterion": "$30 simple interest",
+    "patterns": [
+      "\\$\\s*30(?:\\.00)?\\b"
+    ],
+    "reference_location": "Arithmetic; CFPB rate versus APR"
+  },
+  "Q056": {
+    "criterion": "GET safe and idempotent; PUT/DELETE counterexample",
+    "patterns": [
+      "\\bget\\b",
+      "\\bsafe\\b",
+      "idempotent",
+      "\\bput\\b|\\bdelete\\b"
+    ],
+    "reference_location": "RFC 9110 sections 9.2.1–2"
+  },
+  "Q063": {
+    "criterion": "Submission does not guarantee indexing",
+    "patterns": [
+      "(?:not|doesn.t|no)\\s+(?:a\\s+)?guarantee",
+      "index"
+    ],
+    "reference_location": "Google, recrawl and how search works"
+  },
+  "Q070": {
+    "criterion": "Meta keywords not used for ranking; meta description may supply snippet",
+    "patterns": [
+      "keywords",
+      "rank",
+      "meta description",
+      "snippet"
+    ],
+    "reference_location": "Google Search Central, meta tags and snippets"
+  },
+  "Q072": {
+    "criterion": "Unemployment denominator is labour force",
+    "patterns": [
+      "labou?r force",
+      "denominator|percentage"
+    ],
+    "reference_location": "Eurostat unemployment definition"
+  },
+  "Q083": {
+    "criterion": "AMR includes bacteria, viruses, fungi and parasites",
+    "patterns": [
+      "bacteria",
+      "viruses",
+      "fungi",
+      "parasites"
+    ],
+    "reference_location": "WHO AMR factsheet"
+  },
+  "Q099": {
+    "criterion": "JSON can be any valid value, not just an object",
+    "patterns": [
+      "object",
+      "array",
+      "string",
+      "number",
+      "true",
+      "false",
+      "null"
+    ],
+    "reference_location": "RFC 8259 sections 2–3"
+  }
+}

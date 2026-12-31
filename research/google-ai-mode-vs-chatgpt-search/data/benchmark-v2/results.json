@@ -1,0 +1,558 @@
+{
+  "scheduled": 600,
+  "questions": 100,
+  "rounds": 3,
+  "direct_complete": 598,
+  "answer_like": 599,
+  "primary_paired": {
+    "pairs": 298,
+    "questions": 100,
+    "tools": {
+      "google-ai-mode": {
+        "n": 298,
+        "candidate_urls_total": 2248,
+        "mean_urls": 7.543624161073826,
+        "median_urls": 7.0,
+        "no_url": 17,
+        "median_words": 453.5,
+        "with_reference_host": 244,
+        "reference_host_denominator": 295
+      },
+      "chatgpt-search": {
+        "n": 298,
+        "candidate_urls_total": 693,
+        "mean_urls": 2.325503355704698,
+        "median_urls": 2.0,
+        "no_url": 33,
+        "median_words": 302.0,
+        "with_reference_host": 233,
+        "reference_host_denominator": 295
+      }
+    },
+    "prompt_mean_difference_urls": 5.226666666666667,
+    "prompt_bootstrap_95_urls": [
+      4.623333333333333,
+      5.833333333333333
+    ],
+    "prompt_mean_difference_refhost": 0.03872053872053872,
+    "prompt_bootstrap_95_refhost": [
+      -0.04713804713804713,
+      0.12457912457912458
+    ]
+  },
+  "strict_paired": {
+    "pairs": 296,
+    "questions": 100,
+    "tools": {
+      "google-ai-mode": {
+        "n": 296,
+        "candidate_urls_total": 2234,
+        "mean_urls": 7.547297297297297,
+        "median_urls": 7.5,
+        "no_url": 17,
+        "median_words": 452.5,
+        "with_reference_host": 242,
+        "reference_host_denominator": 293
+      },
+      "chatgpt-search": {
+        "n": 296,
+        "candidate_urls_total": 688,
+        "mean_urls": 2.324324324324324,
+        "median_urls": 2.0,
+        "no_url": 33,
+        "median_words": 302.0,
+        "with_reference_host": 232,
+        "reference_host_denominator": 293
+      }
+    },
+    "prompt_mean_difference_urls": 5.23,
+    "prompt_bootstrap_95_urls": [
+      4.626666666666667,
+      5.84
+    ],
+    "prompt_mean_difference_refhost": 0.03872053872053872,
+    "prompt_bootstrap_95_refhost": [
+      -0.04713804713804713,
+      0.12457912457912458
+    ]
+  },
+  "categories": [
+    {
+      "category": "health",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 234,
+        "mean_urls": 7.8,
+        "median_urls": 8.0,
+        "no_url": 1,
+        "median_words": 418.0,
+        "with_reference_host": 24,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 62,
+        "mean_urls": 2.066666666666667,
+        "median_urls": 2.0,
+        "no_url": 3,
+        "median_words": 295.0,
+        "with_reference_host": 20,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "news",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 228,
+        "mean_urls": 7.6,
+        "median_urls": 6.0,
+        "no_url": 0,
+        "median_words": 333.5,
+        "with_reference_host": 27,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 55,
+        "mean_urls": 1.8333333333333333,
+        "median_urls": 1.0,
+        "no_url": 4,
+        "median_words": 217.5,
+        "with_reference_host": 23,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "policy",
+      "pairs": 29,
+      "google": {
+        "n": 29,
+        "candidate_urls_total": 227,
+        "mean_urls": 7.827586206896552,
+        "median_urls": 9,
+        "no_url": 4,
+        "median_words": 423,
+        "with_reference_host": 24,
+        "reference_host_denominator": 29
+      },
+      "chatgpt": {
+        "n": 29,
+        "candidate_urls_total": 46,
+        "mean_urls": 1.5862068965517242,
+        "median_urls": 1,
+        "no_url": 3,
+        "median_words": 268,
+        "with_reference_host": 23,
+        "reference_host_denominator": 29
+      }
+    },
+    {
+      "category": "pricing",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 162,
+        "mean_urls": 5.4,
+        "median_urls": 5.0,
+        "no_url": 3,
+        "median_words": 421.5,
+        "with_reference_host": 24,
+        "reference_host_denominator": 27
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 70,
+        "mean_urls": 2.3333333333333335,
+        "median_urls": 2.0,
+        "no_url": 4,
+        "median_words": 264.0,
+        "with_reference_host": 26,
+        "reference_host_denominator": 27
+      }
+    },
+    {
+      "category": "public_data",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 295,
+        "mean_urls": 9.833333333333334,
+        "median_urls": 9.5,
+        "no_url": 2,
+        "median_words": 573.5,
+        "with_reference_host": 28,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 84,
+        "mean_urls": 2.8,
+        "median_urls": 3.0,
+        "no_url": 4,
+        "median_words": 484.5,
+        "with_reference_host": 21,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "quantitative",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 164,
+        "mean_urls": 5.466666666666667,
+        "median_urls": 6.0,
+        "no_url": 0,
+        "median_words": 436.5,
+        "with_reference_host": 20,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 33,
+        "mean_urls": 1.1,
+        "median_urls": 1.0,
+        "no_url": 4,
+        "median_words": 264.5,
+        "with_reference_host": 18,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "science",
+      "pairs": 29,
+      "google": {
+        "n": 29,
+        "candidate_urls_total": 199,
+        "mean_urls": 6.862068965517241,
+        "median_urls": 7,
+        "no_url": 3,
+        "median_words": 454,
+        "with_reference_host": 20,
+        "reference_host_denominator": 29
+      },
+      "chatgpt": {
+        "n": 29,
+        "candidate_urls_total": 67,
+        "mean_urls": 2.310344827586207,
+        "median_urls": 3,
+        "no_url": 6,
+        "median_words": 297,
+        "with_reference_host": 20,
+        "reference_host_denominator": 29
+      }
+    },
+    {
+      "category": "seo",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 233,
+        "mean_urls": 7.766666666666667,
+        "median_urls": 7.0,
+        "no_url": 0,
+        "median_words": 482.0,
+        "with_reference_host": 30,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 107,
+        "mean_urls": 3.566666666666667,
+        "median_urls": 3.0,
+        "no_url": 4,
+        "median_words": 369.0,
+        "with_reference_host": 26,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "software",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 274,
+        "mean_urls": 9.133333333333333,
+        "median_urls": 9.0,
+        "no_url": 0,
+        "median_words": 493.5,
+        "with_reference_host": 25,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 86,
+        "mean_urls": 2.8666666666666667,
+        "median_urls": 3.0,
+        "no_url": 1,
+        "median_words": 382.5,
+        "with_reference_host": 29,
+        "reference_host_denominator": 30
+      }
+    },
+    {
+      "category": "standards",
+      "pairs": 30,
+      "google": {
+        "n": 30,
+        "candidate_urls_total": 232,
+        "mean_urls": 7.733333333333333,
+        "median_urls": 9.0,
+        "no_url": 4,
+        "median_words": 505.0,
+        "with_reference_host": 22,
+        "reference_host_denominator": 30
+      },
+      "chatgpt": {
+        "n": 30,
+        "candidate_urls_total": 83,
+        "mean_urls": 2.7666666666666666,
+        "median_urls": 3.0,
+        "no_url": 0,
+        "median_words": 276.5,
+        "with_reference_host": 27,
+        "reference_host_denominator": 30
+      }
+    }
+  ],
+  "round_metrics": [
+    {
+      "round": 1,
+      "pairs": 99,
+      "google": {
+        "n": 99,
+        "candidate_urls_total": 752,
+        "mean_urls": 7.595959595959596,
+        "median_urls": 7,
+        "no_url": 6,
+        "median_words": 456,
+        "with_reference_host": 79,
+        "reference_host_denominator": 98
+      },
+      "chatgpt": {
+        "n": 99,
+        "candidate_urls_total": 237,
+        "mean_urls": 2.393939393939394,
+        "median_urls": 2,
+        "no_url": 9,
+        "median_words": 295,
+        "with_reference_host": 78,
+        "reference_host_denominator": 98
+      }
+    },
+    {
+      "round": 2,
+      "pairs": 100,
+      "google": {
+        "n": 100,
+        "candidate_urls_total": 738,
+        "mean_urls": 7.38,
+        "median_urls": 7.5,
+        "no_url": 6,
+        "median_words": 446.5,
+        "with_reference_host": 82,
+        "reference_host_denominator": 99
+      },
+      "chatgpt": {
+        "n": 100,
+        "candidate_urls_total": 238,
+        "mean_urls": 2.38,
+        "median_urls": 2.0,
+        "no_url": 12,
+        "median_words": 295.0,
+        "with_reference_host": 76,
+        "reference_host_denominator": 99
+      }
+    },
+    {
+      "round": 3,
+      "pairs": 99,
+      "google": {
+        "n": 99,
+        "candidate_urls_total": 758,
+        "mean_urls": 7.656565656565657,
+        "median_urls": 8,
+        "no_url": 5,
+        "median_words": 454,
+        "with_reference_host": 83,
+        "reference_host_denominator": 98
+      },
+      "chatgpt": {
+        "n": 99,
+        "candidate_urls_total": 218,
+        "mean_urls": 2.202020202020202,
+        "median_urls": 2,
+        "no_url": 12,
+        "median_words": 311,
+        "with_reference_host": 79,
+        "reference_host_denominator": 98
+      }
+    }
+  ],
+  "stability": {
+    "google-ai-mode": {
+      "questions": 98,
+      "defined_pairs": 281,
+      "undefined_both_empty": 13,
+      "mean_jaccard": 0.4223599006276814,
+      "prompt_mean_jaccard": 0.42086217048361163,
+      "identical_nonempty_three_round_sets": 1
+    },
+    "chatgpt-search": {
+      "questions": 98,
+      "defined_pairs": 283,
+      "undefined_both_empty": 11,
+      "mean_jaccard": 0.4510704254520509,
+      "prompt_mean_jaccard": 0.44323934167684165,
+      "identical_nonempty_three_round_sets": 16
+    }
+  },
+  "core": {
+    "google-ai-mode": {
+      "eligible": 95,
+      "all_markers_present": 95,
+      "not_all_markers_present": 0,
+      "scheduled": 96,
+      "questions": 32
+    },
+    "chatgpt-search": {
+      "eligible": 95,
+      "all_markers_present": 95,
+      "not_all_markers_present": 0,
+      "scheduled": 96,
+      "questions": 32
+    },
+    "matched_pairs": 94,
+    "complete_paired_three_round_questions": 30,
+    "interpretation": "Selected, post-collection marker screen with contextual editorial inspection; NOT independently scored all-claim accuracy."
+  },
+  "top_hosts": {
+    "google-ai-mode": [
+      [
+        "youtube.com",
+        56
+      ],
+      [
+        "en.wikipedia.org",
+        46
+      ],
+      [
+        "developers.google.com",
+        30
+      ],
+      [
+        "pmc.ncbi.nlm.nih.gov",
+        23
+      ],
+      [
+        "who.int",
+        18
+      ],
+      [
+        "dev.to",
+        16
+      ],
+      [
+        "rfc-editor.org",
+        14
+      ],
+      [
+        "statisticsfundamentals.com",
+        13
+      ],
+      [
+        "facebook.com",
+        13
+      ],
+      [
+        "medium.com",
+        12
+      ],
+      [
+        "stackoverflow.com",
+        12
+      ],
+      [
+        "itl.nist.gov",
+        11
+      ],
+      [
+        "docs.python.org",
+        11
+      ],
+      [
+        "support.google.com",
+        11
+      ],
+      [
+        "bls.gov",
+        11
+      ]
+    ],
+    "chatgpt-search": [
+      [
+        "developers.google.com",
+        26
+      ],
+      [
+        "rfc-editor.org",
+        24
+      ],
+      [
+        "eur-lex.europa.eu",
+        15
+      ],
+      [
+        "who.int",
+        13
+      ],
+      [
+        "science.nasa.gov",
+        10
+      ],
+      [
+        "bls.gov",
+        9
+      ],
+      [
+        "itl.nist.gov",
+        8
+      ],
+      [
+        "docs.python.org",
+        8
+      ],
+      [
+        "nasa.gov",
+        7
+      ],
+      [
+        "archive.cdc.gov",
+        7
+      ],
+      [
+        "anthropic.com",
+        6
+      ],
+      [
+        "bipm.org",
+        6
+      ],
+      [
+        "unicode.org",
+        6
+      ],
+      [
+        "w3.org",
+        6
+      ],
+      [
+        "nobelprize.org",
+        5
+      ]
+    ]
+  }
+}
