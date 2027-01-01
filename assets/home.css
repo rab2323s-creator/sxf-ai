@@ -707,3 +707,7 @@
   .atlas .audit-plate:hover img {transform: none}
   .atlas *, .atlas *::before, .atlas *::after {transition: none !important}
 }
+
+/* AI search benchmark cover: preserve the complete artwork on every screen. */
+.atlas .audit-plate.benchmark-plate {display:block;min-height:0;aspect-ratio:auto;align-self:center;max-width:100%;width:100%;}
+.atlas .audit-plate.benchmark-plate img {position:static;display:block;width:100%;height:auto;object-fit:contain;transform:none;}
