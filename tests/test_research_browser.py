@@ -92,6 +92,7 @@ def test_viewports(server):
             page.screenshot(path=str(ROOT / ("research-" + name + "-test.png")), full_page=True)
             print(f"PASS: {name} viewport={width} no horizontal overflow, clear cards/navigation, compact hero, working details and anchors")
             page.close()
+        test_ai_search_cover(browser, server.server_port)
         test_case_studies(browser, server.server_port)
         test_organizational_agi(browser, server.server_port)
         test_monographs(browser, server.server_port, "hermoso", "hermoso-agentic-marketing",
@@ -101,6 +102,49 @@ def test_viewports(server):
                           ("evidence", "evidence/", 5)))
         browser.close()
 
+
+
+def test_ai_search_cover(browser, port):
+    """Ensure the benchmark cover is fully visible and matches sharing metadata."""
+    route = "/research/google-ai-mode-vs-chatgpt-search/"
+    image_path = "/assets/research/google-ai-mode-vs-chatgpt-search.webp"
+    canonical = "https://sxf.si" + route
+    image_url = "https://sxf.si" + image_path
+    for width, height in ((320, 780), (390, 844), (768, 1024), (1440, 900)):
+        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+        try:
+            assert page.goto(f"http://127.0.0.1:{port}" + route).ok
+            cover = page.locator(".benchmark-cover img")
+            assert cover.count() == 1
+            assert cover.get_attribute("src") == image_path
+            assert cover.get_attribute("alt")
+            cover.scroll_into_view_if_needed()
+            cover.evaluate("(img) => img.decode()")
+            metrics = cover.evaluate("""img => {
+                const b = img.getBoundingClientRect();
+                const hero = img.closest('.hero').getBoundingClientRect();
+                return {width: b.width, height: b.height, left: b.left, right: b.right,
+                        heroLeft: hero.left, heroRight: hero.right,
+                        naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight,
+                        objectFit: getComputedStyle(img).objectFit};
+            }""")
+            assert (metrics["naturalWidth"], metrics["naturalHeight"]) == (1200, 624), metrics
+            assert metrics["width"] > 0 and abs(metrics["height"] - metrics["width"] * 624 / 1200) < 2, metrics
+            assert metrics["left"] >= -1 and metrics["right"] <= width + 1, metrics
+            assert metrics["left"] >= metrics["heroLeft"] - 1 and metrics["right"] <= metrics["heroRight"] + 1, metrics
+            assert page.locator('link[rel="canonical"]').get_attribute("href") == canonical
+            for key, value in (("og:image", image_url), ("og:image:width", "1200"), ("og:image:height", "624"), ("og:image:type", "image/webp")):
+                assert page.locator(f'meta[property="{key}"]').get_attribute("content") == value
+            assert page.locator('meta[name="twitter:image"]').get_attribute("content") == image_url
+            schemas = [json.loads(node.text_content()) for node in page.locator('script[type="application/ld+json"]').all()]
+            article = next(node for schema in schemas for node in schema.get("@graph", [schema]) if node.get("@type") == "ScholarlyArticle")
+            assert article["image"]["url"] == image_url
+            assert (article["image"]["width"], article["image"]["height"]) == (1200, 624)
+            if width in (390, 1440):
+                page.locator(".benchmark-cover").screenshot(path=str(ROOT / f"research-ai-search-cover-{width}-test.png"))
+            print(f"PASS: AI search cover at {width}px, native 1200x624, no clipping, metadata matches")
+        finally:
+            page.close()
 
 def test_organizational_agi(browser, port):
     url = f"http://127.0.0.1:{port}/research/organizational-agi/"
