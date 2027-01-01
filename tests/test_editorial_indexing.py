@@ -150,6 +150,8 @@ def test_generated_sitemap():
 if __name__ == "__main__":
     test_page_headers()
     test_publication()
+    from test_river_editorial import test_river_editorial
+    test_river_editorial()
     # --post-build is run only after source regeneration on CI.
     if "--post-build" in sys.argv:
         test_generated_sitemap()
