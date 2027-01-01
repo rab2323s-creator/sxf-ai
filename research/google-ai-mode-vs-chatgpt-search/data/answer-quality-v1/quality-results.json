@@ -1,0 +1,318 @@
+{
+  "version": "v2027.2",
+  "study_edition": 2027,
+  "rating_level": "reported question-level composite means",
+  "scale": "0-100 weighted composite; not factual accuracy percentage",
+  "overall": {
+    "questions": 100,
+    "chatgpt": {
+      "reported_ratings": 299,
+      "question_mean": 91.7139,
+      "response_weighted_mean": 91.728
+    },
+    "google": {
+      "reported_ratings": 300,
+      "question_mean": 89.6728,
+      "response_weighted_mean": 89.6728
+    },
+    "question_mean_difference": 2.0411,
+    "response_weighted_difference": 2.0552,
+    "chatgpt_higher": 53,
+    "google_higher": 35,
+    "ties": 12,
+    "paired_question_bootstrap_95_percentile": [
+      0.4162,
+      3.6332
+    ]
+  },
+  "phases": {
+    "Q001-Q044": {
+      "questions": 44,
+      "chatgpt": {
+        "reported_ratings": 131,
+        "question_mean": 90.303,
+        "response_weighted_mean": 90.3244
+      },
+      "google": {
+        "reported_ratings": 132,
+        "question_mean": 89.7734,
+        "response_weighted_mean": 89.7734
+      },
+      "question_mean_difference": 0.5295,
+      "response_weighted_difference": 0.5509,
+      "chatgpt_higher": 17,
+      "google_higher": 20,
+      "ties": 7
+    },
+    "Q045-Q057": {
+      "questions": 13,
+      "chatgpt": {
+        "reported_ratings": 39,
+        "question_mean": 93.0562,
+        "response_weighted_mean": 93.0562
+      },
+      "google": {
+        "reported_ratings": 39,
+        "question_mean": 86.9669,
+        "response_weighted_mean": 86.9669
+      },
+      "question_mean_difference": 6.0892,
+      "response_weighted_difference": 6.0892,
+      "chatgpt_higher": 10,
+      "google_higher": 1,
+      "ties": 2
+    },
+    "Q058-Q100": {
+      "questions": 43,
+      "chatgpt": {
+        "reported_ratings": 129,
+        "question_mean": 92.7519,
+        "response_weighted_mean": 92.7519
+      },
+      "google": {
+        "reported_ratings": 129,
+        "question_mean": 90.3879,
+        "response_weighted_mean": 90.3879
+      },
+      "question_mean_difference": 2.364,
+      "response_weighted_difference": 2.364,
+      "chatgpt_higher": 26,
+      "google_higher": 14,
+      "ties": 3
+    }
+  },
+  "sensitivity": {
+    "excluded_questions": [
+      "Q027",
+      "Q033",
+      "Q051"
+    ],
+    "results": {
+      "questions": 97,
+      "chatgpt": {
+        "reported_ratings": 291,
+        "question_mean": 91.6236,
+        "response_weighted_mean": 91.6236
+      },
+      "google": {
+        "reported_ratings": 291,
+        "question_mean": 89.5537,
+        "response_weighted_mean": 89.5537
+      },
+      "question_mean_difference": 2.0699,
+      "response_weighted_difference": 2.0699,
+      "chatgpt_higher": 52,
+      "google_higher": 34,
+      "ties": 11
+    }
+  },
+  "strict_sensitivity": {
+    "excluded_questions": [
+      "Q027",
+      "Q033",
+      "Q049",
+      "Q051",
+      "Q090"
+    ],
+    "results": {
+      "questions": 95,
+      "chatgpt": {
+        "reported_ratings": 285,
+        "question_mean": 91.6315,
+        "response_weighted_mean": 91.6315
+      },
+      "google": {
+        "reported_ratings": 285,
+        "question_mean": 89.518,
+        "response_weighted_mean": 89.518
+      },
+      "question_mean_difference": 2.1135,
+      "response_weighted_difference": 2.1135,
+      "chatgpt_higher": 51,
+      "google_higher": 33,
+      "ties": 11
+    }
+  },
+  "categories": {
+    "health": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 92.833,
+        "response_weighted_mean": 92.833
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 91.333,
+        "response_weighted_mean": 91.333
+      },
+      "question_mean_difference": 1.5,
+      "response_weighted_difference": 1.5,
+      "chatgpt_higher": 6,
+      "google_higher": 2,
+      "ties": 2
+    },
+    "news": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 89.833,
+        "response_weighted_mean": 89.833
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 89.501,
+        "response_weighted_mean": 89.501
+      },
+      "question_mean_difference": 0.332,
+      "response_weighted_difference": 0.332,
+      "chatgpt_higher": 3,
+      "google_higher": 5,
+      "ties": 2
+    },
+    "policy": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 92.833,
+        "response_weighted_mean": 92.833
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 85.251,
+        "response_weighted_mean": 85.251
+      },
+      "question_mean_difference": 7.582,
+      "response_weighted_difference": 7.582,
+      "chatgpt_higher": 7,
+      "google_higher": 2,
+      "ties": 1
+    },
+    "pricing": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 92.223,
+        "response_weighted_mean": 92.223
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 88.973,
+        "response_weighted_mean": 88.973
+      },
+      "question_mean_difference": 3.25,
+      "response_weighted_difference": 3.25,
+      "chatgpt_higher": 7,
+      "google_higher": 1,
+      "ties": 2
+    },
+    "public_data": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 91.083,
+        "response_weighted_mean": 91.083
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 91.084,
+        "response_weighted_mean": 91.084
+      },
+      "question_mean_difference": -0.001,
+      "response_weighted_difference": -0.001,
+      "chatgpt_higher": 5,
+      "google_higher": 5,
+      "ties": 0
+    },
+    "quantitative": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 90.417,
+        "response_weighted_mean": 90.417
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 94.251,
+        "response_weighted_mean": 94.251
+      },
+      "question_mean_difference": -3.834,
+      "response_weighted_difference": -3.834,
+      "chatgpt_higher": 0,
+      "google_higher": 7,
+      "ties": 3
+    },
+    "science": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 29,
+        "question_mean": 89.083,
+        "response_weighted_mean": 89.1376
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 91.5,
+        "response_weighted_mean": 91.5
+      },
+      "question_mean_difference": -2.417,
+      "response_weighted_difference": -2.3624,
+      "chatgpt_higher": 4,
+      "google_higher": 5,
+      "ties": 1
+    },
+    "seo": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 90.584,
+        "response_weighted_mean": 90.584
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 89.5,
+        "response_weighted_mean": 89.5
+      },
+      "question_mean_difference": 1.084,
+      "response_weighted_difference": 1.084,
+      "chatgpt_higher": 5,
+      "google_higher": 5,
+      "ties": 0
+    },
+    "software": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 94.833,
+        "response_weighted_mean": 94.833
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 87.501,
+        "response_weighted_mean": 87.501
+      },
+      "question_mean_difference": 7.332,
+      "response_weighted_difference": 7.332,
+      "chatgpt_higher": 8,
+      "google_higher": 1,
+      "ties": 1
+    },
+    "standards": {
+      "questions": 10,
+      "chatgpt": {
+        "reported_ratings": 30,
+        "question_mean": 93.417,
+        "response_weighted_mean": 93.417
+      },
+      "google": {
+        "reported_ratings": 30,
+        "question_mean": 87.834,
+        "response_weighted_mean": 87.834
+      },
+      "question_mean_difference": 5.583,
+      "response_weighted_difference": 5.583,
+      "chatgpt_higher": 8,
+      "google_higher": 2,
+      "ties": 0
+    }
+  }
+}
