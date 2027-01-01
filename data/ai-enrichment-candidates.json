@@ -1,8 +1,8 @@
 {
   "version": "sxf-ai-enrichment-v1",
   "mode": "dry-run",
-  "snapshot_hash": "f2f0727b7c5ba0664d6dac2c436651c4a2a5f6a4160c7fd8d042deb9e073c721",
-  "candidate_count": 6,
+  "snapshot_hash": "d3a67136faf42a6ce6383deec232fd1a55d43e4633762182c9eac5dccfa7051c",
+  "candidate_count": 5,
   "candidate_limit": 10,
   "budget_guard": {
     "monthly_budget_eur": 5,
@@ -1486,207 +1486,6 @@
     },
     {
       "rank": 3,
-      "signal_slug": "gemini-helium-github-copilot",
-      "signal_url": "https://sxf.si/signals/gemini-helium-github-copilot/",
-      "title": "Gemini Helium in GitHub Copilot",
-      "source": "GitHub",
-      "category": "Tools",
-      "published": "2026-12-18T18:58:43Z",
-      "priority_score": 142,
-      "evidence_hash": "4483b50b84798ec5acf6a1a7ccc791e67f660f72f619df965820ca7ac66125bd",
-      "evidence": {
-        "pricing_basis": {
-          "currency": "USD",
-          "unit": "per 1 million tokens",
-          "scope": "Standard API token pricing unless a model-specific rule states otherwise",
-          "source_urls": [
-            "https://aistudio.google.com/docs/pricing.md"
-          ]
-        },
-        "signal": {
-          "title": "Gemini Helium in GitHub Copilot",
-          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
-          "signal_url": "https://sxf.si/signals/gemini-helium-github-copilot/",
-          "source": "GitHub",
-          "published": "2026-12-18T18:58:43Z",
-          "category": "Tools",
-          "tags": [
-            "GitHub Copilot"
-          ],
-          "summary": "GitHub made Google's Gemini Helium generally available in Copilot on December 18, 2026, for eligible usage-billed Pro, Pro+, Max, Business and Enterprise customers. Legacy annual premium-request subscriptions do not include it. This report explains eligibility, provider-list token pricing, rollout, technical benchmarks and the choice between Copilot and the direct Gemini API.",
-          "signal_score": 52,
-          "seo_quality_score": 70,
-          "seo_quality_factors": [
-            "substantive-source-summary",
-            "named-model",
-            "high-value-topic",
-            "verified-editorial-evidence"
-          ]
-        },
-        "models": [
-          {
-            "model_id": "gemini-helium",
-            "provider": "Google",
-            "family": "Gemini 4",
-            "model": "Gemini Helium",
-            "context_window": 1048576,
-            "max_output": 65536,
-            "knowledge_cutoff": null,
-            "reasoning": {
-              "type": "thinking",
-              "levels": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ],
-              "default": null
-            },
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "video",
-                "audio",
-                "PDF"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "positioning": "Multimodal model for high-volume workloads and parallel subagents.",
-            "pricing_standard": null,
-            "pricing_long_context": null,
-            "verified_at": "2026-12-30",
-            "official_sources": [
-              "https://aistudio.google.com/docs/models/gemini-helium.md",
-              "https://aistudio.google.com/docs/pricing.md",
-              "https://aistudio.google.com/docs/caching"
-            ],
-            "history": [
-              {
-                "sequence": 192,
-                "type": "model_added",
-                "model_id": "gemini-helium",
-                "verified_at": "2026-12-30",
-                "previous_event_hash": "b987f8978fc68ac642f4faf713d451702e5bc065c2d75c218002bc8774d58bf9",
-                "snapshot": {
-                  "provider": "Google",
-                  "family": "Gemini 4",
-                  "model": "Gemini Helium",
-                  "context_window": 1048576,
-                  "max_output": 65536,
-                  "knowledge_cutoff": null,
-                  "reasoning": {
-                    "type": "thinking",
-                    "levels": [
-                      "minimal",
-                      "low",
-                      "medium",
-                      "high",
-                      "xhigh"
-                    ],
-                    "default": null
-                  },
-                  "modalities": {
-                    "input": [
-                      "text",
-                      "image",
-                      "video",
-                      "audio",
-                      "PDF"
-                    ],
-                    "output": [
-                      "text"
-                    ]
-                  },
-                  "pricing": {
-                    "tiered": {
-                      "basis": "input_tokens_per_request",
-                      "verified_at": "2026-12-29",
-                      "source_url": "https://aistudio.google.com/docs/pricing.md",
-                      "scopes": [
-                        {
-                          "scope": "Global",
-                          "regions": [
-                            "Global Standard API"
-                          ],
-                          "tiers": [
-                            {
-                              "min_input_tokens": 1,
-                              "max_input_tokens": null,
-                              "input": 1.5,
-                              "output": 7.5,
-                              "cached_input": 0.075
-                            }
-                          ]
-                        }
-                      ],
-                      "cache_min_input_tokens": 4096
-                    }
-                  }
-                },
-                "evidence": {
-                  "provider": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "family": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "model": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "context_window": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "max_output": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "knowledge_cutoff": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "reasoning": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "modalities": "https://aistudio.google.com/docs/models/gemini-helium.md",
-                  "pricing": "https://aistudio.google.com/docs/pricing.md"
-                },
-                "event_id": "evt_de45bccc425cf7c0cb4e",
-                "event_hash": "de45bccc425cf7c0cb4e7b9af41ffef398feeb56489984e52977e6203a0cca69"
-              }
-            ]
-          }
-        ],
-        "source_urls": [
-          "https://aistudio.google.com/docs/caching",
-          "https://aistudio.google.com/docs/models/gemini-helium.md",
-          "https://aistudio.google.com/docs/pricing.md",
-          "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
-        ]
-      },
-      "requested_output": {
-        "route_policy": "preserve-existing-signal-route",
-        "seo_slug_policy": "propose concise search-intent slug; code decides routing later",
-        "seo_title_policy": "30-60 chars, direct event/entity intent, no hype",
-        "meta_description_policy": "105-160 chars, summarize change plus user value",
-        "h1_policy": "25-90 chars, direct search intent, names primary entity/event",
-        "required_sections": [
-          "intro",
-          "what_changed",
-          "why_it_matters",
-          "key_facts",
-          "pricing_or_capability_impact",
-          "before_vs_after",
-          "who_should_care",
-          "what_to_verify",
-          "faq",
-          "sources",
-          "primary_search_query",
-          "secondary_search_queries",
-          "comparison_points",
-          "technical_details",
-          "practical_takeaways"
-        ],
-        "schema_requirement": "code-generated TechArticle + BreadcrumbList + FAQPage; ItemList when comparison exists",
-        "value_policy": "must add supported explanation, comparison, technical detail, and user decision value beyond news paraphrase",
-        "faq_policy": "3-6 search-intent questions; answers visible on page and evidence-cited",
-        "schema_policy": "code generates TechArticle + BreadcrumbList + FAQPage; add ItemList for comparisons",
-        "fact_policy": "evidence-only",
-        "unknown_policy": "use unknown or omit; never infer unsupported facts",
-        "internal_link_policy": "links must come from existing SXF routes only"
-      },
-      "generation_status": "not-called",
-      "index_decision": "unchanged"
-    },
-    {
-      "rank": 4,
       "signal_slug": "openai-voyager-gpt-ada",
       "signal_url": "https://sxf.si/signals/openai-voyager-gpt-ada/",
       "title": "Introducing OpenAI Voyager",
@@ -1759,7 +1558,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 5,
+      "rank": 4,
       "signal_slug": "openai-safety-cases-41-pauses",
       "signal_url": "https://sxf.si/signals/openai-safety-cases-41-pauses/",
       "title": "An update on OpenAI’s approach to safety cases",
@@ -1834,7 +1633,7 @@
       "index_decision": "unchanged"
     },
     {
-      "rank": 6,
+      "rank": 5,
       "signal_slug": "the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc",
       "signal_url": "https://sxf.si/signals/the-new-chatgpt-for-financial-services-gets-smarter-with-gpt-6-3-astra-aeb6ccc/",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
