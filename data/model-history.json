@@ -9019,6 +9019,59 @@
         },
         "pricing": {}
       }
+    },
+    "grok-5-beta": {
+      "last_event_verified_at": "2027-01-02",
+      "last_event_id": "evt_e20e3b1343503d0b44dd",
+      "snapshot_hash": "9ff5922933b43a0e24dbc454e847e7ac15ed0e70aaca3a4265bc20cb3cd62135",
+      "snapshot": {
+        "provider": "xAI",
+        "family": "Grok 5",
+        "model": "Grok 5 Beta",
+        "context_window": 576000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-31",
+              "end": null,
+              "input": 2,
+              "cached_input": 0.2,
+              "output": 6
+            }
+          ],
+          "long_context": {
+            "threshold_input_tokens": 256000,
+            "condition": "total input tokens at or above 256000",
+            "applies_to_entire_request": true,
+            "multipliers": {
+              "input": 2,
+              "cached_input": 2,
+              "output": 2
+            }
+          }
+        }
+      }
     }
   },
   "events": [
@@ -22879,7 +22932,75 @@
       },
       "event_id": "evt_ca7cbb9380393502ab69",
       "event_hash": "ca7cbb9380393502ab69fb940fadc6fad94d322b66f8c1a0b8f6fee86f990bd1"
+    },
+    {
+      "sequence": 242,
+      "type": "model_added",
+      "model_id": "grok-5-beta",
+      "verified_at": "2027-01-02",
+      "previous_event_hash": "ca7cbb9380393502ab69fb940fadc6fad94d322b66f8c1a0b8f6fee86f990bd1",
+      "snapshot": {
+        "provider": "xAI",
+        "family": "Grok 5",
+        "model": "Grok 5 Beta",
+        "context_window": 576000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-31",
+              "end": null,
+              "input": 2,
+              "cached_input": 0.2,
+              "output": 6
+            }
+          ],
+          "long_context": {
+            "threshold_input_tokens": 256000,
+            "condition": "total input tokens at or above 256000",
+            "applies_to_entire_request": true,
+            "multipliers": {
+              "input": 2,
+              "cached_input": 2,
+              "output": 2
+            }
+          }
+        }
+      },
+      "evidence": {
+        "provider": "https://docs.grok.com/developers/models/grok-5-beta",
+        "family": "https://docs.grok.com/developers/models/grok-5-beta",
+        "model": "https://docs.grok.com/developers/models/grok-5-beta",
+        "context_window": "https://docs.grok.com/developers/grok-5-beta",
+        "max_output": "https://docs.grok.com/developers/grok-5-beta",
+        "knowledge_cutoff": "https://docs.grok.com/developers/grok-5-beta",
+        "reasoning": "https://docs.grok.com/developers/model-capabilities/text/reasoning",
+        "modalities": "https://docs.grok.com/developers/models/grok-5-beta",
+        "pricing": "https://docs.grok.com/developers/grok-5-beta.md"
+      },
+      "event_id": "evt_e20e3b1343503d0b44dd",
+      "event_hash": "e20e3b1343503d0b44dd343b03369dd10bfc0c8547ace358f4cdaa70a97c6a78"
     }
   ],
-  "chain_head": "ca7cbb9380393502ab69fb940fadc6fad94d322b66f8c1a0b8f6fee86f990bd1"
+  "chain_head": "e20e3b1343503d0b44dd343b03369dd10bfc0c8547ace358f4cdaa70a97c6a78"
 }
