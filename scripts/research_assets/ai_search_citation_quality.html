@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI Search Citation Quality: Evidence from 600 Search Attempts</title>
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="Rabeh Abou Ghazy, SXF / AI Research Team">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#0b0e13">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="icon" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SXF / AI">
+  <meta property="og:title" content="AI Search Citation Quality: Evidence from 600 Search Attempts">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="https://sxf.si{{image}}">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="{{image_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Search Citation Quality: Evidence from 600 Search Attempts">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="https://sxf.si{{image}}">
+  <meta name="twitter:image:alt" content="{{image_alt}}">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/intelligence.css">
+  <link rel="stylesheet" href="../google-ai-mode-vs-chatgpt-search/benchmark.css">
+  <link rel="stylesheet" href="citation-quality.css">
+  <script type="application/ld+json">{{schema}}</script>
+  <script src="citation-quality.js" defer></script>
+</head>
+<body class="benchmark-page citation-page">
+<a class="skip-link" href="#citation-main">Skip to research</a>
+{{header}}
+<main class="bench citation-study" id="citation-main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/research/">Research</a> <span aria-hidden="true">/</span> <span aria-current="page">AI Search Citation Quality</span></nav>
+  <div class="hero citation-hero">
+    <div class="citation-intro">
+      <p class="eyebrow">SXF original research</p>
+      <h1>AI Search Citation Quality: Why More Sources Do Not Mean Better Answers</h1>
+      <p class="deck">An analysis of which sources AI search surfaces, how often they recur, and how closely link counts track answer quality.</p>
+      <p class="byline">By <a href="https://www.linkedin.com/in/rabeh-abou-ghazy/">Rabeh Abou Ghazy</a> and <a href="/research/">SXF / AI Research Team</a><br>Version 1.0 · <time datetime="2027-01-02">2 January 2027</time> · Secondary analysis</p>
+      <div class="actions">
+        <a class="action primary" href="data/ai-search-citation-quality.pdf">Download research PDF</a>
+        <a class="action" href="#data">Open data and code</a>
+      </div>
+    </div>
+    <div class="citation-hero-art"><img src="{{image}}" alt="{{image_alt}}" width="960" height="640" fetchpriority="high" decoding="async"></div>
+  </div>
+  <div class="hero-stats citation-stats" aria-label="Study scope">
+    <div><strong>{{scheduled}}</strong><span>Scheduled attempts in the benchmark</span></div>
+    <div><strong>{{matched}}</strong><span>Matched question–round pairs analysed</span></div>
+    <div><strong>{{questions}}</strong><span>Prompts with reported composite means</span></div>
+    <div><strong>{{domain_lift}}×</strong><span>As many distinct registrable domains in Google’s matched captures</span></div>
+  </div>
+  <div class="layout">
+    <aside aria-label="Article navigation">
+      <nav class="citation-toc" aria-label="On this page">
+        <a href="#abstract">Abstract</a>
+        <a href="#findings">Key findings</a>
+        <a href="#methodology">Dataset and methods</a>
+        <a href="#diversity">Source diversity</a>
+        <a href="#primary-secondary">Primary and secondary sources</a>
+        <a href="#categories">Results by category</a>
+        <a href="#answer-quality">Link counts and answer quality</a>
+        <a href="#stability">Source stability</a>
+        <a href="#cases">Benchmark cases</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#data">Data and reproducibility</a>
+        <a href="#cite">How to cite</a>
+      </nav>
+    </aside>
+    <article>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>AI search answers can present a long source list even when the most useful evidence is a single official document. We reanalyse the existing SXF corpus of Google AI Mode and ChatGPT Search using {{matched}} matched question–round pairs across {{questions}} prompts. We measure the number, diversity and repeatability of copied candidate URLs and associate question-level link counts with the benchmark team’s reported composite scores.</p>
+        <p>Google AI Mode exposed {{google_url_mean}} candidate URLs per capture on average versus {{chatgpt_url_mean}} for ChatGPT Search, across {{google_domains}} versus {{chatgpt_domains}} registrable domains. Both frequently surfaced a host named in the reference ledger. On prompts with a retrieved reference document, Google matched one in {{google_doc_fraction}} eligible captures and ChatGPT in {{chatgpt_doc_fraction}}. The paired interval includes zero. Within-engine correlations between link counts and composite quality were weak, and the paired gap in counts had near-zero correlation with the paired gap in scores. Repeated answers from ChatGPT Search were more consistent at the domain level than their URL sets suggest. We distinguish source discovery, proximity to a reference, and the evidence needed to substantiate an individual claim.</p>
+      </section>
+      <section id="findings">
+        <h2>Key research findings</h2>
+        {{summary_table}}
+        <ul class="citation-findings">
+          <li><strong>The additional links broadened discovery.</strong> Google had {{google_domains}} registrable domains and {{google_domain_mean}} domains per capture, versus {{chatgpt_domains}} and {{chatgpt_domain_mean}}. Yet its lead on expected-host coverage was {{host_gap}} percentage points when questions were equally weighted, with a 95% bootstrap interval of {{host_interval}} percentage points.</li>
+          <li><strong>Link counts had little predictive value within this benchmark.</strong> Pearson correlations with reported composite scores were {{google_pearson}} for Google and {{chatgpt_pearson}} for ChatGPT Search. The correlation between their paired advantages was {{paired_pearson}}.</li>
+          <li><strong>Repeatability depends on what counts as the same source.</strong> At the exact URL level, repeat-round mean Jaccard was {{google_stability_url}} for Google and {{chatgpt_stability_url}} for ChatGPT. At the registrable-domain level it was {{google_stability_domain}} and {{chatgpt_stability_domain}}.</li>
+        </ul>
+      </section>
+      <section id="paradox">
+        <h2>The citation quantity paradox</h2>
+        <p>For an answer about a product announcement, the issuer’s release can settle what was announced. Additional reporting might explain the implications or supply a different perspective. Counting both kinds of links as equal units obscures that distinction. Several links can also point to sections of the same document, or to multiple pages maintained by one publisher.</p>
+        <p>The <a href="../google-ai-mode-vs-chatgpt-search/">original benchmark</a> reported a large difference in link volume alongside a much smaller difference in composite scores. It also found that copied URL sets varied across repeated queries. This analysis asks what the extra links add, using publisher diversity, explicit reference targets, the overlap between engines and question-level source–score associations.</p>
+      </section>
+      <section id="questions">
+        <h2>Research questions and hypotheses</h2>
+        <ol>
+          <li>Does the higher-volume engine expose more distinct sources, and how concentrated are they? We expected some of the extra URLs to come from repeated domains.</li>
+          <li>Does adding URLs track either closer reference matching or higher composite quality? We expected a smaller contrast on reference coverage than on raw counts. We examined whether count and quality gaps moved together for the same prompt.</li>
+          <li>Do exact-URL overlap and domain-level overlap tell the same story across engines and rounds? We expected alternate paths and document fragments to make some URL comparisons stricter than their domain counterparts.</li>
+        </ol>
+        <p>These are exploratory hypotheses formulated for an existing dataset. The original source counts and composite averages were already public.</p>
+      </section>
+      <section id="methodology">
+        <h2>Dataset and methodology</h2>
+        <p>The original consumer web-interface benchmark scheduled {{scheduled}} attempts on {{questions}} authored English questions, across ten topics and three rounds per system. Collection ran 28–29 December 2026 UTC from signed-in consumer interfaces in Germany. The analysis uses the sanitized public capture release v2027.1 and the reported quality supplement v2027.2. All 15 requested files were checked byte-for-byte against the pinned GitHub copies before analysis. The <a href="data/release-manifest.json">release manifest</a> records each input and its digest.</p>
+        <h3>Capture eligibility and quality scores</h3>
+        <p>The primary source cohort has {{matched}} matched question–round pairs. It excludes Q027 R3 (possibly truncated Google answer) and Q033 R1 (withheld invalid ChatGPT clipboard) and each matched partner. Excluding two further flagged pairs leaves {{strict_pairs}}. By contrast, the reported quality cohort uses all {{questions}} prompts with {{google_ratings}} Google and {{chatgpt_ratings}} ChatGPT ratings summarized as question means. The composite weights accuracy, citations, completeness and clarity at 40%, 30%, 20% and 10%. We retain those supplied means and average each engine’s candidate counts within each question before linking them to scores.</p>
+        <h3>What each comparison measures</h3>
+        <p>A candidate URL comes from the original capture extractor. An exact string counts once in a capture and can recur across captures. We also compare fragment-free document keys, normalized hosts and registrable domains. An expected host can come from the draft reference or the retrieved and search-evidence ledger. A retrieved-document match uses only successfully retrieved or dated records and requires the same normalized document key. Neither link measure assigns a link to a claim.</p>
+        <p>The bootstrap resamples whole questions 10,000 times and retains their paired structure. Tables label the number of questions or captures used. The <a href="data/methodology.md">full methodology</a> describes normalization, tie ranks, exclusions, source-role annotation and sampling assumptions.</p>
+      </section>
+      <section id="diversity">
+        <h2>Source diversity and domain concentration</h2>
+        <p>Google’s matched captures contained {{google_occurrences}} URL occurrences and {{google_unique}} distinct URL strings. ChatGPT’s contained {{chatgpt_occurrences}} occurrences and {{chatgpt_unique}} strings. Across answers, repeat occurrences accounted for {{google_repeat}} and {{chatgpt_repeat}} of each system’s total. Across equally weighted prompts, Google averaged {{url_gap}} more URLs (95% interval {{url_interval}}) and {{domain_gap}} more domains ({{domain_interval}}). The five largest registrable domains accounted for {{google_top5}} of Google’s links and {{chatgpt_top5}} of ChatGPT’s. Google exposed a wider long tail, even though its corpus also reused many links.</p>
+        {{diversity_table}}
+        <p>{{google_zero_questions}} Google prompts and {{chatgpt_zero_questions}} ChatGPT prompts had no extracted URL in any eligible round. Q051 was arithmetic-only and appears on both lists. The remaining zero-link prompts are documented in the <a href="data/question-citation-metrics.csv">question-level data</a>.</p>
+        {{concentration_chart}}
+        {{domain_table}}
+        <p>Google-owned and Google-operated sites can occupy separate registrable domains, such as <code>google.com</code>, <code>blog.google</code> and <code>youtube.com</code>. Conversely, multiple subdomains within <code>google.com</code> count as one registrable domain. Concentration here measures domains in the captured links, including URLs on hosting platforms.</p>
+      </section>
+      <section id="primary-secondary">
+        <h2>Primary and secondary source analysis</h2>
+        <p>Governmental and institutional sites supplied many occurrences for both tools. The publisher operator codebook has an explicit unclassified category for the long tail. Google’s larger unclassified share makes comparisons between its labeled shares and ChatGPT’s provisional. Commercial sites include first-party technical documentation and company-operated hosting platforms. Likewise, an institutional host can carry a primary standard, an explanatory guide or a third-party paper.</p>
+        {{operator_table}}
+        <h3>What changed when we matched the document?</h3>
+        <p>On {{doc_prompts}} prompts with a retrieved or dated reference, {{google_doc_fraction}} Google captures and {{chatgpt_doc_fraction}} ChatGPT captures exposed at least one of those specific document keys. The equally weighted Google-minus-ChatGPT difference was {{doc_gap}} percentage points (95% interval {{doc_interval}}). Alternative official documents, redirects and equivalent copies can evade this exact-key check.</p>
+        <h3>Verified roles in a five-prompt panel</h3>
+        <p>We assigned a document role only where the issuer and its relationship to the question were identifiable. Official primary sources in this panel include Google’s own product announcement, a BIPM standards document, the RFC Editor’s text and W3C’s guidance. Secondary sources include trade reporting and technical commentary. Unlabeled candidates remain visible.</p>
+        {{role_table}}
+        <p>The panel is purposive and annotations are deliberately incomplete. It illustrates how a long answer can mix official documentation and commentary while a short answer includes the same original document. The <a href="data/source-role-evidence.csv">role evidence codebook</a> names the specific documents and records the reason for each assignment.</p>
+      </section>
+      <section id="categories">
+        <h2>Citation behavior across ten research categories</h2>
+        <p>In public data, Google’s extra URLs yielded {{public_domain_google}} distinct domains per capture on average versus {{public_domain_chatgpt}} for ChatGPT. In software, Google’s corresponding average reached {{software_domain_google}} while ChatGPT recorded higher expected-host coverage. Standards had the lowest same-round exact-URL overlap ({{standards_cross}}), consistent with the systems surfacing different URLs for similar reference material. Category estimates describe ten prompts each.</p>
+        {{category_chart}}
+        {{category_table}}
+        <p>Expected-host coverage excludes Q051 from pricing. Reported composites use ten question-level means per category. Matched source-capture denominators can be smaller than 30 after exclusions. The <a href="data/source-category-analysis.csv">category CSV</a> includes total and distinct link counts, mean domains, zero-link captures and overlap.</p>
+      </section>
+      <section id="answer-quality">
+        <h2>Relationship between source quantity and answer quality</h2>
+        <p>Each dot represents one question for one engine. Google’s link counts had a weak negative association with its reported composites, while ChatGPT’s had a weak positive association. The paired plot compares differences for the same prompt; its two coefficients are close to zero. This last result directly addresses whether the engine with a bigger link-count advantage on a prompt also had a bigger composite-score advantage.</p>
+        {{scatter}}
+        {{correlation_table}}
+        <p>The equally weighted Google-minus-ChatGPT quality difference was {{score_gap}} points (95% prompt bootstrap interval {{score_interval}}). That describes the difference in the original composite. Each within-engine coefficient compares variation across prompts and can reflect task difficulty, topic mix, source extraction differences or the scoring rubric.</p>
+        <h3>Sensitivity to missing captures and scoring exceptions</h3>
+        {{sensitivity_table}}
+        <p>Google’s negative estimate persists when known exceptions are removed, while the Pearson interval includes zero in both clean-prompt cohorts. ChatGPT’s Pearson intervals include zero throughout. In the scheduled-count stress test, filling the excluded slots from zero to the largest observed primary count for each engine yields {{google_bounds}} Google URLs and {{chatgpt_bounds}} ChatGPT URLs per scheduled attempt. The large link-volume difference survives this range of assumptions.</p>
+      </section>
+      <section id="stability">
+        <h2>Source stability across repeated queries</h2>
+        <h3>Overlap between engines on the same round</h3>
+        <p>The engines shared at least one exact URL in {{cross_any_url}} of {{matched}} matched pairs and at least one registrable domain in {{cross_any_domain}}. Mean Jaccard rose from {{cross_url}} for exact URLs to {{cross_domain}} for registrable domains. The pooled corpora intersected on {{cross_pool_url}} of {{cross_union_url}} distinct URL strings. The pooled statistic asks what both engines ever surfaced, including for different prompts and rounds.</p>
+        {{cross_table}}
+        <h3>Overlap within each engine over three rounds</h3>
+        <p>Among {{complete_prompts}} fully paired prompts, {{google_stable_exact}} Google and {{chatgpt_stable_exact}} ChatGPT questions repeated the same nonempty exact URL set all three times. At the domain level, that rose to {{google_stable_domains}} and {{chatgpt_stable_domains}}. The fragment-only sensitivity explains part of the change for ChatGPT. Domain grouping accounts for a further increase. Among the {{domain_stability_prompts}} prompts with defined within-engine stability for both systems, the equal-prompt comparison of domain Jaccard gave a Google-minus-ChatGPT difference of {{domain_stability_gap}} (95% interval {{domain_stability_interval}}). A domain can recur while the linked documents or cited claims change.</p>
+        {{stability_chart}}
+        {{stability_table}}
+        <p>Jaccard is the shared set divided by the combined set. Empty–empty comparisons are undefined. Smaller sets and differing capture interfaces affect the interpretation. The <a href="data/citation-stability.csv">stability CSV</a> exposes all three round comparisons and the exact set-equality flags.</p>
+      </section>
+      <section id="cases">
+        <h2>Selected real-world benchmark cases</h2>
+        {{case_table}}
+        <h3>Q099 · One standard, different URL strings</h3>
+        <p>ChatGPT’s copied answers consistently linked two section fragments of RFC 8259. Google included an alternate RFC Editor URL in each round and an IETF text representation in the first two. Both captured official forms of the standard, while no same-round exact URL was shared. This is a concrete case where literal URL agreement understates overlap in the underlying source. See <a href="https://www.rfc-editor.org/rfc/rfc8259.html">RFC 8259</a>.</p>
+        <h3>Q003 and Q013 · When the first-party document matters</h3>
+        <p>On Q003 both engines included the same Google announcement in all three rounds. Google’s extra candidates included trade coverage and other pages about the change. On Q013, Google’s captured candidate list included its Search Central guide every round, while the copied ChatGPT answers had no extracted URL. These comparisons describe what a reader could recover from the published capture. See the <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central guide</a>.</p>
+        <h3>Q090 and Q051 · Limits of a coverage flag</h3>
+        <p>On Q090, ChatGPT’s first two captures contained links on <code>data.who.int</code>, while the draft and retrieved HALE references were on <code>www.who.int</code>. The exact-host rule registers no match even though the same organization operates both hosts. The third ChatGPT capture had no candidate link. Google’s first round is the documented nonfresh session. For arithmetic-only Q051, both engines had zero extracted links in all rounds. This question was ineligible for expected-host coverage.</p>
+      </section>
+      <section id="implications">
+        <h2>Implications for researchers, search users and content publishers</h2>
+        <p><strong>Researchers.</strong> Preserve both the rendered citation inventory and the copied answer. Label observed URLs separately from claim-support judgments. Store the exact URL and a documented normalization key. Design prompts and score at the claim level when the research question is about accuracy or reliance on a specific source.</p>
+        <p><strong>Search users.</strong> Open the closest original source for important claims and inspect the passage, publication date, jurisdiction or version. Two independently generated answers can share a host while pointing to different records. The SXF <a href="/guides/why-does-chatgpt-make-things-up/#checklist">guide to verifying AI answers</a> gives practical examples of source and claim checks.</p>
+        <p><strong>Publishers.</strong> Keep original definitions, statistics, methodology and revisions available at stable paths. Provide dates, authorship, downloadable data and direct anchors to evidence so readers can understand which claim a link is intended to support.</p>
+      </section>
+      <section id="optimization">
+        <h2>Implications for AI search optimization, GEO and SEO</h2>
+        <p>For AI search optimization, an actionable measurement is whether the surfaced link leads to the right source and version. Track exact URLs, document aliases and publisher domains separately. A GEO audit can distinguish a mention of the brand, a link to a first-party source, and verified support for the claim using the linked passage. Use a fixed prompt set and repeated captures when comparing changes.</p>
+        <p>For SEO, give original evidence a crawlable canonical page, make supporting tables available as HTML and downloads, and maintain contextual links to methodology and version history. Those choices make evidence easier to find and check. This benchmark does not identify a ranking mechanism or estimate the effect of any optimization practice.</p>
+      </section>
+      <section id="limitations">
+        <h2>Discussion and research limitations</h2>
+        <p>The corpus reflects two consumer interfaces, one geographic and account context, and collection on two days. The authored prompts are not representative of live search traffic. Different copy interfaces can expose different slices of visible citations. Candidate URLs may include incidental links, mirrors or extraction artifacts. The public corpus has sanitized URLs, and the analysis does not canonicalize live destinations or recover missing captures.</p>
+        <p>The authority codebook captures a limited set of publisher identities. Document-role labels cover a small purposive panel. A host or even a document match says nothing by itself about whether a factual claim is entailed. Reference selection can favor the ledger’s specific hostnames or URLs and omit valid alternatives. The composite includes its own citation dimension and supplies no criterion-level breakdown in the released data. Accordingly, these results do not estimate individual citation correctness, factual-accuracy rates or reviewer agreement.</p>
+        <p>The original team reports approving the composite assessment with AI-assisted review materials. For this derivative, Codex ran the computational analysis and prepared the limited operator and document-role annotations using the evidence recorded in the codebooks. No new search trials, response grades or independent adjudication were performed. The bootstrap intervals express variation across these prompts under the chosen analysis and are not estimates of traffic-wide performance. Differences in response content, topic and set size may also affect the link comparisons.</p>
+      </section>
+      <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>In these captures, more links meant access to more domains. That wider pool produced little advantage on expected-host coverage and did not correspond to better composite scores across questions. The same source can also appear under a different URL across rounds. To evaluate citation quality, record what the link points to, check who produced it, and verify that the specific passage supports the claim.</p>
+      </section>
+      <section id="data">
+        <h2>Open datasets and reproducibility</h2>
+        <p>The release provides question-level joins, per-domain and category counts, overlap and stability values, bootstrap results, a source codebook and the full source manifest. Use Python 3.12 or later to replay the checks, following the data README. The published original evidence remains in the <a href="../google-ai-mode-vs-chatgpt-search/#data">benchmark’s data archive</a>.</p>
+        {{downloads}}
+        <p>Original SXF-owned research material is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Eligible original code is <a href="https://github.com/rab2323s-creator/sxf-ai-research/blob/main/LICENSES/MIT.txt">MIT</a>. Third-party material retains its existing terms. The <a href="{{archive_url}}">versioned GitHub collection</a> mirrors this release.</p>
+      </section>
+      <section id="references">
+        <h2>References</h2>
+        <ol>
+          <li>Abou Ghazy, R., &amp; SXF / AI Research Team. (2027 edition). <a href="../google-ai-mode-vs-chatgpt-search/">Google AI Mode vs ChatGPT Search: A Benchmark of 100 Questions and 600 Search Attempts</a>. Acquisition v2027.1.</li>
+          <li>Abou Ghazy, R., &amp; SXF / AI Research Team. (2027). <a href="../google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/assessment-protocol.md">Answer-quality assessment protocol</a>. Assessment v2027.2.</li>
+          <li>SXF / AI Research Team. (2027). <a href="../google-ai-mode-vs-chatgpt-search/data/benchmark-v2/reference-ledger.csv">Reference ledger</a> and <a href="../google-ai-mode-vs-chatgpt-search/data/benchmark-v2/acquisition-exceptions.csv">acquisition exceptions</a>.</li>
+          <li>Public Suffix List maintainers. (2026). <a href="https://publicsuffix.org/list/">Public Suffix List</a>, snapshot dated 23 December 2026. A pinned copy is included in the release.</li>
+        </ol>
+      </section>
+      <section id="cite">
+        <h2>How to cite this research</h2>
+        <div class="citebox">
+          <p>Abou Ghazy, R., &amp; SXF / AI Research Team. (2027). <cite>AI Search Citation Quality: Why More Sources Do Not Mean Better Answers</cite> (v1.0). SXF / AI. <a href="{{canonical}}">{{canonical}}</a></p>
+        </div>
+        <p><a href="data/citation.bib">BibTeX</a> · <a href="data/CITATION.cff">CITATION.cff</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+{{footer}}
+</body>
+</html>

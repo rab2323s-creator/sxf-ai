@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "version": "1.0",
+  "canonical_url": "https://sxf.si/research/ai-search-citation-quality/",
+  "research_repository_path": "studies/ai-search-citation-quality/v1.0/",
+  "source_repository_commit": "92d05ffebc09b03ca78067ac852bf3866feb74f3",
+  "upstream": {
+    "benchmark": {
+      "version": "v2027.1",
+      "website_directory": "benchmark-v2",
+      "files": [
+        {
+          "path": "response-corpus.zip",
+          "bytes": 779648,
+          "sha256": "a334893f64b7553529308635a479976a307df65f30f641741b956f549fa81822",
+          "source_git_blob": "06ee4b5444d0717581cdf620885b2bf036a7a41e",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/response-corpus.zip",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/response-corpus.zip",
+          "website_byte_match": true
+        },
+        {
+          "path": "prompts.csv",
+          "bytes": 22332,
+          "sha256": "2234974db5548c816abf5bfce1d211b5548b2bcdad8ed084146b9b7342c33265",
+          "source_git_blob": "367b44e5a45a67d6f24d7adaa55426c88b6d3932",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/prompts.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/prompts.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "reference-ledger.csv",
+          "bytes": 86931,
+          "sha256": "e41866c44d8672232bd8b15459cf07c3615a5a9741f1bf8d43ad8504d08d12e7",
+          "source_git_blob": "6210c85d47878e0417d84542eafd5e8ab1723d0b",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/reference-ledger.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/reference-ledger.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "capture-metadata.csv",
+          "bytes": 207667,
+          "sha256": "3f2f7420a478d78a0a104fd25659d456ce63906be4fa09a3ba88e7d3685b4a43",
+          "source_git_blob": "1062df85d1cbe727151f0ca28fee4e6e5e887598",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/capture-metadata.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/capture-metadata.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "results.json",
+          "bytes": 12669,
+          "sha256": "cb58233fc37673c84b21dca95e71ffe54b5a02b2bb559f858525f4b348f04c57",
+          "source_git_blob": "ac9212ca4feb3b72e45ff8e71de1cb38a279eb83",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/results.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/results.json",
+          "website_byte_match": true
+        },
+        {
+          "path": "category-results.csv",
+          "bytes": 1457,
+          "sha256": "63b6a1df5e954bfcfc7587cfcf6468c72e1407a2da2752bccb99fd95ce2a846f",
+          "source_git_blob": "e308d218b0875857787d10b99d92f3a94176bf95",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/category-results.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/category-results.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "round-results.csv",
+          "bytes": 486,
+          "sha256": "d5203605be657545324d42c803c06bf262beb7bd96d19c7dff6a261e75a7bbad",
+          "source_git_blob": "d42b39bc88239ad13202b18b0655aa6ffafa4dcc",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/round-results.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/round-results.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "core-check-evidence.csv",
+          "bytes": 73576,
+          "sha256": "6ac2f2431a8615b92a970571e937bcd27bcb5123a56249a1c73f86ee54f46a4e",
+          "source_git_blob": "7481e6fe61ae447a3f7468380628d0ea76f21d53",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/core-check-evidence.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/core-check-evidence.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "acquisition-exceptions.csv",
+          "bytes": 588,
+          "sha256": "8175bf94e5e5481bb0ffd8007f9d8470e8e9ca8292ab13427ffaf59f1c37e1f6",
+          "source_git_blob": "b9c129ff2c0a0159442c154b5675c0df3101a311",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/acquisition-exceptions.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/acquisition-exceptions.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "analyze.py",
+          "bytes": 6910,
+          "sha256": "6b9ff0a011a811f5bc12b993ae275e82d0a88ce6d4a6b65d92cf76e826a3ed47",
+          "source_git_blob": "4c4f0e99071dbeab8d9bc7be1aafc593187443e2",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/analyze.py",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/analyze.py",
+          "website_byte_match": true
+        },
+        {
+          "path": "core-check-rules.json",
+          "bytes": 7797,
+          "sha256": "c3edd77e81f49ee1e9be93eb923da4cec739a7ea1ef873afdddc7f6200f4eaa6",
+          "source_git_blob": "2e6444186801324ba0fd25b7b5efd62d9b4692b3",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/core-check-rules.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/core-check-rules.json",
+          "website_byte_match": true
+        },
+        {
+          "path": "supplemental-captures.json",
+          "bytes": 5197,
+          "sha256": "80b3851443fa268b4ef8c023fb03277053be6f441e950d563fca42cacc6a514e",
+          "source_git_blob": "f31e0ce694ec309213ddccbb45a8926cb4d74249",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/supplemental-captures.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/supplemental-captures.json",
+          "website_byte_match": true
+        },
+        {
+          "path": "collection-manifest.json",
+          "bytes": 1563,
+          "sha256": "10497be303058490d98ad0caa2f450d2e2c80ef079bbed49d3734efe51bc5926",
+          "source_git_blob": "df30c5c2bd9d3009ca05287a8768a0e19d40afa1",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/collection-manifest.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/benchmark-v2/collection-manifest.json",
+          "website_byte_match": true
+        },
+        {
+          "path": "release-manifest.json",
+          "bytes": 4157,
+          "sha256": "94d6a45809e48b649c65a167786b2d09c9b6787026a1f1a74e090d459a3fa0e0",
+          "source_git_blob": "66862394319d257b8837dae2487ac49a93bcf0e3",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.1/release-manifest.json",
+          "website_url": null,
+          "website_byte_match": false
+        }
+      ]
+    },
+    "assessment": {
+      "version": "v2027.2",
+      "website_directory": "answer-quality-v1",
+      "files": [
+        {
+          "path": "question-scores.csv",
+          "bytes": 3296,
+          "sha256": "7c7110c85ede0e5988e87ed906118218fbd6fffb6f868ed76188efe081dbddb9",
+          "source_git_blob": "02914f4401662bea75976fb9c03859bb0e55acc6",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/question-scores.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/question-scores.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "assessment-protocol.md",
+          "bytes": 4310,
+          "sha256": "65111a7d5f4956e2223dcd3a656375b744feb37a1f14a3e00b0ecd8a54737624",
+          "source_git_blob": "bd8b450e63fb8bcf101cdec20370d5ea85718bb0",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/assessment-protocol.md",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/assessment-protocol.md",
+          "website_byte_match": true
+        },
+        {
+          "path": "quality-results.json",
+          "bytes": 8067,
+          "sha256": "f599c8e910414b5724d8b95f889afa9b7b1d550892d133cc20693df8acbf7d85",
+          "source_git_blob": "66d99ca97c6c760abceb8b11f51464009b651f6f",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/quality-results.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/quality-results.json",
+          "website_byte_match": true
+        },
+        {
+          "path": "category-quality.csv",
+          "bytes": 495,
+          "sha256": "2893db8fcad8d0a7d124f68171a40131f781a09ff54dbf1d08232afac3eea98d",
+          "source_git_blob": "c07c47418c26a18ae5b948b56f9d870fbb87b0f3",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/category-quality.csv",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/category-quality.csv",
+          "website_byte_match": true
+        },
+        {
+          "path": "analyze-quality.py",
+          "bytes": 4018,
+          "sha256": "d8bb1eb2b28e6d16ef38e5c73eb7dc6d2ca11262db8faab259627fa77f33f50d",
+          "source_git_blob": "09c45af6029f03a5a9f6177386a38e8a2d0c67f6",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/analyze-quality.py",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/analyze-quality.py",
+          "website_byte_match": true
+        },
+        {
+          "path": "release-manifest.json",
+          "bytes": 1626,
+          "sha256": "199d20e5eecd2f022ab2d89ab65a940d35ff0a84720f8566d8981ffab99f657d",
+          "source_git_blob": "962a129d7413d0ebd428b05a32a8c1c6f7e439c6",
+          "github_url": "https://github.com/rab2323s-creator/sxf-ai-research/blob/92d05ffebc09b03ca78067ac852bf3866feb74f3/studies/google-ai-mode-vs-chatgpt-search/v2027.2/release-manifest.json",
+          "website_url": "https://sxf.si/research/google-ai-mode-vs-chatgpt-search/data/answer-quality-v1/release-manifest.json",
+          "website_byte_match": true
+        }
+      ]
+    }
+  },
+  "third_party": {
+    "public-suffix-list.dat": {
+      "source": "https://publicsuffix.org/list/public_suffix_list.dat",
+      "version": "2026-12-23_14-22-00_UTC",
+      "commit": "fb7b2f6c14cfb03225337305b59adbc9a0fadc1e",
+      "license": "MPL-2.0"
+    }
+  },
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "bytes": 953,
+      "sha256": "59428683180a81d4556381e8d4679d153c02fcf3e4cfd16d7eef4f0e8eb4a9b1"
+    },
+    {
+      "path": "MPL-2.0.txt",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4580,
+      "sha256": "f4d5202c5684912d8b5bf4f88d7b8d96762572f16b334d55a2e5f5e22286912e"
+    },
+    {
+      "path": "ai-search-citation-quality.pdf",
+      "bytes": 1228722,
+      "sha256": "fb28659131ce48e2072de0ad0e82cbd9a21d58fd61c3680f1b47bd429f808d68"
+    },
+    {
+      "path": "analyze.py",
+      "bytes": 28035,
+      "sha256": "0f5226826838c6d178db5261637e342db7d2143a4ea936753c59757e85daad20"
+    },
+    {
+      "path": "citation-stability.csv",
+      "bytes": 41584,
+      "sha256": "6f2503b5f9e6cf0747f81967b3de7d385bb09093e81336c222239ef623c44242"
+    },
+    {
+      "path": "citation.bib",
+      "bytes": 440,
+      "sha256": "c90ed549918756733cf07ab203a11ec9208303c6f356c4848bcba4fa5e829386"
+    },
+    {
+      "path": "methodology.md",
+      "bytes": 10158,
+      "sha256": "bf2471c7bd3a0bd1219f3a29a685327a171c181bba6ab9fc75381964bf3be26e"
+    },
+    {
+      "path": "public-suffix-list.dat",
+      "bytes": 355944,
+      "sha256": "1e517643606d13f3eff2f0b10e76e2617a257784f0737cd1e75e11134b6b52c7"
+    },
+    {
+      "path": "question-citation-metrics.csv",
+      "bytes": 33651,
+      "sha256": "05bf0357adf1e05af5758cc3fcc87abafc8164398adb6b253ae8c4dcbea0e4a6"
+    },
+    {
+      "path": "results.json",
+      "bytes": 92008,
+      "sha256": "67a0c8d7bc34168e4859a67b9ce710317543dc2848756bb9f25e472727987d0f"
+    },
+    {
+      "path": "source-category-analysis.csv",
+      "bytes": 6086,
+      "sha256": "14c26d2c8b3131739c887376bc4cb4271b8bb69468f4cf65580bbda914ed7548"
+    },
+    {
+      "path": "source-domain-analysis.csv",
+      "bytes": 48874,
+      "sha256": "80ad27b0ac9e6a2509950f3534e03c2261821bf3c40731857b56ead76d6748a8"
+    },
+    {
+      "path": "source-operator-codebook.csv",
+      "bytes": 3572,
+      "sha256": "abc91f8e447a007c8808857966cd22cdf47b70e79370ab06c78853d89f2d9442"
+    },
+    {
+      "path": "source-quality-correlation.csv",
+      "bytes": 3645,
+      "sha256": "9f233ccbf5df1bb96d425e8077e7b9197d87b7247e57fd267cd94fa84743ca79"
+    },
+    {
+      "path": "source-role-evidence.csv",
+      "bytes": 1948,
+      "sha256": "e2e436d570e113c43e6f3eb209a7f9d55e95b0aec93ea58e00fd31fefa00cffc"
+    }
+  ]
+}

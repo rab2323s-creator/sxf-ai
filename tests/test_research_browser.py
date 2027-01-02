@@ -15,6 +15,7 @@ FEATURED_RESEARCH_ROUTES = (
     "/research/gemini-transcribe-benchmark/",
     "/research/speech-to-text-benchmark/",
     "/research/google-ai-mode-vs-chatgpt-search/",
+    "/research/ai-search-citation-quality/",
     "/research/microsoft-mai-dxo-ai-diagnosis-science/",
     "/research/ai-agent-reliability/",
     "/research/ai-agent-memory/",
