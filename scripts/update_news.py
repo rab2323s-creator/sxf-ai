@@ -5971,6 +5971,16 @@ def render_catalog_model_page(model_id, items):
             page = grok_46_reference_html()
         elif model_id == "grok-4.7":
             page = grok_47_reference_html()
+        elif model_id == "grok-5-beta":
+            from grok5_model_page import render_page
+            price = catalog_period_for_date(model)
+            review = MODEL_PRICING_CATALOG.get("provenance", {}).get("pricing_contract_reviews", {}).get(model_id, {}).get("components", {}).get("standard", {})
+            page = render_page(
+                model, price, review.get("verified_at", model["provenance"]["verified_at"]),
+                page_head=page_head, page_header=page_header, page_footer=page_footer,
+                change_watch=model_change_watch_html([model_id], "Grok 5: what changed."),
+                history=model_history_html([model_id], "Grok 5 verified history."),
+            )
         else:
             page = catalog_model_reference_html(model_id, items)
     elif template == "catalog-reference":
@@ -6091,6 +6101,12 @@ def render_catalog_model_page(model_id, items):
           <div class="model-related-links"><a href="/compare/gemini-3-8-flash-vs-gemini-3-7-flash/">
           <span>GEMINI FLASH UPGRADE</span><strong>Gemini 3.8 Flash vs 3.7 Flash:
           pricing, benchmarks, coding and migration</strong><b>↗</b></a></div></aside>''')
+    if model_id in {"grok-4.7", "grok-4.6"} and "grok-5-beta" in MODEL_PRICING_BY_ID:
+        page = inject_before_main_end(page, """<section class="model-compare-bridge shell" data-grok5-upgrade>
+          <div class="intel-section-head"><div><h2>Grok 5 Beta: compare the next generation.</h2></div></div>
+          <p>Review Grok 5's official 576K context, restricted API access, pricing bands, independent benchmarks and reasoning modes before upgrading.</p>
+          <div class="model-related-links"><a href="/models/grok-5/"><strong>Grok 5 benchmarks, API pricing and technical analysis</strong><b>↗</b></a></div>
+          </section>""")
     if "data-model-comparisons" not in page:
         page = inject_before_main_end(page, model_comparison_links_html(model_id))
     if "data-model-evaluations" not in page:

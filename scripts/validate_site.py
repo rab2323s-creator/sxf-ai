@@ -2361,6 +2361,7 @@ def main():
         "/research/ai-agent-memory/",
         "/research/ai-coding-agent-architecture/",
         "/guides/claude-sonnet-github-copilot/",
+        "/models/grok-5/",
     ):
         if BASE + route not in seen:
             fail(f"priority evergreen page missing from sitemap: {route}")
