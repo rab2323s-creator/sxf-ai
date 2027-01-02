@@ -177,6 +177,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_entry(f"{BASE_URL}/open-source/", category_lastmod["Open Source"]),
         sitemap_entry(f"{BASE_URL}/signals/", global_lastmod),
         sitemap_image_entry(f"{BASE_URL}/signals/tesla-optimus-robot-ai5-price-release-date/", "2026-11-24", f"{BASE_URL}/assets/signals/tesla-optimus-robot-ai5-price-release-date.svg"),
+        sitemap_entry(f"{BASE_URL}/signals/hugging-face-banyan-agentic-resource-discovery/", "2027-01-02"),
         sitemap_entry(f"{BASE_URL}/signals/openai-eim-1-ai-agents-wedding/", "2026-12-24"),
         sitemap_entry(f"{BASE_URL}/signals/openai-gpt-ada-animation/", "2026-12-24"),
         sitemap_entry(f"{BASE_URL}/signals/gpt-ada-physics-research/", "2026-12-26"),
