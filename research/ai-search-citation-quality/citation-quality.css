@@ -1,0 +1,263 @@
+.citation-study .citation-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .56fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  padding-top: 20px;
+}
+.citation-study .citation-hero h1 {
+  font-size: clamp(36px, 5vw, 63px);
+  text-wrap: balance;
+}
+.citation-study .citation-hero-art {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.citation-hero-art img { display: block; width: 100%; height: auto; }
+.citation-study .citation-stats { margin-bottom: 4px; }
+.citation-study .citation-stats strong { color: var(--lime); }
+.citation-study .citation-toc {
+  max-height: calc(100dvh - 118px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.citation-study .layout > article :is(ul, ol) { margin: 0 0 17px; padding-left: 1.35em; }
+.citation-study .layout > article li { margin-bottom: .35em; }
+.citation-study .citation-findings strong { color: var(--ink); }
+.citation-study .citation-table table { width: 100%; min-width: 550px; }
+.citation-study .citation-table.citation-compact table { min-width: 0; }
+.citation-study .citation-table caption {
+  padding: 11px 12px;
+  color: var(--ink);
+  text-align: left;
+  font-weight: 650;
+}
+.citation-study .citation-table tbody th { background: transparent; color: var(--ink); text-align: left; }
+.citation-study .citation-table th,
+.citation-study .citation-table td { white-space: normal; font-size: 13px; font-variant-numeric: tabular-nums; }
+.citation-study .citation-table tbody td { overflow-wrap: anywhere; }
+.citation-study .citation-figure {
+  --google: #c8ff4d;
+  --chatgpt: #8eb8ff;
+  --paired: #f0bf80;
+  margin: 22px 0;
+  padding: clamp(12px, 2.4vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.citation-study .citation-figure figcaption { margin: 0 0 13px; }
+.citation-study .citation-figure figcaption strong { display: block; color: var(--ink); font-size: 16px; }
+.citation-study .citation-figure figcaption span { display: block; color: var(--mute); font-size: 13px; }
+.citation-study .citation-figure .figure-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--ink);
+}
+.figure-legend .mark { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.citation-figure .google { background: var(--google); }
+.citation-figure .chatgpt { background: var(--chatgpt); }
+.citation-figure .paired { background: var(--paired); }
+.citation-figure .bar-group {
+  display: grid;
+  grid-template-columns: minmax(130px, 26%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.citation-figure .bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.1em;
+  align-items: center;
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.citation-figure .bar-track { display: block; height: 7px; background: #24303c; border-radius: 3px; }
+.citation-figure .bar-track i { display: block; height: 100%; border-radius: inherit; }
+.citation-figure .bar-value { text-align: right; }
+.citation-study .scatter-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.citation-study .scatter-panel:last-child { grid-column: 1/-1; }
+.citation-study .scatter-panel h3 { font-size: 15px; margin: 0 0 12px; }
+.scatter-grid {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  grid-template-areas: "ylabel plot" ". xlabel";
+  row-gap: 22px;
+  padding-right: 12px;
+}
+.scatter-grid .axis-title-y { grid-area: ylabel; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; justify-self: start; }
+.scatter-grid .axis-title-x { grid-area: xlabel; text-align: center; }
+.scatter-grid .axis-title-y, .scatter-grid .axis-title-x { color: var(--mute); font-size: 11px; }
+.scatter-grid .plot-area {
+  grid-area: plot;
+  position: relative;
+  height: 148px;
+  border-bottom: 1px solid var(--mute);
+  border-left: 1px solid var(--mute);
+  margin-left: 10px;
+}
+.scatter-grid :is(.x-tick, .y-tick) { position: absolute; color: var(--mute); font-size: 10px; font-style: normal; }
+.scatter-grid .x-tick { left: var(--at); top: 100%; transform: translateX(-50%); }
+.scatter-grid .y-tick { right: calc(100% + 6px); bottom: var(--at); transform: translateY(50%); }
+.scatter-grid .y-tick::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 6px);
+  width: 100cqi;
+  top: 50%;
+  border-top: 1px solid var(--line);
+  z-index: 0;
+}
+.scatter-grid .plot-area { container-type: inline-size; }
+.scatter-grid .plot-point {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  bottom: var(--y);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: .7;
+  transform: translate(-50%, 50%);
+}
+.scatter-grid .plot-point.chatgpt { border-radius: 1px; }
+.scatter-grid .plot-point.paired { transform: translate(-50%, 50%) rotate(45deg); border-radius: 1px; }
+.scatter-grid .plot-point.selected {
+  z-index: 2;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  opacity: 1;
+}
+.scatter[data-filtered] .plot-point:not(.selected) { opacity: .25; }
+.scatter-control:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 14px 0 18px;
+  font-size: 13px;
+}
+.scatter-control select {
+  max-width: 100%;
+  color: var(--ink);
+  background: #141d26;
+  border: 1px solid var(--mute);
+  padding: 6px 8px;
+  border-radius: 6px;
+  font: inherit;
+}
+.scatter-control #scatter-selected { flex-basis: 100%; color: var(--mute); }
+.citation-study .layout > article .citation-downloads {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 18px;
+}
+.citation-downloads li {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  gap: 8px;
+}
+.citation-downloads li span { color: var(--mute); font-size: 10px; white-space: nowrap; }
+.citation-study .citebox a { overflow-wrap: anywhere; }
+.citation-page .skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: #c8ff4d;
+  color: #101600;
+  transform: translateY(-160%);
+}
+.citation-page .skip-link:focus { transform: none; }
+.citation-study .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .citation-study .citation-toc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: none;
+    width: 100%;
+  }
+}
+@media (max-width: 660px) {
+  .citation-study .citation-hero { grid-template-columns: 1fr; }
+  .citation-study .citation-hero-art { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .citation-study .citation-hero-art { display: none; }
+  .citation-study .citation-hero .byline { margin-block: 16px; }
+  .citation-study .citation-table th, .citation-study .citation-table td { padding: 8px 7px; font-size: 12px; }
+  .citation-study .citation-figure .bar-group { grid-template-columns: minmax(96px, 33%) minmax(0, 1fr); gap: 7px; }
+  .citation-study .scatter-panels,
+  .citation-study .layout > article .citation-downloads { grid-template-columns: minmax(0, 1fr); }
+}
+@page { size: A4; margin: 15mm 15mm 17mm; }
+@media print {
+  html, body.citation-page { background: #fff; color-scheme: light; color: #182531; font-size: 10pt; }
+  .citation-page :is(.site-header, .footer, .skip-link, .actions, .crumb, aside, .scatter-control) { display: none !important; }
+  .citation-study {
+    --ink: #162431; --mute: #3e4d59; --line: #cbd4db; --panel: #f4f7f9; --lime: #24582f;
+    width: auto; max-width: none; padding: 0; color: #192632; font: 10pt/1.48 system-ui,sans-serif;
+    print-color-adjust: exact;
+  }
+  .citation-study .citation-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .34fr); gap: 18px; padding: 10px 0 12px; background: transparent; }
+  .citation-study .citation-hero h1 { font-size: 29pt; }
+  .citation-study .citation-hero-art { display: block; }
+  .citation-study .deck { font-size: 12pt; color: var(--mute); }
+  .citation-study :is(.eyebrow, .byline, .citation-stats span) { font-size: 9pt; }
+  .citation-study .citation-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+  .citation-study .citation-stats > div { padding: 10px; }
+  .citation-study .citation-stats strong { font-size: 19pt; }
+  .citation-study .layout { display: block; padding: 0; }
+  .citation-study section { padding: 12px 0; }
+  .citation-study h2 { font-size: 17pt; margin-bottom: 9px; }
+  .citation-study h3 { font-size: 12pt; margin-top: 13px; }
+  .citation-study :is(h1,h2,h3,figcaption) { break-after: avoid; }
+  .citation-study p { margin-bottom: 8px; orphans: 3; widows: 3; }
+  .citation-study .citation-figure { --google: #416719; --chatgpt: #3365a9; --paired: #9c590a; break-inside: avoid; margin: 10px 0; padding: 12px; color: #192632; }
+  .citation-study .citation-figure .bar-track { background: #e2e8eb; }
+  .citation-study .citation-figure .bar-group { padding: 3px 0; }
+  .citation-study .citation-category-bars .bar-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .citation-study .citation-category-bars .bar-group {
+    grid-template-columns: minmax(78px, .75fr) minmax(0, 1fr);
+    gap: 5px;
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+  .citation-study .scatter-panels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .citation-study .plot-area { height: 104px; }
+  .citation-study .table-wrap { overflow: visible; margin: 10px 0; }
+  .citation-study .citation-compact { break-inside: avoid; }
+  .citation-study thead { display: table-header-group; }
+  .citation-study tr { break-inside: avoid; }
+  .citation-study .citation-table table { min-width: 0; }
+  .citation-study .citation-table th,
+  .citation-study .citation-table td { color: var(--ink); border-color: var(--line); padding: 5px 7px; font-size: 8.5pt; }
+  .citation-study .citation-table thead th { background: #e7eef3; }
+  .citation-study .citebox { background: var(--panel); }
+}

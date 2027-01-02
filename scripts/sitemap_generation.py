@@ -173,6 +173,7 @@ def write_sitemap(items, context: SitemapContext):
         sitemap_image_entry(f"{BASE_URL}/guides/best-speech-to-text-apis/", "2026-12-07", f"{BASE_URL}/assets/og/speech-to-text-benchmark.webp", f"{BASE_URL}/guides/best-speech-to-text-apis/images/decision.svg", f"{BASE_URL}/guides/best-speech-to-text-apis/images/latency.svg"),
         # The historical pilot and full-study appendix are noindex archives.
         sitemap_entry(f"{BASE_URL}/research/google-ai-mode-vs-chatgpt-search/", "2026-12-31"),
+        sitemap_image_entry(f"{BASE_URL}/research/ai-search-citation-quality/", "2027-01-02", f"{BASE_URL}/assets/research/ai-search-citation-quality.webp"),
         sitemap_entry(f"{BASE_URL}/open-source/", category_lastmod["Open Source"]),
         sitemap_entry(f"{BASE_URL}/signals/", global_lastmod),
         sitemap_image_entry(f"{BASE_URL}/signals/tesla-optimus-robot-ai5-price-release-date/", "2026-11-24", f"{BASE_URL}/assets/signals/tesla-optimus-robot-ai5-price-release-date.svg"),

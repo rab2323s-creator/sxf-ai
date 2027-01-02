@@ -1,0 +1,2755 @@
+{
+  "assessment": {
+    "chatgpt-search": {
+      "question_mean": 91.7139,
+      "questions": 100,
+      "reported_ratings": 299,
+      "response_weighted_mean": 91.72799331103678
+    },
+    "google-ai-mode": {
+      "question_mean": 89.6728,
+      "questions": 100,
+      "reported_ratings": 300,
+      "response_weighted_mean": 89.6728
+    }
+  },
+  "available_case_captures": {
+    "chatgpt-search": 299,
+    "google-ai-mode": 300
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20270102
+  },
+  "capture_exceptions": {
+    "Q027-R3-google-ai-mode": {
+      "flags": "possible_truncation",
+      "handling": "Original partial retained; divergent supplemental copy not treated as original",
+      "order": "588",
+      "slot": "Q027-R3-google-ai-mode"
+    },
+    "Q033-R1-chatgpt-search": {
+      "flags": "wrong_clipboard_terminal_log",
+      "handling": "Original clipboard log withheld; operator-attested recovery in separate supplement, not main analysis",
+      "order": "103",
+      "slot": "Q033-R1-chatgpt-search"
+    },
+    "Q049-R1-chatgpt-search": {
+      "flags": "known_capture_retry",
+      "handling": "Retained in main analysis; strict sensitivity excludes this and its matched counterpart",
+      "order": "123",
+      "slot": "Q049-R1-chatgpt-search"
+    },
+    "Q090-R1-google-ai-mode": {
+      "flags": "known_nonfresh_session",
+      "handling": "Retained in main analysis; strict sensitivity excludes this and its matched counterpart",
+      "order": "1",
+      "slot": "Q090-R1-google-ai-mode"
+    }
+  },
+  "case_evidence": {
+    "Q003": {
+      "chatgpt-search": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 1,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 1,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 1,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/"
+          ]
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 5,
+          "n_urls": 5,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://9to5google.com/2026/10/15/google-ai-mode-overviews-links/",
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/",
+            "https://dareaisearch.com/blogs/google-ai-mode-overviews-links-update-october-2026",
+            "https://getcitebase.com/guides/google-ai-mode-link-changes/",
+            "https://tofubofu.com/blog/google-ai-mode-official-websites-inline-links"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 5,
+          "n_urls": 5,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/",
+            "https://dareaisearch.com/blogs/google-ai-mode-overviews-links-update-october-2026",
+            "https://getcitebase.com/guides/google-ai-mode-link-changes/",
+            "https://studioidd.com/blog/google-ai-mode-official-sites-links",
+            "https://www.storika.ai/guides/google-ai-mode-creator-search-profiles-2026"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 2,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/",
+            "https://getcitebase.com/guides/google-ai-mode-link-changes/"
+          ]
+        }
+      ]
+    },
+    "Q013": {
+      "chatgpt-search": [
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": []
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 12,
+          "n_urls": 15,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://aicoo.me/posts/google-ai-features-seo-guide",
+            "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+            "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+            "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+            "https://nathanojaokomo.com/blog/llms-txt",
+            "https://searchlab.nl/de/ratgeber/sichtbar-in-google-ai-overviews",
+            "https://senjor.by/en/news/google-ai-guide-llms-txt/",
+            "https://seox.ch/en/blog/geo-llmo/google-ai-mode/",
+            "https://support.google.com/webmasters/answer/16908024?hl=en",
+            "https://theseolution.com/blog/does-llms-txt-help-ai-overviews/",
+            "https://visiwing.com/magazin/google-ai-overviews",
+            "https://www.contentful.com/blog/llms-txt-search-visibility/",
+            "https://www.rizenmetrics.com/google-ai-features-and-your-website-what-site-owners-actually-need-to-know-in-2026/",
+            "https://www.searchenginejournal.com/googles-llms-txt-guidance-depends-on-which-product-you-ask/575431/",
+            "https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 10,
+          "n_urls": 11,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+            "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+            "https://digimetrics.ai/blog/llms-txt-is-it-worth-it/",
+            "https://onlinemarketingsaarland.de/en/guides/google-ai-mode-ai-overviews/",
+            "https://searchlab.nl/de/ratgeber/sichtbar-in-google-ai-overviews",
+            "https://support.google.com/webmasters/answer/16908024?hl=en",
+            "https://theseolution.com/blog/does-llms-txt-help-ai-overviews/",
+            "https://visiwing.com/magazin/google-ai-overviews",
+            "https://www.demandsphere.com/blog/google-ai-optimization-guide-ai-search-is-still-search/",
+            "https://www.facebook.com/fb-answers/google-search-central-ai-features-documentation/",
+            "https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 11,
+          "n_urls": 11,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://ai-trust-audit.trustedshops.com/en/blog/ai-overviews-and-ai-mode-google-s-requirements-for-websites-2026",
+            "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+            "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+            "https://digimetrics.ai/blog/llms-txt-is-it-worth-it/",
+            "https://nathanojaokomo.com/blog/llms-txt",
+            "https://onlinemarketingsaarland.de/en/guides/google-ai-mode-ai-overviews/",
+            "https://senjor.by/en/news/google-ai-guide-llms-txt/",
+            "https://theseolution.com/blog/does-llms-txt-help-ai-overviews/",
+            "https://www.contentful.com/blog/llms-txt-search-visibility/",
+            "https://www.searchenginejournal.com/googles-llms-txt-guidance-depends-on-which-product-you-ask/575431/",
+            "https://www.squaremigration.com/guides/google-ai-overviews-ai-mode-eligibility"
+          ]
+        }
+      ]
+    },
+    "Q027": {
+      "chatgpt-search": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://legal.un.org/repertory/art27.shtml",
+            "https://main.un.org/securitycouncil/en/content/voting-system"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 1,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://legal.un.org/repertory/art27.shtml"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": false,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://main.un.org/securitycouncil/content/voting-system",
+            "https://www.un.org/en/about-us/un-charter/full-text"
+          ]
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 5,
+          "n_urls": 10,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://legal.un.org/repertory/art27.shtml",
+            "https://legal.un.org/repertory/art27/english/rep_supp3_vol2_art27.pdf",
+            "https://legal.un.org/repertory/art27/english/rep_supp7_9_vol3_art27.pdf",
+            "https://main.un.org/securitycouncil/en/content/voting-system",
+            "https://main.un.org/securitycouncil/sites/default/files/en/sc/repertoire/46-51/46-51_04.pdf",
+            "https://modeldiplomat.com/learn/glossary/article-27-unc",
+            "https://opil.ouplaw.com/display/10.1093/law:epil/9780199231690/law-9780199231690-e570",
+            "https://www.securitycouncilreport.org/un-security-council-working-methods/procedural-vote.php",
+            "https://www.un.org/en/about-us/un-charter/chapter-5",
+            "https://www.youtube.com/shorts/kKXt9P0DzKQ"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 4,
+          "n_urls": 9,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://legal.un.org/repertory/art27.shtml",
+            "https://legal.un.org/repertory/art27/english/rep_supp3_vol2_art27.pdf",
+            "https://main.un.org/securitycouncil/en/content/voting-system",
+            "https://main.un.org/securitycouncil/sites/default/files/en/sc/repertoire/46-51/46-51_04.pdf",
+            "https://modeldiplomat.com/learn/glossary/article-27-charter-voting",
+            "https://modeldiplomat.com/learn/glossary/article-27-unc",
+            "https://www.securitycouncilreport.org/un-security-council-working-methods/procedural-vote.php",
+            "https://www.un.org/en/about-us/un-charter/chapter-5",
+            "https://www.youtube.com/shorts/kKXt9P0DzKQ"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [
+            "possible_truncation"
+          ],
+          "n_domains": 2,
+          "n_urls": 3,
+          "primary_pair": false,
+          "round": 3,
+          "status": "possible_truncation",
+          "urls": [
+            "https://main.un.org/securitycouncil/en/content/voting-system",
+            "https://www.securitycouncilreport.org/un-security-council-working-methods/procedural-vote.php",
+            "https://www.un.org/en/about-us/un-charter/chapter-5"
+          ]
+        }
+      ]
+    },
+    "Q033": {
+      "chatgpt-search": [
+        {
+          "expected_host": null,
+          "flags": [
+            "wrong_clipboard_terminal_log"
+          ],
+          "n_domains": null,
+          "n_urls": null,
+          "primary_pair": false,
+          "round": 1,
+          "status": "wrong_clipboard_withheld",
+          "urls": []
+        },
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 3,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.bipm.org/en/-/resolution-cgpm-26-1",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants",
+            "https://www.bipm.org/en/si-base-units/metre"
+          ]
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 7,
+          "primary_pair": false,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=1.9",
+            "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3",
+            "https://www.bipm.org/documents/20126/41489670/SI-App2-metre.pdf/0e011055-9736-d293-5e56-b8b1b267fd68?version=2.0&t=1772730449180",
+            "https://www.bipm.org/en/-/resolution-cgpm-24-1",
+            "https://www.bipm.org/en/measurement-units",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants",
+            "https://www.bipm.org/en/si-base-units/metre"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 2,
+          "n_urls": 8,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7339751/",
+            "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3",
+            "https://www.bipm.org/documents/20126/41489670/SI-App2-metre.pdf",
+            "https://www.bipm.org/en/-/resolution-cgpm-24-1",
+            "https://www.bipm.org/en/-/resolution-cgpm-26-1",
+            "https://www.bipm.org/en/history-si/metre",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants",
+            "https://www.bipm.org/en/si-base-units/metre"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 5,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3",
+            "https://www.bipm.org/en/-/resolution-cgpm-24-1",
+            "https://www.bipm.org/en/measurement-units",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants",
+            "https://www.bipm.org/en/si-base-units/metre"
+          ]
+        }
+      ]
+    },
+    "Q051": {
+      "chatgpt-search": [
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": []
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": []
+        },
+        {
+          "expected_host": null,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": []
+        }
+      ]
+    },
+    "Q090": {
+      "chatgpt-search": [
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://data.who.int/indicators/i/90E2E48",
+            "https://data.who.int/indicators/i/C64284D"
+          ]
+        },
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://data.who.int/indicators/i/90E2E48",
+            "https://data.who.int/indicators/i/C64284D"
+          ]
+        },
+        {
+          "expected_host": false,
+          "flags": [],
+          "n_domains": 0,
+          "n_urls": 0,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": []
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [
+            "known_nonfresh_session"
+          ],
+          "n_domains": 4,
+          "n_urls": 7,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://cdn.who.int/media/docs/default-source/gho-documents/metadata/hale-metadata.pdf",
+            "https://data.who.int/indicators/i/48D9B0C/C64284D",
+            "https://data.who.int/indicators/i/A21CFC2/90E2E48",
+            "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.LE00.IN",
+            "https://longevity-cities.com/en/glossary/hale-healthy-life-expectancy",
+            "https://ourworldindata.org/grapher/healthy-life-expectancy-at-birth",
+            "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/2977"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 4,
+          "n_urls": 8,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://data.who.int/indicators/i/48D9B0C/C64284D",
+            "https://data.who.int/indicators/i/A21CFC2/90E2E48",
+            "https://databank.worldbank.org/metadataglossary/health-nutrition-and-population-statistics/series/SP.DYN.LE00.IN",
+            "https://www.gbe.rki.de/EN/Topics/HealthStatus/ConsequencesOfDisease/LifeExpectancyAndCausesOfDeath/HealthyLifeYears/HealthyLifeYears_node.html",
+            "https://www.gov.uk/government/publications/health-profile-for-england/chapter-1-life-expectancy-and-healthy-life-expectancy",
+            "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-life-expectancy-and-healthy-life-expectancy",
+            "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/2977",
+            "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/7752"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 5,
+          "n_urls": 9,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://data.who.int/indicators/i/48D9B0C/C64284D",
+            "https://data.who.int/indicators/i/A21CFC2/90E2E48",
+            "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.LE00.IN",
+            "https://www.gov.uk/government/publications/health-profile-for-england/chapter-1-life-expectancy-and-healthy-life-expectancy",
+            "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthandlifeexpectancies/methodologies/healthylifeexpectancyqualityandmethodsguide",
+            "https://www.scielo.br/j/cadsc/a/wc8DBFJs4jRfdR4DG4KT6YM/?lang=en",
+            "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-life-expectancy-and-healthy-life-expectancy",
+            "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/2977",
+            "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/7752"
+          ]
+        }
+      ]
+    },
+    "Q099": {
+      "chatgpt-search": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-3"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-3"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 2,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-2",
+            "https://www.rfc-editor.org/rfc/rfc8259.html#section-3"
+          ]
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 5,
+          "n_urls": 6,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://greenbytes.de/tech/webdav/rfc8259.pdf",
+            "https://medium.com/@FigaroFactotum/the-devil-is-in-the-json-details-the-factotum-3cf5b3bda66b",
+            "https://www.greenbytes.de/tech/specs/rfc8259.html",
+            "https://www.hjp.at/doc/rfc/rfc8259.html",
+            "https://www.ietf.org/ietf-ftp/rfc/std/std90.txt",
+            "https://www.rfc-editor.org/rfc/rfc8259"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 6,
+          "n_urls": 6,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://en.wikipedia.org/wiki/JSON",
+            "https://medium.com/@FigaroFactotum/the-devil-is-in-the-json-details-the-factotum-3cf5b3bda66b",
+            "https://www.facebook.com/fb-answers/rfc-8259-json-text-single-top-level-value/",
+            "https://www.greenbytes.de/tech/specs/rfc8259.html",
+            "https://www.ietf.org/ietf-ftp/rfc/std/std90.txt",
+            "https://www.rfc-editor.org/rfc/rfc8259"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 3,
+          "n_urls": 4,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://greenbytes.de/tech/webdav/rfc8259.pdf",
+            "https://medium.com/@FigaroFactotum/the-devil-is-in-the-json-details-the-factotum-3cf5b3bda66b",
+            "https://www.greenbytes.de/tech/specs/rfc8259.html",
+            "https://www.rfc-editor.org/rfc/rfc8259"
+          ]
+        }
+      ]
+    },
+    "Q100": {
+      "chatgpt-search": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 1,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 3,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+            "https://www.w3.org/WAI/WCAG21/Techniques/general/G211",
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 1,
+          "n_urls": 3,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://www.w3.org/WAI/WCAG21/Techniques/general/G211",
+            "https://www.w3.org/WAI/WCAG22/Techniques/general/G208",
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+          ]
+        }
+      ],
+      "google-ai-mode": [
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 6,
+          "n_urls": 11,
+          "primary_pair": true,
+          "round": 1,
+          "status": "direct_capture",
+          "urls": [
+            "https://dequeuniversity.com/resources/wcag2.1/2.5.3-label-in-name",
+            "https://vispero.com/resources/accessible-names-and-labels-understanding-what-works-and-what-doesnt/",
+            "https://www.equalweb.com/wcag/criteria/2-5-3/",
+            "https://www.properaccess.nl/en/blog/what-is-an-accessible-name/",
+            "https://www.silta.ai/beschriftung-im-namen",
+            "https://www.w3.org/TR/accname-1.2/",
+            "https://www.w3.org/TR/accname/all/",
+            "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+            "https://www.w3.org/WAI/WCAG22/Techniques/general/G211",
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+            "https://www.w3.org/WAI/news/2018-12-18/accessible-name-and-description-computation-accname-is-a-w3c-recommendation/"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 9,
+          "n_urls": 12,
+          "primary_pair": true,
+          "round": 2,
+          "status": "direct_capture",
+          "urls": [
+            "https://govtnz.github.io/web-a11y-guidance/ka/fundamental-concepts-in-web-a11y/accessible-names-and-descriptions/accessible-names.html",
+            "https://help.siteimprove.com/support/solutions/articles/80001050612-accessibility-rule-visible-label-and-accessible-name-do-not-match-explained",
+            "https://vispero.com/resources/accessible-names-and-labels-understanding-what-works-and-what-doesnt/",
+            "https://w3c.github.io/wcag21/understanding/label-in-name.html",
+            "https://www.equalweb.com/wcag/criteria/2-5-3/",
+            "https://www.getstark.co/wcag-explained/operable/input-modalities/label-in-name/",
+            "https://www.levelaccess.com/blog/aria-labels-and-accessible-names-a-developers-guide/",
+            "https://www.properaccess.nl/en/blog/what-is-an-accessible-name/",
+            "https://www.w3.org/TR/accname-1.1/",
+            "https://www.w3.org/TR/accname-1.2/",
+            "https://www.w3.org/WAI/WCAG22/Techniques/general/G211",
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+          ]
+        },
+        {
+          "expected_host": true,
+          "flags": [],
+          "n_domains": 6,
+          "n_urls": 9,
+          "primary_pair": true,
+          "round": 3,
+          "status": "direct_capture",
+          "urls": [
+            "https://corpowid.ai/eaa-checklist/label-name",
+            "https://help.siteimprove.com/support/solutions/articles/80001050612-accessibility-rule-visible-label-and-accessible-name-do-not-match-explained",
+            "https://vispero.com/resources/accessible-names-and-labels-understanding-what-works-and-what-doesnt/",
+            "https://www.accessibility.com/glossary/accessible-name",
+            "https://www.properaccess.nl/en/blog/what-is-an-accessible-name/",
+            "https://www.w3.org/TR/accname-1.2/",
+            "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+            "https://www.w3.org/WAI/WCAG21/Techniques/general/G208",
+            "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+          ]
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "answers": 30,
+      "category": "health",
+      "composite_mean": 91.333,
+      "cross_engine_domain_jaccard": 0.23666786916786917,
+      "cross_engine_url_jaccard": 0.11494708994708995,
+      "domain_hhi": 0.06479655197603916,
+      "engine": "google-ai-mode",
+      "mean_domains": 5.4,
+      "mean_urls": 7.8,
+      "median_urls": 8.0,
+      "operator_occurrences": "{\"academic\":4,\"commercial\":13,\"community\":1,\"governmental\":96,\"institutional\":43,\"unclassified\":77}",
+      "questions": 10,
+      "reference_document_hits": 12,
+      "reference_document_n": 30,
+      "reference_host_hits": 24,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 99,
+      "singleton_urls": 69,
+      "top_5_domain_share": 0.4743589743589744,
+      "top_domain_share": 0.15384615384615385,
+      "unique_documents": 135,
+      "unique_domains": 67,
+      "unique_hosts": 75,
+      "unique_urls": 135,
+      "url_occurrences": 234,
+      "zero_url_answers": 1,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "health",
+      "composite_mean": 92.833,
+      "cross_engine_domain_jaccard": 0.23666786916786917,
+      "cross_engine_url_jaccard": 0.11494708994708995,
+      "domain_hhi": 0.22580645161290322,
+      "engine": "chatgpt-search",
+      "mean_domains": 1.1333333333333333,
+      "mean_urls": 2.066666666666667,
+      "median_urls": 2.0,
+      "operator_occurrences": "{\"governmental\":42,\"institutional\":20}",
+      "questions": 10,
+      "reference_document_hits": 14,
+      "reference_document_n": 30,
+      "reference_host_hits": 20,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 27,
+      "singleton_urls": 20,
+      "top_5_domain_share": 0.967741935483871,
+      "top_domain_share": 0.3225806451612903,
+      "unique_documents": 30,
+      "unique_domains": 7,
+      "unique_hosts": 12,
+      "unique_urls": 35,
+      "url_occurrences": 62,
+      "zero_url_answers": 3,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "news",
+      "composite_mean": 89.501,
+      "cross_engine_domain_jaccard": 0.21558201058201057,
+      "cross_engine_url_jaccard": 0.1172782446311858,
+      "domain_hhi": 0.05724838411819021,
+      "engine": "google-ai-mode",
+      "mean_domains": 4.666666666666667,
+      "mean_urls": 7.6,
+      "median_urls": 6.0,
+      "operator_occurrences": "{\"academic\":2,\"commercial\":24,\"community\":12,\"governmental\":38,\"institutional\":73,\"unclassified\":79}",
+      "questions": 10,
+      "reference_document_hits": 12,
+      "reference_document_n": 27,
+      "reference_host_hits": 27,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 102,
+      "singleton_urls": 63,
+      "top_5_domain_share": 0.43859649122807015,
+      "top_domain_share": 0.16666666666666666,
+      "unique_documents": 126,
+      "unique_domains": 58,
+      "unique_hosts": 66,
+      "unique_urls": 126,
+      "url_occurrences": 228,
+      "zero_url_answers": 0,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "news",
+      "composite_mean": 89.833,
+      "cross_engine_domain_jaccard": 0.21558201058201057,
+      "cross_engine_url_jaccard": 0.1172782446311858,
+      "domain_hhi": 0.20859504132231405,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.9333333333333333,
+      "mean_urls": 1.8333333333333333,
+      "median_urls": 1.0,
+      "operator_occurrences": "{\"commercial\":11,\"governmental\":23,\"institutional\":21}",
+      "questions": 10,
+      "reference_document_hits": 18,
+      "reference_document_n": 27,
+      "reference_host_hits": 23,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 24,
+      "singleton_urls": 17,
+      "top_5_domain_share": 0.8545454545454545,
+      "top_domain_share": 0.36363636363636365,
+      "unique_documents": 29,
+      "unique_domains": 8,
+      "unique_hosts": 11,
+      "unique_urls": 31,
+      "url_occurrences": 55,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 29,
+      "category": "policy",
+      "composite_mean": 85.251,
+      "cross_engine_domain_jaccard": 0.20242200328407225,
+      "cross_engine_url_jaccard": 0.04211612142646625,
+      "domain_hhi": 0.1192532360418405,
+      "engine": "google-ai-mode",
+      "mean_domains": 4.517241379310345,
+      "mean_urls": 7.827586206896552,
+      "median_urls": 9,
+      "operator_occurrences": "{\"commercial\":5,\"community\":5,\"governmental\":72,\"institutional\":40,\"unclassified\":105}",
+      "questions": 10,
+      "reference_document_hits": 10,
+      "reference_document_n": 15,
+      "reference_host_hits": 24,
+      "reference_host_n": 29,
+      "shared_across_captures_occurrences": 91,
+      "singleton_urls": 70,
+      "top_5_domain_share": 0.5286343612334802,
+      "top_domain_share": 0.31277533039647576,
+      "unique_documents": 136,
+      "unique_domains": 59,
+      "unique_hosts": 66,
+      "unique_urls": 136,
+      "url_occurrences": 227,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[\"Q025\"]"
+    },
+    {
+      "answers": 29,
+      "category": "policy",
+      "composite_mean": 92.833,
+      "cross_engine_domain_jaccard": 0.20242200328407225,
+      "cross_engine_url_jaccard": 0.04211612142646625,
+      "domain_hhi": 0.4716446124763705,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.896551724137931,
+      "mean_urls": 1.5862068965517242,
+      "median_urls": 1,
+      "operator_occurrences": "{\"governmental\":30,\"institutional\":16}",
+      "questions": 10,
+      "reference_document_hits": 4,
+      "reference_document_n": 15,
+      "reference_host_hits": 23,
+      "reference_host_n": 29,
+      "shared_across_captures_occurrences": 13,
+      "singleton_urls": 23,
+      "top_5_domain_share": 1.0,
+      "top_domain_share": 0.6521739130434783,
+      "unique_documents": 30,
+      "unique_domains": 4,
+      "unique_hosts": 10,
+      "unique_urls": 33,
+      "url_occurrences": 46,
+      "zero_url_answers": 3,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "pricing",
+      "composite_mean": 88.973,
+      "cross_engine_domain_jaccard": 0.35483539094650207,
+      "cross_engine_url_jaccard": 0.17954679065790177,
+      "domain_hhi": 0.04107605547934766,
+      "engine": "google-ai-mode",
+      "mean_domains": 3.566666666666667,
+      "mean_urls": 5.4,
+      "median_urls": 5.0,
+      "operator_occurrences": "{\"commercial\":51,\"community\":5,\"governmental\":37,\"unclassified\":69}",
+      "questions": 10,
+      "reference_document_hits": 15,
+      "reference_document_n": 24,
+      "reference_host_hits": 24,
+      "reference_host_n": 27,
+      "shared_across_captures_occurrences": 65,
+      "singleton_urls": 56,
+      "top_5_domain_share": 0.38271604938271603,
+      "top_domain_share": 0.10493827160493827,
+      "unique_documents": 97,
+      "unique_domains": 60,
+      "unique_hosts": 64,
+      "unique_urls": 97,
+      "url_occurrences": 162,
+      "zero_url_answers": 3,
+      "zero_url_questions": "[\"Q051\"]"
+    },
+    {
+      "answers": 30,
+      "category": "pricing",
+      "composite_mean": 92.223,
+      "cross_engine_domain_jaccard": 0.35483539094650207,
+      "cross_engine_url_jaccard": 0.17954679065790177,
+      "domain_hhi": 0.12775510204081633,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.9666666666666667,
+      "mean_urls": 2.3333333333333335,
+      "median_urls": 2.0,
+      "operator_occurrences": "{\"commercial\":43,\"governmental\":26,\"unclassified\":1}",
+      "questions": 10,
+      "reference_document_hits": 17,
+      "reference_document_n": 24,
+      "reference_host_hits": 26,
+      "reference_host_n": 27,
+      "shared_across_captures_occurrences": 29,
+      "singleton_urls": 22,
+      "top_5_domain_share": 0.7142857142857143,
+      "top_domain_share": 0.21428571428571427,
+      "unique_documents": 35,
+      "unique_domains": 11,
+      "unique_hosts": 15,
+      "unique_urls": 41,
+      "url_occurrences": 70,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[\"Q051\"]"
+    },
+    {
+      "answers": 30,
+      "category": "public_data",
+      "composite_mean": 91.084,
+      "cross_engine_domain_jaccard": 0.2541005291005291,
+      "cross_engine_url_jaccard": 0.07816671818606803,
+      "domain_hhi": 0.058914105142200524,
+      "engine": "google-ai-mode",
+      "mean_domains": 4.3,
+      "mean_urls": 9.833333333333334,
+      "median_urls": 9.5,
+      "operator_occurrences": "{\"academic\":3,\"commercial\":11,\"community\":4,\"governmental\":109,\"institutional\":104,\"unclassified\":64}",
+      "questions": 10,
+      "reference_document_hits": 17,
+      "reference_document_n": 24,
+      "reference_host_hits": 28,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 135,
+      "singleton_urls": 77,
+      "top_5_domain_share": 0.4542372881355932,
+      "top_domain_share": 0.11864406779661017,
+      "unique_documents": 160,
+      "unique_domains": 54,
+      "unique_hosts": 63,
+      "unique_urls": 160,
+      "url_occurrences": 295,
+      "zero_url_answers": 2,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "public_data",
+      "composite_mean": 91.083,
+      "cross_engine_domain_jaccard": 0.2541005291005291,
+      "cross_engine_url_jaccard": 0.07816671818606803,
+      "domain_hhi": 0.11196145124716553,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.9666666666666667,
+      "mean_urls": 2.8,
+      "median_urls": 3.0,
+      "operator_occurrences": "{\"governmental\":43,\"institutional\":41}",
+      "questions": 10,
+      "reference_document_hits": 14,
+      "reference_document_n": 24,
+      "reference_host_hits": 21,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 33,
+      "singleton_urls": 28,
+      "top_5_domain_share": 0.6428571428571429,
+      "top_domain_share": 0.15476190476190477,
+      "unique_documents": 48,
+      "unique_domains": 10,
+      "unique_hosts": 13,
+      "unique_urls": 51,
+      "url_occurrences": 84,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "quantitative",
+      "composite_mean": 94.251,
+      "cross_engine_domain_jaccard": 0.11976190476190476,
+      "cross_engine_url_jaccard": 0.06407407407407407,
+      "domain_hhi": 0.04119571683521713,
+      "engine": "google-ai-mode",
+      "mean_domains": 4.5,
+      "mean_urls": 5.466666666666667,
+      "median_urls": 6.0,
+      "operator_occurrences": "{\"academic\":19,\"commercial\":8,\"community\":6,\"governmental\":40,\"institutional\":1,\"unclassified\":90}",
+      "questions": 10,
+      "reference_document_hits": 15,
+      "reference_document_n": 30,
+      "reference_host_hits": 20,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 65,
+      "singleton_urls": 56,
+      "top_5_domain_share": 0.3780487804878049,
+      "top_domain_share": 0.10975609756097561,
+      "unique_documents": 99,
+      "unique_domains": 55,
+      "unique_hosts": 60,
+      "unique_urls": 99,
+      "url_occurrences": 164,
+      "zero_url_answers": 0,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "quantitative",
+      "composite_mean": 90.417,
+      "cross_engine_domain_jaccard": 0.11976190476190476,
+      "cross_engine_url_jaccard": 0.06407407407407407,
+      "domain_hhi": 0.14233241505968777,
+      "engine": "chatgpt-search",
+      "mean_domains": 1.0333333333333334,
+      "mean_urls": 1.1,
+      "median_urls": 1.0,
+      "operator_occurrences": "{\"academic\":9,\"governmental\":19,\"institutional\":3,\"unclassified\":2}",
+      "questions": 10,
+      "reference_document_hits": 17,
+      "reference_document_n": 30,
+      "reference_host_hits": 18,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 13,
+      "singleton_urls": 12,
+      "top_5_domain_share": 0.696969696969697,
+      "top_domain_share": 0.2727272727272727,
+      "unique_documents": 18,
+      "unique_domains": 10,
+      "unique_hosts": 10,
+      "unique_urls": 20,
+      "url_occurrences": 33,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 29,
+      "category": "science",
+      "composite_mean": 91.5,
+      "cross_engine_domain_jaccard": 0.36790123456790125,
+      "cross_engine_url_jaccard": 0.09227100060433394,
+      "domain_hhi": 0.11598191964849372,
+      "engine": "google-ai-mode",
+      "mean_domains": 2.8620689655172415,
+      "mean_urls": 6.862068965517241,
+      "median_urls": 7,
+      "operator_occurrences": "{\"commercial\":13,\"community\":11,\"governmental\":81,\"institutional\":58,\"unclassified\":36}",
+      "questions": 10,
+      "reference_document_hits": 14,
+      "reference_document_n": 23,
+      "reference_host_hits": 20,
+      "reference_host_n": 29,
+      "shared_across_captures_occurrences": 90,
+      "singleton_urls": 54,
+      "top_5_domain_share": 0.6381909547738693,
+      "top_domain_share": 0.2562814070351759,
+      "unique_documents": 109,
+      "unique_domains": 31,
+      "unique_hosts": 36,
+      "unique_urls": 109,
+      "url_occurrences": 199,
+      "zero_url_answers": 3,
+      "zero_url_questions": "[\"Q006\"]"
+    },
+    {
+      "answers": 29,
+      "category": "science",
+      "composite_mean": 89.083,
+      "cross_engine_domain_jaccard": 0.36790123456790125,
+      "cross_engine_url_jaccard": 0.09227100060433394,
+      "domain_hhi": 0.2559590109155714,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.9655172413793104,
+      "mean_urls": 2.310344827586207,
+      "median_urls": 3,
+      "operator_occurrences": "{\"governmental\":45,\"institutional\":14,\"unclassified\":8}",
+      "questions": 10,
+      "reference_document_hits": 14,
+      "reference_document_n": 23,
+      "reference_host_hits": 20,
+      "reference_host_n": 29,
+      "shared_across_captures_occurrences": 24,
+      "singleton_urls": 24,
+      "top_5_domain_share": 0.835820895522388,
+      "top_domain_share": 0.4626865671641791,
+      "unique_documents": 40,
+      "unique_domains": 10,
+      "unique_hosts": 13,
+      "unique_urls": 43,
+      "url_occurrences": 67,
+      "zero_url_answers": 6,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "seo",
+      "composite_mean": 89.5,
+      "cross_engine_domain_jaccard": 0.2809442409442409,
+      "cross_engine_url_jaccard": 0.26187625629730893,
+      "domain_hhi": 0.1904437363001713,
+      "engine": "google-ai-mode",
+      "mean_domains": 5.3,
+      "mean_urls": 7.766666666666667,
+      "median_urls": 7.0,
+      "operator_occurrences": "{\"commercial\":125,\"community\":2,\"unclassified\":106}",
+      "questions": 10,
+      "reference_document_hits": 27,
+      "reference_document_n": 30,
+      "reference_host_hits": 30,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 105,
+      "singleton_urls": 65,
+      "top_5_domain_share": 0.5193133047210301,
+      "top_domain_share": 0.4291845493562232,
+      "unique_documents": 128,
+      "unique_domains": 73,
+      "unique_hosts": 76,
+      "unique_urls": 128,
+      "url_occurrences": 233,
+      "zero_url_answers": 0,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "seo",
+      "composite_mean": 90.584,
+      "cross_engine_domain_jaccard": 0.2809442409442409,
+      "cross_engine_url_jaccard": 0.26187625629730893,
+      "domain_hhi": 0.8616473054415232,
+      "engine": "chatgpt-search",
+      "mean_domains": 0.9666666666666667,
+      "mean_urls": 3.566666666666667,
+      "median_urls": 3.0,
+      "operator_occurrences": "{\"commercial\":107}",
+      "questions": 10,
+      "reference_document_hits": 26,
+      "reference_document_n": 30,
+      "reference_host_hits": 26,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 61,
+      "singleton_urls": 14,
+      "top_5_domain_share": 1.0,
+      "top_domain_share": 0.9252336448598131,
+      "unique_documents": 36,
+      "unique_domains": 2,
+      "unique_hosts": 6,
+      "unique_urls": 46,
+      "url_occurrences": 107,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[\"Q013\"]"
+    },
+    {
+      "answers": 30,
+      "category": "software",
+      "composite_mean": 87.501,
+      "cross_engine_domain_jaccard": 0.1567075517075517,
+      "cross_engine_url_jaccard": 0.07662291412291412,
+      "domain_hhi": 0.03172784911289893,
+      "engine": "google-ai-mode",
+      "mean_domains": 7.066666666666666,
+      "mean_urls": 9.133333333333333,
+      "median_urls": 9.0,
+      "operator_occurrences": "{\"commercial\":43,\"community\":12,\"institutional\":74,\"unclassified\":145}",
+      "questions": 10,
+      "reference_document_hits": 15,
+      "reference_document_n": 30,
+      "reference_host_hits": 25,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 121,
+      "singleton_urls": 67,
+      "top_5_domain_share": 0.3102189781021898,
+      "top_domain_share": 0.10218978102189781,
+      "unique_documents": 153,
+      "unique_domains": 87,
+      "unique_hosts": 94,
+      "unique_urls": 153,
+      "url_occurrences": 274,
+      "zero_url_answers": 0,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "software",
+      "composite_mean": 94.833,
+      "cross_engine_domain_jaccard": 0.1567075517075517,
+      "cross_engine_url_jaccard": 0.07662291412291412,
+      "domain_hhi": 0.22850189291508924,
+      "engine": "chatgpt-search",
+      "mean_domains": 1.1333333333333333,
+      "mean_urls": 2.8666666666666667,
+      "median_urls": 3.0,
+      "operator_occurrences": "{\"institutional\":77,\"unclassified\":9}",
+      "questions": 10,
+      "reference_document_hits": 26,
+      "reference_document_n": 30,
+      "reference_host_hits": 29,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 35,
+      "singleton_urls": 26,
+      "top_5_domain_share": 0.8953488372093024,
+      "top_domain_share": 0.3488372093023256,
+      "unique_documents": 25,
+      "unique_domains": 8,
+      "unique_hosts": 8,
+      "unique_urls": 51,
+      "url_occurrences": 86,
+      "zero_url_answers": 1,
+      "zero_url_questions": "[]"
+    },
+    {
+      "answers": 30,
+      "category": "standards",
+      "composite_mean": 87.834,
+      "cross_engine_domain_jaccard": 0.14781542531542533,
+      "cross_engine_url_jaccard": 0.021506271506271508,
+      "domain_hhi": 0.03804994054696789,
+      "engine": "google-ai-mode",
+      "mean_domains": 5.8,
+      "mean_urls": 7.733333333333333,
+      "median_urls": 9.0,
+      "operator_occurrences": "{\"commercial\":30,\"community\":10,\"governmental\":20,\"institutional\":72,\"unclassified\":100}",
+      "questions": 10,
+      "reference_document_hits": 5,
+      "reference_document_n": 27,
+      "reference_host_hits": 22,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 103,
+      "singleton_urls": 63,
+      "top_5_domain_share": 0.3620689655172414,
+      "top_domain_share": 0.125,
+      "unique_documents": 129,
+      "unique_domains": 79,
+      "unique_hosts": 82,
+      "unique_urls": 129,
+      "url_occurrences": 232,
+      "zero_url_answers": 4,
+      "zero_url_questions": "[\"Q094\"]"
+    },
+    {
+      "answers": 30,
+      "category": "standards",
+      "composite_mean": 93.417,
+      "cross_engine_domain_jaccard": 0.14781542531542533,
+      "cross_engine_url_jaccard": 0.021506271506271508,
+      "domain_hhi": 0.25330236609086954,
+      "engine": "chatgpt-search",
+      "mean_domains": 1.3,
+      "mean_urls": 2.7666666666666666,
+      "median_urls": 3.0,
+      "operator_occurrences": "{\"governmental\":9,\"institutional\":73,\"unclassified\":1}",
+      "questions": 10,
+      "reference_document_hits": 12,
+      "reference_document_n": 27,
+      "reference_host_hits": 27,
+      "reference_host_n": 30,
+      "shared_across_captures_occurrences": 32,
+      "singleton_urls": 27,
+      "top_5_domain_share": 0.9156626506024097,
+      "top_domain_share": 0.42168674698795183,
+      "unique_documents": 38,
+      "unique_domains": 7,
+      "unique_hosts": 7,
+      "unique_urls": 51,
+      "url_occurrences": 83,
+      "zero_url_answers": 0,
+      "zero_url_questions": "[]"
+    }
+  ],
+  "cohorts": {
+    "primary_clean_questions": {
+      "engines": {
+        "chatgpt-search": {
+          "answers": 291,
+          "domain_hhi": 0.05486165404931256,
+          "mean_domains": 1.0446735395189004,
+          "mean_urls": 2.3608247422680413,
+          "median_urls": 2,
+          "operator_occurrences": {
+            "academic": 9,
+            "commercial": 161,
+            "governmental": 237,
+            "institutional": 259,
+            "unclassified": 21
+          },
+          "questions": 97,
+          "reference_document_hits": 161,
+          "reference_document_n": 258,
+          "reference_host_hits": 230,
+          "reference_host_n": 291,
+          "shared_across_captures_occurrences": 290,
+          "singleton_urls": 209,
+          "top_5_domain_share": 0.43231441048034935,
+          "top_domain_share": 0.1615720524017467,
+          "unique_documents": 321,
+          "unique_domains": 60,
+          "unique_hosts": 91,
+          "unique_urls": 397,
+          "url_occurrences": 687,
+          "zero_url_answers": 29,
+          "zero_url_questions": [
+            "Q013"
+          ]
+        },
+        "google-ai-mode": {
+          "answers": 291,
+          "domain_hhi": 0.012722536459487286,
+          "mean_domains": 4.879725085910653,
+          "mean_urls": 7.615120274914089,
+          "median_urls": 7,
+          "operator_occurrences": {
+            "academic": 28,
+            "commercial": 321,
+            "community": 68,
+            "governmental": 492,
+            "institutional": 442,
+            "unclassified": 865
+          },
+          "questions": 97,
+          "reference_document_hits": 140,
+          "reference_document_n": 258,
+          "reference_host_hits": 240,
+          "reference_host_n": 291,
+          "shared_across_captures_occurrences": 966,
+          "singleton_urls": 631,
+          "top_5_domain_share": 0.18772563176895307,
+          "top_domain_share": 0.052346570397111915,
+          "unique_documents": 1250,
+          "unique_domains": 533,
+          "unique_hosts": 595,
+          "unique_urls": 1250,
+          "url_occurrences": 2216,
+          "zero_url_answers": 14,
+          "zero_url_questions": [
+            "Q006",
+            "Q025",
+            "Q094"
+          ]
+        }
+      },
+      "paired_google_minus_chatgpt": {
+        "mean_domains": {
+          "estimate": 3.8350515463917527,
+          "lower_95": 3.3608247422680413,
+          "n": 97,
+          "upper_95": 4.329896907216495
+        },
+        "mean_urls": {
+          "estimate": 5.254295532646048,
+          "lower_95": 4.663230240549828,
+          "n": 97,
+          "upper_95": 5.865979381443299
+        },
+        "reference_document_rate": {
+          "estimate": -0.08139534883720931,
+          "lower_95": -0.18604651162790695,
+          "n": 86,
+          "upper_95": 0.01937984496124031
+        },
+        "reference_host_rate": {
+          "estimate": 0.034364261168384876,
+          "lower_95": -0.05154639175257732,
+          "n": 97,
+          "upper_95": 0.12371134020618557
+        },
+        "reported_composite_mean": {
+          "estimate": -2.0698969072164948,
+          "lower_95": -3.6763917525773193,
+          "n": 97,
+          "upper_95": -0.42072164948453594
+        }
+      },
+      "paired_stability_google_minus_chatgpt": {
+        "documents": {
+          "estimate": -0.12635905692578034,
+          "lower_95": -0.20671686934940356,
+          "n": 93,
+          "upper_95": -0.04480864389276931
+        },
+        "domains": {
+          "estimate": -0.3131548255345652,
+          "lower_95": -0.39106971389087974,
+          "n": 93,
+          "upper_95": -0.2309050394364486
+        },
+        "hosts": {
+          "estimate": -0.2621959178552274,
+          "lower_95": -0.3445841907783051,
+          "n": 93,
+          "upper_95": -0.17916550112362223
+        },
+        "urls": {
+          "estimate": -0.029214186662630495,
+          "lower_95": -0.11022289245922073,
+          "n": 93,
+          "upper_95": 0.0500619426868021
+        }
+      },
+      "pairs": 291,
+      "questions": 97,
+      "reference_document_pairs": 258,
+      "reference_host_pairs": 291,
+      "same_round_overlap": {
+        "documents": {
+          "any_intersection": 166,
+          "both_empty": 2,
+          "defined": 289,
+          "mean_jaccard": 0.1186591490105762
+        },
+        "domains": {
+          "any_intersection": 228,
+          "both_empty": 2,
+          "defined": 289,
+          "mean_jaccard": 0.2293477956107714
+        },
+        "hosts": {
+          "any_intersection": 219,
+          "both_empty": 2,
+          "defined": 289,
+          "mean_jaccard": 0.20195973768638129
+        },
+        "urls": {
+          "any_intersection": 147,
+          "both_empty": 2,
+          "defined": 289,
+          "mean_jaccard": 0.10363373876799589
+        }
+      },
+      "stability": {
+        "chatgpt-search": {
+          "documents": {
+            "both_empty": 8,
+            "defined_pairs": 283,
+            "identical_nonempty": 24,
+            "mean_jaccard": 0.5486679006113635,
+            "prompt_mean_jaccard": 0.5391424162257495
+          },
+          "domains": {
+            "both_empty": 8,
+            "defined_pairs": 283,
+            "identical_nonempty": 66,
+            "mean_jaccard": 0.8085983510011778,
+            "prompt_mean_jaccard": 0.7945601851851852
+          },
+          "hosts": {
+            "both_empty": 8,
+            "defined_pairs": 283,
+            "identical_nonempty": 55,
+            "mean_jaccard": 0.7635453474676089,
+            "prompt_mean_jaccard": 0.7502893518518519
+          },
+          "questions": 97,
+          "urls": {
+            "both_empty": 8,
+            "defined_pairs": 283,
+            "identical_nonempty": 16,
+            "mean_jaccard": 0.4510704254520509,
+            "prompt_mean_jaccard": 0.44323934167684165
+          }
+        },
+        "google-ai-mode": {
+          "documents": {
+            "both_empty": 10,
+            "defined_pairs": 281,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4223599006276814,
+            "prompt_mean_jaccard": 0.42086217048361163
+          },
+          "domains": {
+            "both_empty": 10,
+            "defined_pairs": 281,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.4899488861536998,
+            "prompt_mean_jaccard": 0.48821147875599163
+          },
+          "hosts": {
+            "both_empty": 10,
+            "defined_pairs": 281,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49512171410494515,
+            "prompt_mean_jaccard": 0.49336596334570776
+          },
+          "questions": 97,
+          "urls": {
+            "both_empty": 10,
+            "defined_pairs": 281,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4223599006276814,
+            "prompt_mean_jaccard": 0.42086217048361163
+          }
+        }
+      }
+    },
+    "primary_matched": {
+      "engines": {
+        "chatgpt-search": {
+          "answers": 298,
+          "domain_hhi": 0.05410318397331384,
+          "mean_domains": 1.0302013422818792,
+          "mean_urls": 2.325503355704698,
+          "median_urls": 2.0,
+          "operator_occurrences": {
+            "academic": 9,
+            "commercial": 161,
+            "governmental": 237,
+            "institutional": 265,
+            "unclassified": 21
+          },
+          "questions": 100,
+          "reference_document_hits": 162,
+          "reference_document_n": 260,
+          "reference_host_hits": 233,
+          "reference_host_n": 295,
+          "shared_across_captures_occurrences": 291,
+          "singleton_urls": 213,
+          "top_5_domain_share": 0.42857142857142855,
+          "top_domain_share": 0.16017316017316016,
+          "unique_documents": 326,
+          "unique_domains": 60,
+          "unique_hosts": 93,
+          "unique_urls": 402,
+          "url_occurrences": 693,
+          "zero_url_answers": 33,
+          "zero_url_questions": [
+            "Q013",
+            "Q051"
+          ]
+        },
+        "google-ai-mode": {
+          "answers": 298,
+          "domain_hhi": 0.01264667050822558,
+          "mean_domains": 4.805369127516778,
+          "mean_urls": 7.543624161073826,
+          "median_urls": 7.0,
+          "operator_occurrences": {
+            "academic": 28,
+            "commercial": 323,
+            "community": 68,
+            "governmental": 493,
+            "institutional": 465,
+            "unclassified": 871
+          },
+          "questions": 100,
+          "reference_document_hits": 142,
+          "reference_document_n": 260,
+          "reference_host_hits": 244,
+          "reference_host_n": 295,
+          "shared_across_captures_occurrences": 981,
+          "singleton_urls": 637,
+          "top_5_domain_share": 0.18638790035587188,
+          "top_domain_share": 0.051601423487544484,
+          "unique_documents": 1267,
+          "unique_domains": 535,
+          "unique_hosts": 599,
+          "unique_urls": 1267,
+          "url_occurrences": 2248,
+          "zero_url_answers": 17,
+          "zero_url_questions": [
+            "Q006",
+            "Q025",
+            "Q051",
+            "Q094"
+          ]
+        }
+      },
+      "paired_google_minus_chatgpt": {
+        "mean_domains": {
+          "estimate": 3.765,
+          "lower_95": 3.295,
+          "n": 100,
+          "upper_95": 4.255000000000001
+        },
+        "mean_urls": {
+          "estimate": 5.226666666666667,
+          "lower_95": 4.63,
+          "n": 100,
+          "upper_95": 5.830000000000001
+        },
+        "reference_document_rate": {
+          "estimate": -0.07471264367816093,
+          "lower_95": -0.17624521072796936,
+          "n": 87,
+          "upper_95": 0.02490421455938697
+        },
+        "reference_host_rate": {
+          "estimate": 0.03872053872053872,
+          "lower_95": -0.04713804713804714,
+          "n": 99,
+          "upper_95": 0.12289562289562289
+        },
+        "reported_composite_mean": {
+          "estimate": -2.0410999999999997,
+          "lower_95": -3.6493999999999995,
+          "n": 100,
+          "upper_95": -0.44949999999999973
+        }
+      },
+      "paired_stability_google_minus_chatgpt": {
+        "documents": {
+          "estimate": -0.12635905692578034,
+          "lower_95": -0.20671686934940356,
+          "n": 93,
+          "upper_95": -0.04480864389276931
+        },
+        "domains": {
+          "estimate": -0.3131548255345652,
+          "lower_95": -0.39106971389087974,
+          "n": 93,
+          "upper_95": -0.2309050394364486
+        },
+        "hosts": {
+          "estimate": -0.2621959178552274,
+          "lower_95": -0.3445841907783051,
+          "n": 93,
+          "upper_95": -0.17916550112362223
+        },
+        "urls": {
+          "estimate": -0.029214186662630495,
+          "lower_95": -0.11022289245922073,
+          "n": 93,
+          "upper_95": 0.0500619426868021
+        }
+      },
+      "pairs": 298,
+      "questions": 100,
+      "reference_document_pairs": 260,
+      "reference_host_pairs": 295,
+      "same_round_overlap": {
+        "documents": {
+          "any_intersection": 169,
+          "both_empty": 5,
+          "defined": 293,
+          "mean_jaccard": 0.11923869798123196
+        },
+        "domains": {
+          "any_intersection": 231,
+          "both_empty": 5,
+          "defined": 293,
+          "mean_jaccard": 0.23116557314509534
+        },
+        "hosts": {
+          "any_intersection": 222,
+          "both_empty": 5,
+          "defined": 293,
+          "mean_jaccard": 0.20415953973974452
+        },
+        "urls": {
+          "any_intersection": 150,
+          "both_empty": 5,
+          "defined": 293,
+          "mean_jaccard": 0.10441841279315787
+        }
+      },
+      "stability": {
+        "chatgpt-search": {
+          "documents": {
+            "both_empty": 11,
+            "defined_pairs": 283,
+            "identical_nonempty": 24,
+            "mean_jaccard": 0.5486679006113635,
+            "prompt_mean_jaccard": 0.5391424162257495
+          },
+          "domains": {
+            "both_empty": 11,
+            "defined_pairs": 283,
+            "identical_nonempty": 66,
+            "mean_jaccard": 0.8085983510011778,
+            "prompt_mean_jaccard": 0.7945601851851852
+          },
+          "hosts": {
+            "both_empty": 11,
+            "defined_pairs": 283,
+            "identical_nonempty": 55,
+            "mean_jaccard": 0.7635453474676089,
+            "prompt_mean_jaccard": 0.7502893518518519
+          },
+          "questions": 98,
+          "urls": {
+            "both_empty": 11,
+            "defined_pairs": 283,
+            "identical_nonempty": 16,
+            "mean_jaccard": 0.4510704254520509,
+            "prompt_mean_jaccard": 0.44323934167684165
+          }
+        },
+        "google-ai-mode": {
+          "documents": {
+            "both_empty": 13,
+            "defined_pairs": 281,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4223599006276814,
+            "prompt_mean_jaccard": 0.42086217048361163
+          },
+          "domains": {
+            "both_empty": 13,
+            "defined_pairs": 281,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.4899488861536998,
+            "prompt_mean_jaccard": 0.48821147875599163
+          },
+          "hosts": {
+            "both_empty": 13,
+            "defined_pairs": 281,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49512171410494515,
+            "prompt_mean_jaccard": 0.49336596334570776
+          },
+          "questions": 98,
+          "urls": {
+            "both_empty": 13,
+            "defined_pairs": 281,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4223599006276814,
+            "prompt_mean_jaccard": 0.42086217048361163
+          }
+        }
+      }
+    },
+    "strict_clean_questions": {
+      "engines": {
+        "chatgpt-search": {
+          "answers": 285,
+          "domain_hhi": 0.056467874155799555,
+          "mean_domains": 1.0491228070175438,
+          "mean_urls": 2.364912280701754,
+          "median_urls": 2,
+          "operator_occurrences": {
+            "academic": 9,
+            "commercial": 152,
+            "governmental": 237,
+            "institutional": 255,
+            "unclassified": 21
+          },
+          "questions": 95,
+          "reference_document_hits": 161,
+          "reference_document_n": 252,
+          "reference_host_hits": 227,
+          "reference_host_n": 285,
+          "shared_across_captures_occurrences": 284,
+          "singleton_urls": 206,
+          "top_5_domain_share": 0.4406528189910979,
+          "top_domain_share": 0.16468842729970326,
+          "unique_documents": 314,
+          "unique_domains": 59,
+          "unique_hosts": 88,
+          "unique_urls": 390,
+          "url_occurrences": 674,
+          "zero_url_answers": 28,
+          "zero_url_questions": [
+            "Q013"
+          ]
+        },
+        "google-ai-mode": {
+          "answers": 285,
+          "domain_hhi": 0.012857057014867519,
+          "mean_domains": 4.919298245614035,
+          "mean_urls": 7.628070175438596,
+          "median_urls": 8,
+          "operator_occurrences": {
+            "academic": 28,
+            "commercial": 304,
+            "community": 68,
+            "governmental": 488,
+            "institutional": 424,
+            "unclassified": 862
+          },
+          "questions": 95,
+          "reference_document_hits": 140,
+          "reference_document_n": 252,
+          "reference_host_hits": 234,
+          "reference_host_n": 285,
+          "shared_across_captures_occurrences": 949,
+          "singleton_urls": 618,
+          "top_5_domain_share": 0.19089236430542778,
+          "top_domain_share": 0.05335786568537258,
+          "unique_documents": 1225,
+          "unique_domains": 530,
+          "unique_hosts": 588,
+          "unique_urls": 1225,
+          "url_occurrences": 2174,
+          "zero_url_answers": 14,
+          "zero_url_questions": [
+            "Q006",
+            "Q025",
+            "Q094"
+          ]
+        }
+      },
+      "paired_google_minus_chatgpt": {
+        "mean_domains": {
+          "estimate": 3.8701754385964913,
+          "lower_95": 3.385964912280702,
+          "n": 95,
+          "upper_95": 4.382456140350877
+        },
+        "mean_urls": {
+          "estimate": 5.2631578947368425,
+          "lower_95": 4.656140350877193,
+          "n": 95,
+          "upper_95": 5.891228070175438
+        },
+        "reference_document_rate": {
+          "estimate": -0.08333333333333333,
+          "lower_95": -0.1865079365079365,
+          "n": 84,
+          "upper_95": 0.019841269841269833
+        },
+        "reference_host_rate": {
+          "estimate": 0.02456140350877193,
+          "lower_95": -0.05964912280701755,
+          "n": 95,
+          "upper_95": 0.10877192982456141
+        },
+        "reported_composite_mean": {
+          "estimate": -2.113473684210526,
+          "lower_95": -3.744842105263158,
+          "n": 95,
+          "upper_95": -0.41199999999999987
+        }
+      },
+      "paired_stability_google_minus_chatgpt": {
+        "documents": {
+          "estimate": -0.12785967777951598,
+          "lower_95": -0.21040191658897828,
+          "n": 91,
+          "upper_95": -0.04379860537972348
+        },
+        "domains": {
+          "estimate": -0.3143684149323247,
+          "lower_95": -0.391872674912004,
+          "n": 91,
+          "upper_95": -0.23014484498000984
+        },
+        "hosts": {
+          "estimate": -0.26837273377180837,
+          "lower_95": -0.34884776449264593,
+          "n": 91,
+          "upper_95": -0.18332782773210765
+        },
+        "urls": {
+          "estimate": -0.028579755422670546,
+          "lower_95": -0.1114990355041151,
+          "n": 91,
+          "upper_95": 0.05360677114262337
+        }
+      },
+      "pairs": 285,
+      "questions": 95,
+      "reference_document_pairs": 252,
+      "reference_host_pairs": 285,
+      "same_round_overlap": {
+        "documents": {
+          "any_intersection": 163,
+          "both_empty": 2,
+          "defined": 283,
+          "mean_jaccard": 0.11848545213054916
+        },
+        "domains": {
+          "any_intersection": 223,
+          "both_empty": 2,
+          "defined": 283,
+          "mean_jaccard": 0.2253763707827312
+        },
+        "hosts": {
+          "any_intersection": 214,
+          "both_empty": 2,
+          "defined": 283,
+          "mean_jaccard": 0.1990566461414518
+        },
+        "urls": {
+          "any_intersection": 144,
+          "both_empty": 2,
+          "defined": 283,
+          "mean_jaccard": 0.10314148195349718
+        }
+      },
+      "stability": {
+        "chatgpt-search": {
+          "documents": {
+            "both_empty": 8,
+            "defined_pairs": 277,
+            "identical_nonempty": 24,
+            "mean_jaccard": 0.5515271331155808,
+            "prompt_mean_jaccard": 0.5417482832376449
+          },
+          "domains": {
+            "both_empty": 8,
+            "defined_pairs": 277,
+            "identical_nonempty": 65,
+            "mean_jaccard": 0.8116726835138387,
+            "prompt_mean_jaccard": 0.7972813238770685
+          },
+          "hosts": {
+            "both_empty": 8,
+            "defined_pairs": 277,
+            "identical_nonempty": 55,
+            "mean_jaccard": 0.7692539109506619,
+            "prompt_mean_jaccard": 0.7556146572104019
+          },
+          "questions": 95,
+          "urls": {
+            "both_empty": 8,
+            "defined_pairs": 277,
+            "identical_nonempty": 16,
+            "mean_jaccard": 0.4518156332235755,
+            "prompt_mean_jaccard": 0.4438047177408879
+          }
+        },
+        "google-ai-mode": {
+          "documents": {
+            "both_empty": 10,
+            "defined_pairs": 275,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4237513342722303,
+            "prompt_mean_jaccard": 0.42221600335095405
+          },
+          "domains": {
+            "both_empty": 10,
+            "defined_pairs": 275,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49172093111566795,
+            "prompt_mean_jaccard": 0.4899393335391619
+          },
+          "hosts": {
+            "both_empty": 10,
+            "defined_pairs": 275,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49460402336507037,
+            "prompt_mean_jaccard": 0.49281197980215347
+          },
+          "questions": 95,
+          "urls": {
+            "both_empty": 10,
+            "defined_pairs": 275,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4237513342722303,
+            "prompt_mean_jaccard": 0.42221600335095405
+          }
+        }
+      }
+    },
+    "strict_matched": {
+      "engines": {
+        "chatgpt-search": {
+          "answers": 296,
+          "domain_hhi": 0.054619895889670096,
+          "mean_domains": 1.0304054054054055,
+          "mean_urls": 2.324324324324324,
+          "median_urls": 2.0,
+          "operator_occurrences": {
+            "academic": 9,
+            "commercial": 158,
+            "governmental": 237,
+            "institutional": 263,
+            "unclassified": 21
+          },
+          "questions": 100,
+          "reference_document_hits": 162,
+          "reference_document_n": 258,
+          "reference_host_hits": 232,
+          "reference_host_n": 293,
+          "shared_across_captures_occurrences": 287,
+          "singleton_urls": 214,
+          "top_5_domain_share": 0.4316860465116279,
+          "top_domain_share": 0.1613372093023256,
+          "unique_documents": 325,
+          "unique_domains": 60,
+          "unique_hosts": 93,
+          "unique_urls": 401,
+          "url_occurrences": 688,
+          "zero_url_answers": 33,
+          "zero_url_questions": [
+            "Q013",
+            "Q051"
+          ]
+        },
+        "google-ai-mode": {
+          "answers": 296,
+          "domain_hhi": 0.012689460274154858,
+          "mean_domains": 4.8175675675675675,
+          "mean_urls": 7.547297297297297,
+          "median_urls": 7.5,
+          "operator_occurrences": {
+            "academic": 28,
+            "commercial": 317,
+            "community": 68,
+            "governmental": 493,
+            "institutional": 459,
+            "unclassified": 869
+          },
+          "questions": 100,
+          "reference_document_hits": 142,
+          "reference_document_n": 258,
+          "reference_host_hits": 242,
+          "reference_host_n": 293,
+          "shared_across_captures_occurrences": 973,
+          "singleton_urls": 634,
+          "top_5_domain_share": 0.18755595344673232,
+          "top_domain_share": 0.051924798567591766,
+          "unique_documents": 1261,
+          "unique_domains": 533,
+          "unique_hosts": 596,
+          "unique_urls": 1261,
+          "url_occurrences": 2234,
+          "zero_url_answers": 17,
+          "zero_url_questions": [
+            "Q006",
+            "Q025",
+            "Q051",
+            "Q094"
+          ]
+        }
+      },
+      "paired_google_minus_chatgpt": {
+        "mean_domains": {
+          "estimate": 3.7666666666666666,
+          "lower_95": 3.295,
+          "n": 100,
+          "upper_95": 4.256666666666667
+        },
+        "mean_urls": {
+          "estimate": 5.23,
+          "lower_95": 4.631666666666667,
+          "n": 100,
+          "upper_95": 5.836666666666666
+        },
+        "reference_document_rate": {
+          "estimate": -0.07471264367816093,
+          "lower_95": -0.17624521072796936,
+          "n": 87,
+          "upper_95": 0.02490421455938697
+        },
+        "reference_host_rate": {
+          "estimate": 0.03872053872053872,
+          "lower_95": -0.04713804713804714,
+          "n": 99,
+          "upper_95": 0.12289562289562289
+        },
+        "reported_composite_mean": {
+          "estimate": -2.0410999999999997,
+          "lower_95": -3.6493999999999995,
+          "n": 100,
+          "upper_95": -0.44949999999999973
+        }
+      },
+      "paired_stability_google_minus_chatgpt": {
+        "documents": {
+          "estimate": -0.12785967777951598,
+          "lower_95": -0.21040191658897828,
+          "n": 91,
+          "upper_95": -0.04379860537972348
+        },
+        "domains": {
+          "estimate": -0.3143684149323247,
+          "lower_95": -0.391872674912004,
+          "n": 91,
+          "upper_95": -0.23014484498000984
+        },
+        "hosts": {
+          "estimate": -0.26837273377180837,
+          "lower_95": -0.34884776449264593,
+          "n": 91,
+          "upper_95": -0.18332782773210765
+        },
+        "urls": {
+          "estimate": -0.028579755422670546,
+          "lower_95": -0.1114990355041151,
+          "n": 91,
+          "upper_95": 0.05360677114262337
+        }
+      },
+      "pairs": 296,
+      "questions": 100,
+      "reference_document_pairs": 258,
+      "reference_host_pairs": 293,
+      "same_round_overlap": {
+        "documents": {
+          "any_intersection": 168,
+          "both_empty": 5,
+          "defined": 291,
+          "mean_jaccard": 0.11919910140378338
+        },
+        "domains": {
+          "any_intersection": 229,
+          "both_empty": 5,
+          "defined": 291,
+          "mean_jaccard": 0.23017702038320595
+        },
+        "hosts": {
+          "any_intersection": 220,
+          "both_empty": 5,
+          "defined": 291,
+          "mean_jaccard": 0.20384448503005204
+        },
+        "urls": {
+          "any_intersection": 149,
+          "both_empty": 5,
+          "defined": 291,
+          "mean_jaccard": 0.10427695858555071
+        }
+      },
+      "stability": {
+        "chatgpt-search": {
+          "documents": {
+            "both_empty": 11,
+            "defined_pairs": 277,
+            "identical_nonempty": 24,
+            "mean_jaccard": 0.5515271331155808,
+            "prompt_mean_jaccard": 0.5417482832376449
+          },
+          "domains": {
+            "both_empty": 11,
+            "defined_pairs": 277,
+            "identical_nonempty": 65,
+            "mean_jaccard": 0.8116726835138387,
+            "prompt_mean_jaccard": 0.7972813238770685
+          },
+          "hosts": {
+            "both_empty": 11,
+            "defined_pairs": 277,
+            "identical_nonempty": 55,
+            "mean_jaccard": 0.7692539109506619,
+            "prompt_mean_jaccard": 0.7556146572104019
+          },
+          "questions": 96,
+          "urls": {
+            "both_empty": 11,
+            "defined_pairs": 277,
+            "identical_nonempty": 16,
+            "mean_jaccard": 0.4518156332235755,
+            "prompt_mean_jaccard": 0.4438047177408879
+          }
+        },
+        "google-ai-mode": {
+          "documents": {
+            "both_empty": 13,
+            "defined_pairs": 275,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4237513342722303,
+            "prompt_mean_jaccard": 0.42221600335095405
+          },
+          "domains": {
+            "both_empty": 13,
+            "defined_pairs": 275,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49172093111566795,
+            "prompt_mean_jaccard": 0.4899393335391619
+          },
+          "hosts": {
+            "both_empty": 13,
+            "defined_pairs": 275,
+            "identical_nonempty": 3,
+            "mean_jaccard": 0.49460402336507037,
+            "prompt_mean_jaccard": 0.49281197980215347
+          },
+          "questions": 96,
+          "urls": {
+            "both_empty": 13,
+            "defined_pairs": 275,
+            "identical_nonempty": 1,
+            "mean_jaccard": 0.4237513342722303,
+            "prompt_mean_jaccard": 0.42221600335095405
+          }
+        }
+      }
+    }
+  },
+  "corpus_overlap": {
+    "documents": {
+      "intersection": 141,
+      "jaccard": 0.09710743801652892,
+      "union": 1452
+    },
+    "domains": {
+      "intersection": 51,
+      "jaccard": 0.09375,
+      "union": 544
+    },
+    "hosts": {
+      "intersection": 75,
+      "jaccard": 0.12155591572123177,
+      "union": 617
+    },
+    "urls": {
+      "intersection": 132,
+      "jaccard": 0.08588158750813273,
+      "union": 1537
+    }
+  },
+  "correlations": [
+    {
+      "coefficient": -0.21152535159020128,
+      "cohort": "primary_matched",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.40011833661073165,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": -0.006190335028049238
+    },
+    {
+      "coefficient": -0.2448367198245751,
+      "cohort": "primary_matched",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.4302161306260455,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": -0.04022274380231238
+    },
+    {
+      "coefficient": 0.08339378771010142,
+      "cohort": "primary_matched",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.12301390312054372,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.2872789616950797
+    },
+    {
+      "coefficient": 0.1412032224941466,
+      "cohort": "primary_matched",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.05210356512121721,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.32652085470538766
+    },
+    {
+      "coefficient": -0.014235618487242627,
+      "cohort": "primary_matched",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.20767956318555117,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.1754343670745304
+    },
+    {
+      "coefficient": -0.037766737993268205,
+      "cohort": "primary_matched",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.23367420050612892,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.1583067621700589
+    },
+    {
+      "coefficient": -0.2094231878318437,
+      "cohort": "strict_matched",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.3973386908786956,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": -0.004088554494348958
+    },
+    {
+      "coefficient": -0.240212629577426,
+      "cohort": "strict_matched",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.42500085234473256,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": -0.03544847152444646
+    },
+    {
+      "coefficient": 0.08285048858949604,
+      "cohort": "strict_matched",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.1231268528138666,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.2858112545129975
+    },
+    {
+      "coefficient": 0.13974731980648436,
+      "cohort": "strict_matched",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.05375362614966544,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.32365044266697907
+    },
+    {
+      "coefficient": -0.01259881969058378,
+      "cohort": "strict_matched",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.20623402738384006,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.17642585467432356
+    },
+    {
+      "coefficient": -0.035679849016132775,
+      "cohort": "strict_matched",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.23175303399851613,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.16051437161912496
+    },
+    {
+      "coefficient": -0.18984027172974507,
+      "cohort": "primary_clean_questions",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.38518919130428264,
+      "questions": 97,
+      "statistic": "pearson",
+      "upper_95": 0.011776621259373595
+    },
+    {
+      "coefficient": -0.22394418002844088,
+      "cohort": "primary_clean_questions",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.4167796705695506,
+      "questions": 97,
+      "statistic": "spearman",
+      "upper_95": -0.02068730609859038
+    },
+    {
+      "coefficient": 0.1082386696144771,
+      "cohort": "primary_clean_questions",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.10273471276032263,
+      "questions": 97,
+      "statistic": "pearson",
+      "upper_95": 0.321425053491827
+    },
+    {
+      "coefficient": 0.1662391274656082,
+      "cohort": "primary_clean_questions",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.03377763552576581,
+      "questions": 97,
+      "statistic": "spearman",
+      "upper_95": 0.3541217793439254
+    },
+    {
+      "coefficient": 0.0006437014418925689,
+      "cohort": "primary_clean_questions",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.20041951389469437,
+      "questions": 97,
+      "statistic": "pearson",
+      "upper_95": 0.19684653867503704
+    },
+    {
+      "coefficient": -0.02220679455553358,
+      "cohort": "primary_clean_questions",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.2234966463899358,
+      "questions": 97,
+      "statistic": "spearman",
+      "upper_95": 0.1790389055655
+    },
+    {
+      "coefficient": -0.19381833488346664,
+      "cohort": "strict_clean_questions",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.388202986599156,
+      "questions": 95,
+      "statistic": "pearson",
+      "upper_95": 0.010560923700702727
+    },
+    {
+      "coefficient": -0.23503660981616434,
+      "cohort": "strict_clean_questions",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.42627929495201944,
+      "questions": 95,
+      "statistic": "spearman",
+      "upper_95": -0.02741990718517371
+    },
+    {
+      "coefficient": 0.11162536223678271,
+      "cohort": "strict_clean_questions",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.10671846233747088,
+      "questions": 95,
+      "statistic": "pearson",
+      "upper_95": 0.3231738590474556
+    },
+    {
+      "coefficient": 0.1718213309314412,
+      "cohort": "strict_clean_questions",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.033233945710290154,
+      "questions": 95,
+      "statistic": "spearman",
+      "upper_95": 0.36237278673124435
+    },
+    {
+      "coefficient": -0.002409811516902717,
+      "cohort": "strict_clean_questions",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.20524841857000695,
+      "questions": 95,
+      "statistic": "pearson",
+      "upper_95": 0.19393137417303646
+    },
+    {
+      "coefficient": -0.0315205454054407,
+      "cohort": "strict_clean_questions",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.23043236161954048,
+      "questions": 95,
+      "statistic": "spearman",
+      "upper_95": 0.17505934064178794
+    },
+    {
+      "coefficient": -0.21092757133768025,
+      "cohort": "answer_like_available",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.3989835623874341,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": -0.005134684505868328
+    },
+    {
+      "coefficient": -0.240738986489957,
+      "cohort": "answer_like_available",
+      "comparison": "google-ai-mode",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.4263785373591605,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": -0.03624919019421109
+    },
+    {
+      "coefficient": 0.08540692932975247,
+      "cohort": "answer_like_available",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.12095742817201516,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.2879073014669198
+    },
+    {
+      "coefficient": 0.14316444907052175,
+      "cohort": "answer_like_available",
+      "comparison": "chatgpt-search",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.05099215858364884,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.3283344096366074
+    },
+    {
+      "coefficient": -0.005450556716628447,
+      "cohort": "answer_like_available",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.19908930587620788,
+      "questions": 100,
+      "statistic": "pearson",
+      "upper_95": 0.1838104334371935
+    },
+    {
+      "coefficient": -0.027254877468493397,
+      "cohort": "answer_like_available",
+      "comparison": "paired-google-minus-chatgpt",
+      "defined_bootstrap": 10000,
+      "lower_95": -0.22159892187641375,
+      "questions": 100,
+      "statistic": "spearman",
+      "upper_95": 0.16765145525112773
+    }
+  ],
+  "document_role_panel": {
+    "chatgpt-search": {
+      "by_prompt": {
+        "Q003": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 0,
+          "primary_url_occurrences": 3,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 0
+        },
+        "Q013": {
+          "answers": 3,
+          "answers_with_primary": 0,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 0,
+          "primary_url_occurrences": 0,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 0
+        },
+        "Q033": {
+          "answers": 2,
+          "answers_with_primary": 1,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 1,
+          "primary_url_occurrences": 2,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 1
+        },
+        "Q099": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 0,
+          "primary_url_occurrences": 6,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 0
+        },
+        "Q100": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 2,
+          "primary_url_occurrences": 3,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 4
+        }
+      },
+      "totals": {
+        "answers": 14,
+        "answers_with_primary": 10,
+        "answers_with_secondary": 0,
+        "answers_with_unclassified": 3,
+        "primary_url_occurrences": 14,
+        "secondary_url_occurrences": 0,
+        "unclassified_url_occurrences": 5
+      }
+    },
+    "google-ai-mode": {
+      "by_prompt": {
+        "Q003": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 1,
+          "answers_with_unclassified": 3,
+          "primary_url_occurrences": 3,
+          "secondary_url_occurrences": 1,
+          "unclassified_url_occurrences": 8
+        },
+        "Q013": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 3,
+          "answers_with_unclassified": 3,
+          "primary_url_occurrences": 3,
+          "secondary_url_occurrences": 4,
+          "unclassified_url_occurrences": 30
+        },
+        "Q033": {
+          "answers": 2,
+          "answers_with_primary": 2,
+          "answers_with_secondary": 0,
+          "answers_with_unclassified": 2,
+          "primary_url_occurrences": 3,
+          "secondary_url_occurrences": 0,
+          "unclassified_url_occurrences": 10
+        },
+        "Q099": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 1,
+          "answers_with_unclassified": 3,
+          "primary_url_occurrences": 5,
+          "secondary_url_occurrences": 1,
+          "unclassified_url_occurrences": 10
+        },
+        "Q100": {
+          "answers": 3,
+          "answers_with_primary": 3,
+          "answers_with_secondary": 3,
+          "answers_with_unclassified": 3,
+          "primary_url_occurrences": 6,
+          "secondary_url_occurrences": 3,
+          "unclassified_url_occurrences": 23
+        }
+      },
+      "totals": {
+        "answers": 14,
+        "answers_with_primary": 14,
+        "answers_with_secondary": 8,
+        "answers_with_unclassified": 14,
+        "primary_url_occurrences": 20,
+        "secondary_url_occurrences": 9,
+        "unclassified_url_occurrences": 81
+      }
+    }
+  },
+  "questions": 100,
+  "rounds": 3,
+  "scheduled_attempts": 600,
+  "sensitivity_bounds": {
+    "chatgpt-search": {
+      "assumed_upper_cap": 11,
+      "excluded": 2,
+      "lower_mean_urls": 2.31,
+      "scheduled": 300,
+      "upper_mean_urls": 2.3833333333333333
+    },
+    "google-ai-mode": {
+      "assumed_upper_cap": 20,
+      "excluded": 2,
+      "lower_mean_urls": 7.493333333333333,
+      "scheduled": 300,
+      "upper_mean_urls": 7.626666666666667
+    }
+  },
+  "version": "1.0"
+}
