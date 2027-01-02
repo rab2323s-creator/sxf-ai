@@ -34,6 +34,7 @@ SOURCES = {
     "mistral": ("Mistral AI", "https://docs.mistral.ai/inference/pricing"),
     "deepseek": ("DeepSeek", "https://api-docs.deepseek.com/quick_start/pricing/"),
     "xai": ("xAI", "https://docs.grok.com/developers/pricing"),
+    "grok5": ("xAI", "https://docs.grok.com/developers/grok-5-beta.md"),
     "runway": ("Runway", "https://docs.dev.runwayml.com/guides/pricing/"),
     "ideogram": ("Ideogram", "https://ideogram.ai/pricing/api/"),
     "bfl": ("Black Forest Labs", "https://bfl.ai/pricing?category=flux.2"),
@@ -668,7 +669,46 @@ def googlecloud(body,m,day):
     # promotion. Preserve that evidence without equating it to a different API.
     require(False,"Google Cloud CodeMender promotion is not a verified current direct endpoint contract")
 
+def grok5(body, m):
+    """The beta guide explicitly labels list vs temporary prices and the full-request band."""
+    require(m["model_id"] == "grok-5-beta", "Wrong Grok beta identity")
+    rows = markdown_rows(body)
+    exact_row(rows, "Model name", 2)
+    require(exact_row(rows, "Model name", 2)[1] == "`grok-5-beta`"
+            and "https://api.grok.com/v1" in body
+            and "Long-context rates apply to all tokens in a request once its prompt reaches 256k tokens." in body,
+            "Grok 5 identity, Global API or threshold policy missing")
+    require(rows.count(["Prompt tokens", "Input", "Cached input", "Output"]) == 1,
+            "Grok 5 billing header missing or ambiguous")
+    cells = [exact_row(rows, label, 4)[1:] for label in ("< 256k", "≥ 256k")]
+    list_rows, promotion_rows = [], []
+    promo = re.search(r"Promotional pricing: (\d+(?:\.\d+)?)% off list price during the beta; discounted rates shown\.", body)
+    for row in cells:
+        listed, discounted = {}, {}
+        for dimension, cell in zip(("input", "cached_input", "output"), row):
+            if promo:
+                match = re.fullmatch(r"\$(\d+(?:\.\d+)?) \(list price \$(\d+(?:\.\d+)?)\) / 1M", cell)
+                require(match, "Missing explicit list and beta token rates")
+                beta, price = map(Decimal, match.groups())
+                require(beta == price * (1 - Decimal(promo[1]) / 100), "Inconsistent beta discount")
+                listed[dimension], discounted[dimension] = str(price), str(beta)
+            else:
+                match = re.fullmatch(r"\$(\d+(?:\.\d+)?) / 1M", cell)
+                require(match and "beta price" not in body.lower() and "discounted rates" not in body.lower(),
+                        "Ambiguous non-promotional Grok 5 rates")
+                listed[dimension] = match[1]
+        list_rows.append(listed)
+        promotion_rows.append(discounted)
+    contracts = result(standard=standard(list_rows[0]), long=band_rates(list_rows[1], 256000))
+    # Retain promotion in the run artifact, never confuse it with the list rate.
+    if promo:
+        contracts["beta_promotion_evidence"] = {"discount_percent": promo[1],
+                                                "short": promotion_rows[0], "long": promotion_rows[1]}
+    return contracts
+
+
 def parse(key,body,m,day,verified_mistral=None):
+    if key=="grok5":return grok5(body,m)
     if key=="openai":return openai(body,m,day)
     if key=="claude":return claude(body,m,day)
     if key=="google":return google(body,m,day)
@@ -712,6 +752,8 @@ def fetch(key,url):
 def applicable(key,m):
     mid=m["model_id"]
     if m["provider"]!=SOURCES[key][0] or m["pricing_status"]!="official-paid" or m["lifecycle"]["status"]=="deprecated":return False
+    if key=="grok5":return mid=="grok-5-beta"
+    if key=="xai" and mid=="grok-5-beta":return False
     if key=="meta":return mid in ("muse-ember-1.1","muse-ember-1.0","muse-wonder-1.0","muse-spark-1.3","muse-image-2.0","muse-image-1.0")
     if key=="recraft":return mid in ("recraftv4_1_flash_v2","recraftv4_1","recraftv4_1_pro")
     if key=="kimi":return mid=="kimi-k3.1-pro"

@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2027-01-02T00:02:26.386828+00:00",
+  "decision": "Owner explicitly requested publication of Grok 5 Beta in a review branch on 2027-01-02. Manual merge required.",
+  "approved_candidates": [
+    {
+      "candidate_id": "cand_grok_5_beta",
+      "detected_at": "2027-01-02T00:02:26.386828+00:00",
+      "provider": "xAI",
+      "canonical_model_id": null,
+      "change_type": "new_model",
+      "observed_identity": {
+        "provider_native_id": "grok-5-beta",
+        "display_name": "Grok 5 Beta"
+      },
+      "identity_resolution": {
+        "status": "new",
+        "matched_model_id": null,
+        "confidence": "high",
+        "possible_duplicates": []
+      },
+      "proposed_record": {
+        "provider": "xAI",
+        "family": "Grok 5",
+        "model": "Grok 5 Beta",
+        "model_id": "grok-5-beta",
+        "context_window": 576000,
+        "max_output": 128000,
+        "knowledge_cutoff": null,
+        "reasoning": {
+          "type": "reasoning effort",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "medium"
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "positioning": "Frontier model for coding, engineering, agent workflows and knowledge work; API beta access is restricted to selected enterprise teams.",
+        "sxf_url": "/models/grok-5/",
+        "page_template": "editorial-reference",
+        "official_sources": [
+          "https://docs.grok.com/developers/models/grok-5-beta",
+          "https://docs.grok.com/developers/grok-5-beta",
+          "https://docs.grok.com/developers/grok-5-beta.md",
+          "https://docs.grok.com/developers/pricing",
+          "https://docs.grok.com/developers/model-capabilities/text/reasoning",
+          "https://spacexsi.com/news/grok-5"
+        ],
+        "notes": [
+          "The 576,000-token context includes input and output; the default 128,000-token output limit includes reasoning and tool calls and does not apply with server-side tools or file attachments.",
+          "Global API list prices are stored separately from the launch-only beta promotion. At launch the temporary discount was 50%; eligibility and duration are not guaranteed. The whole request is charged at the long-context rate at 256,000 prompt tokens or above.",
+          "API access is restricted to selected enterprise teams; no public self-service access is implied. Knowledge cutoff and active parameter count are not published in the cited model guide."
+        ],
+        "pricing": {
+          "standard": [
+            {
+              "start": "2026-12-31",
+              "end": null,
+              "input": 2,
+              "cached_input": 0.2,
+              "output": 6
+            }
+          ],
+          "long_context": {
+            "threshold_input_tokens": 256000,
+            "condition": "total input tokens at or above 256000",
+            "applies_to_entire_request": true,
+            "multipliers": {
+              "input": 2,
+              "cached_input": 2,
+              "output": 2
+            }
+          }
+        },
+        "provenance": {
+          "verified_at": "2027-01-02",
+          "verification_method": "manual primary-source verification",
+          "evidence": {
+            "model_identity": "https://docs.grok.com/developers/models/grok-5-beta",
+            "context_window": "https://docs.grok.com/developers/grok-5-beta",
+            "max_output": "https://docs.grok.com/developers/grok-5-beta",
+            "knowledge_cutoff": "https://docs.grok.com/developers/grok-5-beta",
+            "reasoning": "https://docs.grok.com/developers/model-capabilities/text/reasoning",
+            "modalities": "https://docs.grok.com/developers/models/grok-5-beta",
+            "pricing": "https://docs.grok.com/developers/grok-5-beta.md",
+            "access": "https://docs.grok.com/developers/models/grok-5-beta",
+            "lifecycle": "https://spacexsi.com/news/grok-5",
+            "capabilities": "https://docs.grok.com/developers/grok-5-beta"
+          }
+        },
+        "pricing_status": "official-paid",
+        "calculator_eligible": false,
+        "limited_access": true,
+        "access": {
+          "official_api": true,
+          "open_weight": false,
+          "self_hostable": false
+        },
+        "lifecycle": {
+          "status": "preview"
+        },
+        "capabilities": [
+          "general",
+          "reasoning",
+          "vision",
+          "long-context",
+          "coding",
+          "agents",
+          "tool-use"
+        ],
+        "pricing_basis": {
+          "meter": "tokens",
+          "quantity": 1000000,
+          "dimensions": [
+            "input",
+            "cached_input",
+            "output"
+          ],
+          "display_unit": "per 1 million tokens"
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "source_type": "official_model_doc",
+          "retrieved_at": "2027-01-02T00:02:26.386828+00:00"
+        },
+        {
+          "url": "https://docs.grok.com/developers/grok-5-beta.md",
+          "source_type": "official_pricing",
+          "retrieved_at": "2027-01-02T00:02:26.386828+00:00"
+        },
+        {
+          "url": "https://spacexsi.com/news/grok-5",
+          "source_type": "other_official",
+          "retrieved_at": "2027-01-02T00:02:26.386828+00:00"
+        }
+      ],
+      "validation": {
+        "status": "passed",
+        "errors": [],
+        "warnings": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewed_by": "SXF owner (rab2323s-creator), explicit authorization in ChatGPT",
+        "reviewed_at": "2027-01-02T00:02:26.386828+00:00"
+      }
+    }
+  ]
+}

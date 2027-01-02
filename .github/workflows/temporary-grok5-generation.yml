@@ -1,0 +1,129 @@
+name: Generate and verify Grok 5 research reference (review branch only)
+on:
+  push:
+    branches: [codex/grok5-research]
+permissions:
+  contents: write
+concurrency:
+  group: grok5-research-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.actor != 'github-actions[bot]' && github.ref == 'refs/heads/codex/grok5-research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate source and actual official list-rate connection
+        run: |
+          python scripts/model_editorial_guard.py snapshot --file "$RUNNER_TEMP/model-editorial-baseline.json"
+          python scripts/build_model_catalog.py
+          python scripts/build_model_index.py
+          python scripts/build_reverification_queue.py
+          python scripts/build_pricing_api.py
+          python scripts/validate_model_identity.py
+          python scripts/validate_model_candidates.py
+          python tests/test_grok5_reference.py
+          python tests/test_expanded_pricing_review.py
+          python tests/test_weekly_pricing_review.py
+          python tests/test_generalized_pricing.py
+          python - <<'PY'
+          import json, sys, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from verify_official_expanded_prices import observe
+          from weekly_pricing_contracts import proposed
+          catalog=json.loads(Path("data/model-pricing.json").read_text())
+          manifest=json.loads(Path("data/model-catalog/manifest.json").read_text())
+          model=next(m for m in catalog["models"] if m["model_id"] == "grok-5-beta")
+          report=observe("grok5",{"models":[model]},datetime.now(timezone.utc).isoformat())
+          (Path(os.environ["RUNNER_TEMP"])/"grok5-official-prices.json").write_text(json.dumps(report,indent=2))
+          assert report["state"]=="available" and len(report["models"])==1, report
+          row=report["models"][0]
+          proposal,issues=proposed(model,report,row,manifest)
+          assert proposal and not issues and not proposal["differences"], (issues,proposal)
+          assert "beta_promotion_evidence" in row["contracts"], "Launch promotion no longer confirmed; review evidence before publication"
+          assert row["contracts"]["beta_promotion_evidence"]["short"]=={"input":"1.00","cached_input":"0.10","output":"3.00"}
+          print("PASS: live official Grok 5 list and launch-promotion evidence, exact scope and long-context band")
+          PY
+      - name: Regenerate and validate durable editorial and catalog consumers
+        run: |
+          python -c 'from pathlib import Path; import sys; sys.path.insert(0,"scripts"); from model_history import sync_model_history_file; sync_model_history_file(Path("data/model-pricing.json"),Path("data/model-history.json"))'
+          python scripts/update_news.py --render-only
+          python scripts/ensure_compare_v2.py
+          python scripts/ensure_model_evaluation_sections.py
+          python scripts/model_editorial_guard.py verify --file "$RUNNER_TEMP/model-editorial-baseline.json"
+          python scripts/content_ownership.py --assert-clean
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import update_news
+          path=Path("models/grok-5/index.html")
+          before=path.read_text()
+          assert "Grok 5: Benchmarks, API Pricing, Reasoning Modes &amp; Technical Analysis (2027)" in before
+          assert "sxf-grok5-research-guide" in before and "grok-5-beta" in before
+          assert "Launch beta promotional rates" in before
+          import subprocess
+          subprocess.run([sys.executable,"scripts/update_news.py","--render-only"],check=True)
+          subprocess.run([sys.executable,"scripts/ensure_compare_v2.py"],check=True)
+          subprocess.run([sys.executable,"scripts/ensure_model_evaluation_sections.py"],check=True)
+          assert path.read_text()==before, "Grok 5 output is not deterministic"
+          for route in ("models/grok-4-7","models/grok-4-6","models/gpt-6-3-astra","models/claude-opus-5-6","models/gemini-4-neon","compare/grok-4-7-vs-grok-4-6"):
+              assert (Path(route)/"index.html").is_file(), route
+          assert "/models/grok-5/" in Path("models/grok-4-7/index.html").read_text()
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          path=Path("index.html")
+          old=subprocess.check_output(["git","show","HEAD:index.html"]).decode()
+          new=path.read_text()
+          start,end="<!-- SXF:WHAT_CHANGED_START -->","<!-- SXF:WHAT_CHANGED_END -->"
+          assert all(p.count(start)==p.count(end)==1 for p in (old,new))
+          path.write_text(old.split(start,1)[0]+start+new.split(start,1)[1].split(end,1)[0]+end+old.split(end,1)[1])
+          PY
+          git add -- index.html data/model-pricing.json data/model-index.json data/model-reverification.json data/model-history.json api/v1/models.json models providers compare tools
+          git restore --worktree -- .
+          git clean -fd
+          python scripts/sitemap_lastmod.py --refresh
+          git add -- sitemap.xml data/sitemap-lastmod-state.json
+          python scripts/build_model_catalog.py --check
+          python scripts/build_model_index.py --check
+          python scripts/build_reverification_queue.py --check
+          python scripts/build_pricing_api.py --check
+          python scripts/validate_catalog_scale.py
+          python tests/test_model_catalog.py
+          python tests/test_model_index.py
+          python tests/test_model_reverification.py
+          python tests/test_generalized_pricing.py
+          python tests/test_pricing_regression.py
+          python tests/test_qwen_tiered_pricing.py
+          python tests/test_pricing_intelligence.py
+          node tests/test_pricing_intelligence.cjs
+          node tests/test_pricing_policy.cjs
+          python scripts/ensure_compare_v2.py --check
+          python scripts/ensure_model_evaluation_sections.py --check
+          python scripts/validate_site.py
+          git diff --cached --stat
+      - name: Commit only validated generated artifacts to review branch
+        run: |
+          git config user.name sxf-ai-bot
+          git config user.email actions@users.noreply.github.com
+          if ! git diff --cached --quiet; then
+            git commit -m "build: regenerate site for Grok 5 Beta research reference"
+            git push origin HEAD:refs/heads/codex/grok5-research
+          fi
+      - name: Upload source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grok5-official-price-evidence
+          path: ${{ runner.temp }}/grok5-official-prices.json
+          if-no-files-found: warn

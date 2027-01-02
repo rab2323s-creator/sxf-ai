@@ -13,6 +13,8 @@ on:
       - "scripts/model_history.py"
       - "tests/test_weekly_pricing_review.py"
       - "tests/test_expanded_pricing_review.py"
+      - "tests/test_grok5_reference.py"
+      - "scripts/grok5_model_page.py"
       - "scripts/weekly_pricing_contracts.py"
       - "scripts/pricing_rate_review.py"
       - "scripts/build_model_catalog.py"
@@ -46,6 +48,7 @@ jobs:
         run: |
           python tests/test_weekly_pricing_review.py
           python tests/test_expanded_pricing_review.py
+          python tests/test_grok5_reference.py
           node tests/test_official_openai_prices.cjs
           node tests/test_official_anthropic_google_prices.cjs
           python tests/test_official_deepseek_xai_mistral_prices.py
